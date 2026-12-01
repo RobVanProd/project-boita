@@ -70,6 +70,8 @@ The performance gate requires a clean source commit matching the served build, n
 
 Useful URL settings: `?preset=V4&weather=noon&time=42&freeze=1&diagnostic=1&hideUI=1`. `quality=inspection` and `compat=1` explicitly select diagnostic alternatives; exported evidence records them.
 
+The 1 December renderer recovery fixes a measured false-motion defect in instanced vegetation and rocks, plus CSM camera/jitter handling. Open `/review.html` in the app preview for the matched native 1080p before/after images; that page works without WebGPU. The [recovery record](docs/RECOVERY_2026-12-01.md) explains the findings and remaining limits, and the [evidence bundle](public/evidence/recovery/) preserves the PNGs, source audits and native probe results. These software captures do not establish hardware speed or reference parity.
+
 ## Structure
 
 | Path | Responsibility |

@@ -1,0 +1,1835 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-01T14:42:37.260050+00:00",
+  "evidenceClass": "SOFTWARE_DIAGNOSTIC",
+  "status": "COMPARISON_RECORDED",
+  "hardwareGate": "BLOCKED",
+  "realtimePerformance": null,
+  "parity": "UNVERIFIED",
+  "motionSuitePassed": false,
+  "baselineCommit": "9c182b1b0e647f9f0904d027b4f6ec99e2b463c6",
+  "fixedCommit": "b36905438cd452fb3c948ba656745ec8feae5bc9",
+  "baselineCapturedCommit": "5e33d300f21c6c48047d24b6d1c3b38b2b5ea2f6",
+  "baselinePublishedEquivalent": {
+    "capturedCommit": "5e33d300f21c6c48047d24b6d1c3b38b2b5ea2f6",
+    "publishedCommit": "9c182b1b0e647f9f0904d027b4f6ec99e2b463c6",
+    "capturedTree": "d9cd1d7615f31064f9f3dcb0da2aea9ef3983a20",
+    "publishedTree": "d9cd1d7615f31064f9f3dcb0da2aea9ef3983a20",
+    "exactTreeEqualityVerified": true
+  },
+  "baselineCleanSourceCommitEvidence": false,
+  "fixedCleanSourceCommitEvidence": true,
+  "cleanSourceCommitEvidence": false,
+  "trackedSourceAuditPassed": true,
+  "capture": {
+    "width": 1920,
+    "height": 1080,
+    "internalWidth": 1920,
+    "internalHeight": 1080,
+    "preset": "V0",
+    "weather": "sunset",
+    "time": 42,
+    "quality": "high",
+    "exposure": 0.95,
+    "camera": {
+      "position": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "quaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "targetOverride": null,
+      "fov": 56,
+      "near": 0.1,
+      "far": 2400
+    },
+    "renderSettings": {
+      "shadowMapSize": [
+        2048,
+        2048
+      ],
+      "shadowCascades": 3,
+      "shadowType": 1,
+      "outputColorSpace": "srgb",
+      "toneMapping": 4,
+      "environmentIntensity": 1,
+      "skyRadiance": 0.34,
+      "environmentCaptureRequestedTime": 42,
+      "antialiasing": "TRAA",
+      "screenSpaceIndirectLight": true
+    },
+    "adapter": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "device": "swiftshader-device-subzero-",
+      "description": "SwiftShader driver 5.0.0"
+    },
+    "nativeIcd": {
+      "path": "/workspace/scratch/ef2c76970195/work/runtime/vk_swiftshader_icd.json",
+      "sha256": "c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd",
+      "librarySha256": "fec5ccba6dffd503a71a13a65a53f150caea2f84d23d2f230eec146c541eda1d"
+    }
+  },
+  "configurationComparison": {
+    "equalFrameComparisonSettingsMatch": true,
+    "differences": [],
+    "fixedSequenceCameraAndTimeMatch": true,
+    "checkedSettings": [
+      "width",
+      "height",
+      "internalWidth",
+      "internalHeight",
+      "preset",
+      "weather",
+      "quality",
+      "time",
+      "warmupFrames",
+      "skyOnly",
+      "motionStep",
+      "camera",
+      "exposure",
+      "renderSettings",
+      "adapter",
+      "nativeIcd"
+    ],
+    "missingHistoricalDiagnosticFlagNotInferred": true
+  },
+  "commands": {
+    "baseline": {
+      "recordKind": "Caller-supplied observed session command; not reconstructed or executed by this script",
+      "command": "BIOTA_VULKAN_ICD=/workspace/scratch/ef2c76970195/work/runtime/vk_swiftshader_icd.json node --import tsx bench/offscreen.ts --preset=V0 --weather=sunset --width=1920 --height=1080 --frames=65 --save-at=1,16,32,63,64,65 --diagnostic --out=bench/results/csm-convergence-v0",
+      "workingDirectory": "/workspace/scratch/df19994fd168/biota-csm-capture",
+      "recordFileSha256": "d17301a507c4e5aed689c94bc77b1e09bf12533d375d5ab5d6645744b987309a",
+      "diagnosticFlagExplicitInCommand": true,
+      "metadataDiagnosticField": null,
+      "explicitSettingMismatches": [],
+      "matchesExplicitMetadataSettings": true
+    },
+    "fixed": {
+      "recordKind": "Caller-supplied observed session command; not reconstructed or executed by this script",
+      "command": "BIOTA_VULKAN_ICD=/workspace/scratch/ef2c76970195/work/runtime/vk_swiftshader_icd.json node --import tsx bench/offscreen.ts --preset=V0 --weather=sunset --width=1920 --height=1080 --frames=65 --save-at=1,16,32,63,64,65 --diagnostic --out=bench/results/motion-fix-v0",
+      "workingDirectory": "/workspace/scratch/df19994fd168/biota-motion-capture",
+      "recordFileSha256": "52036e75e45ef73260933e6d12bb0d7b3578297ad3fc1772508dbe283d4d13ce",
+      "diagnosticFlagExplicitInCommand": true,
+      "metadataDiagnosticField": true,
+      "explicitSettingMismatches": [],
+      "matchesExplicitMetadataSettings": true
+    }
+  },
+  "provenance": {
+    "baseline": {
+      "capturedCommit": "5e33d300f21c6c48047d24b6d1c3b38b2b5ea2f6",
+      "capturedTree": "d9cd1d7615f31064f9f3dcb0da2aea9ef3983a20",
+      "repositoryAtAudit": "/workspace/scratch/df19994fd168/biota-csm-capture",
+      "recordedSourceDirty": true,
+      "recordedSourceDirtyAtEnd": true,
+      "recordedCleanSourceCommitEvidence": false,
+      "trackedSourceMatchesCapturedCommit": true,
+      "recordedSourceFileCount": 49,
+      "requiredSourceHashesMissing": [],
+      "files": [
+        {
+          "path": "assets/materials.json",
+          "recordedSha256": "388929bf26b3e66a6cee4bc0b54d1773e388a8ad2b5d4a21ac5309aebaf51331",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "388929bf26b3e66a6cee4bc0b54d1773e388a8ad2b5d4a21ac5309aebaf51331",
+          "matches": true
+        },
+        {
+          "path": "bench/frame-selection.ts",
+          "recordedSha256": "aa967b0fc19b4dedcbf647aa16156c48646377c895adaf5bb6f6a03c0ebcd6f3",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "aa967b0fc19b4dedcbf647aa16156c48646377c895adaf5bb6f6a03c0ebcd6f3",
+          "matches": true
+        },
+        {
+          "path": "bench/offscreen.ts",
+          "recordedSha256": "7f6117dc730997fd4f1df0de65a4c675797eaae106f60b9352881f2559407dba",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "7f6117dc730997fd4f1df0de65a4c675797eaae106f60b9352881f2559407dba",
+          "matches": true
+        },
+        {
+          "path": "bench/presets.json",
+          "recordedSha256": "39f2bdfcdd36e49050c2b770f10bdb6b4a8aac31e7195a6fc1ff2d628aa8aba1",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "39f2bdfcdd36e49050c2b770f10bdb6b4a8aac31e7195a6fc1ff2d628aa8aba1",
+          "matches": true
+        },
+        {
+          "path": "bench/run.ts",
+          "recordedSha256": "e5ca56b85849561810a0c6ab5a6fc1fc8ddb16899e040ac71f77bedc74cacaf6",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "e5ca56b85849561810a0c6ab5a6fc1fc8ddb16899e040ac71f77bedc74cacaf6",
+          "matches": true
+        },
+        {
+          "path": "package-lock.json",
+          "recordedSha256": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405",
+          "matches": true
+        },
+        {
+          "path": "package.json",
+          "recordedSha256": "1813c3ba53fcef762f84553ad301fe1ab7e9603ce3654ec79eb11b2a49fb4a91",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "1813c3ba53fcef762f84553ad301fe1ab7e9603ce3654ec79eb11b2a49fb4a91",
+          "matches": true
+        },
+        {
+          "path": "public/assets/vegetation/island_tree_02/asset-manifest.json",
+          "recordedSha256": "1ebecfa3333df095a0b56b11799d79cdf92c13856f88b67deef7f8b1c3e1d9f3",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "1ebecfa3333df095a0b56b11799d79cdf92c13856f88b67deef7f8b1c3e1d9f3",
+          "matches": true
+        },
+        {
+          "path": "public/assets/vehicles/carconcept/asset-manifest.json",
+          "recordedSha256": "8915cf08a9c250e735cefeebd06d6a951301283be6fb0479ba9341d38575a109",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "8915cf08a9c250e735cefeebd06d6a951301283be6fb0479ba9341d38575a109",
+          "matches": true
+        },
+        {
+          "path": "src/atmosphere/environment.ts",
+          "recordedSha256": "b61463720878f5525e3bf3cdbc134f49b9cea28f15fcf3e7d62d103eb9155c45",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "b61463720878f5525e3bf3cdbc134f49b9cea28f15fcf3e7d62d103eb9155c45",
+          "matches": true
+        },
+        {
+          "path": "src/core/ambience.ts",
+          "recordedSha256": "477f2c06723b6c9e304612125a143862bb02971edd837f6fd5dddf3cd7b8655c",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "477f2c06723b6c9e304612125a143862bb02971edd837f6fd5dddf3cd7b8655c",
+          "matches": true
+        },
+        {
+          "path": "src/core/camera-rigs.ts",
+          "recordedSha256": "3d48e0aa280dccb0403b7575d05a0da5fe9fb294bc36410caea52f14e9577d79",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "3d48e0aa280dccb0403b7575d05a0da5fe9fb294bc36410caea52f14e9577d79",
+          "matches": true
+        },
+        {
+          "path": "src/core/random.ts",
+          "recordedSha256": "c60c66b163a9cff5427301b9ee7c804abb4772722ae46bd1be062c47cd57f679",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "c60c66b163a9cff5427301b9ee7c804abb4772722ae46bd1be062c47cd57f679",
+          "matches": true
+        },
+        {
+          "path": "src/core/types.ts",
+          "recordedSha256": "3e8abff413c4ec48b88fbbe68a839ab2be8a0bec0bcaef7e42e36c6cff411b2c",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "3e8abff413c4ec48b88fbbe68a839ab2be8a0bec0bcaef7e42e36c6cff411b2c",
+          "matches": true
+        },
+        {
+          "path": "src/main.ts",
+          "recordedSha256": "f279919666b8ec5e74f27f83ce2aec711c02870959e06b199147e350b17d0cee",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "f279919666b8ec5e74f27f83ce2aec711c02870959e06b199147e350b17d0cee",
+          "matches": true
+        },
+        {
+          "path": "src/materials/textures.ts",
+          "recordedSha256": "73804d5909fcf8901f6592fcbdebd1c8101533b4d88f80377d42a08d64da9335",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "73804d5909fcf8901f6592fcbdebd1c8101533b4d88f80377d42a08d64da9335",
+          "matches": true
+        },
+        {
+          "path": "src/renderer/pipeline.ts",
+          "recordedSha256": "d486c65a356b9aab3bb84cb56bff9ae012efcc3354982728eba230d45e781fc7",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "d486c65a356b9aab3bb84cb56bff9ae012efcc3354982728eba230d45e781fc7",
+          "matches": true
+        },
+        {
+          "path": "src/renderer/renderer.ts",
+          "recordedSha256": "8dafaaf0be4f3e4f1fe933cca0b4541bc09503f17047a5a64ef39409bd1c6008",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "8dafaaf0be4f3e4f1fe933cca0b4541bc09503f17047a5a64ef39409bd1c6008",
+          "matches": true
+        },
+        {
+          "path": "src/renderer/shadow-camera.ts",
+          "recordedSha256": "2e1437d2b6acb6ee4d33313525fc752116adffe57c9fabc73e548a51286dac06",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "2e1437d2b6acb6ee4d33313525fc752116adffe57c9fabc73e548a51286dac06",
+          "matches": true
+        },
+        {
+          "path": "src/style.css",
+          "recordedSha256": "76414213d6550598a34a71918027d8321f8f49a14dcbbaa26e7d4e6cb26c184b",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "76414213d6550598a34a71918027d8321f8f49a14dcbbaa26e7d4e6cb26c184b",
+          "matches": true
+        },
+        {
+          "path": "src/tools/contracts.ts",
+          "recordedSha256": "8ca3270d4723fb9892f878fc376c311c2ccad8c2e4a3112dc58f93f12093cd47",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "8ca3270d4723fb9892f878fc376c311c2ccad8c2e4a3112dc58f93f12093cd47",
+          "matches": true
+        },
+        {
+          "path": "src/tools/presets.ts",
+          "recordedSha256": "204b6145253159ddd6e4d74a1e2328b3a75715f8765f4d698713d599ebbc93b8",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "204b6145253159ddd6e4d74a1e2328b3a75715f8765f4d698713d599ebbc93b8",
+          "matches": true
+        },
+        {
+          "path": "src/tools/telemetry.ts",
+          "recordedSha256": "3379b3bdefea64ce28bc11173c12cdbe93fbd1f4d5a8dee0a9f0af7fb9735c0d",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "3379b3bdefea64ce28bc11173c12cdbe93fbd1f4d5a8dee0a9f0af7fb9735c0d",
+          "matches": true
+        },
+        {
+          "path": "src/tools/validation.ts",
+          "recordedSha256": "39c7b3aba7f6289545a8c7ddcc4a6474c7a9ab263869a1e60f847075c18b9550",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "39c7b3aba7f6289545a8c7ddcc4a6474c7a9ab263869a1e60f847075c18b9550",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/README.md",
+          "recordedSha256": "0a43f3bd7b6aec9c58d871f01996c2abc6f5575bfd0a8e6b66257bf41e8660f3",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "0a43f3bd7b6aec9c58d871f01996c2abc6f5575bfd0a8e6b66257bf41e8660f3",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/alpha-mips.ts",
+          "recordedSha256": "97d6a75702969c851643aae7b6834b3e925ae2cb9e5250688daf04d065d7c9e8",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "97d6a75702969c851643aae7b6834b3e925ae2cb9e5250688daf04d065d7c9e8",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/detailed-trees.ts",
+          "recordedSha256": "0cfc3f8408f5bb21d4e9377bd781898c6a64a8a855da2975bdd069b604d895fb",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "0cfc3f8408f5bb21d4e9377bd781898c6a64a8a855da2975bdd069b604d895fb",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/geometry.ts",
+          "recordedSha256": "9569a6a61996502c5b60b8793149d472cc8b6f3c0cc1c85f922d48b1b97d2a40",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "9569a6a61996502c5b60b8793149d472cc8b6f3c0cc1c85f922d48b1b97d2a40",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/grass.ts",
+          "recordedSha256": "4e3589defa44b815521bcd340850b833dcf019fbf857a7bb5bb20edfddb3e9d5",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "4e3589defa44b815521bcd340850b833dcf019fbf857a7bb5bb20edfddb3e9d5",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/index.ts",
+          "recordedSha256": "9f1ecceb2ece683146cc679bbf2dd7a449e34fd6bf311a84ab11c08ade143a60",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "9f1ecceb2ece683146cc679bbf2dd7a449e34fd6bf311a84ab11c08ade143a60",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/licensed-tree.ts",
+          "recordedSha256": "1aaabdd61dbf4295edb0eebff435de600e4b441e22717bafac850c7dd7edd6df",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "1aaabdd61dbf4295edb0eebff435de600e4b441e22717bafac850c7dd7edd6df",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/material.ts",
+          "recordedSha256": "071fecadd2858b5e1bb8222f4378c4bab2d028f604a4407a2006224985a93e9e",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "071fecadd2858b5e1bb8222f4378c4bab2d028f604a4407a2006224985a93e9e",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/species.ts",
+          "recordedSha256": "8208b9a0d9e5c1731b39b8472cc81f5295db6c27a0e9b80dec642d75ff7127a7",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "8208b9a0d9e5c1731b39b8472cc81f5295db6c27a0e9b80dec642d75ff7127a7",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/textures.ts",
+          "recordedSha256": "18378a6d47baea894f085ceb088f93cbcd664bd4d160886e3c5776b6c01e4fd4",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "18378a6d47baea894f085ceb088f93cbcd664bd4d160886e3c5776b6c01e4fd4",
+          "matches": true
+        },
+        {
+          "path": "src/water/README.md",
+          "recordedSha256": "9d0c961d7205bbbe834a72dd52ba1bf365cd1cdc0c5e453b91e932297ce72fc0",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "9d0c961d7205bbbe834a72dd52ba1bf365cd1cdc0c5e453b91e932297ce72fc0",
+          "matches": true
+        },
+        {
+          "path": "src/water/boat.ts",
+          "recordedSha256": "e92884c8583447ef85b3d60cbe0611d33588ff28a20862537eb49db22d7490c9",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "e92884c8583447ef85b3d60cbe0611d33588ff28a20862537eb49db22d7490c9",
+          "matches": true
+        },
+        {
+          "path": "src/water/index.ts",
+          "recordedSha256": "ca971778f9d40eaa50b255e49cb455be638916b616df6a38d44fedb39f124cd1",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "ca971778f9d40eaa50b255e49cb455be638916b616df6a38d44fedb39f124cd1",
+          "matches": true
+        },
+        {
+          "path": "src/water/material.ts",
+          "recordedSha256": "8d70fbfd60e3b0af6a4443b35286557a378acbc02d7184cd330fb0e68bb90605",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "8d70fbfd60e3b0af6a4443b35286557a378acbc02d7184cd330fb0e68bb90605",
+          "matches": true
+        },
+        {
+          "path": "src/water/waves.ts",
+          "recordedSha256": "19a3c35d65bbc46b66d7f9811906d1ab120db453f34ce005aa0b726ae447cfa9",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "19a3c35d65bbc46b66d7f9811906d1ab120db453f34ce005aa0b726ae447cfa9",
+          "matches": true
+        },
+        {
+          "path": "src/world/geometry.ts",
+          "recordedSha256": "7fb8414a408bd2106c39f99ac80910dde3f3d29d888c7b493c83ff157bf15bad",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "7fb8414a408bd2106c39f99ac80910dde3f3d29d888c7b493c83ff157bf15bad",
+          "matches": true
+        },
+        {
+          "path": "src/world/gltf-validation.ts",
+          "recordedSha256": "79ff9ac9e924d0b5171d8917c35eb79579cc0a99e18c5eaf075332a0053810c4",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "79ff9ac9e924d0b5171d8917c35eb79579cc0a99e18c5eaf075332a0053810c4",
+          "matches": true
+        },
+        {
+          "path": "src/world/layout.ts",
+          "recordedSha256": "11da124ee4657bd862fe02b436c958b199ba6bf44137d3dd76d66172f3b2cf1a",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "11da124ee4657bd862fe02b436c958b199ba6bf44137d3dd76d66172f3b2cf1a",
+          "matches": true
+        },
+        {
+          "path": "src/world/pavement.ts",
+          "recordedSha256": "70300c9419c3a5d3a08ba1e812d29e3d74f5764e91b4ed90df846d52c95cfb91",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "70300c9419c3a5d3a08ba1e812d29e3d74f5764e91b4ed90df846d52c95cfb91",
+          "matches": true
+        },
+        {
+          "path": "src/world/settlement.ts",
+          "recordedSha256": "ad55f143f14a02b259a3316c16865ce68cb1a3582fa18bcf5856b9e2b179805f",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "ad55f143f14a02b259a3316c16865ce68cb1a3582fa18bcf5856b9e2b179805f",
+          "matches": true
+        },
+        {
+          "path": "src/world/surfaces.ts",
+          "recordedSha256": "9c802907be0af62d5ac5dae01599fa849853e8ae66e6d4ea2f562d1a038e86bc",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "9c802907be0af62d5ac5dae01599fa849853e8ae66e6d4ea2f562d1a038e86bc",
+          "matches": true
+        },
+        {
+          "path": "src/world/terrain.ts",
+          "recordedSha256": "245e9bff114ceecf26ce00097a7efdb2655c5d737e686577d4ca315143b04932",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "245e9bff114ceecf26ce00097a7efdb2655c5d737e686577d4ca315143b04932",
+          "matches": true
+        },
+        {
+          "path": "src/world/traffic-route.ts",
+          "recordedSha256": "13b32b80b13e04ba7f3ec6bbc6dde341dbbdf1202eb16ba327cdac5c26796052",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "13b32b80b13e04ba7f3ec6bbc6dde341dbbdf1202eb16ba327cdac5c26796052",
+          "matches": true
+        },
+        {
+          "path": "src/world/vehicle-asset.ts",
+          "recordedSha256": "3be9f358563eabb687464668c08eb4021721d0875e4c280c8b665ae8b5a7df12",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "3be9f358563eabb687464668c08eb4021721d0875e4c280c8b665ae8b5a7df12",
+          "matches": true
+        },
+        {
+          "path": "src/world/vehicles.ts",
+          "recordedSha256": "945eff8ff9435830c511945bd8450aed1154a958b8b07f5c83128028603a3630",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "945eff8ff9435830c511945bd8450aed1154a958b8b07f5c83128028603a3630",
+          "matches": true
+        }
+      ],
+      "endHashesRecorded": true,
+      "hashChangesObserved": [],
+      "recordedChangedSourcePaths": [],
+      "commitUnchangedDuringCapture": true,
+      "sourceStableAccordingToRecordedHashAudit": true,
+      "auditPassed": true,
+      "auditScope": "All tracked src/ and bench/ files plus configuration/asset registers",
+      "currentCheckoutStatusAtReportTime": [
+        "?? node_modules"
+      ],
+      "currentNodeModulesIsSymlink": true,
+      "currentDirtyStateExplainedOnlyByNodeModulesSymlink": true,
+      "dirtyFlagExplanation": "At report time the captured checkout has exactly one dirty-status entry: an untracked node_modules symlink. The captured commit ignores node_modules/ as a directory; that pattern does not ignore this symlink. This reproduces the reported dirty flag, while the separately listed captured source hashes match Git. The capture did not save its full historical status listing, so its original dirty/clean flags remain unchanged."
+    },
+    "fixed": {
+      "capturedCommit": "b36905438cd452fb3c948ba656745ec8feae5bc9",
+      "capturedTree": "9de23d63c250d81453bc1b24c5267fad22a08f6b",
+      "repositoryAtAudit": "/workspace/scratch/df19994fd168/biota-motion-capture",
+      "recordedSourceDirty": false,
+      "recordedSourceDirtyAtEnd": false,
+      "recordedCleanSourceCommitEvidence": true,
+      "trackedSourceMatchesCapturedCommit": true,
+      "recordedSourceFileCount": 52,
+      "requiredSourceHashesMissing": [],
+      "files": [
+        {
+          "path": "assets/materials.json",
+          "recordedSha256": "388929bf26b3e66a6cee4bc0b54d1773e388a8ad2b5d4a21ac5309aebaf51331",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "388929bf26b3e66a6cee4bc0b54d1773e388a8ad2b5d4a21ac5309aebaf51331",
+          "matches": true
+        },
+        {
+          "path": "bench/custom-motion-audit.ts",
+          "recordedSha256": "e7e56549ddedcb81335053b206e7fb8c7039e7be7dba02d412ed9a345fb4f409",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "e7e56549ddedcb81335053b206e7fb8c7039e7be7dba02d412ed9a345fb4f409",
+          "matches": true
+        },
+        {
+          "path": "bench/frame-selection.ts",
+          "recordedSha256": "aa967b0fc19b4dedcbf647aa16156c48646377c895adaf5bb6f6a03c0ebcd6f3",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "aa967b0fc19b4dedcbf647aa16156c48646377c895adaf5bb6f6a03c0ebcd6f3",
+          "matches": true
+        },
+        {
+          "path": "bench/offscreen.ts",
+          "recordedSha256": "cc059932bb7fb330c659edf8e89df289fc9cf38d4060cc7ad8804bb137a34f8d",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "cc059932bb7fb330c659edf8e89df289fc9cf38d4060cc7ad8804bb137a34f8d",
+          "matches": true
+        },
+        {
+          "path": "bench/presets.json",
+          "recordedSha256": "39f2bdfcdd36e49050c2b770f10bdb6b4a8aac31e7195a6fc1ff2d628aa8aba1",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "39f2bdfcdd36e49050c2b770f10bdb6b4a8aac31e7195a6fc1ff2d628aa8aba1",
+          "matches": true
+        },
+        {
+          "path": "bench/run.ts",
+          "recordedSha256": "e5ca56b85849561810a0c6ab5a6fc1fc8ddb16899e040ac71f77bedc74cacaf6",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "e5ca56b85849561810a0c6ab5a6fc1fc8ddb16899e040ac71f77bedc74cacaf6",
+          "matches": true
+        },
+        {
+          "path": "bench/vegetation-motion.ts",
+          "recordedSha256": "b734d597061d38ea2b59c8aa1c320392e5dde17ddee6050b90c31a82573f5bb3",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "b734d597061d38ea2b59c8aa1c320392e5dde17ddee6050b90c31a82573f5bb3",
+          "matches": true
+        },
+        {
+          "path": "package-lock.json",
+          "recordedSha256": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405",
+          "matches": true
+        },
+        {
+          "path": "package.json",
+          "recordedSha256": "fda1c1fb1c7b0c0785d88ccf297e843bd16bf27abfb0898ef883f237a616ef9a",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "fda1c1fb1c7b0c0785d88ccf297e843bd16bf27abfb0898ef883f237a616ef9a",
+          "matches": true
+        },
+        {
+          "path": "public/assets/vegetation/island_tree_02/asset-manifest.json",
+          "recordedSha256": "1ebecfa3333df095a0b56b11799d79cdf92c13856f88b67deef7f8b1c3e1d9f3",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "1ebecfa3333df095a0b56b11799d79cdf92c13856f88b67deef7f8b1c3e1d9f3",
+          "matches": true
+        },
+        {
+          "path": "public/assets/vehicles/carconcept/asset-manifest.json",
+          "recordedSha256": "8915cf08a9c250e735cefeebd06d6a951301283be6fb0479ba9341d38575a109",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "8915cf08a9c250e735cefeebd06d6a951301283be6fb0479ba9341d38575a109",
+          "matches": true
+        },
+        {
+          "path": "src/atmosphere/environment.ts",
+          "recordedSha256": "b61463720878f5525e3bf3cdbc134f49b9cea28f15fcf3e7d62d103eb9155c45",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "b61463720878f5525e3bf3cdbc134f49b9cea28f15fcf3e7d62d103eb9155c45",
+          "matches": true
+        },
+        {
+          "path": "src/core/ambience.ts",
+          "recordedSha256": "477f2c06723b6c9e304612125a143862bb02971edd837f6fd5dddf3cd7b8655c",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "477f2c06723b6c9e304612125a143862bb02971edd837f6fd5dddf3cd7b8655c",
+          "matches": true
+        },
+        {
+          "path": "src/core/camera-rigs.ts",
+          "recordedSha256": "3d48e0aa280dccb0403b7575d05a0da5fe9fb294bc36410caea52f14e9577d79",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "3d48e0aa280dccb0403b7575d05a0da5fe9fb294bc36410caea52f14e9577d79",
+          "matches": true
+        },
+        {
+          "path": "src/core/random.ts",
+          "recordedSha256": "c60c66b163a9cff5427301b9ee7c804abb4772722ae46bd1be062c47cd57f679",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "c60c66b163a9cff5427301b9ee7c804abb4772722ae46bd1be062c47cd57f679",
+          "matches": true
+        },
+        {
+          "path": "src/core/types.ts",
+          "recordedSha256": "3e8abff413c4ec48b88fbbe68a839ab2be8a0bec0bcaef7e42e36c6cff411b2c",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "3e8abff413c4ec48b88fbbe68a839ab2be8a0bec0bcaef7e42e36c6cff411b2c",
+          "matches": true
+        },
+        {
+          "path": "src/main.ts",
+          "recordedSha256": "f279919666b8ec5e74f27f83ce2aec711c02870959e06b199147e350b17d0cee",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "f279919666b8ec5e74f27f83ce2aec711c02870959e06b199147e350b17d0cee",
+          "matches": true
+        },
+        {
+          "path": "src/materials/textures.ts",
+          "recordedSha256": "73804d5909fcf8901f6592fcbdebd1c8101533b4d88f80377d42a08d64da9335",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "73804d5909fcf8901f6592fcbdebd1c8101533b4d88f80377d42a08d64da9335",
+          "matches": true
+        },
+        {
+          "path": "src/renderer/instance-motion.ts",
+          "recordedSha256": "fb27b240f5aa453f1ed32a19b4855e4d9a45e2a0c355bbdc56e6f1c6bef9bec0",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "fb27b240f5aa453f1ed32a19b4855e4d9a45e2a0c355bbdc56e6f1c6bef9bec0",
+          "matches": true
+        },
+        {
+          "path": "src/renderer/pipeline.ts",
+          "recordedSha256": "d486c65a356b9aab3bb84cb56bff9ae012efcc3354982728eba230d45e781fc7",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "d486c65a356b9aab3bb84cb56bff9ae012efcc3354982728eba230d45e781fc7",
+          "matches": true
+        },
+        {
+          "path": "src/renderer/renderer.ts",
+          "recordedSha256": "8dafaaf0be4f3e4f1fe933cca0b4541bc09503f17047a5a64ef39409bd1c6008",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "8dafaaf0be4f3e4f1fe933cca0b4541bc09503f17047a5a64ef39409bd1c6008",
+          "matches": true
+        },
+        {
+          "path": "src/renderer/shadow-camera.ts",
+          "recordedSha256": "2e1437d2b6acb6ee4d33313525fc752116adffe57c9fabc73e548a51286dac06",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "2e1437d2b6acb6ee4d33313525fc752116adffe57c9fabc73e548a51286dac06",
+          "matches": true
+        },
+        {
+          "path": "src/style.css",
+          "recordedSha256": "76414213d6550598a34a71918027d8321f8f49a14dcbbaa26e7d4e6cb26c184b",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "76414213d6550598a34a71918027d8321f8f49a14dcbbaa26e7d4e6cb26c184b",
+          "matches": true
+        },
+        {
+          "path": "src/tools/contracts.ts",
+          "recordedSha256": "8ca3270d4723fb9892f878fc376c311c2ccad8c2e4a3112dc58f93f12093cd47",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "8ca3270d4723fb9892f878fc376c311c2ccad8c2e4a3112dc58f93f12093cd47",
+          "matches": true
+        },
+        {
+          "path": "src/tools/presets.ts",
+          "recordedSha256": "204b6145253159ddd6e4d74a1e2328b3a75715f8765f4d698713d599ebbc93b8",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "204b6145253159ddd6e4d74a1e2328b3a75715f8765f4d698713d599ebbc93b8",
+          "matches": true
+        },
+        {
+          "path": "src/tools/telemetry.ts",
+          "recordedSha256": "3379b3bdefea64ce28bc11173c12cdbe93fbd1f4d5a8dee0a9f0af7fb9735c0d",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "3379b3bdefea64ce28bc11173c12cdbe93fbd1f4d5a8dee0a9f0af7fb9735c0d",
+          "matches": true
+        },
+        {
+          "path": "src/tools/validation.ts",
+          "recordedSha256": "39c7b3aba7f6289545a8c7ddcc4a6474c7a9ab263869a1e60f847075c18b9550",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "39c7b3aba7f6289545a8c7ddcc4a6474c7a9ab263869a1e60f847075c18b9550",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/README.md",
+          "recordedSha256": "ba1953e0f969f98e915ad3abf6b4599661feacce136fd851a0529305baddbfd9",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "ba1953e0f969f98e915ad3abf6b4599661feacce136fd851a0529305baddbfd9",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/alpha-mips.ts",
+          "recordedSha256": "97d6a75702969c851643aae7b6834b3e925ae2cb9e5250688daf04d065d7c9e8",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "97d6a75702969c851643aae7b6834b3e925ae2cb9e5250688daf04d065d7c9e8",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/detailed-trees.ts",
+          "recordedSha256": "0cfc3f8408f5bb21d4e9377bd781898c6a64a8a855da2975bdd069b604d895fb",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "0cfc3f8408f5bb21d4e9377bd781898c6a64a8a855da2975bdd069b604d895fb",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/geometry.ts",
+          "recordedSha256": "9569a6a61996502c5b60b8793149d472cc8b6f3c0cc1c85f922d48b1b97d2a40",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "9569a6a61996502c5b60b8793149d472cc8b6f3c0cc1c85f922d48b1b97d2a40",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/grass.ts",
+          "recordedSha256": "4e3589defa44b815521bcd340850b833dcf019fbf857a7bb5bb20edfddb3e9d5",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "4e3589defa44b815521bcd340850b833dcf019fbf857a7bb5bb20edfddb3e9d5",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/index.ts",
+          "recordedSha256": "407951bbb27df6713406350b92d744383e4460b9a086c1551e717dccfe682bc7",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "407951bbb27df6713406350b92d744383e4460b9a086c1551e717dccfe682bc7",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/licensed-tree.ts",
+          "recordedSha256": "1aaabdd61dbf4295edb0eebff435de600e4b441e22717bafac850c7dd7edd6df",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "1aaabdd61dbf4295edb0eebff435de600e4b441e22717bafac850c7dd7edd6df",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/material.ts",
+          "recordedSha256": "071fecadd2858b5e1bb8222f4378c4bab2d028f604a4407a2006224985a93e9e",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "071fecadd2858b5e1bb8222f4378c4bab2d028f604a4407a2006224985a93e9e",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/species.ts",
+          "recordedSha256": "8208b9a0d9e5c1731b39b8472cc81f5295db6c27a0e9b80dec642d75ff7127a7",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "8208b9a0d9e5c1731b39b8472cc81f5295db6c27a0e9b80dec642d75ff7127a7",
+          "matches": true
+        },
+        {
+          "path": "src/vegetation/textures.ts",
+          "recordedSha256": "18378a6d47baea894f085ceb088f93cbcd664bd4d160886e3c5776b6c01e4fd4",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "18378a6d47baea894f085ceb088f93cbcd664bd4d160886e3c5776b6c01e4fd4",
+          "matches": true
+        },
+        {
+          "path": "src/water/README.md",
+          "recordedSha256": "6468e2ceeefeb5ce51dfaf87dca81d1b5859e5c8de6c1836ee0849da08dfcad0",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "6468e2ceeefeb5ce51dfaf87dca81d1b5859e5c8de6c1836ee0849da08dfcad0",
+          "matches": true
+        },
+        {
+          "path": "src/water/boat.ts",
+          "recordedSha256": "e92884c8583447ef85b3d60cbe0611d33588ff28a20862537eb49db22d7490c9",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "e92884c8583447ef85b3d60cbe0611d33588ff28a20862537eb49db22d7490c9",
+          "matches": true
+        },
+        {
+          "path": "src/water/index.ts",
+          "recordedSha256": "ca971778f9d40eaa50b255e49cb455be638916b616df6a38d44fedb39f124cd1",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "ca971778f9d40eaa50b255e49cb455be638916b616df6a38d44fedb39f124cd1",
+          "matches": true
+        },
+        {
+          "path": "src/water/material.ts",
+          "recordedSha256": "8d70fbfd60e3b0af6a4443b35286557a378acbc02d7184cd330fb0e68bb90605",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "8d70fbfd60e3b0af6a4443b35286557a378acbc02d7184cd330fb0e68bb90605",
+          "matches": true
+        },
+        {
+          "path": "src/water/waves.ts",
+          "recordedSha256": "19a3c35d65bbc46b66d7f9811906d1ab120db453f34ce005aa0b726ae447cfa9",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "19a3c35d65bbc46b66d7f9811906d1ab120db453f34ce005aa0b726ae447cfa9",
+          "matches": true
+        },
+        {
+          "path": "src/world/geometry.ts",
+          "recordedSha256": "7fb8414a408bd2106c39f99ac80910dde3f3d29d888c7b493c83ff157bf15bad",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "7fb8414a408bd2106c39f99ac80910dde3f3d29d888c7b493c83ff157bf15bad",
+          "matches": true
+        },
+        {
+          "path": "src/world/gltf-validation.ts",
+          "recordedSha256": "79ff9ac9e924d0b5171d8917c35eb79579cc0a99e18c5eaf075332a0053810c4",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "79ff9ac9e924d0b5171d8917c35eb79579cc0a99e18c5eaf075332a0053810c4",
+          "matches": true
+        },
+        {
+          "path": "src/world/layout.ts",
+          "recordedSha256": "11da124ee4657bd862fe02b436c958b199ba6bf44137d3dd76d66172f3b2cf1a",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "11da124ee4657bd862fe02b436c958b199ba6bf44137d3dd76d66172f3b2cf1a",
+          "matches": true
+        },
+        {
+          "path": "src/world/pavement.ts",
+          "recordedSha256": "70300c9419c3a5d3a08ba1e812d29e3d74f5764e91b4ed90df846d52c95cfb91",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "70300c9419c3a5d3a08ba1e812d29e3d74f5764e91b4ed90df846d52c95cfb91",
+          "matches": true
+        },
+        {
+          "path": "src/world/settlement.ts",
+          "recordedSha256": "ad55f143f14a02b259a3316c16865ce68cb1a3582fa18bcf5856b9e2b179805f",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "ad55f143f14a02b259a3316c16865ce68cb1a3582fa18bcf5856b9e2b179805f",
+          "matches": true
+        },
+        {
+          "path": "src/world/surfaces.ts",
+          "recordedSha256": "9c802907be0af62d5ac5dae01599fa849853e8ae66e6d4ea2f562d1a038e86bc",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "9c802907be0af62d5ac5dae01599fa849853e8ae66e6d4ea2f562d1a038e86bc",
+          "matches": true
+        },
+        {
+          "path": "src/world/terrain.ts",
+          "recordedSha256": "e9806d4a96025bfb009dc5e4c5bc020fb8cbc494322279a1e894206d301a0fca",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "e9806d4a96025bfb009dc5e4c5bc020fb8cbc494322279a1e894206d301a0fca",
+          "matches": true
+        },
+        {
+          "path": "src/world/traffic-route.ts",
+          "recordedSha256": "13b32b80b13e04ba7f3ec6bbc6dde341dbbdf1202eb16ba327cdac5c26796052",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "13b32b80b13e04ba7f3ec6bbc6dde341dbbdf1202eb16ba327cdac5c26796052",
+          "matches": true
+        },
+        {
+          "path": "src/world/vehicle-asset.ts",
+          "recordedSha256": "3be9f358563eabb687464668c08eb4021721d0875e4c280c8b665ae8b5a7df12",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "3be9f358563eabb687464668c08eb4021721d0875e4c280c8b665ae8b5a7df12",
+          "matches": true
+        },
+        {
+          "path": "src/world/vehicles.ts",
+          "recordedSha256": "945eff8ff9435830c511945bd8450aed1154a958b8b07f5c83128028603a3630",
+          "trackedAtCapturedCommit": true,
+          "commitSha256": "945eff8ff9435830c511945bd8450aed1154a958b8b07f5c83128028603a3630",
+          "matches": true
+        }
+      ],
+      "endHashesRecorded": true,
+      "hashChangesObserved": [],
+      "recordedChangedSourcePaths": [],
+      "commitUnchangedDuringCapture": true,
+      "sourceStableAccordingToRecordedHashAudit": true,
+      "auditPassed": true,
+      "auditScope": "All tracked src/ and bench/ files plus configuration/asset registers",
+      "currentCheckoutStatusAtReportTime": [],
+      "currentNodeModulesIsSymlink": true,
+      "currentDirtyStateExplainedOnlyByNodeModulesSymlink": false,
+      "dirtyFlagExplanation": null
+    }
+  },
+  "imageDefinitions": {
+    "before65": {
+      "file": "before-frame65.png",
+      "sourceFrame": {
+        "index": 64,
+        "frameNumber": 65,
+        "renderedFramesIncludingWarmup": 65,
+        "time": 42,
+        "cameraPosition": [
+          -35.021367118664315,
+          5.0265,
+          13.460830745839912
+        ],
+        "cameraQuaternion": [
+          -0.05834323553217551,
+          0.022929340059663402,
+          0.0013404093818990958,
+          0.9980323218888026
+        ],
+        "image": "frame-0064.png"
+      }
+    },
+    "fixed16": {
+      "file": "after-frame16.png",
+      "sourceFrame": {
+        "index": 15,
+        "frameNumber": 16,
+        "renderedFramesIncludingWarmup": 16,
+        "time": 42,
+        "cameraPosition": [
+          -35.021367118664315,
+          5.0265,
+          13.460830745839912
+        ],
+        "cameraQuaternion": [
+          -0.05834323553217551,
+          0.022929340059663402,
+          0.0013404093818990958,
+          0.9980323218888026
+        ],
+        "image": "frame-0015.png"
+      }
+    },
+    "fixed63": {
+      "file": "after-frame63.png",
+      "sourceFrame": {
+        "index": 62,
+        "frameNumber": 63,
+        "renderedFramesIncludingWarmup": 63,
+        "time": 42,
+        "cameraPosition": [
+          -35.021367118664315,
+          5.0265,
+          13.460830745839912
+        ],
+        "cameraQuaternion": [
+          -0.05834323553217551,
+          0.022929340059663402,
+          0.0013404093818990958,
+          0.9980323218888026
+        ],
+        "image": "frame-0062.png"
+      }
+    },
+    "fixed64": {
+      "file": "after-frame64.png",
+      "sourceFrame": {
+        "index": 63,
+        "frameNumber": 64,
+        "renderedFramesIncludingWarmup": 64,
+        "time": 42,
+        "cameraPosition": [
+          -35.021367118664315,
+          5.0265,
+          13.460830745839912
+        ],
+        "cameraQuaternion": [
+          -0.05834323553217551,
+          0.022929340059663402,
+          0.0013404093818990958,
+          0.9980323218888026
+        ],
+        "image": "frame-0063.png"
+      }
+    },
+    "fixed65": {
+      "file": "after-frame65.png",
+      "sourceFrame": {
+        "index": 64,
+        "frameNumber": 65,
+        "renderedFramesIncludingWarmup": 65,
+        "time": 42,
+        "cameraPosition": [
+          -35.021367118664315,
+          5.0265,
+          13.460830745839912
+        ],
+        "cameraQuaternion": [
+          -0.05834323553217551,
+          0.022929340059663402,
+          0.0013404093818990958,
+          0.9980323218888026
+        ],
+        "image": "frame-0064.png"
+      }
+    }
+  },
+  "metricUnits": "Absolute encoded PNG RGB code-value differences, 0..255; alpha ignored",
+  "metricDefinitions": {
+    "meanAbsoluteDifference": "Mean absolute difference over every RGB channel in the region",
+    "p95AbsoluteDifference": "Nearest-rank 95th percentile of absolute individual RGB-channel differences",
+    "maxAbsoluteDifference": "Maximum absolute individual RGB-channel difference",
+    "changedPixelFraction": "Fraction of pixels where any RGB channel differs by more than changedPixelThreshold",
+    "boundsPx": "[left, top, right, bottom], integer pixel bounds; right and bottom excluded; no masks or rescaling",
+    "interpretation": "These are image differences, not quality scores. Smaller differences do not prove better imagery or convergence."
+  },
+  "comparisons": [
+    {
+      "label": "Before65 / corrected65",
+      "purpose": "Equal-frame comparison of the instance motion correction; shared CSM fix",
+      "firstImage": "before-frame65.png",
+      "secondImage": "after-frame65.png",
+      "settingsMatched": true,
+      "regions": [
+        {
+          "name": "Full frame",
+          "boundsPx": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "pixelCount": 2073600,
+          "meanAbsoluteDifference": 2.2317997685185187,
+          "p95AbsoluteDifference": 12,
+          "maxAbsoluteDifference": 169,
+          "changedPixelCount": 230215,
+          "changedPixelFraction": 0.11102189429012346,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Right palm crowns",
+          "boundsPx": [
+            1560,
+            160,
+            1845,
+            410
+          ],
+          "pixelCount": 71250,
+          "meanAbsoluteDifference": 12.999494736842106,
+          "p95AbsoluteDifference": 80,
+          "maxAbsoluteDifference": 143,
+          "changedPixelCount": 29949,
+          "changedPixelFraction": 0.4203368421052632,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Middle palm crown",
+          "boundsPx": [
+            1250,
+            210,
+            1445,
+            410
+          ],
+          "pixelCount": 39000,
+          "meanAbsoluteDifference": 14.952435897435898,
+          "p95AbsoluteDifference": 83,
+          "maxAbsoluteDifference": 147,
+          "changedPixelCount": 18110,
+          "changedPixelFraction": 0.4643589743589744,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Left canopy",
+          "boundsPx": [
+            10,
+            250,
+            315,
+            435
+          ],
+          "pixelCount": 56425,
+          "meanAbsoluteDifference": 10.17695465957761,
+          "p95AbsoluteDifference": 55,
+          "maxAbsoluteDifference": 169,
+          "changedPixelCount": 34638,
+          "changedPixelFraction": 0.6138768276473194,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Road and vehicle",
+          "boundsPx": [
+            700,
+            430,
+            1500,
+            1040
+          ],
+          "pixelCount": 488000,
+          "meanAbsoluteDifference": 0.7828237704918033,
+          "p95AbsoluteDifference": 4,
+          "maxAbsoluteDifference": 88,
+          "changedPixelCount": 33185,
+          "changedPixelFraction": 0.06800204918032787,
+          "changedPixelThreshold": 0
+        }
+      ]
+    },
+    {
+      "label": "Corrected16 / corrected65",
+      "purpose": "Effect of additional temporal settling in the corrected renderer",
+      "firstImage": "after-frame16.png",
+      "secondImage": "after-frame65.png",
+      "settingsMatched": true,
+      "regions": [
+        {
+          "name": "Full frame",
+          "boundsPx": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "pixelCount": 2073600,
+          "meanAbsoluteDifference": 2.39001350308642,
+          "p95AbsoluteDifference": 9,
+          "maxAbsoluteDifference": 188,
+          "changedPixelCount": 1411724,
+          "changedPixelFraction": 0.6808082561728395,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Right palm crowns",
+          "boundsPx": [
+            1560,
+            160,
+            1845,
+            410
+          ],
+          "pixelCount": 71250,
+          "meanAbsoluteDifference": 6.869726315789474,
+          "p95AbsoluteDifference": 38,
+          "maxAbsoluteDifference": 140,
+          "changedPixelCount": 34567,
+          "changedPixelFraction": 0.48515087719298244,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Middle palm crown",
+          "boundsPx": [
+            1250,
+            210,
+            1445,
+            410
+          ],
+          "pixelCount": 39000,
+          "meanAbsoluteDifference": 8.221649572649573,
+          "p95AbsoluteDifference": 43,
+          "maxAbsoluteDifference": 141,
+          "changedPixelCount": 21145,
+          "changedPixelFraction": 0.5421794871794872,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Left canopy",
+          "boundsPx": [
+            10,
+            250,
+            315,
+            435
+          ],
+          "pixelCount": 56425,
+          "meanAbsoluteDifference": 5.206072958204106,
+          "p95AbsoluteDifference": 25,
+          "maxAbsoluteDifference": 184,
+          "changedPixelCount": 43559,
+          "changedPixelFraction": 0.7719805050952592,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Road and vehicle",
+          "boundsPx": [
+            700,
+            430,
+            1500,
+            1040
+          ],
+          "pixelCount": 488000,
+          "meanAbsoluteDifference": 2.1872950819672132,
+          "p95AbsoluteDifference": 7,
+          "maxAbsoluteDifference": 103,
+          "changedPixelCount": 436696,
+          "changedPixelFraction": 0.8948688524590164,
+          "changedPixelThreshold": 0
+        }
+      ]
+    },
+    {
+      "label": "Corrected63 / corrected64",
+      "purpose": "Late fixed-time residual; jitter, GI sampling and history can all change pixels",
+      "firstImage": "after-frame63.png",
+      "secondImage": "after-frame64.png",
+      "settingsMatched": true,
+      "regions": [
+        {
+          "name": "Full frame",
+          "boundsPx": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "pixelCount": 2073600,
+          "meanAbsoluteDifference": 0.3703559027777778,
+          "p95AbsoluteDifference": 1,
+          "maxAbsoluteDifference": 164,
+          "changedPixelCount": 643149,
+          "changedPixelFraction": 0.31016059027777776,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Right palm crowns",
+          "boundsPx": [
+            1560,
+            160,
+            1845,
+            410
+          ],
+          "pixelCount": 71250,
+          "meanAbsoluteDifference": 1.3779555555555556,
+          "p95AbsoluteDifference": 8,
+          "maxAbsoluteDifference": 120,
+          "changedPixelCount": 22369,
+          "changedPixelFraction": 0.3139508771929825,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Middle palm crown",
+          "boundsPx": [
+            1250,
+            210,
+            1445,
+            410
+          ],
+          "pixelCount": 39000,
+          "meanAbsoluteDifference": 2.0773076923076923,
+          "p95AbsoluteDifference": 13,
+          "maxAbsoluteDifference": 128,
+          "changedPixelCount": 14539,
+          "changedPixelFraction": 0.3727948717948718,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Left canopy",
+          "boundsPx": [
+            10,
+            250,
+            315,
+            435
+          ],
+          "pixelCount": 56425,
+          "meanAbsoluteDifference": 0.8582720425343376,
+          "p95AbsoluteDifference": 3,
+          "maxAbsoluteDifference": 156,
+          "changedPixelCount": 23213,
+          "changedPixelFraction": 0.411395657953035,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Road and vehicle",
+          "boundsPx": [
+            700,
+            430,
+            1500,
+            1040
+          ],
+          "pixelCount": 488000,
+          "meanAbsoluteDifference": 0.26985860655737703,
+          "p95AbsoluteDifference": 1,
+          "maxAbsoluteDifference": 71,
+          "changedPixelCount": 186230,
+          "changedPixelFraction": 0.3816188524590164,
+          "changedPixelThreshold": 0
+        }
+      ]
+    },
+    {
+      "label": "Corrected64 / corrected65",
+      "purpose": "Late fixed-time residual; not a motion-sequence acceptance test",
+      "firstImage": "after-frame64.png",
+      "secondImage": "after-frame65.png",
+      "settingsMatched": true,
+      "regions": [
+        {
+          "name": "Full frame",
+          "boundsPx": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "pixelCount": 2073600,
+          "meanAbsoluteDifference": 0.32837303883744856,
+          "p95AbsoluteDifference": 1,
+          "maxAbsoluteDifference": 173,
+          "changedPixelCount": 596462,
+          "changedPixelFraction": 0.2876456404320988,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Right palm crowns",
+          "boundsPx": [
+            1560,
+            160,
+            1845,
+            410
+          ],
+          "pixelCount": 71250,
+          "meanAbsoluteDifference": 1.2045707602339182,
+          "p95AbsoluteDifference": 6,
+          "maxAbsoluteDifference": 105,
+          "changedPixelCount": 21646,
+          "changedPixelFraction": 0.3038035087719298,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Middle palm crown",
+          "boundsPx": [
+            1250,
+            210,
+            1445,
+            410
+          ],
+          "pixelCount": 39000,
+          "meanAbsoluteDifference": 1.9738290598290598,
+          "p95AbsoluteDifference": 12,
+          "maxAbsoluteDifference": 111,
+          "changedPixelCount": 14158,
+          "changedPixelFraction": 0.363025641025641,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Left canopy",
+          "boundsPx": [
+            10,
+            250,
+            315,
+            435
+          ],
+          "pixelCount": 56425,
+          "meanAbsoluteDifference": 0.6937704918032787,
+          "p95AbsoluteDifference": 3,
+          "maxAbsoluteDifference": 173,
+          "changedPixelCount": 21940,
+          "changedPixelFraction": 0.38883473637571997,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Road and vehicle",
+          "boundsPx": [
+            700,
+            430,
+            1500,
+            1040
+          ],
+          "pixelCount": 488000,
+          "meanAbsoluteDifference": 0.23931830601092896,
+          "p95AbsoluteDifference": 1,
+          "maxAbsoluteDifference": 53,
+          "changedPixelCount": 172933,
+          "changedPixelFraction": 0.35437090163934426,
+          "changedPixelThreshold": 0
+        }
+      ]
+    },
+    {
+      "label": "Corrected63 / corrected65",
+      "purpose": "Late fixed-time residual over two rendered frames",
+      "firstImage": "after-frame63.png",
+      "secondImage": "after-frame65.png",
+      "settingsMatched": true,
+      "regions": [
+        {
+          "name": "Full frame",
+          "boundsPx": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "pixelCount": 2073600,
+          "meanAbsoluteDifference": 0.5349393968621399,
+          "p95AbsoluteDifference": 2,
+          "maxAbsoluteDifference": 176,
+          "changedPixelCount": 828893,
+          "changedPixelFraction": 0.3997362075617284,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Right palm crowns",
+          "boundsPx": [
+            1560,
+            160,
+            1845,
+            410
+          ],
+          "pixelCount": 71250,
+          "meanAbsoluteDifference": 1.8810900584795323,
+          "p95AbsoluteDifference": 11,
+          "maxAbsoluteDifference": 110,
+          "changedPixelCount": 24292,
+          "changedPixelFraction": 0.340940350877193,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Middle palm crown",
+          "boundsPx": [
+            1250,
+            210,
+            1445,
+            410
+          ],
+          "pixelCount": 39000,
+          "meanAbsoluteDifference": 2.768846153846154,
+          "p95AbsoluteDifference": 14,
+          "maxAbsoluteDifference": 115,
+          "changedPixelCount": 15500,
+          "changedPixelFraction": 0.3974358974358974,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Left canopy",
+          "boundsPx": [
+            10,
+            250,
+            315,
+            435
+          ],
+          "pixelCount": 56425,
+          "meanAbsoluteDifference": 1.1585880962930144,
+          "p95AbsoluteDifference": 5,
+          "maxAbsoluteDifference": 176,
+          "changedPixelCount": 28350,
+          "changedPixelFraction": 0.5024368630926008,
+          "changedPixelThreshold": 0
+        },
+        {
+          "name": "Road and vehicle",
+          "boundsPx": [
+            700,
+            430,
+            1500,
+            1040
+          ],
+          "pixelCount": 488000,
+          "meanAbsoluteDifference": 0.40953073770491805,
+          "p95AbsoluteDifference": 1,
+          "maxAbsoluteDifference": 55,
+          "changedPixelCount": 245599,
+          "changedPixelFraction": 0.5032766393442623,
+          "changedPixelThreshold": 0
+        }
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "name": "Full frame",
+      "boundsPx": [
+        0,
+        0,
+        1920,
+        1080
+      ]
+    },
+    {
+      "name": "Right palm crowns",
+      "boundsPx": [
+        1560,
+        160,
+        1845,
+        410
+      ]
+    },
+    {
+      "name": "Middle palm crown",
+      "boundsPx": [
+        1250,
+        210,
+        1445,
+        410
+      ]
+    },
+    {
+      "name": "Left canopy",
+      "boundsPx": [
+        10,
+        250,
+        315,
+        435
+      ]
+    },
+    {
+      "name": "Road and vehicle",
+      "boundsPx": [
+        700,
+        430,
+        1500,
+        1040
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "name": "vegetation-motion",
+      "auditPassed": true,
+      "results": [
+        {
+          "file": "motion-regression.json",
+          "reportedStatus": "PASS",
+          "reportedSourceDirty": false,
+          "matchesFixedCaptureCommit": true,
+          "reportedCasesPassed": true,
+          "sourceAudit": {
+            "capturedCommit": "b36905438cd452fb3c948ba656745ec8feae5bc9",
+            "capturedTree": "9de23d63c250d81453bc1b24c5267fad22a08f6b",
+            "repositoryAtAudit": "/workspace/scratch/df19994fd168/biota-motion-capture",
+            "recordedSourceDirty": false,
+            "recordedSourceDirtyAtEnd": null,
+            "recordedCleanSourceCommitEvidence": null,
+            "trackedSourceMatchesCapturedCommit": true,
+            "recordedSourceFileCount": 5,
+            "requiredSourceHashesMissing": [],
+            "files": [
+              {
+                "path": "bench/vegetation-motion.ts",
+                "recordedSha256": "b734d597061d38ea2b59c8aa1c320392e5dde17ddee6050b90c31a82573f5bb3",
+                "trackedAtCapturedCommit": true,
+                "commitSha256": "b734d597061d38ea2b59c8aa1c320392e5dde17ddee6050b90c31a82573f5bb3",
+                "matches": true
+              },
+              {
+                "path": "package-lock.json",
+                "recordedSha256": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405",
+                "trackedAtCapturedCommit": true,
+                "commitSha256": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405",
+                "matches": true
+              },
+              {
+                "path": "src/renderer/instance-motion.ts",
+                "recordedSha256": "fb27b240f5aa453f1ed32a19b4855e4d9a45e2a0c355bbdc56e6f1c6bef9bec0",
+                "trackedAtCapturedCommit": true,
+                "commitSha256": "fb27b240f5aa453f1ed32a19b4855e4d9a45e2a0c355bbdc56e6f1c6bef9bec0",
+                "matches": true
+              },
+              {
+                "path": "src/renderer/pipeline.ts",
+                "recordedSha256": "d486c65a356b9aab3bb84cb56bff9ae012efcc3354982728eba230d45e781fc7",
+                "trackedAtCapturedCommit": true,
+                "commitSha256": "d486c65a356b9aab3bb84cb56bff9ae012efcc3354982728eba230d45e781fc7",
+                "matches": true
+              },
+              {
+                "path": "src/vegetation/index.ts",
+                "recordedSha256": "407951bbb27df6713406350b92d744383e4460b9a086c1551e717dccfe682bc7",
+                "trackedAtCapturedCommit": true,
+                "commitSha256": "407951bbb27df6713406350b92d744383e4460b9a086c1551e717dccfe682bc7",
+                "matches": true
+              }
+            ],
+            "endHashesRecorded": false,
+            "hashChangesObserved": null,
+            "recordedChangedSourcePaths": null,
+            "commitUnchangedDuringCapture": null,
+            "sourceStableAccordingToRecordedHashAudit": null,
+            "auditPassed": true,
+            "auditScope": "Only the source files explicitly hashed by this probe; not a complete dependency-closure audit",
+            "currentCheckoutStatusAtReportTime": [],
+            "currentNodeModulesIsSymlink": true,
+            "currentDirtyStateExplainedOnlyByNodeModulesSymlink": false,
+            "dirtyFlagExplanation": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "custom-motion-audit",
+      "auditPassed": true,
+      "results": [
+        {
+          "file": "result.json",
+          "reportedStatus": "PASSED",
+          "reportedSourceDirty": false,
+          "matchesFixedCaptureCommit": true,
+          "reportedCasesPassed": true,
+          "sourceAudit": {
+            "capturedCommit": "b36905438cd452fb3c948ba656745ec8feae5bc9",
+            "capturedTree": "9de23d63c250d81453bc1b24c5267fad22a08f6b",
+            "repositoryAtAudit": "/workspace/scratch/df19994fd168/biota-motion-capture",
+            "recordedSourceDirty": false,
+            "recordedSourceDirtyAtEnd": null,
+            "recordedCleanSourceCommitEvidence": null,
+            "trackedSourceMatchesCapturedCommit": true,
+            "recordedSourceFileCount": 4,
+            "requiredSourceHashesMissing": [],
+            "files": [
+              {
+                "path": "bench/custom-motion-audit.ts",
+                "recordedSha256": "e7e56549ddedcb81335053b206e7fb8c7039e7be7dba02d412ed9a345fb4f409",
+                "trackedAtCapturedCommit": true,
+                "commitSha256": "e7e56549ddedcb81335053b206e7fb8c7039e7be7dba02d412ed9a345fb4f409",
+                "matches": true
+              },
+              {
+                "path": "package-lock.json",
+                "recordedSha256": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405",
+                "trackedAtCapturedCommit": true,
+                "commitSha256": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405",
+                "matches": true
+              },
+              {
+                "path": "src/water/index.ts",
+                "recordedSha256": "ca971778f9d40eaa50b255e49cb455be638916b616df6a38d44fedb39f124cd1",
+                "trackedAtCapturedCommit": true,
+                "commitSha256": "ca971778f9d40eaa50b255e49cb455be638916b616df6a38d44fedb39f124cd1",
+                "matches": true
+              },
+              {
+                "path": "src/water/waves.ts",
+                "recordedSha256": "19a3c35d65bbc46b66d7f9811906d1ab120db453f34ce005aa0b726ae447cfa9",
+                "trackedAtCapturedCommit": true,
+                "commitSha256": "19a3c35d65bbc46b66d7f9811906d1ab120db453f34ce005aa0b726ae447cfa9",
+                "matches": true
+              }
+            ],
+            "endHashesRecorded": true,
+            "hashChangesObserved": [],
+            "recordedChangedSourcePaths": [],
+            "commitUnchangedDuringCapture": null,
+            "sourceStableAccordingToRecordedHashAudit": true,
+            "auditPassed": true,
+            "auditScope": "Only the source files explicitly hashed by this probe; not a complete dependency-closure audit",
+            "currentCheckoutStatusAtReportTime": [],
+            "currentNodeModulesIsSymlink": true,
+            "currentDirtyStateExplainedOnlyByNodeModulesSymlink": false,
+            "dirtyFlagExplanation": null
+          }
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "before-frame65.png",
+      "kind": "native-rendered-image",
+      "bytes": 2402892,
+      "sha256": "697b84b0887288a5a65278212083f00d6328b63761e7cfbed313c3c75761671b",
+      "source": "/workspace/scratch/df19994fd168/biota-csm-capture/bench/results/csm-convergence-v0/frame-0064.png"
+    },
+    {
+      "file": "after-frame16.png",
+      "kind": "native-rendered-image",
+      "bytes": 2418180,
+      "sha256": "46af2579ae6580fd561fd0509978bc0d5b3b3852e40c3de9f3663c2e13b4693f",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/motion-fix-v0/frame-0015.png"
+    },
+    {
+      "file": "after-frame63.png",
+      "kind": "native-rendered-image",
+      "bytes": 2445632,
+      "sha256": "44d80888ea7254d1c13e25c2cb32a5e98a51fd41f14dc2361d5fad8ae3c8432b",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/motion-fix-v0/frame-0062.png"
+    },
+    {
+      "file": "after-frame64.png",
+      "kind": "native-rendered-image",
+      "bytes": 2432325,
+      "sha256": "990d3be8295a4846338947522e6419ec5a37a288b8af3abb9215dee56cbf3c94",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/motion-fix-v0/frame-0063.png"
+    },
+    {
+      "file": "after-frame65.png",
+      "kind": "native-rendered-image",
+      "bytes": 2434840,
+      "sha256": "13b6308be1fc726c8242a5daff326e66356d2a838332f432c58240edd3d295d8",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/motion-fix-v0/frame-0064.png"
+    },
+    {
+      "file": "diagnostics/baseline.json",
+      "kind": "original-native-diagnostics",
+      "bytes": 62326,
+      "sha256": "312b2d8b77de4859e1bf04ef37ecf7420ca4e0c4a7c465a4b1236aea34e5c753",
+      "source": "/workspace/scratch/df19994fd168/biota-csm-capture/bench/results/csm-convergence-v0/diagnostics.json"
+    },
+    {
+      "file": "diagnostics/corrected.json",
+      "kind": "original-native-diagnostics",
+      "bytes": 62972,
+      "sha256": "d920546be642a6b9cfc71642786c76a71c02235a66c44e4e36856b5f389aee5f",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/motion-fix-v0/diagnostics.json"
+    },
+    {
+      "file": "commands/baseline.txt",
+      "kind": "observed-session-command",
+      "bytes": 270,
+      "sha256": "d17301a507c4e5aed689c94bc77b1e09bf12533d375d5ab5d6645744b987309a",
+      "source": "bench/results/recovery-commands/baseline.txt"
+    },
+    {
+      "file": "commands/corrected.txt",
+      "kind": "observed-session-command",
+      "bytes": 265,
+      "sha256": "52036e75e45ef73260933e6d12bb0d7b3578297ad3fc1772508dbe283d4d13ce",
+      "source": "bench/results/recovery-commands/fixed.txt"
+    },
+    {
+      "file": "probes/vegetation-motion/before-static-wind.wgsl.txt",
+      "kind": "original-native-probe",
+      "bytes": 13453,
+      "sha256": "ac40fe18ca2c56ecdf4499f3e931fb79c96cc3abc63a861fd59163c4aafc5e36",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/vegetation-motion/before-static-wind.wgsl.txt"
+    },
+    {
+      "file": "probes/vegetation-motion/fixed-changing-wind.wgsl.txt",
+      "kind": "original-native-probe",
+      "bytes": 12792,
+      "sha256": "fbe47db3138cb0778da9a8eb49d45eaefe6a5cd5aa88ffe08e8b70dd49a862ba",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/vegetation-motion/fixed-changing-wind.wgsl.txt"
+    },
+    {
+      "file": "probes/vegetation-motion/fixed-large-static-batch.wgsl.txt",
+      "kind": "original-native-probe",
+      "bytes": 13192,
+      "sha256": "c972309a48482fbf9ac813ed38353d5798ed47eb4bdb4f0333788ce58d719d86",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/vegetation-motion/fixed-large-static-batch.wgsl.txt"
+    },
+    {
+      "file": "probes/vegetation-motion/fixed-negative-motion.wgsl.txt",
+      "kind": "original-native-probe",
+      "bytes": 12792,
+      "sha256": "42019a6b22cda2b9d4aee56720561a9ec50b51f9975e8de17baf6829feee3e14",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/vegetation-motion/fixed-negative-motion.wgsl.txt"
+    },
+    {
+      "file": "probes/vegetation-motion/fixed-shared-material-batches.wgsl.txt",
+      "kind": "original-native-probe",
+      "bytes": 27337,
+      "sha256": "698f5d9b13edcc487a93c715da07f12e7e558868c40ea105c951bc390093cba8",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/vegetation-motion/fixed-shared-material-batches.wgsl.txt"
+    },
+    {
+      "file": "probes/vegetation-motion/fixed-static-wind.wgsl.txt",
+      "kind": "original-native-probe",
+      "bytes": 13668,
+      "sha256": "2755b3aa17ac7db9ce50bb6af4962669bff6fbfbb7d0535b8e9e23d308a7c62e",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/vegetation-motion/fixed-static-wind.wgsl.txt"
+    },
+    {
+      "file": "probes/vegetation-motion/fixed-whole-mesh-translation.wgsl.txt",
+      "kind": "original-native-probe",
+      "bytes": 12792,
+      "sha256": "c037cc4e59089cf2f069805d64fab7188b889e730fc636c87d6e117934b24d8b",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/vegetation-motion/fixed-whole-mesh-translation.wgsl.txt"
+    },
+    {
+      "file": "probes/vegetation-motion/motion-regression.json",
+      "kind": "original-native-probe",
+      "bytes": 65617,
+      "sha256": "28b317d5bcb9dc9558b2aa17eb9ed4fd08be665525eb3216712ce0e24d59ef34",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/vegetation-motion/motion-regression.json"
+    },
+    {
+      "file": "probes/custom-motion-audit/result.json",
+      "kind": "original-native-probe",
+      "bytes": 2214,
+      "sha256": "951433ed3acb8c88cad897a5aaf68fcdcc56e0991b384fcfa6e55985a3df6c05",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/custom-motion-audit/result.json"
+    },
+    {
+      "file": "probes/custom-motion-audit/vertex-0.wgsl",
+      "kind": "original-native-probe",
+      "bytes": 8590,
+      "sha256": "3201ef5cd6f5c3f610ab4aa27b75b2f1615f6a5a857c10cc0c77a17c6ea0a0c9",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/custom-motion-audit/vertex-0.wgsl"
+    },
+    {
+      "file": "probes/custom-motion-audit/vertex-1.wgsl",
+      "kind": "original-native-probe",
+      "bytes": 1383,
+      "sha256": "1329e7cbe2de20263d6a993a981e5fab41796ecfb024bade26e239e0933c643e",
+      "source": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/custom-motion-audit/vertex-1.wgsl"
+    },
+    {
+      "file": "audit/csm-only-frame16.png",
+      "kind": "supporting-CSM-stage-image",
+      "bytes": 2387878,
+      "sha256": "7dab74bd09820cfa279fedd059caf88c6fea7d4d7c31a2daa53b96259bc9402a",
+      "source": "/workspace/scratch/df19994fd168/biota-csm-capture/bench/results/csm-convergence-v0/frame-0015.png"
+    }
+  ],
+  "undistributedArtifacts": [
+    {
+      "capture": "baseline",
+      "file": "scene-manifest.json",
+      "kind": "full-scene-manifest",
+      "bytes": 69052161,
+      "sha256": "c0601262324127ac11511f12ecd991de69de615da0cdf68fd38d1dec0e823bc9",
+      "distributed": false,
+      "capturedCommit": "5e33d300f21c6c48047d24b6d1c3b38b2b5ea2f6",
+      "reproduction": "Regenerate from the pinned captured source with its recorded command; the raw local manifest is not distributed in this focused bundle."
+    },
+    {
+      "capture": "fixed",
+      "file": "scene-manifest.json",
+      "kind": "full-scene-manifest",
+      "bytes": 69052173,
+      "sha256": "c3c7e74572f3f218a121b675d959672d599f371e5ba143074885f2734a4b7a62",
+      "distributed": false,
+      "capturedCommit": "b36905438cd452fb3c948ba656745ec8feae5bc9",
+      "reproduction": "Regenerate from the pinned captured source with its recorded command; the raw local manifest is not distributed in this focused bundle."
+    }
+  ],
+  "limitations": [
+    "Native SwiftShader/Dawn software renders do not measure hardware or interactive browser performance.",
+    "A fixed-time still sequence cannot establish stability under moving cameras, changing wind or disocclusions.",
+    "TRAA jitter and SSGI sampling change between frames; residual image differences mix those effects with temporal history.",
+    "Original sourceDirty and cleanSourceCommitEvidence flags are preserved; independent tracked-source audits do not rewrite them.",
+    "Native probe source audits cover their recorded files; a missing end hash audit remains unavailable.",
+    "No reference-game images, parity rating or quality score are included."
+  ],
+  "generator": {
+    "file": "bench/compare-recovery.py",
+    "sha256": "c29331e593605b47b34bdeb17b81a63bf7d356e471e251ae237357a249d7d1b0",
+    "argv": [
+      "bench/compare-recovery.py",
+      "--baseline",
+      "/workspace/scratch/df19994fd168/biota-csm-capture/bench/results/csm-convergence-v0",
+      "--fixed",
+      "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/motion-fix-v0",
+      "--baseline-command-file",
+      "bench/results/recovery-commands/baseline.txt",
+      "--fixed-command-file",
+      "bench/results/recovery-commands/fixed.txt",
+      "--baseline-published-commit",
+      "9c182b1b0e647f9f0904d027b4f6ec99e2b463c6",
+      "--probe",
+      "vegetation-motion=/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/vegetation-motion",
+      "--probe",
+      "custom-motion-audit=/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/custom-motion-audit"
+    ],
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102522">
+  <meta name="description" content="Compare BIOTA's instance motion fix and temporal settling using native 1080p software diagnostic captures.">
+  <title>Renderer recovery review — BIOTA</title>
+  <link rel="icon" href="/biota.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/review.css">
+  <script src="/review.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#capture-review">Skip to the images</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="BIOTA live scene"><img src="/biota.svg" width="40" height="40" alt=""><span>BIOTA</span><span class="brand-context">Coastal rendering lab</span></a>
+    <nav aria-label="Project navigation">
+      <a class="source-link" href="https://github.com/RobVanProd/project-boita/pull/1">Review changes</a>
+      <a class="button button-primary" href="/">Open live scene</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Tidewater Reach / recovery review</p>
+        <h1 id="page-title">A closer look at the fix.</h1>
+        <p class="lead">Static instanced geometry produced false motion, allowing temporal history to pull background into the foliage. Compare that result with the instance motion fix, checked with stationary and moving inputs.</p>
+      </div>
+      <aside class="evidence-note" aria-label="Evidence limits">
+        <span class="evidence-label">Native software diagnostic</span>
+        <p>These are rendered stills from the actual scene. Hardware frame rate, motion quality and reference parity remain unverified.</p>
+      </aside>
+    </section>
+
+    <section id="capture-review" class="capture-section" aria-labelledby="capture-heading">
+      <div class="section-heading"><h2 id="capture-heading">One view. Three captures.</h2><span id="capture-resolution">1920 × 1080 native output</span></div>
+      <div class="capture-controls">
+        <div class="capture-tabs" role="tablist" aria-label="Choose a diagnostic capture">
+          <button id="tab-before" type="button" role="tab" aria-selected="false" aria-controls="capture-panel" tabindex="-1" data-capture="before"><span>Before</span><small>65 frames</small></button>
+          <button id="tab-fixed16" type="button" role="tab" aria-selected="false" aria-controls="capture-panel" tabindex="-1" data-capture="fixed16"><span>Corrected</span><small>16 frames</small></button>
+          <button id="tab-fixed65" type="button" role="tab" aria-selected="true" aria-controls="capture-panel" tabindex="0" data-capture="fixed65"><span>Corrected</span><small>65 frames</small></button>
+        </div>
+        <button class="button compare-button" type="button" id="compare-toggle" aria-pressed="false" aria-controls="comparison-tools">Compare with before</button>
+      </div>
+
+      <figure class="capture-panel" id="capture-panel" role="tabpanel" aria-labelledby="tab-fixed65" tabindex="0">
+        <div class="viewer" id="viewer" style="--split:50%">
+          <img id="capture-image" class="capture-image" width="1920" height="1080" src="/evidence/recovery/after-frame65.png" alt="BIOTA road view with the instance motion fix after 65 rendered frames.">
+          <div id="comparison-layer" class="comparison-layer" hidden><img id="baseline-image" width="1920" height="1080" src="/evidence/recovery/before-frame65.png" alt="BIOTA road view with the shadow fix but incorrect instance motion after 65 rendered frames, shown on the left of the comparison divider."></div>
+          <div class="comparison-divider" id="comparison-divider" aria-hidden="true" hidden><span>↔</span></div>
+          <div class="image-labels" id="image-labels" aria-hidden="true" hidden><span>Before · 65</span><span id="comparison-right-label">Corrected · 65</span></div>
+          <div class="image-message" id="image-message" role="status" hidden><span class="message-icon" aria-hidden="true">◇</span><strong id="image-message-title">Loading the capture…</strong><p id="image-message-detail">The original image will appear here at its native aspect ratio.</p></div>
+        </div>
+        <div class="comparison-tools" id="comparison-tools" hidden>
+          <label for="comparison-position">Comparison divider</label>
+          <input id="comparison-position" type="range" min="0" max="100" value="50" aria-valuetext="50 percent before, 50 percent corrected">
+          <output id="comparison-output" for="comparison-position">50 / 50</output>
+        </div>
+        <figcaption>
+          <div><strong id="capture-title">Corrected · 65 frames</strong><p id="capture-caption">The instance motion fix after 65 frames. Compare with Before 65 to isolate this change: both captures share the shadow fix, camera, scene time and frame count.</p></div>
+          <a id="full-image-link" href="/evidence/recovery/after-frame65.png" target="_blank" rel="noopener">Open full-resolution image</a>
+        </figcaption>
+      </figure>
+      <p class="viewer-hint" id="viewer-hint">Switch between captures to compare the same camera and scene time. Open the full image to inspect fine leaves and shadow edges.</p>
+      <p class="sr-only" id="capture-announcement" aria-live="polite"></p>
+      <noscript><p class="notice">The viewer controls need JavaScript. Open the images directly: <a href="/evidence/recovery/before-frame65.png">before, 65 frames</a>; <a href="/evidence/recovery/after-frame16.png">corrected, 16 frames</a>; <a href="/evidence/recovery/after-frame65.png">corrected, 65 frames</a>.</p></noscript>
+    </section>
+
+    <section class="reading-guide" aria-labelledby="guide-heading">
+      <div class="section-heading"><h2 id="guide-heading">What each comparison tells us</h2></div>
+      <div class="guide-grid">
+        <article><span class="guide-tag">Before 65 / corrected 65</span><h3>Isolate the instance motion fix.</h3><p>Both captures share the recovered shadow code, camera, scene time and 65 rendered frames. This comparison isolates the correction to motion vectors from instanced geometry.</p></article>
+        <article><span class="guide-tag">Corrected 16 / corrected 65</span><h3>Inspect the effect of history.</h3><p>The corrected renderer stays unchanged while temporal history accumulates. Look for changes in thin foliage, noise and shadow edges. More frames alone do not prove convergence.</p></article>
+        <article><span class="guide-tag">Evidence boundary</span><h3>Keep the open gates visible.</h3><p>Still images support shader and visual review. They do not establish camera-motion stability, target GPU performance or parity with the reference.</p></article>
+      </div>
+    </section>
+
+    <section class="report-section" aria-labelledby="report-heading">
+      <div class="section-heading"><h2 id="report-heading">Capture record</h2><a id="report-download" href="/evidence/recovery/report.json" download hidden>Download JSON</a></div>
+      <div class="report-panel">
+        <p class="report-status" id="report-status" role="status">Loading the capture record…</p>
+        <dl class="record-grid" id="record-grid" hidden></dl>
+        <div id="measurement-section" hidden><h3>Same-scene pixel differences</h3><p class="measurement-note">Differences describe image changes within the named region. Lower difference does not by itself mean higher visual quality.</p><div class="table-scroll"><table><thead><tr><th scope="col">Comparison / region</th><th scope="col">Mean difference</th><th scope="col">95th percentile</th></tr></thead><tbody id="measurement-rows"></tbody></table></div></div>
+        <details id="raw-report" hidden><summary>Inspect the complete record</summary><pre id="report-json"></pre></details>
+      </div>
+    </section>
+  </main>
+  <footer><span>BIOTA · Original coastal environment</span><div><a href="/">Live scene</a><a data-source-link href="https://github.com/RobVanProd/project-boita/tree/work/biota-render-recovery">Review branch</a><a href="/credits.html">Asset credits</a></div></footer>
+</body>
+</html>

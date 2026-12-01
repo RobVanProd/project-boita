@@ -1,0 +1,77 @@
+{
+  "status": "PASSED",
+  "startedAt": "2026-12-01T14:24:22.024Z",
+  "commit": "b36905438cd452fb3c948ba656745ec8feae5bc9",
+  "sourceDirty": false,
+  "sourceHashes": {
+    "src/water/index.ts": "ca971778f9d40eaa50b255e49cb455be638916b616df6a38d44fedb39f124cd1",
+    "src/water/waves.ts": "19a3c35d65bbc46b66d7f9811906d1ab120db453f34ce005aa0b726ae447cfa9",
+    "package-lock.json": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405",
+    "bench/custom-motion-audit.ts": "e7e56549ddedcb81335053b206e7fb8c7039e7be7dba02d412ed9a345fb4f409"
+  },
+  "sourceHashesAfter": {
+    "src/water/index.ts": "ca971778f9d40eaa50b255e49cb455be638916b616df6a38d44fedb39f124cd1",
+    "src/water/waves.ts": "19a3c35d65bbc46b66d7f9811906d1ab120db453f34ce005aa0b726ae447cfa9",
+    "package-lock.json": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405",
+    "bench/custom-motion-audit.ts": "e7e56549ddedcb81335053b206e7fb8c7039e7be7dba02d412ed9a345fb4f409"
+  },
+  "changedSources": [],
+  "evidenceClass": "SOFTWARE_DIAGNOSTIC",
+  "hardwareGate": "BLOCKED",
+  "realtimePerformance": null,
+  "adapter": {
+    "vendor": "google",
+    "description": "SwiftShader driver 5.0.0"
+  },
+  "width": 32,
+  "height": 32,
+  "actualPositionNodes": "createWater(layout) production nodes, attached to small plain-Mesh velocity-color probes",
+  "waterFrozen": {
+    "count": 611,
+    "xMin": 0,
+    "xMax": 0,
+    "yMin": 0,
+    "yMax": 0,
+    "maxAbs": 0
+  },
+  "waterMoving": {
+    "count": 611,
+    "xMin": 0,
+    "xMax": 0,
+    "yMin": -0.010637283325195312,
+    "yMax": 0.0033321380615234375,
+    "maxAbs": 0.010637283325195312
+  },
+  "waterExpectedYRange": [
+    -0.010875793737628925,
+    0.0038378755298147382
+  ],
+  "foamFrozen": {
+    "count": 640,
+    "xMin": 0,
+    "xMax": 0,
+    "yMin": 0,
+    "yMax": 0,
+    "maxAbs": 0
+  },
+  "foamShift": {
+    "count": 640,
+    "xMin": 0.024999618530273438,
+    "xMax": 0.024999618530273438,
+    "yMin": 0,
+    "yMax": 0,
+    "maxAbs": 0.024999618530273438
+  },
+  "foamExpectedShiftNdcX": 0.025,
+  "foamSettled": {
+    "count": 640,
+    "xMin": 0,
+    "xMax": 0,
+    "yMin": 0,
+    "yMax": 0,
+    "maxAbs": 0
+  },
+  "tolerance": 0.00001,
+  "errors": [],
+  "passed": true
+}

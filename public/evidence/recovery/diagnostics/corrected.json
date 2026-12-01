@@ -1,0 +1,2075 @@
+{
+  "evidenceClass": "SOFTWARE_DIAGNOSTIC",
+  "hardwareGate": "BLOCKED",
+  "parity": "UNVERIFIED",
+  "nativeApi": "Dawn node-webgpu 0.6.2 / Vulkan",
+  "browser": null,
+  "commit": "b36905438cd452fb3c948ba656745ec8feae5bc9",
+  "sourceDirty": false,
+  "sourceHashes": {
+    "src/atmosphere/environment.ts": "b61463720878f5525e3bf3cdbc134f49b9cea28f15fcf3e7d62d103eb9155c45",
+    "src/core/ambience.ts": "477f2c06723b6c9e304612125a143862bb02971edd837f6fd5dddf3cd7b8655c",
+    "src/core/camera-rigs.ts": "3d48e0aa280dccb0403b7575d05a0da5fe9fb294bc36410caea52f14e9577d79",
+    "src/core/random.ts": "c60c66b163a9cff5427301b9ee7c804abb4772722ae46bd1be062c47cd57f679",
+    "src/core/types.ts": "3e8abff413c4ec48b88fbbe68a839ab2be8a0bec0bcaef7e42e36c6cff411b2c",
+    "src/main.ts": "f279919666b8ec5e74f27f83ce2aec711c02870959e06b199147e350b17d0cee",
+    "src/materials/textures.ts": "73804d5909fcf8901f6592fcbdebd1c8101533b4d88f80377d42a08d64da9335",
+    "src/renderer/instance-motion.ts": "fb27b240f5aa453f1ed32a19b4855e4d9a45e2a0c355bbdc56e6f1c6bef9bec0",
+    "src/renderer/pipeline.ts": "d486c65a356b9aab3bb84cb56bff9ae012efcc3354982728eba230d45e781fc7",
+    "src/renderer/renderer.ts": "8dafaaf0be4f3e4f1fe933cca0b4541bc09503f17047a5a64ef39409bd1c6008",
+    "src/renderer/shadow-camera.ts": "2e1437d2b6acb6ee4d33313525fc752116adffe57c9fabc73e548a51286dac06",
+    "src/style.css": "76414213d6550598a34a71918027d8321f8f49a14dcbbaa26e7d4e6cb26c184b",
+    "src/tools/contracts.ts": "8ca3270d4723fb9892f878fc376c311c2ccad8c2e4a3112dc58f93f12093cd47",
+    "src/tools/presets.ts": "204b6145253159ddd6e4d74a1e2328b3a75715f8765f4d698713d599ebbc93b8",
+    "src/tools/telemetry.ts": "3379b3bdefea64ce28bc11173c12cdbe93fbd1f4d5a8dee0a9f0af7fb9735c0d",
+    "src/tools/validation.ts": "39c7b3aba7f6289545a8c7ddcc4a6474c7a9ab263869a1e60f847075c18b9550",
+    "src/vegetation/README.md": "ba1953e0f969f98e915ad3abf6b4599661feacce136fd851a0529305baddbfd9",
+    "src/vegetation/alpha-mips.ts": "97d6a75702969c851643aae7b6834b3e925ae2cb9e5250688daf04d065d7c9e8",
+    "src/vegetation/detailed-trees.ts": "0cfc3f8408f5bb21d4e9377bd781898c6a64a8a855da2975bdd069b604d895fb",
+    "src/vegetation/geometry.ts": "9569a6a61996502c5b60b8793149d472cc8b6f3c0cc1c85f922d48b1b97d2a40",
+    "src/vegetation/grass.ts": "4e3589defa44b815521bcd340850b833dcf019fbf857a7bb5bb20edfddb3e9d5",
+    "src/vegetation/index.ts": "407951bbb27df6713406350b92d744383e4460b9a086c1551e717dccfe682bc7",
+    "src/vegetation/licensed-tree.ts": "1aaabdd61dbf4295edb0eebff435de600e4b441e22717bafac850c7dd7edd6df",
+    "src/vegetation/material.ts": "071fecadd2858b5e1bb8222f4378c4bab2d028f604a4407a2006224985a93e9e",
+    "src/vegetation/species.ts": "8208b9a0d9e5c1731b39b8472cc81f5295db6c27a0e9b80dec642d75ff7127a7",
+    "src/vegetation/textures.ts": "18378a6d47baea894f085ceb088f93cbcd664bd4d160886e3c5776b6c01e4fd4",
+    "src/water/README.md": "6468e2ceeefeb5ce51dfaf87dca81d1b5859e5c8de6c1836ee0849da08dfcad0",
+    "src/water/boat.ts": "e92884c8583447ef85b3d60cbe0611d33588ff28a20862537eb49db22d7490c9",
+    "src/water/index.ts": "ca971778f9d40eaa50b255e49cb455be638916b616df6a38d44fedb39f124cd1",
+    "src/water/material.ts": "8d70fbfd60e3b0af6a4443b35286557a378acbc02d7184cd330fb0e68bb90605",
+    "src/water/waves.ts": "19a3c35d65bbc46b66d7f9811906d1ab120db453f34ce005aa0b726ae447cfa9",
+    "src/world/geometry.ts": "7fb8414a408bd2106c39f99ac80910dde3f3d29d888c7b493c83ff157bf15bad",
+    "src/world/gltf-validation.ts": "79ff9ac9e924d0b5171d8917c35eb79579cc0a99e18c5eaf075332a0053810c4",
+    "src/world/layout.ts": "11da124ee4657bd862fe02b436c958b199ba6bf44137d3dd76d66172f3b2cf1a",
+    "src/world/pavement.ts": "70300c9419c3a5d3a08ba1e812d29e3d74f5764e91b4ed90df846d52c95cfb91",
+    "src/world/settlement.ts": "ad55f143f14a02b259a3316c16865ce68cb1a3582fa18bcf5856b9e2b179805f",
+    "src/world/surfaces.ts": "9c802907be0af62d5ac5dae01599fa849853e8ae66e6d4ea2f562d1a038e86bc",
+    "src/world/terrain.ts": "e9806d4a96025bfb009dc5e4c5bc020fb8cbc494322279a1e894206d301a0fca",
+    "src/world/traffic-route.ts": "13b32b80b13e04ba7f3ec6bbc6dde341dbbdf1202eb16ba327cdac5c26796052",
+    "src/world/vehicle-asset.ts": "3be9f358563eabb687464668c08eb4021721d0875e4c280c8b665ae8b5a7df12",
+    "src/world/vehicles.ts": "945eff8ff9435830c511945bd8450aed1154a958b8b07f5c83128028603a3630",
+    "bench/custom-motion-audit.ts": "e7e56549ddedcb81335053b206e7fb8c7039e7be7dba02d412ed9a345fb4f409",
+    "bench/frame-selection.ts": "aa967b0fc19b4dedcbf647aa16156c48646377c895adaf5bb6f6a03c0ebcd6f3",
+    "bench/offscreen.ts": "cc059932bb7fb330c659edf8e89df289fc9cf38d4060cc7ad8804bb137a34f8d",
+    "bench/presets.json": "39f2bdfcdd36e49050c2b770f10bdb6b4a8aac31e7195a6fc1ff2d628aa8aba1",
+    "bench/run.ts": "e5ca56b85849561810a0c6ab5a6fc1fc8ddb16899e040ac71f77bedc74cacaf6",
+    "bench/vegetation-motion.ts": "b734d597061d38ea2b59c8aa1c320392e5dde17ddee6050b90c31a82573f5bb3",
+    "package.json": "fda1c1fb1c7b0c0785d88ccf297e843bd16bf27abfb0898ef883f237a616ef9a",
+    "package-lock.json": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405",
+    "assets/materials.json": "388929bf26b3e66a6cee4bc0b54d1773e388a8ad2b5d4a21ac5309aebaf51331",
+    "public/assets/vehicles/carconcept/asset-manifest.json": "8915cf08a9c250e735cefeebd06d6a951301283be6fb0479ba9341d38575a109",
+    "public/assets/vegetation/island_tree_02/asset-manifest.json": "1ebecfa3333df095a0b56b11799d79cdf92c13856f88b67deef7f8b1c3e1d9f3"
+  },
+  "width": 1920,
+  "height": 1080,
+  "internalWidth": 1920,
+  "internalHeight": 1080,
+  "preset": "V0",
+  "weather": "sunset",
+  "quality": "high",
+  "diagnostic": true,
+  "time": 42,
+  "frames": 65,
+  "warmupFrames": 0,
+  "skyOnly": false,
+  "motionStep": 0,
+  "saveFrames": false,
+  "savedFrameNumbers": [
+    1,
+    16,
+    32,
+    63,
+    64,
+    65
+  ],
+  "savedFrameNumberMeaning": "One-based captured sequence frame numbers, excluding warm-up. --save-frames additionally saves every frame.",
+  "shaderErrors": [],
+  "warnings": [],
+  "realtimePerformance": null,
+  "textureAdaptation": "Same JPEG bytes decoded to RGBA DataTextures; same procedural Canvas2D drawing executed with native Skia then uploaded as RGBA DataTextures. No HTML image/canvas GPU imports.",
+  "status": "RENDERED",
+  "stage": "complete",
+  "elapsedWallSeconds": 1090.28,
+  "nativeIcd": {
+    "path": "/workspace/scratch/ef2c76970195/work/runtime/vk_swiftshader_icd.json",
+    "sha256": "c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd",
+    "librarySha256": "fec5ccba6dffd503a71a13a65a53f150caea2f84d23d2f230eec146c541eda1d"
+  },
+  "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "device": "swiftshader-device-subzero-",
+    "description": "SwiftShader driver 5.0.0"
+  },
+  "features": [
+    "bgra8unorm-storage",
+    "rg11b10ufloat-renderable",
+    "texture-compression-astc",
+    "texture-compression-etc2",
+    "texture-compression-bc",
+    "float32-blendable",
+    "depth-clip-control",
+    "float32-filterable",
+    "core-features-and-limits"
+  ],
+  "deviceLimits": {
+    "maxTextureDimension1D": 8192,
+    "maxTextureDimension2D": 8192,
+    "maxTextureDimension3D": 2048,
+    "maxTextureArrayLayers": 256,
+    "maxBindGroups": 4,
+    "maxBindGroupsPlusVertexBuffers": 24,
+    "maxImmediateSize": 64,
+    "maxBindingsPerBindGroup": 1000,
+    "maxDynamicUniformBuffersPerPipelineLayout": 8,
+    "maxDynamicStorageBuffersPerPipelineLayout": 4,
+    "maxSampledTexturesPerShaderStage": 16,
+    "maxSamplersPerShaderStage": 16,
+    "maxStorageBuffersPerShaderStage": 8,
+    "maxStorageBuffersInVertexStage": 8,
+    "maxStorageBuffersInFragmentStage": 8,
+    "maxStorageTexturesPerShaderStage": 4,
+    "maxStorageTexturesInVertexStage": 4,
+    "maxStorageTexturesInFragmentStage": 4,
+    "maxUniformBuffersPerShaderStage": 12,
+    "maxUniformBufferBindingSize": 65536,
+    "maxStorageBufferBindingSize": 134217728,
+    "minUniformBufferOffsetAlignment": 256,
+    "minStorageBufferOffsetAlignment": 256,
+    "maxVertexBuffers": 8,
+    "maxBufferSize": 268435456,
+    "maxVertexAttributes": 16,
+    "maxVertexBufferArrayStride": 2048,
+    "maxInterStageShaderVariables": 16,
+    "maxColorAttachments": 8,
+    "maxColorAttachmentBytesPerSample": 32,
+    "maxComputeWorkgroupStorageSize": 16384,
+    "maxComputeInvocationsPerWorkgroup": 256,
+    "maxComputeWorkgroupSizeX": 256,
+    "maxComputeWorkgroupSizeY": 256,
+    "maxComputeWorkgroupSizeZ": 64,
+    "maxComputeWorkgroupsPerDimension": 65535
+  },
+  "vehicleAsset": {
+    "state": "ready",
+    "dimensions": [
+      2.575390934944153,
+      1.2655985311171725,
+      4.799999952316284
+    ],
+    "meshes": 109,
+    "triangles": 213347,
+    "manifest": {
+      "id": "carconcept-ccby40",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/CarConcept",
+      "commit": "e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea",
+      "license": "CC-BY-4.0",
+      "attribution": "Eric Chadwick, ©2024 Darmstadt Graphics Group GmbH; original CC0 model by UnityFan",
+      "excludedTrademarkFiles": [
+        "Khronos_C.jpg",
+        "Tireside_C.png",
+        "Tireside_N.jpg"
+      ],
+      "removedTextureReferences": [
+        "materials/2/emissiveTexture",
+        "materials/5/emissiveTexture",
+        "materials/9/pbrMetallicRoughness/baseColorTexture",
+        "materials/15/emissiveTexture",
+        "materials/16/emissiveTexture",
+        "materials/18/normalTexture",
+        "materials/18/pbrMetallicRoughness/baseColorTexture",
+        "materials/20/emissiveTexture",
+        "materials/21/emissiveTexture"
+      ],
+      "upstreamEvidence": [
+        {
+          "path": "Models/CarConcept/README.md",
+          "bytes": 20382,
+          "sha256": "af5f76ead54a5039288924f37081d6e1fcd5ccc5b2628faedb926325a73099cd"
+        },
+        {
+          "path": "Models/CarConcept/LICENSE.md",
+          "bytes": 943,
+          "sha256": "e11477f29eab33d1a5c9fc8534f931556faeb2e11a7fee9e4723d917fcfaee50"
+        },
+        {
+          "path": "LICENSES/CC-BY-4.0.txt",
+          "bytes": 13034,
+          "sha256": "c8041334a99cb48852b2139253cbde5f8ac87e27f124aed51223e0d5bf0080eb"
+        },
+        {
+          "path": "LICENSES/LicenseRef-LegalMark-Khronos.txt",
+          "bytes": 589,
+          "sha256": "2ea9821de870cf8d3faaa115ffc47f56632bf9f98d54d2ac1ce61592040b765c"
+        },
+        {
+          "path": "Models/CarConcept/glTF-JPG/CarConcept.gltf",
+          "bytes": 333111,
+          "sha256": "76afe91f52c938f1f33025dc73dd7f638be7aa75f074d3e4323dd6c9b521d470"
+        }
+      ],
+      "files": [
+        {
+          "path": "ATTRIBUTION.md",
+          "bytes": 1865,
+          "sha256": "be128911914171b560cec791674137587c8de59811a988c7fea172d284363193"
+        },
+        {
+          "path": "CarConcept.data.bin",
+          "bytes": 8670516,
+          "sha256": "5cd6ceb6a502dc3c79863c2f11c06f6aa7474e53367bb212b3e3c3f1e7611d20"
+        },
+        {
+          "path": "CarConcept.gltf",
+          "bytes": 178242,
+          "sha256": "6d470d84aea432771cff16edc9066d45d4bf15b18377def263b1aa0591577e0d"
+        },
+        {
+          "path": "Dash_E.jpg",
+          "bytes": 21350,
+          "sha256": "b4a466494a21efb14059b0f30605cc7331895b6e2abe250b5e091827d2e69e2e"
+        },
+        {
+          "path": "Dot_C.png",
+          "bytes": 321,
+          "sha256": "ac7ca6bf9ee840b78e4a27c82c3c529a1063bba16b9eea120c981a041d922a40"
+        },
+        {
+          "path": "Dot_N.jpg",
+          "bytes": 6477,
+          "sha256": "c4e4824414fa7137d368b911fd41e8f64f413b9dd708da8c5e7640ef16846df2"
+        },
+        {
+          "path": "Hex_N.jpg",
+          "bytes": 2157,
+          "sha256": "e79d5cc6f9bed74d26f95083e02951ccbb01e2b11c86889562689142f7ebab3b"
+        },
+        {
+          "path": "LICENSE-CC-BY-4.0.txt",
+          "bytes": 13034,
+          "sha256": "c8041334a99cb48852b2139253cbde5f8ac87e27f124aed51223e0d5bf0080eb"
+        },
+        {
+          "path": "LICENSE-LOGO-EXCLUSION.txt",
+          "bytes": 589,
+          "sha256": "2ea9821de870cf8d3faaa115ffc47f56632bf9f98d54d2ac1ce61592040b765c"
+        },
+        {
+          "path": "LICENSE-UPSTREAM.md",
+          "bytes": 943,
+          "sha256": "e11477f29eab33d1a5c9fc8534f931556faeb2e11a7fee9e4723d917fcfaee50"
+        },
+        {
+          "path": "Mechanical_N.jpg",
+          "bytes": 154482,
+          "sha256": "11f22b0c937f983689646679a8827ae5ddf2727ad228cf6a662578e686a71348"
+        },
+        {
+          "path": "Mechanical_ORM.jpg",
+          "bytes": 18470,
+          "sha256": "1db110620ea68b6c03002cf05856c4bf8d145a64c4cb28f939c0b6e08a97a1ac"
+        },
+        {
+          "path": "Occlusion.jpg",
+          "bytes": 456075,
+          "sha256": "ddc9708f8a84ee900f4b39eec3200b5fda4fd9c4b5dda315d97c7f52e8045f9e"
+        },
+        {
+          "path": "Powdercoat_N.png",
+          "bytes": 41240,
+          "sha256": "3f1bf8d127374684c89b0d1963ca57d36a8ea59de96bef752b62daebc6362eeb"
+        },
+        {
+          "path": "Rib_N.png",
+          "bytes": 143,
+          "sha256": "516aada2d1c574c59352e1221aaf75cc8fa48104aafe05716f02f30b7349c59f"
+        },
+        {
+          "path": "Tiretread_N.jpg",
+          "bytes": 27762,
+          "sha256": "ea56b8ec89c96ac02702aa8b74d05ce0886d8238af55f28fb7a4f29d3c7cb635"
+        }
+      ]
+    },
+    "bytesVerified": true
+  },
+  "treeAsset": {
+    "state": "ready",
+    "dimensions": [
+      4.057232022285461,
+      3.404968023300171,
+      4.07434868812561
+    ],
+    "meshes": 3,
+    "triangles": 95000,
+    "leafAlphaCutoff": 0.45,
+    "manifest": {
+      "id": "polyhaven-island-tree-02-lod2",
+      "source": "https://polyhaven.com/a/island_tree_02",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rob Tuytel": "scanning, processing",
+        "Rico Cilliers": "cleanup, processing"
+      },
+      "sourceFilesHash": "4292954a33702fc0809a2b2f17a310bb36fd1aca",
+      "sourceApiSha256": "744d15500ead24ec5bca96205f2fa54ea1deee58561652d25544e09796ac9739",
+      "sourceFiles": [
+        {
+          "path": "textures/island_tree_02_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_02/island_tree_02_nor_gl_1k.jpg",
+          "bytes": 1157226,
+          "md5": "d8b8bc86de9934a743fc9b0a5470e695",
+          "sha256": "1580d5a42d02f4ede51bfb03972ab0aef3d8acafbd3692276879171007bb70ec"
+        },
+        {
+          "path": "textures/island_tree_02_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_02/island_tree_02_diff_1k.jpg",
+          "bytes": 738738,
+          "md5": "b7435527d9628527ce47d89fc1468e9a",
+          "sha256": "8fc20397ab5d514c119d7a025868414d78e436138d3867a4b7ba12334a72ec3a"
+        },
+        {
+          "path": "textures/island_tree_02_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_02/island_tree_02_arm_1k.jpg",
+          "bytes": 688305,
+          "md5": "e487f91bcb37a2a1109ef6234f1db27e",
+          "sha256": "ada61dd4fad023e699b6314b8b76590017b301719bf74ffc9e20b95893ed62b6"
+        },
+        {
+          "path": "textures/island_tree_02_leaves_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_02/island_tree_02_leaves_nor_gl_1k.jpg",
+          "bytes": 379443,
+          "md5": "a08ffb98b5ffb7dfa682e05a1639c642",
+          "sha256": "07ba461c0c95da4e49a42981766bdb6191d4c3c4d815796c082266dcc3cecdb8"
+        },
+        {
+          "path": "textures/island_tree_02_leaves_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_02/island_tree_02_leaves_diff_1k.jpg",
+          "bytes": 191886,
+          "md5": "1356cbb5a5dd1318f9f2a01eddbf03e1",
+          "sha256": "f56d762a1507754752abf164cc12acbc1e87ce87fa609ac44b98a1b0037c89d8"
+        },
+        {
+          "path": "textures/island_tree_02_leaves_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_02/island_tree_02_leaves_arm_1k.jpg",
+          "bytes": 489476,
+          "md5": "27b06c4a53ff115ed7d51ee94e417257",
+          "sha256": "90da3a072dbcb052715b1313b9dbc69a4aa8a09a31a4b3868411a2bb51d72037"
+        },
+        {
+          "path": "textures/island_tree_02_branches_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_02/island_tree_02_branches_nor_gl_1k.jpg",
+          "bytes": 819101,
+          "md5": "789084affb01f4a22290a848558f5e12",
+          "sha256": "2d67393ba76a0f49cf965fa0c99d8c16268e71e87b1203d35539bfdb971a514e"
+        },
+        {
+          "path": "textures/island_tree_02_branches_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_02/island_tree_02_branches_diff_1k.jpg",
+          "bytes": 528304,
+          "md5": "7792907fe2b2b748c129a2384192a579",
+          "sha256": "bee5ec22196e9e31ad0c95a5a9b4636571cc0124d5bb27a92f1e307d289cc60d"
+        },
+        {
+          "path": "textures/island_tree_02_branches_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_02/island_tree_02_branches_arm_1k.jpg",
+          "bytes": 484806,
+          "md5": "5b6f5b3838f4a8f60fea14fa3a3fef9f",
+          "sha256": "9e3f82263247ce4f619692cea4c4f6fe9936ff465a86623481849062642c7d05"
+        },
+        {
+          "path": "textures/island_tree_02_leaves_alpha_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/island_tree_02/island_tree_02_leaves_alpha_1k.png",
+          "bytes": 57438,
+          "md5": "5ad9fb9a06e70c069bd3d3ba23577375",
+          "sha256": "f4341f147988dbe6b58d9ca841a8f0e4bcff25bc40d05f9877da82006d489c39"
+        },
+        {
+          "path": "island_tree_02_1k.blend",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/island_tree_02/island_tree_02_1k.blend",
+          "bytes": 38795227,
+          "md5": "eeacbddb0ae5ceafa70115d066f21178",
+          "sha256": "424746755d270ad50c020c0fe08fe9f0927e655e1ae26d66964d3a3360dd0cd9"
+        },
+        {
+          "path": "island_tree_02.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_02/island_tree_02_1k.gltf",
+          "bytes": 8545,
+          "md5": "825057164e987894cbfc6c462977fa71",
+          "sha256": "d8c5d9ead41cdbef91a648f40ff60470faa19eb3a7010e59e44cb1a01250f75d"
+        },
+        {
+          "path": "LICENSE-CC0-1.0.txt",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+          "bytes": 7048,
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+        }
+      ],
+      "derivation": {
+        "tool": "Blender 4.3.2",
+        "sourceObject": "island_tree_02_LOD1",
+        "sourceTriangles": 322050,
+        "triangles": 95000,
+        "leafAlpha": {
+          "packedInto": "textures/island_tree_02_leaves_rgba_1k.png",
+          "alphaCutoff": 0.45,
+          "mode": "MASK",
+          "transfer": "linear",
+          "doubleSided": true
+        }
+      },
+      "files": [
+        {
+          "path": "ATTRIBUTION.md",
+          "bytes": 1931,
+          "sha256": "d58dc69385c4c5f8901fb419b13e9a9bfcb069f0555470a26c09ba02b956dbc7"
+        },
+        {
+          "path": "LICENSE-CC0-1.0.txt",
+          "bytes": 7048,
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+        },
+        {
+          "path": "geometry-audit.json",
+          "bytes": 476,
+          "sha256": "c96801e2f656f0f437e5db7568d0db6cab2771b063aea8cc1dbca27902f4e46f"
+        },
+        {
+          "path": "island_tree_02_lod2.bin",
+          "bytes": 6175424,
+          "sha256": "1d729291a0f53cb10636c4c4b439f604c3bb36ebd36f488b4c21b443832a52f2"
+        },
+        {
+          "path": "island_tree_02_lod2.gltf",
+          "bytes": 5554,
+          "sha256": "67b7f23406140e663027083ea286fb4c291d24c713587be0de66a7360479d343"
+        },
+        {
+          "path": "textures/island_tree_02_arm_1k.jpg",
+          "bytes": 688305,
+          "sha256": "ada61dd4fad023e699b6314b8b76590017b301719bf74ffc9e20b95893ed62b6"
+        },
+        {
+          "path": "textures/island_tree_02_branches_arm_1k.jpg",
+          "bytes": 484806,
+          "sha256": "9e3f82263247ce4f619692cea4c4f6fe9936ff465a86623481849062642c7d05"
+        },
+        {
+          "path": "textures/island_tree_02_branches_diff_1k.jpg",
+          "bytes": 528304,
+          "sha256": "bee5ec22196e9e31ad0c95a5a9b4636571cc0124d5bb27a92f1e307d289cc60d"
+        },
+        {
+          "path": "textures/island_tree_02_branches_nor_gl_1k.jpg",
+          "bytes": 819101,
+          "sha256": "2d67393ba76a0f49cf965fa0c99d8c16268e71e87b1203d35539bfdb971a514e"
+        },
+        {
+          "path": "textures/island_tree_02_diff_1k.jpg",
+          "bytes": 738738,
+          "sha256": "8fc20397ab5d514c119d7a025868414d78e436138d3867a4b7ba12334a72ec3a"
+        },
+        {
+          "path": "textures/island_tree_02_leaves_arm_1k.jpg",
+          "bytes": 489476,
+          "sha256": "90da3a072dbcb052715b1313b9dbc69a4aa8a09a31a4b3868411a2bb51d72037"
+        },
+        {
+          "path": "textures/island_tree_02_leaves_nor_gl_1k.jpg",
+          "bytes": 379443,
+          "sha256": "07ba461c0c95da4e49a42981766bdb6191d4c3c4d815796c082266dcc3cecdb8"
+        },
+        {
+          "path": "textures/island_tree_02_leaves_rgba_1k.png",
+          "bytes": 439341,
+          "sha256": "c91b5faccb1554fd83d05b81f528c67b9591d22438f8584e115ff6d965f61b68"
+        },
+        {
+          "path": "textures/island_tree_02_nor_gl_1k.jpg",
+          "bytes": 1157226,
+          "sha256": "1580d5a42d02f4ede51bfb03972ab0aef3d8acafbd3692276879171007bb70ec"
+        }
+      ]
+    },
+    "bytesVerified": true
+  },
+  "convertedCanvasTextures": 30,
+  "camera": {
+    "position": [
+      -35.021367118664315,
+      5.0265,
+      13.460830745839912
+    ],
+    "quaternion": [
+      -0.05834323553217551,
+      0.022929340059663402,
+      0.0013404093818990958,
+      0.9980323218888026
+    ],
+    "targetOverride": null,
+    "fov": 56,
+    "near": 0.1,
+    "far": 2400
+  },
+  "geometryErrors": [],
+  "assetErrors": [],
+  "assets": [
+    {
+      "id": "coastal-terrain",
+      "kind": "terrain",
+      "source": "Original authored height field and grade masks",
+      "license": "Project original",
+      "version": "1",
+      "seed": 20261201,
+      "dimensions": [
+        970,
+        30,
+        1900
+      ]
+    },
+    {
+      "id": "terrain-grass-pbr",
+      "kind": "material",
+      "source": "https://polyhaven.com/a/leafy_grass",
+      "license": "CC0-1.0",
+      "version": "1k-pinned-sha256",
+      "seed": 0
+    },
+    {
+      "id": "terrain-sparse-grass-pbr",
+      "kind": "material",
+      "source": "https://polyhaven.com/a/sparse_grass",
+      "license": "CC0-1.0",
+      "version": "1k-pinned-sha256",
+      "seed": 0
+    },
+    {
+      "id": "terrain-sand-pbr",
+      "kind": "material",
+      "source": "https://polyhaven.com/a/sandy_gravel_02",
+      "license": "CC0-1.0",
+      "version": "1k-pinned-sha256",
+      "seed": 0
+    },
+    {
+      "id": "tidal-stones",
+      "kind": "props",
+      "source": "Original procedural geometry",
+      "license": "Project original",
+      "version": "1",
+      "seed": 20261244,
+      "count": 186
+    },
+    {
+      "id": "coastal-road",
+      "kind": "road",
+      "source": "Original procedural geometry and material maps in src/world/settlement.ts",
+      "license": "Project original",
+      "version": "1",
+      "seed": 20261262,
+      "dimensions": [
+        6.9,
+        0.22,
+        330
+      ]
+    },
+    {
+      "id": "service-lot",
+      "kind": "parking-lot",
+      "source": "Original authored-scale geometry, repairs and markings",
+      "license": "Project original",
+      "version": "1",
+      "seed": 20261262,
+      "dimensions": [
+        31,
+        0.15,
+        64
+      ]
+    },
+    {
+      "id": "tidehouse-marina",
+      "kind": "building",
+      "source": "Original timber/coastal architecture",
+      "license": "Project original",
+      "version": "1",
+      "seed": 20261262,
+      "dimensions": [
+        13.2,
+        6.05,
+        21
+      ]
+    },
+    {
+      "id": "bay-motor-works",
+      "kind": "building",
+      "source": "Original repair workshop",
+      "license": "Project original",
+      "version": "1",
+      "seed": 20261262,
+      "dimensions": [
+        11,
+        5.55,
+        19
+      ]
+    },
+    {
+      "id": "utility-line",
+      "kind": "utility",
+      "source": "Original poles, sagging conductors and transformer",
+      "license": "Project original",
+      "version": "1",
+      "seed": 20261262,
+      "dimensions": [
+        2.2,
+        10.9,
+        312
+      ],
+      "count": 8
+    },
+    {
+      "id": "timber-marina",
+      "kind": "dock",
+      "source": "Original timber pilings, slatted decks, slip fingers and fenders",
+      "license": "Project original",
+      "version": "1",
+      "seed": 20261262,
+      "dimensions": [
+        46.5,
+        4.7,
+        30
+      ]
+    },
+    {
+      "id": "world-surface-maps",
+      "kind": "texture",
+      "source": "Original deterministic canvas albedo/roughness/bump generators in src/world/surfaces.ts",
+      "license": "Project original",
+      "version": "1",
+      "seed": 812,
+      "count": 10
+    },
+    {
+      "id": "polyhaven-asphalt-02",
+      "kind": "texture",
+      "source": "https://polyhaven.com/a/asphalt_02 — Rob Tuytel; acquisition manifest records hashes",
+      "license": "CC0-1.0",
+      "version": "1k-jpg",
+      "seed": 0,
+      "count": 3
+    },
+    {
+      "id": "carconcept-ccby40",
+      "kind": "vehicle",
+      "source": "Eric Chadwick, ©2024 Darmstadt Graphics Group GmbH; original CC0 model by UnityFan. https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/CarConcept — unbranded subset, attribution and SHA-256 manifest in public/assets/vehicles/carconcept/",
+      "license": "CC-BY-4.0",
+      "version": "e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea-biota1",
+      "seed": 20261201,
+      "dimensions": [
+        2.575390934944153,
+        1.2655985311171725,
+        4.799999952316284
+      ],
+      "count": 1
+    },
+    {
+      "id": "biota-original-sedan",
+      "kind": "vehicle",
+      "source": "Original wheel-arch-cut shell, layered paint, glass, interior and rotating wheel geometry in src/world/vehicles.ts",
+      "license": "Project original",
+      "version": "1",
+      "seed": 20261201,
+      "dimensions": [
+        2.37,
+        1.55,
+        4.83
+      ],
+      "count": 7
+    },
+    {
+      "id": "driver-mannequin",
+      "kind": "character-test",
+      "source": "Original simple resin mannequin with wheel-contact arm pose; not a photoreal human",
+      "license": "Project original",
+      "version": "1",
+      "seed": 20261201,
+      "count": 1
+    },
+    {
+      "id": "dashboard-plate-textures",
+      "kind": "texture",
+      "source": "Original procedural dashboard, plate and sidewall graphics in src/world/vehicles.ts",
+      "license": "Project original",
+      "version": "1",
+      "seed": 0,
+      "count": 9
+    },
+    {
+      "id": "biota-palm-mesh-v1",
+      "kind": "vegetation",
+      "source": "Original procedural mesh: src/vegetation/species.ts",
+      "license": "Project-owned original",
+      "version": "1",
+      "seed": 500,
+      "count": 66
+    },
+    {
+      "id": "biota-live-oak-v1",
+      "kind": "vegetation",
+      "source": "Original procedural mesh: src/vegetation/species.ts",
+      "license": "Project-owned original",
+      "version": "1",
+      "seed": 800,
+      "count": 310
+    },
+    {
+      "id": "biota-shrub-biome-v1",
+      "kind": "vegetation",
+      "source": "Original procedural mesh: src/vegetation/species.ts",
+      "license": "Project-owned original",
+      "version": "1",
+      "seed": 900,
+      "count": 329
+    },
+    {
+      "id": "biota-grass-v1",
+      "kind": "vegetation",
+      "source": "Original procedural geometry: src/vegetation/species.ts",
+      "license": "Project-owned original",
+      "version": "1",
+      "seed": 193,
+      "count": 122000
+    },
+    {
+      "id": "polyhaven-island-tree-02-lod2",
+      "kind": "vegetation",
+      "license": "CC0-1.0",
+      "seed": 0,
+      "count": 4,
+      "source": "Island Tree 02 by Rob Tuytel and Rico Cilliers, Poly Haven: https://polyhaven.com/a/island_tree_02. Derived95k LOD; source and retained file hashes in public/assets/vegetation/island_tree_02/asset-manifest.json.",
+      "version": "4292954a33702fc0809a2b2f17a310bb36fd1aca-biota-lod2-95k",
+      "dimensions": [
+        4.057232022285461,
+        3.404968023300171,
+        4.07434868812561
+      ]
+    },
+    {
+      "id": "biota-coastal-waves-v1",
+      "kind": "water",
+      "source": "Original analytic wave/absorption shader: src/water/index.ts; shared spectrum src/water/waves.ts",
+      "license": "Project-owned original",
+      "version": "1",
+      "seed": 20261201
+    },
+    {
+      "id": "biota-working-launch-v1",
+      "kind": "boat",
+      "source": "Original mesh: src/water/boat.ts",
+      "license": "Project-owned original",
+      "version": "1",
+      "seed": 0,
+      "dimensions": [
+        2.34,
+        3.64,
+        6.3
+      ],
+      "count": 1
+    },
+    {
+      "id": "biota-world-wake-v1",
+      "kind": "water",
+      "source": "Original deterministic world-space wake history: src/water/index.ts",
+      "license": "Project-owned original",
+      "version": "1",
+      "seed": 0
+    }
+  ],
+  "sceneManifest": {
+    "file": "scene-manifest.json",
+    "simulationTime": 42,
+    "state": "initial scene before captured sequence",
+    "objects": 645,
+    "instances": 123608,
+    "limitations": [
+      "Bounds cover authored geometry and transforms only; shader wind/waves can move outside them.",
+      "Missing LOD error and collision support remain null/not-implemented; declarations alone are not validation.",
+      "Material IDs identify shared materials; this registry does not serialize every TSL graph/uniform.",
+      "A null assetId means no object-to-provenance link was declared; aggregate asset records remain separate."
+    ]
+  },
+  "exposure": 0.95,
+  "renderSettings": {
+    "shadowMapSize": [
+      2048,
+      2048
+    ],
+    "shadowCascades": 3,
+    "shadowType": 1,
+    "outputColorSpace": "srgb",
+    "toneMapping": 4,
+    "environmentIntensity": 1,
+    "skyRadiance": 0.34,
+    "environmentCaptureRequestedTime": 42,
+    "antialiasing": "TRAA",
+    "screenSpaceIndirectLight": true
+  },
+  "temporalEvidence": {
+    "mode": "fixed-camera-fixed-environment-time",
+    "settleFrames": 65,
+    "simulatedDurationSeconds": 0,
+    "historyStart": "fresh history",
+    "previousStateUpdatedBeforeEachFrame": true,
+    "motionSuitePassed": false,
+    "cameraCutResetTested": false
+  },
+  "frameSequence": [
+    {
+      "index": 0,
+      "frameNumber": 1,
+      "renderedFramesIncludingWarmup": 1,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": "frame-0000.png"
+    },
+    {
+      "index": 1,
+      "frameNumber": 2,
+      "renderedFramesIncludingWarmup": 2,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 2,
+      "frameNumber": 3,
+      "renderedFramesIncludingWarmup": 3,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 3,
+      "frameNumber": 4,
+      "renderedFramesIncludingWarmup": 4,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 4,
+      "frameNumber": 5,
+      "renderedFramesIncludingWarmup": 5,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 5,
+      "frameNumber": 6,
+      "renderedFramesIncludingWarmup": 6,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 6,
+      "frameNumber": 7,
+      "renderedFramesIncludingWarmup": 7,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 7,
+      "frameNumber": 8,
+      "renderedFramesIncludingWarmup": 8,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 8,
+      "frameNumber": 9,
+      "renderedFramesIncludingWarmup": 9,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 9,
+      "frameNumber": 10,
+      "renderedFramesIncludingWarmup": 10,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 10,
+      "frameNumber": 11,
+      "renderedFramesIncludingWarmup": 11,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 11,
+      "frameNumber": 12,
+      "renderedFramesIncludingWarmup": 12,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 12,
+      "frameNumber": 13,
+      "renderedFramesIncludingWarmup": 13,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 13,
+      "frameNumber": 14,
+      "renderedFramesIncludingWarmup": 14,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 14,
+      "frameNumber": 15,
+      "renderedFramesIncludingWarmup": 15,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 15,
+      "frameNumber": 16,
+      "renderedFramesIncludingWarmup": 16,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": "frame-0015.png"
+    },
+    {
+      "index": 16,
+      "frameNumber": 17,
+      "renderedFramesIncludingWarmup": 17,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 17,
+      "frameNumber": 18,
+      "renderedFramesIncludingWarmup": 18,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 18,
+      "frameNumber": 19,
+      "renderedFramesIncludingWarmup": 19,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 19,
+      "frameNumber": 20,
+      "renderedFramesIncludingWarmup": 20,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 20,
+      "frameNumber": 21,
+      "renderedFramesIncludingWarmup": 21,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 21,
+      "frameNumber": 22,
+      "renderedFramesIncludingWarmup": 22,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 22,
+      "frameNumber": 23,
+      "renderedFramesIncludingWarmup": 23,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 23,
+      "frameNumber": 24,
+      "renderedFramesIncludingWarmup": 24,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 24,
+      "frameNumber": 25,
+      "renderedFramesIncludingWarmup": 25,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 25,
+      "frameNumber": 26,
+      "renderedFramesIncludingWarmup": 26,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 26,
+      "frameNumber": 27,
+      "renderedFramesIncludingWarmup": 27,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 27,
+      "frameNumber": 28,
+      "renderedFramesIncludingWarmup": 28,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 28,
+      "frameNumber": 29,
+      "renderedFramesIncludingWarmup": 29,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 29,
+      "frameNumber": 30,
+      "renderedFramesIncludingWarmup": 30,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 30,
+      "frameNumber": 31,
+      "renderedFramesIncludingWarmup": 31,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 31,
+      "frameNumber": 32,
+      "renderedFramesIncludingWarmup": 32,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": "frame-0031.png"
+    },
+    {
+      "index": 32,
+      "frameNumber": 33,
+      "renderedFramesIncludingWarmup": 33,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 33,
+      "frameNumber": 34,
+      "renderedFramesIncludingWarmup": 34,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 34,
+      "frameNumber": 35,
+      "renderedFramesIncludingWarmup": 35,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 35,
+      "frameNumber": 36,
+      "renderedFramesIncludingWarmup": 36,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 36,
+      "frameNumber": 37,
+      "renderedFramesIncludingWarmup": 37,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 37,
+      "frameNumber": 38,
+      "renderedFramesIncludingWarmup": 38,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 38,
+      "frameNumber": 39,
+      "renderedFramesIncludingWarmup": 39,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 39,
+      "frameNumber": 40,
+      "renderedFramesIncludingWarmup": 40,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 40,
+      "frameNumber": 41,
+      "renderedFramesIncludingWarmup": 41,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 41,
+      "frameNumber": 42,
+      "renderedFramesIncludingWarmup": 42,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 42,
+      "frameNumber": 43,
+      "renderedFramesIncludingWarmup": 43,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 43,
+      "frameNumber": 44,
+      "renderedFramesIncludingWarmup": 44,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 44,
+      "frameNumber": 45,
+      "renderedFramesIncludingWarmup": 45,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 45,
+      "frameNumber": 46,
+      "renderedFramesIncludingWarmup": 46,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 46,
+      "frameNumber": 47,
+      "renderedFramesIncludingWarmup": 47,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 47,
+      "frameNumber": 48,
+      "renderedFramesIncludingWarmup": 48,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 48,
+      "frameNumber": 49,
+      "renderedFramesIncludingWarmup": 49,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 49,
+      "frameNumber": 50,
+      "renderedFramesIncludingWarmup": 50,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 50,
+      "frameNumber": 51,
+      "renderedFramesIncludingWarmup": 51,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 51,
+      "frameNumber": 52,
+      "renderedFramesIncludingWarmup": 52,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 52,
+      "frameNumber": 53,
+      "renderedFramesIncludingWarmup": 53,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 53,
+      "frameNumber": 54,
+      "renderedFramesIncludingWarmup": 54,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 54,
+      "frameNumber": 55,
+      "renderedFramesIncludingWarmup": 55,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 55,
+      "frameNumber": 56,
+      "renderedFramesIncludingWarmup": 56,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 56,
+      "frameNumber": 57,
+      "renderedFramesIncludingWarmup": 57,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 57,
+      "frameNumber": 58,
+      "renderedFramesIncludingWarmup": 58,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 58,
+      "frameNumber": 59,
+      "renderedFramesIncludingWarmup": 59,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 59,
+      "frameNumber": 60,
+      "renderedFramesIncludingWarmup": 60,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 60,
+      "frameNumber": 61,
+      "renderedFramesIncludingWarmup": 61,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 61,
+      "frameNumber": 62,
+      "renderedFramesIncludingWarmup": 62,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": null
+    },
+    {
+      "index": 62,
+      "frameNumber": 63,
+      "renderedFramesIncludingWarmup": 63,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": "frame-0062.png"
+    },
+    {
+      "index": 63,
+      "frameNumber": 64,
+      "renderedFramesIncludingWarmup": 64,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": "frame-0063.png"
+    },
+    {
+      "index": 64,
+      "frameNumber": 65,
+      "renderedFramesIncludingWarmup": 65,
+      "time": 42,
+      "cameraPosition": [
+        -35.021367118664315,
+        5.0265,
+        13.460830745839912
+      ],
+      "cameraQuaternion": [
+        -0.05834323553217551,
+        0.022929340059663402,
+        0.0013404093818990958,
+        0.9980323218888026
+      ],
+      "image": "frame-0064.png"
+    }
+  ],
+  "warmup": {
+    "fixedTime": 42,
+    "requestedFrames": 0,
+    "completedFrames": 0,
+    "excludedFromFrameSequence": true
+  },
+  "pixelRange": {
+    "min": 0,
+    "max": 255,
+    "mean": 101.77545685442387
+  },
+  "renderInfo": {
+    "calls": 547,
+    "triangles": 15191650
+  },
+  "image": "/workspace/scratch/df19994fd168/biota-motion-capture/bench/results/motion-fix-v0/V0-sunset-high.png",
+  "imageFrameNumber": 65,
+  "imageRenderedFrameCount": 65,
+  "sourceHashesAtEnd": {
+    "src/atmosphere/environment.ts": "b61463720878f5525e3bf3cdbc134f49b9cea28f15fcf3e7d62d103eb9155c45",
+    "src/core/ambience.ts": "477f2c06723b6c9e304612125a143862bb02971edd837f6fd5dddf3cd7b8655c",
+    "src/core/camera-rigs.ts": "3d48e0aa280dccb0403b7575d05a0da5fe9fb294bc36410caea52f14e9577d79",
+    "src/core/random.ts": "c60c66b163a9cff5427301b9ee7c804abb4772722ae46bd1be062c47cd57f679",
+    "src/core/types.ts": "3e8abff413c4ec48b88fbbe68a839ab2be8a0bec0bcaef7e42e36c6cff411b2c",
+    "src/main.ts": "f279919666b8ec5e74f27f83ce2aec711c02870959e06b199147e350b17d0cee",
+    "src/materials/textures.ts": "73804d5909fcf8901f6592fcbdebd1c8101533b4d88f80377d42a08d64da9335",
+    "src/renderer/instance-motion.ts": "fb27b240f5aa453f1ed32a19b4855e4d9a45e2a0c355bbdc56e6f1c6bef9bec0",
+    "src/renderer/pipeline.ts": "d486c65a356b9aab3bb84cb56bff9ae012efcc3354982728eba230d45e781fc7",
+    "src/renderer/renderer.ts": "8dafaaf0be4f3e4f1fe933cca0b4541bc09503f17047a5a64ef39409bd1c6008",
+    "src/renderer/shadow-camera.ts": "2e1437d2b6acb6ee4d33313525fc752116adffe57c9fabc73e548a51286dac06",
+    "src/style.css": "76414213d6550598a34a71918027d8321f8f49a14dcbbaa26e7d4e6cb26c184b",
+    "src/tools/contracts.ts": "8ca3270d4723fb9892f878fc376c311c2ccad8c2e4a3112dc58f93f12093cd47",
+    "src/tools/presets.ts": "204b6145253159ddd6e4d74a1e2328b3a75715f8765f4d698713d599ebbc93b8",
+    "src/tools/telemetry.ts": "3379b3bdefea64ce28bc11173c12cdbe93fbd1f4d5a8dee0a9f0af7fb9735c0d",
+    "src/tools/validation.ts": "39c7b3aba7f6289545a8c7ddcc4a6474c7a9ab263869a1e60f847075c18b9550",
+    "src/vegetation/README.md": "ba1953e0f969f98e915ad3abf6b4599661feacce136fd851a0529305baddbfd9",
+    "src/vegetation/alpha-mips.ts": "97d6a75702969c851643aae7b6834b3e925ae2cb9e5250688daf04d065d7c9e8",
+    "src/vegetation/detailed-trees.ts": "0cfc3f8408f5bb21d4e9377bd781898c6a64a8a855da2975bdd069b604d895fb",
+    "src/vegetation/geometry.ts": "9569a6a61996502c5b60b8793149d472cc8b6f3c0cc1c85f922d48b1b97d2a40",
+    "src/vegetation/grass.ts": "4e3589defa44b815521bcd340850b833dcf019fbf857a7bb5bb20edfddb3e9d5",
+    "src/vegetation/index.ts": "407951bbb27df6713406350b92d744383e4460b9a086c1551e717dccfe682bc7",
+    "src/vegetation/licensed-tree.ts": "1aaabdd61dbf4295edb0eebff435de600e4b441e22717bafac850c7dd7edd6df",
+    "src/vegetation/material.ts": "071fecadd2858b5e1bb8222f4378c4bab2d028f604a4407a2006224985a93e9e",
+    "src/vegetation/species.ts": "8208b9a0d9e5c1731b39b8472cc81f5295db6c27a0e9b80dec642d75ff7127a7",
+    "src/vegetation/textures.ts": "18378a6d47baea894f085ceb088f93cbcd664bd4d160886e3c5776b6c01e4fd4",
+    "src/water/README.md": "6468e2ceeefeb5ce51dfaf87dca81d1b5859e5c8de6c1836ee0849da08dfcad0",
+    "src/water/boat.ts": "e92884c8583447ef85b3d60cbe0611d33588ff28a20862537eb49db22d7490c9",
+    "src/water/index.ts": "ca971778f9d40eaa50b255e49cb455be638916b616df6a38d44fedb39f124cd1",
+    "src/water/material.ts": "8d70fbfd60e3b0af6a4443b35286557a378acbc02d7184cd330fb0e68bb90605",
+    "src/water/waves.ts": "19a3c35d65bbc46b66d7f9811906d1ab120db453f34ce005aa0b726ae447cfa9",
+    "src/world/geometry.ts": "7fb8414a408bd2106c39f99ac80910dde3f3d29d888c7b493c83ff157bf15bad",
+    "src/world/gltf-validation.ts": "79ff9ac9e924d0b5171d8917c35eb79579cc0a99e18c5eaf075332a0053810c4",
+    "src/world/layout.ts": "11da124ee4657bd862fe02b436c958b199ba6bf44137d3dd76d66172f3b2cf1a",
+    "src/world/pavement.ts": "70300c9419c3a5d3a08ba1e812d29e3d74f5764e91b4ed90df846d52c95cfb91",
+    "src/world/settlement.ts": "ad55f143f14a02b259a3316c16865ce68cb1a3582fa18bcf5856b9e2b179805f",
+    "src/world/surfaces.ts": "9c802907be0af62d5ac5dae01599fa849853e8ae66e6d4ea2f562d1a038e86bc",
+    "src/world/terrain.ts": "e9806d4a96025bfb009dc5e4c5bc020fb8cbc494322279a1e894206d301a0fca",
+    "src/world/traffic-route.ts": "13b32b80b13e04ba7f3ec6bbc6dde341dbbdf1202eb16ba327cdac5c26796052",
+    "src/world/vehicle-asset.ts": "3be9f358563eabb687464668c08eb4021721d0875e4c280c8b665ae8b5a7df12",
+    "src/world/vehicles.ts": "945eff8ff9435830c511945bd8450aed1154a958b8b07f5c83128028603a3630",
+    "bench/custom-motion-audit.ts": "e7e56549ddedcb81335053b206e7fb8c7039e7be7dba02d412ed9a345fb4f409",
+    "bench/frame-selection.ts": "aa967b0fc19b4dedcbf647aa16156c48646377c895adaf5bb6f6a03c0ebcd6f3",
+    "bench/offscreen.ts": "cc059932bb7fb330c659edf8e89df289fc9cf38d4060cc7ad8804bb137a34f8d",
+    "bench/presets.json": "39f2bdfcdd36e49050c2b770f10bdb6b4a8aac31e7195a6fc1ff2d628aa8aba1",
+    "bench/run.ts": "e5ca56b85849561810a0c6ab5a6fc1fc8ddb16899e040ac71f77bedc74cacaf6",
+    "bench/vegetation-motion.ts": "b734d597061d38ea2b59c8aa1c320392e5dde17ddee6050b90c31a82573f5bb3",
+    "package.json": "fda1c1fb1c7b0c0785d88ccf297e843bd16bf27abfb0898ef883f237a616ef9a",
+    "package-lock.json": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405",
+    "assets/materials.json": "388929bf26b3e66a6cee4bc0b54d1773e388a8ad2b5d4a21ac5309aebaf51331",
+    "public/assets/vehicles/carconcept/asset-manifest.json": "8915cf08a9c250e735cefeebd06d6a951301283be6fb0479ba9341d38575a109",
+    "public/assets/vegetation/island_tree_02/asset-manifest.json": "1ebecfa3333df095a0b56b11799d79cdf92c13856f88b67deef7f8b1c3e1d9f3"
+  },
+  "sourceChangedDuringRun": [],
+  "commitAtEnd": "b36905438cd452fb3c948ba656745ec8feae5bc9",
+  "sourceDirtyAtEnd": false,
+  "sourceAuditComplete": true,
+  "cleanSourceCommitEvidence": true,
+  "elapsedMeaning": "Offline native diagnostic wall time only; not real-time FPS, browser performance or target hardware speed."
+}
