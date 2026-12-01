@@ -9,7 +9,9 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --import tsx --test tests/*.test.ts",
     "bench": "node --import tsx bench/run.ts",
-    "bench:offscreen": "node --import tsx bench/offscreen.ts"
+    "bench:offscreen": "node --import tsx bench/offscreen.ts",
+    "bench:motion": "node --import tsx bench/vegetation-motion.ts",
+    "bench:water-motion": "node --import tsx bench/custom-motion-audit.ts"
   },
   "dependencies": { "three": "0.181.2" },
   "devDependencies": {

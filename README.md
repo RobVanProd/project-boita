@@ -47,7 +47,7 @@ The road and cabin presets follow the moving hero car. World phase persists acro
 - Full quality: physically based materials, three blended sun-shadow cascades, Preetham sky, sky PMREM, screened indirect light and temporal reprojection AA, restrained highlight bloom.
 - Explicit inspection quality: the same authored scene with MSAA and no screen GI or temporal resolve. This setting cannot satisfy the full-quality performance gate.
 - Photographic CC0 ground/asphalt materials, original deterministic surface maps, world-scale terrain layers, graded pads and curb/road geometry.
-- Coastal vegetation with rooted shared wind, explicit previous deformation positions, coverage-adjusted leaf mipmaps and 64 m grass instance cells. Four licensed scanned trees supplement the original plant geometry. Thin-leaf diffuse transmission is approximate, with documented coefficients.
+- Coastal vegetation with rooted wind deformation, instance-correct previous positions, coverage-adjusted leaf mipmaps and 64 m grass instance cells. Wind currently acts in each plant prototype's local coordinates; a common spatial wind field remains future work. Four licensed scanned trees supplement the original plant geometry. Thin-leaf diffuse transmission is approximate, with documented coefficients.
 - Multiscale analytic coastal water, physically based transmission, channel-dependent absorption, shoreline foam, buoyant boat motion and aging wake ribbons.
 
 These are implemented systems, **not claims of validated optical accuracy**. The atmosphere combines a baseline analytic sky, sparse projected clouds and distance fog. A ray-marched cloud experiment produced visible banding and was rejected; its source and findings are preserved in [experiments](docs/experiments/README.md). Volumetric clouds, cloud shadows and continuous reflection refresh remain absent. Reflection fallbacks do not include arbitrary offscreen objects. Runtime mesh LOD, octahedral impostors, a calibrated probe field, asset streaming and path-traced same-scene diagnostics remain future work.
@@ -69,6 +69,8 @@ npm run bench -- --url=http://localhost:4173 --mode=benchmark
 The performance gate requires a clean source commit matching the served build, native 1920×1080 internal/output resolution, full quality, identified hardware WebGPU, ten seconds of warm-up and three runs of at least sixty seconds. The initial objective is p95 ≤33.3 ms and p99 ≤50 ms. These are targets, not measurements from this repository's implementation session. Raw GPU timings and resident driver memory remain `null` where unavailable.
 
 Useful URL settings: `?preset=V4&weather=noon&time=42&freeze=1&diagnostic=1&hideUI=1`. `quality=inspection` and `compat=1` explicitly select diagnostic alternatives; exported evidence records them.
+
+The 1 December renderer recovery fixes a measured false-motion defect in instanced vegetation and rocks, plus CSM camera/jitter handling. Open `/review.html` in the app preview for the matched native 1080p before/after images; that page works without WebGPU. The [recovery record](docs/RECOVERY_2026-12-01.md) explains the findings and remaining limits, and the [evidence bundle](public/evidence/recovery/) preserves the PNGs, source audits and native probe results. These software captures do not establish hardware speed or reference parity.
 
 ## Structure
 

@@ -15,7 +15,7 @@ The actual Three.js/TSL scene renders through native Dawn and SwiftShader, inclu
 - A 330 m connected road with 3.45 m lanes, a service lot with grounded curved entrances, original buildings, docks, shore access, utility wires and small props.
 - A licensed detailed hero coupe with an actual cabin, wheel/steering motion and continuous chase/cabin camera rigs. Supporting vehicles follow the same paved loop without camera-dependent respawning.
 - Photographic CC0 ground/asphalt maps with checksums, physically scaled material blends and aligned normal-map tangent axes.
-- Original palms, oaks, shrubs and ground cover, plus four CC0 scanned coastal trees. Rooted shared wind and explicit prior deformation positions support temporal reprojection. The 122,000 grass clumps use spatial instance cells.
+- Original palms, oaks, shrubs and ground cover, plus four CC0 scanned coastal trees. Rooted wind and instance-correct prior deformation positions support temporal reprojection. Wind currently uses each plant prototype's local coordinates; a common spatial field remains unimplemented. The 122,000 grass clumps use spatial instance cells.
 - Coverage-adjusted leaf mipmaps and documented residual coverage error. The licensed tree uses a static 95,000-triangle reduction; this is not a runtime LOD system.
 - Sixteen geometric water waves and sixteen normal-scale components, depth-validated refraction, channel-dependent absorption/scattering, a continuous submerged sandbank, wave-following boat and aging world-space wake.
 - Calibrated analytic sky, sparse projected clouds, three sun-shadow cascades, distance haze, sky reflections, screen GI and temporal resolve. Fixed-time capture sets cloud time before building the reflection environment.
@@ -26,7 +26,11 @@ The actual Three.js/TSL scene renders through native Dawn and SwiftShader, inclu
 
 ## Development evidence
 
-The 35-check automated suite and production build pass. Tests cover actual imported bytes and physical dimensions, required-texture failure, continuous route geometry, cabin clearance, forecourt grading, grass exclusion, wave derivatives, alpha coverage, geometry corruption and timing/build-provenance rejection.
+The 45-check automated suite and production build pass. Tests cover actual imported bytes and physical dimensions, required-texture failure, continuous route geometry, cabin clearance, forecourt grading, grass exclusion, wave derivatives, alpha coverage, geometry corruption and timing/build-provenance rejection. Recovery tests also cover CSM camera ownership, temporal jitter, renderer depth conventions before first render, parented-camera/lens updates, sparse frame readback and a default-off palm-fold experiment.
+
+The interrupted shadow-camera work has been reconstructed. A native signed-velocity probe then found a separate instance-coordinate error: stationary transformed plants reported false motion as large as 0.193237 NDC. The corrected helper gives zero stationary velocity and preserves independently calculated mesh/local-deformation motion, including negative motion and the large-instance path. All seven probe cases pass from clean published source. Separate production water/foam graph probes pass as well. These are small native GPU checks, not full moving-scene acceptance.
+
+[The recovery record](RECOVERY_2026-12-01.md) contains the completed controlled 1080p comparison. At matched 16- and 65-frame history, the corrected scene retains palm fronds, broadleaf clusters and grass that were heavily perforated by background history in the CSM-only capture. The CSM-only defect remains after 65 frames; extra settling alone does not solve it. The corrected run completed from clean published source with unchanged hashes and no shader, geometry or asset errors. The baseline's original dirty flag is retained alongside an independently passing tracked-source audit. The [committed evidence](../public/evidence/recovery/report.json) and `/review.html` page expose the images and settings. Adjacent late frames still vary on fine foliage; no convergence claim follows from the 65-frame count. Browser still capture defaults to 64 frozen settling frames, with the count recorded explicitly.
 
 Native diagnostic renders have exercised the road, overhead, pedestrian, coastal, shallow-water and cabin categories during development. The integrated road comparison reached native 1920 × 1080 with sixteen fixed-time frames. The inspection path also rendered the new water depth/refraction logic under 4× MSAA without reported validation errors. These are individual software runs, not the complete hardware weather matrix.
 
@@ -40,7 +44,7 @@ Development captures live under ignored `bench/results/`; their diagnostics dist
 
 | Gate | State and remaining work |
 | --- | --- |
-| Reference image quality | Below target. Palm silhouettes remain perforated at 1080p; vegetation, building detail, ground transitions and local lighting need more art and rendering work. |
+| Reference image quality | Below target. The large temporal foliage holes are substantially reduced in matched 16- and 65-frame diagnostics. Fine palm edges, coarse/repeated crowns, abrupt grass distribution, building detail and local lighting still need work. |
 | V0–V5 weather matrix | Individual software views exist. The complete hardware matrix and independent visual scoring remain required. |
 | V6 and temporal stability | Continuous route and prior-position paths exist. Full-length camera, wind, shadow, wake and disocclusion inspection is not accepted. |
 | Native 1080p, p95 ≤33.3 ms / p99 ≤50 ms | BLOCKED until identified hardware WebGPU runs. There is no measured target-hardware FPS claim. |

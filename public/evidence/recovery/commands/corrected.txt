@@ -1,0 +1,1 @@
+BIOTA_VULKAN_ICD=/workspace/scratch/ef2c76970195/work/runtime/vk_swiftshader_icd.json node --import tsx bench/offscreen.ts --preset=V0 --weather=sunset --width=1920 --height=1080 --frames=65 --save-at=1,16,32,63,64,65 --diagnostic --out=bench/results/motion-fix-v0

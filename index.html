@@ -26,7 +26,7 @@
       <div class="panel-row"><span>World motion</span><button id="motion-toggle" class="small-button" aria-pressed="false">Pause</button></div>
       <div class="panel-row"><span>Renderer diagnostics</span><button id="diagnostics-toggle" class="small-button" aria-pressed="false">Show</button></div>
       <button id="evidence-button" class="export-button">Export scene evidence <svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4l4 4 4-4M3 13v4h14v-4"/></svg></button>
-      <p class="panel-footnote">Original environment · 1 unit = 1 metre<br/>Visual target and hardware validation remain in progress.<br/><a href="/credits.html" target="_blank" rel="noreferrer">Asset credits</a></p>
+      <p class="panel-footnote">Original environment · 1 unit = 1 metre<br/>Visual target and hardware validation remain in progress.<br/><a href="/review.html">Capture comparison</a> · <a href="/credits.html" target="_blank" rel="noreferrer">Asset credits</a></p>
     </aside>
 
     <aside id="diagnostics" class="diagnostics" hidden><div class="eyebrow">RENDERER EVIDENCE</div><pre id="diagnostics-text">Waiting for first frame…</pre><p id="validation-status"></p></aside>
@@ -40,7 +40,7 @@
     <button id="show-ui" aria-label="Show interface" hidden>Show controls</button>
   </main>
   <div id="loading" class="loading"><div class="loading-inner"><div class="loading-emblem"><span></span><span></span><span></span></div><div class="eyebrow">PROJECT BIOTA</div><h2>A little closer<br/>to the real world.</h2><p id="loading-status">Preparing the coast…</p><div class="loading-track"><div id="loading-progress"></div></div></div><span class="loading-credit">TIDEWATER REACH · ORIGINAL REAL-TIME ENVIRONMENT</span></div>
-  <div id="unsupported" class="unsupported" hidden><div><span class="eyebrow">PROJECT BIOTA</span><h2>A capable browser,<br/>an open coast.</h2><p id="unsupported-message"></p><button id="compatibility-button" class="primary-button">Open compatibility preview</button><p class="support-note">The preview uses WebGL and cannot pass the WebGPU performance benchmark.</p></div></div>
+  <div id="unsupported" class="unsupported" hidden><div><span class="eyebrow">PROJECT BIOTA</span><h2>A capable browser,<br/>an open coast.</h2><p id="unsupported-message"></p><button id="compatibility-button" class="primary-button">Open compatibility preview</button><p><a class="captured-scene-link" href="/review.html">View captured scene</a></p><p class="support-note">The capture review shows rendered stills. The compatibility preview uses WebGL; hardware performance remains unverified.</p></div></div>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

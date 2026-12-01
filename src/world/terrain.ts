@@ -1,9 +1,10 @@
-import { BufferAttribute, Color, Group, Mesh, PlaneGeometry, IcosahedronGeometry, InstancedMesh, Matrix4, Quaternion, Vector3, MeshStandardMaterial } from 'three';
+import { BufferAttribute, Color, Group, Mesh, PlaneGeometry, IcosahedronGeometry, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
 import { MeshStandardNodeMaterial } from 'three/webgpu';
-import { color, float, mix, mx_noise_float, normalMap, positionWorld, smoothstep, texture, vec2, vec3, uniform } from 'three/tsl';
+import { color, float, Fn, mix, mx_noise_float, normalMap, positionLocal, positionPrevious, positionWorld, smoothstep, texture, vec2, vec3, uniform } from 'three/tsl';
 import type { WorldLayout, WorldSystem } from '../core/types';
 import { seededRandom } from '../core/random';
 import { materialTexture } from '../materials/textures';
+import { staticInstancePreviousPosition } from '../renderer/instance-motion';
 
 export function createTerrain(layout: WorldLayout): WorldSystem {
   const group = new Group(); group.name = 'coastal-terrain';
@@ -67,7 +68,15 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   makePatch(380,620,100,160,-78,640,'south-headland');
 
   const rng=seededRandom(layout.seed+43);
-  const rocks=new InstancedMesh(new IcosahedronGeometry(1,2),new MeshStandardMaterial({color:'#817d6d',roughness:0.96}),210);
+  const rockMaterial = new MeshStandardNodeMaterial({color:'#817d6d',roughness:0.96});
+  // r181's instance stage only transforms the current vertex. Retain the same
+  // fixed instance transform for history so stationary stones report zero motion.
+  rockMaterial.positionNode = Fn(() => {
+    const base = positionLocal.toVar();
+    positionPrevious.assign(staticInstancePreviousPosition(base));
+    return base;
+  })();
+  const rocks=new InstancedMesh(new IcosahedronGeometry(1,2),rockMaterial,210);
   const m=new Matrix4(),q=new Quaternion(),s=new Vector3(),v=new Vector3();
   let count=0;
   for(let i=0;i<210;i++) {

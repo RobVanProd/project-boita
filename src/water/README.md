@@ -20,6 +20,8 @@ Foam breakup remains an analytic UV sine mask and can read as regular dotted str
 
 Wave nodes explicitly assign prior displaced positions from prior time/wind. CPU foam ribbons retain a `previousPosition` vertex attribute. The boat's rigid transform uses Three's normal prior-matrix path. Update once per rendered frame. Reset the parent's temporal accumulation on camera cuts or deliberate time jumps. No simulation advance is hidden behind a fixed frame delta.
 
+Run `node --import tsx bench/custom-motion-audit.ts` for a small native water/foam motion check; set `BIOTA_VULKAN_ICD` to an existing Vulkan ICD if required. It uses the production position nodes on 32 × 32 plain-mesh probes, checks frozen motion, a known foam vertex displacement and the moving wave's CPU-derived bounds, then saves signed-velocity JSON and generated vertex WGSL under `bench/results/custom-motion-audit/` (override with `--out=...`). The result records source hashes and remains `SOFTWARE_DIAGNOSTIC`; it does not validate the full scene's temporal resolve or hardware frame rate.
+
 The matched V4 software A/B (`bench/results/native-v4-depth-mix-corrected/` and `native-v4-micro-spectrum/`) shows the depth correction removing the refracted boat duplicate and the broadened micro spectrum reducing the regular glint lattice. A 480 × 270 one-frame inspection smoke also ran with 4× MSAA without shader/geometry errors. These are bounded functional and still-image checks, not hardware performance or reference parity evidence.
 
 Visual and hardware validation remain required; TypeScript/source inspection and short software sequences cannot establish moving-camera stability, complete camera-cut behaviour, all sea states or real-time runtime performance.
