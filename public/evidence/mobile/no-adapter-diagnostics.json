@@ -1,0 +1,153 @@
+{
+  "ready": false,
+  "backend": "unavailable",
+  "adapter": null,
+  "threeRevision": "181",
+  "commit": "364b49ca836d4bc349bd49bcca2e6fd78647ecac",
+  "sourceDirty": null,
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "features": [],
+  "limits": {},
+  "outputResolution": {
+    "width": 0,
+    "height": 0
+  },
+  "internalResolution": {
+    "width": 0,
+    "height": 0
+  },
+  "preset": "V3",
+  "weather": "sunset",
+  "seed": 20261201,
+  "time": 42,
+  "frozen": false,
+  "quality": "high",
+  "qualitySelectionReason": "default-high",
+  "diagnostic": false,
+  "errors": [
+    "The browser could not provide a WebGPU adapter. Enable hardware acceleration or choose the compatibility preview."
+  ],
+  "geometryErrors": [],
+  "assetErrors": [],
+  "assets": [],
+  "telemetry": {
+    "sampleCount": 0,
+    "elapsedMs": 0,
+    "fps": null,
+    "frameIntervalMs": null,
+    "cpuUpdateMs": null,
+    "cpuSubmitMs": null,
+    "gpuMs": null,
+    "scope": "rolling-ui-window",
+    "windowFrames": 240,
+    "retainedSampleCount": 0,
+    "warmStallCount": 0,
+    "droppedSamples": 0,
+    "invalidSamples": 0,
+    "frames": []
+  },
+  "estimatedResidentBytes": null,
+  "drawCalls": null,
+  "renderPassCalls": null,
+  "triangles": null,
+  "reportKind": "compact-device-diagnostics",
+  "viewport": {
+    "width": 1363,
+    "height": 936,
+    "devicePixelRatio": 1,
+    "coarsePointer": false,
+    "maxTouchPoints": 0
+  },
+  "camera": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "target": null,
+    "fov": 49,
+    "near": 0.1,
+    "far": 3000
+  },
+  "renderSettings": {
+    "quality": "high",
+    "samples": 0,
+    "temporalAA": true,
+    "screenSpaceIndirectLight": true,
+    "bloom": true,
+    "shadowCascades": 3,
+    "shadowMapSize": 2048,
+    "shadowMaxFar": 360,
+    "toneMapping": "ACESFilmic",
+    "exposure": null,
+    "skyRadiance": null,
+    "wind": null,
+    "wetness": null
+  },
+  "textures": [],
+  "sceneManifest": {
+    "schemaVersion": 1,
+    "units": "metres",
+    "verticalAxis": "Y",
+    "identityBasis": "deterministic construction path for this scene version and seed",
+    "objectCount": 1,
+    "instanceCount": 0,
+    "instancesIncluded": false,
+    "materials": [],
+    "objects": [
+      {
+        "id": "Tidewater-Reach[0]",
+        "path": "Tidewater-Reach[0]",
+        "parentId": null,
+        "name": "Tidewater Reach",
+        "type": "Scene",
+        "visible": true,
+        "worldTransform": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "worldBounds": null,
+        "materialIds": [],
+        "assetId": null,
+        "geometry": null,
+        "lod": {
+          "status": "not-implemented",
+          "projectedErrorPixels": null,
+          "geometryErrorMetres": null,
+          "levels": []
+        },
+        "collision": {
+          "status": "not-implemented",
+          "proxyId": null,
+          "validated": false
+        }
+      }
+    ],
+    "limitations": [
+      "Bounds cover authored geometry and transforms only; shader wind/waves can move outside them.",
+      "Missing LOD error and collision support remain null/not-implemented; declarations alone are not validation.",
+      "Material IDs identify shared materials; this registry does not serialize every TSL graph/uniform.",
+      "A null assetId means no object-to-provenance link was declared; aggregate asset records remain separate."
+    ]
+  },
+  "hardwareGate": {
+    "eligible": false,
+    "reason": "Requires WebGPU; active backend is unavailable.",
+    "adapterClass": "unknown"
+  },
+  "limitation": "Compact device report: instance matrices and full-run raw timings omitted. Use the documented benchmark for complete acceptance evidence."
+}

@@ -1,0 +1,110 @@
+{
+  "evidenceClass": "SOFTWARE_DIAGNOSTIC",
+  "hardwarePerformance": "BLOCKED",
+  "phoneSpecificFailure": "NOT_REPRODUCED; same-device verification remains required",
+  "parity": "UNVERIFIED",
+  "nativeChecks": [
+    {
+      "report": "road-diagnostics.json",
+      "commit": "cde0751086b8b9c76e01986bbe7c2ad00facefa9",
+      "trackedSourceMatchesCommit": true,
+      "checkedFiles": 55,
+      "sourceChangedDuringRun": [],
+      "sourceDirty": false,
+      "sourceDirtyAtEnd": false,
+      "preset": "V0",
+      "quality": "mobile",
+      "frames": 3,
+      "width": 390,
+      "height": 740,
+      "shaderErrors": [],
+      "renderInfo": {
+        "drawCalls": 735,
+        "renderPassCalls": 3,
+        "totalRenderCalls": 36,
+        "triangles": 8573567,
+        "scope": "Last captured frame; totalRenderCalls alone counts lifetime render invocations, not draw calls."
+      }
+    },
+    {
+      "report": "coast-diagnostics.json",
+      "commit": "cde0751086b8b9c76e01986bbe7c2ad00facefa9",
+      "trackedSourceMatchesCommit": true,
+      "checkedFiles": 55,
+      "sourceChangedDuringRun": [],
+      "sourceDirty": false,
+      "sourceDirtyAtEnd": false,
+      "preset": "V3",
+      "quality": "mobile",
+      "frames": 2,
+      "width": 390,
+      "height": 740,
+      "shaderErrors": [],
+      "renderInfo": {
+        "drawCalls": 765,
+        "renderPassCalls": 3,
+        "totalRenderCalls": 33,
+        "triangles": 8271686,
+        "scope": "Last captured frame; totalRenderCalls alone counts lifetime render invocations, not draw calls."
+      }
+    }
+  ],
+  "startupRegression": {
+    "report": "startup-validation.json",
+    "expectedFailureCaptured": true,
+    "compileResolved": true,
+    "ready": false,
+    "exactMessagesPreserved": true
+  },
+  "uiCheck": {
+    "image": "ui-layout.jpg",
+    "viewports": [
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 667,
+        "height": 375
+      }
+    ],
+    "scope": "Exact HTML/CSS in an explicitly labeled fixture; simulated touch hints and fixture handlers. No scene render or production camera validation."
+  },
+  "artifacts": [
+    {
+      "path": "coast-diagnostics.json",
+      "bytes": 38809,
+      "sha256": "6da5d3cde741e96d5dcd224eaf5cd4651f5a416c4b8a511e6d5bc8403564f65c"
+    },
+    {
+      "path": "mobile-coast.png",
+      "bytes": 272805,
+      "sha256": "193a3e5e4d8f7ea1562e32e6d34268bfcfb598c679a8cd71ca0e4f9259ca21e1"
+    },
+    {
+      "path": "mobile-road.png",
+      "bytes": 330274,
+      "sha256": "f0d681a8e84e340b2a230d2933e1d676b26d26d3ba02a7657e7b91d4ab1217ec"
+    },
+    {
+      "path": "no-adapter-diagnostics.json",
+      "bytes": 3903,
+      "sha256": "52a584c1bf3a26688e8ced3c4c66771d6728828687af1c03c79f3a3c8e7e4f5a"
+    },
+    {
+      "path": "road-diagnostics.json",
+      "bytes": 39295,
+      "sha256": "8344ba349f706a693db1a95a920f1851eb2ee6a637d5b02e03f542222585a549"
+    },
+    {
+      "path": "startup-validation.json",
+      "bytes": 2801,
+      "sha256": "bcc2f27582c6502621c1e5ffac57291eacb9aee30c10ac0ddc5b0fd5f6dbce5f"
+    },
+    {
+      "path": "ui-layout.jpg",
+      "bytes": 62810,
+      "sha256": "9f8ee1c27586c5f9c50567655bb4020c8056f896b2272976b685735d1d7948e5"
+    }
+  ]
+}

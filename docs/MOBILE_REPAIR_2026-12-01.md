@@ -48,7 +48,9 @@ The 55-test suite, TypeScript and production build pass. A deliberate invalid WG
 
 A portrait V0 check at 390 × 740, full quality with normal bloom and three advancing-time frames, renders a complete sky, road, cars and terrain through SwiftShader. It does not reproduce the phone's partial-black output. This short sequence is not a temporal convergence or motion acceptance test.
 
-Native mobile-profile captures and responsive UI inspection are recorded with their source/settings in the follow-up evidence. Native scene execution, browser layout and phone behavior are distinct checks. The available cloud browser has no usable WebGPU/WebGL context; the owner's phone and target desktop GPU have not been measured here. Reference parity and formal hardware performance remain open.
+The [mobile evidence bundle](../public/evidence/mobile/README.md) preserves portrait road and coastal renders from clean published source `cde0751086b8b9c76e01986bbe7c2ad00facefa9`, their raw settings/source hashes, the deliberate shader-failure regression and a labeled responsive UI fixture. Both scene captures completed without shader, geometry or asset errors; an independent audit matched every captured source hash to that Git commit. The road uses three advancing-time frames and the coast uses two, both at 390 × 740. The UI fixture checks 390 × 844 and 667 × 375.
+
+Native scene execution, browser layout and phone behavior are distinct checks. The available cloud browser has no usable WebGPU/WebGL context; the owner's phone and target desktop GPU have not been measured here. Reference parity and formal hardware performance remain open.
 
 ## Reproduce
 
