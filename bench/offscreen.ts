@@ -64,7 +64,7 @@ await captureSourceHashes();
 const metadata: Record<string, unknown> = {
   evidenceClass: 'SOFTWARE_DIAGNOSTIC', hardwareGate: 'BLOCKED', parity: 'UNVERIFIED',
   nativeApi: 'Dawn node-webgpu 0.6.2 / Vulkan', browser: null, commit, sourceDirty, sourceHashes,
-  width, height, internalWidth: width, internalHeight: height, preset, weather, quality, time, frames, warmupFrames, skyOnly, motionStep, saveFrames,
+  width, height, internalWidth: width, internalHeight: height, preset, weather, quality, diagnostic: args.has('diagnostic'), time, frames, warmupFrames, skyOnly, motionStep, saveFrames,
   savedFrameNumbers, savedFrameNumberMeaning: 'One-based captured sequence frame numbers, excluding warm-up. --save-frames additionally saves every frame.',
   shaderErrors: errors, warnings, realtimePerformance: null,
   textureAdaptation: 'Same JPEG bytes decoded to RGBA DataTextures; same procedural Canvas2D drawing executed with native Skia then uploaded as RGBA DataTextures. No HTML image/canvas GPU imports.',

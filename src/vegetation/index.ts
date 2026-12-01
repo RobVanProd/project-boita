@@ -13,6 +13,7 @@ import { createLeafClusterTexture, LEAF_ALPHA_THRESHOLD } from './textures';
 import { GRASS_CELL_SIZE, partitionGrassCells, scatterGrass } from './grass';
 import { createDetailedTreeBatches, detailedTreePlacements } from './detailed-trees';
 import { treeAssetStatus } from './licensed-tree';
+import { staticInstancePreviousPosition } from '../renderer/instance-motion';
 
 interface Placement { x: number; z: number; angle: number; scale: number }
 
@@ -23,8 +24,9 @@ export function createVegetation(layout: WorldLayout): WorldSystem {
   const weight = attribute('bend', 'float');
   function windPosition(grass = false) {
     return Fn(() => {
-      // r181.2 applies instanceMatrix before positionNode. Base is in the batch's
-      // common world-aligned frame; bend remains original vertex root weighting.
+      // r181.2's generated POSITION sub-build runs before instanceMatrix even
+      // though setupPosition() lists instancing first. Wind is prototype-local:
+      // its direction/scale follows each plant's fixed instance transform.
       const base = positionLocal.toVar();
       const phase = base.x.mul(.048).add(base.z.mul(.029));
       const displacement = (timeNode: typeof clock, windNode: typeof wind) => {
@@ -33,8 +35,10 @@ export function createVegetation(layout: WorldLayout): WorldSystem {
         return grass ? vec3(primary.mul(.32).add(flutter), 0, primary.mul(.18))
           : vec3(primary.add(flutter), 0, primary.mul(.37).add(flutter.mul(.5)));
       };
-      // Stock r181 velocity does not retain instance/deformation positions.
-      positionPrevious.assign(base.add(displacement(previousClock, previousWind)));
+      // Apply the same fixed instance transform to the previous deformation.
+      // Without it, stationary plants report large false motion and TRAA pulls
+      // unrelated sky/ground history into their leaves.
+      positionPrevious.assign(staticInstancePreviousPosition(base.add(displacement(previousClock, previousWind))));
       return base.add(displacement(clock, wind));
     })();
   }

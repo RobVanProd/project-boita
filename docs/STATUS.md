@@ -15,7 +15,7 @@ The actual Three.js/TSL scene renders through native Dawn and SwiftShader, inclu
 - A 330 m connected road with 3.45 m lanes, a service lot with grounded curved entrances, original buildings, docks, shore access, utility wires and small props.
 - A licensed detailed hero coupe with an actual cabin, wheel/steering motion and continuous chase/cabin camera rigs. Supporting vehicles follow the same paved loop without camera-dependent respawning.
 - Photographic CC0 ground/asphalt maps with checksums, physically scaled material blends and aligned normal-map tangent axes.
-- Original palms, oaks, shrubs and ground cover, plus four CC0 scanned coastal trees. Rooted shared wind and explicit prior deformation positions support temporal reprojection. The 122,000 grass clumps use spatial instance cells.
+- Original palms, oaks, shrubs and ground cover, plus four CC0 scanned coastal trees. Rooted wind and instance-correct prior deformation positions support temporal reprojection. Wind currently uses each plant prototype's local coordinates; a common spatial field remains unimplemented. The 122,000 grass clumps use spatial instance cells.
 - Coverage-adjusted leaf mipmaps and documented residual coverage error. The licensed tree uses a static 95,000-triangle reduction; this is not a runtime LOD system.
 - Sixteen geometric water waves and sixteen normal-scale components, depth-validated refraction, channel-dependent absorption/scattering, a continuous submerged sandbank, wave-following boat and aging world-space wake.
 - Calibrated analytic sky, sparse projected clouds, three sun-shadow cascades, distance haze, sky reflections, screen GI and temporal resolve. Fixed-time capture sets cloud time before building the reflection environment.
