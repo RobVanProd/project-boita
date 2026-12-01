@@ -214,7 +214,7 @@ function fail(error:unknown){
   const message=error instanceof Error?error.message:String(error);if(!errors.includes(message))errors.push(message);console.error(error);
   ready=false;renderFailed=true;api.ready=false;context?.renderer.setAnimationLoop(null);
   $('loading').hidden=true;$('unsupported').hidden=false;$('unsupported-message').textContent=message;
-  $('mobile-retry').hidden=quality==='mobile'||query.get('compat')==='1';
+  $('mobile-retry').hidden=context?.backend!=='webgpu'||quality==='mobile';
   if(query.get('compat')==='1'){$('compatibility-button').hidden=true;}
 }
 async function start(){
