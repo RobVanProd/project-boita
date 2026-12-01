@@ -10,6 +10,9 @@ import { makeBroadleaf, makeGrass, makePalm } from './species';
 import type { PlantVariant } from './species';
 import { ThinLeafMaterial } from './material';
 import { createLeafClusterTexture, LEAF_ALPHA_THRESHOLD } from './textures';
+import { GRASS_CELL_SIZE, partitionGrassCells, scatterGrass } from './grass';
+import { createDetailedTreeBatches, detailedTreePlacements } from './detailed-trees';
+import { treeAssetStatus } from './licensed-tree';
 
 interface Placement { x: number; z: number; angle: number; scale: number }
 
@@ -70,7 +73,7 @@ export function createVegetation(layout: WorldLayout): WorldSystem {
   }
 
   const meshes: InstancedMesh[] = [];
-  let treeCount = 0, shrubCount = 0, grassCount = 0;
+  let treeCount = 0, shrubCount = 0, grassCount = 0, grassCellCount = 0;
   const matrix = new Matrix4(), quaternion = new Quaternion(), up = new Vector3(0, 1, 0);
   function install(name: string, variant: PlantVariant, placements: Placement[], shrubs = false) {
     if (!placements.length) return;
@@ -87,12 +90,15 @@ export function createVegetation(layout: WorldLayout): WorldSystem {
       });
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere(); mesh.computeBoundingBox();
+      mesh.boundingSphere!.radius += .6; mesh.boundingBox!.expandByScalar(.6);
       group.add(mesh); meshes.push(mesh);
     }
     if (shrubs) shrubCount += placements.length; else treeCount += placements.length;
   }
+  const detailedPlacements = detailedTreePlacements(layout);
   const permitted = (x: number, z: number) => !layout.isReserved(x, z)
-    && !(Math.abs(z - 75) < 6 && x > layout.roadX(z) - 5 && x < layout.shoreX(z) + 2);
+    && !(Math.abs(z - 75) < 6 && x > layout.roadX(z) - 5 && x < layout.shoreX(z) + 2)
+    && !detailedPlacements.some(p => (p.x - x) ** 2 + (p.z - z) ** 2 < 36);
   const palmPlacements: Placement[][] = [[], [], []];
   for (let i = 0; i < 58; i++) {
     const z = -192 + i / 57 * 395 + (random() - .5) * 6;
@@ -133,44 +139,43 @@ export function createVegetation(layout: WorldLayout): WorldSystem {
   }
   install('Wax myrtle scrub', makeBroadleaf(999, 'scrub'), scrubPlacements, true);
 
-  for (let species = 0; species < 2; species++) {
-    const placements: Placement[] = [];
-    const count = species === 0 ? 11200 : 1550;
-    for (let i = 0; i < count * 2 && placements.length < count; i++) {
-      const z = -200 + random() * 400;
-      let x = -130 + random() * 150;
-      if (species === 0 && i % 2 === 0) x = layout.roadX(z) + (random() > .45 ? 1 : -1) * (6.8 + random() * 10);
-      if (species === 1) x = layout.shoreX(z) - 8.5 - random() * 10;
-      const roadOffset = x - layout.roadX(z);
-      const onRoad = Math.abs(z) < 166 && (Math.abs(z) > 124 ? Math.abs(roadOffset) < 9.6 : roadOffset > -5.35 && roadOffset < 6.55);
-      const inLot = x > -72 && x < -11 && z > -55 && z < 12;
-      const inMarina = x > -18 && x < 15 && z > 25 && z < 88;
-      const inAccess = Math.abs(z - 75) < 6 && x > layout.roadX(z) - 5 && x < layout.shoreX(z) + 2;
-      if (onRoad || inLot || inMarina || inAccess || x > layout.shoreX(z) - 4.5) continue;
-      // Patchiness follows local soil zones, never a uniform lawn of random dots.
-      if (Math.sin(x * .15) * Math.cos(z * .09) + random() * .8 < -.4) continue;
-      placements.push({x, z, angle: random() * Math.PI * 2, scale: .7 + random() * .6});
+  const groundNormal = new Vector3(), root = new Vector3(), scale = new Vector3(), yaw = new Quaternion();
+  for (const [species, layer] of (['meadow', 'dune'] as const).entries()) {
+    const geometry = makeGrass(193 + species, layer === 'dune');
+    const placements = scatterGrass(layout, layer);
+    for (const cell of partitionGrassCells(placements)) {
+      const mesh = new InstancedMesh(geometry, grassMaterial, cell.placements.length);
+      mesh.name = `${layer === 'meadow' ? 'Meadow' : 'Dune'} grass cell ${cell.x},${cell.z}`;
+      mesh.userData.grassCell = { x: cell.x, z: cell.z, size: GRASS_CELL_SIZE, layer };
+      mesh.castShadow = false; mesh.receiveShadow = true;
+      cell.placements.forEach((p, i) => {
+        groundNormal.set(layout.heightAt(p.x - .2, p.z) - layout.heightAt(p.x + .2, p.z), .4,
+          layout.heightAt(p.x, p.z - .2) - layout.heightAt(p.x, p.z + .2)).normalize();
+        quaternion.setFromUnitVectors(up, groundNormal).multiply(yaw.setFromAxisAngle(up, p.angle));
+        root.set(p.x, layout.heightAt(p.x, p.z), p.z); scale.setScalar(p.scale);
+        matrix.compose(root, quaternion, scale); mesh.setMatrixAt(i, matrix);
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.computeBoundingSphere(); mesh.computeBoundingBox();
+      // Conservative allowance for the shared wind at the UI's maximum wind=2.
+      mesh.boundingSphere!.radius += .22; mesh.boundingBox!.expandByScalar(.22);
+      group.add(mesh); meshes.push(mesh); grassCellCount++;
     }
-    const geometry = makeGrass(193 + species, species === 1);
-    const mesh = new InstancedMesh(geometry, grassMaterial, placements.length);
-    mesh.name = species === 0 ? 'Meadow grass patches' : 'Dune grass patches';
-    mesh.castShadow = false; mesh.receiveShadow = true;
-    placements.forEach((p, i) => {
-      quaternion.setFromAxisAngle(up, p.angle);
-      matrix.compose(new Vector3(p.x, layout.heightAt(p.x, p.z), p.z), quaternion, new Vector3(p.scale, p.scale, p.scale));
-      mesh.setMatrixAt(i, matrix);
-    });
-    mesh.computeBoundingSphere(); mesh.computeBoundingBox(); group.add(mesh); meshes.push(mesh);
     grassCount += placements.length;
   }
 
+  const detailedTrees = createDetailedTreeBatches(layout, detailedPlacements, windPosition());
+  for (const mesh of detailedTrees.meshes) { group.add(mesh); meshes.push(mesh); }
+  const detailedCount = detailedTrees.asset?.count ?? 0; treeCount += detailedCount;
   const assets: AssetRecord[] = [
     {id: 'biota-palm-mesh-v1', kind: 'vegetation', source: 'Original procedural mesh: src/vegetation/species.ts', license: 'Project-owned original', version: '1', seed: 500, count: palmPlacements.flat().length},
     {id: 'biota-live-oak-v1', kind: 'vegetation', source: 'Original procedural mesh: src/vegetation/species.ts', license: 'Project-owned original', version: '1', seed: 800, count: oakPlacements.flat().length},
     {id: 'biota-shrub-biome-v1', kind: 'vegetation', source: 'Original procedural mesh: src/vegetation/species.ts', license: 'Project-owned original', version: '1', seed: 900, count: shrubCount},
     {id: 'biota-grass-v1', kind: 'vegetation', source: 'Original procedural geometry: src/vegetation/species.ts', license: 'Project-owned original', version: '1', seed: 193, count: grassCount},
+    ...(detailedTrees.asset ? [detailedTrees.asset] : []),
   ];
-  group.userData.statistics = {trees: treeCount, shrubs: shrubCount, grassClumps: grassCount,
+  group.userData.licensedTree = treeAssetStatus();
+  group.userData.statistics = {trees: treeCount, licensedTrees: detailedCount, shrubs: shrubCount, grassClumps: grassCount, grassCells: grassCellCount, grassCellSize: GRASS_CELL_SIZE,
     triangles: meshes.reduce((n, m) => n + (m.geometry.index?.count ?? 0) / 3 * m.count, 0)};
   return {
     group, assets,
@@ -178,6 +183,6 @@ export function createVegetation(layout: WorldLayout): WorldSystem {
       previousClock.value = clock.value; previousWind.value = wind.value;
       clock.value = environment.time; wind.value = environment.wind;
     },
-    dispose() { meshes.forEach(m => m.geometry.dispose()); barkMaterial.map?.dispose(); oakTexture?.dispose(); grapeTexture?.dispose(); barkMaterial.dispose(); leafMaterial.dispose(); palmMaterial.dispose(); grapeMaterial.dispose(); grassMaterial.dispose(); },
+    dispose() { for (const geometry of new Set(meshes.map(m => m.geometry))) geometry.dispose(); meshes.forEach(m => m.dispose()); barkMaterial.map?.dispose(); oakTexture?.dispose(); grapeTexture?.dispose(); detailedTrees.textures.forEach(t => t.dispose()); detailedTrees.materials.forEach(m => m.dispose()); barkMaterial.dispose(); leafMaterial.dispose(); palmMaterial.dispose(); grapeMaterial.dispose(); grassMaterial.dispose(); },
   };
 }

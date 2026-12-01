@@ -1,0 +1,28 @@
+{
+  "source": "island_tree_02_LOD1",
+  "sourceTriangles": 322050,
+  "target": 95000,
+  "triangles": 95000,
+  "materials": {
+    "island_tree_02_leaves": 79202,
+    "island_tree_02_branches": 13821,
+    "island_tree_02": 1977
+  },
+  "uvSets": [
+    "UVMap"
+  ],
+  "bounds": [
+    [
+      -1.9827743768692017,
+      2.0744576454162598
+    ],
+    [
+      -2.9600350856781006,
+      1.1143136024475098
+    ],
+    [
+      -0.016939323395490646,
+      3.3882999420166016
+    ]
+  ]
+}

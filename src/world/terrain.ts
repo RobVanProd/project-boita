@@ -1,6 +1,6 @@
 import { BufferAttribute, Color, Group, Mesh, PlaneGeometry, IcosahedronGeometry, InstancedMesh, Matrix4, Quaternion, Vector3, MeshStandardMaterial } from 'three';
 import { MeshStandardNodeMaterial } from 'three/webgpu';
-import { color, float, mix, mx_noise_float, normalMap, positionWorld, smoothstep, texture, vec2, uniform } from 'three/tsl';
+import { color, float, mix, mx_noise_float, normalMap, positionWorld, smoothstep, texture, vec2, vec3, uniform } from 'three/tsl';
 import type { WorldLayout, WorldSystem } from '../core/types';
 import { seededRandom } from '../core/random';
 import { materialTexture } from '../materials/textures';
@@ -29,8 +29,11 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   const sparseUV = p.xz.div(2).add(vec2(0.37,0.61));
   const sandUV = p.xz.div(2.5);
   const material = new MeshStandardNodeMaterial({roughness:0.91, metalness:0});
-  const sparseAmount = smoothstep(-0.30,0.45,macro).mul(0.72);
-  const grassColor = mix(texture(grass, grassUV).rgb,texture(sparse,sparseUV).rgb,sparseAmount);
+  const sparseAmount = smoothstep(-0.30,0.45,macro).mul(0.40);
+  // The scan includes trampled dry litter. A restrained regrowth tint restores
+  // green leaf albedo while the separate sparse-soil patches retain dry browns.
+  const regrowth=texture(grass,grassUV).rgb.mul(vec3(0.62,0.93,0.48));
+  const grassColor = mix(regrowth,texture(sparse,sparseUV).rgb,sparseAmount);
   const sandColor = texture(sand, sandUV).rgb.mul(color('#e4dbb7'));
   const macroVariation = macro.mul(0.12).add(0.97);
   const tidalWet = float(1).sub(smoothstep(-0.2, 1.6, p.y));
@@ -43,7 +46,8 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   material.normalNode = normalMap(mix(texture(sandNormal,sandUV),landNormal,biome),vec2(0.45));
   material.roughnessNode = mix(texture(sandRough,sandUV).r,landRough,biome).mul(0.25).add(0.65).sub(damp.mul(0.3));
 
-  // Regular half-metre shore grid, then independent outer ground. Shared sampler means no cracks.
+  // Near grid spacing is 1.30 × 1.65 m; outer patches use coarser sampling of
+  // the same height field. Runtime terrain LOD and stitched transitions are absent.
   const makePatch = (width:number, depth:number, sx:number, sz:number, cx:number, cz:number, name:string) => {
     const g = new PlaneGeometry(width,depth,sx,sz); g.rotateX(-Math.PI/2);g.translate(cx,0,cz);
     const a = g.getAttribute('position') as BufferAttribute;
@@ -76,7 +80,7 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   }
   rocks.count=count;rocks.castShadow=true;rocks.receiveShadow=true;rocks.name='tidal-stones';rocks.computeBoundingSphere();group.add(rocks);
   return { group, update:e=>{wetness.value=e.wetness;}, assets:[
-    {id:'coastal-terrain',kind:'terrain',source:'Original authored height field and grade masks',license:'Project original',version:'1',seed:layout.seed,dimensions:[830,30,1700]},
+    {id:'coastal-terrain',kind:'terrain',source:'Original authored height field and grade masks',license:'Project original',version:'1',seed:layout.seed,dimensions:[970,30,1900]},
     {id:'terrain-grass-pbr',kind:'material',source:'https://polyhaven.com/a/leafy_grass',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
     {id:'terrain-sparse-grass-pbr',kind:'material',source:'https://polyhaven.com/a/sparse_grass',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
     {id:'terrain-sand-pbr',kind:'material',source:'https://polyhaven.com/a/sandy_gravel_02',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},

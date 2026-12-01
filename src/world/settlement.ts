@@ -4,6 +4,7 @@ import { seededRandom, smoothstep } from '../core/random';
 import { batchStatic, box, quad, rod } from './geometry';
 import { signTexture, surfaceMaterial, tintMaterial } from './surfaces';
 import { materialTexture } from '../materials/textures';
+import { forecourtFilletEdge, FORECOURT_CORNER_RADIUS, FORECOURT_MAX_Z, FORECOURT_MIN_Z } from './pavement';
 
 const UP = new Vector3(0, 1, 0);
 
@@ -45,7 +46,25 @@ export function createSettlement(layout: WorldLayout): WorldSystem {
     const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     const m = new Mesh(g, material); m.receiveShadow = true; raw.add(m); return m;
   };
-  strip(0, 10.5, -155, 155, 2.656, soil);
+  // A wide, flat brown overlay produced a triangular slab at the forecourt end in the chase view.
+  // Only the actual granular pavement margins receive an overlay; alpha fades onto the graded ground.
+  const gravel=soil.clone();gravel.name='graded-gravel-pavement-transition';gravel.color.set('#e4dbb7');gravel.map=materialTexture('sandy_gravel_02','diff');gravel.normalMap=materialTexture('sandy_gravel_02','nor_gl');gravel.bumpMap=null;gravel.normalScale.set(.30,.30);gravel.vertexColors=true;gravel.transparent=true;gravel.depthWrite=false;gravel.roughness=.96;
+  const gravelRibbon=(pairs:Array<[[number,number],[number,number]]>)=>{
+    const positions:number[]=[],uvs:number[]=[],colors:number[]=[],indices:number[]=[];
+    for(let i=0;i<pairs.length;i++){
+      for(let edge=0;edge<2;edge++){const[x,z]=pairs[i][edge];positions.push(x,layout.heightAt(x,z)+.005,z);uvs.push(x/2,z/2);colors.push(1,1,1,edge===0?.88:0);}
+      if(i<pairs.length-1){const k=i*2;indices.push(k,k+2,k+1,k+1,k+2,k+3);}
+    }
+    const geometry=new BufferGeometry();geometry.setAttribute('position',new Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new Float32BufferAttribute(uvs,2));geometry.setAttribute('color',new Float32BufferAttribute(colors,4));geometry.setIndex(indices);geometry.computeVertexNormals();
+    if(geometry.getAttribute('normal').getY(0)<0){for(let i=0;i<indices.length;i+=3)[indices[i+1],indices[i+2]]=[indices[i+2],indices[i+1]];geometry.setIndex(indices);geometry.computeVertexNormals();}
+    // Both road margins use the same construction; double-sided coverage keeps either winding valid.
+    const material=gravel.clone();material.side=DoubleSide;const mesh=new Mesh(geometry,material);mesh.receiveShadow=true;raw.add(mesh);
+  };
+  for(const side of[-1,1]){
+    const pairs:Array<[[number,number],[number,number]]>=[];
+    for(let i=0;i<=248;i++){const z=-155+i*1.25,center=layout.roadX(z),outer=5.03+.10*Math.sin(z*.61)+.07*Math.sin(z*.17);pairs.push([[center+side*4.12,z],[center+side*outer,z]]);}
+    gravelRibbon(pairs);
+  }
   strip(0, 8.45, -155, 155, 2.676, asphalt);
   for (const x of [-.13, .13]) strip(x, .085, -132, 132, 2.683, yellow);
   for (const x of [-3.43, 3.43]) strip(x, .11, -132, 132, 2.684, white);
@@ -85,6 +104,35 @@ export function createSettlement(layout: WorldLayout): WorldSystem {
     const p:number[]=[],uv:number[]=[],index:number[]=[];
     for(let i=0;i<=32;i++){const z=-54+i*2;for(const x of[-71,layout.roadX(z)-4.19]){p.push(x,2.69,z);uv.push(x/3,z/3);}if(i<32){const k=i*2;index.push(k,k+2,k+1,k+1,k+2,k+3);}}
     const g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(p,3));g.setAttribute('uv',new Float32BufferAttribute(uv,2));g.setIndex(index);g.computeVertexNormals();const lot=new Mesh(g,lotAsphalt);lot.receiveShadow=true;raw.add(lot);
+    const pairs:Array<[[number,number],[number,number]]>=[],edge=layout.roadX(10)-4.19;
+    for(let x=-71;x<=edge;x+=.7)pairs.push([[x,9.98],[x,10.64+.09*Math.sin(x*1.4)]]);
+    pairs.push([[edge,9.98],[edge,10.64]]);gravelRibbon(pairs);
+    // Grounded pavement thickness, with outward-facing edges rather than an open single-plane pad.
+    const northEnd=edge-FORECOURT_CORNER_RADIUS;
+    quad(raw,[[-71,2.69,10],[-71,layout.heightAt(-71,10)+.001,10],[northEnd,layout.heightAt(northEnd,10)+.001,10],[northEnd,2.69,10]],oldPatch,[10,.02]);
+    const southEnd=layout.roadX(FORECOURT_MIN_Z)-4.19-FORECOURT_CORNER_RADIUS;
+    quad(raw,[[-71,2.69,FORECOURT_MIN_Z],[southEnd,2.69,FORECOURT_MIN_Z],[southEnd,layout.heightAt(southEnd,FORECOURT_MIN_Z)+.001,FORECOURT_MIN_Z],[-71,layout.heightAt(-71,FORECOURT_MIN_Z)+.001,FORECOURT_MIN_Z]],oldPatch,[10,.02]);
+    quad(raw,[[-71,2.69,FORECOURT_MIN_Z],[-71,layout.heightAt(-71,FORECOURT_MIN_Z)+.001,FORECOURT_MIN_Z],[-71,layout.heightAt(-71,FORECOURT_MAX_Z)+.001,FORECOURT_MAX_Z],[-71,2.69,FORECOURT_MAX_Z]],oldPatch,[20,.02]);
+  }
+  // Real four-metre outside-corner fillets join both ends of the forecourt to the roadside.
+  // The hard square cutoff previously read as a trench against the shoulder and pole shadow.
+  const cornerAsphalt=lotAsphalt.clone();cornerAsphalt.name='forecourt-corner-asphalt';
+  for(const direction of[-1,1]){
+    const start=direction>0?FORECOURT_MAX_Z:FORECOURT_MIN_Z,positions:number[]=[],uvs:number[]=[],indices:number[]=[],outer:Vector3[]=[],pairs:Array<[[number,number],[number,number]]>=[];
+    for(let i=0;i<=32;i++){
+      const z=start+direction*FORECOURT_CORNER_RADIUS*i/32,edge=forecourtFilletEdge(layout,z)!;
+      const y=2.69-.014*edge.u;
+      for(const x of[edge.outerX,edge.innerX]){positions.push(x,y,z);uvs.push(x/3,z/3);}
+      outer.push(new Vector3(edge.outerX,y,z));pairs.push([[edge.outerX+.02,z],[edge.outerX-.48,z+direction*.23]]);
+      if(i<32){const k=i*2;if(direction>0)indices.push(k,k+2,k+1,k+1,k+2,k+3);else indices.push(k,k+1,k+2,k+1,k+3,k+2);}
+    }
+    const geometry=new BufferGeometry();geometry.setAttribute('position',new Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new Float32BufferAttribute(uvs,2));geometry.setIndex(indices);geometry.computeVertexNormals();
+    const mesh=new Mesh(geometry,cornerAsphalt);mesh.receiveShadow=true;raw.add(mesh);
+    for(let i=0;i<outer.length-1;i++){
+      const a=outer[i],b=outer[i+1];const vertices:[number,number,number][]=[[a.x,a.y,a.z],[a.x,layout.heightAt(a.x,a.z)+.001,a.z],[b.x,layout.heightAt(b.x,b.z)+.001,b.z],[b.x,b.y,b.z]];
+      if(direction<0)vertices.reverse();quad(raw,vertices,oldPatch,[.25,.04]);
+    }
+    gravelRibbon(pairs);
   }
   quad(raw, [[-44, 2.692, -18], [-44, 2.692, -6], [layout.roadX(-6) - 3.5, 2.692, -6], [layout.roadX(-18) - 3.5, 2.692, -18]], asphalt, [4, 3]);
   for (let z = -49; z < -11; z += 2.75) {

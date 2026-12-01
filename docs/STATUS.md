@@ -2,46 +2,53 @@
 
 ## Acceptance state
 
-**Working implementation; reference parity UNVERIFIED. Current images remain below the supplied reference. Hardware performance is BLOCKED in the available execution environment.**
+**Reference parity has not been achieved. The current scene remains below the supplied images. Hardware performance is BLOCKED in the available execution environment. Formal visual and motion acceptance remain UNVERIFIED.**
 
-The cloud browser provides neither a usable WebGPU adapter nor a WebGL 2 context. The connected-browser tool also reports that an originating browser context is unavailable. These are observed access limits, not renderer frame rates. The owner's Linux machine reserved for another rendering project was not used.
+The cloud browser provides neither a usable WebGPU adapter nor a WebGL 2 context. The connected-browser tool reports that an originating browser context is unavailable. These are observed access limits, not frame-rate measurements. The owner’s Linux machine reserved for another rendering project was not used.
 
-The actual Three.js/TSL scene has now rendered through native Dawn and SwiftShader, including full-quality cascaded shadows, screen-space indirect light and temporal AA. These are explicitly **SOFTWARE_DIAGNOSTIC** images. They establish that the tested shaders can execute and provide useful image review; they do not establish interactive browser speed, hardware correctness, temporal acceptance or parity.
+The actual Three.js/TSL scene renders through native Dawn and SwiftShader, including the full-quality cascaded shadows, screen-space indirect light and temporal AA. These outputs are explicitly **SOFTWARE_DIAGNOSTIC**. They establish shader execution and support image review; they do not establish interactive browser speed, target-hardware correctness or reference parity.
 
 ## Implemented
 
-- Pinned dependencies, reproducible TypeScript/Vite build, explicit adapter/device ownership, actual-backend verification and fail-closed hardware classification.
-- Six reference-category views, an additional continuous review route, free camera, weather/wind/exposure controls and evidence export.
-- A 330 m connected road with 3.45 m lanes, graded service lot, original buildings, docks, shore-access ramp, utility wires and purposeful small props.
-- Continuous traffic, steering and wheel motion based on route geometry, moving chase/cabin views and measured cabin clearance.
-- Photographic CC0 ground/asphalt source maps with checksums, world-scale material blends and aligned normal-map tangent axes.
-- Instanced palms, oaks, shrubs and ground cover, original leaf-cluster textures, rooted shared wind and explicit previous deformation positions.
-- Shared CPU/TSL water waves, depth-dependent absorption/refraction, an actual submerged sandbank, wave-following launch and aging world-space wake.
-- A calibrated analytic Preetham sky shared by background and reflection capture, three sun-shadow cascades, distance haze, screen GI and temporal resolve.
-- Raw frame telemetry, rejection of software/unknown-adapter performance claims, deterministic camera/weather cases and a user-local benchmark runner.
-- On-demand scene manifests with world transforms, authored bounds, instances and materials. Missing LOD/collision/probe support is marked explicitly rather than invented.
+- Pinned dependencies, repeatable TypeScript/Vite build, explicit adapter/device ownership, actual-backend verification and fail-closed hardware classification.
+- Six reference-category views, a continuous review route, free camera, weather/wind/exposure controls, image capture and evidence export.
+- A 330 m connected road with 3.45 m lanes, a service lot with grounded curved entrances, original buildings, docks, shore access, utility wires and small props.
+- A licensed detailed hero coupe with an actual cabin, wheel/steering motion and continuous chase/cabin camera rigs. Supporting vehicles follow the same paved loop without camera-dependent respawning.
+- Photographic CC0 ground/asphalt maps with checksums, physically scaled material blends and aligned normal-map tangent axes.
+- Original palms, oaks, shrubs and ground cover, plus four CC0 scanned coastal trees. Rooted shared wind and explicit prior deformation positions support temporal reprojection. The 122,000 grass clumps use spatial instance cells.
+- Coverage-adjusted leaf mipmaps and documented residual coverage error. The licensed tree uses a static 95,000-triangle reduction; this is not a runtime LOD system.
+- Sixteen geometric water waves and sixteen normal-scale components, depth-validated refraction, channel-dependent absorption/scattering, a continuous submerged sandbank, wave-following boat and aging world-space wake.
+- Calibrated analytic sky, sparse projected clouds, three sun-shadow cascades, distance haze, sky reflections, screen GI and temporal resolve. Fixed-time capture sets cloud time before building the reflection environment.
+- Gradual wetting/drying when changing weather interactively. Benchmark API and startup presets use immediate wetness snapshots for repeatability.
+- Required glTF textures must contain decoded pixels before either imported model can become ready. Missing images fail visibly rather than silently removing material detail.
+- Raw timing evidence, complete stall retention, clean-build provenance checks, native source hashes before/after capture, and rejection of software/unknown-adapter performance claims.
+- Scene manifests with authored bounds, transforms, instances and material records. Missing LOD/collision/probe fields remain explicitly unsupported.
 
-## Current evidence
+## Development evidence
 
-The production build passes. The current 27-check suite passes, including analytic wave derivatives against independent finite differences, source-byte integrity, geometry corruption detection, continuous vehicle motion, cabin clearance and retention of old frame stalls in evidence.
+The 35-check automated suite and production build pass. Tests cover actual imported bytes and physical dimensions, required-texture failure, continuous route geometry, cabin clearance, forecourt grading, grass exclusion, wave derivatives, alpha coverage, geometry corruption and timing/build-provenance rejection.
 
-Native high-quality diagnostic frames have completed with no shader, geometry or asset validation errors for the coastal view, pedestrian view, chase view and shallow-water view. Captures use 960 × 540 output and several fixed-time temporal frames during iteration. Each native run records exact source hashes, camera, adapter and errors. This resolution and software adapter cannot satisfy the native 1920 × 1080 hardware gate.
+Native diagnostic renders have exercised the road, overhead, pedestrian, coastal, shallow-water and cabin categories during development. The integrated road comparison reached native 1920 × 1080 with sixteen fixed-time frames. The inspection path also rendered the new water depth/refraction logic under 4× MSAA without reported validation errors. These are individual software runs, not the complete hardware weather matrix.
 
-Image review has already led to concrete fixes: fuller crowns, grass instead of rock-like turf, a continuous shore-access ramp, curved car panels, corrected boat framing, a visible sandbank, removal of excess water clearcoat, filtered unresolved wave normals, shared sky/exposure calibration and removal of cloud-projection columns. These changes improve the prototype; they do not close the acceptance gates.
+Image review produced concrete corrections: the actual detailed coupe/cabin, fuller plant geometry, dense physically narrow grass, leaf mip coverage, graded access and forecourt junctions, continuous boat framing, a visible sandbank, irregular water components, and removal of cyan/black refraction artifacts. The near-car framing now permits a clearer material and contact review.
 
-## Open visual and engineering gates
+The volumetric-cloud experiment was rejected. Its first version terminated externally before readback; the texture-based version ran but showed obvious horizontal bands in both the road and coastal images. The runtime restores the cleaner projected-cloud baseline. [Experimental source and findings](experiments/README.md) remain available so a successful compile cannot be mistaken for a successful visual result.
 
-| Gate | State / remaining work |
+Development captures live under ignored `bench/results/`; their diagnostics distinguish dirty source, changed files and exact settings. A release evidence bundle must identify the exact clean source commit separately from any later documentation commit. Selected images cannot establish motion stability or real-time performance.
+
+## Open gates
+
+| Gate | State and remaining work |
 | --- | --- |
-| Reference visual quality | Below target: vehicle/plant art, water spectrum, seabed detail and local light transport still need improvement |
-| V0–V5 weather matrix | Individual software frames exist; complete hardware matrix and independent visual scoring still required |
-| V6 and motion stability | Continuous route implemented; video inspection for shadows, alpha coverage, wind, wake and history remains open |
-| Native 1080p, p95 ≤33.3 ms / p99 ≤50 ms | BLOCKED until identified hardware WebGPU runs; no measured hardware FPS claim |
-| Indirect illumination | Sky PMREM plus screen GI; no calibrated spatial probe field or matched path-traced comparison |
-| Moving-cloud coherence | Visible clouds move; reflection environment refreshes on weather changes, not every cloud movement |
-| Vegetation LOD / impostors | Not implemented; current geometry is instanced detailed meshes |
-| Water optics | Shared bathymetry and waves implemented; remaining regular patterns and weak seabed visibility are under review |
-| Scene contract | Authored bounds/material/instance export exists; full object provenance linkage, collision proxies and LOD error data remain incomplete |
-| Parity / exceeding the reference | UNVERIFIED; no selected screenshot or successful build can establish it |
+| Reference image quality | Below target. Palm silhouettes remain perforated at 1080p; vegetation, building detail, ground transitions and local lighting need more art and rendering work. |
+| V0–V5 weather matrix | Individual software views exist. The complete hardware matrix and independent visual scoring remain required. |
+| V6 and temporal stability | Continuous route and prior-position paths exist. Full-length camera, wind, shadow, wake and disocclusion inspection is not accepted. |
+| Native 1080p, p95 ≤33.3 ms / p99 ≤50 ms | BLOCKED until identified hardware WebGPU runs. There is no measured target-hardware FPS claim. |
+| Indirect light and reflections | Sky PMREM plus screen GI. No calibrated spatial probe field, arbitrary offscreen object reflection or matched same-scene path-traced reference. |
+| Atmosphere | Analytic sky, projected clouds and distance fog. Volumetric clouds failed the visual experiment; moving-cloud shadows and continuous reflection refresh are absent. |
+| Vegetation LOD / impostors | Not implemented. Current detailed meshes and grass cells do not satisfy projected-error or directional-impostor gates. |
+| Water optics | Depth and surface geometry agree, and visible refraction failures were corrected. Seabed detail, foam breakup, offscreen refraction and full-motion stability still need review. |
+| Scene contract | Authored bounds/material/instance export exists. Complete object provenance linkage, collision proxies, stitched terrain transitions and LOD error data remain incomplete. |
+| Comparable or better than the reference | Not achieved. Formal acceptance needs the prescribed visual, motion and hardware evidence; no selected still or successful build closes it. |
 
-Keep the slice compact. Continue from the weakest visible reference dimension and keep software evidence separate from hardware acceptance.
+Keep the slice compact. Continue from measured visual failures, and keep software diagnostics separate from hardware acceptance.

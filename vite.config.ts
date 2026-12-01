@@ -1,8 +1,13 @@
 import { defineConfig } from 'vite';
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 let revision = 'uncommitted';
-try { revision = execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim(); } catch { /* first checkout */ }
-export default defineConfig({
-  define: { __BIOTA_COMMIT__: JSON.stringify(revision) },
+let sourceDirty:boolean|null = null;
+try {
+  revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  sourceDirty = Boolean(execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim());
+} catch { /* Preserve unknown provenance when Git information is unavailable. */ }
+export default defineConfig(({ command }) => ({
+  // HMR can change modules after config evaluation; it is not an immutable build.
+  define: { __BIOTA_COMMIT__: JSON.stringify(revision), __BIOTA_SOURCE_DIRTY__: JSON.stringify(command === 'build' ? sourceDirty : null) },
   build: { target: 'es2022', chunkSizeWarningLimit: 1500 },
-});
+}));

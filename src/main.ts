@@ -8,7 +8,9 @@ import { layout } from './world/layout';
 import { createTerrain } from './world/terrain';
 import { createSettlement } from './world/settlement';
 import { createVehicles } from './world/vehicles';
+import { prepareVehicleAsset } from './world/vehicle-asset';
 import { createVegetation } from './vegetation';
+import { prepareTreeAsset } from './vegetation/licensed-tree';
 import { createWater } from './water';
 import { awaitTextures, textureFailures, textureInventory } from './materials/textures';
 import { FrameTelemetry } from './tools/telemetry';
@@ -20,6 +22,7 @@ import { CoastalAmbience } from './core/ambience';
 import { trackBoatCamera } from './core/camera-rigs';
 
 declare const __BIOTA_COMMIT__:string;
+declare const __BIOTA_SOURCE_DIRTY__:boolean|null;
 const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id)! as T;
 const query=new URLSearchParams(location.search);
 const errors:string[]=[];
@@ -38,7 +41,7 @@ let quality:RenderQuality=query.get('quality')==='inspection'?'inspection':'high
 let diagnostic=query.get('diagnostic')==='1';
 let preset:PresetId=(CAMERA_PRESETS.find(p=>p.id===query.get('preset'))?.id??'V3');
 const requestedWeather=query.get('weather')??'sunset';
-let weather:Weather=(requestedWeather in WEATHER?requestedWeather:'sunset') as Weather;
+let weather:Weather=(Object.hasOwn(WEATHER,requestedWeather)?requestedWeather:'sunset') as Weather;
 const initialTime=Number(query.get('time')??42);
 let time=Number.isFinite(initialTime)?Math.max(0,initialTime):42;
 let frozen=query.get('freeze')==='1';
@@ -65,14 +68,18 @@ function setPreset(id:PresetId,reset=true){
   $('view-description').textContent=description[id];
   if(reset&&pipeline)pipeline.resetHistory();
 }
-async function setWeather(value:Weather){
-  if(!(value in WEATHER))throw new Error(`Unknown weather ${value}`);
+async function setWeather(value:Weather,instantWetness=false){
+  if(!Object.hasOwn(WEATHER,value))throw new Error(`Unknown weather ${value}`);
   ready=false;api.ready=false;weather=value;
   document.querySelectorAll<HTMLButtonElement>('[data-weather]').forEach(b=>b.classList.toggle('selected',b.dataset.weather===value));
-  await atmosphere.setWeather(value);atmosphere.setWetnessImmediate();
+  await atmosphere.setWeather(value);if(instantWetness)atmosphere.setWetnessImmediate();
+  syncWeatherControls();
+  pipeline?.resetHistory();ready=true;api.ready=true;
+}
+function syncWeatherControls(){
+  document.querySelectorAll<HTMLButtonElement>('[data-weather]').forEach(b=>b.classList.toggle('selected',b.dataset.weather===weather));
   $('wind-value').textContent=atmosphere.state.wind.toFixed(1);$<HTMLInputElement>('wind').value=String(atmosphere.state.wind);
   $<HTMLInputElement>('exposure').value=String(context.renderer.toneMappingExposure);$('exposure-value').textContent=context.renderer.toneMappingExposure.toFixed(2);
-  pipeline?.resetHistory();ready=true;api.ready=true;
 }
 function setFrozen(value:boolean){frozen=value;$('motion-toggle').textContent=frozen?'Resume':'Pause';$('motion-toggle').setAttribute('aria-pressed',String(frozen));}
 function setHidden(value:boolean){$('interface').classList.toggle('is-hidden',value);$('show-ui').hidden=!value;}
@@ -87,7 +94,7 @@ function getDiagnostics():BiotaDiagnostics {
   const info=context?.renderer.info;
   return {
     ready,backend:context?.backend??'unavailable',adapter:context?.adapter??null,
-    threeRevision:REVISION,commit:__BIOTA_COMMIT__,browser:navigator.userAgent,
+    threeRevision:REVISION,commit:__BIOTA_COMMIT__,sourceDirty:__BIOTA_SOURCE_DIRTY__,browser:navigator.userAgent,
     features:context?.features??[],limits:context?.limits??{},
     outputResolution:{width:size.x,height:size.y},internalResolution:{width:size.x,height:size.y},
     preset,weather,seed:layout.seed,time,frozen,quality,diagnostic,
@@ -96,7 +103,7 @@ function getDiagnostics():BiotaDiagnostics {
     estimatedResidentBytes:null,drawCalls:info?.render.calls??null,triangles:info?.render.triangles??null,
   };
 }
-const api:BiotaApi={ready:false,setPreset,setWeather:(w)=>{void setWeather(w).catch(fail);},setTime:(seconds)=>{if(!Number.isFinite(seconds)||seconds<0)throw new Error('Time must be a finite nonnegative number');time=seconds;atmosphere?.update(time,0);if(atmosphere)systems.forEach(s=>s.update(atmosphere.state));pipeline?.resetHistory();},freeze:setFrozen,getDiagnostics,resetTelemetry:()=>telemetry.reset(),capture:async()=>{systems.forEach(s=>s.update(atmosphere.state));pipeline.render();return $<HTMLCanvasElement>('world').toDataURL('image/png');}};
+const api:BiotaApi={ready:false,setPreset,setWeather:(w)=>{void setWeather(w,true).catch(fail);},setTime:(seconds)=>{if(!Number.isFinite(seconds)||seconds<0)throw new Error('Time must be a finite nonnegative number');time=seconds;atmosphere?.update(time,0);if(atmosphere)systems.forEach(s=>s.update(atmosphere.state));pipeline?.resetHistory();},freeze:setFrozen,getDiagnostics,resetTelemetry:()=>telemetry.reset(),capture:async()=>{systems.forEach(s=>s.update(atmosphere.state));pipeline.render();return $<HTMLCanvasElement>('world').toDataURL('image/png');}};
 window.__BIOTA__=api;
 
 function updateCamera(delta:number,elapsed=delta){
@@ -171,7 +178,7 @@ function wireControls(){
   window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
   window.addEventListener('resize',resize);
   document.addEventListener('biota:device-lost',e=>fail(new Error((e as CustomEvent).detail)));
-  setFrozen(frozen);setHidden(query.get('hideUI')==='1');
+  syncWeatherControls();setFrozen(frozen);setHidden(query.get('hideUI')==='1');
 }
 function fail(error:unknown){
   const message=error instanceof Error?error.message:String(error);errors.push(message);console.error(error);
@@ -186,14 +193,21 @@ async function start(){
   setPreset(preset,false);progress('Shaping the terrain and coastline…',20);await yieldFrame();
   const terrain=createTerrain(layout);systems.push(terrain);scene.add(terrain.group);
   progress('Building the marina and coastal road…',35);await yieldFrame();
-  const settlement=createSettlement(layout);vehicles=createVehicles(layout);systems.push(settlement,vehicles);scene.add(settlement.group,vehicles.group);
+  const settlement=createSettlement(layout);
+  const vehicleAsset=await prepareVehicleAsset();
+  if(vehicleAsset.state!=='ready')throw new Error(`The detailed hero vehicle could not load: ${vehicleAsset.error??'unknown asset error'}`);
+  vehicles=createVehicles(layout);systems.push(settlement,vehicles);scene.add(settlement.group,vehicles.group);
   progress('Growing the coastal canopy…',50);await yieldFrame();
+  const treeAsset=await prepareTreeAsset();
+  if(treeAsset.state!=='ready')throw new Error(`The detailed coastal trees could not load: ${treeAsset.error??'unknown asset error'}`);
   const plants=createVegetation(layout);systems.push(plants);scene.add(plants.group);
   progress('Setting the sea in motion…',64);await yieldFrame();
   const water=createWater(layout);systems.push(water);scene.add(water.group);
   atmosphere=new Atmosphere(scene,context.renderer,camera);
-  progress('Loading surface detail and skylight…',75);await awaitTextures();await atmosphere.setWeather(weather);atmosphere.setWetnessImmediate();
-  atmosphere.update(time,0);systems.forEach(s=>s.update(atmosphere.state));
+  progress('Loading surface detail and skylight…',75);await awaitTextures();
+  // Freeze the requested cloud phase before capturing the reflection sky.
+  atmosphere.update(time,0);await atmosphere.setWeather(weather);atmosphere.setWetnessImmediate();
+  systems.forEach(s=>s.update(atmosphere.state));
   geometryErrors=validateObjectTree(scene);assetErrors=validateAssets(systems.flatMap(s=>s.assets));
   if(geometryErrors.length||assetErrors.length||textureFailures().length)throw new Error(`Scene validation failed: ${[...geometryErrors,...assetErrors,...textureFailures()].slice(0,4).join('; ')}`);
   progress('Compiling light, shadows and water…',88);await yieldFrame();

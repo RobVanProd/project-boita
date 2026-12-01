@@ -2,21 +2,34 @@ import { shoreX } from '../world/layout';
 import { smoothstep } from '../core/random';
 
 export interface WaveComponent { amplitude: number; wavelength: number; angle: number; phase: number }
-/** Metres, seconds, radians. Shared verbatim by the CPU sampler and TSL surface. */
-export const WAVE_COMPONENTS: readonly WaveComponent[] = [
-  { amplitude: .145, wavelength: 17.2, angle: -.48, phase: .12 },
-  { amplitude: .071, wavelength: 7.1, angle: -.13, phase: 1.63 },
-  { amplitude: .038, wavelength: 3.7, angle: .62, phase: 3.1 },
-  { amplitude: .018, wavelength: 1.85, angle: -1.13, phase: 4.7 },
-];
-/** Sub-metre capillary/chop normal structure; deliberately not geometric displacement. */
-export const MICRO_WAVES: readonly WaveComponent[] = [
-  { amplitude: .013, wavelength: 1.11, angle: -.34, phase: .7 },
-  { amplitude: .0055, wavelength: .69, angle: .57, phase: 2.2 },
-  { amplitude: .0028, wavelength: .37, angle: -1.48, phase: 4.1 },
-  { amplitude: .0011, wavelength: .19, angle: .31, phase: 1.3 },
-  { amplitude: .0005, wavelength: .091, angle: 1.12, phase: 5.3 },
-];
+/** Expected height variance of the original four-wave baseline, in square metres. */
+export const BASELINE_WAVE_VARIANCE = (.145 ** 2 + .071 ** 2 + .038 ** 2 + .018 ** 2) / 2;
+// Irregular wavelengths/directions spread the energy instead of creating the
+// obvious global beat lattice seen in the first native V4 render. This remains
+// a deterministic analytic spectrum, not an FFT or a measured sea-state model.
+const irregularSpectrum = [
+  [1.00, 22.71, -.52, 1.743], [.98, 18.37, -.13, 5.341], [.88, 16.13, .24, .429], [.82, 13.83, -.80, 3.778],
+  [.74, 11.41, .68, 2.691], [.63, 9.73, -.36, 6.079], [.51, 8.17, .95, 4.283], [.44, 6.91, -1.07, .973],
+  [.36, 5.87, .19, 5.876], [.29, 4.93, -.71, 2.049], [.23, 4.09, 1.23, 4.787], [.18, 3.43, -.02, .237],
+  [.14, 2.89, -1.40, 3.467], [.11, 2.43, .41, 1.381], [.085, 2.03, -.93, 5.023], [.065, 1.71, 1.67, 2.917],
+] as const;
+const amplitudeNormalization = Math.sqrt(BASELINE_WAVE_VARIANCE * 2 / irregularSpectrum.reduce((sum, wave) => sum + wave[0] ** 2, 0));
+/** Metres, seconds, radians. The exact same array drives CPU and TSL evaluation. */
+export const WAVE_COMPONENTS: readonly WaveComponent[] = Object.freeze(irregularSpectrum.map(([weight, wavelength, angle, phase]) =>
+  Object.freeze({amplitude: weight * amplitudeNormalization, wavelength, angle, phase})));
+/** RMS slope, not height, is the conserved energy for normal-only detail. */
+export const BASELINE_MICRO_SLOPE_VARIANCE = [[.013, 1.11], [.0055, .69], [.0028, .37], [.0011, .19], [.0005, .091]]
+  .reduce((sum, [amplitude, wavelength]) => sum + .5 * (amplitude * Math.PI * 2 / wavelength) ** 2, 0);
+const microSpectrum = [
+  [1, 1.193, -.54, 4.123], [.92, .997, .12, 1.067], [.85, .881, -.91, 5.649], [.77, .763, .47, .427],
+  [.68, .652, -.15, 3.217], [.64, .561, .83, 2.759], [.58, .475, -1.23, .193], [.53, .397, .23, 4.871],
+  [.47, .329, -.72, 2.347], [.43, .271, 1.11, 5.991], [.38, .217, -.33, 1.483], [.34, .173, .62, 3.831],
+  [.29, .137, -1.57, .719], [.24, .109, .06, 4.543], [.20, .086, -.95, 2.021], [.16, .067, 1.39, 5.173],
+] as const;
+const microSlopeNormalization = Math.sqrt(BASELINE_MICRO_SLOPE_VARIANCE * 2 / microSpectrum.reduce((sum, wave) => sum + wave[0] ** 2, 0));
+/** Irregular capillary/chop normal structure; deliberately not geometric displacement. */
+export const MICRO_WAVES: readonly WaveComponent[] = Object.freeze(microSpectrum.map(([weight, wavelength, angle, phase]) =>
+  Object.freeze({amplitude: weight * microSlopeNormalization * wavelength / (2 * Math.PI), wavelength, angle, phase})));
 
 export function waveWindScale(wind: number): number { return .35 + Math.max(0, Math.min(2, wind)) * .65; }
 
@@ -50,7 +63,9 @@ export function sampleWaveHeight(x: number, z: number, time: number, wind = 1): 
 export function boatPosition(time: number) {
   const theta = time * .018 + .6;
   const x = 115 + Math.cos(theta) * 26;
-  const z = 51 + Math.sin(theta) * 77;
+  // The northward offset routes the launch over the bank's shoulder, retaining
+  // clearance even under the conservative sum-of-wave-amplitudes envelope.
+  const z = 58 + Math.sin(theta) * 77;
   const vx = -Math.sin(theta) * 26 * .018;
   const vz = Math.cos(theta) * 77 * .018;
   return { x, z, heading: Math.atan2(vx, vz), speed: Math.hypot(vx, vz) };

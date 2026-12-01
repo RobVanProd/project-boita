@@ -1,9 +1,10 @@
-import { BufferGeometry, CanvasTexture, Color, CylinderGeometry, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, Shape, SphereGeometry, SRGBColorSpace, TorusGeometry, Vector3 } from 'three';
+import { BufferGeometry, CanvasTexture, Color, CylinderGeometry, DataTexture, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group, LatheGeometry, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, Quaternion, Shape, SphereGeometry, SRGBColorSpace, TorusGeometry, Vector2, Vector3 } from 'three';
 import type { EnvironmentState, WorldLayout, WorldSystem } from '../core/types';
 import { box, rod, quad, batchStatic } from './geometry';
 import { createTrafficRoute } from './traffic-route';
 import { smoothstep } from '../core/random';
 import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js';
+import { instantiateVehicleAsset, vehicleAssetStatus, type ImportedVehicle } from './vehicle-asset';
 
 export interface VehiclePose { position: Vector3; heading: number }
 export interface VehicleSystem extends WorldSystem {
@@ -12,7 +13,7 @@ export interface VehicleSystem extends WorldSystem {
   getCabinPose(time: number): { position: Vector3; target: Vector3 };
   getChasePose(time: number): { position: Vector3; target: Vector3; fov: number };
 }
-interface Car { group: Group; wheels: Group[]; brake: MeshStandardMaterial; steering: Group | null; }
+interface Car { group: Group; wheels: Group[]; brake: MeshStandardMaterial; steering: Group | null; imported?: ImportedVehicle; }
 const AXLE_DISTANCE = 2.86;
 const TIRE_RADIUS = .344;
 
@@ -37,8 +38,70 @@ function instrumentTexture(): CanvasTexture {
   const t=new CanvasTexture(c);t.colorSpace=SRGBColorSpace;return t;
 }
 
+function conceptSidewall(): DataTexture {
+  // Original smooth moulding rings. No source sidewall artwork or trademark pixels are used.
+  const width=512,data=new Uint8Array(width*width*4);
+  for(let y=0;y<width;y++)for(let x=0;x<width;x++){
+    const u=(x+.5)/width-.5,v=(y+.5)/width-.5,r=Math.hypot(u,v);
+    let derivative=0;
+    for(const [centre,breadth,height]of[[.267,.002,.00035],[.279,.002,.00025],[.444,.002,.0004],[.463,.003,.0003]]){
+      const d=r-centre;derivative+=height*Math.exp(-((d/breadth)**2))*(-2*d/(breadth*breadth));
+    }
+    const normal=new Vector3(-derivative*u/Math.max(r,.0001),-derivative*v/Math.max(r,.0001),1).normalize(),i=(y*width+x)*4;
+    data[i]=Math.round((normal.x*.5+.5)*255);data[i+1]=Math.round((normal.y*.5+.5)*255);data[i+2]=Math.round((normal.z*.5+.5)*255);data[i+3]=255;
+  }
+  const texture=new DataTexture(data,width,width);texture.flipY=false;texture.generateMipmaps=true;texture.minFilter=LinearMipmapLinearFilter;texture.magFilter=LinearFilter;texture.needsUpdate=true;texture.name='BIOTA-original-unbranded-sidewall-normal';return texture;
+}
+
+function createConceptCar(): Car | null {
+  const imported=instantiateVehicleAsset();if(!imported)return null;
+  const {group}=imported,sidewall=conceptSidewall();
+  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;
+  const context=canvas.getContext('2d')!;context.fillStyle='#dddcc8';context.fillRect(0,0,512,128);
+  context.fillStyle='#40564f';context.textAlign='center';context.font='500 20px Arial';context.fillText('PALMETTO COAST',256,28);
+  context.font='600 67px monospace';context.fillText('BT 017',256,96);
+  const plate=new CanvasTexture(canvas);plate.colorSpace=SRGBColorSpace;plate.flipY=false;plate.name='BIOTA-original-concept-registration';
+  group.traverse(object=>{
+    if(!(object instanceof Mesh))return;
+    const materials=Array.isArray(object.material)?object.material:[object.material];
+    for(const material of materials){
+      if(!(material instanceof MeshStandardMaterial))continue;
+      if(material.name==='carconcept-License'){material.map=plate;material.color.set(0xffffff);}
+      if(material.name==='carconcept-Tireside'){material.normalMap=sidewall;material.normalScale.set(.7,.7);}
+      if(material.name==='carconcept-Paint 1 Carmine'){material.color.set(0x4d7774);material.metalness=.65;material.roughness=.27;}
+      if(material.name==='carconcept-Interior 3 Carmine'){material.color.set(0x6c5e4f);material.roughness=.76;}
+    }
+  });
+  // A deliberately original resin mannequin, fitted to the model's central driving seat.
+  // Smooth joint volumes and constant rim contact provide a cabin material/pose diagnostic.
+  const driver=new Group();driver.name='original-driver-mannequin';driver.userData.assetId='driver-mannequin';group.add(driver);
+  const resin=new MeshStandardMaterial({color:0xa18a72,roughness:.66});resin.name='mannequin-matte-resin';
+  const shirt=new MeshStandardMaterial({color:0x536761,roughness:.96});shirt.name='driver-cotton-shirt';
+  const fabric=new MeshStandardMaterial({color:0x343e3b,roughness:.94});fabric.name='driver-trouser-fabric';
+  const torsoGeometry=new LatheGeometry([new Vector2(.115,0),new Vector2(.15,.04),new Vector2(.175,.18),new Vector2(.205,.30),new Vector2(.185,.36),new Vector2(.072,.40)],32);
+  const torso=new Mesh(torsoGeometry,shirt);torso.scale.z=.65;torso.position.set(0,.53,.45);torso.rotation.x=-.16;torso.castShadow=torso.receiveShadow=true;driver.add(torso);
+  const head=new Mesh(new SphereGeometry(1,32,24),resin);head.scale.set(.091,.117,.102);head.position.set(0,1.057,.39);head.rotation.x=.025;head.castShadow=head.receiveShadow=true;driver.add(head);
+  rod(driver,new Vector3(0,.91,.39),new Vector3(0,.99,.39),.046,resin,.042,18);
+  const nose=new Mesh(new SphereGeometry(1,16,12),resin);nose.scale.set(.020,.030,.024);nose.position.set(0,1.055,.485);driver.add(nose);
+  for(const side of[-1,1]){
+    const ear=new Mesh(new SphereGeometry(1,16,12),resin);ear.scale.set(.016,.03,.021);ear.position.set(side*.091,1.055,.39);driver.add(ear);
+    const shoulder=new Vector3(side*.177,.868,.405),elbow=new Vector3(side*.219,.674,.68),hand=new Vector3(side*.15,.785,.959);
+    rod(driver,shoulder,elbow,.058,shirt,.05,18);rod(driver,elbow,hand,.039,resin,.028,18);
+    const joint=new Mesh(new SphereGeometry(.043,18,14),resin);joint.position.copy(elbow);driver.add(joint);
+    const palm=new Mesh(new SphereGeometry(1,20,14),resin);palm.scale.set(.028,.045,.025);palm.position.copy(hand);palm.castShadow=true;driver.add(palm);
+    for(let finger=0;finger<4;finger++){
+      const x=hand.x+side*(finger-1.5)*.011;
+      rod(driver,new Vector3(x,hand.y+.015,hand.z-.002),new Vector3(x,hand.y+.031,hand.z+.019),.0065,resin,.0056,8);
+      rod(driver,new Vector3(x,hand.y+.031,hand.z+.019),new Vector3(x,hand.y+.013,hand.z+.032),.0056,resin,.0046,8);
+    }
+    rod(driver,new Vector3(side*.105,.495,.51),new Vector3(side*.16,.37,.94),.087,fabric,.073,18);
+    rod(driver,new Vector3(side*.16,.37,.94),new Vector3(side*.12,.18,1.25),.067,fabric,.043,18);
+  }
+  return{group,wheels:imported.wheels.map(w=>w.rolling),brake:imported.brake,steering:imported.steering,imported};
+}
+
 function createSedan(color: number, plate: string, cabin = false): Car {
-  const car = new Group(); car.name=`original-sedan-${plate}`;
+  const car = new Group(); car.name=`original-sedan-${plate}`;car.userData.assetId='biota-original-sedan';
   const body = new Group(); body.name='sedan-shell';
   const paint = new MeshPhysicalMaterial({color,metalness:.35,roughness:.29,clearcoat:1,clearcoatRoughness:.13});paint.name='layered-car-paint';
   const black = new MeshStandardMaterial({color:0x171e1c,roughness:.86});black.name='car-rubber-vinyl';
@@ -211,7 +274,7 @@ function createSedan(color: number, plate: string, cabin = false): Car {
 
 export function createVehicles(layout: WorldLayout): VehicleSystem {
   const group=new Group();group.name='Coastal traffic and parked vehicles';
-  const heroCar=createSedan(0x406b67,'BT 017',true);group.add(heroCar.group);
+  const heroCar=createConceptCar()??createSedan(0x406b67,'BT 017',true);group.add(heroCar.group);
   const traffic=[
     {car:createSedan(0xd7d2ba,'PB 804'),speed:7.3,offset:-67,direction:1},
     {car:createSedan(0x8d4c32,'LC 276'),speed:7.3,offset:14,direction:-1},
@@ -221,15 +284,24 @@ export function createVehicles(layout: WorldLayout): VehicleSystem {
   for(const [i,z]of[-43,-34,-22,2].entries()){
     const car=createSedan([0xa4a68e,0x6b8992,0xb4aaa0,0x8e3d33][i],`PM ${201+i*19}`);car.group.position.set(-64.3,2.6905,z);car.group.rotation.y=Math.PI/2;group.add(car.group);parked.push(car);
   }
-  const route=createTrafficRoute(layout),heroPhase=route.phaseAt(91,-1);
+  // One global phase gives the t=42 comparison a central-road drive while all camera presets share motion.
+  const route=createTrafficRoute(layout),heroPhase=route.phaseAt(6,-1)-42*7.3;
   const trafficPhases=traffic.map(v=>route.phaseAt(v.offset,v.direction));
   const getHeroPose=(time:number)=>route.sample(time,7.3,heroPhase);
   const setCar=(car:Car,p:ReturnType<typeof route.sample>)=>{
     car.group.position.copy(p.position);car.group.rotation.y=p.heading;
-    for(const w of car.wheels)w.rotation.x=p.distance/TIRE_RADIUS;
-    const steeringAngle=Math.atan(AXLE_DISTANCE*p.curvature);
-    for(const w of car.wheels)if(w.position.z>0)w.rotation.y=steeringAngle;
-    if(car.steering)car.steering.rotation.z=-steeringAngle*7;
+    const steeringAngle=Math.atan((car.imported?.wheelbase??AXLE_DISTANCE)*p.curvature);
+    if(car.imported){
+      for(const wheel of car.imported.wheels){
+        wheel.rolling.rotation.x=p.distance/wheel.radius;
+        wheel.steering.rotation.y=wheel.front?Math.atan(car.imported.wheelbase*p.curvature/(1-wheel.steering.position.x*p.curvature)):0;
+      }
+      car.imported.steering.quaternion.copy(car.imported.steeringRest).multiply(new Quaternion().setFromAxisAngle(new Vector3(0,0,1),-steeringAngle*7));
+    }else{
+      for(const w of car.wheels)w.rotation.x=p.distance/TIRE_RADIUS;
+      for(const w of car.wheels)if(w.position.z>0)w.rotation.y=steeringAngle;
+      if(car.steering)car.steering.rotation.z=-steeringAngle*7;
+    }
   };
   const update=(env:EnvironmentState)=>{
     setCar(heroCar,getHeroPose(env.time));
@@ -240,11 +312,13 @@ export function createVehicles(layout: WorldLayout): VehicleSystem {
   const getCabinPose=(time:number)=>{
     const p=getHeroPose(time);
     const transform=(v:Vector3)=>v.applyAxisAngle(new Vector3(0,1,0),p.heading).add(p.position);
-    return{position:transform(new Vector3(.42,1.32,-.22)),target:transform(new Vector3(-.15,1.16,2.1))};
+    return heroCar.imported
+      ?{position:transform(new Vector3(-.52,1.02,.08)),target:transform(new Vector3(.10,.94,1.8))}
+      :{position:transform(new Vector3(.42,1.32,-.22)),target:transform(new Vector3(-.15,1.16,2.1))};
   };
   const getChasePose=(time:number)=>{
     const rearPose=getHeroPose(time-.18),ahead=getHeroPose(time+.55);
-    const position=new Vector3(.42,2.35,-7.6).applyAxisAngle(new Vector3(0,1,0),rearPose.heading).add(rearPose.position);
+    const position=new Vector3(.42,2.35,-6.0).applyAxisAngle(new Vector3(0,1,0),rearPose.heading).add(rearPose.position);
     const target=ahead.position.clone().add(new Vector3(0,1.02,0));
     return{position,target,fov:56};
   };
@@ -252,9 +326,10 @@ export function createVehicles(layout: WorldLayout): VehicleSystem {
   return{
     group,hero:heroCar.group,getHeroPose,getCabinPose,getChasePose,update,
     assets:[
-      {id:'biota-original-sedan',kind:'vehicle',source:'Original wheel-arch-cut shell, layered paint, glass, interior and rotating wheel geometry in src/world/vehicles.ts',license:'Project original',version:'1',seed:layout.seed,dimensions:[2.37,1.55,4.83],count:8},
+      ...(heroCar.imported?[{id:'carconcept-ccby40',kind:'vehicle',source:'Eric Chadwick, ©2024 Darmstadt Graphics Group GmbH; original CC0 model by UnityFan. https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/CarConcept — unbranded subset, attribution and SHA-256 manifest in public/assets/vehicles/carconcept/',license:'CC-BY-4.0',version:'e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea-biota1',seed:layout.seed,dimensions:heroCar.imported.dimensions,count:1}]:[{id:'hero-load-failure',kind:'diagnostic',source:vehicleAssetStatus().error??'Licensed hero asset load failed',license:'Project original',version:'1',seed:0,count:1}]),
+      {id:'biota-original-sedan',kind:'vehicle',source:'Original wheel-arch-cut shell, layered paint, glass, interior and rotating wheel geometry in src/world/vehicles.ts',license:'Project original',version:'1',seed:layout.seed,dimensions:[2.37,1.55,4.83],count:heroCar.imported?7:8},
       {id:'driver-mannequin',kind:'character-test',source:'Original simple resin mannequin with wheel-contact arm pose; not a photoreal human',license:'Project original',version:'1',seed:layout.seed,count:1},
-      {id:'dashboard-plate-textures',kind:'texture',source:'Original CanvasTexture graphics in src/world/vehicles.ts',license:'Project original',version:'1',seed:0,count:9},
+      {id:'dashboard-plate-textures',kind:'texture',source:'Original procedural dashboard, plate and sidewall graphics in src/world/vehicles.ts',license:'Project original',version:'1',seed:0,count:9},
     ],
     dispose(){group.traverse(o=>{if(o instanceof Mesh)o.geometry.dispose();});},
   };

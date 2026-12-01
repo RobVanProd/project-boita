@@ -24,8 +24,11 @@ const skyOnly = args.has('sky-only');
 const quality = skyOnly || args.get('quality') === 'inspection' ? 'inspection' : 'high';
 const time = Number(args.get('time') ?? 42);
 const frames = Number(args.get('frames') ?? 3);
+const warmupFrames = Number(args.get('warmup-frames') ?? 0);
+const motionStep = Number(args.get('motion-step') ?? 0);
+const saveFrames = args.has('save-frames');
 const smoke = args.has('smoke');
-if (![width, height, frames].every((n) => Number.isInteger(n) && n > 0) || !Number.isFinite(time)) throw new Error('Invalid dimensions, frame count or time.');
+if (![width, height, frames].every((n) => Number.isInteger(n) && n > 0) || !Number.isInteger(warmupFrames) || warmupFrames < 0 || !Number.isFinite(time) || !Number.isFinite(motionStep) || motionStep < 0) throw new Error('Invalid dimensions, frame counts, time or motion step.');
 const output = path.resolve(args.get('out') ?? path.join(repository, 'bench/results/native-software', `${preset}-${weather}-${quality}`));
 await mkdir(output, { recursive: true });
 const errors: string[] = [], warnings: string[] = [];
@@ -43,8 +46,10 @@ async function hashSource(directory: string) {
   }
 }
 async function captureSourceHashes() {
+  // A fresh key set is essential: deleted source files must not survive the scan.
+  for (const filename of Object.keys(sourceHashes)) delete sourceHashes[filename];
   await hashSource('src');
-  for (const filename of ['bench/offscreen.ts', 'bench/presets.json', 'package.json', 'package-lock.json', 'assets/materials.json']) {
+  for (const filename of ['bench/offscreen.ts', 'bench/presets.json', 'package.json', 'package-lock.json', 'assets/materials.json', 'public/assets/vehicles/carconcept/asset-manifest.json', 'public/assets/vegetation/island_tree_02/asset-manifest.json']) {
     sourceHashes[filename] = createHash('sha256').update(await readFile(path.join(repository, filename))).digest('hex');
   }
 }
@@ -52,10 +57,19 @@ await captureSourceHashes();
 const metadata: Record<string, unknown> = {
   evidenceClass: 'SOFTWARE_DIAGNOSTIC', hardwareGate: 'BLOCKED', parity: 'UNVERIFIED',
   nativeApi: 'Dawn node-webgpu 0.6.2 / Vulkan', browser: null, commit, sourceDirty, sourceHashes,
-  width, height, internalWidth: width, internalHeight: height, preset, weather, quality, time, frames, skyOnly,
+  width, height, internalWidth: width, internalHeight: height, preset, weather, quality, time, frames, warmupFrames, skyOnly, motionStep, saveFrames,
   shaderErrors: errors, warnings, realtimePerformance: null,
   textureAdaptation: 'Same JPEG bytes decoded to RGBA DataTextures; same procedural Canvas2D drawing executed with native Skia then uploaded as RGBA DataTextures. No HTML image/canvas GPU imports.',
 };
+// A native process may be terminated externally before finally runs. Keep an
+// explicitly incomplete checkpoint so a killed render cannot look like evidence
+// that was never attempted, or like a successfully completed capture.
+const checkpoint = async (stage: string) => {
+  metadata.status = 'INCOMPLETE'; metadata.stage = stage;
+  metadata.elapsedWallSeconds = (Date.now() - started) / 1000;
+  await writeFile(path.join(output, 'diagnostics.json'), JSON.stringify(metadata, null, 2));
+};
+await checkpoint('initializing native adapter');
 const consoleError = console.error.bind(console), consoleWarn = console.warn.bind(console);
 console.error = (...values: unknown[]) => { const s = values.map(String).join(' '); errors.push(s); consoleError(...values); };
 console.warn = (...values: unknown[]) => { const s = values.map(String).join(' '); warnings.push(s); consoleWarn(...values); };
@@ -129,7 +143,7 @@ try {
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(49, width / height, .1, 3000);
   let renderFrame: () => void;
-  let updateSystems = () => {};
+  let updateSystems = (_frameTime: number, _delta: number) => {};
   let systems: WorldSystem[] = [];
 
   if (smoke) {
@@ -163,15 +177,47 @@ try {
     const { createTerrain } = await import('../src/world/terrain');
     const { createSettlement } = await import('../src/world/settlement');
     const { createVehicles } = await import('../src/world/vehicles');
+    const { prepareVehicleAsset } = await import('../src/world/vehicle-asset');
     const { createVegetation } = await import('../src/vegetation');
+    const { prepareTreeAsset } = await import('../src/vegetation/licensed-tree');
     const { createWater } = await import('../src/water');
     const { Atmosphere } = await import('../src/atmosphere/environment');
     const { ImagePipeline } = await import('../src/renderer/pipeline');
-    const { CAMERA_PRESETS } = await import('../src/tools/presets');
+    const { CAMERA_PRESETS, REVIEW_ROUTE } = await import('../src/tools/presets');
     const { trackBoatCamera } = await import('../src/core/camera-rigs');
     const { validateObjectTree, validateAssets, exportSceneManifest } = await import('../src/tools/validation');
     const p = CAMERA_PRESETS.find((candidate) => candidate.id === preset); if (!p) throw new Error(`Unknown preset ${preset}`);
     camera.position.fromArray(p.position); camera.lookAt(new T.Vector3(...p.target)); camera.fov = p.fov; camera.near = p.near; camera.far = p.far; camera.updateProjectionMatrix();
+    const prepareCheckedAsset = async <Status extends {state: string; error?: string}>(directory: string, gltfName: string,
+      prepare: (options: {gltf: string; basePath: string; loadBuffer: (uri: string) => Promise<ArrayBuffer>; loadTexture: (uri: string) => Promise<Texture>}) => Promise<Status>) => {
+      const assetDirectory = path.join(repository, directory);
+      const manifest = JSON.parse(await readFile(path.join(assetDirectory, 'asset-manifest.json'), 'utf8')) as {
+        id: string; files: {path: string; bytes: number; sha256: string}[];
+      };
+      const verifiedBytes = new Map<string, Buffer>();
+      for (const entry of manifest.files) {
+        const bytes = await readFile(path.join(assetDirectory, entry.path));
+        if (bytes.byteLength !== entry.bytes || createHash('sha256').update(bytes).digest('hex') !== entry.sha256) throw new Error(`${manifest.id}: checksum mismatch for ${entry.path}`);
+        verifiedBytes.set(entry.path, bytes);
+      }
+      const checkedBytes = (uri: string) => {
+        const bytes = verifiedBytes.get(uri); if (!bytes) throw new Error(`${manifest.id}: URI lacks a checked manifest entry: ${uri}`); return bytes;
+      };
+      const status = await prepare({
+        gltf: checkedBytes(gltfName).toString('utf8'), basePath: assetDirectory + path.sep,
+        loadBuffer: async uri => Uint8Array.from(checkedBytes(uri)).buffer,
+        loadTexture: async uri => {
+          const image = await loadImage(checkedBytes(uri)), canvas = createCanvas(image.width, image.height);
+          const ctx = canvas.getContext('2d'); ctx.drawImage(image, 0, 0);
+          return new T.DataTexture(new Uint8Array(ctx.getImageData(0, 0, image.width, image.height).data), image.width, image.height, T.RGBAFormat);
+        },
+      });
+      if (status.state !== 'ready') throw new Error(`Native diagnostic requires ${manifest.id}: ${status.error ?? status.state}`);
+      return {...status, manifest, bytesVerified: true};
+    };
+    console.log('Preparing licensed vehicle and tree from checked local glTF bytes…');
+    metadata.vehicleAsset = await prepareCheckedAsset('public/assets/vehicles/carconcept', 'CarConcept.gltf', prepareVehicleAsset);
+    metadata.treeAsset = await prepareCheckedAsset('public/assets/vegetation/island_tree_02', 'island_tree_02_lod2.gltf', prepareTreeAsset);
     console.log('Constructing original scene and source textures…');
     const terrain = createTerrain(layout), settlement = createSettlement(layout), vehicles = createVehicles(layout), vegetation = createVegetation(layout), water = createWater(layout);
     systems = [terrain, settlement, vehicles, vegetation, water]; systems.forEach((system) => scene.add(system.group));
@@ -190,18 +236,17 @@ try {
       for (const m of Array.isArray(material) ? material : [material]) for (const value of Object.values(m)) if (value instanceof T.Texture) convertCanvasTexture(value);
     });
     metadata.convertedCanvasTextures = converted.size;
+    await checkpoint('compiling physical sky environment');
     console.log('Compiling physical sky environment…');
     const atmosphere = new Atmosphere(scene, renderer, camera);
-    await atmosphere.setWeather(weather); atmosphere.setWetnessImmediate(); atmosphere.update(time, 0);
+    // Capture the reflection environment at the same cloud time as the still.
+    atmosphere.update(time, 0);
+    await atmosphere.setWeather(weather); atmosphere.setWetnessImmediate();
     if (args.has('exposure')) {
       const exposure = Number(args.get('exposure')); if (!Number.isFinite(exposure) || exposure <= 0) throw new Error('--exposure must be positive and finite.');
       renderer.toneMappingExposure = exposure;
     }
     systems.forEach((system) => system.update(atmosphere.state));
-    updateSystems = () => { atmosphere.update(time, 0); systems.forEach((system) => system.update(atmosphere.state)); };
-    if (preset === 'V5') { const pose = vehicles.getCabinPose(time); camera.position.copy(pose.position); camera.lookAt(pose.target); }
-    if (preset === 'V0') { const pose = vehicles.getChasePose(time); camera.position.copy(pose.position); camera.lookAt(pose.target); camera.fov = pose.fov; camera.updateProjectionMatrix(); }
-    if (preset === 'V3' || preset === 'V4') { const pose = trackBoatCamera(time, p.position, p.target); camera.position.copy(pose.position); camera.lookAt(pose.target); }
     const vectorOption = (name: string) => {
       const value = args.get(name); if (!value) return null;
       const components = value.split(',').map(Number);
@@ -209,62 +254,120 @@ try {
       return new T.Vector3(components[0], components[1], components[2]);
     };
     const positionOverride = vectorOption('position'), targetOverride = vectorOption('target');
-    if (positionOverride) camera.position.copy(positionOverride);
-    if (targetOverride) camera.lookAt(targetOverride);
+    const routePosition = new T.CatmullRomCurve3(REVIEW_ROUTE.map(point => new T.Vector3(...point.position as [number, number, number])), false, 'centripetal');
+    const routeTarget = new T.CatmullRomCurve3(REVIEW_ROUTE.map(point => new T.Vector3(...point.target as [number, number, number])), false, 'centripetal');
+    const updatePresetCamera = (frameTime: number) => {
+      if (preset === 'V5') { const pose = vehicles.getCabinPose(frameTime); camera.position.copy(pose.position); camera.lookAt(pose.target); }
+      if (preset === 'V0') { const pose = vehicles.getChasePose(frameTime); camera.position.copy(pose.position); camera.lookAt(pose.target); camera.fov = pose.fov; camera.updateProjectionMatrix(); }
+      if (preset === 'V3' || preset === 'V4') { const pose = trackBoatCamera(frameTime, p.position, p.target); camera.position.copy(pose.position); camera.lookAt(pose.target); }
+      if (preset === 'V6') { const u = Math.min(1, Math.max(0, (frameTime - time) / 60)); camera.position.copy(routePosition.getPoint(u)); camera.lookAt(routeTarget.getPoint(u)); }
+      if (positionOverride) camera.position.copy(positionOverride);
+      if (targetOverride) camera.lookAt(targetOverride);
+    };
+    updatePresetCamera(time);
+    updateSystems = (frameTime, delta) => {
+      atmosphere.update(frameTime, delta); systems.forEach((system) => system.update(atmosphere.state)); updatePresetCamera(frameTime);
+    };
     metadata.camera = { position: camera.position.toArray(), quaternion: camera.quaternion.toArray(), targetOverride: targetOverride?.toArray() ?? null, fov: camera.fov, near: camera.near, far: camera.far };
     metadata.geometryErrors = validateObjectTree(scene); metadata.assetErrors = validateAssets(systems.flatMap((system) => system.assets));
     metadata.assets = systems.flatMap((system) => system.assets);
     const manifest = exportSceneManifest(scene);
     await writeFile(path.join(output, 'scene-manifest.json'), JSON.stringify(manifest));
-    metadata.sceneManifest = { file: 'scene-manifest.json', objects: manifest.objectCount, instances: manifest.instanceCount, limitations: manifest.limitations };
+    metadata.sceneManifest = { file: 'scene-manifest.json', simulationTime: time, state: 'initial scene before captured sequence', objects: manifest.objectCount, instances: manifest.instanceCount, limitations: manifest.limitations };
     metadata.exposure = renderer.toneMappingExposure;
     metadata.renderSettings = {
       shadowMapSize: atmosphere.sun.shadow.mapSize.toArray(), shadowCascades: atmosphere.csm.cascades,
       shadowType: renderer.shadowMap.type, outputColorSpace: renderer.outputColorSpace,
       toneMapping: renderer.toneMapping, environmentIntensity: scene.environmentIntensity,
       skyRadiance: atmosphere.skyRadiance.value,
+      environmentCaptureRequestedTime: time,
       antialiasing: quality === 'high' ? 'TRAA' : '4xMSAA', screenSpaceIndirectLight: quality === 'high',
     };
-    metadata.temporalEvidence = { mode: 'fixed-camera-fixed-environment-time', settleFrames: frames, previousStateUpdatedBeforeEachFrame: true, motionSuitePassed: false, cameraCutResetTested: false };
+    metadata.temporalEvidence = {
+      mode: motionStep > 0 ? 'advancing-environment-time-with-preset-camera' : 'fixed-camera-fixed-environment-time',
+      settleFrames: warmupFrames + (motionStep > 0 ? 0 : frames), simulatedDurationSeconds: Math.max(0, frames - 1) * motionStep,
+      historyStart: warmupFrames > 0 ? 'fixed-time warm-up before captured sequence' : 'fresh history',
+      previousStateUpdatedBeforeEachFrame: true, motionSuitePassed: false, cameraCutResetTested: false,
+    };
     const pipeline = new ImagePipeline(renderer, scene, camera, quality, args.has('diagnostic'));
     renderFrame = () => pipeline.render();
   }
 
   console.log(`Rendering ${smoke ? 'native smoke cube' : preset} ${width} × ${height}, ${quality}, ${frames} frames (SOFTWARE_DIAGNOSTIC)…`);
   renderer.setRenderTarget(target);
-  for (let frame = 0; frame < frames; frame++) {
+  const nativeRenderer = renderer;
+  const readOutput = async () => {
+    const pixels = await nativeRenderer.readRenderTargetPixelsAsync(target, 0, 0, width, height);
+    // r181 returns padded GPU rows. Remove row alignment before encoding PNG.
+    const stride = Math.ceil(width * 4 / 256) * 256;
+    const rgba = new Uint8ClampedArray(width * height * 4);
+    const raw = new Uint8Array(pixels.buffer, pixels.byteOffset, pixels.byteLength);
+    for (let y = 0; y < height; y++) rgba.set(raw.subarray(y * stride, y * stride + width * 4), y * width * 4);
+    const png = createCanvas(width, height); png.getContext('2d').putImageData(new ImageData(rgba, width, height), 0, 0);
+    return { rgba, png: await png.encode('png') };
+  };
+  let lastReadback: Awaited<ReturnType<typeof readOutput>> | null = null;
+  const frameSequence: Record<string, unknown>[] = [];
+  metadata.frameSequence = frameSequence;
+  const warmup = {fixedTime: time, requestedFrames: warmupFrames, completedFrames: 0, excludedFromFrameSequence: true};
+  metadata.warmup = warmup;
+  for (let frame = 0; frame < warmupFrames; frame++) {
+    await checkpoint(`warming history at fixed time: frame ${frame + 1} of ${warmupFrames}`);
     nativeAnimation.callback?.(performance.now());
-    updateSystems();
+    updateSystems(time, 0);
     device.pushErrorScope('validation');
     renderFrame();
     await device.queue.onSubmittedWorkDone();
     const error = await device.popErrorScope(); if (error) { errors.push(error.message); consoleError(error.message); }
+    warmup.completedFrames++;
+    console.log(`Native fixed-time warm-up ${frame + 1}/${warmupFrames} complete.`);
+  }
+  for (let frame = 0; frame < frames; frame++) {
+    await checkpoint(`rendering frame ${frame + 1} of ${frames}`);
+    nativeAnimation.callback?.(performance.now());
+    const frameTime = time + frame * motionStep;
+    updateSystems(frameTime, frame === 0 ? 0 : motionStep);
+    device.pushErrorScope('validation');
+    renderFrame();
+    await device.queue.onSubmittedWorkDone();
+    const error = await device.popErrorScope(); if (error) { errors.push(error.message); consoleError(error.message); }
+    const filename = saveFrames ? `frame-${String(frame).padStart(4, '0')}.png` : null;
+    if (filename) { lastReadback = await readOutput(); await writeFile(path.join(output, filename), lastReadback.png); }
+    frameSequence.push({ index: frame, time: frameTime, cameraPosition: camera.position.toArray(), cameraQuaternion: camera.quaternion.toArray(), image: filename });
+    await checkpoint(`completed frame ${frame + 1} of ${frames}`);
     console.log(`Native diagnostic frame ${frame + 1}/${frames} complete.`);
   }
-  const pixels = await renderer.readRenderTargetPixelsAsync(target, 0, 0, width, height);
-  // r181 returns padded GPU rows. Remove row alignment before encoding PNG.
-  const stride = Math.ceil(width * 4 / 256) * 256;
-  const rgba = new Uint8ClampedArray(width * height * 4);
-  const raw = new Uint8Array(pixels.buffer, pixels.byteOffset, pixels.byteLength);
-  for (let y = 0; y < height; y++) rgba.set(raw.subarray(y * stride, y * stride + width * 4), y * width * 4);
-  const png = createCanvas(width, height); png.getContext('2d').putImageData(new ImageData(rgba, width, height), 0, 0);
+  metadata.frameSequence = frameSequence;
+  const { rgba, png } = lastReadback ?? await readOutput();
   const imagePath = path.join(output, `${smoke ? 'smoke' : preset}-${weather}-${quality}.png`);
-  await writeFile(imagePath, await png.encode('png'));
+  await writeFile(imagePath, png);
   const rgb = rgba.filter((_value, i) => i % 4 !== 3);
   let lo = 255, hi = 0, sum = 0; for (const value of rgb) { lo = Math.min(lo, value); hi = Math.max(hi, value); sum += value; }
   metadata.pixelRange = { min: lo, max: hi, mean: sum / rgb.length };
   metadata.renderInfo = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
   metadata.image = imagePath; metadata.status = errors.length ? 'RENDERED_WITH_ERRORS' : 'RENDERED';
+  metadata.stage = 'complete';
   console.log(`Saved ${imagePath}`);
 } catch (error) {
   const message = error instanceof Error ? error.stack ?? error.message : String(error);
-  errors.push(message); metadata.status = 'FAILED'; consoleError(message); process.exitCode = 1;
+  errors.push(message); metadata.status = 'FAILED'; metadata.stage = 'failed'; consoleError(message); process.exitCode = 1;
 } finally {
   const initialHashes = { ...sourceHashes };
-  await captureSourceHashes();
+  let sourceAuditComplete = true;
+  try { await captureSourceHashes(); }
+  catch (error) { sourceAuditComplete = false; metadata.sourceAuditError = String(error); }
   metadata.sourceHashesAtEnd = { ...sourceHashes };
-  metadata.sourceChangedDuringRun = Object.keys(sourceHashes).filter((filename) => initialHashes[filename] !== sourceHashes[filename]);
+  const changedSource = [...new Set([...Object.keys(initialHashes), ...Object.keys(sourceHashes)])].filter((filename) => initialHashes[filename] !== sourceHashes[filename]);
+  metadata.sourceChangedDuringRun = changedSource;
   metadata.sourceHashes = initialHashes;
+  let commitAtEnd: string | null = null, sourceDirtyAtEnd: boolean | null = null;
+  try {
+    commitAtEnd = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repository, encoding: 'utf8' }).trim();
+    sourceDirtyAtEnd = Boolean(execFileSync('git', ['status', '--porcelain'], { cwd: repository, encoding: 'utf8' }).trim());
+  } catch { /* Keep unavailable end provenance explicit. */ }
+  metadata.commitAtEnd = commitAtEnd; metadata.sourceDirtyAtEnd = sourceDirtyAtEnd;
+  metadata.sourceAuditComplete = sourceAuditComplete;
+  metadata.cleanSourceCommitEvidence = sourceAuditComplete && sourceDirty === false && sourceDirtyAtEnd === false && commitAtEnd === commit && changedSource.length === 0;
   metadata.elapsedWallSeconds = (Date.now() - started) / 1000;
   metadata.elapsedMeaning = 'Offline native diagnostic wall time only; not real-time FPS, browser performance or target hardware speed.';
   await writeFile(path.join(output, 'diagnostics.json'), JSON.stringify(metadata, null, 2));

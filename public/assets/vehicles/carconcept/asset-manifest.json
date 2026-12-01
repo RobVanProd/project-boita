@@ -1,0 +1,132 @@
+{
+  "id": "carconcept-ccby40",
+  "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/CarConcept",
+  "commit": "e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea",
+  "license": "CC-BY-4.0",
+  "attribution": "Eric Chadwick, \u00a92024 Darmstadt Graphics Group GmbH; original CC0 model by UnityFan",
+  "excludedTrademarkFiles": [
+    "Khronos_C.jpg",
+    "Tireside_C.png",
+    "Tireside_N.jpg"
+  ],
+  "removedTextureReferences": [
+    "materials/2/emissiveTexture",
+    "materials/5/emissiveTexture",
+    "materials/9/pbrMetallicRoughness/baseColorTexture",
+    "materials/15/emissiveTexture",
+    "materials/16/emissiveTexture",
+    "materials/18/normalTexture",
+    "materials/18/pbrMetallicRoughness/baseColorTexture",
+    "materials/20/emissiveTexture",
+    "materials/21/emissiveTexture"
+  ],
+  "upstreamEvidence": [
+    {
+      "path": "Models/CarConcept/README.md",
+      "bytes": 20382,
+      "sha256": "af5f76ead54a5039288924f37081d6e1fcd5ccc5b2628faedb926325a73099cd"
+    },
+    {
+      "path": "Models/CarConcept/LICENSE.md",
+      "bytes": 943,
+      "sha256": "e11477f29eab33d1a5c9fc8534f931556faeb2e11a7fee9e4723d917fcfaee50"
+    },
+    {
+      "path": "LICENSES/CC-BY-4.0.txt",
+      "bytes": 13034,
+      "sha256": "c8041334a99cb48852b2139253cbde5f8ac87e27f124aed51223e0d5bf0080eb"
+    },
+    {
+      "path": "LICENSES/LicenseRef-LegalMark-Khronos.txt",
+      "bytes": 589,
+      "sha256": "2ea9821de870cf8d3faaa115ffc47f56632bf9f98d54d2ac1ce61592040b765c"
+    },
+    {
+      "path": "Models/CarConcept/glTF-JPG/CarConcept.gltf",
+      "bytes": 333111,
+      "sha256": "76afe91f52c938f1f33025dc73dd7f638be7aa75f074d3e4323dd6c9b521d470"
+    }
+  ],
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "bytes": 1865,
+      "sha256": "be128911914171b560cec791674137587c8de59811a988c7fea172d284363193"
+    },
+    {
+      "path": "CarConcept.data.bin",
+      "bytes": 8670516,
+      "sha256": "5cd6ceb6a502dc3c79863c2f11c06f6aa7474e53367bb212b3e3c3f1e7611d20"
+    },
+    {
+      "path": "CarConcept.gltf",
+      "bytes": 178242,
+      "sha256": "6d470d84aea432771cff16edc9066d45d4bf15b18377def263b1aa0591577e0d"
+    },
+    {
+      "path": "Dash_E.jpg",
+      "bytes": 21350,
+      "sha256": "b4a466494a21efb14059b0f30605cc7331895b6e2abe250b5e091827d2e69e2e"
+    },
+    {
+      "path": "Dot_C.png",
+      "bytes": 321,
+      "sha256": "ac7ca6bf9ee840b78e4a27c82c3c529a1063bba16b9eea120c981a041d922a40"
+    },
+    {
+      "path": "Dot_N.jpg",
+      "bytes": 6477,
+      "sha256": "c4e4824414fa7137d368b911fd41e8f64f413b9dd708da8c5e7640ef16846df2"
+    },
+    {
+      "path": "Hex_N.jpg",
+      "bytes": 2157,
+      "sha256": "e79d5cc6f9bed74d26f95083e02951ccbb01e2b11c86889562689142f7ebab3b"
+    },
+    {
+      "path": "LICENSE-CC-BY-4.0.txt",
+      "bytes": 13034,
+      "sha256": "c8041334a99cb48852b2139253cbde5f8ac87e27f124aed51223e0d5bf0080eb"
+    },
+    {
+      "path": "LICENSE-LOGO-EXCLUSION.txt",
+      "bytes": 589,
+      "sha256": "2ea9821de870cf8d3faaa115ffc47f56632bf9f98d54d2ac1ce61592040b765c"
+    },
+    {
+      "path": "LICENSE-UPSTREAM.md",
+      "bytes": 943,
+      "sha256": "e11477f29eab33d1a5c9fc8534f931556faeb2e11a7fee9e4723d917fcfaee50"
+    },
+    {
+      "path": "Mechanical_N.jpg",
+      "bytes": 154482,
+      "sha256": "11f22b0c937f983689646679a8827ae5ddf2727ad228cf6a662578e686a71348"
+    },
+    {
+      "path": "Mechanical_ORM.jpg",
+      "bytes": 18470,
+      "sha256": "1db110620ea68b6c03002cf05856c4bf8d145a64c4cb28f939c0b6e08a97a1ac"
+    },
+    {
+      "path": "Occlusion.jpg",
+      "bytes": 456075,
+      "sha256": "ddc9708f8a84ee900f4b39eec3200b5fda4fd9c4b5dda315d97c7f52e8045f9e"
+    },
+    {
+      "path": "Powdercoat_N.png",
+      "bytes": 41240,
+      "sha256": "3f1bf8d127374684c89b0d1963ca57d36a8ea59de96bef752b62daebc6362eeb"
+    },
+    {
+      "path": "Rib_N.png",
+      "bytes": 143,
+      "sha256": "516aada2d1c574c59352e1221aaf75cc8fa48104aafe05716f02f30b7349c59f"
+    },
+    {
+      "path": "Tiretread_N.jpg",
+      "bytes": 27762,
+      "sha256": "ea56b8ec89c96ac02702aa8b74d05ce0886d8238af55f28fb7a4f29d3c7cb635"
+    }
+  ]
+}

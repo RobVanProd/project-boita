@@ -35,6 +35,37 @@ export class PlantGeometry {
     this.indices.push(a, b, c, b, e, c, e, d, c, d, a, c);
   }
 
+  /** Narrow tapered blade: a curved lower ribbon and pointed tip, three triangles. */
+  blade(base: Vector3, tip: Vector3, halfWidth: number, color: Color): void {
+    const direction = tip.clone().sub(base);
+    const side = new Vector3(-direction.z, 0, direction.x).normalize().multiplyScalar(halfWidth);
+    const middle = base.clone().lerp(tip, .53);
+    middle.y += direction.y * .12;
+    const rootColor = color.clone().multiplyScalar(.77);
+    const a = this.vertex(base.clone().addScaledVector(side, .43), rootColor, 0, 0);
+    const b = this.vertex(base.clone().addScaledVector(side, -.43), rootColor, 1, 0);
+    const c = this.vertex(middle.clone().add(side), color, 0, .53);
+    const d = this.vertex(middle.clone().sub(side), color, 1, .53);
+    const e = this.vertex(tip, color, .5, 1);
+    this.indices.push(a, b, c, b, d, c, c, d, e);
+  }
+
+  /** Curved, narrow palm pinna with two cross-sections instead of a flat diamond. */
+  pinna(base: Vector3, tip: Vector3, halfWidth: number, color: Color, roll: number): void {
+    const direction = tip.clone().sub(base);
+    const side = new Vector3(-direction.z, 0, direction.x).normalize()
+      .applyAxisAngle(direction.clone().normalize(), roll).multiplyScalar(halfWidth);
+    const first = base.clone().lerp(tip, .27), second = base.clone().lerp(tip, .67);
+    first.y += direction.length() * .045; second.y += direction.length() * .052;
+    const a = this.vertex(base, color, .5, 0);
+    const b = this.vertex(first.clone().addScaledVector(side, .82), color, 0, .27);
+    const c = this.vertex(first.clone().addScaledVector(side, -.82), color, 1, .27);
+    const d = this.vertex(second.clone().add(side), color, 0, .67);
+    const e = this.vertex(second.clone().sub(side), color, 1, .67);
+    const f = this.vertex(tip, color, .5, 1);
+    this.indices.push(a, b, c, b, d, c, c, d, e, d, f, e);
+  }
+
   /** A real 3D-oriented twig cluster, alpha cut from an original leaf atlas. */
   cluster(center: Vector3, width: number, height: number, azimuth: number, tilt: number, color: Color): void {
     const right = new Vector3(Math.cos(azimuth), 0, Math.sin(azimuth)).multiplyScalar(width * .5);

@@ -23,13 +23,13 @@ export function batchStatic(source: Group): Group {
   const buckets = new Map<string, { material: Material; geometries: BufferGeometry[]; cast: boolean; receive: boolean }>();
   source.traverse(object => {
     if (!(object instanceof Mesh) || Array.isArray(object.material)) return;
-    const key = `${object.material.uuid}:${object.castShadow}:${object.receiveShadow}`;
+    const key = `${object.material.uuid}:${object.castShadow}:${object.receiveShadow}:${object.geometry.getAttribute('color')?.itemSize ?? 0}`;
     let bucket = buckets.get(key);
     if (!bucket) { bucket = { material: object.material, geometries: [], cast: object.castShadow, receive: object.receiveShadow }; buckets.set(key, bucket); }
     let geo = object.geometry.clone(); if (geo.index) geo = geo.toNonIndexed();
     if (!geo.getAttribute('normal')) geo.computeVertexNormals();
     if (!geo.getAttribute('uv')) geo.setAttribute('uv', new Float32BufferAttribute(new Float32Array(geo.getAttribute('position').count * 2), 2));
-    for (const name of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv'].includes(name)) geo.deleteAttribute(name);
+    for (const name of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(name)) geo.deleteAttribute(name);
     geo.applyMatrix4(object.matrixWorld); bucket.geometries.push(geo);
   });
   const out = new Group(); out.name = source.name;

@@ -2,16 +2,17 @@ import {
   BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Group,
   Mesh, Vector3,
 } from 'three';
-import { MeshPhysicalNodeMaterial, MeshStandardNodeMaterial } from 'three/webgpu';
+import { MeshStandardNodeMaterial } from 'three/webgpu';
 import type { Node } from 'three/webgpu';
 import {
-  abs, attribute, cameraViewMatrix, color, cos, dFdx, dFdy, exp, float, Fn, mix, positionLocal,
-  positionPrevious, positionWorld, sin, smoothstep, uniform, uv, vec3,
+  abs, attribute, cameraPosition, cameraViewMatrix, cos, dFdx, dFdy, exp, float, Fn, mix, positionLocal,
+  positionPrevious, positionWorld, refract, sin, smoothstep, uniform, uv, vec3,
 } from 'three/tsl';
 import type { AssetRecord, EnvironmentState, WorldLayout, WorldSystem } from '../core/types';
 import { createLaunch } from './boat';
 import { boatPosition, MICRO_WAVES, sampleWater, WAVE_COMPONENTS } from './waves';
 import { SANDBANK } from '../world/layout';
+import { CoastalWaterMaterial, WATER_EXTINCTION_PER_METRE, WATER_IOR } from './material';
 
 function oceanGeometry(): BufferGeometry {
   const nx = 288, nz = 420;
@@ -75,10 +76,10 @@ export function createWater(layout: WorldLayout): WorldSystem {
       .sub(previousClock.mul(Math.sqrt(9.81 * k))).add(wave.phase);
     previousHeight = previousHeight.add(sin(previousPhase).mul(wave.amplitude));
   }
-  const material = new MeshPhysicalNodeMaterial({
-    color: '#5e8581', metalness: 0, roughness: .235, ior: 1.333,
-    transmission: .82, thickness: 2, attenuationDistance: 16,
-    attenuationColor: new Color('#6caaa4'), clearcoat: 0,
+  const material = new CoastalWaterMaterial({
+    color: '#ffffff', metalness: 0, roughness: .235, ior: WATER_IOR,
+    transmission: 1, thickness: 2, attenuationDistance: 1,
+    attenuationColor: new Color(...WATER_EXTINCTION_PER_METRE.map(v => Math.exp(-v)) as [number, number, number]), clearcoat: 0,
     envMapIntensity: 1.0,
   });
   material.name = 'BIOTA coastal water: absorption, scattering, refraction';
@@ -94,18 +95,12 @@ export function createWater(layout: WorldLayout): WorldSystem {
   // Same continuous bathymetry as layout.seabedDepth; never paint a shallow tint
   // over a deep seafloor. Add current wave height to the physical water column.
   const depth = mix(baseDepth, float(SANDBANK.depth), bankWeight).add(positionWorld.y).clamp(.02, 14.4);
-  // Channel-specific Beer–Lambert transmittance, blended with in-scattered water colour.
-  const absorption = exp(vec3(.19, .074, .043).mul(depth.negate()));
-  const meanTransmission = absorption.x.mul(.21).add(absorption.y.mul(.64)).add(absorption.z.mul(.15));
-  const shallowColor = color('#8da798'), deepColor = color('#30525a');
-  const scatterMix = float(1).sub(meanTransmission);
-  const mottle = sin(positionWorld.x.mul(.091).add(sin(positionWorld.z.mul(.05)).mul(2.4)))
-    .mul(sin(positionWorld.z.mul(.071))).mul(.05);
-  material.colorNode = mix(shallowColor, deepColor, scatterMix).mul(float(1).add(mottle));
-  material.transmissionNode = meanTransmission.mul(.90).clamp(.08, .88);
-  material.thicknessNode = depth;
-  material.attenuationColorNode = vec3(.55, .82, .79);
-  material.attenuationDistanceNode = float(16);
+  // Refraction has neutral base colour and one Beer–Lambert attenuation model.
+  // In-scattering is accumulated separately from the same lighting environment.
+  material.colorNode = vec3(1);
+  material.transmissionNode = float(1);
+  material.attenuationColorNode = exp(vec3(...WATER_EXTINCTION_PER_METRE).negate());
+  material.attenuationDistanceNode = float(1);
   material.maskNode = shoreDistance.greaterThan(-.08);
 
   const footprint = dFdx(positionWorld.xz).length().max(dFdy(positionWorld.xz).length()).max(.001).toVar();
@@ -130,7 +125,13 @@ export function createWater(layout: WorldLayout): WorldSystem {
   const shoreDerivative = cos(positionWorld.z.div(101)).mul(10 / 101).add(cos(positionWorld.z.div(29)).mul(2.4 / 29));
   const dx = slopeX.mul(fade).add(rawHeight.mul(fadeDerivative));
   const dz = slopeZ.mul(fade).sub(rawHeight.mul(fadeDerivative).mul(shoreDerivative));
-  material.normalNode = cameraViewMatrix.transformDirection(vec3(dx.negate(), 1, dz.negate()).normalize());
+  const waterNormal = vec3(dx.negate(), 1, dz.negate()).normalize();
+  material.normalNode = cameraViewMatrix.transformDirection(waterNormal);
+  const refractedDirection = refract(positionWorld.sub(cameraPosition).normalize(), waterNormal, 1 / WATER_IOR);
+  // Three expects a ray travel distance. Convert the vertical water column to
+  // that distance so the refracted exit reaches the actual seabed near the bank.
+  const opticalPath = depth.div(abs(refractedDirection.y).max(.15));
+  material.thicknessNode = opticalPath; material.volumePathNode = opticalPath;
   material.roughnessNode = float(.21).add(wind.mul(.025)).pow(2).add(unresolvedVariance).sqrt().clamp(.20, .38);
   const ocean = new Mesh(oceanGeometry(), material); ocean.name = 'Continuous analytic coastal surface';
   ocean.receiveShadow = true; ocean.castShadow = false; ocean.frustumCulled = false;
@@ -232,7 +233,7 @@ export function createWater(layout: WorldLayout): WorldSystem {
     {id: 'biota-world-wake-v1', kind: 'water', source: 'Original deterministic world-space wake history: src/water/index.ts', license: 'Project-owned original', version: '1', seed: 0},
   ];
   group.userData.boatName = boat.name;
-  group.userData.water = {model: 'four analytic gravity waves + five normal-only micro-waves', refraction: 'Three physical transmission', wake: 'analytic world-space trail with age spread, wind drift, decay', gpuFFT: false, screenSpaceReflection: false};
+  group.userData.water = {model: `${WAVE_COMPONENTS.length} irregular analytic gravity waves + ${MICRO_WAVES.length} filtered normal-only micro-waves`, refraction: 'depth-valid LOD0 framebuffer refraction with one extinction model', scattering: 'homogeneous single-scattering approximation from shared shadowed direct/environment irradiance', wake: 'analytic world-space trail with age spread, wind drift, decay', gpuFFT: false, screenSpaceReflection: false};
   return {group, assets, update, dispose() {
     group.traverse(o => { if (o instanceof Mesh) { o.geometry.dispose(); const list = Array.isArray(o.material) ? o.material : [o.material]; list.forEach(m => m.dispose()); } });
   }};

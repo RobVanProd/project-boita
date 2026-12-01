@@ -11,8 +11,8 @@ export interface PlantVariant {
 export function makePalm(seed: number, short = false): PlantVariant {
   const random = seededRandom(seed);
   const height = short ? 7.2 + random() * 1.3 : 10.4 + random() * 3;
-  const bark = new PlantGeometry(height + 2);
-  const leaves = new PlantGeometry(height + 2);
+  const bark = new PlantGeometry(height + 3);
+  const leaves = new PlantGeometry(height + 3);
   const leanX = (random() - .5) * 1.8;
   const leanZ = (random() - .5) * 1.8;
   const crown = new Vector3(leanX, height, leanZ);
@@ -24,22 +24,26 @@ export function makePalm(seed: number, short = false): PlantVariant {
   }
   bark.tube(points, radii, new Color('#827965'), 10, .03);
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-  const frondCount = short ? 23 : 21;
+  const frondCount = short ? 29 : 27;
   for (let f = 0; f < frondCount; f++) {
     const angle = f * goldenAngle + random() * .24;
     const radial = new Vector3(Math.cos(angle), 0, Math.sin(angle));
     const sideways = new Vector3(-radial.z, 0, radial.x);
-    const length = (short ? 3.2 : 4.6) * (.72 + random() * .34);
+    const age = f / (frondCount - 1);
+    const length = (short ? 3.2 : 4.6) * (.78 + random() * .24) * (1 - Math.max(0, age - .72) * 1.05);
     const old = f < 3;
-    const rise = old ? .2 : .6 + random() * 1.25;
-    const droop = old ? 3.1 : 1.0 + random() * 1.6;
-    const at = (t: number) => crown.clone().addScaledVector(radial, length * t)
-      .add(new Vector3(0, Math.sin(t * Math.PI) * rise - t * t * droop, 0));
+    // New fronds stand upright; mature fronds arch outward, older ones droop.
+    // This gives the crown real vertical volume instead of one umbrella plane.
+    const pitch = -.34 + age ** 1.75 * 1.35 + (random() - .5) * .13;
+    const rise = old ? .32 : .65 + random() * .8;
+    const droop = old ? 2.4 : 1.6 * (1 - age) + .65 + random() * .5;
+    const at = (t: number) => crown.clone().addScaledVector(radial, length * Math.cos(pitch) * t)
+      .add(new Vector3(0, length * Math.sin(pitch) * t + Math.sin(t * Math.PI) * rise - t * t * droop, 0));
     const rachis: Vector3[] = [], widths: number[] = [];
     for (let k = 0; k <= 10; k++) { rachis.push(at(k / 10)); widths.push(.042 * (1 - k / 10) + .006); }
     bark.tube(rachis, widths, new Color(old ? '#8a7950' : '#697447'), 4);
     const green = new Color(old ? '#778044' : ['#547033', '#4f6935', '#607a3c', '#708341'][f % 4]);
-    const n = short ? 24 : 28;
+    const n = short ? 38 : 48;
     for (let k = 0; k < n; k++) {
       const t = .12 + k / n * .84;
       const spread = Math.sin(t * Math.PI) * (short ? 1.1 : 1.35) * (.8 + random() * .25);
@@ -49,7 +53,7 @@ export function makePalm(seed: number, short = false): PlantVariant {
           .addScaledVector(radial, .24 + spread * .25)
           .add(new Vector3(0, -.14 - spread * .22 + (random() - .5) * .2, 0));
         const c = green.clone().multiplyScalar(.84 + random() * .30);
-        leaves.leaf(root, tip, .051 + spread * .038, c, side * (.15 + random() * .22));
+        leaves.pinna(root, tip, .021 + spread * .012, c, side * (.12 + random() * .20));
       }
     }
   }
@@ -111,15 +115,17 @@ export function makeBroadleaf(seed: number, species: 'oak' | 'grape' | 'scrub', 
 }
 
 export function makeGrass(seed: number, tall = false) {
-  const random = seededRandom(seed), h = tall ? .95 : .32;
+  const random = seededRandom(seed), h = tall ? .85 : .30;
   const plant = new PlantGeometry(h);
-  const colors = tall ? ['#8b8b57', '#7e824c', '#a39d67'] : ['#5a6e3e', '#77804d', '#53663b'];
-  const count = tall ? 11 : 6;
+  const colors = tall ? ['#7b8251', '#6b774a', '#99945e'] : ['#566b3d', '#6e7c45', '#485f37'];
+  const count = tall ? 10 : 6;
   for (let i = 0; i < count; i++) {
     const a = random() * Math.PI * 2;
     const base = new Vector3((random() - .5) * .25, 0, (random() - .5) * .25);
-    const tip = base.clone().add(new Vector3(Math.cos(a) * h * .35, h * (.5 + random() * .5), Math.sin(a) * h * .35));
-    plant.leaf(base, tip, tall ? .014 : .012, new Color(colors[i % colors.length]), a);
+    const lean = h * (.25 + random() * .34);
+    const tip = base.clone().add(new Vector3(Math.cos(a) * lean, h * (.56 + random() * .44), Math.sin(a) * lean));
+    // Full blade widths remain 10–19 mm; coverage comes from stems per square metre.
+    plant.blade(base, tip, .005 + random() * (tall ? .0045 : .003), new Color(colors[i % colors.length]));
   }
   return plant.build();
 }

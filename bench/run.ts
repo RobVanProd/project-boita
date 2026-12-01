@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import presets from './presets.json';
 import type { PresetId, Weather } from '../src/core/types';
 import type { BiotaDiagnostics } from '../src/tools/contracts';
-import { evaluatePerformance, hardwareEligibility } from '../src/tools/validation';
+import { evaluatePerformance, hardwareEligibility, sourceProvenanceEligibility } from '../src/tools/validation';
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = new Map(process.argv.slice(2).map((value) => {
@@ -89,27 +89,39 @@ try {
       target.searchParams.set('weather', testCase.weather);
       target.searchParams.set('quality', args.get('quality') ?? 'high');
       target.searchParams.set('hideUI', '1');
+      target.searchParams.set('time', String(presets.timeSeconds));
+      target.searchParams.set('freeze', '1');
       if (args.has('diagnostic')) target.searchParams.set('diagnostic', '1');
       if (args.has('compat')) target.searchParams.set('compat', '1');
       await page.goto(target.href, { waitUntil: 'networkidle', timeout: 120000 });
       await page.waitForFunction(() => window.__BIOTA__?.ready === true, undefined, { timeout: 120000 });
       await page.evaluate(({ preset, weather, time }) => {
+        window.__BIOTA__.freeze(true);
+        window.__BIOTA__.setTime(time);
         window.__BIOTA__.setPreset(preset);
         window.__BIOTA__.setWeather(weather);
-        window.__BIOTA__.setTime(time);
-        window.__BIOTA__.freeze(false);
       }, { ...testCase, time: presets.timeSeconds });
       // Weather may rebuild the reflection environment asynchronously.
       await page.waitForFunction(() => window.__BIOTA__?.ready === true, undefined, { timeout: 120000 });
+      await page.evaluate(() => window.__BIOTA__.freeze(false));
       await page.waitForTimeout(warmup * 1000);
       const initial = await page.evaluate(() => window.__BIOTA__.getDiagnostics());
       const eligibility = hardwareEligibility(initial);
-      const meta = { ...testCase, mode, headed, sourceCommit, sourceDirty, url: target.href, protocolConformant, hardware: eligibility };
+      const provenance = sourceProvenanceEligibility(initial, {commit: sourceCommit, sourceDirty});
+      const meta = { ...testCase, mode, headed, sourceCommit, sourceDirty, url: target.href, protocolConformant, hardware: eligibility, sourceProvenance: provenance };
       if (!eligibility.eligible && (mode === 'benchmark' || !args.has('allow-software'))) {
         const result = { ...meta, status: 'BLOCKED', reason: eligibility.reason, diagnostics: initial };
         results.push(result);
         await writeFile(path.join(out, `${caseName}-blocked.json`), JSON.stringify(result, null, 2));
         console.error(`${caseName}: BLOCKED — ${eligibility.reason}`);
+        process.exitCode = 2;
+        continue;
+      }
+      if (mode === 'benchmark' && !provenance.eligible) {
+        const result = { ...meta, status: 'BLOCKED', reason: 'Served bundle/source provenance is not eligible.', blockers: provenance.blockers, diagnostics: initial };
+        results.push(result);
+        await writeFile(path.join(out, `${caseName}-blocked.json`), JSON.stringify(result, null, 2));
+        console.error(`${caseName}: BLOCKED — ${provenance.blockers.join(' ')}`);
         process.exitCode = 2;
         continue;
       }
@@ -157,15 +169,15 @@ try {
           const gate = evaluatePerformance(diagnostics, diagnostics.telemetry, seconds);
           const runtimeErrors = [...diagnostics.errors, ...diagnostics.geometryErrors, ...diagnostics.assetErrors, ...observedErrors.slice(startErrorCount).map((e) => e.message)];
           const resolutionValid = diagnostics.outputResolution.width === 1920 && diagnostics.outputResolution.height === 1080 && diagnostics.internalResolution.width === 1920 && diagnostics.internalResolution.height === 1080;
+          const runProvenance = sourceProvenanceEligibility(diagnostics, {commit: sourceCommit, sourceDirty});
           const blockers = [
             ...(!protocolConformant ? ['Requires >=3 runs of >=60 s after >=10 s warm-up.'] : []),
             ...(!resolutionValid ? ['Native output AND internal resolution must be 1920 × 1080.'] : []),
             ...(diagnostics.quality !== 'high' ? ['Full quality gate requires quality=high.'] : []),
-            ...(sourceDirty !== false || sourceCommit === 'unknown' ? ['Source must have a recorded clean commit.'] : []),
-            ...(diagnostics.commit !== sourceCommit ? ['Served build commit does not match the measured source checkout. Rebuild and restart preview.'] : []),
+            ...runProvenance.blockers,
           ];
           const status = runtimeErrors.length ? 'FAIL' : blockers.length ? 'BLOCKED' : gate.status;
-          const result = { ...meta, run, status, blockers, performanceGate: gate, runtimeErrors, resolutionValid, diagnostics };
+          const result = { ...meta, sourceProvenance: runProvenance, run, status, blockers, performanceGate: gate, runtimeErrors, resolutionValid, diagnostics };
           results.push(result);
           await writeFile(path.join(out, `${caseName}-run${run}.json`), JSON.stringify(result, null, 2));
           const rows = ['index,timestampMs,intervalMs,cpuUpdateMs,cpuSubmitMs,gpuMs', ...diagnostics.telemetry.frames.map((f) => [f.index, f.timestampMs, f.intervalMs, f.cpuUpdateMs ?? '', f.cpuSubmitMs ?? '', f.gpuMs ?? ''].join(','))];

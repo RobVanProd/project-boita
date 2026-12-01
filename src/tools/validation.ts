@@ -14,6 +14,22 @@ export interface BackendEvidence {
   adapter: AdapterInfoEvidence | null;
 }
 
+export interface SourceProvenanceEvidence {
+  commit?: string;
+  sourceDirty?: boolean | null;
+}
+
+/** A clean checkout cannot retroactively make an earlier dirty bundle clean. */
+export function sourceProvenanceEligibility(build: SourceProvenanceEvidence, checkout: SourceProvenanceEvidence) {
+  const blockers: string[] = [];
+  const recordedCommit = (value: string | undefined) => typeof value === 'string' && /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i.test(value);
+  if (!recordedCommit(checkout.commit) || checkout.sourceDirty !== false) blockers.push('Measured checkout must have a recorded clean commit.');
+  if (!recordedCommit(build.commit)) blockers.push('Served bundle has no recorded source commit.');
+  if (build.sourceDirty !== false) blockers.push('Served bundle was built from dirty or unknown source. Rebuild from the clean commit and restart preview.');
+  if (build.commit !== checkout.commit) blockers.push('Served build commit does not match the measured source checkout. Rebuild and restart preview.');
+  return { eligible: blockers.length === 0, blockers, build: {commit: build.commit ?? null, sourceDirty: build.sourceDirty ?? null}, checkout: {commit: checkout.commit ?? null, sourceDirty: checkout.sourceDirty ?? null} };
+}
+
 /** Positive identification is required; absence of a software string is not proof. */
 export function classifyAdapter(adapter: AdapterInfoEvidence | null): 'hardware' | 'software' | 'unknown' {
   if (!adapter) return 'unknown';

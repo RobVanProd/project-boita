@@ -1,6 +1,6 @@
 # BIOTA — Tidewater Reach
 
-An original, interactive coastal rendering study in TypeScript, Three.js and WebGPU. Explore a **330 m coastal road**, a weathered service yard, a small working marina, coastal vegetation and shallow water.
+An original, interactive coastal rendering study in TypeScript, Three.js and WebGPU. Explore a **330 m coastal road**, a weathered service yard, a small working marina, coastal vegetation and shallow water, with a detailed licensed hero coupe.
 
 The target is the graphical fidelity and believable motion described in [the engineering specification](docs/BIOTA_AGENT_SPEC.md). **This repository does not establish GTA VI parity.** Hardware performance and independent visual acceptance remain open. Read [STATUS](docs/STATUS.md) before interpreting a screenshot or measurement.
 
@@ -47,10 +47,10 @@ The road and cabin presets follow the moving hero car. World phase persists acro
 - Full quality: physically based materials, three blended sun-shadow cascades, Preetham sky, sky PMREM, screened indirect light and temporal reprojection AA, restrained highlight bloom.
 - Explicit inspection quality: the same authored scene with MSAA and no screen GI or temporal resolve. This setting cannot satisfy the full-quality performance gate.
 - Photographic CC0 ground/asphalt materials, original deterministic surface maps, world-scale terrain layers, graded pads and curb/road geometry.
-- Original vegetation meshes with instancing, rooted shared wind and explicit previous deformation positions; thin-leaf diffuse transmission is an approximate model with documented coefficients.
+- Coastal vegetation with rooted shared wind, explicit previous deformation positions, coverage-adjusted leaf mipmaps and 64 m grass instance cells. Four licensed scanned trees supplement the original plant geometry. Thin-leaf diffuse transmission is approximate, with documented coefficients.
 - Multiscale analytic coastal water, physically based transmission, channel-dependent absorption, shoreline foam, buoyant boat motion and aging wake ribbons.
 
-These are implemented systems, **not claims of validated optical accuracy**. The atmosphere is a baseline analytic sky and distance fog, not a production volumetric atmosphere. Reflection fallbacks do not include arbitrary offscreen objects. Mesh LOD, octahedral impostors, a calibrated probe field, asset streaming and path-traced same-scene diagnostics remain future work.
+These are implemented systems, **not claims of validated optical accuracy**. The atmosphere combines a baseline analytic sky, sparse projected clouds and distance fog. A ray-marched cloud experiment produced visible banding and was rejected; its source and findings are preserved in [experiments](docs/experiments/README.md). Volumetric clouds, cloud shadows and continuous reflection refresh remain absent. Reflection fallbacks do not include arbitrary offscreen objects. Runtime mesh LOD, octahedral impostors, a calibrated probe field, asset streaming and path-traced same-scene diagnostics remain future work.
 
 ## Repeatable captures and benchmarks
 
@@ -78,7 +78,7 @@ Useful URL settings: `?preset=V4&weather=noon&time=42&freeze=1&diagnostic=1&hide
 | `src/atmosphere/` | Shared sun, sky, fog, weather and environment capture |
 | `src/materials/` | Asset loading, color spaces and load evidence |
 | `src/world/` | Graded terrain, road, buildings, docks, vehicles and traffic route |
-| `src/vegetation/` | Original plant geometry, placement, wind and leaf lighting |
+| `src/vegetation/` | Plant geometry and licensed tree loading, placement, wind and leaf lighting |
 | `src/water/` | Shared wave mathematics, boat and wake |
 | `src/tools/` | Diagnostics, geometry/provenance audits and raw telemetry |
 | `assets/` | Pinned external-material hashes and source register |
@@ -87,6 +87,10 @@ Useful URL settings: `?preset=V4&weather=noon&time=42&freeze=1&diagnostic=1&hide
 
 ## Sources and licenses
 
-All environment models, placement logic, markings, signs, vehicle designs and procedural maps are original project work. Ground and asphalt maps come from Poly Haven under CC0. Three.js is MIT. See [ASSET_LICENSES](docs/ASSET_LICENSES.md) and [REFERENCES](docs/REFERENCES.md). No Rockstar models, textures, code or extracted files are used.
+The detailed hero coupe derives from **Car Concept**, converted by **Eric Chadwick**, ©2024 **Darmstadt Graphics Group GmbH**, under **CC BY 4.0** (original CC0 model by UnityFan). Trademark-bearing maps are omitted; BIOTA adds unbranded details, vehicle motion and its mannequin/cameras. Full [attribution and changes](public/assets/vehicles/carconcept/ATTRIBUTION.md) are also linked from the application.
+
+Four detailed coastal trees use **Island Tree 02** by **Rob Tuytel** and **Rico Cilliers**, distributed by Poly Haven under **CC0**. The repository includes a reproducibly reduced 95,000-triangle mesh, its maps, source checksums and [attribution](public/assets/vegetation/island_tree_02/ATTRIBUTION.md). This is a static reduced asset; runtime LOD switching is not implemented.
+
+Other environment models, placement logic, markings, signs, supporting sedan designs and procedural maps are original project work. Ground and asphalt maps come from Poly Haven under CC0. Three.js is MIT. See [ASSET_LICENSES](docs/ASSET_LICENSES.md) and [REFERENCES](docs/REFERENCES.md). No Rockstar models, textures, code or extracted files are used.
 
 The user-supplied screenshot PDF is an evaluation reference, separate from the renderer's runtime assets. The embedded reference PNGs are not distributed with this public source tree.

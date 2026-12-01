@@ -6,6 +6,8 @@ export interface BiotaDiagnostics extends BackendEvidence {
   ready: boolean;
   threeRevision: string;
   commit: string;
+  /** Embedded when the served bundle was built, not the runner's current checkout. */
+  sourceDirty: boolean | null;
   browser: string;
   features: string[];
   limits: Record<string, number>;
