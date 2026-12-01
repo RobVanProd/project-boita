@@ -1,0 +1,92 @@
+# BIOTA — Tidewater Reach
+
+An original, interactive coastal rendering study in TypeScript, Three.js and WebGPU. Explore a **330 m coastal road**, a weathered service yard, a small working marina, coastal vegetation and shallow water.
+
+The target is the graphical fidelity and believable motion described in [the engineering specification](docs/BIOTA_AGENT_SPEC.md). **This repository does not establish GTA VI parity.** Hardware performance and independent visual acceptance remain open. Read [STATUS](docs/STATUS.md) before interpreting a screenshot or measurement.
+
+## Run
+
+Use Node.js 22.12+ or 24 and a current desktop browser with WebGPU and graphics acceleration.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite. The normal path requests a WebGPU adapter, passes that exact device to Three.js and checks the actual backend after initialization. It refuses an implicit WebGL fallback. The error screen offers an explicitly labelled compatibility preview if the browser supports WebGL 2. Neither software rendering nor compatibility mode can pass the hardware benchmark.
+
+```sh
+npm test
+npm run build
+npm run preview
+```
+
+Production output is in `dist/`. The fifteen CC0 source material maps are committed; the scene does not fetch asset data from Poly Haven at runtime. `scripts/fetch-assets.py` can restore those source assets and verifies the provider checksums before updating the SHA-256 register. The two turf layers share one roughness map to respect WebGPU's baseline sampler limit.
+
+## Explore
+
+| Control | Action |
+| --- | --- |
+| Drag / scroll | Orbit the view / change distance |
+| W A S D or arrow keys | Move the free camera |
+| Q / E; Shift | Descend / ascend; move faster |
+| 1–6 | Coast, road, pedestrian, overhead, shallows, cabin |
+| Space | Pause / resume environmental time |
+| H | Hide / show the interface |
+| Alt+D | Show renderer diagnostics |
+| Environment | Weather, wind, exposure, quality, evidence export |
+| Take the tour | Follow a continuous 60-second ground-to-water-to-aerial route |
+| Camera icon | Save the actual scene framebuffer |
+| Sound icon | Enable optional locally synthesized coastal ambience |
+
+The road and cabin presets follow the moving hero car. World phase persists across view changes. Traffic follows a closed, paved route with wheel rotation and steering tied to actual path distance and curvature. The boat samples the same gravity waves used by the visible sea; its wake remains in world space. A continuous submerged sandbank uses the same depth function for terrain and water absorption.
+
+## Rendering
+
+- Pinned **Three.js 0.181.2** with `three/webgpu`, TSL and a half-float post pipeline.
+- Full quality: physically based materials, three blended sun-shadow cascades, Preetham sky, sky PMREM, screened indirect light and temporal reprojection AA, restrained highlight bloom.
+- Explicit inspection quality: the same authored scene with MSAA and no screen GI or temporal resolve. This setting cannot satisfy the full-quality performance gate.
+- Photographic CC0 ground/asphalt materials, original deterministic surface maps, world-scale terrain layers, graded pads and curb/road geometry.
+- Original vegetation meshes with instancing, rooted shared wind and explicit previous deformation positions; thin-leaf diffuse transmission is an approximate model with documented coefficients.
+- Multiscale analytic coastal water, physically based transmission, channel-dependent absorption, shoreline foam, buoyant boat motion and aging wake ribbons.
+
+These are implemented systems, **not claims of validated optical accuracy**. The atmosphere is a baseline analytic sky and distance fog, not a production volumetric atmosphere. Reflection fallbacks do not include arbitrary offscreen objects. Mesh LOD, octahedral impostors, a calibrated probe field, asset streaming and path-traced same-scene diagnostics remain future work.
+
+## Repeatable captures and benchmarks
+
+The application exposes `window.__BIOTA__` for the repository's local capture runner. Camera presets, reference labels and the weather matrix live in `bench/presets.json`. See [VALIDATION](docs/VALIDATION.md) for the complete commands and protocol.
+
+```sh
+# The browser installation is for your own workstation, not needed by the website.
+npx playwright install chromium
+npm run build
+npm run preview
+# In another terminal, against the preview URL printed above:
+npm run bench -- --url=http://localhost:4173 --mode=capture
+npm run bench -- --url=http://localhost:4173 --mode=benchmark
+```
+
+The performance gate requires a clean source commit matching the served build, native 1920×1080 internal/output resolution, full quality, identified hardware WebGPU, ten seconds of warm-up and three runs of at least sixty seconds. The initial objective is p95 ≤33.3 ms and p99 ≤50 ms. These are targets, not measurements from this repository's implementation session. Raw GPU timings and resident driver memory remain `null` where unavailable.
+
+Useful URL settings: `?preset=V4&weather=noon&time=42&freeze=1&diagnostic=1&hideUI=1`. `quality=inspection` and `compat=1` explicitly select diagnostic alternatives; exported evidence records them.
+
+## Structure
+
+| Path | Responsibility |
+| --- | --- |
+| `src/renderer/` | Adapter ownership, backend checks, image pipeline |
+| `src/atmosphere/` | Shared sun, sky, fog, weather and environment capture |
+| `src/materials/` | Asset loading, color spaces and load evidence |
+| `src/world/` | Graded terrain, road, buildings, docks, vehicles and traffic route |
+| `src/vegetation/` | Original plant geometry, placement, wind and leaf lighting |
+| `src/water/` | Shared wave mathematics, boat and wake |
+| `src/tools/` | Diagnostics, geometry/provenance audits and raw telemetry |
+| `assets/` | Pinned external-material hashes and source register |
+| `bench/`, `tests/` | Capture protocol, offscreen diagnostics and meaningful tests |
+| `docs/` | Specification, decisions, status and limitations |
+
+## Sources and licenses
+
+All environment models, placement logic, markings, signs, vehicle designs and procedural maps are original project work. Ground and asphalt maps come from Poly Haven under CC0. Three.js is MIT. See [ASSET_LICENSES](docs/ASSET_LICENSES.md) and [REFERENCES](docs/REFERENCES.md). No Rockstar models, textures, code or extracted files are used.
+
+The user-supplied screenshot PDF is an evaluation reference, separate from the renderer's runtime assets. The embedded reference PNGs are not distributed with this public source tree.

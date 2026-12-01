@@ -1,0 +1,25 @@
+{
+  "name": "project-biota",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "bench": "node --import tsx bench/run.ts",
+    "bench:offscreen": "node --import tsx bench/offscreen.ts"
+  },
+  "dependencies": { "three": "0.181.2" },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@types/three": "0.181.0",
+    "@types/node": "22.15.30",
+    "typescript": "5.9.3",
+    "vite": "7.2.2",
+    "tsx": "4.20.6",
+    "playwright": "1.56.1",
+    "webgpu": "0.6.2"
+  }
+}

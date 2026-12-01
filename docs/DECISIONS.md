@@ -1,0 +1,14 @@
+# Engineering decisions
+
+1. **Build the reference slice first.** A330m road, lot and marina provide all initial framing categories within one coherent metre-scale scene. No economy, crowds, combat, narrative or large island generation is included.
+2. **Pin Three.js0.181.2.** All implementation decisions use the installed source for this release. Current online docs can differ; local source governs API behavior. Update only after capturing a stable baseline.
+3. **Own the adapter.** Obtain one adapter, pass its exact device into WebGPURenderer and record that device's enabled features and limits. Verify the active backend; never infer it from renderer class name.
+4. **Keep software evidence separate.** The implementation browser lacks graphics contexts. Direct native Dawn/SwiftShader renders can test shader correctness and composition, but say nothing about interactive RX7900XTX performance. No null device is a valid render.
+5. **Use original geometry plus a small CC0 material set.** The buildings, cars, vegetation, boat and props are authored here. Poly Haven supplies fifteen source surface maps. Keep source hashes and color-space conventions explicit. Two grass diffuse/normal layers share a roughness sampler; the complete terrain shader stays within the baseline 16 sampled textures per stage, including lighting resources.
+6. **Use sky PMREM as the offscreen reflection/ambient baseline.** Screen GI supplements it. This is incomplete indirect transport; a spatial probe field and matched offline reference remain open.
+7. **Provide previous positions explicitly.** Pinned r181's custom vertex deformation and instancing paths do not automatically meet the required prior-position contract. Foliage/water/foam write it explicitly; camera cuts and time scrubs recreate history. Capturing an extra frame first updates previous/current state consistently.
+8. **World time follows elapsed time.** Wave, wind, boat and traffic are analytic functions of time. Camera-key displacement is capped for input comfort, but world time is not slowed by a long frame or camera cut.
+9. **Traffic loops in visible connected geometry.** End-turning bulbs keep a continuous road route within the bounded slice, with no teleportation. Wheel spin follows path distance; steering follows route curvature.
+10. **Treat quality settings as evidence.** Full quality includes screen GI/temporal AA; inspection uses MSAA and cannot pass the full-quality benchmark. Output and internal resolution are recorded separately even when equal.
+11. **Do not reserve fabricated performance numbers.** GPU pass timing and driver resident memory are null until supported and measured. CPU submit time is not GPU time. Expected budgets in the specification are not results.
+12. **Do not expand while acceptance is open.** More area would obscure unresolved detail, lighting and temporal defects. The next iteration follows the weakest scored reference dimension.

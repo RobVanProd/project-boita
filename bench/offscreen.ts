@@ -1,0 +1,275 @@
+/**
+ * Native Dawn render-to-texture diagnostic. No browser, browser flags, or DOM UI.
+ * ALWAYS SOFTWARE_DIAGNOSTIC: not evidence of browser speed or hardware parity.
+ * BIOTA_VULKAN_ICD may select an existing native Vulkan ICD for this process only.
+ */
+import { create, globals } from 'webgpu';
+import { createCanvas, loadImage, ImageData } from '@napi-rs/canvas';
+import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { Texture, Material, Mesh, TextureLoader } from 'three';
+import type { PresetId, Weather, WorldSystem } from '../src/core/types';
+
+const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const args = new Map(process.argv.slice(2).map((value) => {
+  const [name, ...rest] = value.replace(/^--/, '').split('='); return [name, rest.length ? rest.join('=') : 'true'];
+}));
+const width = Number(args.get('width') ?? 960), height = Number(args.get('height') ?? 540);
+const preset = (args.get('preset') ?? 'V3') as PresetId;
+const weather = (args.get('weather') ?? 'sunset') as Weather;
+const skyOnly = args.has('sky-only');
+const quality = skyOnly || args.get('quality') === 'inspection' ? 'inspection' : 'high';
+const time = Number(args.get('time') ?? 42);
+const frames = Number(args.get('frames') ?? 3);
+const smoke = args.has('smoke');
+if (![width, height, frames].every((n) => Number.isInteger(n) && n > 0) || !Number.isFinite(time)) throw new Error('Invalid dimensions, frame count or time.');
+const output = path.resolve(args.get('out') ?? path.join(repository, 'bench/results/native-software', `${preset}-${weather}-${quality}`));
+await mkdir(output, { recursive: true });
+const errors: string[] = [], warnings: string[] = [];
+const started = Date.now();
+let commit = 'uncommitted';
+let sourceDirty: boolean | null = null;
+try { commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repository, encoding: 'utf8' }).trim(); } catch {}
+try { sourceDirty = Boolean(execFileSync('git', ['status', '--porcelain'], { cwd: repository, encoding: 'utf8' }).trim()); } catch {}
+const sourceHashes: Record<string, string> = {};
+async function hashSource(directory: string) {
+  for (const entry of await readdir(path.join(repository, directory), { withFileTypes: true })) {
+    const relative = path.join(directory, entry.name);
+    if (entry.isDirectory()) await hashSource(relative);
+    else sourceHashes[relative] = createHash('sha256').update(await readFile(path.join(repository, relative))).digest('hex');
+  }
+}
+async function captureSourceHashes() {
+  await hashSource('src');
+  for (const filename of ['bench/offscreen.ts', 'bench/presets.json', 'package.json', 'package-lock.json', 'assets/materials.json']) {
+    sourceHashes[filename] = createHash('sha256').update(await readFile(path.join(repository, filename))).digest('hex');
+  }
+}
+await captureSourceHashes();
+const metadata: Record<string, unknown> = {
+  evidenceClass: 'SOFTWARE_DIAGNOSTIC', hardwareGate: 'BLOCKED', parity: 'UNVERIFIED',
+  nativeApi: 'Dawn node-webgpu 0.6.2 / Vulkan', browser: null, commit, sourceDirty, sourceHashes,
+  width, height, internalWidth: width, internalHeight: height, preset, weather, quality, time, frames, skyOnly,
+  shaderErrors: errors, warnings, realtimePerformance: null,
+  textureAdaptation: 'Same JPEG bytes decoded to RGBA DataTextures; same procedural Canvas2D drawing executed with native Skia then uploaded as RGBA DataTextures. No HTML image/canvas GPU imports.',
+};
+const consoleError = console.error.bind(console), consoleWarn = console.warn.bind(console);
+console.error = (...values: unknown[]) => { const s = values.map(String).join(' '); errors.push(s); consoleError(...values); };
+console.warn = (...values: unknown[]) => { const s = values.map(String).join(' '); warnings.push(s); consoleWarn(...values); };
+if (process.env.BIOTA_VULKAN_ICD) {
+  const icd = path.resolve(process.env.BIOTA_VULKAN_ICD);
+  process.env.VK_ICD_FILENAMES = icd;
+  const bytes = await readFile(icd);
+  const config = JSON.parse(bytes.toString());
+  const library = path.resolve(path.dirname(icd), config.ICD.library_path);
+  metadata.nativeIcd = { path: icd, sha256: createHash('sha256').update(bytes).digest('hex'), librarySha256: createHash('sha256').update(await readFile(library)).digest('hex') };
+}
+Object.assign(globalThis, globals);
+const gpu = create(['backend=vulkan']);
+Object.defineProperty(globalThis.navigator, 'gpu', { value: gpu, configurable: true });
+
+// Three's frame manager is advanced explicitly. This is not a browser animation loop.
+const nativeAnimation: { callback: ((time?: number) => void) | null } = { callback: null };
+Object.defineProperty(globalThis, 'self', { value: { requestAnimationFrame(callback: (time?: number) => void) { nativeAnimation.callback = callback; return 1; }, cancelAnimationFrame() { nativeAnimation.callback = null; } }, configurable: true });
+// r181 Source.getSize has an unconditional instanceof VideoFrame. No video is used here.
+Object.defineProperty(globalThis, 'VideoFrame', { value: class UnsupportedVideoFrame {}, configurable: true });
+Object.defineProperty(globalThis, 'document', { value: {
+  createElement(tag: string) { if (tag !== 'canvas') throw new Error(`Native texture adapter does not implement ${tag}`); return createCanvas(1, 1); },
+  createElementNS(_ns: string, tag: string) { if (tag !== 'canvas') throw new Error(`Native texture adapter does not implement ${tag}`); return createCanvas(1, 1); },
+}, configurable: true });
+
+const adapter = await gpu.requestAdapter();
+let device: GPUDevice | null = null;
+let renderer: import('three/webgpu').WebGPURenderer | null = null;
+try {
+  if (!adapter) throw new Error('Native Vulkan did not provide an adapter. No render attempted.');
+  metadata.adapter = { vendor: adapter.info.vendor, architecture: adapter.info.architecture, device: adapter.info.device, description: adapter.info.description };
+  const requested = ['float32-filterable', 'float32-blendable', 'shader-f16', 'texture-compression-bc', 'texture-compression-etc2', 'texture-compression-astc', 'rg11b10ufloat-renderable', 'bgra8unorm-storage', 'depth-clip-control'].filter((name) => adapter.features.has(name as GPUFeatureName)) as GPUFeatureName[];
+  device = await adapter.requestDevice({ requiredFeatures: requested });
+  metadata.features = [...device.features];
+  metadata.deviceLimits = Object.fromEntries(Object.getOwnPropertyNames(Object.getPrototypeOf(device.limits)).flatMap((key) => {
+    const value = device!.limits[key as keyof GPUSupportedLimits]; return typeof value === 'number' ? [[key, value]] : [];
+  }));
+  device.addEventListener('uncapturederror', (event) => { errors.push(`WebGPU: ${event.error.message}`); consoleError(event.error.message); });
+  const activeDevice = device;
+  const T = await import('three');
+  const { WebGPURenderer } = await import('three/webgpu');
+  let defaultTexture: GPUTexture | null = null;
+  const nativeCanvas = { width, height, style: {}, addEventListener() {}, removeEventListener() {} };
+  const nativeContext = {
+    canvas: nativeCanvas,
+    configure(config: GPUCanvasConfiguration) {
+      defaultTexture?.destroy();
+      defaultTexture = activeDevice.createTexture({ size: { width, height }, format: config.format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC | GPUTextureUsage.TEXTURE_BINDING });
+    },
+    getCurrentTexture() { if (!defaultTexture) throw new Error('Native output target not configured.'); return defaultTexture; },
+    unconfigure() { defaultTexture?.destroy(); defaultTexture = null; },
+  };
+  renderer = new WebGPURenderer({ canvas: nativeCanvas as unknown as HTMLCanvasElement, context: nativeContext as unknown as GPUCanvasContext, device, alpha: false, antialias: true, samples: 4 });
+  renderer.onDeviceLost = (info) => errors.push(`Device lost: ${info.message}`);
+  await renderer.init();
+  if (!(renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend) throw new Error('Native diagnostic refuses a non-WebGPU backend.');
+  renderer.setSize(width, height, false); renderer.setPixelRatio(1);
+  renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
+  if (args.has('trace-copies')) {
+    const backend = renderer.backend as typeof renderer.backend & { copyTextureToTexture: (...args: unknown[]) => void; get: (texture: Texture) => { texture?: GPUTexture } };
+    const originalCopy = backend.copyTextureToTexture.bind(backend);
+    backend.copyTextureToTexture = (...copyArgs: unknown[]) => {
+      const source = copyArgs[0] as Texture, destination = copyArgs[1] as Texture;
+      console.log('Native copy evidence', JSON.stringify({ source: { name: source.name, image: source.image, nativeClass: backend.get(source).texture?.constructor.name, hasNative: Boolean(backend.get(source).texture) }, destination: { name: destination.name, image: destination.image, nativeClass: backend.get(destination).texture?.constructor.name, hasNative: Boolean(backend.get(destination).texture) }, arguments: copyArgs.slice(2) }));
+      originalCopy(...copyArgs);
+    };
+  }
+  const target = new T.RenderTarget(width, height, { type: T.UnsignedByteType, format: T.RGBAFormat, depthBuffer: true });
+  target.texture.name = 'SOFTWARE_DIAGNOSTIC-output';
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(49, width / height, .1, 3000);
+  let renderFrame: () => void;
+  let updateSystems = () => {};
+  let systems: WorldSystem[] = [];
+
+  if (smoke) {
+    scene.background = new T.Color('#173135');
+    const cube = new T.Mesh(new T.BoxGeometry(), new T.MeshStandardMaterial({ color: '#e1af65', roughness: .4 }));
+    cube.rotation.set(.4, .6, .1); scene.add(cube, new T.HemisphereLight('#c7e6ff', '#49402e', 2));
+    const sun = new T.DirectionalLight('#fff0d0', 3); sun.position.set(3, 4, 5); scene.add(sun);
+    camera.position.set(2, 1.4, 3); camera.lookAt(0, 0, 0);
+    const { PostProcessing } = await import('three/webgpu');
+    const { pass } = await import('three/tsl');
+    const post = new PostProcessing(renderer); post.outputNode = pass(scene, camera).getTextureNode('output');
+    renderFrame = () => post.render();
+  } else {
+    // Decode the exact committed assets before constructors call the production loader.
+    const materialManifest = JSON.parse(await readFile(path.join(repository, 'assets/materials.json'), 'utf8')) as { files: { path: string; sha256: string }[] }[];
+    const decoded = new Map<string, { data: Uint8Array; width: number; height: number }>();
+    for (const record of materialManifest) for (const entry of record.files) {
+      const bytes = await readFile(path.join(repository, entry.path));
+      if (createHash('sha256').update(bytes).digest('hex') !== entry.sha256) throw new Error(`Texture checksum mismatch: ${entry.path}`);
+      const image = await loadImage(bytes); const canvas = createCanvas(image.width, image.height);
+      const ctx = canvas.getContext('2d'); ctx.drawImage(image, 0, 0);
+      decoded.set('/' + entry.path.replace(/^public\//, ''), { data: new Uint8Array(ctx.getImageData(0, 0, image.width, image.height).data), width: image.width, height: image.height });
+    }
+    T.TextureLoader.prototype.load = (function (url: string, onLoad?: (texture: Texture) => void): Texture {
+      const pixels = decoded.get(url); if (!pixels) throw new Error(`Native diagnostic has no registered texture: ${url}`);
+      const texture = new T.DataTexture(pixels.data, pixels.width, pixels.height, T.RGBAFormat);
+      texture.flipY = true; texture.generateMipmaps = true; texture.minFilter = T.LinearMipmapLinearFilter; texture.magFilter = T.LinearFilter; texture.needsUpdate = true;
+      queueMicrotask(() => onLoad?.(texture)); return texture;
+    }) as unknown as TextureLoader['load'];
+    const { layout } = await import('../src/world/layout');
+    const { createTerrain } = await import('../src/world/terrain');
+    const { createSettlement } = await import('../src/world/settlement');
+    const { createVehicles } = await import('../src/world/vehicles');
+    const { createVegetation } = await import('../src/vegetation');
+    const { createWater } = await import('../src/water');
+    const { Atmosphere } = await import('../src/atmosphere/environment');
+    const { ImagePipeline } = await import('../src/renderer/pipeline');
+    const { CAMERA_PRESETS } = await import('../src/tools/presets');
+    const { trackBoatCamera } = await import('../src/core/camera-rigs');
+    const { validateObjectTree, validateAssets, exportSceneManifest } = await import('../src/tools/validation');
+    const p = CAMERA_PRESETS.find((candidate) => candidate.id === preset); if (!p) throw new Error(`Unknown preset ${preset}`);
+    camera.position.fromArray(p.position); camera.lookAt(new T.Vector3(...p.target)); camera.fov = p.fov; camera.near = p.near; camera.far = p.far; camera.updateProjectionMatrix();
+    console.log('Constructing original scene and source textures…');
+    const terrain = createTerrain(layout), settlement = createSettlement(layout), vehicles = createVehicles(layout), vegetation = createVegetation(layout), water = createWater(layout);
+    systems = [terrain, settlement, vehicles, vegetation, water]; systems.forEach((system) => scene.add(system.group));
+    if (skyOnly) systems.forEach((system) => { system.group.visible = false; });
+    const converted = new Set<Texture>();
+    const convertCanvasTexture = (texture: Texture) => {
+      if (converted.has(texture) || !(texture as Texture & { isCanvasTexture?: boolean }).isCanvasTexture) return;
+      const canvas = texture.image as ReturnType<typeof createCanvas>;
+      const bytes = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+      texture.image = { data: new Uint8Array(bytes), width: canvas.width, height: canvas.height };
+      Object.defineProperty(texture, 'isDataTexture', { value: true }); texture.needsUpdate = true; converted.add(texture);
+    };
+    scene.traverse((object) => {
+      const material = (object as Mesh).material as Material | Material[] | undefined;
+      if (!material) return;
+      for (const m of Array.isArray(material) ? material : [material]) for (const value of Object.values(m)) if (value instanceof T.Texture) convertCanvasTexture(value);
+    });
+    metadata.convertedCanvasTextures = converted.size;
+    console.log('Compiling physical sky environment…');
+    const atmosphere = new Atmosphere(scene, renderer, camera);
+    await atmosphere.setWeather(weather); atmosphere.setWetnessImmediate(); atmosphere.update(time, 0);
+    if (args.has('exposure')) {
+      const exposure = Number(args.get('exposure')); if (!Number.isFinite(exposure) || exposure <= 0) throw new Error('--exposure must be positive and finite.');
+      renderer.toneMappingExposure = exposure;
+    }
+    systems.forEach((system) => system.update(atmosphere.state));
+    updateSystems = () => { atmosphere.update(time, 0); systems.forEach((system) => system.update(atmosphere.state)); };
+    if (preset === 'V5') { const pose = vehicles.getCabinPose(time); camera.position.copy(pose.position); camera.lookAt(pose.target); }
+    if (preset === 'V0') { const pose = vehicles.getChasePose(time); camera.position.copy(pose.position); camera.lookAt(pose.target); camera.fov = pose.fov; camera.updateProjectionMatrix(); }
+    if (preset === 'V3' || preset === 'V4') { const pose = trackBoatCamera(time, p.position, p.target); camera.position.copy(pose.position); camera.lookAt(pose.target); }
+    const vectorOption = (name: string) => {
+      const value = args.get(name); if (!value) return null;
+      const components = value.split(',').map(Number);
+      if (components.length !== 3 || !components.every(Number.isFinite)) throw new Error(`--${name} needs x,y,z`);
+      return new T.Vector3(components[0], components[1], components[2]);
+    };
+    const positionOverride = vectorOption('position'), targetOverride = vectorOption('target');
+    if (positionOverride) camera.position.copy(positionOverride);
+    if (targetOverride) camera.lookAt(targetOverride);
+    metadata.camera = { position: camera.position.toArray(), quaternion: camera.quaternion.toArray(), targetOverride: targetOverride?.toArray() ?? null, fov: camera.fov, near: camera.near, far: camera.far };
+    metadata.geometryErrors = validateObjectTree(scene); metadata.assetErrors = validateAssets(systems.flatMap((system) => system.assets));
+    metadata.assets = systems.flatMap((system) => system.assets);
+    const manifest = exportSceneManifest(scene);
+    await writeFile(path.join(output, 'scene-manifest.json'), JSON.stringify(manifest));
+    metadata.sceneManifest = { file: 'scene-manifest.json', objects: manifest.objectCount, instances: manifest.instanceCount, limitations: manifest.limitations };
+    metadata.exposure = renderer.toneMappingExposure;
+    metadata.renderSettings = {
+      shadowMapSize: atmosphere.sun.shadow.mapSize.toArray(), shadowCascades: atmosphere.csm.cascades,
+      shadowType: renderer.shadowMap.type, outputColorSpace: renderer.outputColorSpace,
+      toneMapping: renderer.toneMapping, environmentIntensity: scene.environmentIntensity,
+      skyRadiance: atmosphere.skyRadiance.value,
+      antialiasing: quality === 'high' ? 'TRAA' : '4xMSAA', screenSpaceIndirectLight: quality === 'high',
+    };
+    metadata.temporalEvidence = { mode: 'fixed-camera-fixed-environment-time', settleFrames: frames, previousStateUpdatedBeforeEachFrame: true, motionSuitePassed: false, cameraCutResetTested: false };
+    const pipeline = new ImagePipeline(renderer, scene, camera, quality, args.has('diagnostic'));
+    renderFrame = () => pipeline.render();
+  }
+
+  console.log(`Rendering ${smoke ? 'native smoke cube' : preset} ${width} × ${height}, ${quality}, ${frames} frames (SOFTWARE_DIAGNOSTIC)…`);
+  renderer.setRenderTarget(target);
+  for (let frame = 0; frame < frames; frame++) {
+    nativeAnimation.callback?.(performance.now());
+    updateSystems();
+    device.pushErrorScope('validation');
+    renderFrame();
+    await device.queue.onSubmittedWorkDone();
+    const error = await device.popErrorScope(); if (error) { errors.push(error.message); consoleError(error.message); }
+    console.log(`Native diagnostic frame ${frame + 1}/${frames} complete.`);
+  }
+  const pixels = await renderer.readRenderTargetPixelsAsync(target, 0, 0, width, height);
+  // r181 returns padded GPU rows. Remove row alignment before encoding PNG.
+  const stride = Math.ceil(width * 4 / 256) * 256;
+  const rgba = new Uint8ClampedArray(width * height * 4);
+  const raw = new Uint8Array(pixels.buffer, pixels.byteOffset, pixels.byteLength);
+  for (let y = 0; y < height; y++) rgba.set(raw.subarray(y * stride, y * stride + width * 4), y * width * 4);
+  const png = createCanvas(width, height); png.getContext('2d').putImageData(new ImageData(rgba, width, height), 0, 0);
+  const imagePath = path.join(output, `${smoke ? 'smoke' : preset}-${weather}-${quality}.png`);
+  await writeFile(imagePath, await png.encode('png'));
+  const rgb = rgba.filter((_value, i) => i % 4 !== 3);
+  let lo = 255, hi = 0, sum = 0; for (const value of rgb) { lo = Math.min(lo, value); hi = Math.max(hi, value); sum += value; }
+  metadata.pixelRange = { min: lo, max: hi, mean: sum / rgb.length };
+  metadata.renderInfo = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+  metadata.image = imagePath; metadata.status = errors.length ? 'RENDERED_WITH_ERRORS' : 'RENDERED';
+  console.log(`Saved ${imagePath}`);
+} catch (error) {
+  const message = error instanceof Error ? error.stack ?? error.message : String(error);
+  errors.push(message); metadata.status = 'FAILED'; consoleError(message); process.exitCode = 1;
+} finally {
+  const initialHashes = { ...sourceHashes };
+  await captureSourceHashes();
+  metadata.sourceHashesAtEnd = { ...sourceHashes };
+  metadata.sourceChangedDuringRun = Object.keys(sourceHashes).filter((filename) => initialHashes[filename] !== sourceHashes[filename]);
+  metadata.sourceHashes = initialHashes;
+  metadata.elapsedWallSeconds = (Date.now() - started) / 1000;
+  metadata.elapsedMeaning = 'Offline native diagnostic wall time only; not real-time FPS, browser performance or target hardware speed.';
+  await writeFile(path.join(output, 'diagnostics.json'), JSON.stringify(metadata, null, 2));
+  try { renderer?.dispose(); } catch {}
+  device?.destroy();
+  Reflect.deleteProperty(globalThis.navigator, 'gpu');
+  process.exit(process.exitCode ?? (errors.length ? 1 : 0));
+}

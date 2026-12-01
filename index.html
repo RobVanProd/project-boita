@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c201f" />
+  <meta name="description" content="Explore Tidewater Reach, an original coastal world in the BIOTA real-time rendering lab." />
+  <title>BIOTA — Tidewater Reach</title>
+  <link rel="icon" type="image/svg+xml" href="/biota.svg" />
+</head>
+<body>
+  <canvas id="world" aria-label="Interactive three-dimensional coastal environment"></canvas>
+  <main id="interface">
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="BIOTA home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23C10 23 10 9 16 9S22 23 28 23M4 16C10 16 10 2 16 2S22 16 28 16M4 30C10 30 10 16 16 16S22 30 28 30"/></svg><span>BIOTA</span><span class="brand-divider"></span><span class="brand-sub">A living coast</span></a>
+      <div class="top-actions"><span id="backend-badge" class="backend-badge">INITIALIZING</span><button id="sound-button" class="icon-button" aria-label="Enable coastal ambience" title="Coastal ambience"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4V5zM15 8c3 2 3 6 0 8M18 5c5 4 5 10 0 14"/></svg></button><button id="capture-button" class="icon-button" aria-label="Save scene image" title="Save scene image"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="settings-button" class="outline-button" aria-expanded="false">Environment <svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14M7 2v6M13 7v6M8 12v6"/></svg></button></div>
+    </header>
+
+    <aside id="settings" class="panel" hidden>
+      <div class="panel-heading"><div><span class="eyebrow">SCENE CONTROLS</span><h2>Change the atmosphere</h2></div><button id="close-settings" class="icon-button" aria-label="Close environment controls">×</button></div>
+      <label class="control-label">Light & weather</label>
+      <div class="weather-grid" role="group" aria-label="Weather"><button data-weather="sunset" class="selected"><span>◒</span>Golden hour</button><button data-weather="noon"><span>☀</span>Clear noon</button><button data-weather="overcast"><span>☁</span>Overcast</button><button data-weather="wet"><span>⌁</span>After the rain</button></div>
+      <div class="range-label"><label for="wind">Sea breeze</label><output id="wind-value">0.7</output></div><input id="wind" type="range" min="0" max="2" step="0.05" value="0.7" />
+      <div class="range-label"><label for="exposure">Exposure</label><output id="exposure-value">0.95</output></div><input id="exposure" type="range" min="0.5" max="1.6" step="0.01" value="0.95" />
+      <label class="control-label" for="quality">Render quality</label><select id="quality"><option value="high">Full — temporal AA & indirect light</option><option value="inspection">Inspection — MSAA, full scene</option></select>
+      <div class="panel-row"><span>World motion</span><button id="motion-toggle" class="small-button" aria-pressed="false">Pause</button></div>
+      <div class="panel-row"><span>Renderer diagnostics</span><button id="diagnostics-toggle" class="small-button" aria-pressed="false">Show</button></div>
+      <button id="evidence-button" class="export-button">Export scene evidence <svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4l4 4 4-4M3 13v4h14v-4"/></svg></button>
+      <p class="panel-footnote">Original environment · 1 unit = 1 metre<br/>Visual target and hardware validation remain in progress.</p>
+    </aside>
+
+    <aside id="diagnostics" class="diagnostics" hidden><div class="eyebrow">RENDERER EVIDENCE</div><pre id="diagnostics-text">Waiting for first frame…</pre><p id="validation-status"></p></aside>
+    <div id="preview-notice" class="preview-notice" hidden></div>
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <footer class="scene-footer">
+      <div class="scene-caption"><div class="eyebrow"><span class="live-dot"></span> TIDEWATER REACH <span class="caption-rule"></span> COASTAL STUDY 01</div><h1>Between land<br/>and the open sea.</h1><p id="view-description">Salt air. Slow water. The last light on the coast.</p></div>
+      <div class="navigation"><div class="navigation-heading"><span>Find your perspective</span><button id="tour-button" class="tour-button"><span class="play-symbol">▶</span> Take the tour</button></div><nav class="view-strip" aria-label="Camera views"><button data-view="V3" class="active"><span>01</span>The coast</button><button data-view="V0"><span>02</span>Coastal road</button><button data-view="V2"><span>03</span>On foot</button><button data-view="V1"><span>04</span>From above</button><button data-view="V4"><span>05</span>Shallows</button><button data-view="V5"><span>06</span>Behind the wheel</button></nav><div class="nav-bottom"><span class="control-hint"><kbd>DRAG</kbd> Look around <b>·</b> <kbd>SCROLL</kbd> Move closer <b>·</b> <kbd>W A S D</kbd> Fly</span><span id="frame-status">Preparing coast…</span></div></div>
+    </footer>
+    <button id="show-ui" aria-label="Show interface" hidden>Show controls</button>
+  </main>
+  <div id="loading" class="loading"><div class="loading-inner"><div class="loading-emblem"><span></span><span></span><span></span></div><div class="eyebrow">PROJECT BIOTA</div><h2>A little closer<br/>to the real world.</h2><p id="loading-status">Preparing the coast…</p><div class="loading-track"><div id="loading-progress"></div></div></div><span class="loading-credit">TIDEWATER REACH · ORIGINAL REAL-TIME ENVIRONMENT</span></div>
+  <div id="unsupported" class="unsupported" hidden><div><span class="eyebrow">PROJECT BIOTA</span><h2>A capable browser,<br/>an open coast.</h2><p id="unsupported-message"></p><button id="compatibility-button" class="primary-button">Open compatibility preview</button><p class="support-note">The preview uses WebGL and cannot pass the WebGPU performance benchmark.</p></div></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

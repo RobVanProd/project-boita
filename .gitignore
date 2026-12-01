@@ -4,3 +4,7 @@ dist/
 __pycache__/
 *.pyc
 .DS_Store
+bench/results/
+bench/runtime/
+.openai/*.zip
+*.log

@@ -1,0 +1,210 @@
+import './style.css';
+import { CatmullRomCurve3, PerspectiveCamera, REVISION, Scene, Vector2, Vector3 } from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createRenderer, type RendererContext } from './renderer/renderer';
+import { ImagePipeline, type RenderQuality } from './renderer/pipeline';
+import { Atmosphere, WEATHER } from './atmosphere/environment';
+import { layout } from './world/layout';
+import { createTerrain } from './world/terrain';
+import { createSettlement } from './world/settlement';
+import { createVehicles } from './world/vehicles';
+import { createVegetation } from './vegetation';
+import { createWater } from './water';
+import { awaitTextures, textureFailures, textureInventory } from './materials/textures';
+import { FrameTelemetry } from './tools/telemetry';
+import { classifyAdapter, exportSceneManifest, hardwareEligibility, validateAssets, validateObjectTree } from './tools/validation';
+import { CAMERA_PRESETS, REVIEW_ROUTE } from './tools/presets';
+import type { BiotaApi, BiotaDiagnostics } from './tools/contracts';
+import type { PresetId, Weather, WorldSystem } from './core/types';
+import { CoastalAmbience } from './core/ambience';
+import { trackBoatCamera } from './core/camera-rigs';
+
+declare const __BIOTA_COMMIT__:string;
+const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id)! as T;
+const query=new URLSearchParams(location.search);
+const errors:string[]=[];
+window.addEventListener('error',e=>errors.push(e.message));
+window.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+const telemetry=new FrameTelemetry(36000);
+const scene=new Scene();scene.name='Tidewater Reach';
+const camera=new PerspectiveCamera(49,innerWidth/innerHeight,0.1,3000);
+let context:RendererContext;
+let atmosphere:Atmosphere;
+let pipeline:ImagePipeline;
+let controls:OrbitControls;
+let vehicles:ReturnType<typeof createVehicles>;
+const systems:WorldSystem[]=[];
+let quality:RenderQuality=query.get('quality')==='inspection'?'inspection':'high';
+let diagnostic=query.get('diagnostic')==='1';
+let preset:PresetId=(CAMERA_PRESETS.find(p=>p.id===query.get('preset'))?.id??'V3');
+const requestedWeather=query.get('weather')??'sunset';
+let weather:Weather=(requestedWeather in WEATHER?requestedWeather:'sunset') as Weather;
+const initialTime=Number(query.get('time')??42);
+let time=Number.isFinite(initialTime)?Math.max(0,initialTime):42;
+let frozen=query.get('freeze')==='1';
+let touring=false,routeTime=0,ready=false,lastNow=0,uiNow=0;
+let geometryErrors:string[]=[],assetErrors:string[]=[];
+let manualCamera=false;
+const keys=new Set<string>();
+const forward=new Vector3(),right=new Vector3(),move=new Vector3();
+const routePosition=new CatmullRomCurve3(REVIEW_ROUTE.map(v=>new Vector3(...v.position as [number,number,number])),false,'centripetal');
+const routeTarget=new CatmullRomCurve3(REVIEW_ROUTE.map(v=>new Vector3(...v.target as [number,number,number])),false,'centripetal');
+const description:Record<PresetId,string>={V0:'A road shaped by the shore. Follow the afternoon traffic.',V1:'A connected place, from the canopy to the service yard.',V2:'Small details. Changing light. The coast at walking height.',V3:'Salt air. Slow water. The last light on the coast.',V4:'Watch the seabed give way to deeper water.',V5:'Paint, glass, cloth and shade from inside the car.',V6:'One continuous route, from roadside to the open water.'};
+let toastTimer=0;
+function toast(message:string){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=window.setTimeout(()=>$('toast').hidden=true,3200);}
+function progress(message:string,percent:number){$('loading-status').textContent=message;$('loading-progress').style.width=`${percent}%`;}
+const yieldFrame=()=>new Promise<void>(r=>requestAnimationFrame(()=>r()));
+
+function setPreset(id:PresetId,reset=true){
+  const p=CAMERA_PRESETS.find(p=>p.id===id);if(!p)throw new Error(`Unknown camera preset ${id}`);
+  preset=id;manualCamera=false;touring=id==='V6';routeTime=0;
+  camera.position.fromArray(p.position);camera.fov=p.fov;camera.near=p.near;camera.far=p.far;camera.updateProjectionMatrix();
+  controls.target.fromArray(p.target);camera.lookAt(controls.target);controls.update();
+  document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+  $('tour-button').classList.toggle('active',touring);$('tour-button').innerHTML=touring?'<span class="play-symbol">■</span> End tour':'<span class="play-symbol">▶</span> Take the tour';
+  $('view-description').textContent=description[id];
+  if(reset&&pipeline)pipeline.resetHistory();
+}
+async function setWeather(value:Weather){
+  if(!(value in WEATHER))throw new Error(`Unknown weather ${value}`);
+  ready=false;api.ready=false;weather=value;
+  document.querySelectorAll<HTMLButtonElement>('[data-weather]').forEach(b=>b.classList.toggle('selected',b.dataset.weather===value));
+  await atmosphere.setWeather(value);atmosphere.setWetnessImmediate();
+  $('wind-value').textContent=atmosphere.state.wind.toFixed(1);$<HTMLInputElement>('wind').value=String(atmosphere.state.wind);
+  $<HTMLInputElement>('exposure').value=String(context.renderer.toneMappingExposure);$('exposure-value').textContent=context.renderer.toneMappingExposure.toFixed(2);
+  pipeline?.resetHistory();ready=true;api.ready=true;
+}
+function setFrozen(value:boolean){frozen=value;$('motion-toggle').textContent=frozen?'Resume':'Pause';$('motion-toggle').setAttribute('aria-pressed',String(frozen));}
+function setHidden(value:boolean){$('interface').classList.toggle('is-hidden',value);$('show-ui').hidden=!value;}
+function resize(){
+  if(!context)return;
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  context.renderer.setSize(innerWidth,innerHeight);context.renderer.setPixelRatio(1);
+}
+
+function getDiagnostics():BiotaDiagnostics {
+  const size=context?.renderer.getDrawingBufferSize(new Vector2())??new Vector2();
+  const info=context?.renderer.info;
+  return {
+    ready,backend:context?.backend??'unavailable',adapter:context?.adapter??null,
+    threeRevision:REVISION,commit:__BIOTA_COMMIT__,browser:navigator.userAgent,
+    features:context?.features??[],limits:context?.limits??{},
+    outputResolution:{width:size.x,height:size.y},internalResolution:{width:size.x,height:size.y},
+    preset,weather,seed:layout.seed,time,frozen,quality,diagnostic,
+    errors:[...errors],geometryErrors:[...geometryErrors],assetErrors:[...assetErrors,...textureFailures()],
+    assets:systems.flatMap(s=>s.assets),telemetry:telemetry.snapshot(),
+    estimatedResidentBytes:null,drawCalls:info?.render.calls??null,triangles:info?.render.triangles??null,
+  };
+}
+const api:BiotaApi={ready:false,setPreset,setWeather:(w)=>{void setWeather(w).catch(fail);},setTime:(seconds)=>{if(!Number.isFinite(seconds)||seconds<0)throw new Error('Time must be a finite nonnegative number');time=seconds;atmosphere?.update(time,0);if(atmosphere)systems.forEach(s=>s.update(atmosphere.state));pipeline?.resetHistory();},freeze:setFrozen,getDiagnostics,resetTelemetry:()=>telemetry.reset(),capture:async()=>{systems.forEach(s=>s.update(atmosphere.state));pipeline.render();return $<HTMLCanvasElement>('world').toDataURL('image/png');}};
+window.__BIOTA__=api;
+
+function updateCamera(delta:number,elapsed=delta){
+  if(preset==='V0'&&!manualCamera){const pose=vehicles.getChasePose(time);camera.position.copy(pose.position);controls.target.copy(pose.target);camera.lookAt(pose.target);if(camera.fov!==pose.fov){camera.fov=pose.fov;camera.updateProjectionMatrix();}}
+  if(preset==='V5'&&!manualCamera){const pose=vehicles.getCabinPose(time);camera.position.copy(pose.position);controls.target.copy(pose.target);camera.lookAt(pose.target);}
+  if((preset==='V3'||preset==='V4')&&!manualCamera){const p=CAMERA_PRESETS.find(p=>p.id===preset)!;const pose=trackBoatCamera(time,p.position,p.target);camera.position.copy(pose.position);controls.target.copy(pose.target);camera.lookAt(pose.target);}
+  if(touring){
+    if(!frozen)routeTime+=elapsed;
+    const t=Math.min(routeTime/60,1);
+    camera.position.copy(routePosition.getPoint(t));controls.target.copy(routeTarget.getPoint(t));camera.lookAt(controls.target);
+    if(t===1){touring=false;toast('Tour complete. Explore freely or choose another perspective.');$('tour-button').classList.remove('active');$('tour-button').innerHTML='<span class="play-symbol">▶</span> Take the tour';}
+  }
+  move.set(0,0,0);camera.getWorldDirection(forward);right.crossVectors(forward,camera.up).normalize();
+  if(keys.has('w')||keys.has('arrowup'))move.add(forward);
+  if(keys.has('s')||keys.has('arrowdown'))move.sub(forward);
+  if(keys.has('d')||keys.has('arrowright'))move.add(right);
+  if(keys.has('a')||keys.has('arrowleft'))move.sub(right);
+  if(keys.has('e'))move.y+=1;if(keys.has('q'))move.y-=1;
+  if(move.lengthSq()>0){manualCamera=true;touring=false;move.normalize().multiplyScalar(delta*(keys.has('shift')?45:12));camera.position.add(move);controls.target.add(move);}
+  controls.update();
+}
+function draw(now:number){
+  const rawDelta=lastNow?(now-lastNow)/1000:0;lastNow=now;
+  const delta=Math.max(0,rawDelta);const started=performance.now();
+  if(!frozen)time+=delta;
+  atmosphere.update(time,frozen?0:delta);
+  for(const system of systems)system.update(atmosphere.state);
+  updateCamera(Math.min(delta,0.1),delta);
+  const updated=performance.now();
+  try{pipeline.render();}catch(error){fail(error);return;}
+  const submitted=performance.now();
+  telemetry.recordFrame({timestampMs:now,cpuUpdateMs:updated-started,cpuSubmitMs:submitted-updated,gpuMs:null});
+  if(now-uiNow>800){
+    uiNow=now;const t=telemetry.recentSummary();
+    $('frame-status').textContent=`${WEATHER[weather].name} · ${t.fps?.toFixed(0)??'–'} FPS`;
+    if(!$('diagnostics').hidden){
+      const a=context.adapter,size=context.renderer.getDrawingBufferSize(new Vector2()),info=context.renderer.info.render;
+      $('diagnostics-text').textContent=[`Backend     ${context.backend.toUpperCase()} / ${classifyAdapter(a)}`,`Adapter     ${a?.description||[a?.vendor,a?.architecture].filter(Boolean).join(' ')||'Unavailable'}`,`Three.js    r${REVISION}`,`Output      ${size.x} × ${size.y}`,`Internal    ${size.x} × ${size.y}`,`Quality     ${quality}`,`Recent p50  ${t.frameIntervalMs?.p50.toFixed(1)??'–'} ms`,`Recent p95  ${t.frameIntervalMs?.p95.toFixed(1)??'–'} ms`,`GPU timing  unavailable`,`Draw calls  ${info.calls}    Triangles ${info.triangles.toLocaleString()}`,`Errors      ${errors.length+geometryErrors.length+assetErrors.length}`,`Time        ${time.toFixed(2)} s   Seed ${layout.seed}`,`Camera      ${camera.position.toArray().map(v=>v.toFixed(2)).join(', ')}`].join('\n');
+      const eligibility=hardwareEligibility(context);
+      $('validation-status').textContent=eligibility.eligible?'Hardware detected. The full benchmark and independent visual review are still required.':eligibility.reason;
+    }
+  }
+}
+function saveDownload(url:string,filename:string){const a=document.createElement('a');a.href=url;a.download=filename;a.click();}
+function wireControls(){
+  document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(b=>b.addEventListener('click',()=>setPreset(b.dataset.view as PresetId)));
+  document.querySelectorAll<HTMLButtonElement>('[data-weather]').forEach(b=>b.addEventListener('click',()=>{void setWeather(b.dataset.weather as Weather).catch(fail);}));
+  const panel=(visible:boolean)=>{$('settings').hidden=!visible;$('settings-button').setAttribute('aria-expanded',String(visible));};
+  $('settings-button').onclick=()=>panel($('settings').hidden);$('close-settings').onclick=()=>panel(false);
+  $('motion-toggle').onclick=()=>setFrozen(!frozen);
+  $('diagnostics-toggle').onclick=()=>{const visible=$('diagnostics').hidden;$('diagnostics').hidden=!visible;$('diagnostics-toggle').textContent=visible?'Hide':'Show';};
+  $<HTMLInputElement>('wind').oninput=e=>{const value=Number((e.target as HTMLInputElement).value);atmosphere.state.wind=value;$('wind-value').textContent=value.toFixed(1);};
+  $<HTMLInputElement>('exposure').oninput=e=>{context.renderer.toneMappingExposure=Number((e.target as HTMLInputElement).value);$('exposure-value').textContent=context.renderer.toneMappingExposure.toFixed(2);};
+  $<HTMLSelectElement>('quality').value=quality;
+  $<HTMLSelectElement>('quality').onchange=e=>{quality=(e.target as HTMLSelectElement).value as RenderQuality;pipeline.setQuality(quality);telemetry.reset();toast(quality==='high'?'Full quality: temporal resolve and screen-space indirect light.':'Inspection mode: full scene with MSAA.');};
+  $('tour-button').onclick=()=>{if(touring){touring=false;setPreset('V3');}else{setFrozen(false);setPreset('V6');}};
+  $('capture-button').onclick=()=>{systems.forEach(s=>s.update(atmosphere.state));pipeline.render();saveDownload($<HTMLCanvasElement>('world').toDataURL('image/png'),`BIOTA-${preset}-${weather}.png`);toast('Scene image saved.');};
+  $('evidence-button').onclick=()=>{const d=getDiagnostics();const blob=new Blob([JSON.stringify({...d,camera:{position:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov,near:camera.near,far:camera.far},renderSettings:{toneMapping:'ACESFilmic',exposure:context.renderer.toneMappingExposure,skyRadiance:atmosphere.skyRadiance.value,wind:atmosphere.state.wind,wetness:atmosphere.state.wetness},textures:textureInventory(),sceneManifest:exportSceneManifest(scene),hardwareGate:hardwareEligibility(d)},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);saveDownload(url,`BIOTA-evidence-${Date.now()}.json`);setTimeout(()=>URL.revokeObjectURL(url),10000);toast('Scene settings and raw timing samples exported.');};
+  const audio=new CoastalAmbience();$('sound-button').onclick=()=>{void audio.toggle().then(on=>{$('sound-button').classList.toggle('is-on',on);$('sound-button').setAttribute('aria-label',on?'Mute coastal ambience':'Enable coastal ambience');});};
+  $('show-ui').onclick=()=>setHidden(false);
+  controls.addEventListener('start',()=>{manualCamera=true;touring=false;});
+  window.addEventListener('keydown',e=>{
+    if((e.target as HTMLElement).matches('input,select,textarea'))return;
+    const key=e.key.toLowerCase();keys.add(key);
+    if(['w','a','s','d','q','e','arrowup','arrowdown','arrowleft','arrowright',' '].includes(key))e.preventDefault();
+    if(key==='h')setHidden(!$('interface').classList.contains('is-hidden'));
+    if(key==='d'&&e.altKey){e.preventDefault();$('diagnostics').hidden=!$('diagnostics').hidden;}
+    if(key===' ')setFrozen(!frozen);
+    if(key==='escape')panel(false);
+    if(/^[1-6]$/.test(key)){const order:PresetId[]=['V3','V0','V2','V1','V4','V5'];setPreset(order[Number(key)-1]);}
+  });
+  window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
+  window.addEventListener('resize',resize);
+  document.addEventListener('biota:device-lost',e=>fail(new Error((e as CustomEvent).detail)));
+  setFrozen(frozen);setHidden(query.get('hideUI')==='1');
+}
+function fail(error:unknown){
+  const message=error instanceof Error?error.message:String(error);errors.push(message);console.error(error);
+  ready=false;api.ready=false;context?.renderer.setAnimationLoop(null);
+  $('loading').hidden=true;$('unsupported').hidden=false;$('unsupported-message').textContent=message;
+  if(query.get('compat')==='1'){$('compatibility-button').hidden=true;}
+}
+async function start(){
+  progress('Connecting to the graphics adapter…',8);
+  context=await createRenderer($<HTMLCanvasElement>('world'),query.get('compat')==='1',errors);
+  resize();controls=new OrbitControls(camera,context.renderer.domElement);controls.enableDamping=true;controls.dampingFactor=0.08;controls.maxDistance=450;controls.minDistance=0.5;controls.maxPolarAngle=Math.PI*0.497;controls.enablePan=true;
+  setPreset(preset,false);progress('Shaping the terrain and coastline…',20);await yieldFrame();
+  const terrain=createTerrain(layout);systems.push(terrain);scene.add(terrain.group);
+  progress('Building the marina and coastal road…',35);await yieldFrame();
+  const settlement=createSettlement(layout);vehicles=createVehicles(layout);systems.push(settlement,vehicles);scene.add(settlement.group,vehicles.group);
+  progress('Growing the coastal canopy…',50);await yieldFrame();
+  const plants=createVegetation(layout);systems.push(plants);scene.add(plants.group);
+  progress('Setting the sea in motion…',64);await yieldFrame();
+  const water=createWater(layout);systems.push(water);scene.add(water.group);
+  atmosphere=new Atmosphere(scene,context.renderer,camera);
+  progress('Loading surface detail and skylight…',75);await awaitTextures();await atmosphere.setWeather(weather);atmosphere.setWetnessImmediate();
+  atmosphere.update(time,0);systems.forEach(s=>s.update(atmosphere.state));
+  geometryErrors=validateObjectTree(scene);assetErrors=validateAssets(systems.flatMap(s=>s.assets));
+  if(geometryErrors.length||assetErrors.length||textureFailures().length)throw new Error(`Scene validation failed: ${[...geometryErrors,...assetErrors,...textureFailures()].slice(0,4).join('; ')}`);
+  progress('Compiling light, shadows and water…',88);await yieldFrame();
+  pipeline=new ImagePipeline(context.renderer,scene,camera,quality,diagnostic);
+  await context.renderer.compileAsync(scene,camera);
+  wireControls();updateCamera(0);pipeline.render();
+  const cls=classifyAdapter(context.adapter);
+  $('backend-badge').textContent=context.backend==='webgpu'?'WEBGPU':'WEBGL PREVIEW';
+  if(cls!=='hardware'||context.backend!=='webgpu'){$('preview-notice').hidden=false;$('preview-notice').textContent=`${context.backend==='webgl'?'Compatibility preview':cls==='software'?'Software rendering preview':'Unverified graphics adapter'} · hardware performance not validated`;}
+  progress('Welcome to Tidewater Reach.',100);await yieldFrame();
+  $('loading').hidden=true;ready=true;api.ready=true;telemetry.reset();context.renderer.setAnimationLoop(draw);
+}
+$('compatibility-button').onclick=()=>{query.set('compat','1');query.set('quality','inspection');location.search=query.toString();};
+void start().catch(fail);
