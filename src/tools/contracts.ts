@@ -26,8 +26,10 @@ export interface BiotaDiagnostics extends BackendEvidence {
   /** Resource allocation estimate only. Browser APIs do not expose total driver VRAM. */
   estimatedResidentBytes: number | null;
   drawCalls: number | null;
+  renderPassCalls?: number | null;
   triangles: number | null;
   quality?: string;
+  qualitySelectionReason?: string;
   diagnostic?: boolean;
 }
 

@@ -58,6 +58,15 @@ test('bounded UI summaries do not discard old stalls from complete evidence', ()
   assert.equal(compact.samplesIncluded, false);
   assert.equal(compact.frames.length, 0);
   assert.equal(compact.warmStalls[0].intervalMs, 151);
+  const deviceReport = telemetry.recentSnapshot(60);
+  assert.equal(deviceReport.scope, 'rolling-ui-window');
+  assert.equal(deviceReport.frames.length, 60);
+  assert.equal(deviceReport.frames[0].index, 940);
+  assert.equal(deviceReport.retainedSampleCount, 1000);
+  deviceReport.frames[0].intervalMs = 999;
+  assert.equal(telemetry.snapshot().frames[940].intervalMs, 16);
+  assert.throws(() => telemetry.recentSnapshot(1201), /1–1200/);
+  assert.equal(telemetry.snapshot().frames.length, 1000);
 });
 
 test('backend acceptance rejects software and unknown identities even with WebGPU', () => {

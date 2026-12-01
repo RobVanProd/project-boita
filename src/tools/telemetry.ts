@@ -109,6 +109,12 @@ export class FrameTelemetry {
       droppedSamples: this.droppedSamples, invalidSamples: this.invalidSamples,
     };
   }
+
+  /** Small device reports keep a bounded sample without changing benchmark data. */
+  recentSnapshot(windowFrames = 240) {
+    const summary = this.recentSummary(windowFrames);
+    return { ...summary, frames: this.samples.slice(-windowFrames).map(sample => ({ ...sample })) };
+  }
 }
 
 export type TelemetrySnapshot = ReturnType<FrameTelemetry['snapshot']>;

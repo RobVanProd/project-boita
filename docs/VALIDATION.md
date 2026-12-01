@@ -18,9 +18,17 @@ Earlier development shader checks used 960 × 540 output and four fixed-time fra
 
 `getDiagnostics()` includes actual backend, adapter identity, enabled features, limits, browser, Three.js revision, build commit and build-time `sourceDirty`, seed, camera/weather/time, output and internal dimensions, provenance/geometry findings, observed errors and raw telemetry. Unsupported GPU time and memory metrics are `null`.
 
+Startup waits for GPU work and validation/internal/out-of-memory scopes around the environment capture, compilation and first complete frame. Three r181 consumes some pipeline errors internally while resolving compilation; its supported console hook therefore contributes error-level messages to the same failure state. A rendering failure is sticky and cannot be overwritten by a later startup or weather continuation. `npm run bench:startup` exercises this with a deliberate invalid shader through native Dawn. Warnings and unknown adapter identity do not fail otherwise valid rendering.
+
+Per-frame draw calls are `renderer.info.render.drawCalls`; render-pass invocations are `frameCalls`. The old native `renderInfo.calls` field was a lifetime render invocation count, not a draw count. Historic evidence is left unchanged and must be read with that distinction.
+
 `FrameTelemetry` measures frame intervals separately from CPU update/submit and optional real GPU timestamps. It preserves >100 ms stalls, overflow and invalid sample counters. It uses nearest-rank percentiles. Reset after warm-up, never filter slow frames to improve results.
 
 The UI uses `recentSummary()` over at most 240 recent frames so a status refresh does not sort or copy an entire benchmark. That rolling result is labelled and cannot replace full evidence. `snapshot()` retains all raw samples; `snapshot(false)` omits the raw array but still computes complete retained-run quantiles and includes stalls.
+
+The ordinary device download uses `recentSnapshot()` (240 raw frames maximum) and `exportSceneManifest(scene,{includeInstances:false})`, rather than serializing the roughly 69 MB instance manifest on a phone. Its `reportKind` is `compact-device-diagnostics`; it is not a full performance evidence bundle. Browser benchmark `getDiagnostics()` still exports complete retained samples.
+
+Browser startup selects `mobile` only for a compact touch/coarse-pointer viewport (minimum dimension ≤820 CSS px) without a valid explicit quality query. The selection is made once, labeled in the interface and exported with its reason. Rotation does not silently change quality. `quality=high`, `inspection` and `mobile` always override that default. Mobile uses the same authored scene with 4× MSAA and one 1024² shadow cascade reaching 160 m; high/inspection retain three 2048² cascades reaching 360 m. Only high uses screen GI, velocity MRT, TRAA and optional bloom. Profile changes reload the scene to rebuild all shadow/material state. The benchmark always supplies explicit `quality=high` by default, so its target and gates are unchanged.
 
 `hardwareEligibility` fails closed for WebGL, missing adapters, unknown identity, fallback adapters, SwiftShader, llvmpipe, lavapipe, WARP and other software identifiers. A WebGPU class name or `isFallbackAdapter: false` alone cannot pass it.
 

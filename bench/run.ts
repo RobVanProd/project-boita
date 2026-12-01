@@ -28,7 +28,7 @@ if (args.has('help')) {
 Options: --mode=capture|benchmark|video  --preset=V0,V1,...  --weather=sunset,noon,overcast,wet
          --matrix  --runs=3  --seconds=60  --warmup=10  --video-seconds=15
          --out=directory  --headed  --channel=chrome  --allow-software
-         --quality=high|inspection  --diagnostic  --compat  --settle-frames=64
+         --quality=high|inspection|mobile  --diagnostic  --compat  --settle-frames=64
 Settling defaults to 64 frozen animation frames for capture, 4 for video/benchmark; this is not a convergence claim.
 Install a local Playwright browser once with npx playwright install chromium, or use --channel=chrome.
 Capture/video require --allow-software to document software/unverified function. Performance acceptance always requires identified hardware WebGPU.

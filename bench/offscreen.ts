@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Texture, Material, Mesh, TextureLoader } from 'three';
 import type { PresetId, Weather, WorldSystem } from '../src/core/types';
+import { getRenderProfile, isRenderQuality } from '../src/renderer/render-profile';
 import { parseSavedFrameNumbers, readFrame, type FrameReadback } from './frame-selection';
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,7 +23,9 @@ const width = Number(args.get('width') ?? 960), height = Number(args.get('height
 const preset = (args.get('preset') ?? 'V3') as PresetId;
 const weather = (args.get('weather') ?? 'sunset') as Weather;
 const skyOnly = args.has('sky-only');
-const quality = skyOnly || args.get('quality') === 'inspection' ? 'inspection' : 'high';
+const quality = args.get('quality') ?? (skyOnly ? 'inspection' : 'high');
+if (!isRenderQuality(quality)) throw new Error('--quality must be high, inspection or mobile.');
+const profile = getRenderProfile(quality);
 const time = Number(args.get('time') ?? 42);
 const frames = Number(args.get('frames') ?? 3);
 const warmupFrames = Number(args.get('warmup-frames') ?? 0);
@@ -65,6 +68,8 @@ const metadata: Record<string, unknown> = {
   evidenceClass: 'SOFTWARE_DIAGNOSTIC', hardwareGate: 'BLOCKED', parity: 'UNVERIFIED',
   nativeApi: 'Dawn node-webgpu 0.6.2 / Vulkan', browser: null, commit, sourceDirty, sourceHashes,
   width, height, internalWidth: width, internalHeight: height, preset, weather, quality, diagnostic: args.has('diagnostic'), time, frames, warmupFrames, skyOnly, motionStep, saveFrames,
+  renderProfile: profile,
+  profileSelectionReason: args.has('quality') ? 'explicit-cli' : skyOnly ? 'sky-only-default' : 'default-high',
   savedFrameNumbers, savedFrameNumberMeaning: 'One-based captured sequence frame numbers, excluding warm-up. --save-frames additionally saves every frame.',
   shaderErrors: errors, warnings, realtimePerformance: null,
   textureAdaptation: 'Same JPEG bytes decoded to RGBA DataTextures; same procedural Canvas2D drawing executed with native Skia then uploaded as RGBA DataTextures. No HTML image/canvas GPU imports.',
@@ -246,7 +251,7 @@ try {
     metadata.convertedCanvasTextures = converted.size;
     await checkpoint('compiling physical sky environment');
     console.log('Compiling physical sky environment…');
-    const atmosphere = new Atmosphere(scene, renderer, camera);
+    const atmosphere = new Atmosphere(scene, renderer, camera, profile);
     // Capture the reflection environment at the same cloud time as the still.
     atmosphere.update(time, 0);
     await atmosphere.setWeather(weather); atmosphere.setWetnessImmediate();
@@ -285,16 +290,19 @@ try {
     metadata.exposure = renderer.toneMappingExposure;
     metadata.renderSettings = {
       shadowMapSize: atmosphere.sun.shadow.mapSize.toArray(), shadowCascades: atmosphere.csm.cascades,
+      shadowMaxFar: atmosphere.csm.maxFar,
       shadowType: renderer.shadowMap.type, outputColorSpace: renderer.outputColorSpace,
       toneMapping: renderer.toneMapping, environmentIntensity: scene.environmentIntensity,
       skyRadiance: atmosphere.skyRadiance.value,
       environmentCaptureRequestedTime: time,
-      antialiasing: quality === 'high' ? 'TRAA' : '4xMSAA', screenSpaceIndirectLight: quality === 'high',
+      antialiasing: profile.temporalAA ? 'TRAA' : '4xMSAA', screenSpaceIndirectLight: profile.screenSpaceIndirectLight,
+      bloom: profile.bloom && !args.has('diagnostic'),
     };
     metadata.temporalEvidence = {
       mode: motionStep > 0 ? 'advancing-environment-time-with-preset-camera' : 'fixed-camera-fixed-environment-time',
+      temporalAA: profile.temporalAA,
       settleFrames: warmupFrames + (motionStep > 0 ? 0 : frames), simulatedDurationSeconds: Math.max(0, frames - 1) * motionStep,
-      historyStart: warmupFrames > 0 ? 'fixed-time warm-up before captured sequence' : 'fresh history',
+      historyStart: !profile.temporalAA ? 'not-used-by-profile' : warmupFrames > 0 ? 'fixed-time warm-up before captured sequence' : 'fresh history',
       previousStateUpdatedBeforeEachFrame: true, motionSuitePassed: false, cameraCutResetTested: false,
     };
     const pipeline = new ImagePipeline(renderer, scene, camera, quality, args.has('diagnostic'));
@@ -354,7 +362,11 @@ try {
   const rgb = rgba.filter((_value, i) => i % 4 !== 3);
   let lo = 255, hi = 0, sum = 0; for (const value of rgb) { lo = Math.min(lo, value); hi = Math.max(hi, value); sum += value; }
   metadata.pixelRange = { min: lo, max: hi, mean: sum / rgb.length };
-  metadata.renderInfo = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+  metadata.renderInfo = {
+    drawCalls: renderer.info.render.drawCalls, renderPassCalls: renderer.info.render.frameCalls,
+    totalRenderCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
+    scope: 'Last captured frame; totalRenderCalls alone counts lifetime render invocations, not draw calls.',
+  };
   metadata.image = imagePath; metadata.imageFrameNumber = frames; metadata.imageRenderedFrameCount = warmup.completedFrames + frames;
   metadata.status = errors.length ? 'RENDERED_WITH_ERRORS' : 'RENDERED';
   metadata.stage = 'complete';
