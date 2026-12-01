@@ -50,8 +50,15 @@ export class PlantGeometry {
     this.indices.push(a, b, c, b, d, c, c, d, e);
   }
 
-  /** Curved, narrow palm pinna with two cross-sections instead of a flat diamond. */
-  pinna(base: Vector3, tip: Vector3, halfWidth: number, color: Color, roll: number): void {
+  /**
+   * Curved palm pinna. The optional fold raises a central ridge while retaining
+   * the original leaf boundary. The two ridge sides have separate normals, as a
+   * real crease does; the zero-fold path retains the original four triangles.
+   */
+  pinna(base: Vector3, tip: Vector3, halfWidth: number, color: Color, roll: number, foldRadians = 0): void {
+    if (!Number.isFinite(foldRadians) || foldRadians < 0 || foldRadians > Math.PI / 3) {
+      throw new RangeError('Palm pinna fold must be between zero and sixty degrees.');
+    }
     const direction = tip.clone().sub(base);
     const side = new Vector3(-direction.z, 0, direction.x).normalize()
       .applyAxisAngle(direction.clone().normalize(), roll).multiplyScalar(halfWidth);
@@ -63,7 +70,26 @@ export class PlantGeometry {
     const d = this.vertex(second.clone().add(side), color, 0, .67);
     const e = this.vertex(second.clone().sub(side), color, 1, .67);
     const f = this.vertex(tip, color, .5, 1);
-    this.indices.push(a, b, c, b, d, c, c, d, e, d, f, e);
+    if (foldRadians === 0) {
+      this.indices.push(a, b, c, b, d, c, c, d, e, d, f, e);
+      return;
+    }
+    const ridgeDirection = side.clone().cross(direction).normalize();
+    const ridgeHeight = halfWidth * Math.tan(foldRadians);
+    const ridgeFirst = first.clone().addScaledVector(ridgeDirection, ridgeHeight * .82);
+    const ridgeSecond = second.clone().addScaledVector(ridgeDirection, ridgeHeight);
+    // Coincident positions keep the sheet closed; duplicated ridge vertices
+    // prevent computeVertexNormals() from flattening the crease's two faces.
+    const firstLeft = this.vertex(ridgeFirst, color, .5, .27);
+    const secondLeft = this.vertex(ridgeSecond, color, .5, .67);
+    const firstRight = this.vertex(ridgeFirst, color, .5, .27);
+    const secondRight = this.vertex(ridgeSecond, color, .5, .67);
+    this.indices.push(
+      a, b, firstLeft, a, firstRight, c,
+      b, d, firstLeft, d, secondLeft, firstLeft,
+      firstRight, secondRight, c, c, secondRight, e,
+      d, f, secondLeft, secondRight, f, e,
+    );
   }
 
   /** A real 3D-oriented twig cluster, alpha cut from an original leaf atlas. */

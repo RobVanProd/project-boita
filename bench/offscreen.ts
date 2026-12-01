@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Texture, Material, Mesh, TextureLoader } from 'three';
 import type { PresetId, Weather, WorldSystem } from '../src/core/types';
+import { parseSavedFrameNumbers, readFrame, type FrameReadback } from './frame-selection';
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = new Map(process.argv.slice(2).map((value) => {
@@ -29,6 +30,8 @@ const motionStep = Number(args.get('motion-step') ?? 0);
 const saveFrames = args.has('save-frames');
 const smoke = args.has('smoke');
 if (![width, height, frames].every((n) => Number.isInteger(n) && n > 0) || !Number.isInteger(warmupFrames) || warmupFrames < 0 || !Number.isFinite(time) || !Number.isFinite(motionStep) || motionStep < 0) throw new Error('Invalid dimensions, frame counts, time or motion step.');
+const savedFrameNumbers = parseSavedFrameNumbers(args.get('save-at'), frames);
+const selectedFrames = new Set(savedFrameNumbers);
 const output = path.resolve(args.get('out') ?? path.join(repository, 'bench/results/native-software', `${preset}-${weather}-${quality}`));
 await mkdir(output, { recursive: true });
 const errors: string[] = [], warnings: string[] = [];
@@ -41,6 +44,9 @@ const sourceHashes: Record<string, string> = {};
 async function hashSource(directory: string) {
   for (const entry of await readdir(path.join(repository, directory), { withFileTypes: true })) {
     const relative = path.join(directory, entry.name);
+    // Captures are outputs, not harness source; hashing them would include this
+    // run's changing checkpoint and report a false source mutation on every run.
+    if (relative === path.join('bench', 'results')) continue;
     if (entry.isDirectory()) await hashSource(relative);
     else sourceHashes[relative] = createHash('sha256').update(await readFile(path.join(repository, relative))).digest('hex');
   }
@@ -49,7 +55,8 @@ async function captureSourceHashes() {
   // A fresh key set is essential: deleted source files must not survive the scan.
   for (const filename of Object.keys(sourceHashes)) delete sourceHashes[filename];
   await hashSource('src');
-  for (const filename of ['bench/offscreen.ts', 'bench/presets.json', 'package.json', 'package-lock.json', 'assets/materials.json', 'public/assets/vehicles/carconcept/asset-manifest.json', 'public/assets/vegetation/island_tree_02/asset-manifest.json']) {
+  await hashSource('bench');
+  for (const filename of ['package.json', 'package-lock.json', 'assets/materials.json', 'public/assets/vehicles/carconcept/asset-manifest.json', 'public/assets/vegetation/island_tree_02/asset-manifest.json']) {
     sourceHashes[filename] = createHash('sha256').update(await readFile(path.join(repository, filename))).digest('hex');
   }
 }
@@ -58,6 +65,7 @@ const metadata: Record<string, unknown> = {
   evidenceClass: 'SOFTWARE_DIAGNOSTIC', hardwareGate: 'BLOCKED', parity: 'UNVERIFIED',
   nativeApi: 'Dawn node-webgpu 0.6.2 / Vulkan', browser: null, commit, sourceDirty, sourceHashes,
   width, height, internalWidth: width, internalHeight: height, preset, weather, quality, time, frames, warmupFrames, skyOnly, motionStep, saveFrames,
+  savedFrameNumbers, savedFrameNumberMeaning: 'One-based captured sequence frame numbers, excluding warm-up. --save-frames additionally saves every frame.',
   shaderErrors: errors, warnings, realtimePerformance: null,
   textureAdaptation: 'Same JPEG bytes decoded to RGBA DataTextures; same procedural Canvas2D drawing executed with native Skia then uploaded as RGBA DataTextures. No HTML image/canvas GPU imports.',
 };
@@ -306,7 +314,7 @@ try {
     const png = createCanvas(width, height); png.getContext('2d').putImageData(new ImageData(rgba, width, height), 0, 0);
     return { rgba, png: await png.encode('png') };
   };
-  let lastReadback: Awaited<ReturnType<typeof readOutput>> | null = null;
+  let lastReadback: FrameReadback<Awaited<ReturnType<typeof readOutput>>> | null = null;
   const frameSequence: Record<string, unknown>[] = [];
   metadata.frameSequence = frameSequence;
   const warmup = {fixedTime: time, requestedFrames: warmupFrames, completedFrames: 0, excludedFromFrameSequence: true};
@@ -331,21 +339,24 @@ try {
     renderFrame();
     await device.queue.onSubmittedWorkDone();
     const error = await device.popErrorScope(); if (error) { errors.push(error.message); consoleError(error.message); }
-    const filename = saveFrames ? `frame-${String(frame).padStart(4, '0')}.png` : null;
-    if (filename) { lastReadback = await readOutput(); await writeFile(path.join(output, filename), lastReadback.png); }
-    frameSequence.push({ index: frame, time: frameTime, cameraPosition: camera.position.toArray(), cameraQuaternion: camera.quaternion.toArray(), image: filename });
+    const filename = saveFrames || selectedFrames.has(frame + 1) ? `frame-${String(frame).padStart(4, '0')}.png` : null;
+    if (filename) { lastReadback = await readFrame(frame, lastReadback, readOutput); await writeFile(path.join(output, filename), lastReadback.value.png); }
+    frameSequence.push({ index: frame, frameNumber: frame + 1, renderedFramesIncludingWarmup: warmup.completedFrames + frame + 1,
+      time: frameTime, cameraPosition: camera.position.toArray(), cameraQuaternion: camera.quaternion.toArray(), image: filename });
     await checkpoint(`completed frame ${frame + 1} of ${frames}`);
     console.log(`Native diagnostic frame ${frame + 1}/${frames} complete.`);
   }
   metadata.frameSequence = frameSequence;
-  const { rgba, png } = lastReadback ?? await readOutput();
+  lastReadback = await readFrame(frames - 1, lastReadback, readOutput);
+  const { rgba, png } = lastReadback.value;
   const imagePath = path.join(output, `${smoke ? 'smoke' : preset}-${weather}-${quality}.png`);
   await writeFile(imagePath, png);
   const rgb = rgba.filter((_value, i) => i % 4 !== 3);
   let lo = 255, hi = 0, sum = 0; for (const value of rgb) { lo = Math.min(lo, value); hi = Math.max(hi, value); sum += value; }
   metadata.pixelRange = { min: lo, max: hi, mean: sum / rgb.length };
   metadata.renderInfo = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
-  metadata.image = imagePath; metadata.status = errors.length ? 'RENDERED_WITH_ERRORS' : 'RENDERED';
+  metadata.image = imagePath; metadata.imageFrameNumber = frames; metadata.imageRenderedFrameCount = warmup.completedFrames + frames;
+  metadata.status = errors.length ? 'RENDERED_WITH_ERRORS' : 'RENDERED';
   metadata.stage = 'complete';
   console.log(`Saved ${imagePath}`);
 } catch (error) {

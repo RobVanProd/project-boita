@@ -11,6 +11,7 @@ import presets from './presets.json';
 import type { PresetId, Weather } from '../src/core/types';
 import type { BiotaDiagnostics } from '../src/tools/contracts';
 import { evaluatePerformance, hardwareEligibility, sourceProvenanceEligibility } from '../src/tools/validation';
+import { parseSettleFrameCount } from './frame-selection';
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = new Map(process.argv.slice(2).map((value) => {
@@ -27,7 +28,8 @@ if (args.has('help')) {
 Options: --mode=capture|benchmark|video  --preset=V0,V1,...  --weather=sunset,noon,overcast,wet
          --matrix  --runs=3  --seconds=60  --warmup=10  --video-seconds=15
          --out=directory  --headed  --channel=chrome  --allow-software
-         --quality=high|inspection  --diagnostic  --compat
+         --quality=high|inspection  --diagnostic  --compat  --settle-frames=64
+Settling defaults to 64 frozen animation frames for capture, 4 for video/benchmark; this is not a convergence claim.
 Install a local Playwright browser once with npx playwright install chromium, or use --channel=chrome.
 Capture/video require --allow-software to document software/unverified function. Performance acceptance always requires identified hardware WebGPU.
 No browser/software flags are injected. Video and screenshot work is kept outside measured performance runs.`);
@@ -35,6 +37,7 @@ No browser/software flags are injected. Video and screenshot work is kept outsid
 }
 const mode = args.get('mode') ?? 'capture';
 if (!['capture', 'benchmark', 'video'].includes(mode)) throw new Error(`Unknown mode: ${mode}`);
+const settleFrames = parseSettleFrameCount(args.get('settle-frames'), mode);
 const numberOption = (name: string, fallback: number, minimum: number) => {
   const n = Number(args.get(name) ?? fallback);
   if (!Number.isFinite(n) || n < minimum) throw new Error(`--${name} must be >= ${minimum}`);
@@ -108,7 +111,8 @@ try {
       const initial = await page.evaluate(() => window.__BIOTA__.getDiagnostics());
       const eligibility = hardwareEligibility(initial);
       const provenance = sourceProvenanceEligibility(initial, {commit: sourceCommit, sourceDirty});
-      const meta = { ...testCase, mode, headed, sourceCommit, sourceDirty, url: target.href, protocolConformant, hardware: eligibility, sourceProvenance: provenance };
+      const meta = { ...testCase, mode, headed, sourceCommit, sourceDirty, url: target.href, protocolConformant, hardware: eligibility, sourceProvenance: provenance,
+        settling: {requestedFrames: settleFrames, method: 'Frozen requestAnimationFrame callbacks after camera/time reset, outside measured intervals', convergenceMeasured: false} };
       if (!eligibility.eligible && (mode === 'benchmark' || !args.has('allow-software'))) {
         const result = { ...meta, status: 'BLOCKED', reason: eligibility.reason, diagnostics: initial };
         results.push(result);
@@ -133,11 +137,11 @@ try {
         }, { preset: testCase.preset, time: presets.timeSeconds });
         // Camera cuts/history allocation occur outside performance intervals.
         // In particular, every V6 repeat begins at route second zero.
-        await page.evaluate(() => new Promise<void>((resolve) => {
-          let remaining = 4;
+        await page.evaluate((requestedFrames) => new Promise<void>((resolve) => {
+          let remaining = requestedFrames;
           const settle = () => { if (--remaining === 0) resolve(); else requestAnimationFrame(settle); };
           requestAnimationFrame(settle);
-        }));
+        }), settleFrames);
       };
       if (mode === 'capture') {
         await resetCase();
@@ -200,7 +204,7 @@ try {
   await browser.close();
   await writeFile(path.join(out, 'summary.json'), JSON.stringify({
     createdAt: new Date().toISOString(), mode, sourceCommit, sourceDirty, browser: 'Playwright Chromium',
-    fullMatrix: args.has('matrix'), protocolConformant, results, observedErrors,
+    fullMatrix: args.has('matrix'), protocolConformant, settleFrames, results, observedErrors,
     visualParity: 'UNVERIFIED — captures and timing alone cannot establish reference parity.',
   }, null, 2));
   console.log(`Evidence saved to ${out}`);

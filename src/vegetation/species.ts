@@ -8,7 +8,12 @@ export interface PlantVariant {
   height: number;
 }
 
-export function makePalm(seed: number, short = false): PlantVariant {
+export interface PalmGeometryOptions {
+  /** Optional geometric crease in each pinna; zero preserves the baseline mesh. */
+  pinnaFoldRadians?: number;
+}
+
+export function makePalm(seed: number, short = false, options: PalmGeometryOptions = {}): PlantVariant {
   const random = seededRandom(seed);
   const height = short ? 7.2 + random() * 1.3 : 10.4 + random() * 3;
   const bark = new PlantGeometry(height + 3);
@@ -53,7 +58,7 @@ export function makePalm(seed: number, short = false): PlantVariant {
           .addScaledVector(radial, .24 + spread * .25)
           .add(new Vector3(0, -.14 - spread * .22 + (random() - .5) * .2, 0));
         const c = green.clone().multiplyScalar(.84 + random() * .30);
-        leaves.pinna(root, tip, .021 + spread * .012, c, side * (.12 + random() * .20));
+        leaves.pinna(root, tip, .021 + spread * .012, c, side * (.12 + random() * .20), options.pinnaFoldRadians ?? 0);
       }
     }
   }

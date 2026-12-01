@@ -26,7 +26,9 @@ The actual Three.js/TSL scene renders through native Dawn and SwiftShader, inclu
 
 ## Development evidence
 
-The 35-check automated suite and production build pass. Tests cover actual imported bytes and physical dimensions, required-texture failure, continuous route geometry, cabin clearance, forecourt grading, grass exclusion, wave derivatives, alpha coverage, geometry corruption and timing/build-provenance rejection.
+The 45-check automated suite and production build pass. Tests cover actual imported bytes and physical dimensions, required-texture failure, continuous route geometry, cabin clearance, forecourt grading, grass exclusion, wave derivatives, alpha coverage, geometry corruption and timing/build-provenance rejection. Recovery tests also cover CSM camera ownership, temporal jitter, renderer depth conventions before first render, parented-camera/lens updates, sparse frame readback and a default-off palm-fold experiment.
+
+The interrupted shadow-camera work has been reconstructed; [the recovery record](RECOVERY_2026-12-01.md) describes the fix and the controlled 1080p comparison in progress. Browser still capture now defaults to 64 frozen settling frames, with the count recorded explicitly. Neither this count nor a passing regression suite establishes temporal convergence or reference parity.
 
 Native diagnostic renders have exercised the road, overhead, pedestrian, coastal, shallow-water and cabin categories during development. The integrated road comparison reached native 1920 × 1080 with sixteen fixed-time frames. The inspection path also rendered the new water depth/refraction logic under 4× MSAA without reported validation errors. These are individual software runs, not the complete hardware weather matrix.
 
