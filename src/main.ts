@@ -3,6 +3,7 @@ import { CatmullRomCurve3, PerspectiveCamera, REVISION, Scene, Vector2, Vector3 
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createRenderer, type RendererContext } from './renderer/renderer';
 import { ImagePipeline, type RenderQuality } from './renderer/pipeline';
+import { getRenderProfile, selectInitialRenderProfile } from './renderer/render-profile';
 import { Atmosphere, WEATHER } from './atmosphere/environment';
 import { layout } from './world/layout';
 import { createTerrain } from './world/terrain';
@@ -37,7 +38,11 @@ let pipeline:ImagePipeline;
 let controls:OrbitControls;
 let vehicles:ReturnType<typeof createVehicles>;
 const systems:WorldSystem[]=[];
-let quality:RenderQuality=query.get('quality')==='inspection'?'inspection':'high';
+const initialProfile=selectInitialRenderProfile(query.get('quality'),{
+  coarsePointer:matchMedia('(pointer: coarse)').matches,maxTouchPoints:navigator.maxTouchPoints,
+  width:innerWidth,height:innerHeight,
+});
+const quality:RenderQuality=initialProfile.quality;
 let diagnostic=query.get('diagnostic')==='1';
 let preset:PresetId=(CAMERA_PRESETS.find(p=>p.id===query.get('preset'))?.id??'V3');
 const requestedWeather=query.get('weather')??'sunset';
@@ -45,7 +50,7 @@ let weather:Weather=(Object.hasOwn(WEATHER,requestedWeather)?requestedWeather:'s
 const initialTime=Number(query.get('time')??42);
 let time=Number.isFinite(initialTime)?Math.max(0,initialTime):42;
 let frozen=query.get('freeze')==='1';
-let touring=false,routeTime=0,ready=false,lastNow=0,uiNow=0;
+let touring=false,routeTime=0,ready=false,renderFailed=false,lastNow=0,uiNow=0;
 let geometryErrors:string[]=[],assetErrors:string[]=[];
 let manualCamera=false;
 const keys=new Set<string>();
@@ -63,7 +68,7 @@ function setPreset(id:PresetId,reset=true){
   preset=id;manualCamera=false;touring=id==='V6';routeTime=0;
   camera.position.fromArray(p.position);camera.fov=p.fov;camera.near=p.near;camera.far=p.far;camera.updateProjectionMatrix();
   controls.target.fromArray(p.target);camera.lookAt(controls.target);controls.update();
-  document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+  document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(b=>{const selected=b.dataset.view===id;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));});
   $('tour-button').classList.toggle('active',touring);$('tour-button').innerHTML=touring?'<span class="play-symbol">■</span> End tour':'<span class="play-symbol">▶</span> Take the tour';
   $('view-description').textContent=description[id];
   if(reset&&pipeline)pipeline.resetHistory();
@@ -74,7 +79,7 @@ async function setWeather(value:Weather,instantWetness=false){
   document.querySelectorAll<HTMLButtonElement>('[data-weather]').forEach(b=>b.classList.toggle('selected',b.dataset.weather===value));
   await atmosphere.setWeather(value);if(instantWetness)atmosphere.setWetnessImmediate();
   syncWeatherControls();
-  pipeline?.resetHistory();ready=true;api.ready=true;
+  pipeline?.resetHistory();if(!renderFailed){ready=true;api.ready=true;lastNow=0;}
 }
 function syncWeatherControls(){
   document.querySelectorAll<HTMLButtonElement>('[data-weather]').forEach(b=>b.classList.toggle('selected',b.dataset.weather===weather));
@@ -89,7 +94,7 @@ function resize(){
   context.renderer.setSize(innerWidth,innerHeight);context.renderer.setPixelRatio(1);
 }
 
-function getDiagnostics():BiotaDiagnostics {
+function getDiagnostics(includeSamples=true):BiotaDiagnostics {
   const size=context?.renderer.getDrawingBufferSize(new Vector2())??new Vector2();
   const info=context?.renderer.info;
   return {
@@ -97,10 +102,10 @@ function getDiagnostics():BiotaDiagnostics {
     threeRevision:REVISION,commit:__BIOTA_COMMIT__,sourceDirty:__BIOTA_SOURCE_DIRTY__,browser:navigator.userAgent,
     features:context?.features??[],limits:context?.limits??{},
     outputResolution:{width:size.x,height:size.y},internalResolution:{width:size.x,height:size.y},
-    preset,weather,seed:layout.seed,time,frozen,quality,diagnostic,
+    preset,weather,seed:layout.seed,time,frozen,quality,qualitySelectionReason:initialProfile.reason,diagnostic,
     errors:[...errors],geometryErrors:[...geometryErrors],assetErrors:[...assetErrors,...textureFailures()],
-    assets:systems.flatMap(s=>s.assets),telemetry:telemetry.snapshot(),
-    estimatedResidentBytes:null,drawCalls:info?.render.calls??null,triangles:info?.render.triangles??null,
+    assets:systems.flatMap(s=>s.assets),telemetry:telemetry.snapshot(includeSamples),
+    estimatedResidentBytes:null,drawCalls:info?.render.drawCalls??null,renderPassCalls:info?.render.frameCalls??null,triangles:info?.render.triangles??null,
   };
 }
 const api:BiotaApi={ready:false,setPreset,setWeather:(w)=>{void setWeather(w,true).catch(fail);},setTime:(seconds)=>{if(!Number.isFinite(seconds)||seconds<0)throw new Error('Time must be a finite nonnegative number');time=seconds;atmosphere?.update(time,0);if(atmosphere)systems.forEach(s=>s.update(atmosphere.state));pipeline?.resetHistory();},freeze:setFrozen,getDiagnostics,resetTelemetry:()=>telemetry.reset(),capture:async()=>{systems.forEach(s=>s.update(atmosphere.state));pipeline.render();return $<HTMLCanvasElement>('world').toDataURL('image/png');}};
@@ -126,6 +131,7 @@ function updateCamera(delta:number,elapsed=delta){
   controls.update();
 }
 function draw(now:number){
+  if(!ready||renderFailed)return;
   const rawDelta=lastNow?(now-lastNow)/1000:0;lastNow=now;
   const delta=Math.max(0,rawDelta);const started=performance.now();
   if(!frozen)time+=delta;
@@ -141,49 +147,74 @@ function draw(now:number){
     $('frame-status').textContent=`${WEATHER[weather].name} · ${t.fps?.toFixed(0)??'–'} FPS`;
     if(!$('diagnostics').hidden){
       const a=context.adapter,size=context.renderer.getDrawingBufferSize(new Vector2()),info=context.renderer.info.render;
-      $('diagnostics-text').textContent=[`Backend     ${context.backend.toUpperCase()} / ${classifyAdapter(a)}`,`Adapter     ${a?.description||[a?.vendor,a?.architecture].filter(Boolean).join(' ')||'Unavailable'}`,`Three.js    r${REVISION}`,`Output      ${size.x} × ${size.y}`,`Internal    ${size.x} × ${size.y}`,`Quality     ${quality}`,`Recent p50  ${t.frameIntervalMs?.p50.toFixed(1)??'–'} ms`,`Recent p95  ${t.frameIntervalMs?.p95.toFixed(1)??'–'} ms`,`GPU timing  unavailable`,`Draw calls  ${info.calls}    Triangles ${info.triangles.toLocaleString()}`,`Errors      ${errors.length+geometryErrors.length+assetErrors.length}`,`Time        ${time.toFixed(2)} s   Seed ${layout.seed}`,`Camera      ${camera.position.toArray().map(v=>v.toFixed(2)).join(', ')}`].join('\n');
+      $('diagnostics-text').textContent=[`Build       ${__BIOTA_COMMIT__.slice(0,12)}`,`Backend     ${context.backend.toUpperCase()} / ${classifyAdapter(a)}`,`Adapter     ${a?.description||[a?.vendor,a?.architecture].filter(Boolean).join(' ')||'Unavailable'}`,`Three.js    r${REVISION}`,`Output      ${size.x} × ${size.y}`,`Internal    ${size.x} × ${size.y}`,`Quality     ${quality} (${initialProfile.reason})`,`Recent p50  ${t.frameIntervalMs?.p50.toFixed(1)??'–'} ms`,`Recent p95  ${t.frameIntervalMs?.p95.toFixed(1)??'–'} ms`,`GPU timing  unavailable`,`Draw calls  ${info.drawCalls}    Triangles ${info.triangles.toLocaleString()}`,`Errors      ${errors.length+geometryErrors.length+assetErrors.length}`,`Time        ${time.toFixed(2)} s   Seed ${layout.seed}`,`Camera      ${camera.position.toArray().map(v=>v.toFixed(2)).join(', ')}`].join('\n');
       const eligibility=hardwareEligibility(context);
       $('validation-status').textContent=eligibility.eligible?'Hardware detected. The full benchmark and independent visual review are still required.':eligibility.reason;
     }
   }
 }
 function saveDownload(url:string,filename:string){const a=document.createElement('a');a.href=url;a.download=filename;a.click();}
+function downloadDiagnostics(){
+  const d=getDiagnostics(false);
+  const report={...d,reportKind:'compact-device-diagnostics',
+    viewport:{width:innerWidth,height:innerHeight,devicePixelRatio,coarsePointer:matchMedia('(pointer: coarse)').matches,maxTouchPoints:navigator.maxTouchPoints},
+    camera:{position:camera.position.toArray(),target:controls?.target.toArray()??null,fov:camera.fov,near:camera.near,far:camera.far},
+    renderSettings:{...getRenderProfile(quality),bloom:quality==='high'&&!diagnostic,toneMapping:'ACESFilmic',exposure:context?.renderer.toneMappingExposure??null,skyRadiance:atmosphere?.skyRadiance.value??null,wind:atmosphere?.state.wind??null,wetness:atmosphere?.state.wetness??null},
+    telemetry:telemetry.recentSnapshot(),textures:textureInventory(),
+    sceneManifest:exportSceneManifest(scene,{includeInstances:false}),hardwareGate:hardwareEligibility(d),
+    limitation:'Compact device report: instance matrices and full-run raw timings omitted. Use the documented benchmark for complete acceptance evidence.',
+  };
+  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  saveDownload(url,`BIOTA-diagnostics-${Date.now()}.json`);setTimeout(()=>URL.revokeObjectURL(url),10000);
+  toast('Device report saved with recent frames and exact rendering errors.');
+}
+function reloadQuality(value:RenderQuality){
+  // Recreate shadow nodes and their cached material shaders together. Changing
+  // only the post graph would retain the previous profile's shadow workload.
+  query.set('quality',value);query.set('preset',preset);query.set('weather',weather);
+  query.set('time',String(time));query.set('freeze',frozen?'1':'0');
+  location.search=query.toString();
+}
 function wireControls(){
   document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(b=>b.addEventListener('click',()=>setPreset(b.dataset.view as PresetId)));
   document.querySelectorAll<HTMLButtonElement>('[data-weather]').forEach(b=>b.addEventListener('click',()=>{void setWeather(b.dataset.weather as Weather).catch(fail);}));
   const panel=(visible:boolean)=>{$('settings').hidden=!visible;$('settings-button').setAttribute('aria-expanded',String(visible));};
   $('settings-button').onclick=()=>panel($('settings').hidden);$('close-settings').onclick=()=>panel(false);
   $('motion-toggle').onclick=()=>setFrozen(!frozen);
-  $('diagnostics-toggle').onclick=()=>{const visible=$('diagnostics').hidden;$('diagnostics').hidden=!visible;$('diagnostics-toggle').textContent=visible?'Hide':'Show';};
+  const diagnostics=(visible:boolean)=>{$('diagnostics').hidden=!visible;$('diagnostics-toggle').textContent=visible?'Hide':'Show';$('diagnostics-toggle').setAttribute('aria-expanded',String(visible));$('diagnostics-toggle').setAttribute('aria-pressed',String(visible));if(visible)panel(true);};
+  $('diagnostics-toggle').onclick=()=>diagnostics($('diagnostics').hidden);
   $<HTMLInputElement>('wind').oninput=e=>{const value=Number((e.target as HTMLInputElement).value);atmosphere.state.wind=value;$('wind-value').textContent=value.toFixed(1);};
   $<HTMLInputElement>('exposure').oninput=e=>{context.renderer.toneMappingExposure=Number((e.target as HTMLInputElement).value);$('exposure-value').textContent=context.renderer.toneMappingExposure.toFixed(2);};
   $<HTMLSelectElement>('quality').value=quality;
-  $<HTMLSelectElement>('quality').onchange=e=>{quality=(e.target as HTMLSelectElement).value as RenderQuality;pipeline.setQuality(quality);telemetry.reset();toast(quality==='high'?'Full quality: temporal resolve and screen-space indirect light.':'Inspection mode: full scene with MSAA.');};
+  $<HTMLSelectElement>('quality').onchange=e=>reloadQuality((e.target as HTMLSelectElement).value as RenderQuality);
+  $('render-profile').textContent=quality==='mobile'?'Mobile preview':quality==='inspection'?'Inspection preview':'Full quality';
+  $('render-profile').title=initialProfile.reason==='compact-touch-default'?'Selected for a compact touch screen. Change in Environment.':'Change rendering quality in Environment.';
   $('tour-button').onclick=()=>{if(touring){touring=false;setPreset('V3');}else{setFrozen(false);setPreset('V6');}};
   $('capture-button').onclick=()=>{systems.forEach(s=>s.update(atmosphere.state));pipeline.render();saveDownload($<HTMLCanvasElement>('world').toDataURL('image/png'),`BIOTA-${preset}-${weather}.png`);toast('Scene image saved.');};
-  $('evidence-button').onclick=()=>{const d=getDiagnostics();const blob=new Blob([JSON.stringify({...d,camera:{position:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov,near:camera.near,far:camera.far},renderSettings:{toneMapping:'ACESFilmic',exposure:context.renderer.toneMappingExposure,skyRadiance:atmosphere.skyRadiance.value,wind:atmosphere.state.wind,wetness:atmosphere.state.wetness},textures:textureInventory(),sceneManifest:exportSceneManifest(scene),hardwareGate:hardwareEligibility(d)},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);saveDownload(url,`BIOTA-evidence-${Date.now()}.json`);setTimeout(()=>URL.revokeObjectURL(url),10000);toast('Scene settings and raw timing samples exported.');};
+  $('evidence-button').onclick=downloadDiagnostics;
   const audio=new CoastalAmbience();$('sound-button').onclick=()=>{void audio.toggle().then(on=>{$('sound-button').classList.toggle('is-on',on);$('sound-button').setAttribute('aria-label',on?'Mute coastal ambience':'Enable coastal ambience');});};
   $('show-ui').onclick=()=>setHidden(false);
+  $('hide-controls').onclick=()=>{panel(false);setHidden(true);};
   controls.addEventListener('start',()=>{manualCamera=true;touring=false;});
   window.addEventListener('keydown',e=>{
     if((e.target as HTMLElement).matches('input,select,textarea'))return;
     const key=e.key.toLowerCase();keys.add(key);
     if(['w','a','s','d','q','e','arrowup','arrowdown','arrowleft','arrowright',' '].includes(key))e.preventDefault();
     if(key==='h')setHidden(!$('interface').classList.contains('is-hidden'));
-    if(key==='d'&&e.altKey){e.preventDefault();$('diagnostics').hidden=!$('diagnostics').hidden;}
+    if(key==='d'&&e.altKey){e.preventDefault();keys.delete(key);diagnostics($('diagnostics').hidden);}
     if(key===' ')setFrozen(!frozen);
     if(key==='escape')panel(false);
     if(/^[1-6]$/.test(key)){const order:PresetId[]=['V3','V0','V2','V1','V4','V5'];setPreset(order[Number(key)-1]);}
   });
   window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
   window.addEventListener('resize',resize);
-  document.addEventListener('biota:device-lost',e=>fail(new Error((e as CustomEvent).detail)));
   syncWeatherControls();setFrozen(frozen);setHidden(query.get('hideUI')==='1');
 }
 function fail(error:unknown){
-  const message=error instanceof Error?error.message:String(error);errors.push(message);console.error(error);
-  ready=false;api.ready=false;context?.renderer.setAnimationLoop(null);
+  const message=error instanceof Error?error.message:String(error);if(!errors.includes(message))errors.push(message);console.error(error);
+  ready=false;renderFailed=true;api.ready=false;context?.renderer.setAnimationLoop(null);
   $('loading').hidden=true;$('unsupported').hidden=false;$('unsupported-message').textContent=message;
+  $('mobile-retry').hidden=context?.backend!=='webgpu'||quality==='mobile';
   if(query.get('compat')==='1'){$('compatibility-button').hidden=true;}
 }
 async function start(){
@@ -203,22 +234,29 @@ async function start(){
   const plants=createVegetation(layout);systems.push(plants);scene.add(plants.group);
   progress('Setting the sea in motion…',64);await yieldFrame();
   const water=createWater(layout);systems.push(water);scene.add(water.group);
-  atmosphere=new Atmosphere(scene,context.renderer,camera);
+  atmosphere=new Atmosphere(scene,context.renderer,camera,getRenderProfile(quality));
   progress('Loading surface detail and skylight…',75);await awaitTextures();
   // Freeze the requested cloud phase before capturing the reflection sky.
-  atmosphere.update(time,0);await atmosphere.setWeather(weather);atmosphere.setWetnessImmediate();
-  systems.forEach(s=>s.update(atmosphere.state));
-  geometryErrors=validateObjectTree(scene);assetErrors=validateAssets(systems.flatMap(s=>s.assets));
-  if(geometryErrors.length||assetErrors.length||textureFailures().length)throw new Error(`Scene validation failed: ${[...geometryErrors,...assetErrors,...textureFailures()].slice(0,4).join('; ')}`);
-  progress('Compiling light, shadows and water…',88);await yieldFrame();
-  pipeline=new ImagePipeline(context.renderer,scene,camera,quality,diagnostic);
-  await context.renderer.compileAsync(scene,camera);
-  wireControls();updateCamera(0);pipeline.render();
+  await context.validateStartup(async()=>{
+    atmosphere.update(time,0);await atmosphere.setWeather(weather);atmosphere.setWetnessImmediate();
+    systems.forEach(s=>s.update(atmosphere.state));
+    geometryErrors=validateObjectTree(scene);assetErrors=validateAssets(systems.flatMap(s=>s.assets));
+    if(geometryErrors.length||assetErrors.length||textureFailures().length)throw new Error(`Scene validation failed: ${[...geometryErrors,...assetErrors,...textureFailures()].slice(0,4).join('; ')}`);
+    progress('Compiling light, shadows and water…',88);await yieldFrame();
+    pipeline=new ImagePipeline(context.renderer,scene,camera,quality,diagnostic);
+    await context.renderer.compileAsync(scene,camera);
+    wireControls();updateCamera(0);pipeline.render();
+  });
   const cls=classifyAdapter(context.adapter);
   $('backend-badge').textContent=context.backend==='webgpu'?'WEBGPU':'WEBGL PREVIEW';
   if(cls!=='hardware'||context.backend!=='webgpu'){$('preview-notice').hidden=false;$('preview-notice').textContent=`${context.backend==='webgl'?'Compatibility preview':cls==='software'?'Software rendering preview':'Unverified graphics adapter'} · hardware performance not validated`;}
   progress('Welcome to Tidewater Reach.',100);await yieldFrame();
+  if(renderFailed)return;
   $('loading').hidden=true;ready=true;api.ready=true;telemetry.reset();context.renderer.setAnimationLoop(draw);
 }
 $('compatibility-button').onclick=()=>{query.set('compat','1');query.set('quality','inspection');location.search=query.toString();};
+$('mobile-retry').onclick=()=>reloadQuality('mobile');
+$('error-diagnostics').onclick=downloadDiagnostics;
+document.addEventListener('biota:device-lost',e=>fail(new Error((e as CustomEvent).detail)));
+document.addEventListener('biota:render-error',e=>fail(new Error((e as CustomEvent).detail)));
 void start().catch(fail);

@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "passed": true,
+  "stage": "complete",
+  "startedAt": "2026-12-01T15:21:11.507Z",
+  "evidenceClass": "SOFTWARE_DIAGNOSTIC",
+  "performanceClaim": null,
+  "parityClaim": null,
+  "purpose": "PASS means the intentional invalid shader was rejected before ready, with original diagnostics retained.",
+  "commit": "cde0751086b8b9c76e01986bbe7c2ad00facefa9",
+  "sourceDirty": false,
+  "sourceHashes": {
+    "bench/startup-validation.ts": "60c80573fe3e9f3ddd18d9591065bc6be23d5db37d37edb71876129ec1a1a476",
+    "src/renderer/renderer.ts": "289aa6369e681d49a7330f41076c45f206c0f3dbb868458ed07a2443cc691e5c",
+    "src/tools/validation.ts": "39c7b3aba7f6289545a8c7ddcc4a6474c7a9ab263869a1e60f847075c18b9550",
+    "package.json": "c6941277b18f10e93de911d38e4562b810c4a9e0e10e0b28a4834e402d839c35",
+    "package-lock.json": "d96dc6b7b349a786ecd6c1e867dc5bdb72366825e264d2ca9baf3417e7fa1405"
+  },
+  "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "device": "swiftshader-device-subzero-",
+    "description": "SwiftShader driver 5.0.0"
+  },
+  "adapterClass": "software",
+  "threeRevision": "181",
+  "outputSize": [
+    16,
+    16
+  ],
+  "compileResolved": true,
+  "ready": false,
+  "expectedFailureCaptured": true,
+  "exactMessagesPreserved": true,
+  "rejection": "Graphics startup failed:\nTHREE.[Invalid ShaderModule \"fragment\"] is invalid due to a previous error.\n - While validating fragment stage ([Invalid ShaderModule \"fragment\"], entryPoint: \"main\").\n - While validating fragment state.\n - While calling [Device].CreateRenderPipeline([RenderPipelineDescriptor \"\"renderPipeline_NodeMaterial_16\"\"]).\n\nWebGPU validation: Error while parsing WGSL: :18:56 error: unresolved value 'missing_biota_probe_value'\nfn deliberatelyInvalidColor (  ) -> vec4<f32> { return missing_biota_probe_value; }\n                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n\n\n - While calling [Device].CreateShaderModule([ShaderModuleDescriptor \"\"fragment\"\"]).\n",
+  "errors": [
+    "THREE.[Invalid ShaderModule \"fragment\"] is invalid due to a previous error.\n - While validating fragment stage ([Invalid ShaderModule \"fragment\"], entryPoint: \"main\").\n - While validating fragment state.\n - While calling [Device].CreateRenderPipeline([RenderPipelineDescriptor \"\"renderPipeline_NodeMaterial_16\"\"]).\n",
+    "WebGPU validation: Error while parsing WGSL: :18:56 error: unresolved value 'missing_biota_probe_value'\nfn deliberatelyInvalidColor (  ) -> vec4<f32> { return missing_biota_probe_value; }\n                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n\n\n - While calling [Device].CreateShaderModule([ShaderModuleDescriptor \"\"fragment\"\"]).\n"
+  ],
+  "uncapturedErrors": [],
+  "failure": null
+}

@@ -26,7 +26,9 @@ The actual Three.js/TSL scene renders through native Dawn and SwiftShader, inclu
 
 ## Development evidence
 
-The 45-check automated suite and production build pass. Tests cover actual imported bytes and physical dimensions, required-texture failure, continuous route geometry, cabin clearance, forecourt grading, grass exclusion, wave derivatives, alpha coverage, geometry corruption and timing/build-provenance rejection. Recovery tests also cover CSM camera ownership, temporal jitter, renderer depth conventions before first render, parented-camera/lens updates, sparse frame readback and a default-off palm-fold experiment.
+The 55-check automated suite and production build pass. Tests cover actual imported bytes and physical dimensions, required-texture failure, continuous route geometry, cabin clearance, forecourt grading, grass exclusion, wave derivatives, alpha coverage, geometry corruption and timing/build-provenance rejection. Recovery tests also cover CSM camera ownership, temporal jitter, renderer depth conventions before first render, parented-camera/lens updates, sparse frame readback and a default-off palm-fold experiment. Mobile tests cover explicit quality overrides, profile budgets, bounded diagnostic export and startup rejection of asynchronous GPU failures, including errors consumed by Three's own scopes.
+
+The owner's phone screenshot shows a partial black scene at approximately 18 FPS. The [mobile repair](MOBILE_REPAIR_2026-12-01.md) adds a visible compact-touch rendering profile, touch controls and reliable GPU error reporting. Its exact device-specific failure is not reproduced in the available software renderer; successful desktop/native captures do not certify the phone. Unknown adapter metadata remains allowed for viewing and ineligible for hardware claims.
 
 The interrupted shadow-camera work has been reconstructed. A native signed-velocity probe then found a separate instance-coordinate error: stationary transformed plants reported false motion as large as 0.193237 NDC. The corrected helper gives zero stationary velocity and preserves independently calculated mesh/local-deformation motion, including negative motion and the large-instance path. All seven probe cases pass from clean published source. Separate production water/foam graph probes pass as well. These are small native GPU checks, not full moving-scene acceptance.
 
@@ -47,6 +49,7 @@ Development captures live under ignored `bench/results/`; their diagnostics dist
 | Reference image quality | Below target. The large temporal foliage holes are substantially reduced in matched 16- and 65-frame diagnostics. Fine palm edges, coarse/repeated crowns, abrupt grass distribution, building detail and local lighting still need work. |
 | V0–V5 weather matrix | Individual software views exist. The complete hardware matrix and independent visual scoring remain required. |
 | V6 and temporal stability | Continuous route and prior-position paths exist. Full-length camera, wind, shadow, wake and disocclusion inspection is not accepted. |
+| Phone rendering | Compact touch profile and responsive controls implemented. The owner's partial-black failure still requires a same-device recheck; no phone FPS improvement is claimed. |
 | Native 1080p, p95 ≤33.3 ms / p99 ≤50 ms | BLOCKED until identified hardware WebGPU runs. There is no measured target-hardware FPS claim. |
 | Indirect light and reflections | Sky PMREM plus screen GI. No calibrated spatial probe field, arbitrary offscreen object reflection or matched same-scene path-traced reference. |
 | Atmosphere | Analytic sky, projected clouds and distance fog. Volumetric clouds failed the visual experiment; moving-cloud shadows and continuous reflection refresh are absent. |

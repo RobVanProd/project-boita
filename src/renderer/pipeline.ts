@@ -4,8 +4,9 @@ import { mrt, normalView, output, pass, rtt, vec4, velocity } from 'three/tsl';
 import { traa } from 'three/addons/tsl/display/TRAANode.js';
 import { ssgi } from 'three/addons/tsl/display/SSGINode.js';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+import { getRenderProfile, type RenderQuality } from './render-profile';
 
-export type RenderQuality='high'|'inspection';
+export type { RenderQuality } from './render-profile';
 export class ImagePipeline {
   private post:PostProcessing;
   private disposables:{dispose:()=>void}[]=[];
@@ -15,12 +16,13 @@ export class ImagePipeline {
     this.post=new PostProcessing(renderer);this.configure();
   }
   private configure() {
+    const profile=getRenderProfile(this.quality);
     // PassNode.setup reads constructor options and otherwise restores renderer.samples.
-    const scenePass=pass(this.scene,this.camera,{samples:this.quality==='high'?0:4});
+    const scenePass=pass(this.scene,this.camera,{samples:profile.samples});
     const sceneColor=scenePass.getTextureNode('output');
     const sceneDepth=scenePass.getTextureNode('depth');
     this.disposables.push(scenePass);
-    if(this.quality==='high') {
+    if(profile.temporalAA) {
       scenePass.setMRT(mrt({output,normal:normalView,velocity}));
       // Temporal resolve owns antialiasing; MSAA would make MRT depth history ambiguous.
       scenePass.renderTarget.samples=0;
@@ -43,7 +45,8 @@ export class ImagePipeline {
         this.post.outputNode=temporal.add(highlights);this.disposables.push(highlights);
       }
     } else {
-      // Explicit inspection mode: no screen GI or temporal claim, but full authored scene content.
+      // Mobile and inspection retain the authored scene and shared sky lighting.
+      // Their single color pass does not require normal/velocity MRT or history.
       scenePass.renderTarget.samples=4;
       this.post.outputNode=sceneColor;
     }

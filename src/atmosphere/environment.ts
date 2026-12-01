@@ -4,6 +4,7 @@ import { SkyMesh } from 'three/addons/objects/SkyMesh.js';
 import { CameraBoundCSMShadowNode } from '../renderer/shadow-camera';
 import { cameraPosition, color, float, mix, mx_noise_float, normalize, positionWorld, smoothstep, uniform, vec3, vec4 } from 'three/tsl';
 import type { EnvironmentState, Weather } from '../core/types';
+import { getRenderProfile } from '../renderer/render-profile';
 
 export const WEATHER = {
   sunset:{ name:'Golden hour',sun:[-0.68,0.23,-0.69],intensity:3.1,sky:1.0,skyRadiance:0.34,fill:0.50,exposure:0.95,turbidity:3.0,rayleigh:2.0,fog:'#c9c3b3',density:0.0010,cloud:0.32,wetness:0,wind:0.7 },
@@ -29,7 +30,7 @@ export class Atmosphere {
   private weatherVersion=0;
   private targetWetness=0;
   readonly csm:CameraBoundCSMShadowNode;
-  constructor(private scene:Scene,private renderer:WebGPURenderer,camera:PerspectiveCamera) {
+  constructor(private scene:Scene,private renderer:WebGPURenderer,camera:PerspectiveCamera,profile=getRenderProfile('high')) {
     this.sky.scale.setScalar(450000);
     this.sky.material.fog=false;
     this.sky.name='shared-atmospheric-sky';this.sky.frustumCulled=false;
@@ -45,9 +46,9 @@ export class Atmosphere {
     this.sky.material.colorNode=vec4(mix(original.rgb.mul(this.skyRadiance),cloudLight,clouds.mul(0.90)),1);
     this.scene.add(this.sky);
     this.sun.position.copy(this.state.sunDirection).multiplyScalar(180);this.sun.target.position.set(-25,0,0);
-    this.sun.castShadow=true;this.sun.shadow.mapSize.set(2048,2048);this.sun.shadow.bias=-0.00012;this.sun.shadow.normalBias=0.065;
+    this.sun.castShadow=true;this.sun.shadow.mapSize.set(profile.shadowMapSize,profile.shadowMapSize);this.sun.shadow.bias=-0.00012;this.sun.shadow.normalBias=0.065;
     this.sun.shadow.camera.near=0.5;this.sun.shadow.camera.far=700;
-    this.csm=new CameraBoundCSMShadowNode(this.sun,camera,{cascades:3,maxFar:360,mode:'practical',lightMargin:100});this.csm.fade=true;
+    this.csm=new CameraBoundCSMShadowNode(this.sun,camera,{cascades:profile.shadowCascades,maxFar:profile.shadowMaxFar,mode:'practical',lightMargin:100});this.csm.fade=true;
     this.sun.shadow.shadowNode=this.csm;
     this.scene.add(this.sun,this.sun.target,this.hemisphere);
     this.fog=new FogExp2('#d1bca4',0.001);this.scene.fog=this.fog;

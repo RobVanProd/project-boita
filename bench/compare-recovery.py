@@ -414,6 +414,7 @@ def main() -> int:
         "comparisons": comparisons, "regions": regions, "probes": [], "artifacts": [], "undistributedArtifacts": [],
         "limitations": [
             "Native SwiftShader/Dawn software renders do not measure hardware or interactive browser performance.",
+            "Legacy renderInfo.calls in preserved native diagnostics counts lifetime render invocations, not per-frame draw calls.",
             "A fixed-time still sequence cannot establish stability under moving cameras, changing wind or disocclusions.",
             "TRAA jitter and SSGI sampling change between frames; residual image differences mix those effects with temporal history.",
             "Original sourceDirty and cleanSourceCommitEvidence flags are preserved; independent tracked-source audits do not rewrite them.",
