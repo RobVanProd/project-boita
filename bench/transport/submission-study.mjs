@@ -77,10 +77,13 @@ try{
     };
     window.__submissionState=()=>({eye:s.camera.matrixWorld.toArray(),vehicles:vehicles.map(o=>[o.position.toArray(),o.quaternion.toArray()]),detail:s.fleetDetail?.()});
     const d=a.getDiagnostics(false);
-    const firstDraw=performance.getEntriesByName('biota-first-draw')[0];
+    const preparationMeasure=name=>{
+      const entry=performance.getEntriesByName(name)[0];
+      return entry?{startMs:entry.startTime,ms:entry.duration,...entry.detail}:null;
+    };
     return {adapter:d.adapter,backend:d.backend,commit:d.commit,detail:s.fleetDetail?.(),viewport:[innerWidth,innerHeight],focus:document.hasFocus(),visibility:document.visibilityState,browser:navigator.userAgent,
       firstCamera,firstPlayableReadyAt:window.__stationReadyAt??null,profile:d.quality,internalResolution:d.internalResolution,sourceDirty:d.sourceDirty,
-      firstDraw:firstDraw?{startMs:firstDraw.startTime,ms:firstDraw.duration,...firstDraw.detail}:null};
+      firstDraw:preparationMeasure('biota-first-draw'),settledDraw:preparationMeasure('biota-settled-draw')};
   },{r:recipe,defaultView:variant==='first-default'});
   if(settings.backend!=='webgpu'||/swiftshader|llvmpipe|software|warp/i.test(JSON.stringify(settings.adapter)))throw Error('Hardware WebGPU required');
   if (!settings.detail?.some(car=>car.panels.some(panel=>panel.variant==='close'))
@@ -116,6 +119,7 @@ try{
   }
   const report=await page.evaluate(async({r,mode,variant})=>{
     const frames=[],witnesses=[],photos={},observerRows=[],queueCompletions=[],pending=[];
+    let firstRenderedCamera;
     const observer=mode==='trace'?new PerformanceObserver(list=>{for(const e of list.getEntries())observerRows.push({type:e.entryType,start:e.startTime,ms:e.duration})}):null;
     observer?.observe({entryTypes:['longtask','long-animation-frame']});
     for(let run=0;run<(mode==='pace'?4:1);run++){
@@ -130,6 +134,10 @@ try{
         const wall=await new Promise(requestAnimationFrame);
         if(mode==='trace'){performance.mark('station-frame-'+i);window.__submissionAudit.begin(i);}
         const state=window.__submissionStep(i);
+        if (run===0 && i===0) {
+          const camera=window.__BIOTA_TRANSPORT__.camera;
+          firstRenderedCamera={world:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),fov:camera.fov};
+        }
         if(mode==='trace' && variant.startsWith('first-') && i<8){
           const queuedAt=performance.now();
           pending.push(window.__BIOTA_TRANSPORT__.renderer.backend.device.queue.onSubmittedWorkDone().then(()=>{
@@ -153,7 +161,7 @@ try{
         photos[i]=window.__BIOTA_TRANSPORT__.renderer.domElement.toDataURL('image/png').split(',')[1];
       }
     }
-    return {frames,witnesses,photos,long:observerRows,queueCompletions,audit:window.__submissionAudit?.finish(),
+    return {frames,witnesses,photos,firstRenderedCamera,long:observerRows,queueCompletions,audit:window.__submissionAudit?.finish(),
       focused:document.hasFocus(),visibility:document.visibilityState,focusChanges:window.__stationFocusChanges??[]};
   },{r:recipe,mode,variant});
   if(mode==='trace'){

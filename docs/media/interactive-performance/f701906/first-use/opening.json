@@ -1,0 +1,2019 @@
+{
+  "default": {
+    "bundle": "6a7f59d033565245d7500a4794e953d75db465824243ae5765bd88b03da328cd",
+    "release": "f70190619dd3ba3cb36981547843af108eade4b2",
+    "settledDraw": null,
+    "firstCamera": {
+      "world": [
+        -0.9978386750640906,
+        2.168404344971009e-19,
+        -0.06571132738226944,
+        0,
+        -0.003895311020524133,
+        0.9982414454827997,
+        0.0591510192005516,
+        0,
+        0.06559577043067012,
+        0.05927914068549443,
+        -0.9960839213546193,
+        0,
+        -31.949999999999996,
+        4.300000000000001,
+        -31.00000000000001,
+        1
+      ],
+      "projection": [
+        1.4653625988902637,
+        0,
+        0,
+        0,
+        0,
+        2.605089064693802,
+        0,
+        0,
+        0,
+        0,
+        -1.0000750056254217,
+        -1,
+        0,
+        0,
+        -0.18001350101257593,
+        0
+      ]
+    },
+    "firstRenderedCamera": {
+      "world": [
+        -0.9978386750640906,
+        2.168404344971009e-19,
+        -0.06571132738226944,
+        0,
+        -0.003895311020524133,
+        0.9982414454827997,
+        0.0591510192005516,
+        0,
+        0.06559577043067012,
+        0.05927914068549443,
+        -0.9960839213546193,
+        0,
+        -31.949999999999996,
+        4.300000000000001,
+        -31.00000000000001,
+        1
+      ],
+      "projection": [
+        1.4653625988902637,
+        0,
+        0,
+        0,
+        0,
+        2.605089064693802,
+        0,
+        0,
+        0,
+        0,
+        -1.0000750056254217,
+        -1,
+        0,
+        0,
+        -0.18001350101257593,
+        0
+      ],
+      "fov": 42
+    },
+    "firstEight": [
+      {
+        "frame": 0,
+        "intervalMs": null,
+        "updateMs": 0.5999999940395355,
+        "cpuSubmitMs": 370.90000000596046,
+        "pipelines": 77,
+        "buffers": 1389,
+        "allocatedBytes": 9111932,
+        "mappedBytes": 8814396,
+        "textures": 0,
+        "textureUploads": 0,
+        "nativeDraws": 1485,
+        "queueSubmits": 27
+      },
+      {
+        "frame": 1,
+        "intervalMs": 366.70000000000437,
+        "updateMs": 3.5,
+        "cpuSubmitMs": 43.8999999910593,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1485,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 2,
+        "intervalMs": 1449.9000000000015,
+        "updateMs": 3,
+        "cpuSubmitMs": 37.30000001192093,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1485,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 3,
+        "intervalMs": 50.099999999998545,
+        "updateMs": 2.7999999970197678,
+        "cpuSubmitMs": 34.29999999701977,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1485,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 4,
+        "intervalMs": 33.299999999995634,
+        "updateMs": 3,
+        "cpuSubmitMs": 32.70000000298023,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1485,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 5,
+        "intervalMs": 33.30000000000291,
+        "updateMs": 3.7999999970197678,
+        "cpuSubmitMs": 32.099999994039536,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1485,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 6,
+        "intervalMs": 33.400000000001455,
+        "updateMs": 2.5999999940395355,
+        "cpuSubmitMs": 33,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1485,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 7,
+        "intervalMs": 50.099999999998545,
+        "updateMs": 2.7000000029802322,
+        "cpuSubmitMs": 29.899999991059303,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1485,
+        "queueSubmits": 26
+      }
+    ],
+    "queueCompletions": [
+      {
+        "frame": 0,
+        "submissionUntilObserverMs": 1538.5999999940395
+      },
+      {
+        "frame": 1,
+        "submissionUntilObserverMs": 1490.7000000029802
+      },
+      {
+        "frame": 2,
+        "submissionUntilObserverMs": 74.29999999701977
+      },
+      {
+        "frame": 3,
+        "submissionUntilObserverMs": 73
+      },
+      {
+        "frame": 4,
+        "submissionUntilObserverMs": 72.90000000596046
+      },
+      {
+        "frame": 5,
+        "submissionUntilObserverMs": 69.6000000089407
+      },
+      {
+        "frame": 6,
+        "submissionUntilObserverMs": 67.20000000298023
+      },
+      {
+        "frame": 7,
+        "submissionUntilObserverMs": 68.1000000089407
+      }
+    ],
+    "newPipelines": [
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Coastal live oak: leaves",
+        "count": 4
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Coastal live oak: wood",
+        "count": 4
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Coconut palm: leaves",
+        "count": 3
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Coastal live oak: leaves",
+        "count": 3
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Coconut palm: wood",
+        "count": 3
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Coastal live oak: wood",
+        "count": 3
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Coconut palm: leaves",
+        "count": 3
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Coconut palm: wood",
+        "count": 3
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Coconut palm: leaves",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Coconut palm: wood",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Coastal live oak: leaves",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Coastal live oak: wood",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Sea grape: wood",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "carconcept-Glass",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/BodyRearwindow",
+        "count": 2
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (sea-grape, 420 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Sea grape: leaves",
+        "count": 2
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Sea grape: wood",
+        "count": 2
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (sea-grape, 420 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Sea grape: leaves",
+        "count": 2
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Sea grape: wood",
+        "count": 2
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Wax myrtle scrub: leaves",
+        "count": 2
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Wax myrtle scrub: wood",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "carconcept-Disc",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/wheel-steer-WheelFrontL/wheel-roll-WheelFrontL/WheelFrontLBrakeDisc",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "carconcept-Brake",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/wheel-steer-WheelFrontL/WheelFrontLBrakePad",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/licensed-cabin-steering/rigid-vehicle-shadow",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "driver-hair-locks",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/driver-gaze/driver-hair-locks",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "carconcept-License",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/License_Plate",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Short coastal palm: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Short coastal palm: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (sea-grape, 420 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Sea grape: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (fan-palm, 320 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Saw palmetto: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "City fleet",
+        "material": "MI_vehVan_vehicle09_11_m_veh_carpaint",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/City Sample Vehicles \u00b7 city-09/Untitled/BIOTA_grounded_vehicle/SM_vehVan_vehicle09_No_Wheel/SM_vehVan_vehicle09_No_Wheel_4",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Saw palmetto: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "built environment",
+        "material": "galvanized-hardware",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Palmetto Bay \u2014 built environment/marina-windsock-vane",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "built environment",
+        "material": "faded-woven-windsock",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Palmetto Bay \u2014 built environment/marina-windsock-vane/windsock-sleeve",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "driver-tinted-lenses",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/driver-gaze/driver-tinted-lenses",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Short coastal palm: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Short coastal palm: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Wax myrtle scrub: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Wax myrtle scrub: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (fan-palm, 320 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Saw palmetto: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Saw palmetto: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "built environment",
+        "material": "faded-woven-windsock",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Palmetto Bay \u2014 built environment/marina-windsock-vane/windsock-sleeve",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "built environment",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Sloop on marina lines",
+        "count": 1
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Short coastal palm: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Short coastal palm: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (fan-palm, 320 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Saw palmetto: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Saw palmetto: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 2",
+        "family": "built environment",
+        "material": "faded-woven-windsock",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Palmetto Bay \u2014 built environment/marina-windsock-vane/windsock-sleeve",
+        "count": 1
+      }
+    ],
+    "resourceAllocationByStage": {
+      "shadow 0/City fleet": {
+        "pipelines": 1,
+        "buffers": 233,
+        "allocatedBytes": 2541316,
+        "mappedBytes": 2532420,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 0/built environment": {
+        "pipelines": 2,
+        "buffers": 49,
+        "allocatedBytes": 21024,
+        "mappedBytes": 17424,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 0/vegetation": {
+        "pipelines": 15,
+        "buffers": 81,
+        "allocatedBytes": 60256,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 0/hero coupe": {
+        "pipelines": 8,
+        "buffers": 108,
+        "allocatedBytes": 4207868,
+        "mappedBytes": 4202028,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 1/City fleet": {
+        "pipelines": 0,
+        "buffers": 195,
+        "allocatedBytes": 1999944,
+        "mappedBytes": 1992504,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 1/built environment": {
+        "pipelines": 2,
+        "buffers": 64,
+        "allocatedBytes": 73540,
+        "mappedBytes": 70020,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 1/vegetation": {
+        "pipelines": 22,
+        "buffers": 120,
+        "allocatedBytes": 83024,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 1/hero coupe": {
+        "pipelines": 0,
+        "buffers": 90,
+        "allocatedBytes": 5840,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 2/built environment": {
+        "pipelines": 1,
+        "buffers": 54,
+        "allocatedBytes": 3520,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 2/City fleet": {
+        "pipelines": 0,
+        "buffers": 163,
+        "allocatedBytes": 7440,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 2/vegetation": {
+        "pipelines": 26,
+        "buffers": 142,
+        "allocatedBytes": 102320,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 2/hero coupe": {
+        "pipelines": 0,
+        "buffers": 90,
+        "allocatedBytes": 5840,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "main scene/terrain and water": {
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 7
+      }
+    },
+    "longTasks": [
+      {
+        "type": "longtask",
+        "start": 38211.80000001192,
+        "ms": 372
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 38206.40000000596,
+        "ms": 377.5
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 38631.70000000298,
+        "ms": 1452.7999999970198
+      },
+      {
+        "type": "longtask",
+        "start": 42408.40000000596,
+        "ms": 75
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 42408.30000001192,
+        "ms": 75.79999999701977
+      }
+    ],
+    "wholeTraversalGcCounts": {
+      "MinorGC": 75,
+      "V8.GC_SCAVENGER": 75,
+      "V8.GC_SCAVENGER_SCAVENGE": 75,
+      "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY": 75,
+      "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL": 75,
+      "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES": 75,
+      "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 75,
+      "V8.GC_SCAVENGER_SCAVENGE_ROOTS": 75,
+      "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS": 75,
+      "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL": 75,
+      "V8.GC_SCAVENGER_SCAVENGE_FINALIZE": 75,
+      "V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED": 75,
+      "V8.GC_SCAVENGER_FREE_REMEMBERED_SET": 75,
+      "V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS": 75,
+      "V8.GC_SCAVENGER_RESIZE_NEW_SPACE": 65,
+      "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 51,
+      "V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS": 2,
+      "MajorGC": 1,
+      "V8.GC_MARK_COMPACTOR": 1
+    }
+  },
+  "registered": {
+    "bundle": "6a7f59d033565245d7500a4794e953d75db465824243ae5765bd88b03da328cd",
+    "release": "f70190619dd3ba3cb36981547843af108eade4b2",
+    "settledDraw": null,
+    "firstCamera": {
+      "world": [
+        -0.9978386750640906,
+        2.168404344971009e-19,
+        -0.06571132738226944,
+        0,
+        -0.003895311020524133,
+        0.9982414454827997,
+        0.0591510192005516,
+        0,
+        0.06559577043067012,
+        0.05927914068549443,
+        -0.9960839213546193,
+        0,
+        -31.949999999999996,
+        4.300000000000001,
+        -31.00000000000001,
+        1
+      ],
+      "projection": [
+        1.427989441311173,
+        0,
+        0,
+        0,
+        0,
+        2.5386478956643073,
+        0,
+        0,
+        0,
+        0,
+        -1.0000750056254217,
+        -1,
+        0,
+        0,
+        -0.18001350101257593,
+        0
+      ]
+    },
+    "firstRenderedCamera": {
+      "world": [
+        -0.9988681377244375,
+        -4.336808689942018e-19,
+        0.047565149415449405,
+        0,
+        0.0051283019931341375,
+        0.9941708249847758,
+        0.1076943418558169,
+        0,
+        -0.047287883834881465,
+        0.10781637514352975,
+        -0.9930455605325108,
+        0,
+        -32.1,
+        4.32,
+        -30.6,
+        1
+      ],
+      "projection": [
+        1.427989441311173,
+        0,
+        0,
+        0,
+        0,
+        2.5386478956643073,
+        0,
+        0,
+        0,
+        0,
+        -1.0000750056254217,
+        -1,
+        0,
+        0,
+        -0.18001350101257593,
+        0
+      ],
+      "fov": 43
+    },
+    "firstEight": [
+      {
+        "frame": 0,
+        "intervalMs": null,
+        "updateMs": 0.5,
+        "cpuSubmitMs": 417.79999999701977,
+        "pipelines": 79,
+        "buffers": 1434,
+        "allocatedBytes": 9156020,
+        "mappedBytes": 8851012,
+        "textures": 0,
+        "textureUploads": 0,
+        "nativeDraws": 1493,
+        "queueSubmits": 27
+      },
+      {
+        "frame": 1,
+        "intervalMs": 416.6999999999971,
+        "updateMs": 3.6000000089406967,
+        "cpuSubmitMs": 50.5,
+        "pipelines": 1,
+        "buffers": 11,
+        "allocatedBytes": 1408,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 2,
+        "intervalMs": 1533.300000000003,
+        "updateMs": 3.4000000059604645,
+        "cpuSubmitMs": 38.8999999910593,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 3,
+        "intervalMs": 49.900000000001455,
+        "updateMs": 2.9000000059604645,
+        "cpuSubmitMs": 36.5,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 4,
+        "intervalMs": 33.400000000001455,
+        "updateMs": 3,
+        "cpuSubmitMs": 31.899999991059303,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 5,
+        "intervalMs": 33.299999999995634,
+        "updateMs": 3.7000000029802322,
+        "cpuSubmitMs": 32,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 6,
+        "intervalMs": 50.099999999998545,
+        "updateMs": 2.7999999970197678,
+        "cpuSubmitMs": 31,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 7,
+        "intervalMs": 33.30000000000291,
+        "updateMs": 2.5999999940395355,
+        "cpuSubmitMs": 30.299999997019768,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      }
+    ],
+    "queueCompletions": [
+      {
+        "frame": 0,
+        "submissionUntilObserverMs": 1587.0
+      },
+      {
+        "frame": 1,
+        "submissionUntilObserverMs": 1609.3999999910593
+      },
+      {
+        "frame": 2,
+        "submissionUntilObserverMs": 77.3999999910593
+      },
+      {
+        "frame": 3,
+        "submissionUntilObserverMs": 72.0
+      },
+      {
+        "frame": 4,
+        "submissionUntilObserverMs": 70.80000001192093
+      },
+      {
+        "frame": 5,
+        "submissionUntilObserverMs": 68.1000000089407
+      },
+      {
+        "frame": 6,
+        "submissionUntilObserverMs": 67.70000000298023
+      },
+      {
+        "frame": 7,
+        "submissionUntilObserverMs": 69.90000000596046
+      }
+    ],
+    "newPipelines": [
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Coastal live oak: leaves",
+        "count": 4
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Coastal live oak: wood",
+        "count": 4
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Coconut palm: leaves",
+        "count": 3
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Coastal live oak: leaves",
+        "count": 3
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Coconut palm: wood",
+        "count": 3
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Coastal live oak: wood",
+        "count": 3
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Coconut palm: leaves",
+        "count": 3
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Coconut palm: wood",
+        "count": 3
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Coconut palm: leaves",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Coconut palm: wood",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Coastal live oak: leaves",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Coastal live oak: wood",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (sea-grape, 420 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Sea grape: leaves",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Sea grape: wood",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "carconcept-Glass",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/BodyRearwindow",
+        "count": 2
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (sea-grape, 420 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Sea grape: leaves",
+        "count": 2
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Sea grape: wood",
+        "count": 2
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (sea-grape, 420 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Sea grape: leaves",
+        "count": 2
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Sea grape: wood",
+        "count": 2
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Wax myrtle scrub: leaves",
+        "count": 2
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Wax myrtle scrub: wood",
+        "count": 2
+      },
+      {
+        "pass": "main scene",
+        "family": "terrain and water",
+        "material": "(unnamed)",
+        "ancestry": "Tidewater Reach/fishing-gulls/coastal-gull-5",
+        "count": 2
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "carconcept-Disc",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/wheel-steer-WheelFrontL/wheel-roll-WheelFrontL/WheelFrontLBrakeDisc",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "carconcept-Brake",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/wheel-steer-WheelFrontL/WheelFrontLBrakePad",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/licensed-cabin-steering/rigid-vehicle-shadow",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "driver-hair-locks",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/driver-gaze/driver-hair-locks",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "carconcept-License",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/License_Plate",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Short coastal palm: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Short coastal palm: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (fan-palm, 320 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Saw palmetto: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "City fleet",
+        "material": "MI_vehVan_vehicle09_11_m_veh_carpaint",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/City Sample Vehicles \u00b7 city-09/Untitled/BIOTA_grounded_vehicle/SM_vehVan_vehicle09_No_Wheel/SM_vehVan_vehicle09_No_Wheel_4",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Saw palmetto: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "built environment",
+        "material": "galvanized-hardware",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Palmetto Bay \u2014 built environment/marina-windsock-vane",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "built environment",
+        "material": "faded-woven-windsock",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Palmetto Bay \u2014 built environment/marina-windsock-vane/windsock-sleeve",
+        "count": 1
+      },
+      {
+        "pass": "shadow 0",
+        "family": "hero coupe",
+        "material": "driver-tinted-lenses",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal traffic and parked vehicles/CarConcept-unbranded-licensed-hero/driver-gaze/driver-tinted-lenses",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Short coastal palm: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Short coastal palm: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Wax myrtle scrub: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Wax myrtle scrub: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (fan-palm, 320 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Saw palmetto: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Coastal vegetation/Saw palmetto: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "built environment",
+        "material": "faded-woven-windsock",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Palmetto Bay \u2014 built environment/marina-windsock-vane/windsock-sleeve",
+        "count": 1
+      },
+      {
+        "pass": "shadow 1",
+        "family": "built environment",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7208 ]/Sloop on marina lines",
+        "count": 1
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Short coastal palm: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Short coastal palm: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (fan-palm, 320 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Saw palmetto: leaves",
+        "count": 1
+      },
+      {
+        "pass": "shadow 2",
+        "family": "vegetation",
+        "material": "ShadowMaterial",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Coastal vegetation/Saw palmetto: wood",
+        "count": 1
+      },
+      {
+        "pass": "shadow 2",
+        "family": "built environment",
+        "material": "faded-woven-windsock",
+        "ancestry": "Shadow Map [ ID: 7212 ]/Palmetto Bay \u2014 built environment/marina-windsock-vane/windsock-sleeve",
+        "count": 1
+      }
+    ],
+    "resourceAllocationByStage": {
+      "shadow 0/City fleet": {
+        "pipelines": 1,
+        "buffers": 233,
+        "allocatedBytes": 2541316,
+        "mappedBytes": 2532420,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 0/built environment": {
+        "pipelines": 2,
+        "buffers": 54,
+        "allocatedBytes": 21312,
+        "mappedBytes": 17424,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 0/vegetation": {
+        "pipelines": 16,
+        "buffers": 87,
+        "allocatedBytes": 61376,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 0/hero coupe": {
+        "pipelines": 8,
+        "buffers": 108,
+        "allocatedBytes": 4207868,
+        "mappedBytes": 4202028,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 1/City fleet": {
+        "pipelines": 0,
+        "buffers": 195,
+        "allocatedBytes": 1999944,
+        "mappedBytes": 1992504,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 1/built environment": {
+        "pipelines": 2,
+        "buffers": 64,
+        "allocatedBytes": 73540,
+        "mappedBytes": 70020,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 1/vegetation": {
+        "pipelines": 22,
+        "buffers": 120,
+        "allocatedBytes": 83024,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 1/hero coupe": {
+        "pipelines": 0,
+        "buffers": 90,
+        "allocatedBytes": 5840,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 2/built environment": {
+        "pipelines": 1,
+        "buffers": 54,
+        "allocatedBytes": 3520,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 2/City fleet": {
+        "pipelines": 0,
+        "buffers": 163,
+        "allocatedBytes": 7440,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 2/vegetation": {
+        "pipelines": 26,
+        "buffers": 142,
+        "allocatedBytes": 102320,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 2/hero coupe": {
+        "pipelines": 0,
+        "buffers": 90,
+        "allocatedBytes": 5840,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "main scene/terrain and water": {
+        "pipelines": 2,
+        "buffers": 43,
+        "allocatedBytes": 43416,
+        "mappedBytes": 36616,
+        "textures": 0,
+        "textureUploads": 7
+      },
+      "main scene/built environment": {
+        "pipelines": 0,
+        "buffers": 2,
+        "allocatedBytes": 672,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      }
+    },
+    "longTasks": [
+      {
+        "type": "longtask",
+        "start": 37995.59999999404,
+        "ms": 419
+      },
+      {
+        "type": "longtask",
+        "start": 38414.70000000298,
+        "ms": 54
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 37990.59999999404,
+        "ms": 423.90000000596046
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 38414.59999999404,
+        "ms": 54.400000005960464
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 38469.09999999404,
+        "ms": 1531.9000000059605
+      },
+      {
+        "type": "longtask",
+        "start": 42310.40000000596,
+        "ms": 54
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 42310.29999999702,
+        "ms": 54.79999999701977
+      },
+      {
+        "type": "longtask",
+        "start": 43638.90000000596,
+        "ms": 59
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 43638.70000000298,
+        "ms": 59.8999999910593
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 43732.20000000298,
+        "ms": 84.3999999910593
+      }
+    ],
+    "wholeTraversalGcCounts": {
+      "MinorGC": 76,
+      "V8.GC_SCAVENGER": 76,
+      "V8.GC_SCAVENGER_SCAVENGE": 76,
+      "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY": 76,
+      "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL": 76,
+      "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES": 76,
+      "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 76,
+      "V8.GC_SCAVENGER_SCAVENGE_ROOTS": 76,
+      "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 46,
+      "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS": 76,
+      "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL": 76,
+      "V8.GC_SCAVENGER_SCAVENGE_FINALIZE": 76,
+      "V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED": 74,
+      "V8.GC_SCAVENGER_FREE_REMEMBERED_SET": 76,
+      "V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS": 76,
+      "V8.GC_SCAVENGER_RESIZE_NEW_SPACE": 60,
+      "V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS": 3,
+      "MajorGC": 2,
+      "V8.GC_MARK_COMPACTOR": 2
+    }
+  },
+  "candidate": {
+    "bundle": "a21c535d7e0b693435cbd42bba73e601b5b93c07be30fe9e6b587e5262ef4d33",
+    "release": "30d509ddb014373cf15c8aadb0c2119430ee60ab",
+    "settledDraw": {
+      "startMs": 37968.40000000596,
+      "ms": 1961.5999999940395,
+      "gullMeshes": 3
+    },
+    "firstCamera": {
+      "world": [
+        -0.9978386750640906,
+        2.168404344971009e-19,
+        -0.06571132738226944,
+        0,
+        -0.003895311020524133,
+        0.9982414454827997,
+        0.0591510192005516,
+        0,
+        0.06559577043067012,
+        0.05927914068549443,
+        -0.9960839213546193,
+        0,
+        -31.949999999999996,
+        4.300000000000001,
+        -31.00000000000001,
+        1
+      ],
+      "projection": [
+        1.427989441311173,
+        0,
+        0,
+        0,
+        0,
+        2.5386478956643073,
+        0,
+        0,
+        0,
+        0,
+        -1.0000750056254217,
+        -1,
+        0,
+        0,
+        -0.18001350101257593,
+        0
+      ]
+    },
+    "firstRenderedCamera": {
+      "world": [
+        -0.9988681377244375,
+        -4.336808689942018e-19,
+        0.047565149415449405,
+        0,
+        0.0051283019931341375,
+        0.9941708249847758,
+        0.1076943418558169,
+        0,
+        -0.047287883834881465,
+        0.10781637514352975,
+        -0.9930455605325108,
+        0,
+        -32.1,
+        4.32,
+        -30.6,
+        1
+      ],
+      "projection": [
+        1.427989441311173,
+        0,
+        0,
+        0,
+        0,
+        2.5386478956643073,
+        0,
+        0,
+        0,
+        0,
+        -1.0000750056254217,
+        -1,
+        0,
+        0,
+        -0.18001350101257593,
+        0
+      ],
+      "fov": 43
+    },
+    "firstEight": [
+      {
+        "frame": 0,
+        "intervalMs": null,
+        "updateMs": 0.3999999910593033,
+        "cpuSubmitMs": 40.5,
+        "pipelines": 0,
+        "buffers": 29,
+        "allocatedBytes": 16384,
+        "mappedBytes": 9616,
+        "textures": 0,
+        "textureUploads": 0,
+        "nativeDraws": 1493,
+        "queueSubmits": 27
+      },
+      {
+        "frame": 1,
+        "intervalMs": 33.200000000004366,
+        "updateMs": 5,
+        "cpuSubmitMs": 45,
+        "pipelines": 1,
+        "buffers": 11,
+        "allocatedBytes": 1408,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 2,
+        "intervalMs": 50.099999999998545,
+        "updateMs": 3,
+        "cpuSubmitMs": 36.20000000298023,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 3,
+        "intervalMs": 33.099999999998545,
+        "updateMs": 3.7999999970197678,
+        "cpuSubmitMs": 34.20000000298023,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 4,
+        "intervalMs": 50.099999999998545,
+        "updateMs": 2.9000000059604645,
+        "cpuSubmitMs": 34.29999999701977,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 5,
+        "intervalMs": 33.30000000000291,
+        "updateMs": 2.9000000059604645,
+        "cpuSubmitMs": 31.599999994039536,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 6,
+        "intervalMs": 33.299999999995634,
+        "updateMs": 2.7000000029802322,
+        "cpuSubmitMs": 32.3999999910593,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      },
+      {
+        "frame": 7,
+        "intervalMs": 33.400000000001455,
+        "updateMs": 2.5999999940395355,
+        "cpuSubmitMs": 31.900000005960464,
+        "pipelines": 0,
+        "buffers": 0,
+        "allocatedBytes": 0,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 1,
+        "nativeDraws": 1506,
+        "queueSubmits": 26
+      }
+    ],
+    "queueCompletions": [
+      {
+        "frame": 0,
+        "submissionUntilObserverMs": 90.5
+      },
+      {
+        "frame": 1,
+        "submissionUntilObserverMs": 78.70000000298023
+      },
+      {
+        "frame": 2,
+        "submissionUntilObserverMs": 76.70000000298023
+      },
+      {
+        "frame": 3,
+        "submissionUntilObserverMs": 73.0
+      },
+      {
+        "frame": 4,
+        "submissionUntilObserverMs": 71.0
+      },
+      {
+        "frame": 5,
+        "submissionUntilObserverMs": 71.0
+      },
+      {
+        "frame": 6,
+        "submissionUntilObserverMs": 69.70000000298023
+      },
+      {
+        "frame": 7,
+        "submissionUntilObserverMs": 71.0
+      }
+    ],
+    "newPipelines": [
+      {
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "material": "BIOTA thin leaf (sea-grape, 420 micrometres)",
+        "ancestry": "Shadow Map [ ID: 7204 ]/Coastal vegetation/Sea grape: leaves",
+        "count": 1
+      }
+    ],
+    "resourceAllocationByStage": {
+      "shadow 0/built environment": {
+        "pipelines": 0,
+        "buffers": 5,
+        "allocatedBytes": 288,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "shadow 0/vegetation": {
+        "pipelines": 1,
+        "buffers": 6,
+        "allocatedBytes": 1120,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      },
+      "main scene/terrain and water": {
+        "pipelines": 0,
+        "buffers": 27,
+        "allocatedBytes": 15712,
+        "mappedBytes": 9616,
+        "textures": 0,
+        "textureUploads": 7
+      },
+      "main scene/built environment": {
+        "pipelines": 0,
+        "buffers": 2,
+        "allocatedBytes": 672,
+        "mappedBytes": 0,
+        "textures": 0,
+        "textureUploads": 0
+      }
+    },
+    "longTasks": [
+      {
+        "type": "longtask",
+        "start": 40104.10000000894,
+        "ms": 50
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 40104,
+        "ms": 50.30000001192093
+      },
+      {
+        "type": "longtask",
+        "start": 42573.10000000894,
+        "ms": 58
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 42572.90000000596,
+        "ms": 59
+      },
+      {
+        "type": "longtask",
+        "start": 43898.90000000596,
+        "ms": 58
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 43898.80000001192,
+        "ms": 58.79999999701977
+      },
+      {
+        "type": "long-animation-frame",
+        "start": 43987.80000001192,
+        "ms": 91.29999999701977
+      }
+    ],
+    "wholeTraversalGcCounts": {
+      "MinorGC": 30,
+      "V8.GC_SCAVENGER": 30,
+      "V8.GC_SCAVENGER_SCAVENGE": 30,
+      "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY": 30,
+      "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL": 30,
+      "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES": 30,
+      "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 30,
+      "V8.GC_SCAVENGER_SCAVENGE_ROOTS": 30,
+      "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 16,
+      "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS": 30,
+      "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL": 30,
+      "V8.GC_SCAVENGER_SCAVENGE_FINALIZE": 30,
+      "V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED": 30,
+      "V8.GC_SCAVENGER_FREE_REMEMBERED_SET": 30,
+      "V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS": 30,
+      "V8.GC_SCAVENGER_RESIZE_NEW_SPACE": 30,
+      "MajorGC": 1,
+      "V8.GC_MARK_COMPACTOR": 1,
+      "V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS": 1
+    }
+  },
+  "paced": {
+    "registered": {
+      "bundle": "6a7f59d033565245d7500a4794e953d75db465824243ae5765bd88b03da328cd",
+      "firstDraw": {
+        "startMs": 11456.89999999106,
+        "ms": 27383.30000001192,
+        "launchMeshes": 9
+      },
+      "settledDraw": null,
+      "readyMs": 38845.70000000298,
+      "runs": [
+        {
+          "run": 0,
+          "fps": 21.124010366741217,
+          "openingSubmitMs": 384.70000000298023,
+          "openingIntervalsMs": [
+            383.40000000000146,
+            1533.2999999999956,
+            33.30000000000291,
+            33.299999999995634,
+            33.30000000000291,
+            33.400000000001455,
+            33.299999999995634,
+            33.400000000001455
+          ],
+          "p95Ms": 50.10000000000582,
+          "p99Ms": 383.40000000000146,
+          "maxMs": 1533.2999999999956,
+          "over50_2ms": [
+            [
+              1,
+              383.40000000000146
+            ],
+            [
+              2,
+              1533.2999999999956
+            ],
+            [
+              75,
+              66.69999999999709
+            ],
+            [
+              116,
+              66.60000000000582
+            ]
+          ]
+        },
+        {
+          "run": 1,
+          "fps": 35.34513484614475,
+          "openingSubmitMs": 20.900000005960464,
+          "openingIntervalsMs": [
+            33.299999999995634,
+            16.80000000000291,
+            33.299999999995634,
+            16.700000000004366,
+            33.299999999995634,
+            33.30000000000291,
+            33.30000000000291,
+            16.69999999999709
+          ],
+          "p95Ms": 33.400000000001455,
+          "p99Ms": 33.400000000001455,
+          "maxMs": 33.5,
+          "over50_2ms": []
+        },
+        {
+          "run": 2,
+          "fps": 35.87795465508921,
+          "openingSubmitMs": 20.400000005960464,
+          "openingIntervalsMs": [
+            16.700000000004366,
+            16.599999999998545,
+            33.30000000000291,
+            33.5,
+            16.599999999998545,
+            33.19999999999709,
+            33.400000000001455,
+            16.69999999999709
+          ],
+          "p95Ms": 33.400000000001455,
+          "p99Ms": 33.5,
+          "maxMs": 33.5,
+          "over50_2ms": []
+        },
+        {
+          "run": 3,
+          "fps": 35.171720754270915,
+          "openingSubmitMs": 23,
+          "openingIntervalsMs": [
+            33.299999999995634,
+            16.700000000004366,
+            33.299999999995634,
+            33.30000000000291,
+            33.400000000001455,
+            33.39999999999418,
+            16.60000000000582,
+            33.299999999995634
+          ],
+          "p95Ms": 33.400000000001455,
+          "p99Ms": 33.400000000001455,
+          "maxMs": 33.400000000001455,
+          "over50_2ms": []
+        }
+      ]
+    },
+    "candidate": {
+      "bundle": "a21c535d7e0b693435cbd42bba73e601b5b93c07be30fe9e6b587e5262ef4d33",
+      "firstDraw": {
+        "startMs": 10560.90000000596,
+        "ms": 27280.29999999702,
+        "launchMeshes": 9
+      },
+      "settledDraw": {
+        "startMs": 37841.20000000298,
+        "ms": 1938.5999999940395,
+        "gullMeshes": 3
+      },
+      "readyMs": 39795.60000000894,
+      "runs": [
+        {
+          "run": 0,
+          "fps": 29.62631015510247,
+          "openingSubmitMs": 32.79999999701977,
+          "openingIntervalsMs": [
+            33.19999999999709,
+            33.5,
+            33.30000000000291,
+            33.299999999995634,
+            33.30000000000291,
+            33.299999999995634,
+            33.400000000001455,
+            33.30000000000291
+          ],
+          "p95Ms": 50.099999999998545,
+          "p99Ms": 66.70000000000437,
+          "maxMs": 66.80000000000291,
+          "over50_2ms": [
+            [
+              87,
+              66.59999999999854
+            ],
+            [
+              89,
+              66.80000000000291
+            ],
+            [
+              114,
+              66.70000000000437
+            ]
+          ]
+        },
+        {
+          "run": 1,
+          "fps": 33.20868448959088,
+          "openingSubmitMs": 22.099999994039536,
+          "openingIntervalsMs": [
+            16.60000000000582,
+            33.39999999999418,
+            16.60000000000582,
+            33.39999999999418,
+            33.200000000004366,
+            33.400000000001455,
+            16.69999999999709,
+            33.30000000000291
+          ],
+          "p95Ms": 33.400000000001455,
+          "p99Ms": 33.400000000001455,
+          "maxMs": 50,
+          "over50_2ms": []
+        },
+        {
+          "run": 2,
+          "fps": 33.836617475617714,
+          "openingSubmitMs": 22.100000008940697,
+          "openingIntervalsMs": [
+            16.69999999999709,
+            33.400000000001455,
+            33.30000000000291,
+            16.69999999999709,
+            33.30000000000291,
+            33.299999999995634,
+            16.700000000004366,
+            33.400000000001455
+          ],
+          "p95Ms": 33.400000000001455,
+          "p99Ms": 33.5,
+          "maxMs": 50,
+          "over50_2ms": []
+        },
+        {
+          "run": 3,
+          "fps": 32.90292255370921,
+          "openingSubmitMs": 28,
+          "openingIntervalsMs": [
+            33.299999999995634,
+            33.30000000000291,
+            33.400000000001455,
+            16.69999999999709,
+            33.400000000001455,
+            33.299999999995634,
+            33.30000000000291,
+            33.30000000000291
+          ],
+          "p95Ms": 33.400000000001455,
+          "p99Ms": 50.099999999998545,
+          "maxMs": 50.099999999998545,
+          "over50_2ms": []
+        }
+      ]
+    }
+  }
+}

@@ -200,3 +200,24 @@ The focused station test failed at first interaction. The test stopped the ordin
 | Warmed 3 | 35.17 | 33.4 / 33.4 / 33.4 ms |
 
 The ordinary one-minute route and the immediate station path exercise different starting views. The station startup defect keeps the overall interaction gate open. [Four focused traversals with camera/fleet fingerprints](media/interactive-performance/f701906/station-first-playable.json.gz) · [Pacing, heavy-section and station score](media/interactive-performance/f701906/timing.json)
+
+## First shadow draw after station readiness
+
+The 1.5-second opening hitch reproduced with the production V2 camera held still. It also reproduced with the nearby registered station camera. The same 1080p high wet release, full City fleet, time and driver were used for both fresh foreground traces. Each trace stopped the ordinary loop at the instant the loading overlay disappeared. The first eight samples kept the camera fixed. [Matched camera matrices, resource counts and full recordings](media/interactive-performance/f701906/first-use/opening.json)
+
+| First instrumented submission | Unchanged V2 | Registered station | Registered station with preparation |
+| --- | ---: | ---: | ---: |
+| CPU submission | 370.9 ms | 417.8 ms | 40.5 ms |
+| New native render pipelines on frame zero | 77 | 79 | 0 |
+| New GPU buffers on frame zero | 1,389 | 1,434 | 29 |
+| Elapsed from submission to first queue-completion callback | 1,538.6 ms | 1,587.0 ms | 90.5 ms |
+
+On unchanged V2, the three sun-shadow cascades created 26, 24 and 27 pipelines. On the registered route, they created 78 across the first two frames. Two more came from a fishing gull in the main pass. Neither opening draw uploaded a texture. The queue-completion times include browser callback dispatch. [Unchanged camera trace](media/interactive-performance/f701906/first-use/default-trace.json.gz) · [Registered camera trace](media/interactive-performance/f701906/first-use/registered-trace.json.gz) · [Preparation trace](media/interactive-performance/f701906/first-use/candidate-trace.json.gz)
+
+The candidate performs a second validated render of the settled scene before interaction. It also draws one gull with its three shared meshes temporarily exempt from frustum culling. It restores culling and resets the temporal history before input begins. This test used a clean local build of `30d509d` on `f701906`. [Exact candidate patch](media/interactive-performance/f701906/first-use/settled-draw.patch.gz) The second preparation took **1.94 s** in the uninstrumented run and **1.96 s** in the trace. One sea-grape shadow pipeline still appeared on the second registered frame.
+
+In the separate uninstrumented runs, first submission fell from **384.7 to 32.8 ms**. The next two animation callbacks went from **383.4 and 1,533.3 ms** to **33.2 and 33.5 ms**. All 480 camera, vehicle-transform and detail fingerprints matched. [Released station pacing](media/interactive-performance/f701906/first-use/registered-pace.json.gz) · [Candidate station pacing](media/interactive-performance/f701906/first-use/candidate-pace.json.gz)
+
+![First eight animation callback intervals before and after preparing the shadow draw](media/interactive-performance/f701906/first-use/opening.png)
+
+The candidate still missed the focused first-traversal pacing target. Its first p95 was **50.1 ms**, p99 **66.7 ms**, and maximum **66.8 ms**. Each of the three warmed traversals had p95 **33.4 ms**. Both fresh registered traces found three more pipelines and 128 buffer allocations at sample 113 while drawing turf, oak leaves and oak wood into a shadow map. First-use CPU peaks also recur near samples 71 and 74. The six default-start loading measurements and later station frames remain open. The preparation is an experiment on the local build.
