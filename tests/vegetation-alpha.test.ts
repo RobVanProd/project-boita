@@ -161,3 +161,9 @@ test('released station oak field uses the decoded photographic cutout at the nat
   assert.throws(() => readTextureMean(new Texture(), LEAF_ALPHA_THRESHOLD), /Missing decoded irradiance map/);
   tex.dispose();
 });
+
+test('linear metalness uses the blue response channel without pigment decoding',()=>{
+  const mask = new DataTexture(new Uint8Array([255,0,64,255,0,255,192,255]),2,1);
+  assert.equal(readTextureMean(mask,0,'data').color[2],128/255);
+  assert.ok(readTextureMean(mask,0).color[2]<.30);
+});

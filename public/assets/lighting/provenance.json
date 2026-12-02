@@ -34,6 +34,13 @@
     ]
   },
   "inputs": {
+    "mappedMetals": {
+      "weathered-workshop-corrugated-iron": {
+        "source": "public/assets/workshop/roof/response.jpg",
+        "blueMean": 0.003948443543673872,
+        "factor": 1
+      }
+    },
     "seabed": {
       "model": "Area-mean sand, carbonate and littoral sources with depth-conditioned coverage and return of downwelling illumination",
       "meanMobileBed": 0.5,
@@ -64,8 +71,8 @@
       },
       "integration": "Broad habitat masks are sampled per voxel. The scan albedos and sub-voxel height masks are area-averaged."
     },
-    "geometrySha256": "49908ffc5c6d213d6e2a0cd3091d11e3b854bf7abe2746354ff9823241ab7959",
-    "materialSha256": "87c7056386d15aa6cc4731306dd332496726e3ab316c21f16c11b3349a533d0b",
+    "geometrySha256": "efb0170c76a77ceb656357f5a47d7e64ba705ea2b7311e449a99bdb3b6f92f99",
+    "materialSha256": "f73903028f3b636317c6cd18a5bf875c24170ddfa39ad1a2267f318fdbb6bcc4",
     "fileSha256": {
       "public/assets/pbr/aerial_grass_rock_diff_1k.jpg": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d",
       "public/assets/pbr/asphalt_02_diff_1k.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
@@ -107,7 +114,10 @@
       "public/assets/vegetation/island_tree_02/textures/island_tree_02_leaves_rgba_1k.png": "c91b5faccb1554fd83d05b81f528c67b9591d22438f8584e115ff6d965f61b68",
       "public/assets/vegetation/island_tree_02/textures/island_tree_02_nor_gl_1k.jpg": "1580d5a42d02f4ede51bfb03972ab0aef3d8acafbd3692276879171007bb70ec",
       "public/assets/vegetation/sea-grape/leaf.png": "50175e261b247fb95e21b430fa7f543614b5ef9a6bf44737d46888560e110d57",
-      "public/assets/vegetation/station-oak/sprigs.png": "c8e8df2e3fd58cdb813e262143bfc324b2245ce91151c2f0993ee30fc83ff828"
+      "public/assets/vegetation/station-oak/sprigs.png": "c8e8df2e3fd58cdb813e262143bfc324b2245ce91151c2f0993ee30fc83ff828",
+      "public/assets/workshop/roof/normal.png": "f21991de99dabdddbeb8926a3b5bf1dd57866677ea53742cb0e7c3fcd7aa4ff7",
+      "public/assets/workshop/roof/pigment.jpg": "8980bec97815510c828cb6b3d840c05345eb44212e34c212c39ec54c0abecaa3",
+      "public/assets/workshop/roof/response.jpg": "f5225e41ed4d810a11d4660a8d0c81443eb522fab9db1bfb19079b29d4b5b5c7"
     },
     "stationOak": [
       {
@@ -203,12 +213,12 @@
   "source": "Actual static service yard, marina, terrain height field, trees and shrubs with covered leaf area, authored RGB and photographic mean albedo. Moving objects are receivers. Grass below voxel scale is represented by its ground reflectance.",
   "units": "Dimensionless first-diffuse-hit transfer; runtime sky E and direct normal E match the scene lighting.",
   "stats": {
-    "triangles": 3915686,
-    "surfaceSamples": 10733701,
-    "occupiedCells": 109863,
-    "secondarySurfaces": 263070
+    "triangles": 3925546,
+    "surfaceSamples": 10864141,
+    "occupiedCells": 109854,
+    "secondarySurfaces": 263052
   },
-  "bytes": 3912061,
+  "bytes": 3914549,
   "uncompressedBytes": 7335674,
-  "sha256": "f8ca572f5cd31bbe4098730e7f1fdbee74554ed7fb5ee23b106ba1aea6dbd97f"
+  "sha256": "eb1e3146db2eae18c77415c4c1e655b6c4707f2674a45e283b283936b2108f17"
 }

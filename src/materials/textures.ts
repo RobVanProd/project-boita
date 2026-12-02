@@ -12,6 +12,10 @@ export function materialTexture(asset: string, channel: 'diff' | 'nor_gl' | 'rou
 export function materialResponse(asset: string, size:'1k'|'2k'='1k'): Texture {
   return loadMaterialTexture(`/assets/surface-response/${asset}_${size}.png`, false);
 }
+export function workshopRoofTexture(channel:'pigment'|'normal'|'response'): Texture {
+  const ext=channel==='normal'?'png':'jpg';
+  return loadMaterialTexture('/assets/workshop/roof/'+channel+'.'+ext,channel==='pigment');
+}
 export function serviceYardTexture(channel:'albedo'|'response'): Texture {
   const albedo=channel==='albedo';
   return loadMaterialTexture(`/assets/site-surfaces/service-yard-${channel}.${albedo?'jpg':'png'}`,albedo);

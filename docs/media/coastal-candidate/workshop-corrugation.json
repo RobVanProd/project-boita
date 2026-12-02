@@ -1,0 +1,155 @@
+{
+  "previous": {
+    "bundle": "661c1e9eeab35ea8f9eec7a06ac66c96512d5e0519fb689f7a7520760a00c075",
+    "recipe": "2413ccf78694bad752c331e2b6d97a4fca94dcd8dd89ba07811b5842b15fcc5f",
+    "camera": [
+      0.8466365492110046,
+      5.551115123125783e-17,
+      0.5321715452183459,
+      0,
+      0.24283848794552956,
+      0.889817701326994,
+      -0.3863339580951606,
+      0,
+      -0.473535661077823,
+      0.45631618249317474,
+      0.7533521880783547,
+      0,
+      -66.00000000000001,
+      24,
+      7.000000000000007,
+      1
+    ],
+    "projection": [
+      1.0359961233938202,
+      0,
+      0,
+      0,
+      0,
+      1.8417708860334578,
+      0,
+      0,
+      0,
+      0,
+      -1.0000916750702147,
+      -1,
+      0,
+      0,
+      -0.22002016851544723,
+      0
+    ],
+    "exposure": 0.92,
+    "sun": [
+      0.6162146452403874,
+      0.741980411720831,
+      -0.2640919908173089
+    ],
+    "wind": 0.5,
+    "wetness": 0,
+    "sha256": "3a7368c0d4faab61b9ca4facf877850be05a961ac50790578f0949f19eb429a9",
+    "commit": "e4262fa82c1995ec129adc384f747d1127d4e75b",
+    "sourceDirty": true,
+    "backend": "webgpu",
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "internalResolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "weather": "noon",
+    "time": 42,
+    "drawCalls": 1372,
+    "triangles": 24069183,
+    "errors": [],
+    "assetErrors": []
+  },
+  "candidate": {
+    "bundle": "77007302e012998cfb079ba41f9923486593f06926b3c3a9c784c90e020e4f48",
+    "recipe": "2413ccf78694bad752c331e2b6d97a4fca94dcd8dd89ba07811b5842b15fcc5f",
+    "camera": [
+      0.8466365492110046,
+      5.551115123125783e-17,
+      0.5321715452183459,
+      0,
+      0.24283848794552956,
+      0.889817701326994,
+      -0.3863339580951606,
+      0,
+      -0.473535661077823,
+      0.45631618249317474,
+      0.7533521880783547,
+      0,
+      -66.00000000000001,
+      24,
+      7.000000000000007,
+      1
+    ],
+    "projection": [
+      1.0359961233938202,
+      0,
+      0,
+      0,
+      0,
+      1.8417708860334578,
+      0,
+      0,
+      0,
+      0,
+      -1.0000916750702147,
+      -1,
+      0,
+      0,
+      -0.22002016851544723,
+      0
+    ],
+    "exposure": 0.92,
+    "sun": [
+      0.6162146452403874,
+      0.741980411720831,
+      -0.2640919908173089
+    ],
+    "wind": 0.5,
+    "wetness": 0,
+    "sha256": "2c32711bbfe2264fac25a0fe5e9313875b2fe1e8b45ebece61ceccbf8b3131c2",
+    "commit": "b85f13dd2e61807d6a34c1d176d0d40145595ea8",
+    "sourceDirty": true,
+    "backend": "webgpu",
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "internalResolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "weather": "noon",
+    "time": 42,
+    "drawCalls": 1372,
+    "triangles": 24108623,
+    "errors": [],
+    "assetErrors": []
+  },
+  "field": "eb1e3146db2eae18c77415c4c1e655b6c4707f2674a45e283b283936b2108f17",
+  "material": {
+    "weathered-workshop-corrugated-iron": {
+      "source": "public/assets/workshop/roof/response.jpg",
+      "blueMean": 0.003948443543673872,
+      "factor": 1
+    }
+  },
+  "widthMetres": 1.8,
+  "sheetReliefMetres": [
+    -0.0169686,
+    0.0141094
+  ],
+  "angularResidualDegrees": {
+    "median": 0.14368509153601586,
+    "p99": 0.28862008992183175
+  }
+}

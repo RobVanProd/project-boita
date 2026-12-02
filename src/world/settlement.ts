@@ -10,6 +10,7 @@ import { materialTexture } from '../materials/textures';
 import { forecourtFilletEdge, FORECOURT_CORNER_RADIUS, FORECOURT_MAX_Z, FORECOURT_MIN_Z } from './pavement';
 
 import { addYardTrailer } from './yard-trailer';
+import { addWorkshopRoof } from './workshop-roof';
 import { addRepairShelter, addServiceBay } from './workshop';
 import { configurePracticalLight } from './practical-light';
 import { addRoadsideWalk } from './sidewalk';
@@ -276,17 +277,21 @@ export function createSettlement(layout: WorldLayout,contactShadows=true): World
     for (const x of [-width / 2, width / 2]) for (const z of [-depth / 2, depth / 2]) box(b, [cornerW, height + .05, cornerD], [x, height / 2, z], trim, .012);
     const ridge = height + (service ? 1.65 : 2.15), eave = height + .05, over = .5;
     const w = width / 2 + over, d = depth / 2 + over;
-    // Two opaque roof shells. Ribbed standing seams are separate low-profile geometry.
-    const weatheredTin=roof.clone();
-    weatheredTin.name=service?'weathered-workshop-standing-seam':'marina-standing-seam';
-    weatheredTin.map=standingSeamFinish(w*2,layout.seed+(service?817:493));
-    weatheredTin.color.setHex(service?0xc4c3ac:0xb6c2bd);
-    quad(b, [[-w, eave, d], [w, eave, d], [w, ridge, 0], [-w, ridge, 0]], weatheredTin);
-    const backRoof=quad(b, [[-w, ridge, 0], [w, ridge, 0], [w, eave, -d], [-w, eave, -d]], weatheredTin);
-    const backUv=backRoof.geometry.getAttribute('uv');
-    for(let i=0;i<4;i++)backUv.setY(i,1-backUv.getY(i));
-    for (const sign of [-1, 1]) {
-      for (let x = -w; x < w; x += .53) rod(b, new Vector3(x, ridge + .015, 0), new Vector3(x, eave + .015, sign * d), .018, roof, .018, 5);
+    if(service){
+      addWorkshopRoof(b,w,d,eave,ridge,layout.seed+817);
+    }else{
+      const tin=roof.clone();
+      tin.name='marina-standing-seam';
+      tin.map=standingSeamFinish(w*2,layout.seed+493);
+      tin.color.setHex(0xb6c2bd);
+      quad(b,[[-w,eave,d],[w,eave,d],[w,ridge,0],[-w,ridge,0]],tin);
+      const back=quad(b,[[-w,ridge,0],[w,ridge,0],[w,eave,-d],[-w,eave,-d]],tin);
+      const uv=back.geometry.getAttribute('uv');
+      for(let i=0;i<4;i++)uv.setY(i,1-uv.getY(i));
+      for(const sign of [-1,1])for(let x=-w;x<w;x+=.53)
+        rod(b,new Vector3(x,ridge+.015,0),new Vector3(x,eave+.015,sign*d),.018,roof,.018,5);
+    }
+    for(const sign of [-1,1]){
       rod(b, new Vector3(-w, eave - .025, sign * d), new Vector3(w, eave - .025, sign * d), .062, trim);
     }
     rod(b, new Vector3(-w, ridge, 0), new Vector3(w, ridge, 0), .075, roof, .075, 8);
@@ -505,6 +510,7 @@ export function createSettlement(layout: WorldLayout,contactShadows=true): World
       {id:'coastal-road',kind:'road',source:'Original procedural geometry and material maps in src/world/settlement.ts',license:'Project original',version:'1',seed:layout.seed+61,dimensions:[6.9,.22,330]},
       {id:'service-lot',kind:'parking-lot',source:'Original authored-scale geometry, repairs and markings',license:'Project original',version:'1',seed:layout.seed+61,dimensions:[31,.15,64]},
       {id:'tidehouse-marina',kind:'building',source:'Original timber/coastal architecture',license:'Project original',version:'1',seed:layout.seed+61,dimensions:[13.2,6.05,21]},
+      {id:'workshop-roof-survey',kind:'material',source:'https://polyhaven.com/a/worn_corrugated_iron',license:'CC0-1.0',version:'1.8 m, measured transverse profile and registered pigment, roughness, metalness and residual normal',seed:layout.seed+817},
       {id:'bay-motor-works',kind:'building',source:'Original repair workshop',license:'Project original',version:'1',seed:layout.seed+61,dimensions:[11,5.55,19]},
       {id:'coastal-road-luminaires',kind:'lighting',source:'Original three utility streetlights and one workshop wall pack in src/world/settlement.ts',license:'Project original',version:'1',seed:layout.seed,count:4},
       {id:'workshop-service-stand',kind:'workshop-equipment',source:'Original skiff, outboard, cradle, shelter and open service bay in src/world/workshop.ts',license:'Project original',version:'1',seed:layout.seed,count:1},

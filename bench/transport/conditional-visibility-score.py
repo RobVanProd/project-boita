@@ -115,7 +115,7 @@ for weather in args.weather:
         "truckPaint": select(lambda n: "vehTruck_vehicle04_1_m_veh_carpaint" in n),
         "pavement": select(lambda n: "asphalt" in n),
         "workshopClapboard": select(lambda n: "workshop-exposed-clapboard" in n),
-        "workshopRoof": select(lambda n: "weathered-workshop-standing-seam" in n),
+        "workshopRoof": select(lambda n: any(finish in n for finish in ("weathered-workshop-standing-seam", "weathered-workshop-corrugated-iron"))),
     }
     pos = layer_rgb(refs[0], "Position")[:, :, [0, 2, 1]].copy()
     pos[:, :, 2] *= -1
