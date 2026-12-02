@@ -17,6 +17,7 @@ import { instantiateVehicleAsset, vehicleAssetStatus, type ImportedVehicle } fro
 
 export interface VehiclePose { position: Vector3; heading: number }
 export interface VehicleSystem extends WorldSystem {
+  inspectFleetDetail: CityFleet['inspectDetail'];
   hero: Object3D;
   getHeroPose(time: number): VehiclePose;
   getCabinPose(time: number): { position: Vector3; target: Vector3 };
@@ -468,6 +469,7 @@ export function createVehicles(layout: WorldLayout, fleet?: CityFleet, viewer?:V
   update({time:0,delta:0,weather:'sunset',wind:1,wetness:0,sunDirection:new Vector3(0,1,0)});
   return{
     group,hero:heroCar.group,getHeroPose,getCabinPose,getChasePose,update,
+    inspectFleetDetail:()=>fleet?.inspectDetail() ?? [],
     assets:[
       ...(heroCar.imported?[{id:'carconcept-ccby40',kind:'vehicle',source:'Eric Chadwick, ©2024 Darmstadt Graphics Group GmbH; original CC0 model by UnityFan. https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/CarConcept — unbranded subset, attribution and SHA-256 manifest in public/assets/vehicles/carconcept/',license:'CC-BY-4.0',version:'e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea-biota1',seed:layout.seed,dimensions:heroCar.imported.dimensions,count:1}]:[{id:'hero-load-failure',kind:'diagnostic',source:vehicleAssetStatus().error??'Licensed hero asset load failed',license:'Project original',version:'1',seed:0,count:1}]),
       ...(fleet?[...fleet.assetRecords,{id:'city-sample-traffic-drivers',kind:'character',source:'Fitted seats, hands, and clothing with the licensed driver head scan',license:'Project original and CC-BY-3.0',version:'2',seed:layout.seed,count:traffic.length}]:[

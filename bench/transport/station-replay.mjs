@@ -26,7 +26,11 @@ const browser=await chromium.launch({channel:'chrome',headless:true});
 let encoder,done;
 try{
  const page=await browser.newPage({viewport:{width:recipe.width,height:recipe.height},deviceScaleFactor:1});
- const errors=[];
+ const errors=[],assets=new Set();
+ page.on('response',res=>{
+  const file=new URL(res.url()).pathname;
+  if(file.includes('/assets/vehicles/city-sample/')&&res.ok())assets.add(file);
+ });
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('net::ERR_'))errors.push(m.text())});
  if(mode==='profile')await page.addInitScript(installGPUTimestamps);
  await page.goto(url.href,{waitUntil:'domcontentloaded'});
@@ -78,9 +82,10 @@ try{
    camera.position.fromArray(p.eye);camera.lookAt(...p.target);camera.updateMatrixWorld(true);
    pipeline.resetHistory=()=>{};try{a.setTime(p.t)}finally{pipeline.resetHistory=origReset}
    const updated=performance.now();pipeline.render();const submitted=performance.now();
-   const positions=witnesses.map(o=>[o.uuid,o.position.toArray(),o.quaternion.toArray()].slice(1));
+   const positions=witnesses.map(o=>[o.position.toArray(),o.quaternion.toArray()]);
+   const detail=s.fleetDetail();
    sample++;
-   return {camera:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),positions,t:s.atmosphere.state.time,cpuUpdateMs:updated-start,cpuSubmitMs:submitted-updated,stageCpu:costs};
+   return {camera:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),positions,detail,t:s.atmosphere.state.time,cpuUpdateMs:updated-start,cpuSubmitMs:submitted-updated,stageCpu:costs};
   }
   window.__stationStep=frame;
   return {weather:s.atmosphere.state.weather,sun:s.atmosphere.state.sunDirection.toArray(),sky:s.atmosphere.skyAsset,wind:s.atmosphere.state.wind,wetness:s.atmosphere.state.wetness,exposure:s.renderer.toneMappingExposure,toneMapping:s.renderer.toneMapping,outputColorSpace:s.renderer.outputColorSpace,seed:d.seed,adapter:d.adapter,commit:d.commit,backend:d.backend,vehicles:witnesses.length,width:s.renderer.domElement.width,height:s.renderer.domElement.height};
@@ -100,12 +105,16 @@ try{
   const rows=await page.evaluate(async n=>{
    const rows=[];
    for(let run=0;run<3;run++){
+    if(run===1) {
+     // Traverse the full route outside the timing sample, including its final view.
+     for(let i=0;i<n;i++){await new Promise(requestAnimationFrame);window.__stationStep(i)}
+    }
     window.__BIOTA_TRANSPORT__.pipeline.resetHistory();
     for(let i=0;i<16;i++){await new Promise(requestAnimationFrame);window.__stationStep(0)}
     let last;
     for(let i=0;i<n;i++){
      const now=await new Promise(requestAnimationFrame), state=window.__stationStep(i);
-     rows.push({...state,run,frame:i,intervalMs:last===undefined?null:now-last});last=now;
+     rows.push({...state,run,warmup:run===0?'opening-pose':'complete-route',frame:i,intervalMs:last===undefined?null:now-last});last=now;
     }
    }
    return rows;
@@ -123,6 +132,10 @@ try{
  }
  if(errors.length)throw Error(errors.join('\n'));
  const signatures=states.map(({camera,projection,positions,t})=>hash(JSON.stringify({camera,projection,positions,t})));
- await writeFile(path.join(output,mode+'.json'),JSON.stringify({settings,recipeSHA256:hash(recipeBytes),bundle,states,signatures,timings},null,2));
+ const detailSignatures=states.map(s=>hash(JSON.stringify(s.detail)));
+ const fleetFiles=[...assets].sort();
+ if(fleetFiles.some(file=>file.endsWith('/city-04-close.glb')) && !states.some(s=>s.detail.some(car=>car.panels.some(p=>p.variant==='close'))))
+   throw Error('Loaded original pickup panels never appeared on this route');
+ await writeFile(path.join(output,mode+'.json'),JSON.stringify({settings,recipeSHA256:hash(recipeBytes),bundle,fleetFiles,states,signatures,detailSignatures,timings},null,2));
  console.log(weather,mode,states.length,settings,hash(JSON.stringify(signatures)));
 }finally{if(encoder&&!encoder.stdin.writableEnded)encoder.kill();await browser.close()}

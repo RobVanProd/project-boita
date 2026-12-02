@@ -154,6 +154,19 @@ export class CityFleet {
     }
   }
 
+  /** Read the geometry actually selected by the ordinary distance switch. */
+  inspectDetail() {
+    return this.detailInstances.map(({group,parts}) => ({
+      slot: group.userData.fleetSlot as number,
+      model: group.userData.cityVehicleId as string,
+      panels: parts.map(({mesh,near}) => ({
+        mesh: mesh.name,
+        variant: mesh.geometry===near ? 'close' : 'standard',
+        triangles: (mesh.geometry.index?.count ?? mesh.geometry.getAttribute('position').count)/3,
+      })),
+    }));
+  }
+
   /** Vehicle identity and registration slot stay independent when new fleet models arrive. */
   instantiate(slot: number, registration?: Texture, modelId?:string) {
     const {model, scene} = this.models.find(prepared=>prepared.model.id===modelId) ?? this.models[slot % this.models.length];
@@ -161,6 +174,7 @@ export class CityFleet {
     group.name = 'City Sample Vehicles · ' + model.id;
     group.userData.sourceAsset = model.sourceAsset;
     group.userData.cityVehicleId = model.id;
+    group.userData.fleetSlot = slot;
     group.add(clone(scene));
     if(model.id==='city-04' && this.closePickup) {
       const parts:{mesh:Mesh;far:BufferGeometry;near:BufferGeometry}[]=[];

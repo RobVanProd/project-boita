@@ -31,6 +31,11 @@ def summarize(folder):
     assert len(c['signatures'])==120 and len(pace['states'])==360
     for start in (0,120,240):
         assert c['signatures']==pace['signatures'][start:start+120], 'paced trajectory drifted'
+    if 'detailSignatures' in c:
+        assert c['fleetFiles']==profile['fleetFiles']==pace['fleetFiles']
+        assert c['detailSignatures']==profile['detailSignatures']
+        for start in (0,120,240):
+            assert c['detailSignatures']==pace['detailSignatures'][start:start+120], 'detail variants differ between traversals'
     samples=pace['states'];gpu=[f for batch in profile['timings'] for f in batch['frames']]
     assert len(gpu)==120
     stages=defaultdict(float)
@@ -39,7 +44,11 @@ def summarize(folder):
     stageCPU=defaultdict(float)
     for state in profile['states']:
         for stage,v in state['stageCpu'].items():stageCPU[stage]+=v/len(gpu)
-    return c, {'warmFrameIntervalMs':stats([s['intervalMs'] for s in samples if s['intervalMs'] is not None]),'cpuUpdateMs':stats([s['cpuUpdateMs'] for s in samples]),'cpuSubmitMs':stats([s['cpuSubmitMs'] for s in samples]),'gpuPassSumMs':stats([s['passMs'] for s in gpu]),'gpuPassMeanMs':dict(sorted(stages.items(),key=lambda t:-t[1])),'cpuStageMeanMs':dict(sorted(stageCPU.items(),key=lambda t:-t[1])),'sampledCpu':cpu_samples(folder),'bundle':c['bundle']}
+    traversal=[]
+    for i in range(3):
+        rows=[s for s in samples if s['run']==i and s['intervalMs'] is not None]
+        traversal.append({'run':i,'warmup':rows[0].get('warmup','previous protocol'),'intervalMs':stats([s['intervalMs'] for s in rows]),'framesPerSecond':round(1000/mean(s['intervalMs'] for s in rows),2)})
+    return c, {'traversals':traversal,'gpuSpanMs':stats([s['gpuSpanMs'] for s in gpu]),'gpuGapMs':stats([s['gpuSpanMs']-s['passMs'] for s in gpu]),'warmFrameIntervalMs':stats([s['intervalMs'] for s in samples if s['intervalMs'] is not None]),'cpuUpdateMs':stats([s['cpuUpdateMs'] for s in samples]),'cpuSubmitMs':stats([s['cpuSubmitMs'] for s in samples]),'gpuPassSumMs':stats([s['passMs'] for s in gpu]),'gpuPassMeanMs':dict(sorted(stages.items(),key=lambda t:-t[1])),'cpuStageMeanMs':dict(sorted(stageCPU.items(),key=lambda t:-t[1])),'sampledCpu':cpu_samples(folder),'bundle':c['bundle']}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for arg in ('before','after','output'):parser.add_argument(arg,type=Path)
@@ -48,6 +57,10 @@ def main():
     assert a['recipeSHA256']==b['recipeSHA256'] and a['signatures']==b['signatures'], 'input or observed transforms drifted'
     for k in ('sky','wind','wetness','sun','exposure','toneMapping','outputColorSpace','seed','width','height','vehicles','weather','backend','adapter'):
         assert a['settings'][k]==b['settings'][k], f'{k} changed'
+    if 'detailSignatures' in a or 'detailSignatures' in b:
+        assert a['detailSignatures']==b['detailSignatures'] and a['fleetFiles']==b['fleetFiles'], 'production assets or LOD changed between builds'
+        detail={'files':b['fleetFiles'],'initial':b['states'][0]['detail'],'frames':[{'frame':i,'variants':[[p['variant'] for p in v['panels']] for v in state['detail']]} for i,state in enumerate(b['states'])]}
+        (args.output/'fleet-detail.json').write_text(json.dumps(detail,indent=2)+'\n',encoding='utf8')
     audit={'recipeSHA256':a['recipeSHA256'],'matchedFrames':len(a['states']),'witnessVehicles':a['settings']['vehicles'],'settings':b['settings'],'before':baseline,'after':candidate}
     (args.output/'replay-summary.json').write_text(json.dumps(audit,indent=2)+'\n',encoding='utf8')
     with (args.output/'frame-times.csv').open('w',newline='') as f:

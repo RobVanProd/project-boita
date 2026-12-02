@@ -150,6 +150,7 @@ function getDiagnostics(includeSamples=true):BiotaDiagnostics {
     preset,weather,seed:layout.seed,time,frozen,quality,qualitySelectionReason:initialProfile.reason,diagnostic,
     errors:[...errors],geometryErrors:[...geometryErrors],assetErrors:[...assetErrors,...textureFailures()],
     assets:[...systems.flatMap(s=>s.assets),...(atmosphere?[atmosphere.skyAsset]:[])],telemetry:telemetry.snapshot(includeSamples),
+    fleetDetail:vehicles?.inspectFleetDetail() ?? [],
     estimatedResidentBytes:null,drawCalls:info?.render.drawCalls??null,renderPassCalls:info?.render.frameCalls??null,triangles:info?.render.triangles??null,
   };
 }
@@ -273,7 +274,7 @@ async function start(){
   progress('Building the marina and coastal road…',35);await yieldFrame();
   const settlement=createSettlement(layout,query.get('wallShadow')!=='legacy');
   const [vehicleAsset,,cityFleet]=await Promise.all([prepareVehicleAsset(),prepareDriverScan(),
-    __BIOTA_CITY_FLEET__?loadBrowserCityFleet(__BIOTA_CITY_CLOSE__ && query.get('transportFixture')!=='1'):undefined]);
+    __BIOTA_CITY_FLEET__?loadBrowserCityFleet(__BIOTA_CITY_CLOSE__):undefined]);
   if(vehicleAsset.state!=='ready')throw new Error(`The detailed hero vehicle could not load: ${vehicleAsset.error??'unknown asset error'}`);
   vehicles=createVehicles(layout,cityFleet,camera.position);
   const residents=createPedestrians(layout);
@@ -313,7 +314,7 @@ async function start(){
       Object.assign(window,{__BIOTA_TRANSPORT__:{scene,renderer:context.renderer,camera,controls,atmosphere,pipeline,
         captureCompositeLinear:()=>pipeline.readComposite(),
         captureLinear:(view:unknown)=>{if(!isTransportView(view))throw Error('Unknown lighting view');return pipeline.readTransport(view);},
-        field, trafficReflections, stopLoop:()=>context.renderer.setAnimationLoop(null), setWeather:(w:Weather)=>setWeather(w,true)}});
+        field, trafficReflections, reflections, fleetDetail:vehicles.inspectFleetDetail, stopLoop:()=>context.renderer.setAnimationLoop(null), setWeather:(w:Weather)=>setWeather(w,true)}});
     }
   });
   if(preset==='V6' && quality==='high' && context.backend==='webgpu'){

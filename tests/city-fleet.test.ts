@@ -73,5 +73,9 @@ test('City pickup changes paint geometry independently per vehicle with hysteres
   for(const [distance,geometry] of [[35,base],[28,detail],[34,detail],[37,base]] as const){
     fleet.updateDetail(new Vector3(distance,0,0));
     assert.equal(a.geometry,geometry);assert.equal(b.geometry,base);assert.equal(a.material,material);
+    const observed=fleet.inspectDetail();
+    assert.deepEqual(observed.map(d=>d.slot),[0,1]);
+    assert.equal(observed[0].panels[0].triangles,geometry.index!.count/3);
+    assert.deepEqual(observed.map(d=>d.panels[0].variant),[geometry===detail?'close':'standard','standard']);
   }
 });

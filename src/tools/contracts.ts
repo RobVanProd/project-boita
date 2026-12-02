@@ -22,6 +22,8 @@ export interface BiotaDiagnostics extends BackendEvidence {
   geometryErrors: string[];
   assetErrors: string[];
   assets: AssetRecord[];
+  /** Optional on captures from builds predating pickup detail inspection. */
+  fleetDetail?: {slot:number;model:string;panels:{mesh:string;variant:string;triangles:number}[]}[];
   telemetry: TelemetrySnapshot;
   /** Resource allocation estimate only. Browser APIs do not expose total driver VRAM. */
   estimatedResidentBytes: number | null;
