@@ -5,7 +5,7 @@ import {installGPUTimestamps} from './world-timestamps.mjs';
 const [base,dir,mode]=process.argv.slice(2);
 const url=new URL(base);
 if(!['localhost','127.0.0.1'].includes(url.hostname)||!dir)throw Error('Use a loopback study build and output directory');
-url.search=new URLSearchParams({preset:'V7',quality:'high',weather:'noon',time:'42',freeze:'1',hideUI:'1',transportFixture:'1',windshieldReflections:'near'});
+url.search=new URLSearchParams({preset:'V7',quality:'high',weather:'noon',time:'42',freeze:'1',hideUI:'1',transportFixture:'1',windshieldReflections:url.searchParams.get('windshieldReflections')??'near'});
 await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:false,args:['--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 try{

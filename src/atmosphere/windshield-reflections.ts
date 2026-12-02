@@ -1,11 +1,12 @@
 import {
   BufferGeometry, DirectionalLight, Frustum, Group, HalfFloatType, HemisphereLight,
   InstancedMesh, Material, Matrix3, Matrix4, Mesh, MeshBasicMaterial, Object3D,
-  PerspectiveCamera, RenderTarget, Scene, Sphere, Texture, Vector3, Vector4, Plane, WebGPUCoordinateSystem,
+  PerspectiveCamera, RenderTarget, Scene, Sphere, Texture, Vector2, Vector3, Vector4, DoubleSide, Plane, WebGPUCoordinateSystem,
 } from 'three';
 import Color4 from 'three/src/renderers/common/Color4.js';
-import { MeshPhysicalNodeMaterial, type Node, type NodeBuilder, type WebGPURenderer } from 'three/webgpu';
-import { Fn, If, Loop, float, ivec2, mrt, output, positionView, positionWorld, smoothstep, texture, textureLoad, uniform, vec2, vec4 } from 'three/tsl';
+import { MeshBasicNodeMaterial, MeshPhysicalNodeMaterial, type Node, type NodeBuilder, type WebGPURenderer } from 'three/webgpu';
+import { Fn, If, Loop, cameraPosition, float, ivec2, mrt, normalWorld, output, positionView, positionWorld, reflect, smoothstep, texture, textureLoad, uniform, vec2, vec4 } from 'three/tsl';
+import { WindshieldRayScene } from './windshield-ray-scene';
 import type { Atmosphere } from './environment';
 
 // One capture shared by all rays leaving the hero pane. Camera distance and donor
@@ -62,9 +63,14 @@ export class WindshieldReflections {
   private readonly original: Node;
   private readonly surface: MeshPhysicalNodeMaterial;
   private readonly attachment;
+  readonly rays?: WindshieldRayScene;
+  private rayPass?: {scene:Scene; camera:PerspectiveCamera; target:RenderTarget; pane:Mesh; surface:MeshBasicNodeMaterial};
+  private readonly displayVP=uniform(new Matrix4());
+  private readonly viewport=new Vector2();
 
   constructor(private renderer: WebGPURenderer, private scene: Scene, private pane: Mesh, cars: Group,
-              surroundings: Object3D[], private air: Atmosphere) {
+              surroundings: Object3D[], private air: Atmosphere, directRays=false) {
+    if(directRays)this.rays=new WindshieldRayScene(renderer);
     this.surface = pane.material as MeshPhysicalNodeMaterial;
     if (!this.surface.envNode) throw Error('Hero windshield requires the street reflection environment');
     this.original = this.surface.envNode;
@@ -86,11 +92,41 @@ export class WindshieldReflections {
       const clip = this.vp.mul(vec4(point, 1));
       return vec2(clip.x.div(clip.w).mul(.5).add(.5), clip.y.div(clip.w).mul(-.5).add(.5));
     };
+    if(this.rays){
+      // Keep the acceleration textures in a dedicated pane pass. The ordinary
+      // physical glass already uses most of WebGPU's minimum texture budget.
+      const tracer=this.rays, material=new MeshBasicNodeMaterial({side:DoubleSide, fog:false});
+      material.fragmentNode=Fn(()=>{
+        const ray=reflect(positionWorld.sub(cameraPosition).normalize(),normalWorld);
+        const hit=tracer.sample(positionWorld,ray).toVar();
+        const point=positionWorld.add(ray.mul(hit.a)), uv=project(point);
+        const contained=uv.x.greaterThan(0).and(uv.y.greaterThan(0)).and(uv.x.lessThan(1)).and(uv.y.lessThan(1));
+        const sample=hitAt(uv);
+        const measuredDepth=this.forward.dot(point.sub(this.origin));
+        const matches=contained.and(sample.y.greaterThan(.5)).and(sample.x.sub(measuredDepth).abs().lessThan(.10));
+        const radiance=matches.select(texture(this.target.texture,uv).level(float(0)).rgb,hit.rgb);
+        return hit.a.greaterThan(0).select(vec4(radiance,1),vec4(0,0,0,0));
+      })();
+      const proxy=new Mesh(pane.geometry,material);proxy.matrixAutoUpdate=false;
+      const scene=new Scene();scene.add(proxy);
+      this.rayPass={scene,camera:new PerspectiveCamera(),target:new RenderTarget(1,1,{type:HalfFloatType}),pane:proxy,surface:material};
+    }
     const environment = this.original;
     this.surface.envNode = Fn((builder: NodeBuilder) => {
       const context = (builder as NodeBuilder & {context:{getUV?:()=>Node;getTextureLevel?:()=>Node}}).context;
       if (!context.getUV || !context.getTextureLevel || context.getTextureLevel() === float(1)) return environment;
       const ray = context.getUV(), result = environment.toVar();
+      if(this.rayPass){
+        const target=this.rayPass.target;
+        If(this.active.greaterThan(0),()=>{
+          const clip=this.displayVP.mul(vec4(positionWorld,1));
+          const uv=vec2(clip.x.div(clip.w).mul(.5).add(.5),clip.y.div(clip.w).mul(-.5).add(.5));
+          const sample=texture(target.texture,uv).level(float(0));
+          const weight=sample.a.mul(this.active);
+          result.assign(result.mul(weight.oneMinus()).add(sample.rgb.mul(this.active)));
+        });
+        return result;
+      }
       If(this.active.greaterThan(0), () => {
         const slope = this.forward.dot(ray), offset = this.forward.dot(positionWorld.sub(this.origin));
         If(slope.greaterThan(.25), () => {
@@ -137,12 +173,19 @@ export class WindshieldReflections {
     for (const root of surroundings) this.trackBlockers(root);
   }
 
-  private makeParts(root: Object3D, donor: boolean) {
+  private makeParts(root: Object3D, donor: boolean, staticSource=false) {
     const parts: Shell[] = [];
     root.updateWorldMatrix(true, true);
     root.traverse(source => {
       if (!(source instanceof Mesh) || source === this.pane || Array.isArray(source.material) ||
           source.material.transparent || !source.material.colorWrite || !source.layers.isEnabled(0)) return;
+      const ancestors: Object3D[] = [];
+      for (let p = source.parent; p; p = p.parent) ancestors.push(p);
+      if (staticSource && this.rays) {
+        // The ray caster reads the original immutable scenery. No duplicate render objects.
+        parts.push({source,proxy:source,ancestors});
+        return;
+      }
       let material: Material = source.material;
       if (!donor) {
         let mask = this.blockers.get(material);
@@ -160,11 +203,9 @@ export class WindshieldReflections {
         if (!source.boundingSphere) source.computeBoundingSphere();
         proxy.boundingSphere = source.boundingSphere;
       }
-      const ancestors: Object3D[] = [];
-      for (let p = source.parent; p; p = p.parent) ancestors.push(p);
       proxy.name = source.name; proxy.userData.windshieldDonor = donor; proxy.matrixAutoUpdate = false;
       proxy.matrix.copy(source.matrixWorld); proxy.visible = source.visible && ancestors.every(p => p.visible);
-      parts.push({source, proxy, ancestors}); this.capture.add(proxy);
+      parts.push({source, proxy, ancestors}); if(!this.rays || donor)this.capture.add(proxy);
     });
     return parts;
   }
@@ -179,15 +220,40 @@ export class WindshieldReflections {
   }
 
   trackBlockers(root: Object3D) {
-    const parts = this.makeParts(root, false);
+    const parts = this.makeParts(root, false, true);
+    this.rays?.add(parts);
     return () => {
+      this.rays?.remove(parts);
       for (const part of parts) {
-        this.capture.remove(part.proxy);
+        if (part.proxy.parent===this.capture) this.capture.remove(part.proxy);
       }
     };
   }
 
-  prepare(camera: PerspectiveCamera) {
+  async prepareForInteraction(camera: PerspectiveCamera, alternatives: Iterable<BufferGeometry>, waitForSubmission: () => Promise<void>) {
+    if (!this.rays) return;
+    const start = performance.now();
+    await this.rays.prime(this.fleets.flatMap(f => f.parts), alternatives);
+    const warm = camera.clone();
+    this.pane.updateWorldMatrix(true,false);
+    this.center.copy(this.frame.center).applyMatrix4(this.pane.matrixWorld);
+    this.normal.copy(this.frame.normal).applyNormalMatrix(this.normals.getNormalMatrix(this.pane.matrixWorld));
+    warm.position.copy(this.center).addScaledVector(this.normal,3);
+    warm.lookAt(this.center);
+    warm.updateMatrixWorld();
+    const culling = this.fleets.flatMap(f=>f.parts.map(({proxy})=>[proxy,proxy.frustumCulled] as const));
+    try {
+      for (const [proxy] of culling) proxy.frustumCulled = false;
+      this.prepare(warm,true);
+      await waitForSubmission();
+    } finally {
+      for (const [proxy,value] of culling) proxy.frustumCulled = value;
+      this.active.value = 0;
+    }
+    performance.measure('biota-windshield-preparation',{start, detail: {...this.rays.stats}});
+  }
+
+  prepare(camera: PerspectiveCamera, warm=false) {
     this.active.value = 0;
     if (!this.enabled) return;
     let ancestor: Object3D | null = this.pane;
@@ -233,7 +299,7 @@ export class WindshieldReflections {
     for (const fleet of this.fleets) {
       fleet.root.updateWorldMatrix(true, false);
       this.bound.copy(fleet.localBound).applyMatrix4(fleet.root.matrixWorld);
-      const nearby = fleet.root.visible && this.bound.distanceToPoint(this.center) < RANGE && this.frustum.intersectsSphere(this.bound);
+      const nearby = fleet.root.visible && (warm || this.bound.distanceToPoint(this.center) < RANGE) && (this.rays!==undefined || this.frustum.intersectsSphere(this.bound));
       if (nearby) fleet.root.updateWorldMatrix(false, true);
       hasDonor ||= nearby && fleet.donor;
       for (const {source, proxy, ancestors} of fleet.parts) {
@@ -253,9 +319,22 @@ export class WindshieldReflections {
     if ('colorNode' in this.air.sun) Object.assign(this.key, {colorNode: this.air.sun.colorNode});
     this.fill.color.copy(this.air.hemisphere.color); this.fill.groundColor.copy(this.air.hemisphere.groundColor);
     this.fill.intensity = this.air.hemisphere.intensity;
+    if(this.rays){
+      this.rays.sun.value.copy(this.key.position).normalize();
+      this.rays.direct.value.set(this.key.color.r,this.key.color.g,this.key.color.b).multiplyScalar(this.key.intensity);
+      this.rays.sky.value.set(this.fill.color.r,this.fill.color.g,this.fill.color.b).multiplyScalar(this.fill.intensity);
+      this.rays.update(this.pane,this.fleets.flatMap(fleet=>fleet.parts));
+    }
     try {
       r.setRenderTarget(this.target); r.setMRT(this.attachment); r.setClearColor(0, 0); r.autoClear = true;
       r.render(this.capture, this.view);
+      if(this.rayPass){
+        const pass=this.rayPass;
+        r.getDrawingBufferSize(this.viewport);pass.target.setSize(this.viewport.x,this.viewport.y);
+        pass.camera.copy(camera,false);this.displayVP.value.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+        pass.pane.matrix.copy(this.pane.matrixWorld);pass.pane.matrixWorldNeedsUpdate=true;
+        r.setMRT(null);r.setRenderTarget(pass.target);r.render(pass.scene,pass.camera);
+      }
     } finally {
       r.setMRT(oldMrt); r.setRenderTarget(oldTarget, oldFace, oldMip); r.setClearColor(clear, alpha); r.autoClear = auto;
     }
@@ -263,7 +342,9 @@ export class WindshieldReflections {
 
   dispose() {
     this.surface.envNode = this.original; this.surface.needsUpdate = true;
-    this.target.dispose(); this.capture.clear();
+    this.rayPass?.target.dispose(); this.rayPass?.surface.dispose();
+    this.rays?.dispose(); this.target.dispose(); this.capture.clear();
     for (const material of this.blockers.values()) material.dispose();
+    this.blockers.clear(); this.fleets.length=0;
   }
 }

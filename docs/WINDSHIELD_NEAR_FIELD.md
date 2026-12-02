@@ -1,8 +1,10 @@
 # Nearby traffic in the hero windshield
 
-The production Car Concept windshield can reflect the moving City Sample pickup outside the main camera’s view. The experiment tracks the truck well through the middle of the pane. It misses more than half of the truck intersections in the outer sample bands. The ordinary street continues to use the filtered scenery and sky. Set `windshieldReflections=near` on a WebGPU street URL to run the prototype.
+The production Car Concept windshield can reflect the moving City Sample pickup outside the main camera’s view. The experiment tracks the truck well through the middle of the pane. It misses more than half of the truck intersections in the outer sample bands. This first prototype used filtered scenery and sky as its ordinary street control. Set `windshieldReflections=near` on a WebGPU street URL to run the prototype.
 
 ![Same registered windshield with static scenery and with nearby traffic at three pickup positions, followed by a blocker](media/station/windshield-near.jpg)
+
+The subsequent curved-pane experiment covers both center and edge samples across six camera rigs. [Registered comparison](WINDSHIELD_RAY_VISIBILITY.md)
 
 ## What the comparison measures
 

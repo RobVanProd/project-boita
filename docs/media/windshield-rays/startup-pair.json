@@ -1,0 +1,210 @@
+{
+  "demand": {
+    "capture": {
+      "info": {
+        "resolution": [
+          1920,
+          1080
+        ],
+        "sourceBranches": 8144,
+        "heroBranches": 62,
+        "registration": 1,
+        "total": 25,
+        "backend": "webgpu",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "revision": "39fbd9aee901652a43ce2e4b152056026ddb6207",
+        "sourceDirty": true,
+        "bundle": "03a5f5787ebb1e8c9164aaf6298a6c0e1299137dbff46c318155782e79c2570a"
+      },
+      "method": "rays",
+      "registrationHash": "5efb58c4a4e2b65fc6c37e3a0f80267a71a5118253fb1a38072367f0901ef5bd"
+    },
+    "measurement": {
+      "preparation": [],
+      "firstDraw": [
+        {
+          "ms": 24516.60000000149,
+          "start": 5402.69999999553,
+          "detail": {
+            "launchMeshes": 9
+          }
+        }
+      ],
+      "initialStats": {
+        "placements": 0,
+        "geometryBytes": 0,
+        "frameBytes": 0,
+        "reservedGeometryBytes": 0,
+        "pinnedGeometryBytes": 0
+      },
+      "exposure": {
+        "frames": [
+          {
+            "reflectionCpu": 562,
+            "totalCpu": 579,
+            "drained": 1701.2000000029802
+          },
+          {
+            "reflectionCpu": 3.399999998509884,
+            "totalCpu": 18.200000002980232,
+            "drained": 29.30000000447035
+          },
+          {
+            "reflectionCpu": 3.2000000029802322,
+            "totalCpu": 15.800000004470348,
+            "drained": 26.200000002980232
+          },
+          {
+            "reflectionCpu": 3,
+            "totalCpu": 15.399999998509884,
+            "drained": 25.69999999552965
+          },
+          {
+            "reflectionCpu": 2.7999999970197678,
+            "totalCpu": 15.700000002980232,
+            "drained": 25
+          },
+          {
+            "reflectionCpu": 3,
+            "totalCpu": 15,
+            "drained": 24.700000002980232
+          },
+          {
+            "reflectionCpu": 3,
+            "totalCpu": 15.5,
+            "drained": 25.700000002980232
+          },
+          {
+            "reflectionCpu": 3,
+            "totalCpu": 16.100000001490116,
+            "drained": 27.100000001490116
+          }
+        ],
+        "stats": {
+          "placements": 60,
+          "geometryBytes": 37190816,
+          "frameBytes": 10496,
+          "reservedGeometryBytes": 67108864,
+          "pinnedGeometryBytes": 0
+        }
+      },
+      "focus": true,
+      "visibility": "visible"
+    }
+  },
+  "prepared": {
+    "capture": {
+      "info": {
+        "resolution": [
+          1920,
+          1080
+        ],
+        "sourceBranches": 8144,
+        "heroBranches": 62,
+        "registration": 1,
+        "total": 25,
+        "backend": "webgpu",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "revision": "39fbd9aee901652a43ce2e4b152056026ddb6207",
+        "sourceDirty": true,
+        "bundle": "03a5f5787ebb1e8c9164aaf6298a6c0e1299137dbff46c318155782e79c2570a"
+      },
+      "method": "rays",
+      "registrationHash": "5efb58c4a4e2b65fc6c37e3a0f80267a71a5118253fb1a38072367f0901ef5bd"
+    },
+    "measurement": {
+      "preparation": [
+        {
+          "ms": 5484.89999999851,
+          "start": 5309.5,
+          "detail": {
+            "placements": 7378,
+            "geometryBytes": 81654240,
+            "frameBytes": 1298464,
+            "reservedGeometryBytes": 134217728,
+            "pinnedGeometryBytes": 60365664
+          }
+        }
+      ],
+      "firstDraw": [
+        {
+          "ms": 22224.5,
+          "start": 10794.39999999851,
+          "detail": {
+            "launchMeshes": 9
+          }
+        }
+      ],
+      "initialStats": {
+        "placements": 7378,
+        "geometryBytes": 81654240,
+        "frameBytes": 1298464,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      },
+      "exposure": {
+        "frames": [
+          {
+            "reflectionCpu": 9.099999994039536,
+            "totalCpu": 27,
+            "drained": 41.19999999552965
+          },
+          {
+            "reflectionCpu": 3.600000001490116,
+            "totalCpu": 17.399999998509884,
+            "drained": 27.5
+          },
+          {
+            "reflectionCpu": 3.5,
+            "totalCpu": 15.599999994039536,
+            "drained": 27.099999994039536
+          },
+          {
+            "reflectionCpu": 3.2999999970197678,
+            "totalCpu": 16,
+            "drained": 25.899999998509884
+          },
+          {
+            "reflectionCpu": 3.399999998509884,
+            "totalCpu": 15.600000001490116,
+            "drained": 25.600000001490116
+          },
+          {
+            "reflectionCpu": 3.5,
+            "totalCpu": 15.5,
+            "drained": 24.700000002980232
+          },
+          {
+            "reflectionCpu": 3.399999998509884,
+            "totalCpu": 16.099999994039536,
+            "drained": 26.5
+          },
+          {
+            "reflectionCpu": 3.5,
+            "totalCpu": 15.700000002980232,
+            "drained": 26.900000005960464
+          }
+        ],
+        "stats": {
+          "placements": 60,
+          "geometryBytes": 82003360,
+          "frameBytes": 10496,
+          "reservedGeometryBytes": 134217728,
+          "pinnedGeometryBytes": 60365664
+        }
+      },
+      "focus": true,
+      "visibility": "visible"
+    }
+  }
+}

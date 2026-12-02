@@ -76,6 +76,7 @@ Apart from the licensed models and photographic materials above, `src/world`, `s
 | Dependency | Pinned version | License/source |
 | --- | --- | --- |
 | Three.js |0.181.2|MIT; https://github.com/mrdoob/three.js/blob/r181/LICENSE |
+| three-mesh-bvh |0.9.2|MIT, triangle hierarchy construction. [Distributed license](../public/licenses/three-mesh-bvh.txt) |
 | Vite |7.2.2|MIT; package license |
 | TypeScript |5.9.3|Apache-2.0; package license |
 | Playwright |1.56.1|Apache-2.0; user-local validation only |

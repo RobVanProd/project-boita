@@ -1,0 +1,482 @@
+{
+  "capture": {
+    "info": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sourceBranches": 7726,
+      "heroBranches": 62,
+      "registration": 1,
+      "total": 25,
+      "backend": "webgpu",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "revision": "8456c33a2de78f2b12cea1e7adac8dfb969a74a0",
+      "bundle": "8648deaebbef9856d188bac6d13210a6486a8169c47a78cf0042eb806cd75ca6"
+    },
+    "method": "rays",
+    "registrationHash": "5efb58c4a4e2b65fc6c37e3a0f80267a71a5118253fb1a38072367f0901ef5bd"
+  },
+  "groups": {
+    "all": {
+      "center": {
+        "counts": [
+          3572,
+          0,
+          0,
+          4073
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          2129,
+          0,
+          0,
+          3643
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "central": {
+      "center": {
+        "counts": [
+          497,
+          0,
+          0,
+          683
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          374,
+          0,
+          0,
+          566
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "left": {
+      "center": {
+        "counts": [
+          414,
+          0,
+          0,
+          739
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          286,
+          0,
+          0,
+          602
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "right": {
+      "center": {
+        "counts": [
+          543,
+          0,
+          0,
+          583
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          290,
+          0,
+          0,
+          543
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "incidence-8": {
+      "center": {
+        "counts": [
+          360,
+          0,
+          0,
+          342
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          91,
+          0,
+          0,
+          399
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "incidence-45": {
+      "center": {
+        "counts": [
+          278,
+          0,
+          0,
+          436
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          167,
+          0,
+          0,
+          365
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "incidence-70": {
+      "center": {
+        "counts": [
+          209,
+          0,
+          0,
+          485
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          123,
+          0,
+          0,
+          317
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "sweep": {
+      "center": {
+        "counts": [
+          1271,
+          0,
+          0,
+          805
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          798,
+          0,
+          0,
+          851
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    }
+  },
+  "timing": {
+    "cpu": [
+      1.6999999955296516,
+      1.8000000044703484,
+      1.7000000029802322,
+      1.8999999985098839,
+      1.7000000029802322,
+      1.7999999970197678,
+      1.7000000029802322,
+      1.8999999985098839,
+      1.6999999955296516,
+      1.8999999985098839,
+      1.8000000044703484,
+      1.7999999970197678,
+      1.8999999985098839,
+      1.8000000044703484,
+      1.7000000029802322,
+      1.8999999985098839,
+      1.8999999985098839,
+      1.7999999970197678,
+      2,
+      1.8999999985098839,
+      2.100000001490116,
+      1.8999999985098839,
+      1.7000000029802322,
+      1.7000000029802322,
+      1.7999999970197678,
+      1.7000000029802322,
+      1.7999999970197678,
+      1.8999999985098839,
+      2,
+      1.7999999970197678,
+      1.7999999970197678,
+      1.7000000029802322
+    ],
+    "gpu": {
+      "frames": [
+        {
+          "raf": 96486.4,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.784128002822399
+        },
+        {
+          "raf": 96503.2,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.849663995206356
+        },
+        {
+          "raf": 96519.7,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.849663995206356
+        },
+        {
+          "raf": 96536.5,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 4.980736002326012
+        },
+        {
+          "raf": 96553.1,
+          "passMs": 4.980735999999999,
+          "passCount": 2,
+          "gpuSpanMs": 5.046271994709969
+        },
+        {
+          "raf": 96570,
+          "passMs": 4.718592,
+          "passCount": 2,
+          "gpuSpanMs": 4.784128002822399
+        },
+        {
+          "raf": 96586.4,
+          "passMs": 4.718592,
+          "passCount": 2,
+          "gpuSpanMs": 4.784128002822399
+        },
+        {
+          "raf": 96603.2,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.7841279953718185
+        },
+        {
+          "raf": 96619.9,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 4.915200002491474
+        },
+        {
+          "raf": 96636.5,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.7841279953718185
+        },
+        {
+          "raf": 96653.1,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 96670.1,
+          "passMs": 5.046271999999999,
+          "passCount": 2,
+          "gpuSpanMs": 5.046272002160549
+        },
+        {
+          "raf": 96686.5,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 96703.1,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 96719.7,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.784128002822399
+        },
+        {
+          "raf": 96736.4,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.849663995206356
+        },
+        {
+          "raf": 96753.2,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.784128002822399
+        },
+        {
+          "raf": 96769.8,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849663995206356
+        },
+        {
+          "raf": 96786.4,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849663995206356
+        },
+        {
+          "raf": 96803.2,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 4.915200002491474
+        },
+        {
+          "raf": 96819.8,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.7841279953718185
+        },
+        {
+          "raf": 96836.5,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 4.980735994875431
+        },
+        {
+          "raf": 96853.1,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 96870,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 96886.4,
+          "passMs": 4.980735999999999,
+          "passCount": 2,
+          "gpuSpanMs": 4.980736002326012
+        },
+        {
+          "raf": 96903.1,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 96919.8,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.849663995206356
+        },
+        {
+          "raf": 96936.5,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 4.9151999950408936
+        },
+        {
+          "raf": 96953.1,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849663995206356
+        },
+        {
+          "raf": 96969.7,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.849663995206356
+        },
+        {
+          "raf": 96986.5,
+          "passMs": 4.718592,
+          "passCount": 2,
+          "gpuSpanMs": 4.784128002822399
+        },
+        {
+          "raf": 97003.2,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        }
+      ],
+      "stages": {
+        "render:": {
+          "count": 64,
+          "ms": 154.66496000000006
+        }
+      }
+    },
+    "stats": {
+      "placements": 60,
+      "geometryBytes": 58850992,
+      "frameBytes": 10496
+    }
+  },
+  "medianCaptureCpuMs": 1.7999999970197678,
+  "medianActiveGpuMs": 4.784128,
+  "allRegisteredRigsPass": true,
+  "offscreenWitness": true
+}

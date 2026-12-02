@@ -1,0 +1,2675 @@
+{
+  "capture": {
+    "info": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sourceBranches": 8144,
+      "heroBranches": 62,
+      "registration": 1,
+      "total": 25,
+      "backend": "webgpu",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "revision": "39fbd9aee901652a43ce2e4b152056026ddb6207",
+      "sourceDirty": true,
+      "bundle": "03a5f5787ebb1e8c9164aaf6298a6c0e1299137dbff46c318155782e79c2570a"
+    },
+    "method": "rays",
+    "registrationHash": "5efb58c4a4e2b65fc6c37e3a0f80267a71a5118253fb1a38072367f0901ef5bd"
+  },
+  "countsOrder": [
+    "truePositive",
+    "falseNegative",
+    "falsePositive",
+    "trueNegative"
+  ],
+  "groups": {
+    "all": {
+      "center": {
+        "counts": [
+          3572,
+          0,
+          0,
+          4073
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          2129,
+          0,
+          0,
+          3643
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "central": {
+      "center": {
+        "counts": [
+          497,
+          0,
+          0,
+          683
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          374,
+          0,
+          0,
+          566
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "left": {
+      "center": {
+        "counts": [
+          414,
+          0,
+          0,
+          739
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          286,
+          0,
+          0,
+          602
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "right": {
+      "center": {
+        "counts": [
+          543,
+          0,
+          0,
+          583
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          290,
+          0,
+          0,
+          543
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "incidence-8": {
+      "center": {
+        "counts": [
+          360,
+          0,
+          0,
+          342
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          91,
+          0,
+          0,
+          399
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "incidence-45": {
+      "center": {
+        "counts": [
+          278,
+          0,
+          0,
+          436
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          167,
+          0,
+          0,
+          365
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "incidence-70": {
+      "center": {
+        "counts": [
+          209,
+          0,
+          0,
+          485
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          123,
+          0,
+          0,
+          317
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    },
+    "sweep": {
+      "center": {
+        "counts": [
+          1271,
+          0,
+          0,
+          805
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      },
+      "edge": {
+        "counts": [
+          798,
+          0,
+          0,
+          851
+        ],
+        "recall": 1.0,
+        "falsePositiveRate": 0.0,
+        "falseDiscoveryRate": 0.0,
+        "iou": 1.0
+      }
+    }
+  },
+  "allRegisteredRigsPass": true,
+  "offscreenWitness": true,
+  "poses": [
+    {
+      "pose": 0,
+      "rig": {
+        "rig": "central",
+        "donor": "city-04",
+        "cameraTravel": 0,
+        "donorOffset": -2.25,
+        "blocker": false,
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45
+      },
+      "offscreen": false,
+      "eye": [
+        -34.153043361495705,
+        6.14121418493115,
+        7.818419512534174
+      ],
+      "donor": [
+        -34.30284310199664,
+        4.1265,
+        1.44789061216211
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            138,
+            0,
+            0,
+            157
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            106,
+            0,
+            0,
+            129
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          1149.860655737705,
+          592.9262295081967
+        ],
+        "bounds": [
+          855,
+          402,
+          1412,
+          804
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          1149.860655737705,
+          592.9262295081967
+        ],
+        "bounds": [
+          855,
+          402,
+          1412,
+          804
+        ]
+      },
+      "eligible": 530,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 27,
+      "stats": {
+        "placements": 61,
+        "geometryBytes": 82003360,
+        "frameBytes": 10672,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 1,
+      "rig": {
+        "rig": "central",
+        "donor": "city-04",
+        "cameraTravel": 0,
+        "donorOffset": 0,
+        "blocker": false,
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45
+      },
+      "offscreen": false,
+      "eye": [
+        -34.153043361495705,
+        6.14121418493115,
+        7.818419512534174
+      ],
+      "donor": [
+        -36.54640246511047,
+        4.1265,
+        1.6180122868078959
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            227,
+            0,
+            0,
+            68
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            149,
+            0,
+            0,
+            86
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          982.6489361702128,
+          571.6622340425532
+        ],
+        "bounds": [
+          475,
+          402,
+          1412,
+          759
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          982.6489361702128,
+          571.6622340425532
+        ],
+        "bounds": [
+          475,
+          402,
+          1412,
+          759
+        ]
+      },
+      "eligible": 530,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 60,
+        "geometryBytes": 82003360,
+        "frameBytes": 10496,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 2,
+      "rig": {
+        "rig": "central",
+        "donor": "city-04",
+        "cameraTravel": 0,
+        "donorOffset": 2.25,
+        "blocker": false,
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45
+      },
+      "offscreen": false,
+      "eye": [
+        -34.153043361495705,
+        6.14121418493115,
+        7.818419512534174
+      ],
+      "donor": [
+        -38.78996182822429,
+        4.1265,
+        1.7881339614536818
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            132,
+            0,
+            0,
+            163
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            83,
+            0,
+            0,
+            152
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          778.3720930232558,
+          535.9348837209302
+        ],
+        "bounds": [
+          450,
+          380,
+          1083,
+          648
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          778.3720930232558,
+          535.9348837209302
+        ],
+        "bounds": [
+          450,
+          380,
+          1083,
+          648
+        ]
+      },
+      "eligible": 530,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 60,
+        "geometryBytes": 82003360,
+        "frameBytes": 10496,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 3,
+      "rig": {
+        "rig": "central",
+        "donor": "city-04",
+        "cameraTravel": 0,
+        "donorOffset": 0,
+        "blocker": true,
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45
+      },
+      "offscreen": false,
+      "eye": [
+        -34.153043361495705,
+        6.14121418493115,
+        7.818419512534174
+      ],
+      "donor": [
+        -36.54640246511047,
+        4.1265,
+        1.6180122868078959
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            0,
+            0,
+            0,
+            295
+          ],
+          "recall": null,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": null,
+          "iou": null
+        },
+        "edge": {
+          "counts": [
+            36,
+            0,
+            0,
+            199
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          1054.9444444444443,
+          618.6388888888889
+        ],
+        "bounds": [
+          475,
+          514,
+          1412,
+          759
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          1054.9444444444443,
+          618.6388888888889
+        ],
+        "bounds": [
+          475,
+          514,
+          1412,
+          759
+        ]
+      },
+      "eligible": 530,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 61,
+        "geometryBytes": 82004480,
+        "frameBytes": 10672,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 4,
+      "rig": {
+        "rig": "left",
+        "donor": "city-02",
+        "cameraTravel": -0.5,
+        "donorOffset": -1.75,
+        "blocker": false,
+        "id": "left",
+        "side": -0.4,
+        "rise": 0.39,
+        "distance": 3.6,
+        "fov": 35,
+        "lift": 1.65
+      },
+      "offscreen": true,
+      "eye": [
+        -35.849620775928855,
+        6.153402519759392,
+        7.645117773210644
+      ],
+      "donor": [
+        -32.40030482302353,
+        4.326499999999999,
+        1.5018302343625973
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            80,
+            0,
+            0,
+            216
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            80,
+            0,
+            0,
+            162
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          1180.9625,
+          508.04375
+        ],
+        "bounds": [
+          930,
+          360,
+          1453,
+          642
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          1180.9625,
+          508.04375
+        ],
+        "bounds": [
+          930,
+          360,
+          1453,
+          642
+        ]
+      },
+      "eligible": 538,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 20,
+      "stats": {
+        "placements": 67,
+        "geometryBytes": 82004480,
+        "frameBytes": 11728,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 5,
+      "rig": {
+        "rig": "left",
+        "donor": "city-02",
+        "cameraTravel": 0,
+        "donorOffset": 0,
+        "blocker": false,
+        "id": "left",
+        "side": -0.4,
+        "rise": 0.39,
+        "distance": 3.6,
+        "fov": 35,
+        "lift": 1.65
+      },
+      "offscreen": false,
+      "eye": [
+        -36.34818952328748,
+        6.153402519759392,
+        7.682922589798596
+      ],
+      "donor": [
+        -34.14529543877873,
+        4.326499999999999,
+        1.6341470924204309
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            195,
+            0,
+            0,
+            90
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            106,
+            0,
+            0,
+            111
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          942.5215946843854,
+          564.8704318936877
+        ],
+        "bounds": [
+          537,
+          365,
+          1383,
+          739
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          942.5215946843854,
+          564.8704318936877
+        ],
+        "bounds": [
+          537,
+          365,
+          1383,
+          739
+        ]
+      },
+      "eligible": 502,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 8,
+      "stats": {
+        "placements": 67,
+        "geometryBytes": 82004480,
+        "frameBytes": 11728,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 6,
+      "rig": {
+        "rig": "left",
+        "donor": "city-02",
+        "cameraTravel": 0.5,
+        "donorOffset": 1.75,
+        "blocker": false,
+        "id": "left",
+        "side": -0.4,
+        "rise": 0.39,
+        "distance": 3.6,
+        "fov": 35,
+        "lift": 1.65
+      },
+      "offscreen": false,
+      "eye": [
+        -36.846758270646106,
+        6.153402519759392,
+        7.7207274063865485
+      ],
+      "donor": [
+        -35.89028605453393,
+        4.326499999999999,
+        1.7664639504782644
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            139,
+            0,
+            0,
+            148
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            83,
+            0,
+            0,
+            129
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          785.3243243243244,
+          634.1936936936937
+        ],
+        "bounds": [
+          550,
+          421,
+          1031,
+          806
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          785.3243243243244,
+          634.1936936936937
+        ],
+        "bounds": [
+          550,
+          421,
+          1031,
+          806
+        ]
+      },
+      "eligible": 499,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 2,
+      "stats": {
+        "placements": 66,
+        "geometryBytes": 82004480,
+        "frameBytes": 11552,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 7,
+      "rig": {
+        "rig": "left",
+        "donor": "city-02",
+        "cameraTravel": 0,
+        "donorOffset": 0,
+        "blocker": true,
+        "id": "left",
+        "side": -0.4,
+        "rise": 0.39,
+        "distance": 3.6,
+        "fov": 35,
+        "lift": 1.65
+      },
+      "offscreen": false,
+      "eye": [
+        -36.34818952328748,
+        6.153402519759392,
+        7.682922589798596
+      ],
+      "donor": [
+        -34.14529543877873,
+        4.326499999999999,
+        1.6341470924204309
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            0,
+            0,
+            0,
+            285
+          ],
+          "recall": null,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": null,
+          "iou": null
+        },
+        "edge": {
+          "counts": [
+            17,
+            0,
+            0,
+            200
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          816.1764705882352,
+          626.5882352941177
+        ],
+        "bounds": [
+          537,
+          515,
+          1383,
+          739
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          816.1764705882352,
+          626.5882352941177
+        ],
+        "bounds": [
+          537,
+          515,
+          1383,
+          739
+        ]
+      },
+      "eligible": 502,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 9,
+      "stats": {
+        "placements": 68,
+        "geometryBytes": 82005600,
+        "frameBytes": 11904,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 8,
+      "rig": {
+        "rig": "right",
+        "donor": "city-04",
+        "cameraTravel": -0.65,
+        "donorOffset": -1.75,
+        "blocker": false,
+        "id": "right",
+        "side": 0.65,
+        "rise": 0.24,
+        "distance": 4,
+        "fov": 34,
+        "lift": 1.2
+      },
+      "offscreen": false,
+      "eye": [
+        -32.292081961717905,
+        5.813496976709219,
+        7.686304055321054
+      ],
+      "donor": [
+        -35.90867526337059,
+        3.8765,
+        1.972594130617356
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            177,
+            0,
+            0,
+            113
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            91,
+            0,
+            0,
+            137
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          1093.80223880597,
+          603.6529850746268
+        ],
+        "bounds": [
+          840,
+          492,
+          1341,
+          716
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          1093.80223880597,
+          603.6529850746268
+        ],
+        "bounds": [
+          840,
+          492,
+          1341,
+          716
+        ]
+      },
+      "eligible": 518,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 25,
+      "stats": {
+        "placements": 60,
+        "geometryBytes": 82005600,
+        "frameBytes": 10496,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 9,
+      "rig": {
+        "rig": "right",
+        "donor": "city-04",
+        "cameraTravel": 0,
+        "donorOffset": 0,
+        "blocker": false,
+        "id": "right",
+        "side": 0.65,
+        "rise": 0.24,
+        "distance": 4,
+        "fov": 34,
+        "lift": 1.2
+      },
+      "offscreen": false,
+      "eye": [
+        -32.94022133328412,
+        5.813496976709219,
+        7.735450316885393
+      ],
+      "donor": [
+        -37.65366587912579,
+        3.8765,
+        2.1049109886751896
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            240,
+            0,
+            0,
+            41
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            116,
+            0,
+            0,
+            87
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          991.2752808988764,
+          586.1741573033707
+        ],
+        "bounds": [
+          534,
+          421,
+          1381,
+          737
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          991.2752808988764,
+          586.1741573033707
+        ],
+        "bounds": [
+          534,
+          421,
+          1381,
+          737
+        ]
+      },
+      "eligible": 484,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 15,
+      "stats": {
+        "placements": 60,
+        "geometryBytes": 82005600,
+        "frameBytes": 10496,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 10,
+      "rig": {
+        "rig": "right",
+        "donor": "city-04",
+        "cameraTravel": 0.65,
+        "donorOffset": 1.75,
+        "blocker": false,
+        "id": "right",
+        "side": 0.65,
+        "rise": 0.24,
+        "distance": 4,
+        "fov": 34,
+        "lift": 1.2
+      },
+      "offscreen": false,
+      "eye": [
+        -33.58836070485034,
+        5.813496976709219,
+        7.784596578449731
+      ],
+      "donor": [
+        -39.39865649488099,
+        3.8765,
+        2.237227846733023
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            126,
+            0,
+            0,
+            148
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            59,
+            0,
+            0,
+            140
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          785.0972972972972,
+          536.7135135135135
+        ],
+        "bounds": [
+          446,
+          402,
+          1075,
+          641
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          785.0972972972972,
+          536.7135135135135
+        ],
+        "bounds": [
+          446,
+          402,
+          1075,
+          641
+        ]
+      },
+      "eligible": 473,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 15,
+      "stats": {
+        "placements": 60,
+        "geometryBytes": 82005600,
+        "frameBytes": 10496,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 11,
+      "rig": {
+        "rig": "right",
+        "donor": "city-04",
+        "cameraTravel": 0,
+        "donorOffset": 0,
+        "blocker": true,
+        "id": "right",
+        "side": 0.65,
+        "rise": 0.24,
+        "distance": 4,
+        "fov": 34,
+        "lift": 1.2
+      },
+      "offscreen": false,
+      "eye": [
+        -32.94022133328412,
+        5.813496976709219,
+        7.735450316885393
+      ],
+      "donor": [
+        -37.65366587912579,
+        3.8765,
+        2.1049109886751896
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            0,
+            0,
+            0,
+            281
+          ],
+          "recall": null,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": null,
+          "iou": null
+        },
+        "edge": {
+          "counts": [
+            24,
+            0,
+            0,
+            179
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          1135.125,
+          623.9166666666666
+        ],
+        "bounds": [
+          534,
+          487,
+          1381,
+          704
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          1135.125,
+          623.9166666666666
+        ],
+        "bounds": [
+          534,
+          487,
+          1381,
+          704
+        ]
+      },
+      "eligible": 484,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 21,
+      "stats": {
+        "placements": 61,
+        "geometryBytes": 82006720,
+        "frameBytes": 10672,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 12,
+      "rig": {
+        "rig": "incidence-8",
+        "donor": "city-02",
+        "distance": 3.4,
+        "fov": 44,
+        "angle": 8,
+        "donorOffset": -1.1,
+        "cameraTravel": 0,
+        "blocker": false
+      },
+      "offscreen": false,
+      "eye": [
+        -35.798820255544214,
+        7.0490644695405,
+        4.55975724678895
+      ],
+      "donor": [
+        -33.8260079445044,
+        6.823838982299387,
+        4.9042381571731575
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            180,
+            0,
+            0,
+            171
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            24,
+            0,
+            0,
+            221
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          951.4607843137255,
+          424.8480392156863
+        ],
+        "bounds": [
+          664,
+          208,
+          1205,
+          634
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          951.4607843137255,
+          424.8480392156863
+        ],
+        "bounds": [
+          664,
+          208,
+          1205,
+          634
+        ]
+      },
+      "eligible": 596,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 12,
+      "stats": {
+        "placements": 69,
+        "geometryBytes": 82082688,
+        "frameBytes": 12080,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 13,
+      "rig": {
+        "rig": "incidence-8",
+        "donor": "city-02",
+        "distance": 3.4,
+        "fov": 44,
+        "angle": 8,
+        "donorOffset": 1.1,
+        "cameraTravel": 0,
+        "blocker": false
+      },
+      "offscreen": false,
+      "eye": [
+        -35.798820255544214,
+        7.0490644695405,
+        4.55975724678895
+      ],
+      "donor": [
+        -35.73644158101848,
+        6.823838982299387,
+        3.813255425652812
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            180,
+            0,
+            0,
+            171
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            67,
+            0,
+            0,
+            178
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          976.7044534412955,
+          657.578947368421
+        ],
+        "bounds": [
+          643,
+          437,
+          1266,
+          897
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          976.7044534412955,
+          657.578947368421
+        ],
+        "bounds": [
+          643,
+          437,
+          1266,
+          897
+        ]
+      },
+      "eligible": 596,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 68,
+        "geometryBytes": 82082688,
+        "frameBytes": 11904,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 14,
+      "rig": {
+        "rig": "incidence-45",
+        "donor": "city-02",
+        "distance": 3.4,
+        "fov": 44,
+        "angle": 45,
+        "donorOffset": -1.1,
+        "cameraTravel": 0,
+        "blocker": false
+      },
+      "offscreen": true,
+      "eye": [
+        -37.70913746593255,
+        6.107341386971987,
+        4.905289877893989
+      ],
+      "donor": [
+        -32.19355501141006,
+        5.715929473395253,
+        5.478700485157171
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            150,
+            0,
+            0,
+            207
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            45,
+            0,
+            0,
+            221
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          1124.1538461538462,
+          509.7897435897436
+        ],
+        "bounds": [
+          945,
+          300,
+          1323,
+          689
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          1124.1538461538462,
+          509.7897435897436
+        ],
+        "bounds": [
+          945,
+          300,
+          1323,
+          689
+        ]
+      },
+      "eligible": 623,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 9,
+      "stats": {
+        "placements": 69,
+        "geometryBytes": 82082688,
+        "frameBytes": 12080,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 15,
+      "rig": {
+        "rig": "incidence-45",
+        "donor": "city-02",
+        "distance": 3.4,
+        "fov": 44,
+        "angle": 45,
+        "donorOffset": 1.1,
+        "cameraTravel": 0,
+        "blocker": false
+      },
+      "offscreen": true,
+      "eye": [
+        -37.70913746593255,
+        6.107341386971987,
+        4.905289877893989
+      ],
+      "donor": [
+        -32.80283106549059,
+        5.715929473395253,
+        3.364750937527413
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            128,
+            0,
+            0,
+            229
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            122,
+            0,
+            0,
+            144
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          823.008,
+          637.012
+        ],
+        "bounds": [
+          647,
+          422,
+          1005,
+          859
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          823.008,
+          637.012
+        ],
+        "bounds": [
+          647,
+          422,
+          1005,
+          859
+        ]
+      },
+      "eligible": 623,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 69,
+        "geometryBytes": 82082688,
+        "frameBytes": 12080,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 16,
+      "rig": {
+        "rig": "incidence-70",
+        "donor": "city-02",
+        "distance": 3.4,
+        "fov": 44,
+        "angle": 70,
+        "donorOffset": -1.1,
+        "cameraTravel": 0,
+        "blocker": false
+      },
+      "offscreen": false,
+      "eye": [
+        -38.47815836067663,
+        4.89315523539887,
+        5.222343211716121
+      ],
+      "donor": [
+        -31.381888555155427,
+        4.287475177426881,
+        5.7414958495474835
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            105,
+            0,
+            0,
+            242
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            35,
+            0,
+            0,
+            185
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          1124.5071428571428,
+          509.97857142857146
+        ],
+        "bounds": [
+          956,
+          410,
+          1317,
+          594
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          1124.5071428571428,
+          509.97857142857146
+        ],
+        "bounds": [
+          956,
+          410,
+          1317,
+          594
+        ]
+      },
+      "eligible": 567,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 3,
+      "stats": {
+        "placements": 67,
+        "geometryBytes": 82082688,
+        "frameBytes": 11728,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 17,
+      "rig": {
+        "rig": "incidence-70",
+        "donor": "city-02",
+        "distance": 3.4,
+        "fov": 44,
+        "angle": 70,
+        "donorOffset": 1.1,
+        "cameraTravel": 0,
+        "blocker": false
+      },
+      "offscreen": false,
+      "eye": [
+        -38.47815836067663,
+        4.89315523539887,
+        5.222343211716121
+      ],
+      "donor": [
+        -31.71323746807778,
+        4.287475177426881,
+        3.566591737200188
+      ],
+      "measurement": "settled fixed camera, black-repeat background control",
+      "groups": {
+        "center": {
+          "counts": [
+            104,
+            0,
+            0,
+            243
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            88,
+            0,
+            0,
+            132
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          801.3333333333334,
+          611.5
+        ],
+        "bounds": [
+          635,
+          481,
+          976,
+          720
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          801.3333333333334,
+          611.5
+        ],
+        "bounds": [
+          635,
+          481,
+          976,
+          720
+        ]
+      },
+      "eligible": 567,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 67,
+        "geometryBytes": 82082688,
+        "frameBytes": 11728,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 18,
+      "rig": {
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45,
+        "rig": "sweep",
+        "donor": "city-04",
+        "cameraTravel": -0.3,
+        "donorOffset": -2.25,
+        "blocker": false
+      },
+      "offscreen": false,
+      "eye": [
+        -33.85390211308053,
+        6.14121418493115,
+        7.795736622581402
+      ],
+      "donor": [
+        -34.30284310199664,
+        4.1265,
+        1.44789061216211
+      ],
+      "measurement": "first render, independently replayed black and white trajectories",
+      "groups": {
+        "center": {
+          "counts": [
+            121,
+            0,
+            0,
+            168
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            90,
+            0,
+            0,
+            121
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          1164.5308056872038,
+          605.4407582938388
+        ],
+        "bounds": [
+          899,
+          426,
+          1402,
+          800
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          1164.5308056872038,
+          605.4407582938388
+        ],
+        "bounds": [
+          899,
+          426,
+          1402,
+          800
+        ]
+      },
+      "eligible": 500,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 60,
+        "geometryBytes": 82082688,
+        "frameBytes": 10496,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 19,
+      "rig": {
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45,
+        "rig": "sweep",
+        "donor": "city-04",
+        "cameraTravel": -0.2,
+        "donorOffset": -1.5,
+        "blocker": false
+      },
+      "offscreen": false,
+      "eye": [
+        -33.953615862552255,
+        6.14121418493115,
+        7.803297585898993
+      ],
+      "donor": [
+        -35.050696223034585,
+        4.1265,
+        1.5045978370440387
+      ],
+      "measurement": "first render, independently replayed black and white trajectories",
+      "groups": {
+        "center": {
+          "counts": [
+            173,
+            0,
+            0,
+            116
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            110,
+            0,
+            0,
+            108
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          1098.0565371024734,
+          592.2332155477031
+        ],
+        "bounds": [
+          749,
+          381,
+          1406,
+          825
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          1098.0565371024734,
+          592.2332155477031
+        ],
+        "bounds": [
+          749,
+          381,
+          1406,
+          825
+        ]
+      },
+      "eligible": 507,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 60,
+        "geometryBytes": 82082688,
+        "frameBytes": 10496,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 20,
+      "rig": {
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45,
+        "rig": "sweep",
+        "donor": "city-04",
+        "cameraTravel": -0.1,
+        "donorOffset": -0.75,
+        "blocker": false
+      },
+      "offscreen": false,
+      "eye": [
+        -34.05332961202398,
+        6.14121418493115,
+        7.810858549216583
+      ],
+      "donor": [
+        -35.798549344072526,
+        4.1265,
+        1.5613050619259672
+      ],
+      "measurement": "first render, independently replayed black and white trajectories",
+      "groups": {
+        "center": {
+          "counts": [
+            220,
+            0,
+            0,
+            72
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            135,
+            0,
+            0,
+            89
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          1031.7633802816902,
+          574.7042253521126
+        ],
+        "bounds": [
+          599,
+          380,
+          1410,
+          781
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          1031.7633802816902,
+          574.7042253521126
+        ],
+        "bounds": [
+          599,
+          380,
+          1410,
+          781
+        ]
+      },
+      "eligible": 516,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 60,
+        "geometryBytes": 82082688,
+        "frameBytes": 10496,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 21,
+      "rig": {
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45,
+        "rig": "sweep",
+        "donor": "city-04",
+        "cameraTravel": 0,
+        "donorOffset": 0,
+        "blocker": false
+      },
+      "offscreen": false,
+      "eye": [
+        -34.153043361495705,
+        6.14121418493115,
+        7.818419512534174
+      ],
+      "donor": [
+        -36.54640246511047,
+        4.1265,
+        1.6180122868078959
+      ],
+      "measurement": "first render, independently replayed black and white trajectories",
+      "groups": {
+        "center": {
+          "counts": [
+            227,
+            0,
+            0,
+            68
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            149,
+            0,
+            0,
+            86
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          982.6489361702128,
+          571.6622340425532
+        ],
+        "bounds": [
+          475,
+          402,
+          1412,
+          759
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          982.6489361702128,
+          571.6622340425532
+        ],
+        "bounds": [
+          475,
+          402,
+          1412,
+          759
+        ]
+      },
+      "eligible": 530,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 60,
+        "geometryBytes": 82082688,
+        "frameBytes": 10496,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 22,
+      "rig": {
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45,
+        "rig": "sweep",
+        "donor": "city-04",
+        "cameraTravel": 0.1,
+        "donorOffset": 0.75,
+        "blocker": false
+      },
+      "offscreen": false,
+      "eye": [
+        -34.25275711096743,
+        6.14121418493115,
+        7.825980475851765
+      ],
+      "donor": [
+        -37.29425558614841,
+        4.1265,
+        1.6747195116898246
+      ],
+      "measurement": "first render, independently replayed black and white trajectories",
+      "groups": {
+        "center": {
+          "counts": [
+            226,
+            0,
+            0,
+            71
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            128,
+            0,
+            0,
+            114
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          932.2853107344632,
+          560.8502824858757
+        ],
+        "bounds": [
+          479,
+          380,
+          1364,
+          736
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          932.2853107344632,
+          560.8502824858757
+        ],
+        "bounds": [
+          479,
+          380,
+          1364,
+          736
+        ]
+      },
+      "eligible": 539,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 60,
+        "geometryBytes": 82082688,
+        "frameBytes": 10496,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 23,
+      "rig": {
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45,
+        "rig": "sweep",
+        "donor": "city-04",
+        "cameraTravel": 0.2,
+        "donorOffset": 1.5,
+        "blocker": false
+      },
+      "offscreen": false,
+      "eye": [
+        -34.352470860439155,
+        6.14121418493115,
+        7.8335414391693545
+      ],
+      "donor": [
+        -38.04210870718635,
+        4.1265,
+        1.731426736571753
+      ],
+      "measurement": "first render, independently replayed black and white trajectories",
+      "groups": {
+        "center": {
+          "counts": [
+            187,
+            0,
+            0,
+            116
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            96,
+            0,
+            0,
+            157
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          831.9469964664311,
+          546.3780918727915
+        ],
+        "bounds": [
+          484,
+          380,
+          1164,
+          690
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          831.9469964664311,
+          546.3780918727915
+        ],
+        "bounds": [
+          484,
+          380,
+          1164,
+          690
+        ]
+      },
+      "eligible": 556,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 60,
+        "geometryBytes": 82082688,
+        "frameBytes": 10496,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    },
+    {
+      "pose": 24,
+      "rig": {
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45,
+        "rig": "sweep",
+        "donor": "city-04",
+        "cameraTravel": 0.3,
+        "donorOffset": 2.25,
+        "blocker": false
+      },
+      "offscreen": false,
+      "eye": [
+        -34.45218460991088,
+        6.14121418493115,
+        7.841102402486945
+      ],
+      "donor": [
+        -38.78996182822429,
+        4.1265,
+        1.7881339614536818
+      ],
+      "measurement": "first render, independently replayed black and white trajectories",
+      "groups": {
+        "center": {
+          "counts": [
+            117,
+            0,
+            0,
+            194
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        },
+        "edge": {
+          "counts": [
+            90,
+            0,
+            0,
+            176
+          ],
+          "recall": 1.0,
+          "falsePositiveRate": 0.0,
+          "falseDiscoveryRate": 0.0,
+          "iou": 1.0
+        }
+      },
+      "referenceShape": {
+        "center": [
+          742.328502415459,
+          539.0386473429952
+        ],
+        "bounds": [
+          466,
+          379,
+          1016,
+          688
+        ]
+      },
+      "measuredShape": {
+        "center": [
+          742.328502415459,
+          539.0386473429952
+        ],
+        "bounds": [
+          466,
+          379,
+          1016,
+          688
+        ]
+      },
+      "eligible": 577,
+      "nativeCoverageDisagreements": 0,
+      "unstableBlackControls": 0,
+      "stats": {
+        "placements": 60,
+        "geometryBytes": 82082688,
+        "frameBytes": 10496,
+        "reservedGeometryBytes": 134217728,
+        "pinnedGeometryBytes": 60365664
+      }
+    }
+  ],
+  "timing": {
+    "cpu": [
+      4,
+      4,
+      3.7000000029802322,
+      4.399999998509884,
+      3.7999999970197678,
+      4.200000002980232,
+      3.7000000029802322,
+      3.899999998509884,
+      3.899999998509884,
+      3.899999998509884,
+      5.5999999940395355,
+      3.899999998509884,
+      3.899999998509884,
+      3.7999999970197678,
+      3.8000000044703484,
+      3.899999998509884,
+      4.399999998509884,
+      3.8000000044703484,
+      3.8000000044703484,
+      4,
+      4,
+      4,
+      4.199999995529652,
+      3.7000000029802322,
+      4,
+      4.0999999940395355,
+      3.9000000059604645,
+      3.8000000044703484,
+      3.7999999970197678,
+      3.899999998509884,
+      4,
+      3.7999999970197678
+    ],
+    "gpu": {
+      "frames": [
+        {
+          "raf": 99577.6,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 5.242880001664162
+        },
+        {
+          "raf": 99594.3,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 5.242879994213581
+        },
+        {
+          "raf": 99610.9,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 5.177344001829624
+        },
+        {
+          "raf": 99627.6,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 5.636096000671387
+        },
+        {
+          "raf": 99644.2,
+          "passMs": 4.980735999999999,
+          "passCount": 2,
+          "gpuSpanMs": 5.308416001498699
+        },
+        {
+          "raf": 99660.9,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 5.242880001664162
+        },
+        {
+          "raf": 99677.6,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 5.242880001664162
+        },
+        {
+          "raf": 99694.3,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 5.177344001829624
+        },
+        {
+          "raf": 99710.9,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 5.242880001664162
+        },
+        {
+          "raf": 99727.6,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 5.308416001498699
+        },
+        {
+          "raf": 99744.2,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 5.832704000174999
+        },
+        {
+          "raf": 99760.9,
+          "passMs": 4.980735999999999,
+          "passCount": 2,
+          "gpuSpanMs": 5.373952001333237
+        },
+        {
+          "raf": 99777.6,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 5.111807994544506
+        },
+        {
+          "raf": 99794.2,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 5.046272002160549
+        },
+        {
+          "raf": 99810.9,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 5.111808001995087
+        },
+        {
+          "raf": 99827.5,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 5.177343994379044
+        },
+        {
+          "raf": 99844.2,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 5.570560000836849
+        },
+        {
+          "raf": 99860.9,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 5.177344001829624
+        },
+        {
+          "raf": 99877.6,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 5.242879994213581
+        },
+        {
+          "raf": 99894.4,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 5.308416001498699
+        },
+        {
+          "raf": 99910.9,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 5.242880001664162
+        },
+        {
+          "raf": 99927.6,
+          "passMs": 4.718592,
+          "passCount": 2,
+          "gpuSpanMs": 5.177343994379044
+        },
+        {
+          "raf": 99944.3,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 5.177344001829624
+        },
+        {
+          "raf": 99960.9,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 5.177344001829624
+        },
+        {
+          "raf": 99977.5,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 5.242879994213581
+        },
+        {
+          "raf": 99994.3,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 5.177344001829624
+        },
+        {
+          "raf": 100010.9,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 5.177344001829624
+        },
+        {
+          "raf": 100027.6,
+          "passMs": 4.980735999999999,
+          "passCount": 2,
+          "gpuSpanMs": 5.308416001498699
+        },
+        {
+          "raf": 100044.3,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 5.111808001995087
+        },
+        {
+          "raf": 100060.9,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 5.177343994379044
+        },
+        {
+          "raf": 100077.6,
+          "passMs": 4.718592,
+          "passCount": 2,
+          "gpuSpanMs": 5.111808001995087
+        },
+        {
+          "raf": 100094.3,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 5.177344001829624
+        }
+      ],
+      "stages": {
+        "render:": {
+          "count": 64,
+          "ms": 154.86156799999998
+        }
+      }
+    },
+    "stats": {
+      "placements": 60,
+      "geometryBytes": 82082688,
+      "frameBytes": 10496,
+      "reservedGeometryBytes": 134217728,
+      "pinnedGeometryBytes": 60365664
+    }
+  },
+  "medianCaptureCpuMs": 3.899999998509884,
+  "medianActiveGpuMs": 4.849664
+}

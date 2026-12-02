@@ -306,8 +306,9 @@ async function start(){
     const trafficReflections=context.backend==='webgpu'&&query.get('roadReflections')!=='off'
       ?new TrafficReflections(context.renderer,scene,settlement.group,vehicles.group,atmosphere,quality==='mobile'?.25:.5,query.get('roadReflections')==='refresh'):undefined;
     const heroPane=vehicles.group.getObjectByName('BodyWindshield');
-    const windshieldReflections=context.backend==='webgpu' && heroPane instanceof Mesh && query.get('windshieldReflections')==='near'
-      ? new WindshieldReflections(context.renderer,scene,heroPane,vehicles.group,[terrain.group,settlement.group,plants.group],atmosphere) : undefined;
+    const windshieldMode=query.get('windshieldReflections')??(quality==='mobile'?'off':'rays');
+    const windshieldReflections=context.backend==='webgpu' && heroPane instanceof Mesh && ['near','rays'].includes(windshieldMode)
+      ? new WindshieldReflections(context.renderer,scene,heroPane,vehicles.group,[terrain.group,settlement.group,plants.group],atmosphere,windshieldMode==='rays') : undefined;
     pipeline=new ImagePipeline(context.renderer,scene,camera,quality,diagnostic,atmosphere.skyProjection.value,field,query.get('screenGI')==='legacy'?'legacy':query.get('screenGI')==='off'?'off':'on',trafficReflections,windshieldReflections);
     // Compile during the first real pass. Precompiling the default framebuffer
     // caches single-output materials for the later normal/velocity attachments.
@@ -317,6 +318,9 @@ async function start(){
     if(isTransportView(requested)){pipeline.transportView=requested;selector.value=requested;}
     selector.onchange=()=>{pipeline.transportView=isTransportView(selector.value)?selector.value:null;pipeline.resetHistory();};
     wireControls();updateCamera(0);
+    if(windshieldReflections?.rays && query.get('windshieldPreparation')!=='off'){
+      await windshieldReflections.prepareForInteraction(camera,cityFleet?.detailGeometry()??[],context.waitForSubmission);
+    }
     firstDrawStart=performance.now();
     launchMeshes=renderWithLaunch(water.launch,()=>pipeline.render(),()=>pipeline.resetHistory());
     if(query.get('transportFixture')==='1' && ['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
