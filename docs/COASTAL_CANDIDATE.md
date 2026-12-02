@@ -107,3 +107,7 @@ Rebuild the fitted geometry and reproduce the measurement from the project root.
 python scripts/build-driver-grip.py bench/results/driver-input src/world/driver-grip.json public/assets/driver/hand-albedo.jpg
 node --import tsx bench/transport/driver-rim-contact.ts bench/results/driver-input/grip-digits.json bench/results/driver-input/rim-poses.json 55
 ```
+
+![Previous and current driver hands at the wheel, photographed from the same V5 cabin camera](media/coastal-candidate/driver-grip.jpg)
+
+These native V5 noon crops show the previous segmented arms and the fitted skin in the ordinary High render. The bend at the wrist and the gaps between individual fingers are visible at the same angle. Broad shadow bands across the sleeve and forearm remain under investigation. Both captures used the installed fleet, 64 settling frames and the same frozen time. Intervening scene changes also affect the image. [Native image hashes and camera settings](media/coastal-candidate/driver-grip-captures.json)

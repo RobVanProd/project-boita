@@ -1,0 +1,64 @@
+{
+  "earlier": {
+    "productionBundle": "9e5e6f7b02c55917f2ea14752ec521ba8b62f53c8cb82d03c9fe30c7f077624b",
+    "nativePng": "8113b9341522352f2a8e9731fe4581e7e292b2ed4b50e1132d1416cd1d1c5f0b",
+    "preset": "V5",
+    "weather": "noon",
+    "time": 42,
+    "settleFrames": 64,
+    "seed": 20261201,
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "internal": {
+      "width": 1920,
+      "height": 1080
+    },
+    "assets": [
+      "city-sample-traffic-drivers",
+      "driver-mannequin"
+    ]
+  },
+  "current": {
+    "productionBundle": "d6893976e1c6c8855d4548a42490f0050ab1e7610137ab49138ecbff88284c56",
+    "nativePng": "bc719861e2f88205130d78848612b0ffb6e6b998637fa394b70184c495fe71ff",
+    "preset": "V5",
+    "weather": "noon",
+    "time": 42,
+    "settleFrames": 64,
+    "seed": 20261201,
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "internal": {
+      "width": 1920,
+      "height": 1080
+    },
+    "assets": [
+      "city-sample-traffic-drivers",
+      "makehuman-driver-grip",
+      "driver-mannequin"
+    ]
+  },
+  "crop": [
+    375,
+    570,
+    1065,
+    1050
+  ],
+  "scope": "Same V5 camera and time. Several revisions separate the two builds. Geometric contact is measured separately against the imported triangles."
+}
