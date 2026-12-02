@@ -64,7 +64,12 @@ class CoastalWaterLightingModel extends PhysicalLightingModel {
   override start(builder: NodeBuilder) {
     this.waterIrradiance = vec3(0).toVar('biotaWaterIrradiance');
     const context = builder.getContext() as {backdrop: Node; backdropAlpha: Node};
-    context.backdrop = this.transmittedBackdrop(); context.backdropAlpha = float(1);
+    // Evaluate the seabed lookup in uniform fragment flow, before a reflected
+    // ray can leave the viewport or enter the divergent shoreline search.
+    const seabed = vec4(0).toVar('biotaTransmittedBed');
+    seabed.assign(this.transmittedBackdrop());
+    context.backdrop = seabed;
+    context.backdropAlpha = float(1);
     super.start(builder);
   }
   override direct(input: LightingModelDirectInput, builder: NodeBuilder) {

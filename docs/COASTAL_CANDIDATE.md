@@ -27,7 +27,7 @@
 ## Current work
 
 1. Trace the registered production street in Cycles and compare bark in backlight, front light and overcast. Check each foliage processing step against the verified emission matte. Keep both polarities and all eight rectangles.
-2. Inspect the wet bank at standing height, the workshop from above and the ordinary street. Compare the actual ground between clumps, leaf attachment and transitions out to the sand. Test the apparent dark water strips at the shoal against the same world rays moved inward in the camera frame.
+2. Inspect the wet bank at standing height, the workshop from above and the ordinary street. Compare the actual ground between clumps, leaf attachment and transitions out to the sand. Repeat the paired-ray shoal check on the integrated scene during ordinary coastal motion.
 3. Check close cabin lighting against resolved sun rays and across camera cuts. Confirm exterior daylight stays blocked by the posed driver. Keep far-camera illumination in the control set.
 4. Use the native draw traces for the slow tour section to test changes to submission. Retain every interval, the three full runs, all rolling windows, and the separate six cold/warm navigations on the integrated build.
 
@@ -36,6 +36,10 @@
 The upper and lower rows show the same sea rays at the same time, with a horizontal lens shift that moved the viewport boundary 288 pixels. On the ordinary `ca68956` build, one pixel from the edge the median primary-pass luminance fell by 0.021 on the left and 0.032 on the right across 49 rows. At 25 pixels the biases were both below 0.001. The primary attachment already contains the strip before indirect post-processing and temporal resolve. The fixed-pose repeat and all tested distances are recorded. A material-component build changed the edge even with its controls set to ordinary shading, so it cannot establish a shipping correction. [Measurements and registered camera](media/coastal-candidate/shoal-screen-edge.json)
 
 ![Paired native water crops near opposite screen edges](media/coastal-candidate/shoal-screen-edge.jpg)
+
+The water shader now evaluates transmitted seabed light before starting the screen-space reflection search. The generated fragment program writes the transmitted value before the first viewport-dependent loop exit. Across offsets 1, 3, 6, 9, 12, 18 and 25 pixels from each side, the repaired median primary bias was below 0.00046 in every column. The median display difference was zero in each column. At one pixel from the edge the former display biases were −14 and −25 code levels. The boat, camera, exposure, water optics, roughness and reflection search were held fixed. The interior of the frame excluding its outer 50 columns differed by at most one 8-bit level per channel at the 99th percentile. [Both hardware recordings and matrices](media/coastal-candidate/shoal-edge-repair.json)
+
+![Both screen edges of the same production shoal before and after correcting the seabed evaluation](media/coastal-candidate/shoal-edge-repair.jpg)
 
 ### Land cover experiment
 

@@ -149,6 +149,15 @@ try{
       throw Error('Optical registration failed for '+name);
   }
   if(errors.length)throw Error(errors.join('\n'));
+  // Test native same-ray rows. The linear and display gates independently
+  // catch a lost backdrop even when exposure or temporal processing changes.
+  if(process.argv.includes('verify')){
+    for(const side of ['left','right'])for(const d of [1,3,6,9,12,18,25]){
+      const key=side+d,scene=measurements.scene[key],display=measurements.display[key];
+      if(Math.abs(scene.bias)>.002||scene.mad>.004||Math.abs(display.bias)>2)
+        throw Error('Viewport seam at '+key+' '+JSON.stringify({scene,display}));
+    }
+  }
   await writeFile(path.join(destination,'guard.json'),JSON.stringify({bundle:hash,weather:pose.weather,pose,diagnostic,rows,offsets,measurements,observations})+'\n');
   }
 }finally{await browser.close();}
