@@ -69,6 +69,14 @@ Measure the actual 72-frame settled white foliage matte, repeat with opposite po
 
 Both polarities of the fitted photographic filter land within 0.84–1.72 percentage points before temporal antialiasing. The settled white-on-black matte misses by 4.44–7.31 points and the opposite polarity misses by 2.72–5.65 points. The measurements retain the original luminance weighting and depth-history rejection. A registered filter control disables only the luminance-dependent sample weights in the pinned Three.js resolve; its measurements must be evaluated separately. [White primary](media/oak-gate/matte/forward-fitted-scene.csv) · [White settled](media/oak-gate/matte/forward-fitted-resolved.csv) · [Reverse settled](media/oak-gate/matte/inverse-fitted-resolved.csv)
 
+Removing the two luminance-dependent weights reduced the largest white/black difference from 1.886 to 0.027 percentage points. Both resolved polarities still underfill all eight regions, by 3.46–6.31 points. The primary buffers from the same two hardware sessions agree and stay within 1.72 points of Cycles. This separates the brightness-dependent bias from a larger temporal coverage loss. [White linear-weight control](media/oak-gate/matte/linear-forward-resolved.csv) · [Reverse control](media/oak-gate/matte/linear-inverse-resolved.csv)
+
+The published historical scores above used Cycles Combined. Inspecting the reference image revealed a faintly lit trunk under the unit-emitting leaves. Its red, green and blue channels differed by as much as 0.060. The archived Emission pass records the primary unit-leaf signal alone. It is achromatic and removes 0.46–0.76 percentage points from the reference occupancy in the fixed rectangles. With the same native captures, poses, masks and two-point limit, primary coverage now misses by 0.08–1.07 points, ordinary white-on-black by 3.69–6.84, and the linear-weight white-on-black control by 2.74–5.79. The opposite ordinary polarity passes one rectangle. The settled coverage gate remains open. [Corrected cross-render comparison](media/oak-gate/matte/resolve.png) · [All frozen regions and both polarities](media/oak-gate/matte/emission-coverage.csv)
+
+The reference script now explicitly gives opaque wood and ground zero-emission absorbers while preserving their sidedness and the cutout foliage. Across four cameras and both 256-spp seeds, the fresh absorber control has identical Combined and Emission values in every pixel. Its measured occupancy is also identical to that of the archived Emission channel in every frozen rectangle. The earlier EXRs and their original Combined scores remain available. To reproduce the audit with both historical and current output folders, run `python bench/transport/oak-coverage-sheet.py $oak "$media/matte/resolve.png" --audit "$media/matte/emission-coverage.csv" --black-control "$oak/coverage-black-absorber"`.
+
+Test the depth-history decision independently. Where a stationary surface appears to replace a nearer previous sample, examine its four one-pixel neighbors. Retain history only if a neighbor has the former depth and moves as static geometry should under the same camera. Continue rejecting history when the former occluder moved or disappeared. Use the existing depth tolerance and camera reprojection tolerance. Reject the experiment if any crown rectangle still exceeds two percentage points, the two matte polarities disagree, moving vehicle edges gain history trails, or the extra taps harm pacing. This is a controlled shader variant.
+
 ### Surface-resolved bark light
 
 The per-corner field blurs some shadows across broad scaffold triangles. Test sky-only diffuse irradiance, daylight bounce and direct sunlight on a second UV chart of the same posed wood, with authored bark maps on their original UVs. Use the same sky, sun, neutral-ground surroundings and exposure as the converged reference. Keep the native view-dependent GGX evaluation and reserve the existing mask and gray normalization for all nine tests. The 2,048-square control used 192 samples per texel. It approximates the broad rough specular return using the same local irradiance and Three.js's multiple-scattering response. [Lighting-component controls](media/oak-gate/surface-controls.csv) · [Backlit projection](media/oak-gate/surface-projection/back.csv)
@@ -111,14 +119,14 @@ $blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
 python bench/transport/oak-gate-registration.py $frozen "$oak/fixtures"
 python bench/transport/oak-gate-reference.py "$oak/fixtures" "$oak/references" --blender $blender --passes full --samples 256 1024
 python bench/transport/oak-gate-reference.py "$oak/fixtures" "$oak/references" --blender $blender --lights back overcast --passes full --samples 2048
-python bench/transport/oak-gate-reference.py "$oak/fixtures" "$oak/coverage-opaque-control" --blender $blender --lights back front overcast quarter --passes coverage
+python bench/transport/oak-gate-reference.py "$oak/fixtures" "$oak/coverage-black-absorber" --blender $blender --lights back front overcast quarter --passes coverage
 python bench/transport/oak-sprig-registration.py $frozen "$oak/leaves"
 python bench/transport/oak-gate-reference.py "$oak/leaves/fixtures" "$oak/leaves/references" --blender $blender --lights leaf-1 leaf-2 leaf-3 --passes full
 foreach ($light in 'back','overcast') {
   node --import tsx bench/transport/oak-field-bake.mjs "$oak/fixtures/$light" "$oak/directional/$light" --directional-cutout
 }
 python bench/transport/oak-gate-score.py $frozen $matched "$oak/directional" "$oak/references" "$media/registration" "$media/directional-converged" --converged
-python bench/transport/oak-gate-coverage.py "$oak/directional" "$oak/coverage-opaque-control" $frozen "$media/directional-1024/coverage.csv"
+python bench/transport/oak-gate-coverage.py "$oak/directional" "$oak/coverage-black-absorber" $frozen "$media/directional-1024/coverage.csv"
 python bench/transport/oak-sprig-score.py "$oak/leaves/leaves.json" "$oak/leaves/references" "$media/leaf-interiors" "$oak/closure-old" "$oak/sheet"
 python bench/transport/oak-motion-score.py "$oak/motion" "$media/motion.json"
 ```

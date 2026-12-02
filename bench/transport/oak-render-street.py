@@ -10,7 +10,11 @@ A=np.array([[1,0,0,0],[0,0,-1,0],[0,1,0,0],[0,0,0,1]])
 oak_parts={'Coastal live oak: wood','Coastal live oak: leaves'}
 scene.render.threads_mode='FIXED';scene.render.threads=args.threads
 scene.cycles.samples=args.samples
-scene.render.use_persistent_data=True
+# The street is frozen for a reference. Compact static acceleration retains
+# exact intersections and avoids storing the update capacity of a dynamic BVH.
+scene.cycles.debug_bvh_type='STATIC_BVH'
+scene.cycles.debug_use_compact_bvh=True
+scene.render.use_persistent_data=False
 # Keep every donor and its real shadow, but use distinct object IDs for the
 # two primary oak surfaces. Other materials may independently reuse ID 1.
 if any(o.pass_index in (1,2) for o in scene.objects if o.type=="MESH" and o.name not in oak_parts):
@@ -22,28 +26,29 @@ for view in args.oak_street_views:
     if record['camera']['fov']!=spec['camera']['fov'] or record['camera']['projection']!=spec['camera']['projection']:
         raise ValueError("Registered camera projection differs")
     camera.matrix_world=Matrix((A@np.asarray(record['camera']['world']).reshape(4,4).T).tolist())
+    provenance={
+        'sourceManifestSHA256':proof['sourceManifestSHA256'],'sourceContentSHA256':proof['contentSHA256'],
+        'geometrySHA256':hashlib.sha256((view/'geometry.bin').read_bytes()).hexdigest(),
+        'view':view.name,'camera':record['camera'],'samples':args.samples,'bounces':args.bounces,
+        'blender':bpy.app.version_string,'worldTime':spec['audit']['time'],'weather':light['weather'],
+        'spatialCloud':args.cloud_spatial,'denoising':scene.cycles.use_denoising,
+    }
     for seed in args.oak_street_seeds:
         target=args.output/view.name/f'full-{args.samples}-{seed}'
         target.mkdir(parents=True,exist_ok=True)
         prior=target/'render.json'
         if (target/'reference.exr').is_file() and prior.is_file():
             receipt=json.loads(prior.read_text())
-            identity=(receipt['sourceManifestSHA256']==proof['sourceManifestSHA256'] and
-                receipt['camera']==record['camera'] and receipt['seed']==seed and
-                receipt['samples']==args.samples and receipt['bounces']==args.bounces and
-                receipt['spatialCloud']==args.cloud_spatial)
-            if not identity:raise ValueError('Previous street render provenance differs')
+            if any(receipt.get(k)!=v for k,v in {**provenance,'seed':seed}.items()):
+                raise ValueError('Previous street render provenance differs')
             print('Retained previous validated street reference',view.name,seed,flush=True)
             continue
         scene.cycles.seed=seed
         scene.render.filepath=str((target/'reference.exr').resolve())
         started=time.monotonic()
         bpy.ops.render.render(write_still=True)
-        (target/'render.json').write_text(json.dumps({'sourceManifestSHA256':proof['sourceManifestSHA256'],
-            'geometrySHA256':hashlib.sha256((view/'geometry.bin').read_bytes()).hexdigest(),
-            'view':view.name,'camera':record['camera'],'seed':seed,'samples':args.samples,'bounces':args.bounces,
-            'seconds':time.monotonic()-started,'blender':bpy.app.version_string,'worldTime':spec['audit']['time'],
-            'weather':light['weather'],'spatialCloud':args.cloud_spatial,'denoising':scene.cycles.use_denoising},indent=2)+'\n')
+        (target/'render.json').write_text(json.dumps({**provenance,'seed':seed,
+            'seconds':time.monotonic()-started},indent=2)+'\n')
         print("Completed street reference",view.name,seed,flush=True)
     # Predeclared 18% virtual card in the lower-left calibration rectangle.
     # Only primary rays see the card; the streetscape still blocks and returns
@@ -70,15 +75,15 @@ for view in args.oak_street_views:
     scene.render.border_min_y=1-159/180;scene.render.border_max_y=1-143/180
     for seed in args.oak_street_seeds:
         target=args.output/view.name/f'full-{args.samples}-{seed}'
+        gray_stamp={**provenance,'seed':seed,'cardOrigin':origin.tolist(),'cardHeight':.55}
         if (target/'gray.exr').is_file() and (target/'gray.json').is_file():
             gray_receipt=json.loads((target/'gray.json').read_text())
-            if gray_receipt!={'view':view.name,'seed':seed,'world':proof['sourceManifestSHA256'],'origin':origin.tolist(),'height':.55}:
+            if gray_receipt!=gray_stamp:
                 raise ValueError('Existing street gray calibration differs')
             continue
         scene.cycles.seed=seed
         scene.render.filepath=str((target/'gray.exr').resolve())
         bpy.ops.render.render(write_still=True)
-        (target/'gray.json').write_text(json.dumps({'view':view.name,'seed':seed,'world':proof['sourceManifestSHA256'],
-            'origin':origin.tolist(),'height':.55},indent=2)+'\n')
+        (target/'gray.json').write_text(json.dumps(gray_stamp,indent=2)+'\n')
     scene.render.use_border=False;scene.render.use_crop_to_border=False
     bpy.data.objects.remove(card,do_unlink=True);bpy.data.meshes.remove(plane);bpy.data.materials.remove(pigment)

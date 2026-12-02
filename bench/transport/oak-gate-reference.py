@@ -29,6 +29,8 @@ for light in a.lights:
                 if done.exists() and (target / "reference.exr").is_file():
                     info = json.loads(done.read_text())
                     assert info["seed"] == seed and info["samples"] == spp and info["foliageCoverage"] == (mode == "coverage")
+                    if mode=="coverage" and not info.get("coverageOpaqueBlack"):
+                        raise ValueError(f"Historical Combined/Emission control at {target}. Keep it and use a fresh output directory for the absorber.")
                     continue
                 cmd = [a.blender, "-b", "-t", str(a.threads), "--python-exit-code", "1", "-P",
                     str(Path(__file__).with_name("cycles_reference.py").resolve()), "--", str(a.frozen / light),

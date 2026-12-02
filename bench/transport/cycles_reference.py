@@ -82,6 +82,9 @@ if args.oak_street_from:
     with (cache_dir/'world.blend').open('rb') as saved:
         if hashlib.file_digest(saved,'sha256').hexdigest()!=archive['blendSHA256']:raise ValueError("Cached world bytes differ")
     bpy.ops.wm.open_mainfile(filepath=str(cache_dir/'world.blend'),load_ui=False,use_scripts=False)
+    missing=[(im.name,bpy.path.abspath(im.filepath)) for im in bpy.data.images
+        if im.source=='FILE' and im.filepath and not im.packed_file and not Path(bpy.path.abspath(im.filepath)).is_file()]
+    if missing:raise ValueError("Cached street world lost required texture files: "+str(missing[:5]))
     bpy.context.preferences.edit.use_global_undo=False
     script=Path(__file__).with_name('oak-render-street.py')
     exec(compile(script.read_text(encoding='utf8'),str(script),'exec'),globals())
@@ -428,6 +431,14 @@ def setup_material(record, authored_tangent=False):
         attach(t, cut.inputs[1], node(t, "ShaderNodeBsdfTransparent").outputs[0])
         attach(t, cut.inputs[2], surface)
         surface = cut.outputs[0]
+    if args.foliage_coverage and not record["leafThickness"]:
+        if record['alphaTest'] or record['transparent'] or record['opacity']!=1:
+            raise ValueError('The registered matte requires opaque wood and ground')
+        # Keep mesh IDs and the authored sidedness. A real wood closure can
+        # still receive direct light from emissive leaves even with no bounces.
+        absorber=node(t,"ShaderNodeEmission")
+        absorber.inputs["Strength"].default_value=0
+        surface=absorber.outputs[0]
     if record["side"] in (0, 1):
         facing = node(t, "ShaderNodeNewGeometry").outputs["Backfacing"]
         sided = node(t, "ShaderNodeMixShader")
@@ -791,6 +802,7 @@ bpy.ops.render.render(write_still=True)
 metadata = {
     "cropPixels": args.crop_pixels,
     "foliageCoverage": args.foliage_coverage,
+    "coverageOpaqueBlack": args.foliage_coverage,
     "samples": args.samples,
     "seed": args.seed,
     "bounces": args.bounces,

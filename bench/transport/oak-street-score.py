@@ -23,11 +23,21 @@ for light in a.lights:
     ref=a.reference/light; native=a.native/light
     receipt=json.loads((native/'native.json').read_text())
     if not receipt['ordinaryStreet']:raise ValueError('An isolated fixture cannot supply the street comparison')
-    refs=[];ids=[];grays=[]
+    refs=[];ids=[];grays=[];expected_content=None
     for seed in (17,83):
         d=ref/f'full-{a.samples}-{seed}'
         proof=json.loads((d/'render.json').read_text())
+        if (proof['view']!=light or proof['seed']!=seed or proof['samples']!=a.samples or
+                proof['bounces']!=8 or proof['denoising'] or not proof['spatialCloud']):
+            raise ValueError('The street reference came from different camera or integration settings')
         if proof['geometrySHA256']!=receipt['hashes']['geometry.bin']:raise ValueError('Wind geometry differs')
+        if expected_content is not None and proof['sourceContentSHA256']!=expected_content:
+            raise ValueError('The two independent references describe different streets')
+        expected_content=proof['sourceContentSHA256']
+        gray_proof=json.loads((d/'gray.json').read_text())
+        if any(gray_proof.get(key)!=value for key,value in proof.items() if key!='seconds'):
+            raise ValueError('Calibration card does not describe the reference street and sampling')
+        if gray_proof['cardHeight']!=.55:raise ValueError('Wrong calibration target height')
         for setting in receipt['settings']:
             np.testing.assert_allclose(setting['camera'],proof['camera']['world'],rtol=0,atol=1e-9)
             if setting['surfaceTransfer']['sourceManifestSHA256']!=proof['sourceManifestSHA256']:raise ValueError('Street scene donors differ')

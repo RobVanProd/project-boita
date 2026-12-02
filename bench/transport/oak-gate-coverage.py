@@ -27,7 +27,12 @@ for light in a.lights:
             if not np.array_equal(ids == 1, actual == 1):
                 raise ValueError("Coverage control changed primary wood silhouette in "+light)
             primary_changes.append(int(np.count_nonzero(ids != actual)))
-    r=[layer_rgb(record,"Combined")[:,:,0] for record in refs]
+    # Unit-emitting leaves carry the occupancy signal. The historical Combined
+    # output also includes light reflected by bark and ground underneath them.
+    rgb=[layer_rgb(record,"Emission") for record in refs]
+    if any(abs(im.max(-1)-im.min(-1)).max()>1e-6 or im.min()<-1e-6 or im.max()>1.000001 for im in rgb):
+        raise ValueError('Reference emission is not neutral unit coverage')
+    r=[im[:,:,0] for im in rgb]
     target=np.mean(r,axis=0)
     def get(k):
         return np.fromfile(a.candidate/light/(a.prefix+"-"+k+".f32"),"<f4").reshape(180,320,4)[:,:,:3]
