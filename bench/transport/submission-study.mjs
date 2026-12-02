@@ -83,7 +83,8 @@ try{
     };
     return {adapter:d.adapter,backend:d.backend,commit:d.commit,detail:s.fleetDetail?.(),viewport:[innerWidth,innerHeight],focus:document.hasFocus(),visibility:document.visibilityState,browser:navigator.userAgent,
       firstCamera,firstPlayableReadyAt:window.__stationReadyAt??null,profile:d.quality,internalResolution:d.internalResolution,sourceDirty:d.sourceDirty,
-      firstDraw:preparationMeasure('biota-first-draw'),settledDraw:preparationMeasure('biota-settled-draw')};
+      firstDraw:preparationMeasure('biota-first-draw'),settledDraw:preparationMeasure('biota-settled-draw'),
+      windshieldPreparation:preparationMeasure('biota-windshield-preparation')};
   },{r:recipe,defaultView:variant==='first-default'});
   if(settings.backend!=='webgpu'||/swiftshader|llvmpipe|software|warp/i.test(JSON.stringify(settings.adapter)))throw Error('Hardware WebGPU required');
   if (!settings.detail?.some(car=>car.panels.some(panel=>panel.variant==='close'))
@@ -173,6 +174,28 @@ try{
     const byName=new Map(marks.map(m=>[m.name,m]));const first=byName.get('station-frame-0'),last=byName.get('station-frame-119');if(!first||!last)throw Error('Missing Chrome trace marks');
     const gc=events.filter(e=>e.pid===first.pid&&e.tid===first.tid&&e.ts>=first.ts&&e.ts<=last.ts+100000&&e.ph==='X'&&/MinorGC|MajorGC|V8\.GC_SCAVENGER|V8\.GC_MARK_COMPACTOR/.test(e.name));
     report.gc=gc.map(e=>({frame:marks.filter(m=>m.ts<=e.ts).at(-1)?.name,us:e.dur,name:e.name}));
+    if(variant==='first-playable'){
+      // Exercise the actual moving region after timing. Compare the conservative
+      // cache with a fresh exact-region query, including every instance transform.
+      report.sceneryChecks=await page.evaluate(()=>{
+        const rays=window.__BIOTA_TRANSPORT__.windshieldReflections?.rays;
+        if(!rays)return [];
+        const collect=rays.collectStatic, checks=[];
+        let sample;
+        const identity=p=>JSON.stringify([p.part.source.id,p.matrix.elements]);
+        rays.collectStatic=function(region,selected,...rest){
+          const first=selected.length;
+          collect.call(this,region,selected,...rest);
+          const direct=[];this.findScenery(region,direct);
+          const expected=direct.filter(p=>p.part.proxy.visible&&!p.part.ancestors?.some(o=>!o.visible)).map(identity).sort();
+          const actual=selected.slice(first).map(identity).sort();
+          checks.push({sample,members:actual.length,expected:expected.length,matched:expected.length===actual.length && expected.every((id,i)=>id===actual[i])});
+        };
+        try{for(const i of [71,74,81,86,90]){sample=i;window.__submissionStep(i);}}
+        finally{rays.collectStatic=collect;}
+        return checks;
+      });
+    }
   }
   if (firstUse && (!report.focused || report.visibility !== 'visible' ||
       report.focusChanges.length || settings.profile !== 'high' || settings.internalResolution.width !== recipe.width ||

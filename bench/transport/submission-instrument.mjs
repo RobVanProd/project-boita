@@ -6,7 +6,7 @@ export function installSubmissionAudit() {
   let records, pass = 'world update', family = 'pass setup', label = '', object, frame = -1;
   const fresh = () => ({draws:0, uniformWrites:0, uniformBytes:0, bufferWrites:0, bufferBytes:0,
     objectCallbacks:0, objectCpuMs:0, buffers:0, allocatedBytes:0, mappedBuffers:0, mappedBytes:0, textureUploads:0,
-    textures:0, pipelines:0, asyncPipelines:0, queueSubmits:0});
+    textures:0, pipelines:0, asyncPipelines:0, queueSubmits:0,stageCpuMs:0});
   let currentRow;
   function row() {
     if (!records) return;
@@ -30,6 +30,8 @@ export function installSubmissionAudit() {
           const group=row();
           group.objectCallbacks++;
           group.objectCpuMs+=elapsed-timer.children;
+        } else if (change.pass) {
+          row().stageCpuMs+=elapsed-timer.children;
         }
       }
       activeTimer=parentTimer;
@@ -46,11 +48,28 @@ export function installSubmissionAudit() {
   }
   for (const [object, method, name] of [
     [pipeline, 'render', 'presentation'], [app.trafficReflections, 'prepare','traffic reflections'],
+    [app.windshieldReflections,'prepare','windshield reflections'],
+    [app.windshieldReflections?.rays,'update','windshield ray update'],
+    [app.windshieldReflections?.rays,'collectStatic','windshield scenery'],
     [pipeline.scenePass,'updateBefore','main scene'],[pipeline.screenLight,'updateBefore','SSGI'],
     [pipeline.litTarget,'updateBefore','GI composition'],[pipeline.donorTarget,'updateBefore','GI input'],
     [pipeline.temporal,'updateBefore','temporal resolve'],
   ]) stage(object,method,name);
   app.atmosphere.csm._shadowNodes.forEach((node,i)=>stage(node,'updateBefore','shadow '+i));
+  const cabin=app.atmosphere.csm.cabinSun;
+  const cabinNodes=cabin?.node?._shadowNodes??[];
+  cabinNodes.forEach(node=>stage(node,'updateBefore','cabin shadow'));
+  const cabinFrames=[];
+  const rays=app.windshieldReflections?.rays;
+  wrap(rays,'liveGeometry',function(native,args){
+    return args[0].source.isSkinnedMesh?scope({pass:'windshield skinning'},()=>native.apply(this,args)):native.apply(this,args);
+  });
+  wrap(rays,'triangleRange',function(native,args){
+    return rays.sourcePoses.has(args[0])?scope({pass:'windshield posed packing'},()=>native.apply(this,args)):native.apply(this,args);
+  });
+  stage(rays?.geometry,'upload','windshield geometry upload');
+  stage(rays?.frames,'upload','windshield placement upload');
+  const rayFrames=[];
   function assign(object) {
     if (groups.has(object)) return groups.get(object);
     let hierarchy = '', family;
@@ -172,7 +191,16 @@ export function installSubmissionAudit() {
   }
   window.__submissionAudit={
     begin(i){frame=i;records={};currentRow=null;shadowFrames.push({});groundFrames.push([]);},
-    end(){const output=records;records=null;currentRow=null;return output;},
-    finish(){return {byMaterial:totalsByMaterial,pipelines:eventLog,shadowNames,namedShadowSources,shadowFrames,groundNames,groundFrames};}
+    end(){
+      const output=records;records=null;currentRow=null;
+      if (cabin) {
+        const light=cabin.light, shadow=light?.shadow, map=shadow?.map;
+        cabinFrames.push({frame,weight:cabin.weight.value,lightId:light?.id,camera:shadow?.camera.uuid,
+          target:map?.uuid,texture:map?.texture.name,autoUpdate:shadow?.autoUpdate});
+      }
+      if(rays)rayFrames.push({frame,active:app.windshieldReflections.active.value,...rays.stats});
+      return output;
+    },
+    finish(){return {byMaterial:totalsByMaterial,pipelines:eventLog,shadowNames,namedShadowSources,shadowFrames,groundNames,groundFrames,cabinFrames,rayFrames};}
   };
 }

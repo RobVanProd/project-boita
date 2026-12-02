@@ -1,0 +1,3200 @@
+{
+  "control": {
+    "bundle": "a21c535d7e0b693435cbd42bba73e601b5b93c07be30fe9e6b587e5262ef4d33",
+    "source": "30d509ddb014373cf15c8aadb0c2119430ee60ab",
+    "readyMs": 40261.90000000596,
+    "settledDraw": {
+      "startMs": 38244.59999999404,
+      "ms": 2013.1000000089407,
+      "gullMeshes": 3
+    },
+    "openingActiveFrame": 71,
+    "lastActiveFrame": 91,
+    "closeSunFirstFrame": 113,
+    "closeSunStart": {
+      "frame": 113,
+      "weight": 0.009553432685056151,
+      "lightId": 7216,
+      "camera": "7e21bce1-1b2c-45e3-a9b3-0dc34c26895d",
+      "texture": "ShadowMap",
+      "autoUpdate": true
+    },
+    "raySamples": [
+      {
+        "frame": 0,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 1,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 2,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 3,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 4,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 5,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 6,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 7,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 8,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 9,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 10,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 11,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 12,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 13,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 14,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 15,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 16,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 17,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 18,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 19,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 20,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 21,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 22,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 23,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 24,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 25,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 26,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 27,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 28,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 29,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 30,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 31,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 32,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 33,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 34,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 35,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 36,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 37,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 38,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 39,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 40,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 41,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 42,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 43,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 44,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 45,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 46,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 47,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 48,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 49,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 50,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 51,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 52,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 53,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 54,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 55,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 56,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 57,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 58,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 59,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 60,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 61,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 62,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 63,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 64,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 65,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 66,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 67,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 68,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 69,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 70,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 82593920,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 71,
+        "active": 0.1275680841785931,
+        "placements": 104,
+        "geometryBytes": 82593920,
+        "frameBytes": 18240,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 72,
+        "active": 0.2866528366921024,
+        "placements": 104,
+        "geometryBytes": 82593920,
+        "frameBytes": 18240,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 73,
+        "active": 0.4460478341395824,
+        "placements": 105,
+        "geometryBytes": 82717072,
+        "frameBytes": 18416,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 74,
+        "active": 0.6056618866465939,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 75,
+        "active": 0.765402453216149,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 76,
+        "active": 0.9251754767723366,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 77,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 78,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 79,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 80,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 81,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 82,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 83,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 84,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 85,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 86,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 87,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 88,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 89,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 90,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 91,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 92,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 93,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 94,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 95,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 96,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 97,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 98,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 99,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 100,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 101,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 102,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 103,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 104,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 105,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 106,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 107,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 108,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 109,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 110,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 111,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 112,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 113,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 114,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 115,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 116,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 117,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 118,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 119,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 85547120,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      }
+    ],
+    "activeMedianMs": {
+      "windshield skinning": 1.4000000059604645,
+      "windshield scenery": 0,
+      "windshield posed packing": 1,
+      "windshield geometry upload": 0.29999999701976776,
+      "windshield placement upload": 0,
+      "windshield ray update": 0.4000000059604645,
+      "windshield reflections": 0.7000000029802322
+    },
+    "staticGeometryChecks": [],
+    "criticalFrames": [
+      {
+        "index": 0,
+        "cpuSubmitMs": 41.70000000298023,
+        "callbackIntervalMs": null,
+        "stagesMs": {
+          "windshield reflections": 0,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 1,
+        "cpuSubmitMs": 47,
+        "callbackIntervalMs": 33.299999999995634,
+        "stagesMs": {
+          "windshield reflections": 0,
+          "cabin shadow": 0
+        },
+        "pipelines": {
+          "shadow 0": 1
+        }
+      },
+      {
+        "index": 71,
+        "cpuSubmitMs": 42.20000000298023,
+        "callbackIntervalMs": 33.400000000001455,
+        "stagesMs": {
+          "windshield skinning": 4.5,
+          "windshield scenery": 2.6,
+          "windshield posed packing": 3.2,
+          "windshield geometry upload": 0.6,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.9,
+          "windshield reflections": 1.9,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 72,
+        "cpuSubmitMs": 36.19999998807907,
+        "callbackIntervalMs": 50,
+        "stagesMs": {
+          "windshield skinning": 2.3,
+          "windshield scenery": 0,
+          "windshield posed packing": 1.1,
+          "windshield geometry upload": 0.4,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.5,
+          "windshield reflections": 0.7,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 73,
+        "cpuSubmitMs": 35.900000005960464,
+        "callbackIntervalMs": 33.299999999995634,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0,
+          "windshield posed packing": 1.1,
+          "windshield geometry upload": 0.5,
+          "windshield placement upload": 0,
+          "windshield ray update": 1.4,
+          "windshield reflections": 0.9,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 74,
+        "cpuSubmitMs": 54.5,
+        "callbackIntervalMs": 33.400000000001455,
+        "stagesMs": {
+          "windshield skinning": 1.5,
+          "windshield scenery": 0,
+          "windshield posed packing": 1.1,
+          "windshield geometry upload": 1.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 18.2,
+          "windshield reflections": 1.1,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 75,
+        "cpuSubmitMs": 33.6000000089407,
+        "callbackIntervalMs": 66.59999999999854,
+        "stagesMs": {
+          "windshield skinning": 1.5,
+          "windshield scenery": 0,
+          "windshield posed packing": 1.0,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.6,
+          "windshield reflections": 0.7,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 76,
+        "cpuSubmitMs": 35.29999999701977,
+        "callbackIntervalMs": 33.400000000001455,
+        "stagesMs": {
+          "windshield skinning": 2.2,
+          "windshield scenery": 1.5,
+          "windshield posed packing": 1.1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.4,
+          "windshield reflections": 0.8,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 77,
+        "cpuSubmitMs": 33.20000000298023,
+        "callbackIntervalMs": 33.200000000004366,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0,
+          "windshield posed packing": 1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.4,
+          "windshield reflections": 0.7,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 78,
+        "cpuSubmitMs": 34.20000000298023,
+        "callbackIntervalMs": 33.39999999999418,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0,
+          "windshield posed packing": 0.9,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.5,
+          "windshield reflections": 0.8,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 79,
+        "cpuSubmitMs": 32.5,
+        "callbackIntervalMs": 50.10000000000582,
+        "stagesMs": {
+          "windshield skinning": 1.5,
+          "windshield scenery": 0,
+          "windshield posed packing": 1,
+          "windshield geometry upload": 0.2,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.2,
+          "windshield reflections": 0.8,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 80,
+        "cpuSubmitMs": 32.29999999701977,
+        "callbackIntervalMs": 33.19999999999709,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0,
+          "windshield posed packing": 0.9,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.3,
+          "windshield reflections": 0.6,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 81,
+        "cpuSubmitMs": 38.599999994039536,
+        "callbackIntervalMs": 33.30000000000291,
+        "stagesMs": {
+          "windshield skinning": 2.3,
+          "windshield scenery": 5.1,
+          "windshield posed packing": 1.1,
+          "windshield geometry upload": 0.5,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.1,
+          "windshield reflections": 0.9,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 82,
+        "cpuSubmitMs": 33,
+        "callbackIntervalMs": 33.39999999999418,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0,
+          "windshield posed packing": 1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.2,
+          "windshield reflections": 0.7,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 83,
+        "cpuSubmitMs": 32.30000001192093,
+        "callbackIntervalMs": 33.30000000000291,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0,
+          "windshield posed packing": 0.9,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.4,
+          "windshield reflections": 0.5,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 84,
+        "cpuSubmitMs": 32.599999994039536,
+        "callbackIntervalMs": 50.099999999998545,
+        "stagesMs": {
+          "windshield skinning": 1.3,
+          "windshield scenery": 0,
+          "windshield posed packing": 1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.4,
+          "windshield reflections": 0.7,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 85,
+        "cpuSubmitMs": 33.099999994039536,
+        "callbackIntervalMs": 33.30000000000291,
+        "stagesMs": {
+          "windshield skinning": 1.3,
+          "windshield scenery": 0,
+          "windshield posed packing": 0.9,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.4,
+          "windshield reflections": 0.5,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 86,
+        "cpuSubmitMs": 36.80000001192093,
+        "callbackIntervalMs": 33.299999999995634,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 5,
+          "windshield posed packing": 1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.3,
+          "windshield reflections": 0.7,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 87,
+        "cpuSubmitMs": 33.20000000298023,
+        "callbackIntervalMs": 33.400000000001455,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0,
+          "windshield posed packing": 1.8,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.2,
+          "windshield reflections": 0.7,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 88,
+        "cpuSubmitMs": 32,
+        "callbackIntervalMs": 33.200000000004366,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0,
+          "windshield posed packing": 0.9,
+          "windshield geometry upload": 0.2,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.3,
+          "windshield reflections": 0.4,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 89,
+        "cpuSubmitMs": 32.900000005960464,
+        "callbackIntervalMs": 50.099999999998545,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0,
+          "windshield posed packing": 1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.2,
+          "windshield reflections": 0.5,
+          "cabin shadow": 0.1
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 90,
+        "cpuSubmitMs": 33,
+        "callbackIntervalMs": 33.299999999995634,
+        "stagesMs": {
+          "windshield skinning": 1.5,
+          "windshield scenery": 0,
+          "windshield posed packing": 1.1,
+          "windshield geometry upload": 0.2,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.5,
+          "windshield reflections": 0.5,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 91,
+        "cpuSubmitMs": 35.79999999701977,
+        "callbackIntervalMs": 33.30000000000291,
+        "stagesMs": {
+          "windshield skinning": 1.5,
+          "windshield scenery": 2.7,
+          "windshield posed packing": 1.3,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.5,
+          "windshield reflections": 0.4,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 113,
+        "cpuSubmitMs": 59.3999999910593,
+        "callbackIntervalMs": 33.30000000000291,
+        "stagesMs": {
+          "windshield reflections": 0,
+          "cabin shadow": 30.5
+        },
+        "pipelines": {
+          "cabin shadow": 3
+        }
+      },
+      {
+        "index": 114,
+        "cpuSubmitMs": 29.200000002980232,
+        "callbackIntervalMs": 50.099999999998545,
+        "stagesMs": {
+          "windshield reflections": 0,
+          "cabin shadow": 2.2
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 115,
+        "cpuSubmitMs": 33.900000005960464,
+        "callbackIntervalMs": 83.30000000000291,
+        "stagesMs": {
+          "windshield reflections": 0,
+          "cabin shadow": 2.1
+        },
+        "pipelines": {}
+      }
+    ],
+    "newPipelines": [
+      {
+        "frame": 1,
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "ancestry": [
+          "Sea grape: leaves",
+          "Coastal vegetation",
+          "Shadow Map [ ID: 7204 ]"
+        ],
+        "material": "BIOTA thin leaf (sea-grape, 420 micrometres)",
+        "method": "createRenderPipeline",
+        "label": "renderPipeline_ShadowMaterial_1249"
+      },
+      {
+        "frame": 113,
+        "pass": "cabin shadow",
+        "family": "vegetation",
+        "ancestry": [
+          "Rooted roadside turf",
+          "Coastal vegetation",
+          "Shadow Map [ ID: 7216 ]"
+        ],
+        "material": "Grass Medium 02 photographic blades",
+        "method": "createRenderPipeline",
+        "label": "renderPipeline_ShadowMaterial_1281"
+      },
+      {
+        "frame": 113,
+        "pass": "cabin shadow",
+        "family": "vegetation",
+        "ancestry": [
+          "Coastal live oak: leaves",
+          "Coastal vegetation",
+          "Shadow Map [ ID: 7216 ]"
+        ],
+        "material": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "method": "createRenderPipeline",
+        "label": "renderPipeline_ShadowMaterial_1281"
+      },
+      {
+        "frame": 113,
+        "pass": "cabin shadow",
+        "family": "vegetation",
+        "ancestry": [
+          "Coastal live oak: wood",
+          "Coastal vegetation",
+          "Shadow Map [ ID: 7216 ]"
+        ],
+        "material": "ShadowMaterial",
+        "method": "createRenderPipeline",
+        "label": "renderPipeline_ShadowMaterial_1280"
+      }
+    ],
+    "pace": {
+      "readyMs": 39795.60000000894,
+      "settledDraw": {
+        "startMs": 37841.20000000298,
+        "ms": 1938.5999999940395,
+        "gullMeshes": 3
+      },
+      "windshieldPreparation": null,
+      "traversals": [
+        {
+          "run": 0,
+          "fps": 29.62631015510247,
+          "p95Ms": 50.099999999998545,
+          "p99Ms": 66.70000000000437,
+          "maxMs": 66.80000000000291
+        },
+        {
+          "run": 1,
+          "fps": 33.20868448959088,
+          "p95Ms": 33.400000000001455,
+          "p99Ms": 33.400000000001455,
+          "maxMs": 50
+        },
+        {
+          "run": 2,
+          "fps": 33.836617475617714,
+          "p95Ms": 33.400000000001455,
+          "p99Ms": 33.5,
+          "maxMs": 50
+        },
+        {
+          "run": 3,
+          "fps": 32.90292255370921,
+          "p95Ms": 33.400000000001455,
+          "p99Ms": 50.099999999998545,
+          "maxMs": 50.099999999998545
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "bundle": "f5af3ee028fb9a61d6594278cb204c97f77eda1332f2b8066a90961cedb85a26",
+    "source": "29330850c1659d149fb19fa0664cf21454e8a47e",
+    "readyMs": 42013,
+    "settledDraw": {
+      "startMs": 39968.39999999106,
+      "ms": 2031,
+      "gullMeshes": 3
+    },
+    "openingActiveFrame": 71,
+    "lastActiveFrame": 91,
+    "closeSunFirstFrame": 113,
+    "closeSunStart": {
+      "frame": 113,
+      "weight": 0.009553432685056151,
+      "lightId": 7216,
+      "camera": "567d0813-c490-4b3d-bdb6-65fcbb62c759",
+      "texture": "ShadowMap",
+      "autoUpdate": true
+    },
+    "raySamples": [
+      {
+        "frame": 0,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 1,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 2,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 3,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 4,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 5,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 6,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 7,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 8,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 9,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 10,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 11,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 12,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 13,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 14,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 15,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 16,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 17,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 18,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 19,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 20,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 21,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 22,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 23,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 24,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 25,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 26,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 27,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 28,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 29,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 30,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 31,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 32,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 33,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 34,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 35,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 36,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 37,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 38,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 39,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 40,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 41,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 42,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 43,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 44,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 45,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 46,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 47,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 48,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 49,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 50,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 51,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 52,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 53,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 54,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 55,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 56,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 57,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 58,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 59,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 60,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 61,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 62,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 63,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 64,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 65,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 66,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 67,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 68,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 69,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 70,
+        "active": 0,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 0
+      },
+      {
+        "frame": 71,
+        "active": 0.1275680841785931,
+        "placements": 104,
+        "geometryBytes": 123021344,
+        "frameBytes": 18240,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 72,
+        "active": 0.2866528366921024,
+        "placements": 104,
+        "geometryBytes": 123021344,
+        "frameBytes": 18240,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 73,
+        "active": 0.4460478341395824,
+        "placements": 105,
+        "geometryBytes": 123021344,
+        "frameBytes": 18416,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 74,
+        "active": 0.6056618866465939,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 75,
+        "active": 0.765402453216149,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 76,
+        "active": 0.9251754767723366,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 77,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 78,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 79,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 80,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 81,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 82,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 83,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 84,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 85,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 86,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 87,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 88,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 89,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 90,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 91,
+        "active": 1,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 92,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 93,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 94,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 95,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 96,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 97,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 98,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 99,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 100,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 101,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 102,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 103,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 104,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 105,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 106,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 107,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 108,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 109,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 110,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 111,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 112,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 113,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 114,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 115,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 116,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 117,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 118,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      },
+      {
+        "frame": 119,
+        "active": 0,
+        "placements": 106,
+        "geometryBytes": 123021344,
+        "frameBytes": 18592,
+        "reservedFrameBytes": 65536,
+        "posedUploadBytes": 786432
+      }
+    ],
+    "activeMedianMs": {
+      "windshield skinning": 1.5,
+      "windshield scenery": 0.5999999940395355,
+      "windshield posed packing": 1.0999999940395355,
+      "windshield geometry upload": 0.30000001192092896,
+      "windshield placement upload": 0,
+      "windshield ray update": 0.3999999910593033,
+      "windshield reflections": 0.699999988079071
+    },
+    "staticGeometryChecks": [
+      {
+        "sample": 71,
+        "members": 23,
+        "expected": 23,
+        "matched": true
+      },
+      {
+        "sample": 74,
+        "members": 25,
+        "expected": 25,
+        "matched": true
+      },
+      {
+        "sample": 81,
+        "members": 25,
+        "expected": 25,
+        "matched": true
+      },
+      {
+        "sample": 86,
+        "members": 25,
+        "expected": 25,
+        "matched": true
+      },
+      {
+        "sample": 90,
+        "members": 25,
+        "expected": 25,
+        "matched": true
+      }
+    ],
+    "criticalFrames": [
+      {
+        "index": 0,
+        "cpuSubmitMs": 39.5,
+        "callbackIntervalMs": null,
+        "stagesMs": {
+          "windshield reflections": 0,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 1,
+        "cpuSubmitMs": 45.8999999910593,
+        "callbackIntervalMs": 33.5,
+        "stagesMs": {
+          "windshield reflections": 0,
+          "cabin shadow": 0
+        },
+        "pipelines": {
+          "shadow 0": 1
+        }
+      },
+      {
+        "index": 71,
+        "cpuSubmitMs": 42.20000000298023,
+        "callbackIntervalMs": 33.30000000000291,
+        "stagesMs": {
+          "windshield skinning": 4.6,
+          "windshield scenery": 1.1,
+          "windshield posed packing": 3.1,
+          "windshield geometry upload": 0.5,
+          "windshield placement upload": 0,
+          "windshield ray update": 1.2,
+          "windshield reflections": 1.5,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 72,
+        "cpuSubmitMs": 36.19999998807907,
+        "callbackIntervalMs": 50,
+        "stagesMs": {
+          "windshield skinning": 2.5,
+          "windshield scenery": 0.8,
+          "windshield posed packing": 1.2,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.5,
+          "windshield reflections": 0.9,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 73,
+        "cpuSubmitMs": 34.400000005960464,
+        "callbackIntervalMs": 33.39999999999418,
+        "stagesMs": {
+          "windshield skinning": 1.6,
+          "windshield scenery": 1.5,
+          "windshield posed packing": 1.1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.4,
+          "windshield reflections": 0.9,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 74,
+        "cpuSubmitMs": 34.599999994039536,
+        "callbackIntervalMs": 49.900000000001455,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 1,
+          "windshield posed packing": 1.1,
+          "windshield geometry upload": 0.4,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.5,
+          "windshield reflections": 0.8,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 75,
+        "cpuSubmitMs": 35.70000000298023,
+        "callbackIntervalMs": 33.400000000001455,
+        "stagesMs": {
+          "windshield skinning": 1.3,
+          "windshield scenery": 0.6,
+          "windshield posed packing": 1.1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.5,
+          "windshield reflections": 0.7,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 76,
+        "cpuSubmitMs": 36.70000000298023,
+        "callbackIntervalMs": 33.30000000000291,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0.6,
+          "windshield posed packing": 1.1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.6,
+          "windshield reflections": 0.6,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 77,
+        "cpuSubmitMs": 35.20000000298023,
+        "callbackIntervalMs": 50.099999999998545,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0.5,
+          "windshield posed packing": 1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.6,
+          "windshield reflections": 0.6,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 78,
+        "cpuSubmitMs": 34.599999994039536,
+        "callbackIntervalMs": 33.299999999995634,
+        "stagesMs": {
+          "windshield skinning": 1.5,
+          "windshield scenery": 0.5,
+          "windshield posed packing": 1.9,
+          "windshield geometry upload": 0.5,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.5,
+          "windshield reflections": 0.8,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 79,
+        "cpuSubmitMs": 33.900000005960464,
+        "callbackIntervalMs": 33.200000000004366,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0.6,
+          "windshield posed packing": 0.9,
+          "windshield geometry upload": 0.4,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.4,
+          "windshield reflections": 0.7,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 80,
+        "cpuSubmitMs": 34.1000000089407,
+        "callbackIntervalMs": 33.400000000001455,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0.5,
+          "windshield posed packing": 1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.5,
+          "windshield reflections": 0.6,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 81,
+        "cpuSubmitMs": 34.900000005960464,
+        "callbackIntervalMs": 50,
+        "stagesMs": {
+          "windshield skinning": 1.7,
+          "windshield scenery": 0.6,
+          "windshield posed packing": 1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.3,
+          "windshield reflections": 0.7,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 82,
+        "cpuSubmitMs": 33.8999999910593,
+        "callbackIntervalMs": 33.299999999995634,
+        "stagesMs": {
+          "windshield skinning": 1.5,
+          "windshield scenery": 0.5,
+          "windshield posed packing": 1,
+          "windshield geometry upload": 0.4,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.2,
+          "windshield reflections": 0.5,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 83,
+        "cpuSubmitMs": 35,
+        "callbackIntervalMs": 33.400000000001455,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0.6,
+          "windshield posed packing": 1.9,
+          "windshield geometry upload": 0.4,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.2,
+          "windshield reflections": 0.9,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 84,
+        "cpuSubmitMs": 33.099999994039536,
+        "callbackIntervalMs": 33.400000000001455,
+        "stagesMs": {
+          "windshield skinning": 1.5,
+          "windshield scenery": 0.6,
+          "windshield posed packing": 1.1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.3,
+          "windshield reflections": 0.6,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 85,
+        "cpuSubmitMs": 34.1000000089407,
+        "callbackIntervalMs": 33.299999999995634,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0.6,
+          "windshield posed packing": 0.9,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.3,
+          "windshield reflections": 0.7,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 86,
+        "cpuSubmitMs": 32.8999999910593,
+        "callbackIntervalMs": 50,
+        "stagesMs": {
+          "windshield skinning": 2.1,
+          "windshield scenery": 0.7,
+          "windshield posed packing": 0.9,
+          "windshield geometry upload": 0.4,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.2,
+          "windshield reflections": 0.7,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 87,
+        "cpuSubmitMs": 34.20000000298023,
+        "callbackIntervalMs": 33.200000000004366,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0.6,
+          "windshield posed packing": 1,
+          "windshield geometry upload": 0.4,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.3,
+          "windshield reflections": 0.5,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 88,
+        "cpuSubmitMs": 33.8999999910593,
+        "callbackIntervalMs": 33.400000000001455,
+        "stagesMs": {
+          "windshield skinning": 1.4,
+          "windshield scenery": 0.7,
+          "windshield posed packing": 0.9,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.4,
+          "windshield reflections": 0.5,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 89,
+        "cpuSubmitMs": 35,
+        "callbackIntervalMs": 33.299999999995634,
+        "stagesMs": {
+          "windshield skinning": 1.5,
+          "windshield scenery": 0.7,
+          "windshield posed packing": 1.1,
+          "windshield geometry upload": 0.3,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.2,
+          "windshield reflections": 0.3,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 90,
+        "cpuSubmitMs": 35.1000000089407,
+        "callbackIntervalMs": 50,
+        "stagesMs": {
+          "windshield skinning": 1.5,
+          "windshield scenery": 0.5,
+          "windshield posed packing": 1,
+          "windshield geometry upload": 0.4,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.2,
+          "windshield reflections": 0.3,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 91,
+        "cpuSubmitMs": 32.79999999701977,
+        "callbackIntervalMs": 33.30000000000291,
+        "stagesMs": {
+          "windshield skinning": 1.5,
+          "windshield scenery": 0.5,
+          "windshield posed packing": 2,
+          "windshield geometry upload": 0.4,
+          "windshield placement upload": 0,
+          "windshield ray update": 0.3,
+          "windshield reflections": 0.3,
+          "cabin shadow": 0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 113,
+        "cpuSubmitMs": 46.099999994039536,
+        "callbackIntervalMs": 33.400000000001455,
+        "stagesMs": {
+          "windshield reflections": 0,
+          "cabin shadow": 15.9
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 114,
+        "cpuSubmitMs": 32.20000000298023,
+        "callbackIntervalMs": 49.900000000001455,
+        "stagesMs": {
+          "windshield reflections": 0,
+          "cabin shadow": 2.0
+        },
+        "pipelines": {}
+      },
+      {
+        "index": 115,
+        "cpuSubmitMs": 31.400000005960464,
+        "callbackIntervalMs": 33.39999999999418,
+        "stagesMs": {
+          "windshield reflections": 0,
+          "cabin shadow": 2.0
+        },
+        "pipelines": {}
+      }
+    ],
+    "newPipelines": [
+      {
+        "frame": 1,
+        "pass": "shadow 0",
+        "family": "vegetation",
+        "ancestry": [
+          "Sea grape: leaves",
+          "Coastal vegetation",
+          "Shadow Map [ ID: 7204 ]"
+        ],
+        "material": "BIOTA thin leaf (sea-grape, 420 micrometres)",
+        "method": "createRenderPipeline",
+        "label": "renderPipeline_ShadowMaterial_1249"
+      }
+    ],
+    "pace": {
+      "readyMs": 40778.5,
+      "settledDraw": {
+        "startMs": 38569.79999999702,
+        "ms": 2205.7000000029802,
+        "gullMeshes": 3
+      },
+      "windshieldPreparation": {
+        "startMs": 5191.5,
+        "ms": 5661.4000000059605,
+        "placements": 7374,
+        "geometryBytes": 123021344,
+        "frameBytes": 1297760,
+        "reservedGeometryBytes": 125108224,
+        "reservedFrameBytes": 65536,
+        "pinnedGeometryBytes": 60396192,
+        "posedUploadBytes": 0,
+        "posedAuxiliaryBytes": 160968,
+        "posedStagingTextureBytes": 0
+      },
+      "traversals": [
+        {
+          "run": 0,
+          "fps": 29.38199056813408,
+          "p95Ms": 50.099999999998545,
+          "p99Ms": 50.200000000004366,
+          "maxMs": 50.200000000004366
+        },
+        {
+          "run": 1,
+          "fps": 35.34618469124071,
+          "p95Ms": 33.400000000001455,
+          "p99Ms": 33.400000000001455,
+          "maxMs": 33.5
+        },
+        {
+          "run": 2,
+          "fps": 30.126582278481013,
+          "p95Ms": 50.099999999998545,
+          "p99Ms": 50.099999999998545,
+          "maxMs": 50.10000000000582
+        },
+        {
+          "run": 3,
+          "fps": 30.512038152867888,
+          "p95Ms": 50,
+          "p99Ms": 50.099999999998545,
+          "maxMs": 50.10000000000582
+        }
+      ]
+    }
+  }
+}

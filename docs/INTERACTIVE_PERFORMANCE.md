@@ -221,3 +221,32 @@ In the separate uninstrumented runs, first submission fell from **384.7 to 32.8 
 ![First eight animation callback intervals before and after preparing the shadow draw](media/interactive-performance/f701906/first-use/opening.png)
 
 The candidate still missed the focused first-traversal pacing target. Its first p95 was **50.1 ms**, p99 **66.7 ms**, and maximum **66.8 ms**. Each of the three warmed traversals had p95 **33.4 ms**. Both fresh registered traces found three more pipelines and 128 buffer allocations at sample 113 while drawing turf, oak leaves and oak wood into a shadow map. First-use CPU peaks also recur near samples 71 and 74. The six default-start loading measurements and later station frames remain open. The preparation is an experiment on the local build.
+
+## Windshield and cabin work on the first station traversal
+
+The two late peaks came from different passes. At station sample 74 the windshield first needed 2,953,200 additional bytes of triangle and intersection data. Its CPU update took 18.2 ms outside the separately timed skinning, scenery selection, posed packing and upload stages. At sample 113 the driver’s local sun map became active at a weight of 0.010. Its actual light ID matched the shadow draw. That projection created three pipelines for rooted turf, oak leaves and wood and 128 buffers. It accounted for 30.5 ms of the frame’s 59.4 ms CPU submission. [Stage timings and source fingerprints](media/interactive-performance/f701906/material-activation/activation.json) · [Control trace](media/interactive-performance/f701906/material-activation/control-trace.json.gz)
+
+A separate candidate drew the local cabin shadow once during startup and prepacked static windshield geometry within one additional reflection radius. The first drive created none of the three cabin pipelines. The environment part of the map was ready, but the car still needed 90 per-part buffers and took 13.6 ms of the 15.9 ms cabin pass. The frame-74 windshield update fell to 0.5 ms outside the timed substages. At five active points, a new query of the scene index bypassed the cache and found the identical 23, 25, 25, 25 and 25 source placements and world matrices as the cache. All 480 registered camera, vehicle and detail snapshots matched. [Candidate trace](media/interactive-performance/f701906/material-activation/candidate-trace.json.gz) · [Patch on the settled-draw trial](media/interactive-performance/f701906/material-activation/residency-trial.patch.gz)
+
+| First-playable station run | Settled shadow draw | Wider scenery preparation |
+| --- | ---: | ---: |
+| First traversal p95 / p99 / max | 50.1 / 66.7 / 66.8 ms | 50.1 / 50.2 / 50.2 ms |
+| Frames per second across the first traversal | 29.63 | 29.38 |
+| Warmed p95 across the next three traversals | 33.4 / 33.4 / 33.4 ms | 33.4 / 50.1 / 50.0 ms |
+| Geometry packed at the opening | 82.59 MB | 123.02 MB |
+
+The broader preparation increased packed geometry by **40.43 MB**. It left the first-traversal p95 above the 33.3 ms budget. This version stays in the experiments. The subsequent candidate restricts prepacking to spare capacity in the existing allocation and prepares the car's own close-shadow bindings. [All settled-control intervals](media/interactive-performance/f701906/material-activation/control-pace.json.gz) · [All candidate intervals and preparation costs](media/interactive-performance/f701906/material-activation/candidate-pace.json.gz)
+
+## Cost of the relative foliage motion correction
+
+The `0e67e2f` and `671da67` builds differ only in the image pipeline and temporal visibility shader. Each used the same high-profile 1080p foreground browser, RX 7800 XT, private fleet, route, exposure and rendering settings. After replaying the complete eight-second segment to warm it, the harness measured two passes over the 240 poses between 34 and 42 seconds.
+
+| Warmed segment | Previous temporal resolve | Relative foliage motion |
+| --- | ---: | ---: |
+| Rate on passes one / two | 32.22 / 32.22 fps | 32.89 / 32.89 fps |
+| p95 interval, both passes | 33.4 ms | 33.4 ms |
+| p99 interval, passes one / two | 33.4 / 50.0 ms | 33.5 / 33.5 ms |
+| Maximum interval, passes one / two | 33.5 / 50.0 ms | 33.5 / 50.1 ms |
+| Median CPU submission, passes one / two | 28.2 / 27.9 ms | 27.8 / 27.5 ms |
+
+The temporal correction preserved pacing in this registered part of the heavy route. Between-session variance and the 16.7 ms presentation cadence limit interpretation of the small average difference. [Current-art release control](media/interactive-performance/671da67/control-heavy.json.gz) · [Temporal candidate](media/interactive-performance/671da67/candidate-heavy.json.gz) · [Matched camera and four full-resolution image comparisons](media/interactive-performance/671da67/heavy.json)
