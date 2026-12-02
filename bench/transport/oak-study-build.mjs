@@ -8,6 +8,12 @@ const linearTemporal = process.env.BIOTA_OAK_LINEAR_TAA === '1';
 let amendedTemporal = false;
 const stockVisibility = process.env.BIOTA_OAK_STOCK_VISIBILITY === '1';
 let amendedVisibility = false;
+const edgeControl=process.env.BIOTA_OAK_STABLE_EDGE==='1';
+let amendedEdge=false;
+const motionControl = process.env.BIOTA_OAK_PREVIOUS_FLOW === '1';
+let amendedVelocity = false;
+if ([edgeControl, stockVisibility, motionControl].filter(Boolean).length > 1)
+  throw Error('Choose one visibility control');
 if (!['/oak-study/', '/oak-scaffold/', '/oak-released/', '/oak-street/', '/oak-field-street/'].includes(base)) throw Error('Unknown oak review path');
 // The published first specimen gives the same 14.113426842226772 m above-root
 // extent for all three native cameras. Keep that lens and eye after remodeling.
@@ -23,6 +29,35 @@ await build({
       name: 'oak-study',
       enforce: 'pre',
       transform(src, id) {
+        const sourcePath = id.replaceAll('\\', '/');
+        if (motionControl && sourcePath.endsWith('/src/renderer/pipeline.ts')) {
+          const hook = 'validateTemporalVisibility(temporal,this.camera);';
+          if (src.split(hook).length !== 2) throw Error('Missing previous-motion attachment site');
+          amendedVelocity = true;
+          return src.replace(hook, "validateTemporalVisibility(temporal,this.camera,scenePass.getPreviousTextureNode('velocity'));");
+        }
+        if (motionControl && sourcePath.endsWith('/src/renderer/temporal-visibility.ts')) {
+          const signature = 'camera: PerspectiveCamera)';
+          const hook = 'return occluded.select(pass.beautyNode.sample(at), filtered);';
+          if ([signature,hook].some(marker => src.split(marker).length !== 2)) throw Error('Missing previous-motion resolve');
+          amendedVisibility = true;
+          return src.replace(signature,'camera: PerspectiveCamera, previousMotion: TextureNode)')
+            .replace(hook,`// Both frames express unjittered motion in NDC. At a static
+              // cutout, jitter can change the visible depth without moving either surface.
+              // Compare the preceding foreground flow with the newly revealed background.
+              const oldPixel = oldUV.div(pass._invSize).floor().clamp(vec2(0), vec2(1).div(pass._invSize).sub(1));
+              const foregroundFlow = previousMotion.load(oldPixel).xy.mul(vec2(.5,-.5));
+              const backgroundFlow = at.sub(oldUV);
+              const separated = length(foregroundFlow.sub(backgroundFlow).div(pass._invSize)).greaterThan(.75);
+              return occluded.and(separated).select(pass.beautyNode.sample(at), filtered);`);
+        }
+        if(edgeControl && id.replaceAll('\\','/').endsWith('/src/renderer/temporal-visibility.ts')){
+          const hook='return occluded.select(pass.beautyNode.sample(at), filtered);';
+          if(src.split(hook).length!==2)throw Error('Oak depth-control hook moved');
+          amendedEdge=true;
+          return "import {stableSubpixelEdge} from '/bench/transport/oak-history-visibility.ts';\n"+src.replace(hook,
+            'return stableSubpixelEdge({depth:pass.depthNode,velocity:pass.velocityNode,inverseProjection:pass._cameraProjectionMatrixInverse,previousView:previousViewFromCurrent,previousProjection,invSize:pass._invSize,at,oldZ:previousZ,disoccluded:occluded,filtered,current:pass.beautyNode.sample(at)});');
+        }
         if(stockVisibility && id.replaceAll('\\','/').endsWith('/src/renderer/pipeline.ts')) {
           const hook='validateTemporalVisibility(temporal,this.camera);';
           if(src.split(hook).length!==2)throw Error('Temporal visibility hook moved');
@@ -65,3 +100,7 @@ await writeFile(
 );
 
 if(stockVisibility && !amendedVisibility)throw Error('Missing stock visibility control');
+
+if(edgeControl&&!amendedEdge)throw Error('Missing stable-edge temporal study');
+
+if (motionControl && !(amendedVisibility && amendedVelocity)) throw Error('Missing previous-motion experiment');

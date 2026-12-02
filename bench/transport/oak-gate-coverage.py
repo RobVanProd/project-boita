@@ -12,7 +12,7 @@ p.add_argument("output",type=Path)
 p.add_argument("--lights",nargs="+",default=["back","front","overcast","quarter"])
 p.add_argument("--prefix",default="mid")
 p.add_argument("--resolved",action="store_true",help="Compare the stationary temporal matte against the integrated reference")
-p.add_argument("--stage",choices=["scene","preAA","resolved"])
+p.add_argument("--stage",choices=["scene","preAA","resolved","resolved-mean","resolved-cycle"])
 a=p.parse_args()
 rows=[]
 for light in a.lights:

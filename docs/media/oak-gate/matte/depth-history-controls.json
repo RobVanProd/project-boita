@@ -1,0 +1,211 @@
+{
+  "stock-first": {
+    "bundle": "05b91fd76c02e3391dd6d780badddb16460fb49e787c863bb2193fd182745bbf",
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "geometry": "06c5342b1d3b976fe525a9cf611fd982e71bc01df4d4283e9e0ab4a8a3f8d71b",
+    "jitter": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "resolved-cycle": [
+      {
+        "light": "back",
+        "region": "left",
+        "pixels": "17600",
+        "nativeFraction": "0.6059977412223816",
+        "referenceFraction": "0.6237861514091492",
+        "primaryIDDifferences": "[0, 0]",
+        "coverageDeltaPoints": "-1.7788382768630981",
+        "silhouetteIoU": "0.8833199143409729",
+        "seedDeltaPoints": "0.0052823154255747795"
+      },
+      {
+        "light": "back",
+        "region": "right",
+        "pixels": "17600",
+        "nativeFraction": "0.5502372980117798",
+        "referenceFraction": "0.562289834022522",
+        "primaryIDDifferences": "[0, 0]",
+        "coverageDeltaPoints": "-1.2052494287490845",
+        "silhouetteIoU": "0.9022790193557739",
+        "seedDeltaPoints": "0.0021306818816810846"
+      }
+    ],
+    "resolved": [
+      {
+        "light": "back",
+        "region": "left",
+        "pixels": "17600",
+        "nativeFraction": "0.6056200265884399",
+        "referenceFraction": "0.6237861514091492",
+        "primaryIDDifferences": "[0, 0]",
+        "coverageDeltaPoints": "-1.8166130781173706",
+        "silhouetteIoU": "0.8670210838317871",
+        "seedDeltaPoints": "0.0052823154255747795"
+      },
+      {
+        "light": "back",
+        "region": "right",
+        "pixels": "17600",
+        "nativeFraction": "0.5512889623641968",
+        "referenceFraction": "0.562289834022522",
+        "primaryIDDifferences": "[0, 0]",
+        "coverageDeltaPoints": "-1.1000862121582031",
+        "silhouetteIoU": "0.8859445452690125",
+        "seedDeltaPoints": "0.0021306818816810846"
+      }
+    ],
+    "scene": [
+      {
+        "light": "back",
+        "region": "left",
+        "pixels": "17600",
+        "nativeFraction": "0.6170951724052429",
+        "referenceFraction": "0.6237861514091492",
+        "primaryIDDifferences": "[0, 0]",
+        "coverageDeltaPoints": "-0.6691007018089294",
+        "silhouetteIoU": "0.8933320641517639",
+        "seedDeltaPoints": "0.0052823154255747795"
+      },
+      {
+        "light": "back",
+        "region": "right",
+        "pixels": "17600",
+        "nativeFraction": "0.5614115595817566",
+        "referenceFraction": "0.562289834022522",
+        "primaryIDDifferences": "[0, 0]",
+        "coverageDeltaPoints": "-0.08782403916120529",
+        "silhouetteIoU": "0.9158562421798706",
+        "seedDeltaPoints": "0.0021306818816810846"
+      }
+    ]
+  },
+  "edge-first": {
+    "bundle": "f80f5740201bcd1b048cab5679041fc7875fe8e5d644ef64840396ade51b1f2a",
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "geometry": "06c5342b1d3b976fe525a9cf611fd982e71bc01df4d4283e9e0ab4a8a3f8d71b",
+    "jitter": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cycle": [
+      {
+        "light": "back",
+        "region": "left",
+        "pixels": "17600",
+        "nativeFraction": "0.592758059501648",
+        "referenceFraction": "0.6237861514091492",
+        "primaryIDDifferences": "[0, 0]",
+        "coverageDeltaPoints": "-3.102808713912964",
+        "silhouetteIoU": "0.8592362403869629",
+        "seedDeltaPoints": "0.0052823154255747795"
+      },
+      {
+        "light": "back",
+        "region": "right",
+        "pixels": "17600",
+        "nativeFraction": "0.542304277420044",
+        "referenceFraction": "0.562289834022522",
+        "primaryIDDifferences": "[0, 0]",
+        "coverageDeltaPoints": "-1.9985549449920654",
+        "silhouetteIoU": "0.8806217312812805",
+        "seedDeltaPoints": "0.0021306818816810846"
+      }
+    ],
+    "resolved": [
+      {
+        "light": "back",
+        "region": "left",
+        "pixels": "17600",
+        "nativeFraction": "0.592930257320404",
+        "referenceFraction": "0.6237861514091492",
+        "primaryIDDifferences": "[0, 0]",
+        "coverageDeltaPoints": "-3.0855939388275146",
+        "silhouetteIoU": "0.8353190422058105",
+        "seedDeltaPoints": "0.0052823154255747795"
+      },
+      {
+        "light": "back",
+        "region": "right",
+        "pixels": "17600",
+        "nativeFraction": "0.5432422757148743",
+        "referenceFraction": "0.562289834022522",
+        "primaryIDDifferences": "[0, 0]",
+        "coverageDeltaPoints": "-1.9047571420669556",
+        "silhouetteIoU": "0.8581709265708923",
+        "seedDeltaPoints": "0.0021306818816810846"
+      }
+    ]
+  },
+  "roi": "Left and right 160 by 110 rectangles in a 320 by 180 registered camera. Percentage-point errors use the two-seed Cycles unit-emission occupancy."
+}
