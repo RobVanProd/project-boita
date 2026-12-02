@@ -1,0 +1,60 @@
+{
+  "timeRange": "One complete path starting at t=42, sampled at 4 Hz including the next enclosing quarter second. Noon also includes every 1/60 s in the registered six-second clip.",
+  "probe": "58 sections by 23 samples on moulded liner, tested in world space against the triangles of the displaced ocean grid.",
+  "out": [
+    {
+      "weather": "night",
+      "wind": 0.32,
+      "curvePoses": 275,
+      "pointsPerPose": 1334,
+      "minimumClearanceMetres": 0.28585545746314295,
+      "timeOfMinimum": 56.75,
+      "immersed": 0
+    },
+    {
+      "weather": "dusk",
+      "wind": 0.42,
+      "curvePoses": 275,
+      "pointsPerPose": 1334,
+      "minimumClearanceMetres": 0.2761453584228044,
+      "timeOfMinimum": 56.75,
+      "immersed": 0
+    },
+    {
+      "weather": "sunset",
+      "wind": 0.7,
+      "curvePoses": 275,
+      "pointsPerPose": 1334,
+      "minimumClearanceMetres": 0.24894467857809938,
+      "timeOfMinimum": 56.75,
+      "immersed": 0
+    },
+    {
+      "weather": "noon",
+      "wind": 0.5,
+      "curvePoses": 611,
+      "pointsPerPose": 1334,
+      "minimumClearanceMetres": 0.2683753881468705,
+      "timeOfMinimum": 56.75,
+      "immersed": 0
+    },
+    {
+      "weather": "overcast",
+      "wind": 0.9,
+      "curvePoses": 275,
+      "pointsPerPose": 1334,
+      "minimumClearanceMetres": 0.2295085369777082,
+      "timeOfMinimum": 56.75,
+      "immersed": 0
+    },
+    {
+      "weather": "wet",
+      "wind": 0.8,
+      "curvePoses": 275,
+      "pointsPerPose": 1334,
+      "minimumClearanceMetres": 0.23922706581461994,
+      "timeOfMinimum": 56.75,
+      "immersed": 0
+    }
+  ]
+}
