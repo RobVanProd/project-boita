@@ -1,3 +1,5 @@
+import { batchSettlementCasters } from './renderer/vehicle-shadows';
+import { retainInstanceMatrixUploads } from './renderer/instance-matrix-uploads';
 import { TrafficReflections } from './atmosphere/traffic-reflections';
 import { isTransportView, TRANSPORT_VIEWS } from './renderer/transport-inspection';
 import { loadCoastalIrradiance } from './atmosphere/irradiance';
@@ -309,6 +311,8 @@ async function start(){
     const windshieldMode=query.get('windshieldReflections')??(quality==='mobile'?'off':'rays');
     const windshieldReflections=context.backend==='webgpu' && heroPane instanceof Mesh && ['near','rays'].includes(windshieldMode)
       ? new WindshieldReflections(context.renderer,scene,heroPane,vehicles.group,[terrain.group,settlement.group,plants.group],atmosphere,windshieldMode==='rays') : undefined;
+    batchSettlementCasters(settlement.group);
+    if (context.backend === 'webgpu') retainInstanceMatrixUploads(context.renderer, plants.group);
     pipeline=new ImagePipeline(context.renderer,scene,camera,quality,diagnostic,atmosphere.skyProjection.value,field,query.get('screenGI')==='legacy'?'legacy':query.get('screenGI')==='off'?'off':'on',trafficReflections,windshieldReflections);
     // Compile during the first real pass. Precompiling the default framebuffer
     // caches single-output materials for the later normal/velocity attachments.

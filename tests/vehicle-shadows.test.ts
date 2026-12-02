@@ -4,7 +4,7 @@ import {
   BackSide, BoxGeometry, DoubleSide, FrontSide, Group, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, OrthographicCamera, PerspectiveCamera, Texture, Vector3,
 } from 'three';
-import { batchVehicleCasters, RIGID_SHADOW_LAYER } from '../src/renderer/vehicle-shadows';
+import { batchSettlementCasters, batchVehicleCasters, RIGID_SHADOW_LAYER } from '../src/renderer/vehicle-shadows';
 
 test('vehicle shadow triangles follow their rigid parent and preserve culling and excluded casters', () => {
   const car = new Group(), wheel = new Group();
@@ -47,4 +47,26 @@ test('vehicle shadow triangles follow their rigid parent and preserve culling an
     }
     assert.equal(cursor, proxy.geometry.index!.count);
   }
+});
+
+test('settlement shadow batching leaves animated fixtures and cutouts independent', () => {
+  const settlement = new Group(), fixture = new Group();
+  settlement.add(fixture);
+  function caster(parent: Group, material: MeshBasicMaterial) {
+    const mesh = new Mesh(new BoxGeometry(), material);
+    mesh.castShadow = true;
+    parent.add(mesh);
+    return mesh;
+  }
+  const material = new MeshBasicMaterial();
+  const walls = [caster(settlement, material), caster(settlement, material)];
+  const cutout = caster(settlement, new MeshBasicMaterial({ alphaTest: .5 }));
+  const moving = [caster(fixture, material), caster(fixture, material)];
+  batchSettlementCasters(settlement);
+  assert.ok(walls.every(mesh => !mesh.castShadow));
+  assert.ok([cutout, ...moving].every(mesh => mesh.castShadow));
+  assert.equal(fixture.children.length, 2);
+  const proxy = settlement.getObjectByName('rigid-building-shadow') as Mesh;
+  assert.ok(proxy?.castShadow && proxy.layers.isEnabled(RIGID_SHADOW_LAYER));
+  assert.equal(proxy.geometry.index?.count, walls.reduce((n, mesh) => n + mesh.geometry.index!.count, 0));
 });

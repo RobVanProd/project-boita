@@ -23,13 +23,13 @@ The scoring threshold was set before the new recording. Each route needs p95 ≤
 
 The complete street at `840110b` missed the rolling 30 fps gate in all three traversals. They used the corrected private lamp masks and the ordinary curved-pane reflection setting. The camera passed the slower section on every run.
 
-| Ordinary V6 wet, same foreground process | Mean | p95 | p99 | Maximum | Worst ten seconds | 35�55 s section |
+| Ordinary V6 wet, same foreground process | Mean | p95 | p99 | Maximum | Worst ten seconds | 35–55 s section |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | First controllable tour | 37.95 fps | 33.5 ms | 50.2 ms | 100.2 ms | 27.50 fps | 560 frames / 20.001 s, 28.00 fps |
 | First complete-route-warmed tour | 37.36 fps | 50.0 ms | 50.1 ms | 50.3 ms | 26.90 fps | 547 frames / 19.984 s, 27.37 fps |
 | Second complete-route-warmed tour | 37.93 fps | 33.5 ms | 50.1 ms | 50.3 ms | 27.35 fps | 562 frames / 20.000 s, 28.10 fps |
 
-The nominal 100.2 ms interval was the first pair of renderer callbacks after readiness. The two warmed runs peaked at 50.3 ms. The source of that initial delay remains under investigation. The initial V6 wet navigation took 44.524 s, including 5.662 s for windshield preparation, 28.757 s for the validated first street draw and 4.596 s for preparing the tour. These are single-run route-start figures. The V3 sunset cache-budget experiment above measures a different entry. On the first drive, median CPU submission rose from 16.6 ms in the opening 35 seconds to 33.0 ms at 35�45 seconds and 32.9 ms at 45�55 seconds. Simulation and update cost remained 2.1�2.2 ms. [Full distributions and per-stage startup receipt](media/interactive-performance/840110b/timing.json) � [Every interval and CPU sample](media/interactive-performance/840110b/frames.csv.gz) � [Every rolling window](media/interactive-performance/840110b/rolling-10s.csv.gz)
+The nominal 100.2 ms interval was the first pair of renderer callbacks after readiness. The two warmed runs peaked at 50.3 ms. The source of that initial delay remains under investigation. The initial V6 wet navigation took 44.524 s, including 5.662 s for windshield preparation, 28.757 s for the validated first street draw and 4.596 s for preparing the tour. These are single-run route-start figures. The V3 sunset cache-budget experiment above measures a different entry. On the first drive, median CPU submission rose from 16.6 ms in the opening 35 seconds to 33.0 ms at 35–45 seconds and 32.9 ms at 45–55 seconds. Simulation and update cost remained 2.1–2.2 ms. [Full distributions and per-stage startup receipt](media/interactive-performance/840110b/timing.json) · [Every interval and CPU sample](media/interactive-performance/840110b/frames.csv.gz) · [Every rolling window](media/interactive-performance/840110b/rolling-10s.csv.gz)
 
 Reproduce on a local build with the owner’s fleet installed. Each recorder verifies the full JavaScript SHA-256.
 
@@ -39,3 +39,33 @@ python bench/transport/navigation-report.py bench/results/performance/loading be
 node bench/transport/foreground-tour.mjs http://127.0.0.1:5185 bench/results/performance/tours BUNDLE_SHA256
 python bench/transport/foreground-tour-report.py bench/results/performance/tours bench/results/performance/scored
 ```
+
+
+## Heavy-route submission study
+
+The experiment freezes 240 poses along the production camera path from 44 to 52 seconds of V6 wet. Each candidate uses native 1920 × 1080, the same complete fleet, camera field of view, simulation samples, jitter and screen-light phase. After a complete eight-second route warm-up, two foreground sweeps record uninstrumented submission. A separate sweep captures the same four motion frames. CDP sampling, native draw and buffer counters, and WebGPU timestamps run separately. This excerpt isolates submission behavior. The three ordinary one-minute tours remain the release gate. [Focused recorder](../bench/transport/heavy-tour.mjs) · [Comparison and scoring](../bench/transport/heavy-tour-report.py)
+
+The control submitted about 743 native main-pass draws, 344 traffic-mirror draws and 80, 356 and 374 draws in the three shadow cascades per frame. The main pass issued about 2,550 uniform-buffer writes, averaging 2.81 MB. Vegetation accounted for 1,065 of those writes and 2.31 MB. Against this load, the active GPU pass median was 12.19 ms and its first-to-last timestamp span was 41.55 ms. The instrumented CPU means included 5.63 ms for the wet mirror and 1.79, 4.50 and 4.86 ms for the three shadow cascades. The main pass's 31.43 ms includes these cascades. CPU samples also place object submission, uniform copying and GPUQueue.writeBuffer among the highest self-time stacks. [Native draw/write and timestamp trace](media/interactive-performance/heavy-tour/control-trace.json.gz) · [CPU profile](media/interactive-performance/heavy-tour/control-cpu-profile.json.gz)
+
+| Focused candidate on the fixed original artwork | Median submission, runs 1 / 2 | Throughput, runs 1 / 2 | Four native frames |
+| --- | ---: | ---: | --- |
+| Production control, `840110b` | 34.8 / 34.3 ms | 26.60 / 27.01 fps | Control |
+| Static building depth batches | 33.0 / 32.7 ms | 27.68 / 28.23 fps | One pixel above two code levels |
+| Building and articulated fleet depth batches | 31.9 / 31.9 ms | 28.40 / 28.62 fps | Five pixels above two code levels |
+| Building depth batches and retained foliage matrix buffers | 30.9 / 31.3 ms | 29.75 / 28.45 fps | One pixel above two code levels |
+| Both depth changes and retained foliage buffers | 31.7 / 31.8 ms | 28.97 / 29.09 fps | One pixel above two code levels |
+| All three changes and wet-reflection command bundles | 28.9 / 30.0 ms | 31.04 / 29.81 fps | One pixel above two code levels, maximum 3 |
+
+![Matched heavy-tour submission and frame delivery](media/interactive-performance/heavy-tour/heavy-comparison.png)
+
+The building grouping preserves rigid, opaque geometry and winding. The fleet experiment shares depth bindings while retaining the poses of rotating wheels and individual caster visibility in each cascade. In the foliage trial, the renderer retains native allocations containing unchanged instance-matrix arrays, identified by their exact source and update version. The pinned Three.js release uses a uniform buffer for instanced meshes containing up to 1,000 transforms. The tested implementation leaves lighting uniforms and other buffers on their usual update path. The largest four-frame channel difference was 13 out of 255. The source experiments leave complete registered image and pacing statistics. [Buildings](media/interactive-performance/heavy-tour/building.json) · [Fleet depth](media/interactive-performance/heavy-tour/fleet-depth.json) · [Foliage buffers](media/interactive-performance/heavy-tour/instance-uploads.json)
+
+The combined depth and foliage trace reduced main-pass uniform writes from 2,550 to 2,310 and upload volume from 2.81 MB to 0.83 MB per frame. The two farthest cascades fell from approximately 514 and 538 writes to 304 and 316. Their instrumented CPU means dropped from 4.50 and 4.86 ms to 3.73 and 3.99 ms. The first-to-last GPU span moved from 41.55 to 40.17 ms, with active GPU execution at 12.19 and 12.32 ms. Two fleet depth groups cover 79 articulated casters and contain 14.41 MB of packed vertex/index data. The wet-reflection candidate records opaque donor draws in per-vehicle GPU command bundles; this last row still needs the close-road motion control and the complete normal route. [Combined depth and foliage results](media/interactive-performance/heavy-tour/combined.json) · [Wet-reflection trial](media/interactive-performance/heavy-tour/bundles.json)
+
+A separate branch computed shore-foam normals with a specialised strip loop. It produced bit-identical Float32 normals, including degenerate strips. The isolated warmed CPU cost moved from about 0.042 to 0.007 ms per call. The production code retains Three's standard normal calculation. A larger cost in the earlier trace included the former geometric wake ribbon. [Isolated normal-kernel timings](media/interactive-performance/heavy-tour/foam-microtime.json)
+
+The final ablation removed the 14.41 MB fleet depth table while retaining the building grouping, foliage upload guard and wet-mirror command bundles. It delivered **30.71 and 29.51 fps**, with median CPU submission of 29.6 and 29.9 ms. The packed fleet trial's roughly 0.3 fps advantage sits inside the variation between runs. The production code retains the original articulated fleet shadow representation. The focused experiment does not close the ordinary full-route 30 fps gate. [Ablation score](media/interactive-performance/heavy-tour/no-fleet.json) · [Raw samples](media/interactive-performance/heavy-tour/no-fleet-pace.json.gz)
+
+The close-road holdout reads the two actual RGBA16F wet-road attachments at ten registered transit, close/far-detail, single-donor and restored-donor poses. Every donor coverage pixel matched and no shared hit moved by more than 2 cm. Five covered pixels in total differed by more than 0.01 linear radiance. The close control includes the additional experimental depth table; it does not enter the mirror donor scene. The raw captures also established a separate coverage defect in the previous hit-position attachment: the secondary target clears empty pixels to (0,0,0,1). The receiver read that last channel as coverage. Each comparison below uses the radiance target's physical coverage. [Full raw-buffer score](media/interactive-performance/heavy-tour/near-mirror.json) · [Capture and registration](../bench/transport/traffic-bundle-holdout.mjs) · [Scorer](../bench/transport/score-traffic-bundles.py)
+
+![Pickup and registered wet-road reflection captures](media/interactive-performance/heavy-tour/near-mirror.jpg)

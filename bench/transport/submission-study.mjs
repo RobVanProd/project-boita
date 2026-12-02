@@ -7,7 +7,7 @@ import path from 'node:path';
 import {installSubmissionAudit} from './submission-instrument.mjs';
 
 const [base,out,mode='trace',presentation='headless',variant='ordinary']=process.argv.slice(2);
-if (!['ordinary','stills','prepare-launch','prepare-control'].includes(variant)) throw Error('Unknown trial option');
+if (!['ordinary','stills','prepare-launch','prepare-control','first-playable'].includes(variant)) throw Error('Unknown trial option');
 if(!['trace','pace','still'].includes(mode)||!['foreground','headless'].includes(presentation)||!out) {
   throw Error('Usage: node bench/transport/submission-study.mjs URL OUTPUT trace|pace|still foreground|headless');
 }
@@ -31,6 +31,18 @@ try{
     return {frames,visibility:document.visibilityState,focus:document.hasFocus(),width:innerWidth,height:innerHeight,screen:[screen.width,screen.height],dpr:devicePixelRatio};
   });
   const idle=await cadence();
+  if (variant === 'first-playable') {
+    if (mode !== 'pace' || presentation !== 'foreground') throw Error('First playable requires an uninstrumented foreground run');
+    await page.addInitScript(() => {
+      const observer = new MutationObserver(() => {
+        if (!window.__BIOTA__?.ready || !document.getElementById('loading')?.hidden) return;
+        window.__BIOTA_TRANSPORT__.stopLoop();
+        window.__stationReadyAt = performance.now();
+        observer.disconnect();
+      });
+      observer.observe(document, {subtree:true, childList:true, attributes:true, attributeFilter:['hidden']});
+    });
+  }
   await page.goto(url.href,{waitUntil:'domcontentloaded'});await page.bringToFront();
   await page.waitForFunction(()=>window.__BIOTA__?.ready||document.querySelector('#unsupported')?.hidden===false,null,{timeout:180000});
   const settings=await page.evaluate(r=>{
@@ -53,6 +65,7 @@ try{
     const d=a.getDiagnostics(false);
     const firstDraw=performance.getEntriesByName('biota-first-draw')[0];
     return {adapter:d.adapter,backend:d.backend,commit:d.commit,detail:s.fleetDetail?.(),viewport:[innerWidth,innerHeight],focus:document.hasFocus(),visibility:document.visibilityState,browser:navigator.userAgent,
+      firstPlayableReadyAt:window.__stationReadyAt??null,
       firstDraw:firstDraw?{startMs:firstDraw.startTime,ms:firstDraw.duration,...firstDraw.detail}:null};
   },recipe);
   if(settings.backend!=='webgpu'||/swiftshader|llvmpipe|software|warp/i.test(JSON.stringify(settings.adapter)))throw Error('Hardware WebGPU required');
@@ -77,7 +90,11 @@ try{
     finally {for(const o of culled)o.frustumCulled=true;}
     return {ms:performance.now()-start,parts:culled.length};
   },variant==='prepare-launch'):null;
-  await page.evaluate(async()=>{for(let i=0;i<64;i++){await new Promise(requestAnimationFrame);window.__submissionStep(0)}});
+  if (variant === 'first-playable') {
+    if (!Number.isFinite(settings.firstPlayableReadyAt)) throw Error('Missed first interactive station state');
+  } else {
+    await page.evaluate(async()=>{for(let i=0;i<64;i++){await new Promise(requestAnimationFrame);window.__submissionStep(0)}});
+  }
   const cdp=await page.context().newCDPSession(page);
   if(mode==='trace'){
     await page.evaluate(installSubmissionAudit);

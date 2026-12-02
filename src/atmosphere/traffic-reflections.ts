@@ -16,7 +16,7 @@ import {
   Vector3,
 } from 'three';
 import Color4 from 'three/src/renderers/common/Color4.js';
-import { MeshStandardNodeMaterial, type Node, type NodeBuilder, type WebGPURenderer } from 'three/webgpu';
+import { BundleGroup, MeshStandardNodeMaterial, type Node, type NodeBuilder, type WebGPURenderer } from 'three/webgpu';
 import {
   cameraPosition,
   float,
@@ -51,7 +51,10 @@ export class TrafficReflections {
   private readonly matrix = new Matrix4();
   private readonly enable = uniform(0);
   private readonly size = uniform(new Vector2());
-  private readonly actual = new Map<Mesh, { shell: Mesh; parents: Group[] }>();
+  private readonly actual = new Map<Mesh, { shell: Mesh; parents: Group[]; bundle?: BundleGroup; submitted?: boolean }>();
+  private readonly bundleOwners = new Map<Group, BundleGroup>();
+  private readonly dirtyBundles = new Set<BundleGroup>();
+  private readonly mirrorFrustum = new Frustum();
   private readonly names = new Set<string>();
   private readonly roadCells: Box3[];
   private readonly releaseMaterials: (() => void)[] = [];
@@ -242,14 +245,30 @@ export class TrafficReflections {
       for (let p = o.parent; p && p !== this.cars; p = p.parent) parents.push(p as Group);
       this.names.add(o.material.name);
       added.push(o);
-      this.actual.set(o, { shell, parents });
-      this.donors.add(shell);
+      const owner = parents.at(-1);
+      let bundle: BundleGroup | undefined;
+      if (owner && root === this.cars && !o.material.transmission && !o.material.transmissionNode) {
+        bundle = this.bundleOwners.get(owner);
+        if (!bundle) {
+          bundle = new BundleGroup();
+          // A recorded draw can reuse its binding commands while Three still
+          // updates vehicle transforms, lighting uniforms and animated materials.
+          bundle.static = false;
+          this.bundleOwners.set(owner, bundle);
+          this.donors.add(bundle);
+        }
+      }
+      this.actual.set(o, {shell, parents, bundle});
+      (bundle ?? this.donors).add(shell);
     });
     this.lastTime=-Infinity;
     return ()=>{
       for(const mesh of added){
         const entry=this.actual.get(mesh);
-        if(entry)this.donors.remove(entry.shell);
+        if (entry) {
+          entry.shell.removeFromParent();
+          if (entry.bundle) entry.bundle.needsUpdate = true;
+        }
         this.actual.delete(mesh);
       }
       this.names.clear();
@@ -301,6 +320,8 @@ export class TrafficReflections {
     this.releaseMaterials.forEach((restore) => restore());
     this.target.dispose();
     this.actual.clear();
+    this.bundleOwners.clear();
+    this.dirtyBundles.clear();
     this.subsetMeshes = [];
     this.donors.clear();
   }
@@ -319,8 +340,10 @@ export class TrafficReflections {
     r.getDrawingBufferSize(this.drawSize);
     const width = Math.max(8, Math.ceil(this.drawSize.x * this.resolutionScale)),
       height = Math.max(8, Math.ceil(this.drawSize.y * this.resolutionScale));
+    const environmentChanged = this.donors.environment !== this.scene.environment;
+    const sizeChanged = width !== this.lastWidth || height !== this.lastHeight;
     if (
-      !this.forceRefresh &&
+      !environmentChanged && !this.forceRefresh &&
       this.lastTime === this.air.state.time &&
       this.lastView.equals(camera.matrixWorld) &&
       this.lastProjection.equals(camera.projectionMatrix) &&
@@ -344,6 +367,8 @@ export class TrafficReflections {
     this.targetPosition.reflect(this.up).add(this.camera.position);
     this.camera.up.set(0, 1, 0).transformDirection(camera.matrixWorld).reflect(this.up);
     this.camera.lookAt(this.targetPosition);
+    // Keep the copied jittered lens on the very first mirror render as well.
+    this.camera.coordinateSystem = camera.coordinateSystem;
     this.camera.near = camera.near;
     this.camera.far = camera.far;
     this.camera.projectionMatrix.copy(camera.projectionMatrix);
@@ -352,14 +377,30 @@ export class TrafficReflections {
     this.mirrorVP.value.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse);
     // Only donor transforms must be current before the main scene render.
     if (!this.donorSubset) this.cars.updateWorldMatrix(true, true);
-    for (const [model, { shell, parents }] of this.actual) {
+    this.mirrorFrustum.setFromProjectionMatrix(this.mirrorVP.value, this.camera.coordinateSystem);
+    this.dirtyBundles.clear();
+    if (environmentChanged || sizeChanged) {
+      for (const bundle of this.bundleOwners.values()) this.dirtyBundles.add(bundle);
+    }
+    for (const [model, entry] of this.actual) {
+      const {shell,parents,bundle} = entry;
+      if (bundle && shell.geometry !== model.geometry) this.dirtyBundles.add(bundle);
       shell.geometry=model.geometry;
       shell.visible = !this.donorSubset && model.visible && parents.every((p) => p.visible);
       if (shell.visible) {
         shell.matrix.copy(model.matrixWorld);
         shell.matrixWorldNeedsUpdate = true;
       }
+      if (bundle) {
+        shell.matrixWorld.copy(model.matrixWorld);
+        const submitted = shell.visible && (!shell.frustumCulled || this.mirrorFrustum.intersectsObject(shell));
+        if (submitted !== entry.submitted) {
+          this.dirtyBundles.add(bundle);
+          entry.submitted = submitted;
+        }
+      }
     }
+    for (const bundle of this.dirtyBundles) bundle.needsUpdate = true;
     this.donors.environment = this.scene.environment;
     this.donors.environmentIntensity = this.scene.environmentIntensity;
     this.key.position.copy(this.air.sun.position).sub(this.air.sun.target.position);
