@@ -1,7 +1,7 @@
 import type { WindshieldReflections } from '../atmosphere/windshield-reflections';
 import { validateTemporalVisibility } from './temporal-visibility';
 import type { TrafficReflections } from '../atmosphere/traffic-reflections';
-import { Mesh, type Object3D, type RenderTarget, Vector2, type Matrix4, type PerspectiveCamera, type Scene } from 'three';
+import { Mesh, type Object3D, type RenderTarget, Vector2, Matrix4, type PerspectiveCamera, type Scene } from 'three';
 import { PostProcessing, type WebGPURenderer } from 'three/webgpu';
 import { diffuseResponse, transportAttachment, installTransportChannels } from './transport-channels';
 import { TransportInspection, readLinearTarget, type TransportView } from './transport-inspection';
@@ -13,8 +13,8 @@ import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { getRenderProfile, type RenderQuality } from './render-profile';
 
-// r181 keeps the accumulated frame in this render target. Its addon types omit the field.
-type TemporalResolve = ReturnType<typeof traa> & { _historyRenderTarget:RenderTarget };
+// r181 exposes the accumulated frame target and the unjittered motion lens at runtime.
+type TemporalResolve = ReturnType<typeof traa> & { _historyRenderTarget:RenderTarget; _originalProjectionMatrix:Matrix4 };
 
 export type { RenderQuality } from './render-profile';
 export class ImagePipeline {
@@ -26,6 +26,7 @@ export class ImagePipeline {
   private reseedHistory=false;
   private screenLight:ReturnType<typeof ssgi>|null=null;
   private targetSize=new Vector2();
+  private readonly motionLens=new Matrix4();
   private donorTarget:ReturnType<typeof rtt>|null=null;
   private inspector?:TransportInspection;
   private readonly releaseChannels:()=>void;
@@ -67,7 +68,7 @@ export class ImagePipeline {
         // ScenePass is updated once per animation frame. Await a fresh epoch
         // even when the previous readback finished within a single refresh.
         await new Promise<void>(done=>requestAnimationFrame(()=>done()));
-        reader.render();
+        this.withMotionLens(()=>reader.render());
         const next=await readLinearTarget(this.renderer,this.litTarget.renderTarget!);
         if(!sample)sample=next;
         else for(let i=0;i<next.data.length;i++)sample.data[i]+=next.data[i];
@@ -122,6 +123,9 @@ export class ImagePipeline {
       const temporal=traa(this.litTarget,sceneDepth,motion,this.camera);
       validateTemporalVisibility(temporal,this.camera);
       this.temporal=temporal as TemporalResolve;
+      // Materials can survive a quality switch. Keep their lens uniform valid
+      // when a new temporal resolve takes ownership of jitter.
+      this.temporal._originalProjectionMatrix=this.motionLens;
       const history=this.temporal._historyRenderTarget, beauty=this.litTarget.renderTarget;
       const updateTemporal=temporal.updateBefore.bind(temporal);
       temporal.updateBefore=frame=>{
@@ -148,6 +152,16 @@ export class ImagePipeline {
       this.post.outputNode=fxaa(sceneColor);
     }
   }
+  // VelocityNode.setup chooses its lens when the material first compiles. Supply
+  // TRAA's stable, unjittered matrix even during the first lazy draw and raw tour
+  // preparation; both can create scene-pass variants before a temporal callback.
+  private withMotionLens(draw:()=>void) {
+    if (!this.temporal) {draw();return;}
+    const previous=velocity.projectionMatrix, lens=this.temporal._originalProjectionMatrix;
+    lens.copy(this.camera.projectionMatrix);
+    velocity.setProjectionMatrix(lens);
+    try {draw();} finally {velocity.setProjectionMatrix(previous);}
+  }
   render(){
     this.prepareReflections();
     this.skyLens?.copy(this.camera.projectionMatrix);
@@ -156,7 +170,7 @@ export class ImagePipeline {
       const size=this.renderer.getDrawingBufferSize(new Vector2());
       if(!size.equals(this.targetSize)){this.targetSize.copy(size);this.litTarget.setSize(size.x,size.y);this.donorTarget?.setSize(size.x,size.y);}
     }
-    this.post.render();
+    this.withMotionLens(()=>this.post.render());
   }
   /** Prepare the real tour render targets offscreen. The fleet can enter a camera
    * frustum at different times depending on when the user starts the tour. */
@@ -180,7 +194,7 @@ export class ImagePipeline {
         apply(camera);camera.updateMatrixWorld(true);
         if(index===0 && fleet?.warmWetDonors) this.trafficReflections?.prepareTraffic(camera,parts);
         if(index===0) for(const part of unculled) part.frustumCulled=false;
-        renderer.render(this.scene,camera);
+        this.withMotionLens(()=>renderer.render(this.scene,camera));
         if(index===0) for(const part of unculled) part.frustumCulled=true;
       }
     } finally {

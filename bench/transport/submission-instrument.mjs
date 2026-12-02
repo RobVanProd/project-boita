@@ -5,7 +5,7 @@ export function installSubmissionAudit() {
   const groups = new WeakMap();
   let records, pass = 'world update', family = 'pass setup', label = '', object, frame = -1;
   const fresh = () => ({draws:0, uniformWrites:0, uniformBytes:0, bufferWrites:0, bufferBytes:0,
-    buffers:0, allocatedBytes:0, mappedBuffers:0, mappedBytes:0, textureUploads:0,
+    objectCallbacks:0, objectCpuMs:0, buffers:0, allocatedBytes:0, mappedBuffers:0, mappedBytes:0, textureUploads:0,
     textures:0, pipelines:0, asyncPipelines:0, queueSubmits:0});
   let currentRow;
   function row() {
@@ -13,12 +13,28 @@ export function installSubmissionAudit() {
     const key = pass + '/' + family;
     return currentRow ??= records[key] ??= fresh();
   }
+  let activeTimer;
   function scope(change, fn) {
+    const parentTimer=activeTimer;
+    const timer=records && {start:performance.now(), children:0};
+    activeTimer=timer;
     const previous = [pass, family, label, object, currentRow];
     if (change.pass) {pass = change.pass; family = 'pass setup';label = '';object = undefined;}
     if (change.family) {family = change.family;label = change.label;object = change.object;}
     currentRow = null;
-    try {return fn();} finally {[pass, family, label, object, currentRow] = previous;}
+    try {return fn();} finally {
+      if (timer) {
+        const elapsed=performance.now()-timer.start;
+        if (parentTimer) parentTimer.children+=elapsed;
+        if (change.family) {
+          const group=row();
+          group.objectCallbacks++;
+          group.objectCpuMs+=elapsed-timer.children;
+        }
+      }
+      activeTimer=parentTimer;
+      [pass, family, label, object, currentRow] = previous;
+    }
   }
   function wrap(object, name, callback) {
     const native=object?.[name];
@@ -44,7 +60,10 @@ export function installSubmissionAudit() {
       if(p.name.includes('CarConcept-unbranded')) {family='hero coupe';break;}
     }
     if (!family) {
-      if (/traffic|road work pickup|vehicle/i.test(hierarchy)) family='other vehicles';
+      if (hierarchy.includes('Coastal vegetation')) family='vegetation';
+      else if (hierarchy.includes('built environment')) family='built environment';
+      else if (hierarchy.includes('coastal-terrain') || hierarchy.includes('Coastal water and launch')) family='terrain and water';
+      else if (/traffic|road work pickup|vehicle/i.test(hierarchy)) family='other vehicles';
       else if (/vegetation|palm|oak|pennywort|grass|rosettes|groundcover|foliage/i.test(hierarchy)) family='vegetation';
       else if (/settlement|building|shoreline forecourt|yard|marina|road|utility/i.test(hierarchy)) family='built environment';
       else if (/terrain|shore|water/i.test(hierarchy)) family='terrain and water';
@@ -55,6 +74,56 @@ export function installSubmissionAudit() {
     return family;
   }
   for (const [source,{shell}] of app.trafficReflections.actual) groups.set(shell,assign(source));
+  // Record exact registered geometry submissions independently of object creation IDs.
+  const geometryPaths=new WeakMap(), namedPaths=new WeakMap(), groundSources=new WeakMap();
+  const groundFrames=[], groundNames=[], groundIds=new Map();
+  const sourceGroundName=/^(Meadow grass cell |Dune grass cell |Photographic verge |Station margin grass |Bank grass runners |Pennywort on the mown verge )/;
+
+  const shadowNames=[], namedShadowSources=[], shadowKeys=new Map(), shadowFrames=[];
+  function nameMeshes(parent, path, parentName) {
+    const siblings=new Map();
+    parent.children.forEach((child, i) => {
+      const label=child.type+':'+child.name;
+      const occurrence=siblings.get(label)??0;
+      siblings.set(label,occurrence+1);
+      const authored=parentName+'/'+label+'#'+occurrence;
+      if (child.isMesh) namedPaths.set(child,authored);
+      const key=path+'/'+i+':'+child.name;
+      if (child.isMesh) geometryPaths.set(child,key);
+      const ground = child.userData.groundSourceCells ?? (child.isInstancedMesh && sourceGroundName.test(child.name) ? [{name:child.name,start:0}] : []);
+      if (ground.length) {
+        const ranges=new Map();
+        for (const {name,start} of ground) {
+          if (!groundIds.has(name)) {groundIds.set(name,groundNames.length);groundNames.push(name);}
+          ranges.set(start,groundIds.get(name));
+        }
+        groundSources.set(child,ranges);
+      }
+      nameMeshes(child,key,authored);
+    });
+  }
+  nameMeshes(app.scene,'world','world');
+  function recordGroundDraw(method, args) {
+    if (pass!=='main scene') return;
+    const cells=groundSources.get(object);
+    if (!cells) return;
+    const first=method==='drawIndexed' ? args[4]??0 : args[3]??0;
+    groundFrames[groundFrames.length-1].push([cells.get(first)??-1,method,args[0],args[1],args[2]??0,method==='drawIndexed'?args[3]??0:0]);
+  }
+  function recordShadowDraw(method, args) {
+    if (!pass.startsWith('shadow ')) return;
+    let variants=shadowKeys.get(object);
+    if (!variants) {variants=new Map();shadowKeys.set(object,variants);}
+    const signature=method+'/'+args.join(',');
+    let id=variants.get(signature);
+    if (id===undefined) {
+      id=shadowNames.length;
+      shadowNames.push([geometryPaths.get(object)??null,signature]);
+      namedShadowSources.push([namedPaths.get(object)??null,signature]);
+      variants.set(signature,id);
+    }
+    (shadowFrames[shadowFrames.length-1][pass]??=[]).push(id);
+  }
   let totalsByMaterial = {}, eventLog = [];
   // These are the already-installed production render callbacks. Wrapping _handleObjectFunction
   // covers the uniform uploads as well as draw(), including a double-sided material's back pass.
@@ -71,8 +140,10 @@ export function installSubmissionAudit() {
   }
   for(const proto of [GPURenderPassEncoder.prototype,GPURenderBundleEncoder.prototype]){
     for(const method of ['draw','drawIndexed','drawIndirect','drawIndexedIndirect'])
-      counted(proto,method,r=>{
+      counted(proto,method,(r,args)=>{
         r.draws++;
+        recordShadowDraw(method,args);
+        recordGroundDraw(method,args);
         const key=pass+'/'+family+'/'+label;
         totalsByMaterial[key]=(totalsByMaterial[key]??0)+1;
       });
@@ -100,8 +171,8 @@ export function installSubmissionAudit() {
     });
   }
   window.__submissionAudit={
-    begin(i){frame=i;records={};currentRow=null;},
+    begin(i){frame=i;records={};currentRow=null;shadowFrames.push({});groundFrames.push([]);},
     end(){const output=records;records=null;currentRow=null;return output;},
-    finish(){return {byMaterial:totalsByMaterial,pipelines:eventLog};}
+    finish(){return {byMaterial:totalsByMaterial,pipelines:eventLog,shadowNames,namedShadowSources,shadowFrames,groundNames,groundFrames};}
   };
 }

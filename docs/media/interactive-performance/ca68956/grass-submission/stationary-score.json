@@ -1,0 +1,545 @@
+{
+  "control": {
+    "bundle": "ebaa5d1662fed2a592395b73248c8193050c849787633afc609610adbb1ff94a",
+    "views": {
+      "harbor": {
+        "pose": {
+          "name": "harbor",
+          "time": 80.76666666666667,
+          "eye": [
+            91.58425388372358,
+            9.134155776589493,
+            91.84735650980159
+          ],
+          "target": [
+            -14.538796812393727,
+            7.8053706893435955,
+            9.680839904512112
+          ],
+          "fov": 50,
+          "near": 0.22,
+          "far": 3000
+        },
+        "samples": [
+          {
+            "jitter": 8,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 7028,
+            "aboveHundredthPixel": 7028,
+            "nonfinite": 0,
+            "maxPixels": 0.442290041936399
+          },
+          {
+            "jitter": 9,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 6984,
+            "nonfinite": 0,
+            "maxPixels": 0.14001527776980477
+          },
+          {
+            "jitter": 10,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 7117,
+            "aboveHundredthPixel": 7117,
+            "nonfinite": 0,
+            "maxPixels": 0.4195698729310247
+          },
+          {
+            "jitter": 11,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 7066,
+            "aboveHundredthPixel": 7066,
+            "nonfinite": 0,
+            "maxPixels": 0.2654241905527405
+          },
+          {
+            "jitter": 12,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 7079,
+            "aboveHundredthPixel": 7079,
+            "nonfinite": 0,
+            "maxPixels": 0.5764284865691626
+          },
+          {
+            "jitter": 13,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 7076,
+            "aboveHundredthPixel": 7076,
+            "nonfinite": 0,
+            "maxPixels": 0.41936530472121675
+          },
+          {
+            "jitter": 14,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 7059,
+            "aboveHundredthPixel": 7059,
+            "nonfinite": 0,
+            "maxPixels": 0.5378500779100607
+          },
+          {
+            "jitter": 15,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 7118,
+            "aboveHundredthPixel": 7118,
+            "nonfinite": 0,
+            "maxPixels": 0.4420082467469017
+          }
+        ],
+        "totalPixelSamples": 262144,
+        "totalAboveQuarterPixel": 49543,
+        "totalNonfinite": 0
+      },
+      "station": {
+        "pose": {
+          "name": "station",
+          "time": 42,
+          "eye": [
+            -32.1,
+            4.32,
+            -30.6
+          ],
+          "target": [
+            -31.6,
+            3.18,
+            -20.1
+          ],
+          "fov": 43,
+          "near": 0.18,
+          "far": 2400
+        },
+        "samples": [
+          {
+            "jitter": 8,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009177876673767652
+          },
+          {
+            "jitter": 9,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009160929475018727
+          },
+          {
+            "jitter": 10,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009160929475018727
+          },
+          {
+            "jitter": 11,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0008589101697761007
+          },
+          {
+            "jitter": 12,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009160929475018727
+          },
+          {
+            "jitter": 13,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009748754653592978
+          },
+          {
+            "jitter": 14,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009748754653592978
+          },
+          {
+            "jitter": 15,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0008589101697761007
+          }
+        ],
+        "totalPixelSamples": 655360,
+        "totalAboveQuarterPixel": 0,
+        "totalNonfinite": 0
+      }
+    }
+  },
+  "fixed": {
+    "bundle": "253593005bae66541eb21600a35a343279f5b248b4143800d5581a046379d5d8",
+    "views": {
+      "harbor": {
+        "pose": {
+          "name": "harbor",
+          "time": 80.76666666666667,
+          "eye": [
+            91.58425388372358,
+            9.134155776589493,
+            91.84735650980159
+          ],
+          "target": [
+            -14.538796812393727,
+            7.8053706893435955,
+            9.680839904512112
+          ],
+          "fov": 50,
+          "near": 0.22,
+          "far": 3000
+        },
+        "samples": [
+          {
+            "jitter": 8,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0004018343398733896
+          },
+          {
+            "jitter": 9,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0005159889788994762
+          },
+          {
+            "jitter": 10,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0004588938336883826
+          },
+          {
+            "jitter": 11,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.000400543212890625
+          },
+          {
+            "jitter": 12,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0004018343398733896
+          },
+          {
+            "jitter": 13,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.000457763671875
+          },
+          {
+            "jitter": 14,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0004588938336883826
+          },
+          {
+            "jitter": 15,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0004018343398733896
+          }
+        ],
+        "totalPixelSamples": 262144,
+        "totalAboveQuarterPixel": 0,
+        "totalNonfinite": 0
+      },
+      "station": {
+        "pose": {
+          "name": "station",
+          "time": 42,
+          "eye": [
+            -32.1,
+            4.32,
+            -30.6
+          ],
+          "target": [
+            -31.6,
+            3.18,
+            -20.1
+          ],
+          "fov": 43,
+          "near": 0.18,
+          "far": 2400
+        },
+        "samples": [
+          {
+            "jitter": 8,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009177876673767652
+          },
+          {
+            "jitter": 9,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009160929475018727
+          },
+          {
+            "jitter": 10,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009160929475018727
+          },
+          {
+            "jitter": 11,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0008589101697761007
+          },
+          {
+            "jitter": 12,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009160929475018727
+          },
+          {
+            "jitter": 13,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009748754653592978
+          },
+          {
+            "jitter": 14,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009748754653592978
+          },
+          {
+            "jitter": 15,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0008589101697761007
+          }
+        ],
+        "totalPixelSamples": 655360,
+        "totalAboveQuarterPixel": 0,
+        "totalNonfinite": 0
+      }
+    }
+  },
+  "fixed-ground": {
+    "bundle": "5e5948d4f5f8ca9316700bb4ac3ecdc29f255faf611813f927b95ea989f307cf",
+    "views": {
+      "harbor": {
+        "pose": {
+          "name": "harbor",
+          "time": 80.76666666666667,
+          "eye": [
+            91.58425388372358,
+            9.134155776589493,
+            91.84735650980159
+          ],
+          "target": [
+            -14.538796812393727,
+            7.8053706893435955,
+            9.680839904512112
+          ],
+          "fov": 50,
+          "near": 0.22,
+          "far": 3000
+        },
+        "samples": [
+          {
+            "jitter": 8,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0004018343398733896
+          },
+          {
+            "jitter": 9,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0005159889788994762
+          },
+          {
+            "jitter": 10,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0004588938336883826
+          },
+          {
+            "jitter": 11,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.000400543212890625
+          },
+          {
+            "jitter": 12,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0004018343398733896
+          },
+          {
+            "jitter": 13,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.000457763671875
+          },
+          {
+            "jitter": 14,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0004588938336883826
+          },
+          {
+            "jitter": 15,
+            "pixelSamples": 32768,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0004018343398733896
+          }
+        ],
+        "totalPixelSamples": 262144,
+        "totalAboveQuarterPixel": 0,
+        "totalNonfinite": 0
+      },
+      "station": {
+        "pose": {
+          "name": "station",
+          "time": 42,
+          "eye": [
+            -32.1,
+            4.32,
+            -30.6
+          ],
+          "target": [
+            -31.6,
+            3.18,
+            -20.1
+          ],
+          "fov": 43,
+          "near": 0.18,
+          "far": 2400
+        },
+        "samples": [
+          {
+            "jitter": 8,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009177876673767652
+          },
+          {
+            "jitter": 9,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009160929475018727
+          },
+          {
+            "jitter": 10,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009160929475018727
+          },
+          {
+            "jitter": 11,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0008589101697761007
+          },
+          {
+            "jitter": 12,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009160929475018727
+          },
+          {
+            "jitter": 13,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009748754653592978
+          },
+          {
+            "jitter": 14,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0009748754653592978
+          },
+          {
+            "jitter": 15,
+            "pixelSamples": 81920,
+            "aboveQuarterPixel": 0,
+            "aboveHundredthPixel": 0,
+            "nonfinite": 0,
+            "maxPixels": 0.0008589101697761007
+          }
+        ],
+        "totalPixelSamples": 655360,
+        "totalAboveQuarterPixel": 0,
+        "totalNonfinite": 0
+      }
+    }
+  }
+}

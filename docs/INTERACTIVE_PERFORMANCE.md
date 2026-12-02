@@ -117,6 +117,39 @@ Sharing twelve render-wide sky and light-field uniforms changed focused throughp
 
 The experimental build on `ca68956` packs cells with the same grass geometry and material into a shared transform buffer. Every visible cell still issues its own native draw with its authored distance-dependent instance count. Hashes matched for the matrices of all 162,646 plants across 83 cells. This trial reduced median CPU submission on the two focused traversals from 27.2 / 27.6 ms to 26.1 / 26.1 ms. Throughput moved from 32.74 / 32.59 fps to 34.55 / 34.31 fps. [Control intervals and cell fingerprints](media/interactive-performance/ca68956/grass-submission/control-pace.json.gz) Â· [Candidate intervals and cell fingerprints](media/interactive-performance/ca68956/grass-submission/ground-pace.json.gz)
 
-The four moving harbor captures and two street-height captures exposed a temporal discrepancy. Across 491,520 registered harbor samples, the full normal and diffuse-transport attachments agreed exactly, but 8,031 pixels changed motion by more than a quarter pixel. Up to 0.43% of the displayed harbor image differed by more than two channel levels. On the two closer street samples those fractions were 0.0042% and 0.0035%. The trial remains outside production while a fixed-camera, fixed-world comparison tests how the renderer selects its motion projection when first compiling a surface. [All registered images and buffer measurements](media/interactive-performance/ca68956/grass-submission/range-score.json) Â· [Original motion band](media/interactive-performance/ca68956/grass-submission/control-velocity.f16.gz) Â· [Grouped motion band](media/interactive-performance/ca68956/grass-submission/ground-velocity.f16.gz)
+The four moving harbor captures and two street-height captures exposed a temporal discrepancy. Across 491,520 registered harbor samples, the full normal and diffuse-transport attachments agreed exactly, but 8,031 pixels changed motion by more than a quarter pixel. Up to 0.43% of the displayed harbor image differed by more than two channel levels. On the two closer street samples those fractions were 0.0042% and 0.0035%. That discrepancy prompted the fixed-camera, fixed-world test below before reconsidering grouped submission. [All registered images and buffer measurements](media/interactive-performance/ca68956/grass-submission/range-score.json) Â· [Original motion band](media/interactive-performance/ca68956/grass-submission/control-velocity.f16.gz) Â· [Grouped motion band](media/interactive-performance/ca68956/grass-submission/ground-velocity.f16.gz)
 
 ![A registered harbor view and the pixels where grass motion changed](media/interactive-performance/ca68956/grass-submission/bank-motion.jpg)
+
+
+### Stationary-world motion vectors
+
+Freezing the harbor camera, wind, traffic and simulation clock isolated an error in the ordinary build. During eight temporal sampling phases, 49,543 of 262,144 harbor samples reported motion greater than a quarter pixel. The worst was 0.5764 px. The most common error at each affected phase followed the renderer's subpixel camera offset. At the station, all 655,360 stationary samples stayed below the threshold. [Native baseline readback](media/interactive-performance/ca68956/grass-submission/control-steady-velocity.json.gz)
+
+Three r181 selects the current projection for its velocity shader when the material first compiles. Production readiness prepares real camera views outside the temporal pass. A shader compiled while the temporal projection is unset can therefore measure the current camera jitter as motion. The corrected draw supplies the unjittered projection for lazy material compilation and restores the previous projection afterward. Temporal sampling, authored wind, vehicle movement and camera motion are still enabled during ordinary play. [Camera projection and preparation](../src/renderer/pipeline.ts)
+
+| Registered stationary view | Samples across eight phases | Previous samples above 0.25 px | Corrected samples above 0.25 px | Maximum before / after |
+| --- | ---: | ---: | ---: | ---: |
+| Harbor bank | 262,144 | 49,543 | 0 | 0.5764 / 0.000516 px |
+| Station pavement and verge | 655,360 | 0 | 0 | 0.000975 / 0.000975 px |
+
+![Stationary harbor samples exceeding a quarter pixel across eight temporal phases](media/interactive-performance/ca68956/grass-submission/stationary-motion.png)
+
+Four moving harbor views and two closer station views were registered separately. Correcting the motion projection changed 9,384 of 491,520 moving velocity samples by over 0.25 px. The transport samples matched exactly and one normal sample differed. At these poses the correction affected between 0.10% and 0.49% of displayed pixels by more than two levels in any 8-bit channel. [Corrected stationary readback](media/interactive-performance/ca68956/grass-submission/fixed-steady-velocity.json.gz) · [Moving buffer and image comparison](media/interactive-performance/ca68956/grass-submission/projection-score.json) · [Corrected frame 143 native motion band, y = 640](media/interactive-performance/ca68956/grass-submission/fixed-velocity.f16.gz)
+
+We repeated the experimental grass submission test with the corrected projection on both sides. All 491,520 native samples in each of the velocity, normal and transport buffers matched bit for bit. One displayed pixel across the six 1920 × 1080 images changed by more than two 8-bit levels. The stationary results were also identical. The two focused 34–42 s traversals improved from 31.11 / 32.15 to 33.98 / 33.74 fps. Median render submission fell from 29.1 / 28.1 to 26.2 / 26.0 ms. The four p95 intervals were between 33.4 and 33.5 ms. These timings cover the focused trial on the frozen artwork. [Two-build replay measurements](media/interactive-performance/ca68956/grass-submission/fixed-ground-score.json) · [Corrected control intervals](media/interactive-performance/ca68956/grass-submission/fixed-pace.json.gz) · [Corrected shared-draw intervals](media/interactive-performance/ca68956/grass-submission/fixed-ground-pace.json.gz) · [Stationary shared-draw readback](media/interactive-performance/ca68956/grass-submission/fixed-ground-steady-velocity.json.gz)
+
+
+On the integrated `b85f13d` shoreline, bank and driver build, a fresh foreground navigation on each side reproduced all four counts and all four maxima in the table. The corrected configuration retains one unjittered matrix across quality changes and uses the same projection for a linear diagnostic draw. The high-profile hardware pair uses the ordinary fleet and checks the stationary views immediately after startup, before the moving-replay warmup. [Integrated chart](media/interactive-performance/b85f13d/motion/comparison.png) · [Both registered cameras, per-phase counts and bundle hashes](media/interactive-performance/b85f13d/motion/score.json) · [Baseline readback](media/interactive-performance/b85f13d/motion/base-steady-velocity.json.gz) · [Corrected readback](media/interactive-performance/b85f13d/motion/fixed-steady-velocity.json.gz)
+
+To repeat the fixed-world test, serve an immutable high-profile build locally, supply its JavaScript entry module's SHA-256, and use a fresh foreground Chrome window on the recorded adapter. Set `BIOTA_URL` and `BIOTA_BUNDLE` for that build in PowerShell.
+
+```powershell
+node --import tsx bench/transport/heavy-tour.mjs $env:BIOTA_URL bench/results/motion/control $env:BIOTA_BUNDLE steady 34
+```
+
+Repeat with the second build in `bench/results/motion/fixed`. The scorer checks camera equality, all eight jitter phases and finite values before plotting them.
+
+```powershell
+python bench/transport/steady-velocity-score.py bench/results/motion/score.json bench/results/motion/control/steady-velocity.json bench/results/motion/fixed/steady-velocity.json --chart bench/results/motion/comparison.png
+```

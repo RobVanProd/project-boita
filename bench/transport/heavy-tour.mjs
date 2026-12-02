@@ -1,24 +1,30 @@
-/** Registered 44–52 s heavy-tour samples. Submission, native counts and GPU timing are separate passes. */
+/** Registered eight-second heavy-tour samples. Submission, native counts and GPU timing are separate passes. */
 import { chromium } from 'playwright';
 import { createHash } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { Vector3 } from 'three';
 import { reviewCameraPose } from '../../src/core/review-camera.ts';
 import { installSubmissionAudit } from './submission-instrument.mjs';
+import { steadyVelocity } from './steady-velocity.mjs';
 import { installGPUTimestamps } from './world-timestamps.mjs';
-const [origin, output, expected, mode = 'pace'] = process.argv.slice(2);
+const [origin, output, expected, mode = 'pace', start = '44', attachmentMode = 'none'] = process.argv.slice(2);
+const startSeconds = Number(start);
+if (!Number.isFinite(startSeconds) || startSeconds < 0 || startSeconds > 52) {
+  throw Error('The eight-second interval must lie within the tour');
+}
+const station = JSON.parse(await readFile(new URL('./station-replay.json',import.meta.url),'utf8'));
 const url = new URL(origin);
 if (
   !['localhost', '127.0.0.1'].includes(url.hostname) ||
   !output ||
   !/^[a-f0-9]{64}$/.test(expected) ||
-  !['pace', 'trace'].includes(mode)
+  !['pace', 'trace', 'steady'].includes(mode) || !['none','gbuffer'].includes(attachmentMode)
 )
-  throw Error('Supply local release, output, exact module SHA256 and pace or trace');
+  throw Error('Supply a local release, output, module SHA256, and pace, trace or steady mode');
 url.search = new URLSearchParams({
   preset: 'V6',
-  time: '86',
+  time: String(42 + startSeconds),
   quality: 'high',
   weather: 'wet',
   transportFixture: '1',
@@ -26,7 +32,7 @@ url.search = new URLSearchParams({
   hideUI: '1',
 });
 const poses = Array.from({ length: 240 }, (_, i) => {
-  const s = 44 + i / 30,
+  const s = startSeconds + i / 30,
     p = new Vector3(),
     t = new Vector3();
   reviewCameraPose(s, p, t);
@@ -43,7 +49,24 @@ try {
     if (m.type() === 'error') errors.push(m.text());
   });
   await p.bringToFront();
-  if (mode === 'trace') await p.addInitScript(installGPUTimestamps);
+  if (mode === 'trace') {
+    await p.addInitScript(installGPUTimestamps);
+    await p.addInitScript(() => {
+      const descriptors=[], originals=new Map();
+      for (const method of ['createShaderModule','createRenderPipeline','createRenderPipelineAsync']) {
+        const original=GPUDevice.prototype[method];
+        originals.set(method,original);
+        GPUDevice.prototype[method]=function(desc) {
+          descriptors.push({method,label:desc.label??'',vertex:desc.vertex?.module?.label??'',fragment:desc.fragment?.module?.label??'',shaderBytes:desc.code?.length??0});
+          return original.call(this,desc);
+        };
+      }
+      window.__startupPipelines=()=>{
+        for (const [method, original] of originals) GPUDevice.prototype[method]=original;
+        return descriptors;
+      };
+    });
+  }
   await p.goto(url.href, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(
     () => window.__BIOTA__?.ready || document.querySelector('#unsupported')?.hidden === false,
@@ -58,10 +81,11 @@ try {
   )
     throw Error('Mismatched runtime');
   const info = await p.evaluate(async (poses) => {
-    const a = window.__BIOTA__,
-      t = window.__BIOTA_TRANSPORT__,
-      p = t.pipeline;
-    if (!a?.ready || !document.hasFocus()) throw Error('Unavailable/replaced native render');
+    const a = window.__BIOTA__, t = window.__BIOTA_TRANSPORT__;
+    if (!a?.ready || !t || !document.hasFocus()) {
+      throw Error(document.querySelector('#unsupported-message')?.textContent || 'Unavailable native render');
+    }
+    const p = t.pipeline;
     await t.stopLoop();
     const d = a.getDiagnostics(false);
     if (
@@ -85,8 +109,8 @@ try {
       p.temporal._jitterIndex = 0;
       phase = 0;
     };
-    window.__heavyStep = (i) => {
-      const pose = poses[i],
+    window.__heavyStep = (i, alternate) => {
+      const pose = alternate ?? poses[i],
         start = performance.now();
       p.resetHistory = () => {};
       try {
@@ -112,26 +136,61 @@ try {
         if (object.geometry.index) buffers.add(object.geometry.index.array.buffer);
       }
     });
+    const matrixRanges = [];
+    const groundName=/^(Meadow grass cell |Dune grass cell |Photographic verge |Station margin grass |Bank grass runners |Pennywort on the mown verge )/;
+    t.scene.traverse(object => {
+      const parts=object.userData.groundSourceCells ?? (object.isInstancedMesh && groundName.test(object.name)
+        ? [{name:object.name,start:0,count:object.count}] : []);
+      for (const {name,start,count} of parts) {
+        const bytes=object.instanceMatrix.array.subarray(start*16,(start+count)*16);
+        matrixRanges.push(crypto.subtle.digest('SHA-256',bytes).then(digest=>({
+          name,count,sha256:Array.from(new Uint8Array(digest), n=>n.toString(16).padStart(2,'0')).join(''),
+        })));
+      }
+    });
+    const groundCells=(await Promise.all(matrixRanges)).sort((a,b)=>a.name.localeCompare(b.name)||a.sha256.localeCompare(b.sha256));
     return {
       rigidProxies,
+      groundCells,
+      startupPipelines: window.__startupPipelines?.(),
       fleetDepthGroups,
       packedDepthBytes: [...buffers].reduce((sum, buffer) => sum + buffer.byteLength, 0),
       adapter: d.adapter,
       commit: d.commit,
       sourceDirty: d.sourceDirty,
       profile: d.quality,
-      fov: t.camera.fov,
+      fov: t.camera.fov, near:t.camera.near, far:t.camera.far,
       viewport: [innerWidth, innerHeight],
       fleet: d.assets.filter((a) => a.id.startsWith('city-sample-city-')),
     };
   }, poses);
-  await p.evaluate(async () => {
+  if (mode === 'steady' || (mode === 'trace' && attachmentMode === 'gbuffer')) {
+    // Capture both stationary views immediately after the ordinary startup path,
+    // before warming the moving replay or attaching the native draw profiler.
+    const studies = await steadyVelocity(p, info);
+    await save('steady-velocity.json', {bundle: expected, info, studies});
+    if (errors.length) throw Error(errors.join('\n'));
+  }
+  if (mode !== 'steady') {
+    await runReplay(p, info, errors);
+  }
+} finally {
+  await browser.close();
+}
+
+async function runReplay(p, info, errors) {
+  await p.evaluate(async optics => {
+    const camera = window.__BIOTA_TRANSPORT__.camera;
+    camera.fov = optics.fov;
+    camera.near = optics.near;
+    camera.far = optics.far;
+    camera.updateProjectionMatrix();
     window.__heavyReset();
     for (let i = 0; i < 240; i++) {
       await new Promise(requestAnimationFrame);
       window.__heavyStep(i);
     }
-  });
+  }, info);
   if (mode === 'trace') {
     const cdp = await p.context().newCDPSession(p);
     await cdp.send('Profiler.enable');
@@ -149,18 +208,20 @@ try {
     await cdp.detach();
     await p.evaluate(installSubmissionAudit);
   }
-  const run = await p.evaluate(async (mode) => {
+  const run = await p.evaluate(async ({mode,attachmentMode,station}) => {
     const t = window.__BIOTA_TRANSPORT__,
       p = t.pipeline,
       stages = {},
       raw = [],
       gpu = [],
-      witness = {};
+      witness = {}, attachments = {};
     const scopes = [];
+    let measuring = false;
     const observe = (obj, fn, name) => {
       if (!obj?.[fn]) return;
       const orig = obj[fn];
       obj[fn] = function (...args) {
+        if (!measuring) return orig.apply(this, args);
         const start = performance.now();
         const result = orig.apply(this, args);
         stages[name] = (stages[name] ?? 0) + performance.now() - start;
@@ -179,6 +240,7 @@ try {
         observe(obj, fn, name);
       t.atmosphere.csm._shadowNodes.forEach((n, i) => observe(n, 'updateBefore', 'cascade' + i));
     }
+    measuring = true;
     for (let rep = 0; rep < (mode === 'pace' ? 2 : 1); rep++) {
       window.__heavyReset();
       let last = null;
@@ -193,12 +255,41 @@ try {
         if (mode === 'trace' && i === 24) gpu.push(await window.__worldTimes.collect(16));
       }
     }
-    if (mode === 'pace') {
+    measuring = false;
+    if (mode === 'pace' || attachmentMode === 'gbuffer') {
       window.__heavyReset();
       for (let i = 0; i < 240; i++) {
         await new Promise(requestAnimationFrame);
         window.__heavyStep(i);
-        if ([0, 70, 143, 238].includes(i)) witness[i] = t.renderer.domElement.toDataURL().split(',')[1];
+        if ([0, 70, 143, 238].includes(i)) {
+          witness[i] = t.renderer.domElement.toDataURL().split(',')[1];
+          if (attachmentMode==='gbuffer') {
+            const target=p.scenePass.renderTarget;
+            for (const name of ['normal','velocity','transport']) {
+              const id=target.textures.findIndex(texture=>texture.name===name);
+              if (id<0 || target.width!==1920 || target.height!==1080) throw Error('Unexpected native MRT');
+              for (const y of [472,640]) {
+                const data=await t.renderer.readRenderTargetPixelsAsync(target,0,y,1920,32,id);
+                if (data.byteLength!==1920*32*8) throw Error('Unexpected MRT row layout');
+                const bytes=new Uint8Array(data.buffer,data.byteOffset,data.byteLength);
+                let packed='';
+                for (let j=0;j<bytes.length;j+=32768) packed+=String.fromCharCode(...bytes.subarray(j,j+32768));
+                attachments[i+'-'+name+'-'+y]=btoa(packed);
+              }
+            }
+          }
+        }
+      }
+    }
+    if (attachmentMode === 'gbuffer') {
+      t.camera.fov=station.fov;t.camera.near=station.near;t.camera.far=station.far;t.camera.updateProjectionMatrix();
+      window.__heavyReset();
+      for (let i=0;i<station.frames;i++) {
+        const u=Math.max(0,(i-station.stationaryFrames+1)/(station.frames-station.stationaryFrames));
+        const weight=u*u*(3-2*u), lerp=(a,b)=>a.map((v,j)=>v+(b[j]-v)*weight);
+        await new Promise(requestAnimationFrame);
+        window.__heavyStep(i,{second:station.startTime+i/station.fps,eye:lerp(station.eyeStart,station.eyeEnd),target:lerp(station.targetStart,station.targetEnd)});
+        if ([44,119].includes(i)) witness['station-'+i]=t.renderer.domElement.toDataURL().split(',')[1];
       }
     }
     return {
@@ -207,16 +298,22 @@ try {
       scopes,
       gpu,
       witness,
+      attachments,
       audit: mode === 'trace' ? window.__submissionAudit.finish() : null,
       errors: window.__BIOTA__.getDiagnostics(false).errors,
     };
-  }, mode);
+  }, {mode,attachmentMode,station});
   if (errors.length || run.errors.length) throw Error([...errors, ...run.errors].join('\n'));
   for (const [i, data] of Object.entries(run.witness))
     await writeFile(path.join(output, mode + '-' + i + '.png'), Buffer.from(data, 'base64'));
   delete run.witness;
-  await save(mode + '.json', { bundle: expected, mode, info, ...run });
+  for (const [key,data] of Object.entries(run.attachments))
+    await writeFile(path.join(output,'mrt-'+key+'.f16'),Buffer.from(data,'base64'));
+  delete run.attachments;
+  await save(mode + '.json', { bundle: expected, startSeconds, mode, info, ...run });
+  if (mode === 'pace' && attachmentMode === 'gbuffer') {
+    await save('steady-velocity.json',{bundle:expected,info,studies:await steadyVelocity(p,info)});
+  }
+  if (errors.length) throw Error(errors.join('\n'));
   console.log(mode, run.raw.length);
-} finally {
-  await browser.close();
 }

@@ -1,0 +1,205 @@
+{
+  "control": "ebaa5d1662fed2a592395b73248c8193050c849787633afc609610adbb1ff94a",
+  "candidate": "253593005bae66541eb21600a35a343279f5b248b4143800d5581a046379d5d8",
+  "poses": "34 + frame/30, frames 0..239 of the actual reviewCameraPose path",
+  "trials": {
+    "control": [
+      {
+        "count": 239,
+        "fps": 32.739277544143235,
+        "intervalMs": {
+          "median": 33.30000000000291,
+          "p95": 33.400000000001455,
+          "p99": 50,
+          "max": 50.099999999998545
+        },
+        "cpuSubmitMs": {
+          "median": 27.200000002980232,
+          "p95": 31.799999997019768,
+          "p99": 33.599999994039536,
+          "max": 39.70000000298023
+        },
+        "cpuUpdateMs": {
+          "median": 2.2999999970197678,
+          "p95": 2.7999999970197678,
+          "p99": 3.4000000059604645,
+          "max": 4.5
+        }
+      },
+      {
+        "count": 239,
+        "fps": 32.59016840526352,
+        "intervalMs": {
+          "median": 33.30000000000291,
+          "p95": 33.400000000001455,
+          "p99": 49.89999999999418,
+          "max": 50.099999999998545
+        },
+        "cpuSubmitMs": {
+          "median": 27.599999994039536,
+          "p95": 31.5,
+          "p99": 33.5,
+          "max": 34.6000000089407
+        },
+        "cpuUpdateMs": {
+          "median": 2.2999999970197678,
+          "p95": 2.7000000029802322,
+          "p99": 3,
+          "max": 3.0999999940395355
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "count": 239,
+        "fps": 31.106020772054062,
+        "intervalMs": {
+          "median": 33.30000000000291,
+          "p95": 33.400000000001455,
+          "p99": 50.099999999998545,
+          "max": 50.10000000000582
+        },
+        "cpuSubmitMs": {
+          "median": 29.099999994039536,
+          "p95": 33.29999999701977,
+          "p99": 39.20000000298023,
+          "max": 41.70000000298023
+        },
+        "cpuUpdateMs": {
+          "median": 2.2999999970197678,
+          "p95": 2.7999999970197678,
+          "p99": 3.1000000089406967,
+          "max": 3.5
+        }
+      },
+      {
+        "count": 239,
+        "fps": 32.15174547655882,
+        "intervalMs": {
+          "median": 33.30000000000291,
+          "p95": 33.400000000001455,
+          "p99": 33.5,
+          "max": 50.10000000000582
+        },
+        "cpuSubmitMs": {
+          "median": 28.100000008940697,
+          "p95": 31.599999994039536,
+          "p99": 34,
+          "max": 37.5
+        },
+        "cpuUpdateMs": {
+          "median": 2.2999999970197678,
+          "p95": 2.7999999970197678,
+          "p99": 3.0999999940395355,
+          "max": 3.7000000029802322
+        }
+      }
+    ]
+  },
+  "groundTransforms": {
+    "controlCells": 83,
+    "candidateCells": 83,
+    "controlInstances": 162646,
+    "candidateInstances": 162646,
+    "sameCellCountsAndMatrixHashes": true
+  },
+  "images": {
+    "0": {
+      "meanAbsolute8bit": 0.00976610725308642,
+      "pixelFractionMaxAbove2": 0.0009755979938271605,
+      "max8bit": 104
+    },
+    "70": {
+      "meanAbsolute8bit": 0.04209619341563786,
+      "pixelFractionMaxAbove2": 0.004011381172839506,
+      "max8bit": 90
+    },
+    "143": {
+      "meanAbsolute8bit": 0.042082368827160495,
+      "pixelFractionMaxAbove2": 0.004867862654320988,
+      "max8bit": 69
+    },
+    "238": {
+      "meanAbsolute8bit": 0.034337705761316874,
+      "pixelFractionMaxAbove2": 0.0037842399691358024,
+      "max8bit": 69
+    },
+    "station-44": {
+      "meanAbsolute8bit": 0.02085471322016461,
+      "pixelFractionMaxAbove2": 0.0019955632716049383,
+      "max8bit": 63
+    },
+    "station-119": {
+      "meanAbsolute8bit": 0.010303337191358024,
+      "pixelFractionMaxAbove2": 0.0014761766975308643,
+      "max8bit": 75
+    }
+  },
+  "mrtBands": {
+    "normal": {
+      "pixels": 491520,
+      "nonfiniteChannelsControlCandidate": [
+        0,
+        0
+      ],
+      "changedFiniteMasks": 0,
+      "changedPixels": 1,
+      "meanAbsolutePerChannel": [
+        1.1419256225053687e-06,
+        3.668665840450558e-06,
+        1.3356407180253882e-06,
+        8.6923440667519e-10
+      ],
+      "maxAbsolutePerChannel": [
+        0.561279296875,
+        1.80322265625,
+        0.656494140625,
+        0.00042724609375
+      ]
+    },
+    "velocity": {
+      "pixels": 491520,
+      "nonfiniteChannelsControlCandidate": [
+        0,
+        0
+      ],
+      "changedFiniteMasks": 0,
+      "changedPixels": 9384,
+      "meanAbsolutePerChannel": [
+        5.500348379428033e-06,
+        8.472844456264284e-06,
+        0.0,
+        0.0
+      ],
+      "maxAbsolutePerChannel": [
+        0.00048828125,
+        0.0009765625,
+        0.0,
+        0.0
+      ],
+      "pixelsAboveQuarterPixel": 9384,
+      "maximumVelocityErrorPixels": 0.6577539920837979
+    },
+    "transport": {
+      "pixels": 491520,
+      "nonfiniteChannelsControlCandidate": [
+        0,
+        0
+      ],
+      "changedFiniteMasks": 0,
+      "changedPixels": 0,
+      "meanAbsolutePerChannel": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maxAbsolutePerChannel": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}
