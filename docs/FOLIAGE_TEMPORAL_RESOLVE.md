@@ -1,0 +1,19 @@
+# Preserving moving leaf edges
+
+The production oak's photographed sprigs contain gaps smaller than a display pixel. When a different part of a leaf crosses that pixel on the next antialiasing sample, its depth can change from the leaf to the distant sky. The previous resolve discarded the history of many such pixels. Its light-dependent blend weights also made a light leaf accumulate differently from a dark one.
+
+The candidate retains the preceding frame's motion attachment. It measures the relative foreground and background motion in output pixels at a reprojected sample. A moving occluder that exposes stationary pavement invalidates the old colour. A stable depth edge whose motions agree within 0.75 pixels can accumulate fractional coverage with linear weights. The existing 3 × 3 neighbourhood constrains the history colour. High uses one additional RGBA16F attachment, 15.82 MiB at 1920 × 1080. The other profiles use FXAA. [Exact source patch from the integrated bench](media/oak-gate/matte/edge-motion/resolve.patch)
+
+## Static leaf coverage
+
+Both matte polarities use the frozen geometry, wind, camera and exposure in each of four directions. Against the two-seed Cycles leaf-emission reference, the earlier fitted production resolve lost up to 7.31 percentage points. The corrected endpoint is within 0.77 points in every registered rectangle across both polarities. Averaging the distinct temporal phases keeps the worst absolute error below 0.78 points. Individual silhouettes still differ from Cycles. The lowest single-endpoint soft intersection-over-union is 0.808 at the front-left boundary. [Original study](OAK_TRANSPORT_GATE.md) · [Camera, wind and geometry hashes](media/oak-gate/matte/edge-motion/registration.json) · [Forward endpoint](media/oak-gate/matte/edge-motion/forward-resolved.csv) · [Reverse endpoint](media/oak-gate/matte/edge-motion/inverse-resolved.csv) · [Forward cycle](media/oak-gate/matte/edge-motion/forward-resolved-cycle.csv) · [Reverse cycle](media/oak-gate/matte/edge-motion/inverse-resolved-cycle.csv)
+
+![Front and quarter oak occupancy compared against Cycles](media/oak-gate/matte/edge-motion/registered-crowns.png)
+
+## Native motion and the night chase
+
+Both 1920 × 1080 crown sequences contain all 120 registered poses with identical wind and camera transforms. During the first two seconds, wind moves the leaves while the camera stands still. The proportion of upper-crown pixels changing by more than 32 of 255 display levels per frame dropped from 1.36% to 0.28%. During the orbit it rose from 23.90% to 25.17%, while mean absolute frame change moved from 28.79 to 28.69 levels. These values include the real motion of the crown across the image. The capture runs on a fixed simulation clock and is used to inspect image stability. [Native moving crown](media/oak-gate/matte/edge-motion/crown-orbit.webm) · [All motion summaries](media/oak-gate/matte/edge-motion/replay.json)
+
+The full night chase holds the vehicle, simulation and camera at matching endpoints. Its largest positive pavement-row residual under the moving bumper is 0.003000 scene-linear luminance, both during continuous motion and after the registered cut. The declared moving limit is 0.005. At the held endpoint the maximum is 0.01090, compared with 0.00975 in the archived corrected chase. The archived comparison predates further scene changes, and the receipt includes the individual source-stage hashes. [Moving, held and cut measurements](media/oak-gate/matte/edge-motion/night.json)
+
+The candidate still needs ordinary profile and viewport transitions, a paired frame-time comparison and integrated release review. A separate forced in-process switch between four and one colour attachments raised a GPU pipeline validation error. The production quality selector reloads the scene. These two paths are being checked separately.

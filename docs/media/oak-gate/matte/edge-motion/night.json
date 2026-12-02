@@ -1,0 +1,178 @@
+{
+  "bundles": [
+    "4ac7c84795485e2ea570a9a95ee5bf1b748b846cb84829b33cdb1ae438d4c9e4",
+    "1d03cfcac639dda66e121dde852cec0c86462e4aaa19e402d5ecdbd26f83a65e"
+  ],
+  "unchanged": {
+    "motion-start": {
+      "scene": [
+        "1261ae03de020f775d36fc9f04d7af328734bc665f19524e955565ccc962d1b6",
+        "afa53c61ccc2657036762850b92472b7a5e3d792d29d93d573f216eba719571c"
+      ],
+      "lit": [
+        "f0c58064d14be0f87b926fa9d2ad230bf0d42145ae3308499a8a5a904fde7069",
+        "54a1de2818670db23ed6fa5bbc41319b34cad31095e9ee5faef4ab8794c3ffbb"
+      ],
+      "velocity": [
+        "e3d7a9b8029ac7ab6de5a6b58761b016161ae6c95128da2844b15d36bba1a200",
+        "e3d7a9b8029ac7ab6de5a6b58761b016161ae6c95128da2844b15d36bba1a200"
+      ]
+    },
+    "motion-moving": {
+      "scene": [
+        "14eff03b1da6b86fb07b290eb201997274f978c467693ac1f2d4ba9bf0f54361",
+        "b07f035c954a002e1309795c49fa6a06bdc0ad300793660baf3b7384369289d7"
+      ],
+      "lit": [
+        "533f9d51e57cac104dc95d934bdda43081317e1b55e5ca2a062c1acd1c194272",
+        "48edd4411facb5fc473939cdc370d1af2a0ff5c9588b9796232b3ef2f62e7992"
+      ],
+      "velocity": [
+        "69f07c834a047b36d7edbde9292f8dc52dbda1152b34fbfc9b5521631fe60d63",
+        "69f07c834a047b36d7edbde9292f8dc52dbda1152b34fbfc9b5521631fe60d63"
+      ]
+    },
+    "motion-settled": {
+      "scene": [
+        "1e5795fadc82b4733668f73c97bc39e569bc7a07ffffdbb5fd3e2d612a46280b",
+        "964ffeb1d6b20c52dd0ddd74840d3d765abe1b3d214f3f5f80de66b32e7f0aa1"
+      ],
+      "lit": [
+        "582f6e11e77db9edab58809d78d69a85a2a6b87851bdc9540df411f0943ae6e0",
+        "1fd4b575455aabb21d8fa107888e6e71bb74832e2dcfbcb65b21de1e12566590"
+      ],
+      "velocity": [
+        "3c1956144b8e87e7b93927521fbaf906afd755f3602d7affd46232bf7076befb",
+        "3c1956144b8e87e7b93927521fbaf906afd755f3602d7affd46232bf7076befb"
+      ]
+    },
+    "cut-start": {
+      "scene": [
+        "3f85cc70eef3f01259c7806a66a7ba4bed74abad617daa618a8d3818c84af0e9",
+        "6e9624aa23009139b1f6a062d059c526f31260c41f55813fdc9866362f3e4af2"
+      ],
+      "lit": [
+        "437261a981aebe1b2d85236e7f21e7f740d9c3ad7a29e875a0b413736e92afd9",
+        "30f80b5e4f20a2416a50063ad137bc4c1e4634a1824a11e6fcb84d22382151b3"
+      ],
+      "velocity": [
+        "c1158bc80cb4fb72a827f2327ddcfebede1f5d3d2ab4e6f6ad84bfb210ce29d0",
+        "c1158bc80cb4fb72a827f2327ddcfebede1f5d3d2ab4e6f6ad84bfb210ce29d0"
+      ]
+    },
+    "cut-moving": {
+      "scene": [
+        "14eff03b1da6b86fb07b290eb201997274f978c467693ac1f2d4ba9bf0f54361",
+        "b07f035c954a002e1309795c49fa6a06bdc0ad300793660baf3b7384369289d7"
+      ],
+      "lit": [
+        "533f9d51e57cac104dc95d934bdda43081317e1b55e5ca2a062c1acd1c194272",
+        "48edd4411facb5fc473939cdc370d1af2a0ff5c9588b9796232b3ef2f62e7992"
+      ],
+      "velocity": [
+        "69f07c834a047b36d7edbde9292f8dc52dbda1152b34fbfc9b5521631fe60d63",
+        "69f07c834a047b36d7edbde9292f8dc52dbda1152b34fbfc9b5521631fe60d63"
+      ]
+    },
+    "cut-settled": {
+      "scene": [
+        "1e5795fadc82b4733668f73c97bc39e569bc7a07ffffdbb5fd3e2d612a46280b",
+        "964ffeb1d6b20c52dd0ddd74840d3d765abe1b3d214f3f5f80de66b32e7f0aa1"
+      ],
+      "lit": [
+        "582f6e11e77db9edab58809d78d69a85a2a6b87851bdc9540df411f0943ae6e0",
+        "1fd4b575455aabb21d8fa107888e6e71bb74832e2dcfbcb65b21de1e12566590"
+      ],
+      "velocity": [
+        "3c1956144b8e87e7b93927521fbaf906afd755f3602d7affd46232bf7076befb",
+        "3c1956144b8e87e7b93927521fbaf906afd755f3602d7affd46232bf7076befb"
+      ]
+    }
+  },
+  "road": {
+    "motion-start": [
+      {
+        "maxBrightRow": 0.00045747170224785805,
+        "rmsRow": 0.002806230913847685,
+        "rowVariation": 0.0012617192696779966,
+        "mean": -0.0025065906811505556
+      },
+      {
+        "maxBrightRow": 0.000542056339327246,
+        "rmsRow": 0.002739764517173171,
+        "rowVariation": 0.0012694926699623466,
+        "mean": -0.002427899744361639
+      }
+    ],
+    "motion-moving": [
+      {
+        "maxBrightRow": 0.002999808406457305,
+        "rmsRow": 0.02636222541332245,
+        "rowVariation": 0.01600640080869198,
+        "mean": -0.020946647971868515
+      },
+      {
+        "maxBrightRow": 0.0030000361148267984,
+        "rmsRow": 0.026361625641584396,
+        "rowVariation": 0.01600639335811138,
+        "mean": -0.020945899188518524
+      }
+    ],
+    "motion-settled": [
+      {
+        "maxBrightRow": 0.009745973162353039,
+        "rmsRow": 0.008159727789461613,
+        "rowVariation": 0.005294477101415396,
+        "mean": -0.0062088374979794025
+      },
+      {
+        "maxBrightRow": 0.01090157125145197,
+        "rmsRow": 0.007615440525114536,
+        "rowVariation": 0.005300353746861219,
+        "mean": -0.005468196701258421
+      }
+    ],
+    "cut-start": [
+      {
+        "maxBrightRow": 0.0,
+        "rmsRow": 0.0,
+        "rowVariation": 0.0,
+        "mean": 0.0
+      },
+      {
+        "maxBrightRow": 0.0,
+        "rmsRow": 0.0,
+        "rowVariation": 0.0,
+        "mean": 0.0
+      }
+    ],
+    "cut-moving": [
+      {
+        "maxBrightRow": 0.002999808406457305,
+        "rmsRow": 0.026361841708421707,
+        "rowVariation": 0.016012100502848625,
+        "mean": -0.020941806957125664
+      },
+      {
+        "maxBrightRow": 0.0030000361148267984,
+        "rmsRow": 0.026360757648944855,
+        "rowVariation": 0.01601194217801094,
+        "mean": -0.020940564572811127
+      }
+    ],
+    "cut-settled": [
+      {
+        "maxBrightRow": 0.0098068593069911,
+        "rmsRow": 0.008160239085555077,
+        "rowVariation": 0.005296205170452595,
+        "mean": -0.006208036094903946
+      },
+      {
+        "maxBrightRow": 0.010965938679873943,
+        "rmsRow": 0.0076161399483680725,
+        "rowVariation": 0.005302263889461756,
+        "mean": -0.005467319395393133
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+diff --git a/src/renderer/pipeline.ts b/src/renderer/pipeline.ts
+index 2935d23..7c939c3 100644
+--- a/src/renderer/pipeline.ts
++++ b/src/renderer/pipeline.ts
+@@ -2,7 +2,7 @@ import type { WindshieldReflections } from '../atmosphere/windshield-reflections
+ import { validateTemporalVisibility } from './temporal-visibility';
+ import type { TrafficReflections } from '../atmosphere/traffic-reflections';
+ import { Mesh, type Object3D, type RenderTarget, Vector2, Matrix4, type PerspectiveCamera, type Scene } from 'three';
+-import { PostProcessing, type WebGPURenderer } from 'three/webgpu';
++import { PostProcessing, type TextureNode, type WebGPURenderer } from 'three/webgpu';
+ import { diffuseResponse, transportAttachment, installTransportChannels } from './transport-channels';
+ import { TransportInspection, readLinearTarget, type TransportView } from './transport-inspection';
+ import type { CoastalIrradiance } from '../atmosphere/irradiance';
+@@ -121,7 +121,11 @@ export class ImagePipeline {
+       this.renderer.getDrawingBufferSize(this.targetSize);
+       this.litTarget=rtt(light,this.targetSize.x,this.targetSize.y);
+       const temporal=traa(this.litTarget,sceneDepth,motion,this.camera);
+-      validateTemporalVisibility(temporal,this.camera);
++      const priorMotion = scenePass.getPreviousTextureNode('velocity') as TextureNode;
++      validateTemporalVisibility(temporal,this.camera,priorMotion);
++      // PassNode disposes its attached targets; release the other ping-pong
++      // texture as well when the quality profile or the whole renderer changes.
++      this.disposables.push({dispose:()=>scenePass.getPreviousTexture('velocity').dispose()});
+       this.temporal=temporal as TemporalResolve;
+       // Materials can survive a quality switch. Keep their lens uniform valid
+       // when a new temporal resolve takes ownership of jitter.
+diff --git a/src/renderer/temporal-visibility.ts b/src/renderer/temporal-visibility.ts
+index 170e56a..b1046d9 100644
+--- a/src/renderer/temporal-visibility.ts
++++ b/src/renderer/temporal-visibility.ts
+@@ -1,14 +1,15 @@
+ import { Matrix4, type PerspectiveCamera } from 'three';
+-import type { Node, NodeMaterial, TextureNode } from 'three/webgpu';
+-import { abs, Fn, getScreenPosition, getViewPosition, length, max, uniform, uv, vec2, vec4 } from 'three/tsl';
++import type { Node, NodeMaterial, RenderTarget, TextureNode } from 'three/webgpu';
++import { abs, clamp, float, Fn, getScreenPosition, getViewPosition, If, int, length, Loop, luminance, max, min, mix, texture, uniform, uv, vec2, vec4 } from 'three/tsl';
+ import type TRAANode from 'three/addons/tsl/display/TRAANode.js';
+ 
+ /** Reject the previous surface when a moving occluder uncovers stationary geometry. */
+-export function validateTemporalVisibility(temporal: TRAANode, camera: PerspectiveCamera) {
++export function validateTemporalVisibility(temporal: TRAANode, camera: PerspectiveCamera, previousMotion: TextureNode) {
+   // The pinned TRAA node owns these textures, matrices and the history write. Modify the
+   // resolve itself so rejected samples never enter the history for the following frame.
+   const pass = temporal as TRAANode & {
+     _resolveMaterial: NodeMaterial;
++    _historyRenderTarget: RenderTarget;
+     _invSize: Node;
+     _previousDepthNode: TextureNode;
+     _cameraProjectionMatrixInverse: Node;
+@@ -35,20 +36,62 @@ export function validateTemporalVisibility(temporal: TRAANode, camera: Perspecti
+   const setup = pass.setup.bind(pass);
+   pass.setup = builder => {
+     const output = setup(builder);
+-    const filtered = pass._resolveMaterial.colorNode!;
++    // Keep Three r181's jitter, depth history and render-target lifecycle. The
++    // resolve below uses its 3x3 color box and nearest-depth motion convention.
++    const history = texture(pass._historyRenderTarget.texture);
+     pass._resolveMaterial.colorNode = Fn(() => {
+-      const at = uv();
+-      const view = getViewPosition(at, pass.depthNode.sample(at).r, pass._cameraProjectionMatrixInverse);
+-      const former = previousViewFromCurrent.mul(vec4(view, 1)).xyz.toVar();
+-      const oldUV = at.sub(pass.velocityNode.sample(at).xy.mul(vec2(.5, -.5))).toVar();
+-      const stationaryUV = getScreenPosition(former, previousProjection);
+-      // Allow the two jittered projections and half-texel reconstruction error. A surface
+-      // whose motion differs from the static-camera prediction keeps native TRAA behavior.
+-      const stationary = length(oldUV.sub(stationaryUV).div(pass._invSize)).lessThan(1.75);
+-      const previousZ = getViewPosition(oldUV, pass._previousDepthNode.sample(oldUV).r, pass._previousCameraProjectionMatrixInverse).z;
+-      const tolerance = max(.025, abs(former.z).mul(.003));
+-      const occluded = stationary.and(previousZ.sub(former.z).greaterThan(tolerance));
+-      return occluded.select(pass.beautyNode.sample(at), filtered);
++      const at = uv(), pixel = pass._invSize;
++      const low = vec4(10000).toVar(), high = vec4(-10000).toVar();
++      const nearest = float(1).toVar(), farthest = float(0).toVar();
++      const nearestUV = at.toVar();
++      const offsets = {start: int(-1), end: int(1), type: 'int', condition: '<='} as const;
++      Loop(offsets, offsets, ({i: dy, j: dx}) => {
++        const q = at.add(vec2(float(dx), float(dy)).mul(pixel)).toVar();
++        const color = pass.beautyNode.sample(q).max(0).toVar();
++        low.assign(min(low, color));
++        high.assign(max(high, color));
++        const z = pass.depthNode.sample(q).r.toVar();
++        If(z.lessThan(nearest), () => {
++          nearest.assign(z);
++          nearestUV.assign(q);
++        });
++        farthest.assign(max(farthest, z));
++      });
++      const ndcToUV = vec2(.5,-.5);
++      const nearestFlow = pass.velocityNode.sample(nearestUV).xy.mul(ndcToUV).toVar();
++      const historyUV = at.sub(nearestFlow).toVar();
++      const oldColor = clamp(history.sample(historyUV),low,high).toVar();
++      const current = pass.beautyNode.sample(at).toVar();
++      const here = getViewPosition(at,pass.depthNode.sample(at).r,pass._cameraProjectionMatrixInverse);
++      const former = previousViewFromCurrent.mul(vec4(here,1)).xyz.toVar();
++      const oldView = (q: Node) => getViewPosition(
++        q, pass._previousDepthNode.sample(q).r, pass._previousCameraProjectionMatrixInverse,
++      );
++      const movement = length(former.sub(oldView(historyUV))).sub(1).clamp().toVar();
++      const weight = max(movement.mul(.5),length(nearestFlow).mul(10)).min(1).mul(.25).add(.05).toVar();
++      const edge = farthest.sub(nearest).greaterThan(.00001);
++      const currentFlow = pass.velocityNode.sample(at).xy.mul(ndcToUV).toVar();
++      const oldUV = at.sub(currentFlow).toVar();
++      const oldPixel = oldUV.div(pixel).floor().clamp(vec2(0),vec2(1).div(pixel).sub(1));
++      const formerFlow = previousMotion.load(oldPixel).xy.mul(ndcToUV);
++      const flowChange = length(formerFlow.sub(currentFlow).div(pixel)).toVar();
++      // A previous foreground sample in front of this stationary background only
++      // invalidates history when their unjittered velocities actually separate.
++      const worldSteady = length(oldUV.sub(getScreenPosition(former,previousProjection)).div(pixel)).lessThan(1.75);
++      const revealed = oldView(oldUV).z.sub(former.z).greaterThan(max(.025,abs(former.z).mul(.003)));
++      const changedSurface = movement.greaterThan(.5).and(edge.not());
++      const exposedBackground = worldSteady.and(revealed).and(flowChange.greaterThan(.75));
++      const reject = changedSurface.or(exposedBackground);
++
++      // Radiance-weighted blending favors the dark sample irrespective of its
++      // area. Where the two flows agree on a resolved depth edge, let changing
++      // subpixel coverage accumulate with ordinary linear temporal weights.
++      const linearEdge = edge.and(flowChange.lessThanEqual(.75));
++      const opticalWeight = (c:Node) => luminance(c.rgb.div(max(c.r,c.g,c.b).add(1))).add(1).reciprocal();
++      const sampleWeight = weight.mul(linearEdge.select(float(1),opticalWeight(current)));
++      const retained = weight.oneMinus().mul(linearEdge.select(float(1),opticalWeight(oldColor)));
++      const combined = mix(oldColor,current,sampleWeight.div(sampleWeight.add(retained).max(.00001)));
++      return reject.select(current,combined);
+     })();
+     return output;
+   };

@@ -9,11 +9,13 @@ import numpy as np
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("captures",type=Path)
 parser.add_argument("output",type=Path)
+parser.add_argument('--previous',type=Path,help='Compare a prior fitted production replay with the fitted candidate')
 a=parser.parse_args()
 poses=[]
 results={}
-for variant in ("raw","fitted"):
-    path=a.captures/variant/"back"
+pairs = {"previous": a.previous, "candidate": a.captures/"fitted"/"back"} if a.previous else {
+    variant: a.captures/variant/"back" for variant in ("raw","fitted")}
+for variant,path in pairs.items():
     p=json.loads((path/"orbit-exact-poses.json").read_text())
     poses.append([{k:v for k,v in item.items() if k!="elapsed"} for item in p])
     source=path/"orbit-exact.ivf"
