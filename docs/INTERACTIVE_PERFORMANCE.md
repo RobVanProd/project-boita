@@ -97,3 +97,26 @@ The production build at `ca68956` includes the repaired launch, ground contact a
 | 3 | [39.65 s](media/interactive-performance/ca68956/cold-3.json.gz) | [29.71 s](media/interactive-performance/ca68956/warm-3.json.gz) | 5.33 / 1.63 s | 25.72 / 23.10 s |
 
 Median navigation-to-ready was **39.65 s cold** and **29.73 s warm**, inside the respective 45 s and 30 s budgets. Every cold navigation transferred 129,643,204 encoded HTTP bytes and every warm navigation transferred 13,060. The slower second warm start spent 3.74 s longer on windshield preparation and 2.19 s longer on its validated first draw than the first warm start. All six validated first draws included the nine visible launch meshes. The previous baseline medians were 37.14 s cold and 26.18 s warm. [Baseline conditions](#navigation-baseline)
+
+## Submission at 34–42 seconds
+
+The registered eight-second test begins inside the slow section of the ordinary tour. It advances the same camera and production traffic at 30 samples per second and saves four native moving frames. Its separate instrumented traversal attributes renderer object-callback time to each object family, excluding nested shadow-pass work from the main object's time. The callbacks include instrumentation overhead. The ordinary first traversal averaged 27.14 fps from 34–42 s. The focus harness produced 31.52 and 31.72 fps with the same release bundle. The full tour remains the acceptance measurement. [Native frame, draw, upload and timestamp trace](media/interactive-performance/370ac61/segment/control-trace.json.gz) · [CPU samples](media/interactive-performance/370ac61/segment/control-cpu-profile.json.gz)
+
+| Main-pass object family | Average native draws per frame | Average object-callback CPU time | Average uniform writes |
+| --- | ---: | ---: | ---: |
+| Vegetation group | 210.2 | 7.32 ms | 785.7 |
+| City Sample fleet | 291.0 | 6.61 ms | 790.0 |
+| Terrain and water | 67.8 | 1.92 ms | 156.5 |
+| Hero coupe | 63.0 | 1.70 ms | 239.0 |
+
+The three shadow cascades took 2.36, 5.30 and 5.72 ms of instrumented CPU submission. All 191,633 native shadow draws were associated with their source meshes. Median active GPU execution was 16.55 ms and the median first-to-last GPU timestamp span was 36.47 ms. The trace grouped objects by hierarchy names, which assigned some settlement materials with tree names to vegetation. The two identified grass materials alone contributed 75.3 main-pass draws per frame. [Pass and object-family breakdown](media/interactive-performance/370ac61/segment/shared-atmosphere.json)
+
+Sharing twelve render-wide sky and light-field uniforms changed focused throughput to 31.87 and 32.30 fps. Median CPU submission was 28.2 / 28.0 ms, compared with 28.2 / 28.3 ms for the control. Across four registered 1920 x 1080 frames, one pixel differed by more than two 8-bit channel levels. The small pacing difference leaves the full-route gate open. [Raw control intervals](media/interactive-performance/370ac61/segment/control-pace.json.gz) · [Raw shared-uniform intervals](media/interactive-performance/370ac61/segment/shared-atmosphere-pace.json.gz)
+
+### Ground-cover submission trial
+
+The experimental build on `ca68956` packs cells with the same grass geometry and material into a shared transform buffer. Every visible cell still issues its own native draw with its authored distance-dependent instance count. Hashes matched for the matrices of all 162,646 plants across 83 cells. This trial reduced median CPU submission on the two focused traversals from 27.2 / 27.6 ms to 26.1 / 26.1 ms. Throughput moved from 32.74 / 32.59 fps to 34.55 / 34.31 fps. [Control intervals and cell fingerprints](media/interactive-performance/ca68956/grass-submission/control-pace.json.gz) · [Candidate intervals and cell fingerprints](media/interactive-performance/ca68956/grass-submission/ground-pace.json.gz)
+
+The four moving harbor captures and two street-height captures exposed a temporal discrepancy. Across 491,520 registered harbor samples, the full normal and diffuse-transport attachments agreed exactly, but 8,031 pixels changed motion by more than a quarter pixel. Up to 0.43% of the displayed harbor image differed by more than two channel levels. On the two closer street samples those fractions were 0.0042% and 0.0035%. The trial remains outside production while a fixed-camera, fixed-world comparison tests how the renderer selects its motion projection when first compiling a surface. [All registered images and buffer measurements](media/interactive-performance/ca68956/grass-submission/range-score.json) · [Original motion band](media/interactive-performance/ca68956/grass-submission/control-velocity.f16.gz) · [Grouped motion band](media/interactive-performance/ca68956/grass-submission/ground-velocity.f16.gz)
+
+![A registered harbor view and the pixels where grass motion changed](media/interactive-performance/ca68956/grass-submission/bank-motion.jpg)

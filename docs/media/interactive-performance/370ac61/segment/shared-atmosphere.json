@@ -1,0 +1,425 @@
+{
+  "control": "e3f6d5dfa706aacaa68783474af48b45ba69156d3e579fae1269e0fc5dd297b1",
+  "candidate": "6152e070d82af252974727f9e695ac12aa8b3c9a153bb5e0020ecceaa2e0a003",
+  "poses": "34 + frame/30, frames 0..239 of the actual reviewCameraPose path",
+  "trials": {
+    "control": [
+      {
+        "count": 239,
+        "fps": 31.5157908617393,
+        "intervalMs": {
+          "median": 33.30000000000291,
+          "p95": 33.5,
+          "p99": 50.099999999998545,
+          "max": 50.10000000000582
+        },
+        "cpuSubmitMs": {
+          "median": 28.200000002980232,
+          "p95": 34,
+          "p99": 37.20000000298023,
+          "max": 43.599999994039536
+        },
+        "cpuUpdateMs": {
+          "median": 2.2999999970197678,
+          "p95": 2.7999999970197678,
+          "p99": 3,
+          "max": 3
+        }
+      },
+      {
+        "count": 239,
+        "fps": 31.72454072422216,
+        "intervalMs": {
+          "median": 33.30000000000291,
+          "p95": 33.400000000001455,
+          "p99": 50,
+          "max": 50.099999999998545
+        },
+        "cpuSubmitMs": {
+          "median": 28.299999997019768,
+          "p95": 32.8999999910593,
+          "p99": 36,
+          "max": 40.29999999701977
+        },
+        "cpuUpdateMs": {
+          "median": 2.2999999970197678,
+          "p95": 2.7000000029802322,
+          "p99": 3,
+          "max": 3.1000000089406967
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "count": 239,
+        "fps": 31.865816911549008,
+        "intervalMs": {
+          "median": 33.30000000000291,
+          "p95": 33.40000000000873,
+          "p99": 50,
+          "max": 50.099999999998545
+        },
+        "cpuSubmitMs": {
+          "median": 28.200000002980232,
+          "p95": 31.799999997019768,
+          "p99": 35,
+          "max": 35.599999994039536
+        },
+        "cpuUpdateMs": {
+          "median": 2.2999999970197678,
+          "p95": 2.7999999970197678,
+          "p99": 3,
+          "max": 3.2000000029802322
+        }
+      },
+      {
+        "count": 239,
+        "fps": 32.29642442096161,
+        "intervalMs": {
+          "median": 33.30000000000291,
+          "p95": 33.40000000000873,
+          "p99": 33.5,
+          "max": 50.09999999999127
+        },
+        "cpuSubmitMs": {
+          "median": 28,
+          "p95": 31.399999991059303,
+          "p99": 33.8999999910593,
+          "max": 37
+        },
+        "cpuUpdateMs": {
+          "median": 2.2999999970197678,
+          "p95": 2.7999999970197678,
+          "p99": 3,
+          "max": 3.3999999910593033
+        }
+      }
+    ]
+  },
+  "images": {
+    "0": {
+      "meanAbsolute8bit": 1.768261316872428e-06,
+      "pixelFractionMaxAbove2": 4.822530864197531e-07,
+      "max8bit": 3
+    },
+    "70": {
+      "meanAbsolute8bit": 1.286008230452675e-06,
+      "pixelFractionMaxAbove2": 0.0,
+      "max8bit": 1
+    },
+    "143": {
+      "meanAbsolute8bit": 1.768261316872428e-06,
+      "pixelFractionMaxAbove2": 0.0,
+      "max8bit": 1
+    },
+    "238": {
+      "meanAbsolute8bit": 6.430041152263375e-07,
+      "pixelFractionMaxAbove2": 0.0,
+      "max8bit": 1
+    }
+  },
+  "controlTrace": {
+    "gpuActiveMs": {
+      "median": 16.515072000000004,
+      "p95": 17.170432,
+      "p99": 17.367040000000006,
+      "max": 17.367040000000006
+    },
+    "gpuSpanMs": {
+      "median": 36.43801601231098,
+      "p95": 41.81196801364422,
+      "p99": 42.07411199808121,
+      "max": 42.07411199808121
+    },
+    "timedFrames": 24,
+    "cpuStageMeansInclusive": {
+      "wetReflections": 3.027083333830039,
+      "pane": 0.012499999875823656,
+      "cascade0": 2.357499999801318,
+      "cascade1": 5.298749999639889,
+      "cascade2": 5.715416666182379,
+      "mainIncludingShadows": 32.614166667001946,
+      "SSGI": 0.1287499999006589,
+      "temporalIncludingSource": 32.95458333392938,
+      "whole": 36.760416666666664
+    },
+    "nativePassFamilyMeans": {
+      "traffic reflections/pass setup": {
+        "uniformWrites": 261.0,
+        "uniformBytes": 31248.0,
+        "bufferWrites": 261.0,
+        "bufferBytes": 31248.0,
+        "queueSubmits": 3.0
+      },
+      "traffic reflections/hero coupe": {
+        "draws": 2.0,
+        "uniformWrites": 6.0,
+        "uniformBytes": 1136.0,
+        "bufferWrites": 10.0,
+        "bufferBytes": 107936.0,
+        "objectCallbacks": 2.0,
+        "objectCpuMs": 0.2
+      },
+      "temporal resolve/pass setup": {
+        "queueSubmits": 3.0
+      },
+      "shadow 0/terrain and water": {
+        "draws": 8.3,
+        "uniformWrites": 5.3,
+        "uniformBytes": 27305.1,
+        "bufferWrites": 5.3,
+        "bufferBytes": 27305.1,
+        "objectCallbacks": 8.3,
+        "objectCpuMs": 0.1
+      },
+      "shadow 0/hero coupe": {
+        "draws": 2.0,
+        "uniformWrites": 7.0,
+        "uniformBytes": 1280.0,
+        "bufferWrites": 11.0,
+        "bufferBytes": 108080.0,
+        "objectCallbacks": 2.0,
+        "objectCpuMs": 0.1
+      },
+      "shadow 0/vegetation": {
+        "draws": 66.3,
+        "uniformWrites": 92.2,
+        "uniformBytes": 58058.0,
+        "bufferWrites": 99.2,
+        "bufferBytes": 75978.0,
+        "objectCallbacks": 66.3,
+        "objectCpuMs": 1.2
+      },
+      "shadow 0/City fleet": {
+        "draws": 10.9,
+        "uniformWrites": 12.2,
+        "uniformBytes": 912.5,
+        "bufferWrites": 12.2,
+        "bufferBytes": 912.5,
+        "objectCallbacks": 10.9,
+        "objectCpuMs": 0.1
+      },
+      "shadow 0/built environment": {
+        "draws": 9.0,
+        "uniformWrites": 11.0,
+        "uniformBytes": 832.0,
+        "bufferWrites": 11.0,
+        "bufferBytes": 832.0,
+        "objectCallbacks": 9.0,
+        "objectCpuMs": 0.1
+      },
+      "shadow 0/pass setup": {
+        "queueSubmits": 1.0
+      },
+      "shadow 1/City fleet": {
+        "draws": 160.5,
+        "uniformWrites": 116.5,
+        "uniformBytes": 8414.7,
+        "bufferWrites": 116.5,
+        "bufferBytes": 8414.7,
+        "objectCallbacks": 160.5,
+        "objectCpuMs": 1.3
+      },
+      "shadow 1/terrain and water": {
+        "draws": 16.4,
+        "uniformWrites": 10.3,
+        "uniformBytes": 27728.0,
+        "bufferWrites": 10.3,
+        "bufferBytes": 27728.0,
+        "objectCallbacks": 16.4,
+        "objectCpuMs": 0.2
+      },
+      "shadow 1/hero coupe": {
+        "draws": 40.0,
+        "uniformWrites": 59.0,
+        "uniformBytes": 5984.0,
+        "bufferWrites": 63.0,
+        "bufferBytes": 112784.0,
+        "objectCallbacks": 40.0,
+        "objectCpuMs": 0.5
+      },
+      "shadow 1/vegetation": {
+        "draws": 117.0,
+        "uniformWrites": 158.0,
+        "uniformBytes": 65216.0,
+        "bufferWrites": 165.0,
+        "bufferBytes": 113856.0,
+        "objectCallbacks": 117.0,
+        "objectCpuMs": 1.8
+      },
+      "shadow 1/built environment": {
+        "draws": 9.0,
+        "uniformWrites": 10.0,
+        "uniformBytes": 704.0,
+        "bufferWrites": 10.0,
+        "bufferBytes": 704.0,
+        "objectCallbacks": 9.0,
+        "objectCpuMs": 0.1
+      },
+      "shadow 1/pass setup": {
+        "queueSubmits": 1.0
+      },
+      "shadow 2/terrain and water": {
+        "draws": 28.0,
+        "uniformWrites": 20.0,
+        "uniformBytes": 28544.0,
+        "bufferWrites": 20.0,
+        "bufferBytes": 28544.0,
+        "objectCallbacks": 28.0,
+        "objectCpuMs": 0.3
+      },
+      "shadow 2/City fleet": {
+        "draws": 161.0,
+        "uniformWrites": 117.0,
+        "uniformBytes": 8448.0,
+        "bufferWrites": 117.0,
+        "bufferBytes": 8448.0,
+        "objectCallbacks": 161.0,
+        "objectCpuMs": 1.4
+      },
+      "shadow 2/hero coupe": {
+        "draws": 40.0,
+        "uniformWrites": 59.0,
+        "uniformBytes": 5984.0,
+        "bufferWrites": 63.0,
+        "bufferBytes": 112784.0,
+        "objectCallbacks": 40.0,
+        "objectCpuMs": 0.5
+      },
+      "shadow 2/vegetation": {
+        "draws": 121.0,
+        "uniformWrites": 164.0,
+        "uniformBytes": 65824.0,
+        "bufferWrites": 171.0,
+        "bufferBytes": 114464.0,
+        "objectCallbacks": 121.0,
+        "objectCpuMs": 2.0
+      },
+      "shadow 2/built environment": {
+        "draws": 9.0,
+        "uniformWrites": 10.0,
+        "uniformBytes": 704.0,
+        "bufferWrites": 10.0,
+        "bufferBytes": 704.0,
+        "objectCallbacks": 9.0,
+        "objectCpuMs": 0.1
+      },
+      "shadow 2/pass setup": {
+        "queueSubmits": 1.0
+      },
+      "main scene/terrain and water": {
+        "draws": 67.8,
+        "uniformWrites": 156.4,
+        "uniformBytes": 74647.2,
+        "bufferWrites": 160.4,
+        "bufferBytes": 102727.2,
+        "objectCallbacks": 67.8,
+        "objectCpuMs": 1.9,
+        "textureUploads": 1.0
+      },
+      "main scene/vegetation": {
+        "draws": 210.2,
+        "uniformWrites": 785.7,
+        "uniformBytes": 312849.9,
+        "bufferWrites": 785.7,
+        "bufferBytes": 312849.9,
+        "objectCallbacks": 210.2,
+        "objectCpuMs": 7.3
+      },
+      "main scene/built environment": {
+        "draws": 9.0,
+        "uniformWrites": 35.0,
+        "uniformBytes": 8976.0,
+        "bufferWrites": 35.0,
+        "bufferBytes": 8976.0,
+        "objectCallbacks": 9.0,
+        "objectCpuMs": 0.3
+      },
+      "main scene/City fleet": {
+        "draws": 291.0,
+        "uniformWrites": 790.0,
+        "uniformBytes": 272096.0,
+        "bufferWrites": 790.0,
+        "bufferBytes": 272096.0,
+        "objectCallbacks": 291.0,
+        "objectCpuMs": 6.6
+      },
+      "main scene/hero coupe": {
+        "draws": 63.0,
+        "uniformWrites": 239.0,
+        "uniformBytes": 67440.0,
+        "bufferWrites": 239.0,
+        "bufferBytes": 67440.0,
+        "objectCallbacks": 63.0,
+        "objectCpuMs": 1.7
+      },
+      "main scene/other vehicles": {
+        "draws": 1.0,
+        "uniformWrites": 2.0,
+        "uniformBytes": 576.0,
+        "bufferWrites": 2.0,
+        "bufferBytes": 576.0,
+        "objectCallbacks": 1.0,
+        "objectCpuMs": 0.0
+      },
+      "main scene/pass setup": {
+        "queueSubmits": 1.0
+      },
+      "GI input/RTT": {
+        "draws": 1.0,
+        "objectCallbacks": 1.0,
+        "objectCpuMs": 0.0
+      },
+      "GI input/pass setup": {
+        "queueSubmits": 1.0
+      },
+      "SSGI/SSGI": {
+        "draws": 1.0,
+        "uniformWrites": 1.0,
+        "uniformBytes": 144.0,
+        "bufferWrites": 1.0,
+        "bufferBytes": 144.0,
+        "objectCallbacks": 1.0,
+        "objectCpuMs": 0.0
+      },
+      "SSGI/pass setup": {
+        "queueSubmits": 1.0
+      },
+      "GI composition/RTT": {
+        "draws": 1.0,
+        "objectCallbacks": 1.0,
+        "objectCpuMs": 0.0
+      },
+      "GI composition/pass setup": {
+        "queueSubmits": 1.0
+      },
+      "temporal resolve/TRAA": {
+        "draws": 1.0,
+        "uniformWrites": 1.0,
+        "uniformBytes": 560.0,
+        "bufferWrites": 1.0,
+        "bufferBytes": 560.0,
+        "objectCallbacks": 1.0,
+        "objectCpuMs": 0.0
+      },
+      "presentation/Bloom [ High Pass ]": {
+        "draws": 12.0,
+        "uniformWrites": 22.0,
+        "uniformBytes": 4000.0,
+        "bufferWrites": 22.0,
+        "bufferBytes": 4000.0,
+        "objectCallbacks": 12.0,
+        "objectCpuMs": 0.4
+      },
+      "presentation/Post-Processing": {
+        "draws": 1.0,
+        "objectCallbacks": 1.0,
+        "objectCpuMs": 0.3,
+        "queueSubmits": 12.0
+      },
+      "presentation/pass setup": {
+        "queueSubmits": 1.0
+      }
+    }
+  }
+}
