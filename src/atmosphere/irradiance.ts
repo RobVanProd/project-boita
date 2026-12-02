@@ -1,5 +1,5 @@
-import { Color, Data3DTexture, LinearFilter, Material, Mesh, RGBAFormat, Vector3, type Object3D } from 'three';
-import { diffuseColor, float, mix, normalWorld, positionWorld, smoothstep, texture3D, uniform, vec3 } from 'three/tsl';
+import { Color, Data3DTexture, LinearFilter, Material, Mesh, RGBAFormat, Texture, Vector3, type Object3D } from 'three';
+import { diffuseColor, float, mix, normalWorld, pmremTexture, positionWorld, smoothstep, texture3D, uniform, vec3 } from 'three/tsl';
 import type { LightingModel, Node, NodeBuilder, NodeMaterial } from 'three/webgpu';
 import type { Weather } from '../core/types';
 import { SKY_SUPPORT_WEIGHT, readSkyVisibility, PROBE_COUNT, PROBE_ORIGIN, PROBE_SPACING, PROBE_TEXELS, PROBE_WEATHER, readProbeTransfer, texelIndex, TRANSFER_BYTES, unpackTransfer } from './irradiance-format';
@@ -12,6 +12,8 @@ const lut=Float32Array.from({length:256},(_,i)=>unpackTransfer(i));
 export class CoastalIrradiance {
   readonly bounds = {min:[...PROBE_ORIGIN],max:PROBE_ORIGIN.map((n,i)=>n+PROBE_SPACING[i]*(PROBE_COUNT[i]-1))};
   readonly available:boolean;
+  private readonly skyRadiance=pmremTexture(new Texture());
+  setSkyEnvironment(environment:Texture){this.skyRadiance.value=environment;}
   private readonly bound = new WeakSet<Material>();
   private readonly map:Data3DTexture;
   private readonly scale = uniform(new Vector3());
@@ -162,6 +164,12 @@ export class CoastalIrradiance {
             const light=reflectedLight.indirectDiffuse;
             light.mulAssign(visibility);
             light.addAssign(bounceIrradiance.mul(diffuseColor.rgb).mul(1/Math.PI).mul(ambientOcclusion));
+            const transmission=(this as LightingModel & {sheetTransmittance?:Node}).sheetTransmittance;
+            if(transmission) {
+              const backNormal=normalWorld.negate(), opposite=field.sampleNodes(positionWorld,backNormal,true);
+              const sky=field.skyRadiance.context({getUV:()=>backNormal,getTextureLevel:()=>float(1)}).rgb;
+              light.addAssign(sky.mul(opposite.visibility).add(opposite.bounceIrradiance.mul(1/Math.PI)).mul(transmission));
+            }
           };
           return model;
         };

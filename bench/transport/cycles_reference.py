@@ -9,6 +9,10 @@ from mathutils import Matrix, Vector
 parser = argparse.ArgumentParser()
 parser.add_argument("fixture", type=Path)
 parser.add_argument("--samples", type=int, default=128)
+parser.add_argument("--oak-lightmap", type=int, default=0, help="Bake camera-independent wood sky and bounce maps at this square resolution")
+parser.add_argument("--cutout-aov", action="store_true", help="Prevent transparent texels from contributing to additive material AOVs")
+parser.add_argument("--oak-transfer", action="store_true", help="Measure diffuse sky and bounced incident radiance at every wood corner, independent of camera")
+parser.add_argument("--foliage-coverage", action="store_true", help="Unit-emitting alpha-tested foliage and black opaque surfaces against a black world")
 parser.add_argument(
     "--crop-pixels",
     type=int,
@@ -227,7 +231,7 @@ def setup_material(record, authored_tangent=False):
     t.nodes.clear()
     output = node(t, "ShaderNodeOutputMaterial")
     bs = node(t, "ShaderNodeBsdfPrincipled")
-    uv = node(t, "ShaderNodeTexCoord").outputs["UV"]
+    uv = node(t, "ShaderNodeUVMap", uv_map="UV").outputs["UV"] if args.oak_lightmap else node(t, "ShaderNodeTexCoord").outputs["UV"]
     uv_color = node(t, "ShaderNodeVertexColor", layer_name="Color") if record["vertexColors"] else None
     images = {}
 
@@ -359,6 +363,8 @@ def setup_material(record, authored_tangent=False):
     ]:
         a = node(t, "ShaderNodeOutputAOV")
         a.aov_name = name
+        if args.cutout_aov and record["alphaTest"] > 0:
+            value = multiply(t, value, opacity, scalar=name != "albedo")
         if name == "albedo" and not isinstance(value, bpy.types.NodeSocket):
             value = (*value, 1)
         attach(t, a.inputs["Color" if name == "albedo" else "Value"], value)
@@ -400,6 +406,15 @@ def setup_material(record, authored_tangent=False):
         attach(t, sided.inputs[1], surface if record["side"] == 0 else transparent)
         attach(t, sided.inputs[2], transparent if record["side"] == 0 else surface)
         surface = sided.outputs[0]
+    if args.foliage_coverage and record["leafThickness"]:
+        m.cycles.emission_sampling = "NONE"
+        emitter = node(t, "ShaderNodeEmission")
+        emitter.inputs["Color"].default_value = (1, 1, 1, 1)
+        gate = node(t, "ShaderNodeMixShader")
+        attach(t, gate.inputs[0], opacity)
+        attach(t, gate.inputs[1], node(t, "ShaderNodeBsdfTransparent").outputs[0])
+        attach(t, gate.inputs[2], emitter.outputs[0])
+        surface = gate.outputs[0]
     attach(t, output.inputs["Surface"], surface)
     return m
 
@@ -686,15 +701,56 @@ if args.check_cloud:
     )
     scene.cycles.max_bounces = 0
 start = time.monotonic()
+if args.oak_lightmap:
+    atlas_script=Path(__file__).with_name("oak-bake-atlas.py")
+    exec(compile(atlas_script.read_text(encoding="utf-8-sig"),str(atlas_script),"exec"),globals())
+    sys.exit(0)
+if args.oak_transfer:
+    receiver = bpy.data.objects.get("Coastal live oak: wood")
+    if receiver is None:
+        raise ValueError("Missing oak wood receiver")
+    bpy.ops.object.select_all(action="DESELECT")
+    receiver.select_set(True)
+    bpy.context.view_layer.objects.active = receiver
+    # Duplicate vertices in the frozen mesh share an authored normal and botanical
+    # UV. Baking into a CORNER layer retains those seams without view dependence.
+    storage = receiver.data.color_attributes.new(name="IncidentTransfer", type="FLOAT_COLOR", domain="CORNER")
+    receiver.data.color_attributes.active_color = storage
+    scene.render.bake.target = "VERTEX_COLORS"
+    count = len(storage.data)
+    channels = []
+    original_sun = sun.energy
+    for name, mode, energy in (("sky", "DIRECT", 0), ("bounce", "INDIRECT", original_sun)):
+        sun.energy = energy
+        scene.render.bake.use_clear = True
+        bpy.ops.object.bake(type="DIFFUSE", pass_filter={mode}, target="VERTEX_COLORS")
+        buffer = np.empty(count*4, dtype=np.float32)
+        storage.data.foreach_get("color", buffer)
+        rgb = buffer.reshape(count,4)[:,:3].copy()
+        if not np.isfinite(rgb).all() or rgb.mean() <= 0:
+            raise ValueError("Invalid "+name+" transfer")
+        rgb.astype("<f4").tofile(args.output / ("wood-"+name+".f32"))
+        channels.append({"name":name,"min":rgb.min(0).tolist(),"mean":rgb.mean(0).tolist(),"max":rgb.max(0).tolist()})
+    (args.output / "transfer.json").write_text(json.dumps({"vertices":count,"channels":channels,"samples":args.samples,
+        "seed":args.seed,"bounces":args.bounces,"weather":spec["lighting"]["weather"]}, indent=2))
+    sys.exit(0)
+if args.foliage_coverage:
+    sun.energy = 0
+    tree.links.remove(bg.inputs["Strength"].links[0])
+    bg.inputs["Strength"].default_value = 0
+    scene.cycles.max_bounces = 0
+    scene.cycles.transparent_max_bounces = 128
 scene.render.filepath = str((args.output / "reference.exr").resolve())
 bpy.ops.render.render(write_still=True)
 metadata = {
     "cropPixels": args.crop_pixels,
+    "foliageCoverage": args.foliage_coverage,
     "samples": args.samples,
     "seed": args.seed,
     "bounces": args.bounces,
     "secondaryOnlySurround": str(args.surround.resolve()) if args.surround else None,
     "skyOnlyGlossyControl": args.sky_only_glossy,
+    "cutoutAov": args.cutout_aov,
     "visibilitySamples": args.visibility_samples,
     "cpuThreads": args.threads,
     "seconds": time.monotonic() - start,

@@ -5,18 +5,18 @@ import path from 'node:path';
 const [base, out, kind, ...requested] = process.argv.slice(2);
 if (
   !out ||
-  !['data', 'lighting', 'motion', 'orbit'].includes(kind) ||
+  !['data', 'lighting', 'motion', 'orbit', 'crown-motion'].includes(kind) ||
   !['localhost', '127.0.0.1'].includes(new URL(base).hostname)
 )
-  throw Error('Use OAK_STUDY_URL OUTPUT data|lighting|motion|orbit [back front overcast]');
+  throw Error('Use OAK_STUDY_URL OUTPUT data|lighting|motion|orbit|crown-motion [back front overcast]');
 const cases = requested.length
   ? requested
-  : kind === 'orbit'
+  : ['orbit','crown-motion'].includes(kind)
     ? ['back']
     : ['back', 'front', 'overcast'];
 if (
   cases.some((c) => !['back', 'front', 'overcast'].includes(c)) ||
-  (kind === 'orbit' && cases.some((c) => c !== 'back'))
+  (['orbit','crown-motion'].includes(kind) && cases.some((c) => c !== 'back'))
 )
   throw Error('Unknown light or orbit path');
 const quantitative = kind === 'data' || kind === 'lighting';
@@ -43,6 +43,7 @@ try {
       time: '42',
       preset: 'V2',
       hideUI: '1',
+      ...(process.env.BIOTA_OAK_SHEET !== undefined ? {oakSheet:process.env.BIOTA_OAK_SHEET} : {}),
       weather,
     });
     await page.exposeFunction('oakSave', async (name, encoded, first) => {
@@ -60,9 +61,10 @@ try {
       .update(await (await page.request.get(new URL(js, url).href)).body())
       .digest('hex');
     const info = await page.evaluate(
-      async ({ lighting, kind, quantitative }) => {
+      async ({ lighting, kind, quantitative, fittedMips }) => {
         const api = window.__BIOTA_TRANSPORT__,
           s = await window.__OAK_OPEN__();
+        if(kind==='crown-motion')s.setSprigMipMode(fittedMips);
         const save = async (name, source) => {
           const blob = source instanceof Blob ? source : new Blob([source]);
           for (let i = 0; i < blob.size; i += 4194304) {
@@ -151,7 +153,7 @@ try {
           };
           await remove(s.wood);
           await remove(s.leaves);
-        } else if (kind === 'orbit') {
+        } else if (kind === 'orbit' || kind === 'crown-motion') {
           const fps = 24,
             count = 120,
             width = nativeWidth,
@@ -182,14 +184,14 @@ try {
           encoder.configure(cfg);
           window.__OAK_CLOCK__(42);
           window.__OAK_CLOCK__(42);
-          s.setCamera('back', 'mid', -0.5);
+          s.setCamera('back', 'mid', kind === 'crown-motion' ? 0 : -0.5);
           api.pipeline.resetHistory();
           await settle(64);
           const start = performance.now();
           for (let i = 0; i < count; i++) {
             const target = i / fps,
               wind = 42 + target,
-              angle = -0.5 + target * 0.2;
+              angle = kind === 'crown-motion' ? Math.max(0,target-2)*.2 : -.5+target*.2;
             window.__OAK_CLOCK__(wind);
             const pose = s.setCamera('back', 'mid', angle);
             await frame();
@@ -309,7 +311,7 @@ try {
           exposure: api.renderer.toneMappingExposure,
         };
       },
-      { kind, lighting, quantitative },
+      { kind, lighting, quantitative, fittedMips:process.env.BIOTA_OAK_SPRIG_MIP !== "raw" },
     );
     if (errors.length) throw Error(errors.join('\n').slice(0, 1800));
     info.bundle = bundle;

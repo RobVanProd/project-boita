@@ -29,6 +29,9 @@ export class IrradianceVoxelGrid {
   private readonly area=new Float32Array(cells);
   private readonly normals=new Float32Array(cells*3);
   private readonly projected=new Float32Array(cells*3);
+  // Accumulate the oriented area of cutout surfaces in 12 antipodal normal bins.
+  // A ray sees the dot product with each bin, including signed component cancellation.
+  private readonly cutoutAreas = new Map<number, Float32Array>();
   private readonly colors=new Float32Array(cells*3);
   private readonly floorY=new Float32Array(columns);
   private readonly floorColor=new Float32Array(columns*3);
@@ -43,7 +46,7 @@ export class IrradianceVoxelGrid {
       this.terrainY[column]=this.floorY[column]=p.height;this.floorColor.set(p.color,column*3);
     }
   }
-  triangle(a:Triple,b:Triple,c:Triple,albedo:Triple,coverage:number,sampledAlbedo?:(x:number,z:number)=>Triple) {
+  triangle(a:Triple,b:Triple,c:Triple,albedo:Triple,coverage:number,sampledAlbedo?:(x:number,z:number)=>Triple, directionalCutout=false) {
     if(coverage<=.005)return;
     if(!Number.isFinite(albedo[0]+albedo[1]+albedo[2]))throw Error('Non-finite voxel albedo');
     for(let k=0;k<3;k++)if(Math.max(a[k],b[k],c[k])<low[k]||Math.min(a[k],b[k],c[k])>=low[k]+dim[k]*cell)return;
@@ -53,6 +56,9 @@ export class IrradianceVoxelGrid {
     const n=Math.max(1,Math.ceil(Math.max(Math.hypot(ex,ey,ez),Math.hypot(fx,fy,fz),Math.hypot(fx-ex,fy-ey,fz-ez))/(cell*.70)));
     // Centroids of an n-by-n subdivision; every triangle contributes its exact area.
     const weight=twice*.5*coverage/(n*n),vx=ax/twice,vy=ay/twice,vz=az/twice;
+    const normal=[vx,vy,vz], abs=normal.map(Math.abs);
+    const axis=abs.indexOf(Math.max(...abs)), sign=normal[axis]<0?-1:1;
+    const bin=axis*4+(normal[(axis+1)%3]*sign<0?2:0)+(normal[(axis+2)%3]*sign<0?1:0);
     const insert=(u:number,v:number)=>{
       const x=Math.floor((a[0]+ex*u+fx*v-low[0])/cell),y=Math.floor((a[1]+ey*u+fy*v-low[1])/cell),z=Math.floor((a[2]+ez*u+fz*v-low[2])/cell);
       if(x<0||x>=nx||y<0||y>=ny||z<0||z>=nz)return;
@@ -69,7 +75,13 @@ export class IrradianceVoxelGrid {
       }
       const id=x+nx*(y+ny*z),k=id*3;if(this.area[id]===0)this.stats.occupiedCells++;
       this.area[id]+=weight;this.normals[k]+=vx*weight;this.normals[k+1]+=vy*weight;this.normals[k+2]+=vz*weight;
-      this.projected[k]+=Math.abs(vx)*weight;this.projected[k+1]+=Math.abs(vy)*weight;this.projected[k+2]+=Math.abs(vz)*weight;
+      if(directionalCutout){
+        let bins=this.cutoutAreas.get(id);
+        if(!bins){bins=new Float32Array(36);this.cutoutAreas.set(id,bins);}
+        for(let j=0;j<3;j++)bins[bin*3+j]+=normal[j]*sign*weight;
+      }else{
+        this.projected[k]+=Math.abs(vx)*weight;this.projected[k+1]+=Math.abs(vy)*weight;this.projected[k+2]+=Math.abs(vz)*weight;
+      }
       for(let t=0;t<3;t++)this.colors[k+t]+=pigment[t]*weight;
       this.stats.surfaceSamples++;
     };
@@ -91,7 +103,17 @@ export class IrradianceVoxelGrid {
       const next=Math.min(tx,ty,tz),id=x+nx*(y+ny*z),k=id*3,column=x+nx*z;
       if(id!==skip&&this.area[id]>.0001){
         const projected=this.projected[k]*Math.abs(d[0])+this.projected[k+1]*Math.abs(d[1])+this.projected[k+2]*Math.abs(d[2]);
-        const alpha=clamp01(projected*(next-t)/(cell**3));
+        const segment=(next-t)/(cell**3);
+        let escape=1-clamp01(projected*segment);
+        const bins=this.cutoutAreas.get(id);
+        if(bins){
+          let leafArea=0;
+          for(let i=0;i<bins.length;i+=3)leafArea+=Math.abs(bins[i]*d[0]+bins[i+1]*d[1]+bins[i+2]*d[2]);
+          // The area density is the expected count of independent covered sheets
+          // along the segment. The probability of no encounter is exp(-count).
+          escape*=Math.exp(-leafArea*segment);
+        }
+        const alpha=1-escape;
         if(collect&&alpha>.001)this.gather(collect,id,x,y,z,d,trans*alpha,false);
         trans*=1-alpha;if(trans<.012)return 0;
       }

@@ -3,7 +3,9 @@ import { chromium } from "playwright";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
-const [base, frozen, out] = process.argv.slice(2);
+const [base, frozen, out, ...requested] = process.argv.slice(2);
+const cases = requested.length ? requested : ["back", "front", "overcast"];
+if (cases.some(c => !["back", "front", "overcast", "quarter"].includes(c))) throw Error("Unknown oak camera");
 if (!out || !["127.0.0.1", "localhost"].includes(new URL(base).hostname))
   throw Error(
     "Usage: oak-field-native.mjs LOCAL_OAK_STUDY FROZEN_CASES FIELD_OUTPUT",
@@ -11,11 +13,11 @@ if (!out || !["127.0.0.1", "localhost"].includes(new URL(base).hostname))
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const json = async (file) =>
   JSON.parse((await readFile(file, "utf8")).replace(/^\uFEFF/, ""));
-const browser = await chromium.launch({ channel: "chrome", headless: true });
-try {
-  for (const lighting of ["back", "front", "overcast"]) {
+for (const lighting of cases) {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
     const dir = path.join(out, lighting),
-      volumeDir = path.join(out, lighting === "front" ? "back" : lighting);
+      volumeDir = path.join(out, lighting === "front" || lighting === "quarter" ? "back" : lighting);
     await mkdir(dir, { recursive: true });
     const page = await browser.newPage({
       viewport: { width: 320, height: 180 },
@@ -52,11 +54,16 @@ try {
       time: "42",
       freeze: "1",
       hideUI: "1",
+      ...(process.env.BIOTA_OAK_SHEET !== undefined ? {oakSheet:process.env.BIOTA_OAK_SHEET} : {}),
+      ...(process.env.BIOTA_OAK_SHADOW ? {oakShadow:process.env.BIOTA_OAK_SHADOW} : {}),
     });
     await page.goto(u.href, { waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() => window.__BIOTA__?.ready, null, {
-      timeout: 140000,
-    });
+    await page.waitForFunction(() => window.__BIOTA__?.ready ||
+      document.querySelector("#unsupported")?.hidden === false, null, {timeout: 160000})
+      .catch(async e => { throw Error(JSON.stringify({readyTimeout:e.message, errs,
+        text:(await page.locator("body").innerText()).slice(-1200)})); });
+    if (!(await page.evaluate(() => window.__BIOTA__?.ready)))
+      throw Error(JSON.stringify({errs,text:await page.locator("#unsupported").innerText()}));
     const code = await page.locator("script[src]").first().getAttribute("src"),
       bundle = sha(
         await (await page.request.get(new URL(code, u).href)).body(),
@@ -67,7 +74,7 @@ try {
           ? await json(path.join(out, "back", "leaves.json"))
           : [];
     const run = await page.evaluate(
-      async ({ lighting, leaf, mid }) => {
+      async ({ lighting, leaf, mid, useReceiver, compareMips, diffuseSheet }) => {
         const a = window.__BIOTA_TRANSPORT__,
           s = await window.__OAK_OPEN__(),
           d = window.__BIOTA__.getDiagnostics(false);
@@ -112,7 +119,13 @@ try {
           settings = [];
         if (original.lengthSq() < 0.0001)
           throw Error("Cannot access applied field energy");
-        for (const v of [{ name: "mid", camera: mid.camera }, ...leaf]) {
+        const control=useReceiver ? await s.receiverControl() : null;
+        const views=[{name:"mid",camera:mid.camera},...leaf];
+        if(compareMips) views.unshift({name:"base-mip",camera:mid.camera});
+        if(control) views.push({name:"vertex",camera:mid.camera});
+        for (const v of views) {
+          if(compareMips && (v.name==="mid" || v.name==="base-mip"))s.setSprigMipMode(v.name==="mid");
+          if(control)control.weight.value=v.name==="vertex"?1:0;
           const c = a.camera;
           c.matrixWorld.fromArray(v.camera.world);
           c.matrixWorld.decompose(c.position, c.quaternion, c.scale);
@@ -126,7 +139,16 @@ try {
           )
             throw Error("Projection mismatch");
           a.pipeline.resetHistory();
-          await clock(18);
+          await clock(useReceiver ? 64 : 18);
+          if (useReceiver) {
+            const target=a.pipeline.temporal._resolveRenderTarget;
+            if(target.width!==320 || target.height!==180 || target.texture.name!=="TRAANode.resolve")
+                throw Error("Unexpected native temporal target");
+            const half=await a.renderer.readRenderTargetPixelsAsync(target,0,0,320,180);
+            const linear=new Float32Array(new Float16Array(half.buffer,half.byteOffset,half.length));
+            if(!linear.every(Number.isFinite))throw Error("Nonfinite temporal readback");
+            await save(v.name+"-resolved.f32",linear);
+          }
           const snap = async (view, name) => {
             await a.captureLinear(view);
             const r = await a.captureLinear(view);
@@ -137,14 +159,20 @@ try {
           await snap("indirect", "diffuse");
           await snap("beauty-opaque", "opaque");
           await snap("albedo", "albedo");
+          if(useReceiver && v.name === "mid"){
+            await snap("direct","direct");await snap("reflections","glossy");
+            await snap("normals","normals");await snap("roughness","roughness");
+          }
           await save(
             v.name + "-composite.f32",
             (await a.captureCompositeLinear()).data,
           );
           scale.set(0, 0, 0);
+          if(control)control.bounce.value=0;
           await snap("indirect", "sky");
           scale.copy(original);
-          if (v.name === "mid") {
+          if(control)control.bounce.value=1;
+          if (v.name === "mid" || v.name === "vertex" || v.name === "base-mip") {
             s.wood.visible = false;
             await snap("albedo", "without-wood");
             s.wood.visible = true;
@@ -158,7 +186,7 @@ try {
             // captured on the complete specimen. This pass only identifies its visible coverage for scoring.
             const g = s.leaves.geometry,
               range = { ...g.drawRange };
-            g.setDrawRange(v.blade * 6, 6);
+            g.setDrawRange(v.firstIndex ?? v.blade * 6, v.indexCount ?? 6);
             try {
               await snap("albedo", "selected");
             } finally {
@@ -167,20 +195,28 @@ try {
           }
           settings.push({
             name: v.name,
+            fittedSprigMips: Boolean(s.leaves.material.map.mipmaps?.length),
+            diffuseSheet: Boolean(s.leaves.material.diffuseSheet),
+            receiverTransfer: Boolean(control && v.name === "vertex"),
             camera: c.matrixWorld.toArray(),
             projection: c.projectionMatrix.toArray(),
             scale: original.toArray(),
           });
         }
+        if (diffuseSheet !== null && Boolean(s.leaves.material.diffuseSheet) !== diffuseSheet)
+          throw Error("Optical closure does not match the requested run");
         return {
           settings,
+          cascades:s.shadowReceipt(),
           hashes,
           adapter: d.adapter,
           backend: d.backend,
           source: d.commit,
         };
       },
-      { lighting, leaf, mid },
+      { lighting, leaf, mid, useReceiver: process.env.BIOTA_OAK_RECEIVER === "1",
+        compareMips:process.env.BIOTA_OAK_MIP_CONTROL === "1",
+        diffuseSheet:process.env.BIOTA_OAK_SHEET === undefined ? null : process.env.BIOTA_OAK_SHEET === "1" },
     );
     if (
       errs.length ||
@@ -208,7 +244,7 @@ try {
       run.hashes["geometry.bin"],
     );
     await page.close();
+  } finally {
+    await browser.close();
   }
-} finally {
-  await browser.close();
 }

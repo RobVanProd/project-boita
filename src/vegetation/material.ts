@@ -33,12 +33,20 @@ const LEAF_SURFACE: Record<LeafKind, {wax:number;roughness:number;redAbsorption:
 };
 
 class ThinLeafLightingModel extends PhysicalLightingModel {
+  readonly sheetTransmittance?: Node;
   private thickness: Node;
   private absorption: Node;
-  constructor(private leafThicknessMetres: number, private leafKind:LeafKind) {
+  constructor(private leafThicknessMetres: number, private leafKind:LeafKind, diffuseSheet=false) {
     super();this.thickness=float(leafThicknessMetres);this.absorption=vec3(...LEAF_ABSORPTION_PER_METRE);
+    if(diffuseSheet) {
+      // Effective Lambertian transmission for a thin scattering sheet. The identical
+      // closure in the offline control reserves reflected energy before transmission.
+      this.sheetTransmittance=exp(this.absorption.mul(-leafThicknessMetres))
+        .mul(LEAF_DIFFUSE_SCATTER_FRACTION*.96).mul(float(1).sub(diffuseColor.rgb).clamp());
+    }
   }
   override start(builder:NodeBuilder) {
+    if(this.sheetTransmittance){super.start(builder);return;}
     // Both procedural and scanned foliage retain a planted, height-normalized
     // bend attribute, including in the velocity path. This stable rest value
     // distinguishes light-exposed tips from sheltered leaves without imposing
@@ -59,6 +67,10 @@ class ThinLeafLightingModel extends PhysicalLightingModel {
     super.direct(input, builder);
     const {lightDirection, lightColor, reflectedLight} = input;
     const backCosine = normalView.negate().dot(lightDirection).clamp(0, 1);
+    if(this.sheetTransmittance) {
+      reflectedLight.directDiffuse.addAssign(lightColor.mul(backCosine).mul(this.sheetTransmittance).mul(1/Math.PI));
+      return;
+    }
     const pathLength = this.thickness.div(backCosine.max(.08));
     const absorption = exp(this.absorption.mul(pathLength.negate()));
     const fresnel = float(.04).add(float(1).sub(backCosine).pow(5).mul(.96));
@@ -72,10 +84,11 @@ class ThinLeafLightingModel extends PhysicalLightingModel {
 /** Diffuse transmission for thin tissue, without a framebuffer transmission pass. */
 export class ThinLeafMaterial extends MeshPhysicalNodeMaterial {
   static override get type() { return 'BiotaThinLeafMaterial'; }
+  diffuseSheet=false;
   constructor(parameters: MeshPhysicalNodeMaterialParameters, public leafThicknessMetres = .00023, public leafKind:LeafKind='broadleaf') {
     super(parameters);
     this.name = `BIOTA thin leaf (${leafKind}, ${Math.round(leafThicknessMetres * 1e6)} micrometres)`;
   }
-  override setupLightingModel() { return new ThinLeafLightingModel(this.leafThicknessMetres,this.leafKind); }
-  override customProgramCacheKey() { return `${super.customProgramCacheKey()}:leaf=${this.leafKind}:${this.leafThicknessMetres}`; }
+  override setupLightingModel() { return new ThinLeafLightingModel(this.leafThicknessMetres,this.leafKind,this.diffuseSheet); }
+  override customProgramCacheKey() { return `${super.customProgramCacheKey()}:leaf=${this.leafKind}:${this.leafThicknessMetres}:${this.diffuseSheet}`; }
 }

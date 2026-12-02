@@ -112,7 +112,7 @@ export class Atmosphere {
     const capture=new Scene();capture.add(this.probeSky);
     const target=this.pmrem.fromScene(capture,0,0.1,500000);
     if(version!==this.weatherVersion){target.dispose();return;}
-    const old=this.environmentRT;this.environmentRT=target;this.scene.environment=target.texture;
+    const old=this.environmentRT;this.environmentRT=target;this.scene.environment=target.texture;this.field?.setSkyEnvironment(target.texture);
     this.roadside?.refresh(this.pmrem,this.probeSky,target.texture,this.sun,this.hemisphere,weather==='night',this.legacySky?undefined:this.skyTransport.skyIrradiance);old?.dispose();
   }
   update(time:number,delta:number) {

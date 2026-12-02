@@ -31,6 +31,27 @@ function projectedCoverage(mip: RgbaMip, cutoff: number, samples = 509): number 
   return hits / (samples * samples);
 }
 
+test('released photographic sprig mip strip preserves its four-spray area through the terminal level', () => {
+  const root = 'public/assets/vegetation/station-oak/';
+  const base = PNG.sync.read(readFileSync(root+'sprigs.png'));
+  const strip = PNG.sync.read(readFileSync(root+'sprig-mips.png'));
+  const reference = projectedCoverage(base, LEAF_ALPHA_THRESHOLD);
+  let row = 0, width = base.width / 2;
+  assert.equal(strip.width, width);
+  while (row < strip.height) {
+    assert.ok(width >= 4 && row+width <= strip.height);
+    const data = new Uint8Array(4*width*width);
+    for(let y=0;y<width;y++) {
+      const start=4*(row+y)*strip.width;
+      data.set(strip.data.subarray(start,start+4*width),4*y*width);
+    }
+    assert.ok(Math.abs(projectedCoverage({data,width,height:width},LEAF_ALPHA_THRESHOLD)-reference)<.02);
+    row+=width;
+    width/=2;
+  }
+  assert.equal(width,2);
+});
+
 test('real oak and sea grape retain projected cutout area through minification', () => {
   const previousDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');
   Object.defineProperty(globalThis, 'document', {value: {createElement: () => createCanvas(1, 1)}, configurable: true});

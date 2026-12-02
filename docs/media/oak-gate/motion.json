@@ -1,0 +1,55 @@
+{
+  "raw": {
+    "sourceSHA256": "103d98b3147429daa4d530cbe9aa890f42c10d7bc43992620717087c30de6a0f",
+    "frames": 120,
+    "width": 1920,
+    "height": 1080,
+    "analysisRegion": [
+      0,
+      0,
+      1920,
+      660
+    ],
+    "metrics": {
+      "stationary": {
+        "intervals": 48,
+        "meanAbsDelta": 2.7524899713278614,
+        "meanShareOver32": 0.01131245725484007,
+        "meanOfPerFrameP95": 14.083333333333334
+      },
+      "orbit": {
+        "intervals": 71,
+        "meanAbsDelta": 26.213212794760988,
+        "meanShareOver32": 0.20273564207212977,
+        "meanOfPerFrameP95": 154.32394366197184
+      }
+    }
+  },
+  "fitted": {
+    "sourceSHA256": "5faa77c325727f20ebb0deb719e94598dc68138fe23329f2df435cf2c0992df2",
+    "frames": 120,
+    "width": 1920,
+    "height": 1080,
+    "analysisRegion": [
+      0,
+      0,
+      1920,
+      660
+    ],
+    "metrics": {
+      "stationary": {
+        "intervals": 48,
+        "meanAbsDelta": 3.150004027909302,
+        "meanShareOver32": 0.013617309159301346,
+        "meanOfPerFrameP95": 15.770833333333334
+      },
+      "orbit": {
+        "intervals": 71,
+        "meanAbsDelta": 28.791797675256085,
+        "meanShareOver32": 0.23898075161829563,
+        "meanOfPerFrameP95": 151.28169014084506
+      }
+    }
+  },
+  "posesSHA256": "e790720da1dc9dc99440034daec8e4bde5e9c1fbefc91cd3c12f4beccf64cf65"
+}

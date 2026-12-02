@@ -1,0 +1,89 @@
+# Released oak transport gate
+
+## Registration before the first candidate
+
+Use the ordinary station wood and folded sprig geometry, four production maps, registered 40° mid views, 320 × 180 sensor, 42 s clock, and the HDR lighting and exposure in the released study. Preserve the old fields, materials, source revision, cameras and raw buffers as controls. No changes to the tree or output settings during lighting comparisons. The additional coverage direction is the backlit mid camera rotated +90° around the vertical trunk axis at the same distance, under noon light. The independent whole-street holdouts remain additional gates.
+
+* Bark uses the released study's current joint wood mask, frozen before candidates. Preserve all pixels where the original native wood removal changes albedo and Cycles seeds 17 and 83 identify wood, with the original one-pixel reference-ID interior. Also retain its upper and lower halves, split at sensor row 90, for detection of spatial cancellation. Report the whole mask and both parts separately; keep low-signal cases and their counts.
+* Gray registration uses the 18%-reflectance matte ground already in both renderers. Use the fixed inclusive rectangle x=16..47, y=143..158 intersected with the ground ID in both original seeds. In each light retain the resulting fixed mask. The denominator for each bark mask is max(mean reference luminance over its own mask, 0.01 times mean reference luminance over that light's gray mask). Compute signed mean error and mean absolute pixel error in linear Rec.709; require absolute bias ≤10% and normalized MAE ≤15% separately. Publish the achieved errors even where convergence or material closure remains unresolved.
+* Register crown regions as two contiguous rectangles x=0..159 and 160..319, y=0..109. Keep each rectangle's full pixel count as the denominator. Include every sky hole, twig and foreground occluder within the rectangle. Score each camera/region independently against antialiased same-scene foliage visibility, plus full-frame projected totals and silhouette intersection-over-union. Require ≤2 percentage points of absolute difference in each region. The historical material-ID pass is a registration control. Use a unit-emitting foliage mask over opaque black wood, black ground and a black world to converge the reference primary coverage. Report instantaneous and temporally resolved native outputs, stationary-wind and rotating-camera motion separately.
+* Resolve leaves using fixed exterior azimuth/height triples from the prior blade study against the actual current sprig geometry and its alpha-tested texels. Score the largest visible opaque component connected to the selected surface around its projected centre; keep empty selections and report them as unresolved. Spatially averaged crown pixels and resolved leaf interiors are reported separately.
+
+Reference controls use independent seeds and the same geometry and BSDF in camera-lit and diagnostic renders. Compare 64 and 256 spp before escalating to 1024 spp for the affected view. Require paired seed mean disagreement below 1% of the same normalizer and normalized mean absolute difference between independent reference estimators below 5%; report any unmet convergence floor. Check the reference alpha footprint, sky orientation and grazing tissue transmittance.
+
+## First experiments
+
+1. **Alpha minification.** The runtime uses ordinary colour mipmaps for the four-sprig atlas. At a fixed cutoff, thresholding averaged alpha can change projected coverage. Test coverage-preserving alpha mips against the same pigment, cutoff and geometry. Reject a candidate if any crown region crosses the two-point bound from a passing baseline, if aggregate coverage improves by collapsing holes, or if motion introduces new flicker.
+2. **Diffuse occlusion.** The voxelizer sums the absolute projections on the three coordinate axes. This overestimates projected area of oblique surfaces for directions in which the signed projections cancel. Test actual directional projections and foliage transmission through independently overlapping elements. Compare sky-only and bounce buffers before composite. Reject any candidate that worsens a held-out condition's bark error beyond reference uncertainty or changes open-sky energy. Measure direct-only, sky-only and neutral receiver controls before changing pigment.
+3. **Leaf closure.** Runtime foliage transmits direct solar light only and varies optical depth with incident angle. Cycles currently adds a reciprocal diffuse transmission closure independent of incidence. Measure this discrepancy in a resolved tissue fixture; include matching angular attenuation and a backside integral of the obstructed sky before attributing crown discrepancies to lighting. Reject any energy-creating or unshadowed backlight. Compare equal closures before interpreting the gate.
+
+A failed experiment stays in the ledger with its settings and evidence. Global light gains, albedo changes and camera/exposure changes are outside these experiments.
+## Surface receiver and direct-light controls
+
+The directional cutout field improves the registered wood means but leaves substantial spatial error. Test camera-independent diffuse transfer evaluated on the actual static wood in two representations. The vertex control averages coincident corners through the ordinary indexed receiver. The atlas control registers a second UV set and evaluates sky and bounced return over surface area so normal-map variation and branch-shadow boundaries can vary within triangles. Preserve pigment, direct lights, specular and screen-space processing. Reject either as a release representation if it misses the fixed bark gates, loses wind attachment, or assumes the isolated lighting surroundings in the street. Compare direct-light, roughness and normal buffers independently. A neutral gray reference and the prior masks remain fixed.
+## First measured results
+
+All archived source masks and gray patches have SHA-256 receipts. At 64 samples per pixel, paired-seed per-pixel disagreement in the full bark region is 22.3%, 17.2% and 22.3% under backlight, front light and overcast. The reference now uses two independent 2,048-sample renders in backlight and overcast and two independent 1,024-sample renders in front light. All nine region-level estimates meet the registered convergence criteria. Per-pixel mean absolute disagreement ranges from 3.7% to 4.6%, and the greatest difference between seed means is 0.10%.
+
+| Native 320 × 180, fixed wood mask | Backlit bias / NMAE | Front-lit bias / NMAE | Overcast bias / NMAE |
+| --- | ---: | ---: | ---: |
+| Released material and field | −45.9 / 49.1% | −30.3 / 33.0% | −34.7 / 40.3% |
+| Directional cutout field and authored spray mips | −34.3 / 40.2% | −17.8 / 27.9% | −24.9 / 34.2% |
+| Same mips with camera-independent corner sky/bounce | −10.02 / 22.4% | +0.65 / 19.5% | −1.98 / 18.5% |
+
+Numbers compare native foreground radiance against the converged two-seed reference. The upper/lower regions, normalized errors and gray levels remain available separately. The native run used the same wind geometry, registration and four decoded maps as the prior study. The corner control traces skylight and eight-bounce return offline at the actual wood corners, independent of the cameras. Native direct light, specular response and screen-space passes stay enabled. Backlit mean bias misses the 10% bound, as do all nine absolute-error measurements. The baked receiver describes the isolated tree and ground. [Frozen baseline](media/oak-gate/baseline-converged/bark.csv) · [Directional field](media/oak-gate/directional-converged/bark.csv) · [Per-corner receiver](media/oak-gate/vertex-converged/bark.csv)
+
+Bilinear alpha area in raw uncorrected mip levels climbs from ~18% to ~30% under minification. The fitted chain holds about 18% through the four-texel level. All eight fixed crown rectangles land within two percentage points of the two-seed 256-spp primary-coverage reference. Their measured biases range from −1.89 to −0.79 points. The original material overfills the six originally captured regions by 5.23–7.48 points. The candidate's silhouette intersection-over-union also falls, e.g. from 0.831 to 0.807 in the left backlit region; coverage and visual acceptance remain separate. [Original coverage](media/oak-gate/baseline-256/coverage.csv) · [Four registered candidate views](media/oak-gate/directional-1024/coverage.csv)
+
+A rejected coverage control replaced opaque wood with a zero-strength emitting shader. Cycles dropped its 12,467 backlit wood-ID pixels. Valid captures retain the original opaque shading closures under black lighting, established before scoring. The coverage pass raises the transparent-ray limit, which changes three front-lit sky/leaf material-ID pixels, recorded in the CSV. All center-sampled wood IDs match. The weighted masks use the full antialiased foliage signal.
+
+On the path-traced receiver the front-lit native direct pass contributes 0.01219 mean luminance versus approximately 0.01007 in the reference solar-only difference. The p50/p95 shading-normal angular differences are about 2.1°/5.9°. Removing the entire screen-space term improves the mean backlit bias from −10.0% to −0.8%, but still leaves 20.2% NMAE. The corresponding front and overcast mean biases become +6.2% and +6.5%. A global ambient correction would obscure these differences. The current bark and motion gates remain open.
+
+## Photographed leaf interiors
+
+The three predefined outer-crown sectors contain resolved tissue at atlas texels (218,158), (278,670) and (331,286). Each comparison retains the central connected region where both reference seeds intersect the registered triangle and the native full-scene albedo agrees with that triangle alone. Two pixels are removed around the mask boundary. Both runtime captures use the same fitted mip chain, directional field, geometry and weather.
+
+| Leaf | Shared pixels | Previous bias / NMAE | Reciprocal sheet bias / NMAE | Paired Cycles seed disagreement |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 12,612 | −51.7 / 51.7% | −1.4 / 7.0% | 4.9% |
+| 2 | 34,487 | −61.7 / 61.7% | −7.0 / 33.4% | 6.0% |
+| 3 | 18,775 | −26.2 / 26.2% | −12.6 / 12.6% | 2.6% |
+
+The station oak now receives the same energy-conserving Lambertian transmission used in Cycles: the reflected pigment term reserves energy, the tissue absorbs the remaining RGB signal, and only incident light from the opposite hemisphere contributes to transmission. Direct light uses the existing shadow. Diffuse sky and bounce use the opposite-facing spatial visibility and return. The two-sided transport uses the existing 230 μm tissue model and its estimated absorption coefficients. A close-up of leaf 2 still shows distinctly shaped shadows in Cycles, while the realtime leaf is relatively smooth. The 6% independent-seed disagreement there exceeds the 5% convergence target for bark diagnostics. [Registered leaf comparison](media/oak-gate/leaf-interiors/resolved-leaves.jpg) · [Full linear measurements and masks](media/oak-gate/leaf-interiors/leaves.csv)
+
+## Motion and surface controls
+
+The two 1080p clips use the same 120 exact poses and wind times at 24 exported frames per second. The camera is stationary for the first two seconds, followed by a slow orbit. Fitted filtering increases the decoded mean absolute per-pixel luma change in the registered crown strip from 2.75 to 3.15 codes during stationary wind, and from 26.21 to 28.79 during the orbit. This measure includes real leaf motion, parallax and VP9 quantization. The fixed-camera mean coverage improves, but the silhouette overlap and motion figures warrant keeping the temporal gate open. [Raw / fitted paired motion](media/oak-gate/crown-motion-pair.mp4) · [Full raw replay](media/oak-gate/crown-raw.webm) · [Full fitted replay](media/oak-gate/crown-fitted.webm) · [Motion and synchronization receipt](media/oak-gate/motion.json)
+
+Opaque bark pixels behind transparent atlas texels exposed an error in the original Cycles material AOVs. Every cutout intersection wrote its own pigment and roughness into these additive diagnostic buffers, including rejected texels. The corrected reference weights each diagnostic by the same alpha cutoff as its surface. For each light, its 64-sample beauty output is bit-identical to the corresponding original render. The registered native roughness now reads approximately 0.050–0.052 above the corrected Cycles roughness, with median shading-normal differences of 2.1–2.5° and 95th percentiles of 5.9–8.3°. Native geometry roughness filtering and direction-dependent glossy return still require separate evaluation. [Surface and indirect-light controls](media/oak-gate/components.csv)
+
+### Preregistered shadow follow-up
+
+Test whether centimeter-scale leaf shadows disappear through coarse cascade sampling or receiver bias. Preserve the same leaves, camera, diffuse sheet, light, exposure and masks. First bound the nearest cascade to the physical ten-metre study segment using a fixed logarithmic split, then derive receiver normal bias from a half projected shadow texel and depth bias from one quarter texel along the light direction. Keep the farthest caster range and all three maps. Measure bark and resolved-leaf absolute error and look for false shadowing on exposed wood and neutral ground. Reject the experiment for production if it increases acne, drops far shadow detail or worsens a held-out bark condition. These shadow trials do not alter the release until separately reviewed on the ordinary route.
+
+## Reproduction
+
+The source geometry for this checkpoint is the released specimen captured with the [released oak procedure](RELEASED_OAK_LIGHT.md). Use copies of its three exported `scene.json` files, `geometry.bin` files and four decoded textures. Keep the original frozen intervention archive. The approximately 15 MB of tracked evidence includes registered masks, native-resolution video and linear error tables. Local EXR and GPU float archives are under `bench/results/oak-gate`.
+
+```powershell
+$oak = 'bench/results/oak-gate'
+$frozen = 'bench/results/released-oak/frozen'
+$matched = 'bench/results/released-oak/matched'
+$media = 'docs/media/oak-gate'
+$blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
+python bench/transport/oak-gate-registration.py $frozen "$oak/fixtures"
+python bench/transport/oak-gate-reference.py "$oak/fixtures" "$oak/references" --blender $blender --passes full --samples 256 1024
+python bench/transport/oak-gate-reference.py "$oak/fixtures" "$oak/references" --blender $blender --lights back overcast --passes full --samples 2048
+python bench/transport/oak-gate-reference.py "$oak/fixtures" "$oak/coverage-opaque-control" --blender $blender --lights back front overcast quarter --passes coverage
+python bench/transport/oak-sprig-registration.py $frozen "$oak/leaves"
+python bench/transport/oak-gate-reference.py "$oak/leaves/fixtures" "$oak/leaves/references" --blender $blender --lights leaf-1 leaf-2 leaf-3 --passes full
+foreach ($light in 'back','overcast') {
+  node --import tsx bench/transport/oak-field-bake.mjs "$oak/fixtures/$light" "$oak/directional/$light" --directional-cutout
+}
+python bench/transport/oak-gate-score.py $frozen $matched "$oak/directional" "$oak/references" "$media/registration" "$media/directional-converged" --converged
+python bench/transport/oak-gate-coverage.py "$oak/directional" "$oak/coverage-opaque-control" $frozen "$media/directional-1024/coverage.csv"
+python bench/transport/oak-sprig-score.py "$oak/leaves/leaves.json" "$oak/leaves/references" "$media/leaf-interiors" "$oak/closure-old" "$oak/sheet"
+python bench/transport/oak-motion-score.py "$oak/motion" "$media/motion.json"
+```
+
+To capture each native variant, build with `node bench/transport/oak-study-build.mjs . OUTPUT /oak-released/` and serve the result and the production assets on loopback. Use `oak-field-native.mjs LOCAL_STUDY_URL FIXTURE_DIRECTORY OUTPUT_DIRECTORY back front overcast quarter`. Put the matching measured `field.bin.gz` and `field.json` in the output's back and overcast folders and put the generated leaf registration, or an empty JSON array, in `back/leaves.json`. Set `BIOTA_OAK_SHEET=0` to reproduce the previous leaf lighting and `1` for the reciprocal sheet. `BIOTA_OAK_MIP_CONTROL=1` includes the old hardware mip chain alongside fitted mips. The separate `oak-study-capture.mjs LOCAL_STUDY_URL OUTPUT crown-motion back` runs accept `BIOTA_OAK_SPRIG_MIP=raw` and `fitted`. The three leaf crops and crown-motion comparison used independent runs, with the original leaf lighting held fixed across both motion captures.

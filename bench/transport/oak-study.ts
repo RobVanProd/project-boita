@@ -1,3 +1,5 @@
+import { ThinLeafMaterial } from '../../src/vegetation/material';
+import { oakReceiverControl } from './oak-receiver-control';
 import {
   Box3,
   Color,
@@ -74,6 +76,24 @@ type StudioApi = {
 export async function installOakStudy(api: StudioApi, windClock: (time: number) => void, framingHeight?: number, released = false) {
   api.stopLoop();
   const { scene, camera, atmosphere, pipeline } = api;
+  const shadowStudy = new URLSearchParams(location.search).get('oakShadow');
+  const shadowReceipt = () => atmosphere.csm.lights.map(light => {
+    const sh = light.shadow;
+    if (!sh) throw Error('Missing cascade');
+    return { normalBias: sh.normalBias, depthBias: sh.bias,
+      worldTexel: (sh.camera.right-sh.camera.left)/sh.mapSize.width,
+      depthRange: sh.camera.far-sh.camera.near };
+  });
+  if(shadowStudy !== null) {
+    if(shadowStudy !== 'near-texel' || atmosphere.csm.lights.length !== 3) throw Error('Unrecognised cascade study');
+    atmosphere.csm.mode='logarithmic';
+    atmosphere.csm.updateFrustums();
+    shadowReceipt().forEach((r, i) => {
+      const shadow=atmosphere.csm.lights[i].shadow!;
+      shadow.normalBias=.5*r.worldTexel;
+      shadow.bias=-.25*r.worldTexel/r.depthRange;
+    });
+  }
   window.__BIOTA__.setTime(42);
   windClock(42);
   windClock(42);
@@ -87,6 +107,11 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
     if (!(spray instanceof InstancedMesh) || !spray.material.map?.image?.width) throw Error('Missing released oak sprigs');
     leaves = spray;
   } else leaves = await prepareLitScan(scene, api.field);
+  const sheetControl = new URLSearchParams(location.search).get('oakSheet');
+  if(released && sheetControl !== null){
+    if(!(leaves.material instanceof ThinLeafMaterial)) throw Error("Missing station thin-leaf receiver");
+    leaves.material.diffuseSheet=sheetControl === '1';leaves.material.needsUpdate=true;
+  }
   const group = leaves.parent;
   if (!group) throw Error('Oak is detached');
   const found = group.children.find(
@@ -98,6 +123,15 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
   );
   if (!(found instanceof InstancedMesh)) throw Error('Missing paired bark geometry');
   const wood = found;
+  const spray = leaves.material instanceof ThinLeafMaterial ? leaves.material.map : null;
+  const fitted = spray?.mipmaps;
+  function setSprigMipMode(corrected:boolean) {
+    if(!spray || !fitted?.length) throw Error("Missing authored spray mip chain");
+    spray.mipmaps = corrected ? fitted : [];
+    spray.generateMipmaps = !corrected;
+    spray.needsUpdate = true;
+    api.pipeline.resetHistory();
+  }
   for (const o of scene.children) if (o instanceof Group && o !== group) o.visible = false;
   for (const o of group.children) if (o !== wood && o !== leaves) o.visible = false;
   const matrix = new Matrix4();
@@ -184,6 +218,9 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
     materials,
     setCamera,
     setAO,
+    setSprigMipMode,
+    shadowReceipt,
+    receiverControl: () => oakReceiverControl(wood,authored,atmosphere.state.weather),
     async export(save: Parameters<typeof exportFixture>[4]) {
       const fixture = new Group(),
         w = frozenMesh(wood, atmosphere.state.wind, 42),

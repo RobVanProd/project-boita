@@ -74,6 +74,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
   const oakBarkMaterial = barkMaterial.clone(); oakBarkMaterial.map = createOakBarkTexture();
   oakBarkMaterial.positionNode = barkMaterial.positionNode;
   const stationLeaves=new ThinLeafMaterial(leafParameters,.00023);
+  stationLeaves.diffuseSheet=true;
   stationLeaves.positionNode=leafMaterial.positionNode;
   if(typeof document!=='undefined'){
     stationLeaves.map=stationOakSprigTexture();stationLeaves.alphaTest=LEAF_ALPHA_THRESHOLD;

@@ -7,7 +7,8 @@ import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { IrradianceVoxelGrid } from "../../src/atmosphere/irradiance-bake.ts";
 import { PROBE_WEATHER } from "../../src/atmosphere/irradiance-format.ts";
 
-const [fixture, destination] = process.argv.slice(2);
+const [fixture, destination, mode] = process.argv.slice(2);
+if (mode && mode !== "--directional-cutout") throw Error("Unknown oak field experiment " + mode);
 if (!destination)
   throw Error(
     "Usage: node --import tsx bench/transport/oak-field-bake.mjs EXPORTED_CASE OUTPUT",
@@ -141,6 +142,8 @@ for (const mesh of [wood, leaves]) {
       p.subarray(9 * t + 6, 9 * t + 9),
       sum.map((v) => v / hits),
       hits / weights.length,
+      undefined,
+      mode === "--directional-cutout" && material.alphaTest > 0,
     );
   }
   counts.push({
@@ -155,6 +158,7 @@ const field = grid.bake(),
 await writeFile(path.join(destination, "field.bin.gz"), native);
 const receipt = {
   weather: spec.lighting.weather,
+  cutoutTransport: mode ?? "axis-projected-area",
   geometrySha256: hash(bin),
   textures: textures.map((t) => [t.filename, t.hash]),
   bakeSha256: hash(native),
