@@ -1,0 +1,378 @@
+{
+  "sourceCommit": "5c8bcb9cf18ac91590eb353e74ccb39717844b3e",
+  "fieldSha256": "f8ca572f5cd31bbe4098730e7f1fdbee74554ed7fb5ee23b106ba1aea6dbd97f",
+  "sourceBundles": [
+    "ebaa5d1662fed2a592395b73248c8193050c849787633afc609610adbb1ff94a",
+    "661c1e9eeab35ea8f9eec7a06ac66c96512d5e0519fb689f7a7520760a00c075"
+  ],
+  "recipe": "2413ccf78694bad752c331e2b6d97a4fca94dcd8dd89ba07811b5842b15fcc5f",
+  "views": {
+    "bank": {
+      "imageSha256": [
+        "7ae1f01c10687722f61940339ccd36e8fc40f2809c5e46a39554ba9321c90a92",
+        "2046988d4825a4958fc3f13da59db4cd7a0cba182680e910e58c44c1fb9b0927"
+      ],
+      "diagnostic": [
+        {
+          "commit": "ca68956e81015466119af4a93a7e12a1be2b1d06",
+          "sourceDirty": false,
+          "weather": "wet",
+          "time": 42,
+          "seed": 20261201,
+          "quality": "high",
+          "triangles": 22636376,
+          "drawCalls": 1057,
+          "fleetDetail": [
+            {
+              "slot": 0,
+              "model": "city-04",
+              "panels": [
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                  "variant": "close",
+                  "triangles": 101060
+                },
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                  "variant": "close",
+                  "triangles": 8616
+                }
+              ]
+            },
+            {
+              "slot": 5,
+              "model": "city-04",
+              "panels": [
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                  "variant": "standard",
+                  "triangles": 4778
+                },
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                  "variant": "standard",
+                  "triangles": 262
+                }
+              ]
+            }
+          ],
+          "estimatedResidentBytes": null
+        },
+        {
+          "commit": "e4262fa82c1995ec129adc384f747d1127d4e75b",
+          "sourceDirty": true,
+          "weather": "wet",
+          "time": 42,
+          "seed": 20261201,
+          "quality": "high",
+          "triangles": 22636376,
+          "drawCalls": 1057,
+          "fleetDetail": [
+            {
+              "slot": 0,
+              "model": "city-04",
+              "panels": [
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                  "variant": "close",
+                  "triangles": 101060
+                },
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                  "variant": "close",
+                  "triangles": 8616
+                }
+              ]
+            },
+            {
+              "slot": 5,
+              "model": "city-04",
+              "panels": [
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                  "variant": "standard",
+                  "triangles": 4778
+                },
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                  "variant": "standard",
+                  "triangles": 262
+                }
+              ]
+            }
+          ],
+          "estimatedResidentBytes": null
+        }
+      ],
+      "camera": [
+        0.8567581085196794,
+        -6.938893903907228e-18,
+        0.5157184730895155,
+        0,
+        0.07511907955374589,
+        0.9893348430748042,
+        -0.12479459990380369,
+        0,
+        -0.5102182546447935,
+        0.14565908237440067,
+        0.8476206488453831,
+        0,
+        -25.3,
+        4.449999999999999,
+        -7.199999999999996,
+        1
+      ],
+      "projection": [
+        1.153295910888354,
+        0,
+        0,
+        0,
+        0,
+        2.0503038415792965,
+        0,
+        0,
+        0,
+        0,
+        -1.0000666711114075,
+        -1,
+        0,
+        0,
+        -0.16001066737782518,
+        0
+      ]
+    },
+    "workshop": {
+      "imageSha256": [
+        "97025800afb2575bf4a76cc157f2416ca181b0170e9f0d5d6b42e012c40bcbea",
+        "3a7368c0d4faab61b9ca4facf877850be05a961ac50790578f0949f19eb429a9"
+      ],
+      "diagnostic": [
+        {
+          "commit": "ca68956e81015466119af4a93a7e12a1be2b1d06",
+          "sourceDirty": false,
+          "weather": "noon",
+          "time": 42,
+          "seed": 20261201,
+          "quality": "high",
+          "triangles": 24069183,
+          "drawCalls": 1372,
+          "fleetDetail": [
+            {
+              "slot": 0,
+              "model": "city-04",
+              "panels": [
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                  "variant": "standard",
+                  "triangles": 4778
+                },
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                  "variant": "standard",
+                  "triangles": 262
+                }
+              ]
+            },
+            {
+              "slot": 5,
+              "model": "city-04",
+              "panels": [
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                  "variant": "standard",
+                  "triangles": 4778
+                },
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                  "variant": "standard",
+                  "triangles": 262
+                }
+              ]
+            }
+          ],
+          "estimatedResidentBytes": null
+        },
+        {
+          "commit": "e4262fa82c1995ec129adc384f747d1127d4e75b",
+          "sourceDirty": true,
+          "weather": "noon",
+          "time": 42,
+          "seed": 20261201,
+          "quality": "high",
+          "triangles": 24069183,
+          "drawCalls": 1372,
+          "fleetDetail": [
+            {
+              "slot": 0,
+              "model": "city-04",
+              "panels": [
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                  "variant": "standard",
+                  "triangles": 4778
+                },
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                  "variant": "standard",
+                  "triangles": 262
+                }
+              ]
+            },
+            {
+              "slot": 5,
+              "model": "city-04",
+              "panels": [
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                  "variant": "standard",
+                  "triangles": 4778
+                },
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                  "variant": "standard",
+                  "triangles": 262
+                }
+              ]
+            }
+          ],
+          "estimatedResidentBytes": null
+        }
+      ],
+      "camera": [
+        0.8466365492110046,
+        5.551115123125783e-17,
+        0.5321715452183459,
+        0,
+        0.24283848794552956,
+        0.889817701326994,
+        -0.3863339580951606,
+        0,
+        -0.473535661077823,
+        0.45631618249317474,
+        0.7533521880783547,
+        0,
+        -66.00000000000001,
+        24,
+        7.000000000000007,
+        1
+      ],
+      "projection": [
+        1.0359961233938202,
+        0,
+        0,
+        0,
+        0,
+        1.8417708860334578,
+        0,
+        0,
+        0,
+        0,
+        -1.0000916750702147,
+        -1,
+        0,
+        0,
+        -0.22002016851544723,
+        0
+      ]
+    },
+    "V2-noon": {
+      "imageSha256": [
+        "49f855056522ed9c25aadc2ae957816ef7bff700b987fc4ae3147e0d6746848a",
+        "113067c7c4daee689324cf9843b02f49f0d0b129242b4db1771d39ddbddcb955"
+      ],
+      "diagnostic": [
+        {
+          "commit": "ca68956e81015466119af4a93a7e12a1be2b1d06",
+          "sourceDirty": false,
+          "weather": "noon",
+          "time": 42,
+          "seed": 20261201,
+          "quality": "high",
+          "triangles": 23525650,
+          "drawCalls": 1360,
+          "fleetDetail": [
+            {
+              "slot": 0,
+              "model": "city-04",
+              "panels": [
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                  "variant": "close",
+                  "triangles": 101060
+                },
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                  "variant": "close",
+                  "triangles": 8616
+                }
+              ]
+            },
+            {
+              "slot": 5,
+              "model": "city-04",
+              "panels": [
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                  "variant": "standard",
+                  "triangles": 4778
+                },
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                  "variant": "standard",
+                  "triangles": 262
+                }
+              ]
+            }
+          ],
+          "estimatedResidentBytes": null
+        },
+        {
+          "commit": "e4262fa82c1995ec129adc384f747d1127d4e75b",
+          "sourceDirty": true,
+          "weather": "noon",
+          "time": 42,
+          "seed": 20261201,
+          "quality": "high",
+          "triangles": 23525650,
+          "drawCalls": 1360,
+          "fleetDetail": [
+            {
+              "slot": 0,
+              "model": "city-04",
+              "panels": [
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                  "variant": "close",
+                  "triangles": 101060
+                },
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                  "variant": "close",
+                  "triangles": 8616
+                }
+              ]
+            },
+            {
+              "slot": 5,
+              "model": "city-04",
+              "panels": [
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                  "variant": "standard",
+                  "triangles": 4778
+                },
+                {
+                  "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                  "variant": "standard",
+                  "triangles": 262
+                }
+              ]
+            }
+          ],
+          "estimatedResidentBytes": null
+        }
+      ]
+    }
+  },
+  "integratedCommit": "920f98b"
+}

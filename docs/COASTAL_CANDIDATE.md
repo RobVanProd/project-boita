@@ -50,6 +50,14 @@ The three frames use the same wet camera, projection, exposure, time and native 
 
 ![The earlier bank and two registered grass experiments, with native close crops](media/coastal-candidate/bank-trials.jpg)
 
+### Soil between the bank plants
+
+The production bank now shows exposed soil and short growth between the taller blades. At the wet standing camera the previous broad olive patches break up into brown soil, stones and green islands. At noon the overhead view retains the road, sidewalk and sandy margin around the same plants. The new surface follows the transition from mown ground to the unmanaged bank. The 1.30 m soil survey and 3.001 m litter survey supply registered color, relief, normals and roughness. The production lighting field was regenerated with their mean diffuse response. The geometry and broad vegetation mask fingerprints matched the previous bake.
+
+The matched builds at native 1920 × 1080 include the same fleet and vegetation. The texture arrays add 32 MiB at full mip coverage for the three extra pigment and response layers, and the referenced ground-scan files grew by 10.26 MB before cache sharing. Integrated loading and tour timings remain to be repeated. Individual thin blades still dominate the foreground. A separate dense Bermuda-grass trial submitted 31.08 million triangles in this view and offered too little visible benefit. Its geometry was rejected. [Registered frames, bundles and geometry counts](media/coastal-candidate/bank-soil.json) · [Integrated change](https://github.com/RobVanProd/project-boita/commit/920f98b)
+
+![Wet bank, native foreground detail and the same overhead road at noon](media/coastal-candidate/bank-soil.jpg)
+
 ### Grass-to-ground contact
 
 An independent vertical ray through each of 164,863 production instance origins found 12,335 more than a centimetre above the terrain and 13,353 more than a centimetre below. The most deeply buried origin was 11.43 cm beneath the surface. The meadow, dune, photographic verge, rosette and pennywort placements had sampled the continuous design height between terrain vertices. The renderer draws triangles across those vertices. The bank runners already used triangle heights.
