@@ -1,0 +1,1188 @@
+{
+  "camera": [
+    {
+      "cameraWorld": [
+        -0.9978386750640906,
+        2.168404344971009e-19,
+        -0.06571132738226944,
+        0,
+        -0.003895311020524133,
+        0.9982414454827997,
+        0.0591510192005516,
+        0,
+        0.06559577043067012,
+        0.05927914068549443,
+        -0.9960839213546193,
+        0,
+        -31.949999999999996,
+        4.300000000000001,
+        -31.00000000000001,
+        1
+      ],
+      "projection": [
+        1.4653625988902637,
+        0,
+        0,
+        0,
+        0,
+        2.605089064693802,
+        0,
+        0,
+        0,
+        0,
+        -1.0000750056254217,
+        -1,
+        0,
+        0,
+        -0.18001350101257593,
+        0
+      ],
+      "renderer": "webgpu",
+      "sky": "wet",
+      "wind": 0.8,
+      "time": 42,
+      "exposure": 1,
+      "materialCount": 380,
+      "bundles": [
+        {
+          "path": "/assets/index-CFOVrhMB.js",
+          "sha256": "1beb3e8f421d6a3017c106ac3456b74cd13c3a913267f9d0d22650561abbf8dd"
+        }
+      ]
+    },
+    {
+      "cameraWorld": [
+        -0.9978386750640906,
+        2.168404344971009e-19,
+        -0.06571132738226944,
+        0,
+        -0.003895311020524133,
+        0.9982414454827997,
+        0.0591510192005516,
+        0,
+        0.06559577043067012,
+        0.05927914068549443,
+        -0.9960839213546193,
+        0,
+        -31.949999999999996,
+        4.300000000000001,
+        -31.00000000000001,
+        1
+      ],
+      "projection": [
+        1.4653625988902637,
+        0,
+        0,
+        0,
+        0,
+        2.605089064693802,
+        0,
+        0,
+        0,
+        0,
+        -1.0000750056254217,
+        -1,
+        0,
+        0,
+        -0.18001350101257593,
+        0
+      ],
+      "renderer": "webgpu",
+      "sky": "wet",
+      "wind": 0.8,
+      "time": 42,
+      "exposure": 1,
+      "materialCount": 380,
+      "bundles": [
+        {
+          "path": "/assets/index-CMztjpgA.js",
+          "sha256": "b260f68d7b07d2c1c61e1ec6f5570cb84f279ade899b0f5593e8f829700ddb8a"
+        }
+      ]
+    }
+  ],
+  "dimensions": [
+    640,
+    360
+  ],
+  "regions": {
+    "previous": {
+      "dry": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.0,
+          "albedoY": 0.130421,
+          "roughness": 0.790247,
+          "meanWorldNormalY": 0.998575,
+          "reflectionY": 0.027551,
+          "opaqueY": 0.120208
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.0,
+          "albedoY": 0.121263,
+          "roughness": 0.805883,
+          "meanWorldNormalY": 0.998611,
+          "reflectionY": 0.026836,
+          "opaqueY": 0.118073
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.0,
+          "albedoY": 0.141495,
+          "roughness": 0.769707,
+          "meanWorldNormalY": 0.998926,
+          "reflectionY": 0.033019,
+          "opaqueY": 0.126525
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.0,
+          "albedoY": 0.073291,
+          "roughness": 0.745665,
+          "meanWorldNormalY": 0.99936,
+          "reflectionY": 0.026287,
+          "opaqueY": 0.084921
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.0,
+          "albedoY": 0.122689,
+          "roughness": 0.765308,
+          "meanWorldNormalY": 0.985759,
+          "reflectionY": 0.022279,
+          "opaqueY": 0.117306
+        }
+      },
+      "wet": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.534853,
+          "albedoY": 0.104708,
+          "roughness": 0.506735,
+          "meanWorldNormalY": 0.998784,
+          "reflectionY": 0.094855,
+          "opaqueY": 0.163571
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.573136,
+          "albedoY": 0.095544,
+          "roughness": 0.49409,
+          "meanWorldNormalY": 0.998842,
+          "reflectionY": 0.108579,
+          "opaqueY": 0.174183
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.479123,
+          "albedoY": 0.116419,
+          "roughness": 0.525884,
+          "meanWorldNormalY": 0.999032,
+          "reflectionY": 0.09189,
+          "opaqueY": 0.163689
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.586807,
+          "albedoY": 0.054507,
+          "roughness": 0.418846,
+          "meanWorldNormalY": 0.999447,
+          "reflectionY": 0.053468,
+          "opaqueY": 0.092482
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.533486,
+          "albedoY": 0.097197,
+          "roughness": 0.484595,
+          "meanWorldNormalY": 0.985776,
+          "reflectionY": 0.074398,
+          "opaqueY": 0.144761
+        }
+      },
+      "asphalt": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.534853,
+          "albedoY": 0.104708,
+          "roughness": 0.506735,
+          "meanWorldNormalY": 0.998784,
+          "reflectionY": 0.094855,
+          "opaqueY": 0.163571
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.573136,
+          "albedoY": 0.095544,
+          "roughness": 0.49409,
+          "meanWorldNormalY": 0.998842,
+          "reflectionY": 0.108579,
+          "opaqueY": 0.174183
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.479123,
+          "albedoY": 0.116419,
+          "roughness": 0.525884,
+          "meanWorldNormalY": 0.999032,
+          "reflectionY": 0.09189,
+          "opaqueY": 0.163689
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.0,
+          "albedoY": 0.073291,
+          "roughness": 0.745665,
+          "meanWorldNormalY": 0.99936,
+          "reflectionY": 0.018193,
+          "opaqueY": 0.076827
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.533486,
+          "albedoY": 0.097197,
+          "roughness": 0.484595,
+          "meanWorldNormalY": 0.985776,
+          "reflectionY": 0.074398,
+          "opaqueY": 0.144761
+        }
+      },
+      "paint": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.534853,
+          "albedoY": 0.104708,
+          "roughness": 0.506735,
+          "meanWorldNormalY": 0.998784,
+          "reflectionY": 0.094855,
+          "opaqueY": 0.163571
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.573136,
+          "albedoY": 0.095544,
+          "roughness": 0.49409,
+          "meanWorldNormalY": 0.998842,
+          "reflectionY": 0.108579,
+          "opaqueY": 0.174183
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.479123,
+          "albedoY": 0.116419,
+          "roughness": 0.525884,
+          "meanWorldNormalY": 0.999032,
+          "reflectionY": 0.09189,
+          "opaqueY": 0.163689
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.586807,
+          "albedoY": 0.054507,
+          "roughness": 0.418846,
+          "meanWorldNormalY": 0.999447,
+          "reflectionY": 0.053468,
+          "opaqueY": 0.092482
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.533486,
+          "albedoY": 0.097197,
+          "roughness": 0.484595,
+          "meanWorldNormalY": 0.985776,
+          "reflectionY": 0.074398,
+          "opaqueY": 0.144761
+        }
+      },
+      "soil": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.261817,
+          "albedoY": 0.117564,
+          "roughness": 0.652779,
+          "meanWorldNormalY": 0.998675,
+          "reflectionY": 0.052351,
+          "opaqueY": 0.133404
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.170308,
+          "albedoY": 0.113616,
+          "roughness": 0.713246,
+          "meanWorldNormalY": 0.998684,
+          "reflectionY": 0.041628,
+          "opaqueY": 0.125458
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.380926,
+          "albedoY": 0.121528,
+          "roughness": 0.576383,
+          "meanWorldNormalY": 0.999002,
+          "reflectionY": 0.077363,
+          "opaqueY": 0.153741
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.586807,
+          "albedoY": 0.054507,
+          "roughness": 0.418846,
+          "meanWorldNormalY": 0.999447,
+          "reflectionY": 0.053468,
+          "opaqueY": 0.092482
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.533486,
+          "albedoY": 0.097197,
+          "roughness": 0.484595,
+          "meanWorldNormalY": 0.985776,
+          "reflectionY": 0.074398,
+          "opaqueY": 0.144761
+        }
+      },
+      "vegetation": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.273081,
+          "albedoY": 0.117569,
+          "roughness": 0.644156,
+          "meanWorldNormalY": 0.998692,
+          "reflectionY": 0.054964,
+          "opaqueY": 0.135563
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.402905,
+          "albedoY": 0.103198,
+          "roughness": 0.586606,
+          "meanWorldNormalY": 0.998776,
+          "reflectionY": 0.073927,
+          "opaqueY": 0.147304
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.0982,
+          "albedoY": 0.136382,
+          "roughness": 0.719221,
+          "meanWorldNormalY": 0.998962,
+          "reflectionY": 0.040827,
+          "opaqueY": 0.129945
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.586807,
+          "albedoY": 0.054507,
+          "roughness": 0.418846,
+          "meanWorldNormalY": 0.999447,
+          "reflectionY": 0.053468,
+          "opaqueY": 0.092482
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.533486,
+          "albedoY": 0.097197,
+          "roughness": 0.484595,
+          "meanWorldNormalY": 0.985776,
+          "reflectionY": 0.074398,
+          "opaqueY": 0.144761
+        }
+      },
+      "ponded": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.534853,
+          "albedoY": 0.104708,
+          "roughness": 0.506735,
+          "meanWorldNormalY": 0.998784,
+          "reflectionY": 0.094855,
+          "opaqueY": 0.163571
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.573136,
+          "albedoY": 0.095544,
+          "roughness": 0.49409,
+          "meanWorldNormalY": 0.998842,
+          "reflectionY": 0.108579,
+          "opaqueY": 0.174183
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.479123,
+          "albedoY": 0.116419,
+          "roughness": 0.525884,
+          "meanWorldNormalY": 0.999032,
+          "reflectionY": 0.09189,
+          "opaqueY": 0.163689
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.586807,
+          "albedoY": 0.054507,
+          "roughness": 0.418846,
+          "meanWorldNormalY": 0.999447,
+          "reflectionY": 0.053468,
+          "opaqueY": 0.092482
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.533486,
+          "albedoY": 0.097197,
+          "roughness": 0.484595,
+          "meanWorldNormalY": 0.985776,
+          "reflectionY": 0.074398,
+          "opaqueY": 0.144761
+        }
+      }
+    },
+    "revised": {
+      "dry": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.0,
+          "albedoY": 0.130421,
+          "roughness": 0.790247,
+          "meanWorldNormalY": 0.998575,
+          "reflectionY": 0.027551,
+          "opaqueY": 0.120208
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.0,
+          "albedoY": 0.121263,
+          "roughness": 0.805883,
+          "meanWorldNormalY": 0.998611,
+          "reflectionY": 0.026836,
+          "opaqueY": 0.118073
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.0,
+          "albedoY": 0.141495,
+          "roughness": 0.769707,
+          "meanWorldNormalY": 0.998926,
+          "reflectionY": 0.033019,
+          "opaqueY": 0.126525
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.0,
+          "albedoY": 0.073291,
+          "roughness": 0.745665,
+          "meanWorldNormalY": 0.99936,
+          "reflectionY": 0.026287,
+          "opaqueY": 0.084921
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.0,
+          "albedoY": 0.122689,
+          "roughness": 0.765308,
+          "meanWorldNormalY": 0.985759,
+          "reflectionY": 0.022279,
+          "opaqueY": 0.117306
+        }
+      },
+      "wet": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.534853,
+          "albedoY": 0.104708,
+          "roughness": 0.71704,
+          "meanWorldNormalY": 0.998619,
+          "reflectionY": 0.038544,
+          "opaqueY": 0.112609
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.573136,
+          "albedoY": 0.095544,
+          "roughness": 0.715667,
+          "meanWorldNormalY": 0.998656,
+          "reflectionY": 0.041131,
+          "opaqueY": 0.112604
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.479123,
+          "albedoY": 0.116419,
+          "roughness": 0.719335,
+          "meanWorldNormalY": 0.998951,
+          "reflectionY": 0.041069,
+          "opaqueY": 0.11781
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.586807,
+          "albedoY": 0.054507,
+          "roughness": 0.418846,
+          "meanWorldNormalY": 0.999447,
+          "reflectionY": 0.053468,
+          "opaqueY": 0.092482
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.533486,
+          "albedoY": 0.097197,
+          "roughness": 0.484595,
+          "meanWorldNormalY": 0.985776,
+          "reflectionY": 0.074398,
+          "opaqueY": 0.144761
+        }
+      },
+      "asphalt": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.534853,
+          "albedoY": 0.104708,
+          "roughness": 0.71704,
+          "meanWorldNormalY": 0.998619,
+          "reflectionY": 0.038544,
+          "opaqueY": 0.112609
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.573136,
+          "albedoY": 0.095544,
+          "roughness": 0.715667,
+          "meanWorldNormalY": 0.998656,
+          "reflectionY": 0.041131,
+          "opaqueY": 0.112604
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.479123,
+          "albedoY": 0.116419,
+          "roughness": 0.719335,
+          "meanWorldNormalY": 0.998951,
+          "reflectionY": 0.041069,
+          "opaqueY": 0.11781
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.0,
+          "albedoY": 0.073291,
+          "roughness": 0.745665,
+          "meanWorldNormalY": 0.99936,
+          "reflectionY": 0.018193,
+          "opaqueY": 0.076827
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.533486,
+          "albedoY": 0.097197,
+          "roughness": 0.484595,
+          "meanWorldNormalY": 0.985776,
+          "reflectionY": 0.074398,
+          "opaqueY": 0.144761
+        }
+      },
+      "paint": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.534853,
+          "albedoY": 0.104708,
+          "roughness": 0.71704,
+          "meanWorldNormalY": 0.998619,
+          "reflectionY": 0.038544,
+          "opaqueY": 0.112609
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.573136,
+          "albedoY": 0.095544,
+          "roughness": 0.715667,
+          "meanWorldNormalY": 0.998656,
+          "reflectionY": 0.041131,
+          "opaqueY": 0.112604
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.479123,
+          "albedoY": 0.116419,
+          "roughness": 0.719335,
+          "meanWorldNormalY": 0.998951,
+          "reflectionY": 0.041069,
+          "opaqueY": 0.11781
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.586807,
+          "albedoY": 0.054507,
+          "roughness": 0.418846,
+          "meanWorldNormalY": 0.999447,
+          "reflectionY": 0.053468,
+          "opaqueY": 0.092482
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.533486,
+          "albedoY": 0.097197,
+          "roughness": 0.484595,
+          "meanWorldNormalY": 0.985776,
+          "reflectionY": 0.074398,
+          "opaqueY": 0.144761
+        }
+      },
+      "soil": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.261817,
+          "albedoY": 0.117564,
+          "roughness": 0.756444,
+          "meanWorldNormalY": 0.998596,
+          "reflectionY": 0.03202,
+          "opaqueY": 0.115556
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.170308,
+          "albedoY": 0.113616,
+          "roughness": 0.779157,
+          "meanWorldNormalY": 0.998624,
+          "reflectionY": 0.030208,
+          "opaqueY": 0.115587
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.380926,
+          "albedoY": 0.121528,
+          "roughness": 0.731321,
+          "meanWorldNormalY": 0.998944,
+          "reflectionY": 0.039098,
+          "opaqueY": 0.119372
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.586807,
+          "albedoY": 0.054507,
+          "roughness": 0.418846,
+          "meanWorldNormalY": 0.999447,
+          "reflectionY": 0.053468,
+          "opaqueY": 0.092482
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.533486,
+          "albedoY": 0.097197,
+          "roughness": 0.484595,
+          "meanWorldNormalY": 0.985776,
+          "reflectionY": 0.074398,
+          "opaqueY": 0.144761
+        }
+      },
+      "vegetation": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.273081,
+          "albedoY": 0.117569,
+          "roughness": 0.750845,
+          "meanWorldNormalY": 0.998599,
+          "reflectionY": 0.032912,
+          "opaqueY": 0.116102
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.402905,
+          "albedoY": 0.103198,
+          "roughness": 0.742398,
+          "meanWorldNormalY": 0.998644,
+          "reflectionY": 0.036074,
+          "opaqueY": 0.113416
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.0982,
+          "albedoY": 0.136382,
+          "roughness": 0.757715,
+          "meanWorldNormalY": 0.998933,
+          "reflectionY": 0.034506,
+          "opaqueY": 0.124477
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.586807,
+          "albedoY": 0.054507,
+          "roughness": 0.418846,
+          "meanWorldNormalY": 0.999447,
+          "reflectionY": 0.053468,
+          "opaqueY": 0.092482
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.533486,
+          "albedoY": 0.097197,
+          "roughness": 0.484595,
+          "meanWorldNormalY": 0.985776,
+          "reflectionY": 0.074398,
+          "opaqueY": 0.144761
+        }
+      },
+      "ponded": {
+        "verge": {
+          "pixels": 9538,
+          "moisture": 0.534853,
+          "albedoY": 0.104708,
+          "roughness": 0.71704,
+          "meanWorldNormalY": 0.998619,
+          "reflectionY": 0.038544,
+          "opaqueY": 0.112609
+        },
+        "soil": {
+          "pixels": 2410,
+          "moisture": 0.573136,
+          "albedoY": 0.095544,
+          "roughness": 0.715667,
+          "meanWorldNormalY": 0.998656,
+          "reflectionY": 0.041131,
+          "opaqueY": 0.112604
+        },
+        "turf": {
+          "pixels": 1958,
+          "moisture": 0.479123,
+          "albedoY": 0.116419,
+          "roughness": 0.719335,
+          "meanWorldNormalY": 0.998951,
+          "reflectionY": 0.041069,
+          "opaqueY": 0.11781
+        },
+        "blades": {
+          "pixels": 10839,
+          "moisture": 0.0,
+          "albedoY": 0.149163,
+          "roughness": 0.94697,
+          "meanWorldNormalY": 0.462523,
+          "reflectionY": 0.007783,
+          "opaqueY": 0.122768
+        },
+        "asphalt": {
+          "pixels": 40722,
+          "moisture": 0.586807,
+          "albedoY": 0.054507,
+          "roughness": 0.418846,
+          "meanWorldNormalY": 0.999447,
+          "reflectionY": 0.053468,
+          "opaqueY": 0.092482
+        },
+        "paint": {
+          "pixels": 1612,
+          "moisture": 0.0,
+          "albedoY": 0.434986,
+          "roughness": 0.873948,
+          "meanWorldNormalY": 0.999512,
+          "reflectionY": 0.019736,
+          "opaqueY": 0.339755
+        },
+        "concrete": {
+          "pixels": 27034,
+          "moisture": 0.533486,
+          "albedoY": 0.097197,
+          "roughness": 0.484595,
+          "meanWorldNormalY": 0.985776,
+          "reflectionY": 0.074398,
+          "opaqueY": 0.144761
+        }
+      }
+    }
+  },
+  "dryMaxAbsDifference": {
+    "wet-masks": 0.0,
+    "albedo": 0.0,
+    "roughness": 0.0,
+    "normals": 0.0,
+    "reflections": 0.0,
+    "beauty-opaque": 0.0
+  },
+  "replayOpening": {
+    "previous": {
+      "camera": {
+        "cameraWorld": [
+          -0.9988681377244375,
+          -4.336808689942018e-19,
+          0.047565149415449405,
+          0,
+          0.0051283019931341375,
+          0.9941708249847758,
+          0.1076943418558169,
+          0,
+          -0.047287883834881465,
+          0.10781637514352975,
+          -0.9930455605325108,
+          0,
+          -32.1,
+          4.32,
+          -30.6,
+          1
+        ],
+        "projection": [
+          1.427989441311173,
+          0,
+          0,
+          0,
+          0,
+          2.5386478956643073,
+          0,
+          0,
+          0,
+          0,
+          -1.0000750056254217,
+          -1,
+          0,
+          0,
+          -0.18001350101257593,
+          0
+        ],
+        "renderer": "webgpu",
+        "sky": "wet",
+        "wind": 0.8,
+        "time": 42,
+        "exposure": 1,
+        "materialCount": 380,
+        "bundles": [
+          {
+            "path": "/assets/index-CFOVrhMB.js",
+            "sha256": "1beb3e8f421d6a3017c106ac3456b74cd13c3a913267f9d0d22650561abbf8dd"
+          }
+        ]
+      },
+      "dry": {
+        "pixels": 12525,
+        "moisture": 0.0,
+        "albedoY": 0.132206,
+        "roughness": 0.78679,
+        "meanWorldNormalY": 0.998275,
+        "reflectionY": 0.023944,
+        "opaqueY": 0.113833
+      },
+      "wet": {
+        "pixels": 12525,
+        "moisture": 0.529514,
+        "albedoY": 0.106374,
+        "roughness": 0.507664,
+        "meanWorldNormalY": 0.998566,
+        "reflectionY": 0.078409,
+        "opaqueY": 0.145774
+      }
+    },
+    "revised": {
+      "camera": {
+        "cameraWorld": [
+          -0.9988681377244375,
+          -4.336808689942018e-19,
+          0.047565149415449405,
+          0,
+          0.0051283019931341375,
+          0.9941708249847758,
+          0.1076943418558169,
+          0,
+          -0.047287883834881465,
+          0.10781637514352975,
+          -0.9930455605325108,
+          0,
+          -32.1,
+          4.32,
+          -30.6,
+          1
+        ],
+        "projection": [
+          1.427989441311173,
+          0,
+          0,
+          0,
+          0,
+          2.5386478956643073,
+          0,
+          0,
+          0,
+          0,
+          -1.0000750056254217,
+          -1,
+          0,
+          0,
+          -0.18001350101257593,
+          0
+        ],
+        "renderer": "webgpu",
+        "sky": "wet",
+        "wind": 0.8,
+        "time": 42,
+        "exposure": 1,
+        "materialCount": 380,
+        "bundles": [
+          {
+            "path": "/assets/index-CMztjpgA.js",
+            "sha256": "b260f68d7b07d2c1c61e1ec6f5570cb84f279ade899b0f5593e8f829700ddb8a"
+          }
+        ]
+      },
+      "dry": {
+        "pixels": 12525,
+        "moisture": 0.0,
+        "albedoY": 0.132206,
+        "roughness": 0.78679,
+        "meanWorldNormalY": 0.998275,
+        "reflectionY": 0.023944,
+        "opaqueY": 0.113833
+      },
+      "wet": {
+        "pixels": 12525,
+        "moisture": 0.529514,
+        "albedoY": 0.106374,
+        "roughness": 0.718007,
+        "meanWorldNormalY": 0.998334,
+        "reflectionY": 0.032246,
+        "opaqueY": 0.104392
+      }
+    },
+    "checks": {
+      "dryOpaqueY": 0.113833,
+      "previousWetOpaqueY": 0.145774,
+      "revisedWetOpaqueY": 0.104392,
+      "revisedWetReflectionExceedsDry": true,
+      "revisedWetGroundDarkerThanDry": true
+    }
+  },
+  "v2Checks": {
+    "dryOpaqueY": 0.120208,
+    "previousWetOpaqueY": 0.163571,
+    "revisedWetOpaqueY": 0.112609,
+    "revisedWetReflectionExceedsDry": true,
+    "revisedWetGroundDarkerThanDry": true
+  }
+}

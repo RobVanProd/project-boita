@@ -2,9 +2,13 @@
 
 For screenshots and measurements available directly on GitHub, open the [roadside study](ROADSIDE_STUDY.md). Build and import instructions are in the [project README](../README.md) and [lab guide](../bench/transport/README.md). The development history below identifies local preview addresses and generated experiment files on the capture workstation. Run-specific files under `bench/results/` are local artifacts.
 
-## Ten-metre roadside study
+## December station revision
 
-The live street uses `index-Cl5VNQDV.js`, SHA-256 `41575b11defe3dd9ddc381f1d86293c9ce755e0aa2c7f1dc65380209a50ecda7`. At close range the City Sample pickup uses its original high-detail paint and chrome panels. The roadside oak has attached fine branches, and scanned leaf litter follows the joint between the sidewalk and the verge. The ten-metre lab provides fixed camera, weather and diagnostic controls. [Live street](http://127.0.0.1:5185/?preset=V2&weather=noon) · [Roadside lab](http://127.0.0.1:5185/lab/) · [Pickup panel comparison](http://127.0.0.1:5354/street-pass/pickup-close.jpg)
+The street now uses rooted ground cover along the ten-metre sidewalk section, a rougher wet response for exposed roadside soil, and corrected angular reflectance on the hero windshield. The current comparison guide includes native images, lighting controls and reproducible measurements. [Station acceptance](STATION_ACCEPTANCE.md)
+
+## Previous ten-metre roadside study
+
+The preceding release used `index-Cl5VNQDV.js`, SHA-256 `41575b11defe3dd9ddc381f1d86293c9ce755e0aa2c7f1dc65380209a50ecda7`. At close range the City Sample pickup uses its original high-detail paint and chrome panels. The roadside oak has attached fine branches, and scanned leaf litter follows the joint between the sidewalk and the verge. The ten-metre lab provides fixed camera, weather and diagnostic controls. [Live street](http://127.0.0.1:5185/?preset=V2&weather=noon) · [Roadside lab](http://127.0.0.1:5185/lab/) · [Pickup panel comparison](http://127.0.0.1:5354/street-pass/pickup-close.jpg)
 
 All 48 native 1080p camera and weather combinations passed on AMD RDNA3. At 1080p High, the 60.1-second wet tour averaged 37.5 fps, with a 36.3 ms 95th-percentile interval. At the fixed 720p road camera, median summed GPU passes ranged from 7.73 to 8.32 ms. The street review includes ten original references and five paired motion recordings. Release evidence (`bench/results/ten-metre/street-release/FINAL.md`) · [Reference and motion gallery](http://127.0.0.1:5354/street-pass/)
 

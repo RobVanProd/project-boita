@@ -1,0 +1,128 @@
+{
+  "beforeSha256": "41575b11defe3dd9ddc381f1d86293c9ce755e0aa2c7f1dc65380209a50ecda7",
+  "afterSha256": "abc1a84a2e7786fef9309c4edfe478bcf4e84ffa859a2682f1c5814d0f620f5a",
+  "settings": {
+    "weather": "overcast",
+    "time": 42,
+    "wind": 0.9,
+    "wetness": 0.85,
+    "surfaceInput": {
+      "photographic-turf-soil-and-shore": 0.85,
+      "travel-worn-road-asphalt": 0.85,
+      "walk-brushed-concrete": 0.85
+    },
+    "exposure": 1,
+    "toneMapping": 4,
+    "output": "srgb",
+    "sky": "kloofendal_overcast_puresky",
+    "skyAssetSha256": "e9659cb5aae88f51f3368c5a535cfc961adee33d9adf6239ea55a993dd8203da",
+    "skyRadiance": 0.83,
+    "sun": [
+      -0.60114540191395,
+      0.39258167407295147,
+      -0.6960630969529948
+    ],
+    "sunPower": 0.45,
+    "sunRGB": [
+      0.7835377915215659,
+      0.7991027380100881,
+      0.775822218312646
+    ],
+    "skyIrradiance": [
+      2.0054111399999996,
+      2.17579852,
+      2.56330145
+    ],
+    "fog": 0.002,
+    "irradiance": {
+      "available": true,
+      "bytes": 1701024,
+      "sha256": "3acaa789930649a91c7b39d89a7c25b180d77a5b49ceefa076798205e5036ebb",
+      "scale": [
+        2.3580031461847044,
+        2.5353947521045397,
+        2.9124214482406905
+      ]
+    },
+    "reflectionProbes": {
+      "sky": {
+        "width": 768,
+        "height": 1024,
+        "format": "rgba16float",
+        "sha256": "aa66d47c8657333bae8b5a698007e2d2319116f493cc316c7af25e9f4ccb4ec5"
+      },
+      "local": {
+        "width": 336,
+        "height": 256,
+        "format": "rgba16float",
+        "sha256": "d7244f49e511a72a766967657001c18c59bf9ebd8ce20e7bc45677564a1f7b1f"
+      },
+      "coverage": {
+        "width": 336,
+        "height": 256,
+        "format": "rgba16float",
+        "sha256": "5b57f9faa26da364b1f73fa2d57376289c3d4c04493e3d1290bb12f4c67d373e"
+      }
+    },
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    }
+  },
+  "poses": {
+    "whole": {
+      "eye": [
+        -33.1,
+        4.5,
+        -30.5
+      ],
+      "target": [
+        -30.5,
+        3.88,
+        -20.7
+      ],
+      "fov": 53
+    },
+    "close": {
+      "eye": [
+        -30.18,
+        3.415,
+        -21.77
+      ],
+      "target": [
+        -29.08,
+        2.79,
+        -22.85
+      ],
+      "fov": 43
+    }
+  },
+  "projectedStationCorners": [
+    [
+      -0.5172236111595464,
+      -0.6311407464452063,
+      0.9597601186013406
+    ],
+    [
+      -0.9364106377422502,
+      -0.5467260684962126,
+      0.9642748719073492
+    ],
+    [
+      -0.021391632331330616,
+      -0.11236727110290541,
+      0.9875056993436658
+    ],
+    [
+      -0.18175678513414256,
+      -0.103476449488578,
+      0.9879812074810147
+    ]
+  ]
+}

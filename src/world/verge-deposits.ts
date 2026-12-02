@@ -11,9 +11,9 @@ type Point = [number, number];
 type Triangle = [number, number, number, number, number, number, number, number, number];
 
 /** Sample the actual triangulation, including the concrete joint recesses and the graded bank. */
-function supportSampler(layout: WorldLayout, substrates: BufferGeometry[]) {
+export function vergeSupportSampler(layout: WorldLayout, substrates: BufferGeometry[], width = .8) {
   const minX = Math.min(layout.roadX(START), layout.roadX(END)) + WALK_EDGE - .8;
-  const maxX = Math.max(layout.roadX(START), layout.roadX(END)) + WALK_EDGE + .8;
+  const maxX = Math.max(layout.roadX(START), layout.roadX(END)) + WALK_EDGE + width;
   const faces: Triangle[] = [];
   for (const g of substrates) {
     if (!g.boundingBox) g.computeBoundingBox();
@@ -50,7 +50,7 @@ const leafOutlines: Point[][] = [
 ];
 
 export function vergeDepositGeometry(layout: WorldLayout, supports: BufferGeometry[], side: Substrate) {
-  const top = supportSampler(layout, supports);
+  const top = vergeSupportSampler(layout, supports);
   const rng = seededRandom(layout.seed + (side === 'turf' ? 18071 : 18072));
   const pos: number[] = [], uv: number[] = [], idx: number[] = [];
   const land = side === 'turf';

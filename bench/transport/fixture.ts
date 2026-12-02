@@ -77,7 +77,7 @@ export function buildTransportFixture(scene:Scene,camera:PerspectiveCamera,weath
         }
         const normalMatrix=new Matrix3().getNormalMatrix(transform);
         const instColor=isInstance&&object.instanceColor?(object.getColorAt(b,instance),instance):null;
-        const bend=attributes.bend,wind=WEATHER[weather].wind,grass=/grass cell|Photographic verge|Coastal rosettes|Pennywort/i.test(object.name);
+        const bend=attributes.bend,wind=WEATHER[weather].wind,grass=/grass cell|Photographic verge|Rooted roadside turf|Coastal rosettes|Pennywort/i.test(object.name);
         const cache=new Map<number,Vertex>();
         const vertex=(i:number)=>{
           const cached=cache.get(i);if(cached)return cached;

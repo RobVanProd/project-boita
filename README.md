@@ -2,7 +2,9 @@
 
 An original, interactive coastal rendering study in TypeScript, Three.js and WebGPU. Explore a **330 m coastal road**, a weathered service yard, a small working marina, coastal vegetation and shallow water, with a detailed licensed hero coupe. The owner's local build uses Epic's City Sample Vehicles for moving and parked traffic. Reproduction details are in [asset licenses](docs/ASSET_LICENSES.md).
 
-The [roadside study](docs/ROADSIDE_STUDY.md) shows matched BIOTA renders of the pickup, scanned foliage and verge, with results from the RX 7800 XT and a Blender Cycles control. The [engineering specification](docs/BIOTA_AGENT_SPEC.md) defines the visual target. Hardware acceptance and independent visual review remain open.
+The [ten-metre street comparisons](docs/STATION_ACCEPTANCE.md) show the new rooted verge, wet-ground diagnostics, three-angle windshield test, and a matched oak study in Blender Cycles.
+
+The [earlier roadside study](docs/ROADSIDE_STUDY.md) shows matched BIOTA renders of the pickup, scanned foliage and verge, with results from the RX 7800 XT and a Blender Cycles control. The [engineering specification](docs/BIOTA_AGENT_SPEC.md) defines the visual target. Hardware acceptance and independent visual review remain open.
 
 ## Run
 

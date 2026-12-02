@@ -27,7 +27,7 @@ export function installGPUTimestamps() {
         );
       const i = pairs.length * 2;
       if (i + 2 > 2048) throw Error('Query capacity exceeded');
-      pairs.push({ frame, kind, label: desc.label ?? '' });
+      pairs.push({ frame, kind, label: desc.label || window.__biotaPassName || '' });
       return native.call(this, {
         ...desc,
         timestampWrites: { querySet: pool, beginningOfPassWriteIndex: i, endOfPassWriteIndex: i + 1 },

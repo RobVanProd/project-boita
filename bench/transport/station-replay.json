@@ -1,0 +1,7 @@
+{
+  "width": 1920, "height": 1080, "fps": 30, "frames": 120, "stationaryFrames": 45,
+  "startTime": 42, "fov": 43, "near": 0.18, "far": 2400,
+  "eyeStart": [-32.1, 4.32, -30.6], "eyeEnd": [-32.1, 4.32, -25.6],
+  "targetStart": [-31.6, 3.18, -20.1], "targetEnd": [-30.7, 3.11, -17.0],
+  "weather": ["noon", "overcast", "wet"]
+}

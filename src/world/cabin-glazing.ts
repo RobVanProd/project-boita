@@ -9,9 +9,9 @@ const sheetReflection = Fn(() => {
   const refracted = incidence.mul(incidence).oneMinus().div(index.mul(index)).oneMinus().sqrt();
   const s = incidence.sub(refracted.mul(index)).div(incidence.add(refracted.mul(index))).pow2();
   const p = refracted.sub(incidence.mul(index)).div(refracted.add(incidence.mul(index))).pow2();
-  const reflection = s.add(p).mul(.5);
-  // Sum internal bounces for the unpolarized dielectric used by the renderer.
-  return reflection.mul(2).div(reflection.add(1));
+  // For a clear parallel sheet each polarization retains its own reflectance
+  // through successive internal bounces. Average the two completed sums.
+  return s.div(s.add(1)).add(p.div(p.add(1)));
 });
 
 export function setCabinGlazing(material: MeshPhysicalNodeMaterial, front: boolean) {

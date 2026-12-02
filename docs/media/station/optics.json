@@ -1,0 +1,422 @@
+{
+  "pane": {
+    "material": "carconcept-Glass",
+    "linearColor": [
+      1,
+      1,
+      1
+    ],
+    "textureSlots": {},
+    "roughness": 0.045,
+    "metalness": 1,
+    "thickness": 0,
+    "meshArea": 2.6522712582670733,
+    "triangles": 2880,
+    "center": [
+      -35.274074200521234,
+      3.7556824316329642,
+      5.221781664862756
+    ],
+    "normal": [
+      -0.01571529798305418,
+      0.9781611731519353,
+      -0.2072528618555926
+    ],
+    "exposure": 0.92,
+    "toneMapping": 4,
+    "outputSpace": "srgb",
+    "workingSpace": "srgb-linear"
+  },
+  "samples": [
+    {
+      "rayIncidenceDeg": 8.048303660655854,
+      "rays": 130,
+      "distinctIntersections": [
+        1
+      ],
+      "oldWeight": 0.07688384140014648,
+      "correctedWeight": 0.07688384140014648,
+      "physicalClearSheet": 0.0769336559353913,
+      "reflection": [
+        0.0241,
+        0.0334,
+        0.0548
+      ],
+      "transmitted": [
+        0.0157,
+        0.0223,
+        0.0297
+      ],
+      "backing": {
+        "driver-trouser-fabric": 120,
+        "InteriorSeatsColor2": 9,
+        "InteriorSteeringWheel01": 1
+      },
+      "radiance": {
+        "combined": [
+          0.03980126014122596,
+          0.055631197415865384,
+          0.08444589468149039
+        ],
+        "cabin": [
+          0.017037112896259015,
+          0.024134445190429687,
+          0.032155609130859374
+        ],
+        "black": [
+          0.01572142380934495,
+          0.022269821166992186,
+          0.029672710712139422
+        ],
+        "white": [
+          0.0926044170673077,
+          0.09915395883413461,
+          0.10655611478365384
+        ]
+      },
+      "camera": [
+        -0.7836750363466509,
+        5.551115123125783e-17,
+        0.6211710210618934,
+        0,
+        0.6016922009511527,
+        0.2484614860862152,
+        0.7591003789001736,
+        0,
+        -0.15433707500672966,
+        0.9686417758551555,
+        -0.19471306413935752,
+        0,
+        -35.61361576553604,
+        5.886694338514307,
+        4.793412923756169,
+        1
+      ]
+    },
+    {
+      "rayIncidenceDeg": 44.796512264605724,
+      "rays": 130,
+      "distinctIntersections": [
+        1
+      ],
+      "oldWeight": 0.0952567687333547,
+      "correctedWeight": 0.09229475930103888,
+      "physicalClearSheet": 0.0923536019350952,
+      "reflection": [
+        0.174,
+        0.1841,
+        0.2002
+      ],
+      "transmitted": [
+        0.0017,
+        0.0019,
+        0.0026
+      ],
+      "backing": {
+        "rigid-InteriorDashMid": 33,
+        "rigid-mesh_85": 94,
+        "rigid-BodyWindshieldGasket": 3
+      },
+      "radiance": {
+        "combined": [
+          0.17565025916466345,
+          0.18592998798076923,
+          0.20274752103365384
+        ],
+        "cabin": [
+          0.00186920899611253,
+          0.0020576596260070803,
+          0.0028423639444204478
+        ],
+        "black": [
+          0.0016962051391601562,
+          0.0018673282403212327,
+          0.002579287382272574
+        ],
+        "white": [
+          0.09399179311899039,
+          0.09416175255408654,
+          0.0948749248798077
+        ]
+      },
+      "camera": [
+        -0.1288886237293656,
+        1.6653345369377348e-16,
+        0.9916590758285583,
+        0,
+        0.6858952783280714,
+        0.7222190524134724,
+        0.08914767242190669,
+        0,
+        -0.716195078062121,
+        0.6916643986291229,
+        -0.09308581969669905,
+        0,
+        -36.8497033722579,
+        5.277344108617033,
+        5.016992861530019,
+        1
+      ]
+    },
+    {
+      "rayIncidenceDeg": 69.41742454828426,
+      "rays": 130,
+      "distinctIntersections": [
+        1
+      ],
+      "oldWeight": 0.2820283384251595,
+      "correctedWeight": 0.26168395302203984,
+      "physicalClearSheet": 0.2618862847625654,
+      "reflection": [
+        0.0229,
+        0.0299,
+        0.0294
+      ],
+      "transmitted": [
+        0.0021,
+        0.0023,
+        0.003
+      ],
+      "backing": {
+        "rigid-mesh_85": 86,
+        "rigid-InteriorDashMid": 44
+      },
+      "radiance": {
+        "combined": [
+          0.02502153836763822,
+          0.03221059945913462,
+          0.03246286832369291
+        ],
+        "cabin": [
+          0.0028582022740290714,
+          0.0030749137584979718,
+          0.0040582069983849155
+        ],
+        "black": [
+          0.0021276941666236292,
+          0.0022888422012329102,
+          0.0030202627182006835
+        ],
+        "white": [
+          0.2638249323918269,
+          0.2639685997596154,
+          0.26470665564903845
+        ]
+      },
+      "camera": [
+        0.00017525970500831267,
+        -2.7755575615628914e-17,
+        0.9999999846420179,
+        0,
+        0.3345508194990041,
+        0.9423777086363426,
+        -5.863327883615099e-05,
+        0,
+        -0.9423776941633225,
+        0.33455082463702973,
+        0.00016516083922202274,
+        0,
+        -37.34730512768054,
+        4.491694245834429,
+        5.222145018709044,
+        1
+      ]
+    }
+  ],
+  "textureAudit": {
+    "rows": [
+      {
+        "role": "sRGB colour",
+        "inputByte": 128,
+        "sceneLinear": 0.2158203125,
+        "outputByteWithToneMappingDisabled": 128
+      },
+      {
+        "role": "linear data",
+        "inputByte": 128,
+        "sceneLinear": 0.501953125,
+        "outputByteWithToneMappingDisabled": 188
+      }
+    ],
+    "maps": [
+      {
+        "url": "/assets/pbr/grass_004_diff_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb"
+      },
+      {
+        "url": "/assets/pbr/dry_mud_field_001_diff_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb"
+      },
+      {
+        "url": "/assets/pbr/sandy_gravel_02_balanced_diff_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb"
+      },
+      {
+        "url": "/assets/surface-response/grass_004_1k.png",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/surface-response/dry_mud_field_001_1k.png",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/surface-response/sandy_gravel_02_1k.png",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/pbr/dry_decay_leaves_diff_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb"
+      },
+      {
+        "url": "/assets/pbr/dry_decay_leaves_nor_gl_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/pbr/dry_decay_leaves_rough_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/surface-response/asphalt_02_1k.png",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/surface-response/aerial_asphalt_01_2k.png",
+        "width": 512,
+        "height": 512,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/pbr/asphalt_02_diff_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb"
+      },
+      {
+        "url": "/assets/site-surfaces/service-yard-response.png",
+        "width": 800,
+        "height": 1480,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/site-surfaces/service-yard-albedo.jpg",
+        "width": 800,
+        "height": 1480,
+        "colorSpace": "srgb"
+      },
+      {
+        "url": "/assets/pbr/wood_planks_grey_diff_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb"
+      },
+      {
+        "url": "/assets/pbr/wood_planks_grey_nor_gl_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/pbr/wood_planks_grey_rough_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/pbr/sandy_gravel_02_nor_gl_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/pbr/sandy_gravel_02_rough_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/pbr/brushed_concrete_diff_1k.jpg",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb"
+      },
+      {
+        "url": "/assets/surface-response/brushed_concrete_1k.png",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/site-surfaces/service-yard-edge-diff.jpg",
+        "width": 512,
+        "height": 512,
+        "colorSpace": "srgb"
+      },
+      {
+        "url": "/assets/site-surfaces/service-yard-edge-nor_gl.jpg",
+        "width": 512,
+        "height": 512,
+        "colorSpace": ""
+      },
+      {
+        "url": "/assets/site-surfaces/service-yard-edge-rough.jpg",
+        "width": 512,
+        "height": 512,
+        "colorSpace": ""
+      }
+    ],
+    "reviewRoleAssignments": [],
+    "productionExposure": 0.92,
+    "productionToneMapping": 4,
+    "output": "srgb"
+  },
+  "paint": {
+    "surfaces": [
+      {
+        "name": "MI_vehTruck_vehicle04_1_m_veh_carpaint",
+        "materialType": "MeshPhysicalNodeMaterial",
+        "baseColor": [
+          0.09084171117479915,
+          0.10461648408208657,
+          0.12213877222015301
+        ],
+        "roughness": 0.4000000059604645,
+        "metalness": 0.57,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.05999999865889549,
+        "textures": {
+          "normalMap": {
+            "name": "Vehicle N",
+            "space": ""
+          }
+        }
+      }
+    ],
+    "dimensions": [
+      2.8326916694641113,
+      1.8402127013535743,
+      5.837029457092285
+    ],
+    "light": "four rectangular neutral 5.0 radiance strips against 0.045, luminance in scene-linear relative units",
+    "sun": false
+  }
+}

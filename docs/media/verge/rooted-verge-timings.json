@@ -1,0 +1,166 @@
+{
+  "noon-standing": {
+    "before": {
+      "samples": 90,
+      "medianPassSumMs": 6.816,
+      "blockMediansMs": [
+        6.75,
+        6.816,
+        6.816
+      ]
+    },
+    "after": {
+      "samples": 94,
+      "medianPassSumMs": 7.078,
+      "blockMediansMs": [
+        7.078,
+        7.078,
+        7.078
+      ]
+    },
+    "beforeSha256": "41575b11defe3dd9ddc381f1d86293c9ce755e0aa2c7f1dc65380209a50ecda7",
+    "afterSha256": "abc1a84a2e7786fef9309c4edfe478bcf4e84ffa859a2682f1c5814d0f620f5a",
+    "pose": {
+      "eye": [
+        -30.65,
+        4.414,
+        -18.3
+      ],
+      "target": [
+        -29.35,
+        3.1,
+        -24.9
+      ],
+      "fov": 47
+    },
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    }
+  },
+  "overcast-standing": {
+    "before": {
+      "samples": 92,
+      "medianPassSumMs": 7.012,
+      "blockMediansMs": [
+        7.012,
+        7.012,
+        7.012
+      ]
+    },
+    "after": {
+      "samples": 95,
+      "medianPassSumMs": 7.274,
+      "blockMediansMs": [
+        7.274,
+        7.34,
+        7.274
+      ]
+    },
+    "beforeSha256": "41575b11defe3dd9ddc381f1d86293c9ce755e0aa2c7f1dc65380209a50ecda7",
+    "afterSha256": "abc1a84a2e7786fef9309c4edfe478bcf4e84ffa859a2682f1c5814d0f620f5a",
+    "pose": {
+      "eye": [
+        -30.65,
+        4.414,
+        -18.3
+      ],
+      "target": [
+        -29.35,
+        3.1,
+        -24.9
+      ],
+      "fov": 47
+    },
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    }
+  },
+  "noon-close": {
+    "before": {
+      "samples": 90,
+      "medianPassSumMs": 4.981,
+      "blockMediansMs": [
+        4.981,
+        4.915,
+        4.981
+      ]
+    },
+    "after": {
+      "samples": 95,
+      "medianPassSumMs": 5.505,
+      "blockMediansMs": [
+        5.505,
+        5.505,
+        5.505
+      ]
+    },
+    "beforeSha256": "41575b11defe3dd9ddc381f1d86293c9ce755e0aa2c7f1dc65380209a50ecda7",
+    "afterSha256": "abc1a84a2e7786fef9309c4edfe478bcf4e84ffa859a2682f1c5814d0f620f5a",
+    "pose": {
+      "eye": [
+        -30.18,
+        3.415,
+        -21.77
+      ],
+      "target": [
+        -29.08,
+        2.79,
+        -22.85
+      ],
+      "fov": 43
+    },
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    }
+  },
+  "overcast-close": {
+    "before": {
+      "samples": 90,
+      "medianPassSumMs": 5.243,
+      "blockMediansMs": [
+        5.243,
+        5.21,
+        5.243
+      ]
+    },
+    "after": {
+      "samples": 90,
+      "medianPassSumMs": 5.636,
+      "blockMediansMs": [
+        5.636,
+        5.636,
+        5.636
+      ]
+    },
+    "beforeSha256": "41575b11defe3dd9ddc381f1d86293c9ce755e0aa2c7f1dc65380209a50ecda7",
+    "afterSha256": "abc1a84a2e7786fef9309c4edfe478bcf4e84ffa859a2682f1c5814d0f620f5a",
+    "pose": {
+      "eye": [
+        -30.18,
+        3.415,
+        -21.77
+      ],
+      "target": [
+        -29.08,
+        2.79,
+        -22.85
+      ],
+      "fov": 43
+    },
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    }
+  }
+}

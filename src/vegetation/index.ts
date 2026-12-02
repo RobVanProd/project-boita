@@ -1,10 +1,11 @@
 import {
-  CanvasTexture, Color, DoubleSide, Group, InstancedMesh, Matrix4,
+  CanvasTexture, Color, DoubleSide, Group, InstancedMesh, Matrix4, Mesh,
   PerspectiveCamera, Quaternion, RepeatWrapping, SRGBColorSpace, Vector2, Vector3,
 } from 'three';
 import { MeshStandardNodeMaterial } from 'three/webgpu';
 import { uniform } from 'three/tsl';
 import type { AssetRecord, EnvironmentState, WorldLayout, WorldSystem } from '../core/types';
+import { buildStationTurf, ROOTED_VERGE, stationCover } from '../world/station-groundcover';
 import { VERGE_OAK } from '../world/layout';
 import { footpathDistance } from '../world/footpath';
 import { seededRandom, smoothstep } from '../core/random';
@@ -21,7 +22,7 @@ import { coastalWindPosition } from './wind';
 
 interface Placement { x: number; z: number; angle: number; scale: number }
 
-export function createVegetation(layout: WorldLayout): WorldSystem {
+export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSystem {
   const group = new Group(); group.name = 'Coastal vegetation';
   const random = seededRandom(layout.seed + 347);
   const clock = uniform(0), wind = uniform(1), previousClock = uniform(0), previousWind = uniform(1);
@@ -233,9 +234,24 @@ export function createVegetation(layout: WorldLayout): WorldSystem {
     };
     mesh.onAfterRender = () => { mesh.count = authoredCount; };
   }
+  const photographicVerge = createVergePatches(layout, windPosition(true));
+  const gradedTerrain=terrain?.children.flatMap(o=>o instanceof Mesh && o.name.startsWith('graded-terrain-and-seabed-tile-')?[o.geometry]:[])??[];
+  const rooted=photographicVerge && gradedTerrain.length?buildStationTurf(layout,gradedTerrain).geometry:null;
+  if(rooted && photographicVerge) {
+    const mesh=new InstancedMesh(rooted,photographicVerge.material,1);
+    mesh.userData.assetId='polyhaven-grass-medium-02';
+    mesh.name='Rooted roadside turf';mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);
+    meshes.push(mesh);
+  }
+  function retainTallClump(plant:Placement) {
+    if(!rooted || plant.z<ROOTED_VERGE.start || plant.z>ROOTED_VERGE.end)return true;
+    const density=stationCover(layout,plant.x,plant.z);
+    // Keep occasional flowering stems but clear the isolated tall tufts from worn edges.
+    return density.extent<.03 || plant.scale>density.extent*(.90+.22*(1-density.cover));
+  }
   for (const [species, layer] of (['meadow', 'dune'] as const).entries()) {
     const geometry = makeGrass(193 + species, layer === 'dune');
-    const placements = scatterGrass(layout, layer);
+    const placements = scatterGrass(layout, layer).filter(retainTallClump);
     for (const cell of partitionGrassCells(placements)) {
       const mesh = new InstancedMesh(geometry, grassMaterial, cell.placements.length);
       mesh.name = `${layer === 'meadow' ? 'Meadow' : 'Dune'} grass cell ${cell.x},${cell.z}`;
@@ -248,9 +264,11 @@ export function createVegetation(layout: WorldLayout): WorldSystem {
     grassCount += placements.length;
   }
 
-  const photographicVerge = createVergePatches(layout, windPosition(true));
+  let scannedTufts=0;
   if (photographicVerge) {
-    for (const [cell, {variant, placements}] of photographicVerge.cells) {
+    for (const [cell, {variant, placements:original}] of photographicVerge.cells) {
+      const placements=original.filter(retainTallClump);if(!placements.length)continue;
+      scannedTufts+=placements.length*3;
       const mesh = new InstancedMesh(photographicVerge.patches[variant], photographicVerge.material, placements.length);
       mesh.name = 'Photographic verge ' + cell; mesh.receiveShadow = true;
       mesh.userData.assetId = 'polyhaven-grass-medium-02';
@@ -313,7 +331,9 @@ export function createVegetation(layout: WorldLayout): WorldSystem {
     {id: 'biota-verge-rosette', kind: 'vegetation', source: 'Original coastal ground herb: src/vegetation/species.ts', license: 'Project-owned original', version: '1', seed: 1493, count: rosettes.length},
     {id: 'biota-grass-v1', kind: 'vegetation', source: 'Original procedural geometry: src/vegetation/species.ts', license: 'Project-owned original', version: '1', seed: 193, count: grassCount},
     ...(photographicVerge ? [{id:'polyhaven-grass-medium-02', kind:'vegetation', source:'https://polyhaven.com/a/grass_medium_02',
-      license:'CC0-1.0', version:'1k tuft reduction', seed:layout.seed + 8127, count:photographicVerge.count * 3}] : []),
+      license:'CC0-1.0', version:'1k tuft reduction', seed:layout.seed + 8127, count:scannedTufts}] : []),
+    ...(rooted ? [{id:'biota-rooted-verge',kind:'vegetation',source:'Original creeping turf; leaf maps from Poly Haven Grass Medium 02',
+      license:'Project-owned geometry, CC0-1.0 maps',version:'1',seed:layout.seed+170531,count:rooted.userData.runners}] : []),
     ...(detailedTrees.asset ? [detailedTrees.asset] : []),
   ];
   group.userData.licensedTree = treeAssetStatus();

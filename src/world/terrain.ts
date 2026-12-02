@@ -2,6 +2,7 @@ import { createSeabedLight } from '../water/seabed-light';
 import { DOWNWELLING_PATH_PER_DEPTH, DOWNWELLING_SURFACE_TRANSMITTANCE, WATER_EXTINCTION_PER_METRE } from '../water/optics';
 import { PATH_START_Z, PATH_END_Z, PATH_START_X, PATH_END_X } from './footpath';
 import { buildTerrainTiles } from './terrain-grid';
+import { stationCoverNode } from './station-groundcover';
 import { createVergeDeposit } from './verge-deposits';
 import { Color, Group, Mesh, IcosahedronGeometry, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
 import { MeshStandardNodeMaterial } from 'three/webgpu';
@@ -38,7 +39,8 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
     .add(mx_noise_float(p.xz.mul(.34)).mul(.43));
   const walkTurf = smoothstep(5.85,6.57,turfEdge).mul(walkLength);
   const keyInterior=smoothstep(.65,2.35,p.y).mul(smoothstep(35,65,p.x));
-  const biome = dryShore.mul(shoulderGrass.max(walkTurf)).max(keyInterior);
+  const station=stationCoverNode(layout,p,eastOffset);
+  const biome = dryShore.mul(shoulderGrass.max(walkTurf)).max(keyInterior).max(station.g);
   // Perturb sample origins over metres, preserving the scan's scale and tangent axes locally.
   const warp = vec2(p.z.mul(.091).add(p.x.mul(.041)).sin(), p.x.mul(.118).sub(p.z.mul(.054)).sin()).mul(.74);
   const groundUV = p.xz.add(warp);
@@ -75,7 +77,8 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   const trafficWear=wear.max(turnWear.mul(.90)).max(apronWear.mul(.78));
   // Wear removes living cover and exposes packed earth. The same coverage controls
   // albedo, roughness and tangent normal, from the footpath centre to its ragged margin.
-  const soilFraction=sparseAmount.oneMinus().mul(pathMargin.mul(.23).oneMinus()).mul(trafficWear.mul(.98).oneMinus()).oneMinus();
+  const backgroundSoil=sparseAmount.oneMinus().mul(pathMargin.mul(.23).oneMinus()).mul(trafficWear.mul(.98).oneMinus()).oneMinus();
+  const soilFraction=mix(backgroundSoil,station.r.oneMinus(),station.g);
   const grassColor=texture(grass,grassUV).rgb;
   const soilColor=texture(soilPhoto,soilUV).rgb;
   const sandColor=texture(sand,sandUV).rgb;
@@ -111,7 +114,10 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   const mineralNormal=mix(scanNormal(soilResponse),scanNormal(sandResponse),mineralWear);
   const landNormal=mix(bladeMean.normalize(),mineralNormal,soilFraction);
   const n=mix(scanNormal(sandResponse),landNormal,biome).normalize();
-  material.normalNode=normalMap(n.mul(.5).add(.5),vec2(float(.72).sub(wear.mul(.18)).sub(grainWetness.mul(.19))));
+  // Absorption darkens grass and soil without levelling the blade and grain
+  // normals. A continuous film still softens the relief of the open shore.
+  const reliefLoss=grainWetness.mul(mix(float(.19),float(.035),biome));
+  material.normalNode=normalMap(n.mul(.5).add(.5),vec2(float(.72).sub(wear.mul(.18)).sub(reliefLoss)));
   // Waxy blade faces are locally smooth. Once the footprint spans several blades,
   // their normals cancel. Carry the mean unit normal's lost length into the
   // microfacet slope variance, using the same normal amplitude as the BRDF.
@@ -119,7 +125,11 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   const slopeVariance=agreement.oneMinus().div(agreement).mul(.72*.72);
   const turfRough=grassResponse.b.pow(4).add(slopeVariance).min(1).pow(.25);
   const landRough=mix(turfRough,mix(soilResponse.b,sandResponse.b,mineralWear),soilFraction).sub(trafficWear.mul(.065));
-  material.roughnessNode=mix(mix(sandResponse.b,landRough,biome),float(.26),grainWetness).clamp(.19,1);
+  // Keep the scanned slope distribution on porous ground. Damp packed soil
+  // exposes more coherent microfacets than a mat of separate grass blades.
+  const dampLandRough=landRough.mul(mix(float(.92),float(.76),soilFraction));
+  const wetRough=mix(float(.26),dampLandRough,biome);
+  material.roughnessNode=mix(mix(sandResponse.b,landRough,biome),wetRough,grainWetness).clamp(.19,1);
 
   // Each tile keeps its own bounds, and fine samples survive where the grade changes.
   const makePatch = (width:number, depth:number, sx:number, sz:number, cx:number, cz:number, name:string) => {
@@ -166,7 +176,7 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
     {id:'north-inlet-harbor',kind:'harbor',source:'Original graded island, nine-span road bridge, working wharf and harbor buildings in src/world/harbor.ts',license:'Project original',version:'1',seed:layout.seed,count:1},
     {id:'coastal-terrain',kind:'terrain',source:'Original authored height field and grade masks',license:'Project original',version:'1',seed:layout.seed,dimensions:[970,30,1900]},
     {id:'terrain-grass-pbr',kind:'material',source:'https://ambientcg.com/view?id=Grass004',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
-    {id:'dry-verge-leaf-litter',kind:'material',source:'https://polyhaven.com/a/dry_decay_leaves — Amal Kumar',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0,count:3},
+    {id:'dry-verge-leaf-litter',kind:'material',source:'https://polyhaven.com/a/dry_decay_leaves â€” Amal Kumar',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0,count:3},
     {id:'terrain-compact-soil-pbr',kind:'material',source:'https://polyhaven.com/a/dry_mud_field_001',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
     {id:'terrain-sand-pbr',kind:'material',source:'https://polyhaven.com/a/sandy_gravel_02; albedo corrected by scripts/balance_sand.py',license:'CC0-1.0',version:'1k-balanced-albedo',seed:0},
     {id:'tidal-stones',kind:'props',source:'Original procedural geometry',license:'Project original',version:'1',seed:layout.seed+43,count},

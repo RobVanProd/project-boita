@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
-import { DataTexture, InstancedMesh } from 'three';
+import { DataTexture, Group, InstancedMesh, Mesh } from 'three';
 import { prepareVergeAsset } from '../src/vegetation/verge-scan';
 import { createVegetation } from '../src/vegetation';
 import { layout } from '../src/world/layout';
+import { buildTerrainTiles } from '../src/world/terrain-grid';
 
 test('licensed verge uses checked source specimens, textures and bounded instanced batches', async () => {
   const root = new URL('../public/assets/vegetation/grass_medium_02/', import.meta.url);
@@ -26,14 +27,26 @@ test('licensed verge uses checked source specimens, textures and bounded instanc
     },
   });
   assert.equal(result.state,'ready',result.error);
-  const vegetation = createVegetation(layout);
+  const terrain = new Group();
+  const tiles = buildTerrainTiles(layout,520,660,400,400,-8,0);
+  for (const [i, geometry] of tiles.entries()) {
+    const tile = new Mesh(geometry);
+    tile.name = 'graded-terrain-and-seabed-tile-' + i;
+    terrain.add(tile);
+  }
+  const vegetation = createVegetation(layout, terrain);
   try {
-    const scans = vegetation.group.children.filter(m => m.userData.assetId === manifest.id) as InstancedMesh[];
+    const scans = vegetation.group.children.filter(m => m.userData.assetId === manifest.id && m.name.startsWith('Photographic verge ')) as InstancedMesh[];
     assert.ok(scans.length >= 8 && scans.length <= 18);
     const clumps = scans.reduce((n,m) => n + m.count,0);
     const triangles = scans.reduce((n,m) => n + m.count * m.geometry.index!.count / 3,0);
     assert.ok(clumps >= 800 && triangles < 1_650_000, 'tufts should fill habitat patches within their authored budget');
     assert.equal(vegetation.assets.find(a => a.id===manifest.id)?.count, clumps * 3);
     assert.ok(scans.every(m => m.frustumCulled && !m.castShadow && m.receiveShadow));
-  } finally { vegetation.dispose?.(); }
+    const rooted = vegetation.group.getObjectByName('Rooted roadside turf');
+    assert.ok(rooted instanceof InstancedMesh && rooted.count === 1 && rooted.instanceMatrix.count === 1);
+    assert.equal(rooted.material, scans[0].material, 'the instanced wind, leaf transmission and registered scan maps are shared');
+    assert.ok(rooted.castShadow && rooted.receiveShadow);
+    assert.equal(vegetation.assets.find(a => a.id === 'biota-rooted-verge')?.count, rooted.geometry.userData.runners);
+  } finally { vegetation.dispose?.(); tiles.forEach(tile => tile.dispose()); }
 });
