@@ -1,0 +1,25 @@
+{
+  "registration": "116 transverse sections at 5 cm spacing, 55 interior samples each. Vertical ray from y=3.5 m. First opaque shell or deck hit must be above y=0.20 m in local boat coordinates.",
+  "counts": {
+    "bow": {
+      "rays": 1210,
+      "open": 0
+    },
+    "port": {
+      "rays": 522,
+      "open": 0
+    },
+    "starboard": {
+      "rays": 522,
+      "open": 0
+    },
+    "transom": {
+      "rays": 385,
+      "open": 0
+    },
+    "cockpit": {
+      "rays": 3741,
+      "open": 0
+    }
+  }
+}

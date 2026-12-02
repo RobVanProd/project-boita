@@ -1,9 +1,10 @@
 import {
-  BoxGeometry, Color, CylinderGeometry, DoubleSide,
+  BoxGeometry, CylinderGeometry, DoubleSide,
   Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PointLight, SphereGeometry, TorusGeometry, Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { launchLines,launchShell } from './launch-shell';
+import { tintPart, fitLaunchCanvas, fitOutboard } from './launch-equipment';
 import { batchStatic } from '../world/geometry';
 
 /** An original six-metre centre-console working launch, bow +Z. */
@@ -17,7 +18,10 @@ export function createLaunch(): Group {
   const glass = new MeshPhysicalMaterial({color: '#b5d1c9', roughness: .12, metalness: 0, transparent: true, opacity: .42, side: DoubleSide});
 
   const {exterior,interior}=launchShell();
-  boat.add(new Mesh(exterior,hullPaint),new Mesh(interior,white));
+  const paintedHull=new Mesh(exterior,hullPaint);
+  tintPart(paintedHull,hullPaint.color);
+  hullPaint.color.setRGB(1,1,1);hullPaint.vertexColors=true;
+  boat.add(paintedHull,new Mesh(interior,white));
   const {z:zs,halfBeam:widths,sheer:topYs}=launchLines;
 
   function box(name: string, size: [number, number, number], position: [number, number, number], material: MeshStandardMaterial = white, radius = .04) {
@@ -55,26 +59,25 @@ export function createLaunch(): Group {
   box('Helm bench cushion', [.95, .14, .47], [0, .91, -.98], fabric, .07);
   box('Helm bench backrest', [.93, .42, .13], [0, 1.13, -1.17], fabric, .06);
   for (const x of [-.36, .36]) tube(new Vector3(x, .36, -.96), new Vector3(x, .87, -.96), .027, metal);
-  for (const x of [-.67, .67]) {
-    tube(new Vector3(x, .42, -.65), new Vector3(x, 2.37, -.4), .023, metal);
-    tube(new Vector3(x, .54, .62), new Vector3(x, 2.37, .40), .023, metal);
-  }
-  box('Canvas T-top', [1.64, .08, 1.64], [0, 2.40, -.05], fabric, .05);
-  tube(new Vector3(.55, 2.44, .2), new Vector3(.64, 3.07, .29), .009, metal);
+  fitLaunchCanvas(boat, fabric, metal);
+  tube(new Vector3(.55, 2.45, .2), new Vector3(.64, 3.07, .29), .009, metal);
   // Twin clamp brackets bear against the closed transom and carry the motor.
   for(const x of [-.16,.16]){
     box('Outboard transom clamp', [.060,.21,.11], [x,.51,-2.80], metal,.012);
     tube(new Vector3(x,.54,-2.82),new Vector3(x,.34,-3.01),.032,metal);
   }
-  box('Outboard engine cowling', [.57, .67, .52], [0, .42, -3.04], rubber, .14);
-  box('Outboard drive leg', [.14, .66, .18], [0, -.20, -3.03], metal, .03);
-  const prop = new Mesh(new TorusGeometry(.12, .026, 5, 9), metal); prop.position.set(0, -.48, -3.17); boat.add(prop);
+  fitOutboard(boat, hullPaint, rubber, metal);
   const red = new MeshStandardMaterial({color: '#be4b37', roughness: .65});
   const lifeRing = new Mesh(new TorusGeometry(.21, .065, 8, 28), red); lifeRing.position.set(.98, .89, -1.75); lifeRing.rotation.y = Math.PI / 2; boat.add(lifeRing);
   for (const x of [-.98, .98]) {
     const fender = new Mesh(new SphereGeometry(.13, 10, 8), fabric); fender.scale.set(1, 2.2, 1); fender.position.set(x, .36, -1.8); boat.add(fender);
   }
-  boat.traverse(o => { if (o instanceof Mesh) { o.castShadow = true; o.receiveShadow = true; } });
+  boat.traverse(o => {
+    if (!(o instanceof Mesh)) return;
+    o.castShadow = o.receiveShadow = true;
+    if (o.material === fabric && !o.geometry.hasAttribute('color')) tintPart(o, fabric.color);
+  });
+  fabric.color.setRGB(1,1,1);fabric.vertexColors=true;
   white.name = 'Moulded deck and gunwales'; hullPaint.name = 'Painted hull';
   metal.name = 'Rails and steering gear'; fabric.name = 'Upholstery and canopy';
   rubber.name = 'Outboard and rub rail'; red.name = 'Flotation ring';
@@ -82,7 +85,7 @@ export function createLaunch(): Group {
   // hardware moves with the hull and shares material draws in every shadow pass.
   boat.remove(windshield);
   const launch = batchStatic(boat); launch.add(windshield);
-  launch.userData.dimensions = [2.34, 3.64, 6.3];
+  launch.userData.dimensions = [2.47, 3.72, 6.52];
   launch.userData.assetId = 'biota-working-launch-v1';
   return launch;
 }

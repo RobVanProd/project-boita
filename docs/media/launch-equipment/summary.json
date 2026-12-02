@@ -1,0 +1,225 @@
+{
+  "recipe": "db0a1afb8094b461247a0ba5168f7cc8a689462e171aa7d5f03ee742736b30d4",
+  "bundle": [
+    "6254891a76e3f85a2aabaa41e83f8ee177d170b91eca7c469b65d079d0ac907e",
+    "ce01aa815ee8a0847c83e6772635b37220c24ac346f19591a85a9e0629132ec7"
+  ],
+  "still": {
+    "V4-noon": {
+      "crop": [
+        815,
+        495,
+        1325,
+        815
+      ],
+      "previousPng": "90a930a83ffd3910f0a3cb9944eeeffbf14f2d34a9b85e3144a11c626190aea5",
+      "currentPng": "daa3d0f701ffb4fe6b1fe91752afaf35f459af8ea1fa1b55fe4f05ac6c75421e",
+      "meanAbsoluteDisplayCodeDifference": 3.0432066993464053
+    },
+    "launch": {
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "previousPng": "b3dbf45a6833d1be35de2dfcc2acd8e9f8a0fdffbfdeaf4f75801f44257f084d",
+      "currentPng": "35156d0e28bf1affe57c36454451f66b4657680379d3b89bde862b958a111090",
+      "meanAbsoluteDisplayCodeDifference": 0.19703430426954732
+    },
+    "stern-quarter": {
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "previousPng": "cfa73b5ca38fe41ec374f4b904e949321cf80288f7d70d9c12abb9ac8352010a",
+      "currentPng": "35b9fe534b2c92ede6bb62e55cf8401f9c8c12c3186a001a80ba68c456a22107",
+      "meanAbsoluteDisplayCodeDifference": 3.952651105967078
+    },
+    "engine-quarter": {
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "previousPng": "5bcca18a8002b70c65312efbffa6f5d9042f395a2618aa1ba1dbf8dcfafe95a3",
+      "currentPng": "db62fa132e16370ea6b74a3251ffed5fbac68f520edaf94e9a379d3728596806",
+      "meanAbsoluteDisplayCodeDifference": 6.6412435699588475
+    }
+  },
+  "timing": {
+    "previous": {
+      "V4-noon": {
+        "intervals": 333,
+        "medianMs": 16.69999999999709,
+        "p95Ms": 33.30000000000291,
+        "maxMs": 33.400000000001455,
+        "simulationEnd": 48.016900000000334
+      },
+      "stern-turn": {
+        "intervals": 359,
+        "medianMs": 16.69999999999709,
+        "p95Ms": 16.80000000000291,
+        "maxMs": 16.80000000000291,
+        "simulationStart": 56.016600000000004,
+        "simulationEnd": 62.00010000000035,
+        "headingSweepDegrees": 76.66078958627571
+      }
+    },
+    "current": {
+      "V4-noon": {
+        "intervals": 334,
+        "medianMs": 16.69999999999709,
+        "p95Ms": 33.29999999999818,
+        "maxMs": 33.400000000001455,
+        "simulationEnd": 48.016900000000255
+      },
+      "stern-turn": {
+        "intervals": 359,
+        "medianMs": 16.69999999999709,
+        "p95Ms": 16.80000000000291,
+        "maxMs": 16.89999999999418,
+        "simulationStart": 56.01659999999999,
+        "simulationEnd": 62.00010000000037,
+        "headingSweepDegrees": 76.66078958627605
+      }
+    }
+  },
+  "rigid": {
+    "before": [
+      {
+        "name": "Painted hull",
+        "triangles": 150,
+        "transparent": false
+      },
+      {
+        "name": "Moulded deck and gunwales",
+        "triangles": 1160,
+        "transparent": false
+      },
+      {
+        "name": "Upholstery and canopy",
+        "triangles": 1480,
+        "transparent": false
+      },
+      {
+        "name": "Outboard and rub rail",
+        "triangles": 1224,
+        "transparent": false
+      },
+      {
+        "name": "Rails and steering gear",
+        "triangles": 1718,
+        "transparent": false
+      },
+      {
+        "name": "Flotation ring",
+        "triangles": 448,
+        "transparent": false
+      },
+      {
+        "name": "Windshield",
+        "triangles": 12,
+        "transparent": true
+      }
+    ],
+    "after": [
+      {
+        "name": "Painted hull",
+        "triangles": 2390,
+        "transparent": false
+      },
+      {
+        "name": "Moulded deck and gunwales",
+        "triangles": 1160,
+        "transparent": false
+      },
+      {
+        "name": "Upholstery and canopy",
+        "triangles": 4220,
+        "transparent": false
+      },
+      {
+        "name": "Outboard and rub rail",
+        "triangles": 1268,
+        "transparent": false
+      },
+      {
+        "name": "Rails and steering gear",
+        "triangles": 3284,
+        "transparent": false
+      },
+      {
+        "name": "Flotation ring",
+        "triangles": 448,
+        "transparent": false
+      },
+      {
+        "name": "Windshield",
+        "triangles": 12,
+        "transparent": true
+      }
+    ]
+  },
+  "adapter": {
+    "vendor": "amd",
+    "architecture": "rdna-3",
+    "device": "",
+    "description": ""
+  },
+  "verification": {
+    "previous": {
+      "commit": "7ec57b37be8d78e16ee18ce68ec9397b0fe6be57",
+      "sourceDirty": false,
+      "quality": "high",
+      "time": 42,
+      "weather": "noon",
+      "seed": 20261201,
+      "backend": "webgpu",
+      "outputResolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "internalResolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "errors": [],
+      "geometryErrors": [],
+      "assetErrors": []
+    },
+    "updated": {
+      "commit": "7ec57b37be8d78e16ee18ce68ec9397b0fe6be57",
+      "sourceDirty": true,
+      "quality": "high",
+      "time": 42,
+      "weather": "noon",
+      "seed": 20261201,
+      "backend": "webgpu",
+      "outputResolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "internalResolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "errors": [],
+      "geometryErrors": [],
+      "assetErrors": []
+    }
+  },
+  "firstFitBundle": "ee967b6a368d0fd5bc45525c3aaf05fea0334e18fe3eb5e806ae073aab136af7",
+  "sternMovie": {
+    "sourceSha256": "c49ed034b9de4da01a6cd84ed7131df22405ba644e413297fe09d13433f448cf",
+    "mp4Sha256": "9e228b25829cb5e3071c29bb4ebfe51ba093416c119dee80608fb793acf16e98",
+    "nativeResolution": [
+      1920,
+      1080
+    ],
+    "timing": "Camera observations and elapsed time are samples at requestAnimationFrame. MediaRecorder timestamps are preserved on a variable-rate encode."
+  }
+}

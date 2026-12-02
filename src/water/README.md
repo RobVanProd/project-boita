@@ -29,3 +29,5 @@ The matched V4 software A/B (`bench/results/native-v4-depth-mix-corrected/` and 
 Visual and hardware validation remain required; TypeScript/source inspection and short software sequences cannot establish moving-camera stability, complete camera-cut behaviour, all sea states or real-time runtime performance.
 
 The water shader evaluates the transmitted seabed before tracing shoreline reflections. The latter can terminate its search at the viewport edge. At the registered shoal camera, look up the same 49 water directions near each side and again 288 pixels inside the viewport with `node bench/transport/water-guard-band.mjs <local-preview> <output> <bundle-sha256> verify`. The check reads both the linear scene attachment and the displayed image.
+
+The six-metre launch has a moulded liner, painted outboard, submerged three-blade propeller and cambered marine canvas. The camera-registered full-asset comparisons cover the overhead view, waterline, stern and a moving turn. [Launch equipment and tests](../../docs/LAUNCH_EQUIPMENT.md)

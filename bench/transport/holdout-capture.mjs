@@ -1,4 +1,5 @@
 /** Capture registered cameras and real-time motion through the release's ordinary pipeline. */
+import { captureLaunchTurn, launchRegistration } from './launch-turn.mjs';
 import {chromium} from 'playwright';
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -36,7 +37,7 @@ const standard=selected.filter(n=>/^still-V[0-7]-(noon|sunset|overcast|wet|dusk|
   .map(n=>{const [,preset,weather]=n.split('-');return {preset,weather};});
 if(selected.length){
   const motionId = p => p.preset+'-'+p.weather;
-  const names=[...config.poses.map(p=>p.id),...config.motionWindows.map(motionId),...standard.map(p=>'still-'+motionId(p))];
+  const names=[...config.poses.map(p=>p.id),...config.motionWindows.map(motionId),...standard.map(p=>'still-'+motionId(p)), 'stern-turn'];
   if(selected.some(id=>!names.includes(id)))throw Error('Unknown registered view');
   config.poses=config.poses.filter(p=>selected.includes(p.id));
   config.motionWindows=config.motionWindows.filter(p=>selected.includes(motionId(p)));
@@ -81,6 +82,7 @@ try {
       const id=p.preset+'-'+p.weather,name=id+'.png';
       const bytes=await page.screenshot({path:path.join(dir,name)});
       receipt.standard[id]={sha256:hash(bytes),settleFrames:64,diagnostics:d};
+      if(selected.includes('stern-turn') && p.preset==='V4') receipt.standard[id].launch=await page.evaluate(launchRegistration);
       await writeFile(path.join(dir,'holdouts.json'),JSON.stringify(receipt,null,2)+'\n');
       console.log('Captured',id);
     }
@@ -146,6 +148,15 @@ try {
       await writeFile(path.join(dir,'holdouts.json'),JSON.stringify(receipt,null,2)+'\n');
       console.log('Recorded',key);
     }
+  }
+  if(selected.includes('stern-turn')){
+    await setWeather('noon');
+    const {data,...witness}=await page.evaluate(captureLaunchTurn);
+    const bytes=Buffer.from(data,'base64');
+    await writeFile(path.join(dir,'stern-turn.webm'),bytes);
+    receipt.motion['stern-turn']={...witness,sha256:hash(bytes)};
+    await writeFile(path.join(dir,'holdouts.json'),JSON.stringify(receipt,null,2)+'\n');
+    console.log('Recorded stern turn');
   }
   if(errors.length)throw Error(errors.join('\n'));
 }finally{await browser.close();}
