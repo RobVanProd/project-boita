@@ -68,7 +68,7 @@
     "assetErrors": []
   },
   "candidate": {
-    "bundle": "77007302e012998cfb079ba41f9923486593f06926b3c3a9c784c90e020e4f48",
+    "bundle": "b29fc1172e22d360d88d560af2d47480f8971dc25b7948888b4ffc5764644830",
     "recipe": "2413ccf78694bad752c331e2b6d97a4fca94dcd8dd89ba07811b5842b15fcc5f",
     "camera": [
       0.8466365492110046,
@@ -114,9 +114,9 @@
     ],
     "wind": 0.5,
     "wetness": 0,
-    "sha256": "2c32711bbfe2264fac25a0fe5e9313875b2fe1e8b45ebece61ceccbf8b3131c2",
-    "commit": "b85f13dd2e61807d6a34c1d176d0d40145595ea8",
-    "sourceDirty": true,
+    "sha256": "114d9a0e34f7cf2fbe648f07fb958bc33119d3199ccd56a3c5b23a6acc2f9ac1",
+    "commit": "87ac80dbdf24be9530df0e5c3051c3611eaef36a",
+    "sourceDirty": false,
     "backend": "webgpu",
     "adapter": {
       "vendor": "amd",

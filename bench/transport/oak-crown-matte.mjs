@@ -24,7 +24,7 @@ try {
   const page=await browser.newPage({viewport:{width:320,height:180},deviceScaleFactor:1});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.location().url+' '+m.text());});
   const url=new URL(base);
   url.search=new URLSearchParams({quality:'high',weather:'noon',preset:'V2',transportFixture:'1',time:'42',freeze:'1',hideUI:'1'});
   await page.exposeFunction('saveMatte',async(mode,light,name,bytes)=>{

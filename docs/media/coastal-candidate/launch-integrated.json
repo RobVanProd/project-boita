@@ -1,0 +1,52 @@
+{
+  "crop": [
+    815,
+    495,
+    1325,
+    815
+  ],
+  "captures": {
+    "Reported wake view": {
+      "png": "617e0a5beb6d04326610d6b8dca0768d4876d27981235a80c9b84eef03943c5b",
+      "bundle": "abc139b7e4b92ea2d1f3ef13a540836863104af91edf02db53a97af5023deaa3",
+      "recipe": "2413ccf78694bad752c331e2b6d97a4fca94dcd8dd89ba07811b5842b15fcc5f",
+      "commit": "976ff3a278389dee73d107ac4d49edd2d7caa7a1",
+      "sourceDirty": true,
+      "quality": "high",
+      "weather": "noon",
+      "time": 42,
+      "backend": "webgpu",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "outputResolution": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "Current production build": {
+      "png": "87cde47729098b31aee53725b4bb5fcb9e55ee4a7d7697bffc5d39bb077b3a04",
+      "bundle": "b29fc1172e22d360d88d560af2d47480f8971dc25b7948888b4ffc5764644830",
+      "recipe": "2413ccf78694bad752c331e2b6d97a4fca94dcd8dd89ba07811b5842b15fcc5f",
+      "commit": "87ac80dbdf24be9530df0e5c3051c3611eaef36a",
+      "sourceDirty": false,
+      "quality": "high",
+      "weather": "noon",
+      "time": 42,
+      "backend": "webgpu",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "outputResolution": {
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  }
+}
