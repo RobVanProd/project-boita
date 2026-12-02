@@ -36,6 +36,21 @@ Two fresh foreground Chrome launches opened the same wide V1 view on the RX 7800
 
 The explicit preparation block took 5.485 seconds. It builds immutable triangle indices for all production vehicle variants, including close panels, and submits both reflection passes before readiness. Proxy culling settings are restored and the user camera keeps its pose. The remainder of first-draw preparation differed between launches. Navigation start to completion of the reported initial visible-path draw was 29.92 s with demand creation and 33.02 s with preparation, a +3.10 s difference for this one local pair. The prepared table used 82.0 MB of geometry records in a 128 MiB allocation on CPU and GPU when the pane first entered view. Spatial bins retain instance indices and reconstruct only nearby transforms. [Native first frames, loading measurements and bundle](media/windshield-rays/startup-pair.json)
 
+## Working memory and per-frame submission
+
+A clean checkout of 840110b selected curved rays at 1080p on ordinary high-profile navigation. That version retained its loading-time instance table, so each approximately 10 KiB instance update uploaded a 2 MiB backing texture. The production revision now releases that temporary table before readiness, initializes a 64 KiB instance texture for driving, and caches conservative bounds for nearby immutable scenery. Every frame still checks current donor transforms, visibility and individual geometry bounds. Reserving large geometry textures in smaller increments and uploading the populated fleet and scenery together reduces spare backing storage.
+
+| Same registered close view | 840110b | Compact storage |
+| --- | ---: | ---: |
+| Used geometry records | 82,003,360 bytes | 82,003,360 bytes |
+| Allocated geometry table, per CPU/GPU copy | 128 MiB | 95.44 MiB |
+| Per-frame backing texture in this view | 2 MiB | 64 KiB |
+| First complete frame, through queue drain | 44.7 ms | 42.8 ms |
+| Median reflection submission, next seven frames | 3.8 ms | 1.5 ms |
+| Measured preparation | 5.503 s | 5.512 s |
+
+The compact build reproduced all 13,417 registered coordinates, individual hit decisions, bounding boxes and centroids. Its separate 32-frame near-view sample measured 1.20 ms median CPU and 4.85 ms of active GPU passes. These are single paired local sessions. A four-thread CPU reference job was suspended during the compact readiness run, so the table is strongest evidence for the exact memory reduction and geometric equivalence. [Clean-revision metadata, compact measurements and raw timing samples](media/windshield-rays/compact-residency.json)
+
 ## Reproduce
 
 Build the local inspection fixture, serve its output on loopback and run the registered capture on a native WebGPU adapter. The SHA-256 of the served bundle, resolution and adapter are recorded. The first two experiments used working-tree builds on base revision 8456c33. The final registration and readiness pair used base 39fbd9a with the same candidate bundle 03a5f578. Each receipt records the complete hash. A 32-frame close-view timing sample isolates the reflection passes and CPU submission. The first exact implementation measured 1.60 ms median CPU and 4.46 ms active GPU time. [First implementation raw timing and rig counts](media/windshield-rays/first-traversal-implementation.json) Reordering traversal to return on donor misses measured 1.80 and 4.78 ms in the second session. The final prepared build measured 3.90 ms CPU and 4.85 ms GPU at the same close pose. These measurements isolate the reflection work. [Second implementation raw timing and rig counts](media/windshield-rays/donor-first-traversal.json) The ordinary camera-distance limit is 18 m and fades across the last 2 m.

@@ -60,10 +60,20 @@ class FloatTable {
   reserve(texels: number) {
     if (texels * 4 <= this.data.length) return;
     let size = this.data.length;
-    while (size < texels * 4) size *= 2;
+    const elementsPerRow = WIDTH * 4;
+    while (size < texels * 4) {
+      size = size < 4 * 1024 * 1024 ? size * 2 : Math.ceil((size * 1.25) / elementsPerRow) * elementsPerRow;
+    }
     const fresh = new Float32Array(size);
     fresh.set(this.data);
     this.data = fresh;
+  }
+  resetRows(rows: number) {
+    // The all-donors preparation draw has a much larger instance table than a driving frame.
+    this.length = 0;
+    this.data = new Float32Array(rows * WIDTH * 4);
+    this.uploaded = -1;
+    this.upload(true);
   }
   put(a: number, b: number, c: number, d: number) {
     const at = this.length++;
@@ -364,6 +374,19 @@ export class WindshieldRayScene {
   readonly direct = uniform(new Vector3(1, 1, 1));
   readonly sky = uniform(new Vector3(1, 1, 1));
   private statics = new Map<RayPart, Placement[]>();
+  private neighborhood = new Box3();
+  private localScenery: Placement[] = [];
+  finishPreparation() {
+    this.clearNeighborhood();
+    this.count.value = 0;
+    this.frames.resetRows(2);
+    this.renderer?.initTexture(this.frames.node.value);
+    this.stats.reservedFrameBytes = this.frames.data.byteLength;
+  }
+  private clearNeighborhood() {
+    this.neighborhood.makeEmpty();
+    this.localScenery = [];
+  }
   private cells = new WeakMap<InstancedMesh, { bins: Map<string, number[]>; radius: number }>();
   private largeBounds = new WeakMap<Mesh, Box3>();
   readonly stats = {
@@ -371,6 +394,7 @@ export class WindshieldRayScene {
     geometryBytes: 0,
     frameBytes: 0,
     reservedGeometryBytes: 0,
+    reservedFrameBytes: 0,
     pinnedGeometryBytes: 0,
   };
   async prime(parts: RayPart[], alternates: Iterable<BufferGeometry>) {
@@ -390,11 +414,15 @@ export class WindshieldRayScene {
       }
     }
     this.geometry.pin();
+    this.stats.pinnedGeometryBytes = this.geometry.pinnedLength * 16;
+  }
+  ensureUploaded() {
+    // The nearby scenery arrives in the same first capture as the fleet. Upload
+    // the assembled tables once, including when the warm view contains no donors.
     this.geometry.upload(false, this.renderer);
     this.tiles.upload();
     this.renderer?.initTexture(this.geometry.node.value);
     this.renderer?.initTexture(this.tiles.node.value);
-    this.stats.pinnedGeometryBytes = this.geometry.pinnedLength * 16;
   }
   sample(origin: Node, direction: Node) {
     return trace(
@@ -411,18 +439,19 @@ export class WindshieldRayScene {
     );
   }
   add(parts: RayPart[]) {
+    this.clearNeighborhood();
     for (const part of parts) this.statics.set(part, []);
   }
   remove(parts: RayPart[]) {
+    this.clearNeighborhood();
     for (const part of parts) this.statics.delete(part);
   }
   private bounds(source: Mesh) {
     if (!source.geometry.boundingBox) source.geometry.computeBoundingBox();
     return source.geometry.boundingBox!;
   }
-  private collectStatic(region: Box3, out: Placement[]) {
+  private findScenery(region: Box3, out: Placement[]) {
     for (const [part, placements] of this.statics) {
-      if (!part.proxy.visible || part.ancestors?.some((p) => !p.visible)) continue;
       const source = part.source;
       if (source instanceof InstancedMesh) {
         let rootBounds = this.largeBounds.get(source);
@@ -482,6 +511,24 @@ export class WindshieldRayScene {
         });
       }
       for (const place of placements) if (place.bounds.intersectsBox(region)) out.push(place);
+    }
+  }
+  private collectStatic(region: Box3, out: Placement[]) {
+    if (!this.neighborhood.containsBox(region)) {
+      // Only immutable scenery goes in this conservative cache. Every frame
+      // tests its live visibility and precise bounds against the current ray region.
+      this.neighborhood.copy(region).expandByScalar(1);
+      this.localScenery = [];
+      this.findScenery(this.neighborhood, this.localScenery);
+    }
+    for (const p of this.localScenery) {
+      if (
+        p.bounds.intersectsBox(region) &&
+        p.part.proxy.visible &&
+        !p.part.ancestors?.some((o) => !o.visible)
+      ) {
+        out.push(p);
+      }
     }
   }
   update(pane: Mesh, parts: RayPart[]) {
@@ -560,12 +607,14 @@ export class WindshieldRayScene {
     this.stats.placements = chosen.length;
     this.stats.geometryBytes = this.geometry.length * 16;
     this.stats.frameBytes = frame.length * 16;
+    this.stats.reservedFrameBytes = frame.data.byteLength;
     this.stats.reservedGeometryBytes = this.geometry.data.byteLength;
   }
   dispose() {
     this.geometry.dispose();
     this.frames.dispose();
     this.tiles.dispose();
+    this.clearNeighborhood();
     this.statics.clear();
     this.cells = new WeakMap();
     this.largeBounds = new WeakMap();

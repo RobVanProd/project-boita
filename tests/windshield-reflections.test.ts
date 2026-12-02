@@ -62,7 +62,16 @@ test('curved-pane index selects nearby instances without changing source geometr
   assert.equal(system.stats.geometryBytes,bytes);
   assert.deepEqual(geometry.index!.array,indices);
   assert.equal(stand.visible,true);
+  parts[0].ancestors[0].visible=true;
+  donor.position.set(90,0,4);
+  pane.position.set(90,0,0);
+  donor.updateMatrixWorld();
+  pane.updateMatrixWorld();
+  system.update(pane,[{source:donor,proxy}]);
+  assert.equal(system.stats.placements,2);
   system.remove(parts);
+  system.update(pane,[{source:donor,proxy}]);
+  assert.equal(system.stats.placements,1);
   system.dispose();
 });
 
@@ -90,5 +99,6 @@ test('readiness submits both reflection passes, restores source culling and drai
   assert.equal(donor.frustumCulled,true);
   assert.deepEqual(eye.position,position);
   assert.ok(system.rays!.stats.pinnedGeometryBytes>0);
+  assert.equal(system.rays!.stats.reservedFrameBytes,65536);
   system.dispose();
 });

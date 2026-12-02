@@ -245,10 +245,12 @@ export class WindshieldReflections {
     try {
       for (const [proxy] of culling) proxy.frustumCulled = false;
       this.prepare(warm,true);
+      this.rays.ensureUploaded();
       await waitForSubmission();
     } finally {
       for (const [proxy,value] of culling) proxy.frustumCulled = value;
       this.active.value = 0;
+      this.rays.finishPreparation();
     }
     performance.measure('biota-windshield-preparation',{start, detail: {...this.rays.stats}});
   }
