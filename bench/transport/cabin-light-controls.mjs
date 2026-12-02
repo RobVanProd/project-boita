@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { build } from 'esbuild';
+import { traceCabinExterior } from './cabin-exterior-rays.mjs';
 import { installGPUTimestamps } from './world-timestamps.mjs';
 
 const [base, out, digest, study = 'components'] = process.argv.slice(2);
@@ -374,15 +375,16 @@ try {
           if (k % 3 && !rows[k].grid) continue;
           const row = rows[k],
             names = {};
-          let open = 0;
-          for (const direction of rays) {
+          let open = 0, mask = 0;
+          for (const [i,direction] of rays.entries()) {
             rc.ray.origin.fromArray(row.world).addScaledVector(direction, 0.0005);
             rc.ray.direction.copy(direction);
             const hit = rc.intersectObjects(obstacles, false)[0];
             if (hit) names[hit.object.name] = (names[hit.object.name] ?? 0) + 1;
-            else open++;
+            else {open++; mask |= 1 << i;}
           }
           row.cabinSunVisibility = open / rays.length;
+          row.cabinSunMask = mask;
           row.sunBlockers = names;
         }
       sunReference = {
@@ -654,7 +656,13 @@ try {
           if (near) {
             const controls = window.__cabinControls;
             const rows = controls.witness[preset].filter((w) => w.cabinSunVisibility !== undefined);
-            directSamples = rows.map(({ x, y }) => ({ x, y }));
+            const directAt = (field,x,y) => {
+              const i=4*(y*field.width+x),d=field.data;
+              return .2126*d[i]+.7152*d[i+1]+.0722*d[i+2];
+            };
+            directSamples = rows.map(({ x, y }) => ({
+              x, y, fullStreet: directAt(ordinary,x,y), fullClose: directAt(standard,x,y)
+            }));
             const measure = async (fieldName, view = 'direct') => {
               const field = await controls.read(view, preset + ' ' + fieldName);
               directSamples.forEach((sample, i) => {
@@ -730,7 +738,7 @@ try {
                 for (const [name, normal, depth] of offsets) {
                   shade.normalBias = normalBias * normal;
                   shade.bias = depthBias * depth;
-                  await controls.read('direct', preset + ' street ' + name);
+                  await measure(name+'Full');
                   biasImages[name] = await beauty();
                 }
               } finally {
@@ -767,6 +775,8 @@ try {
       }
     await writeFile(path.join(out, 'range.json'), JSON.stringify(range, null, 2));
   }
+  if (process.argv.includes('--exterior-rays'))
+    await writeFile(path.join(out,'exterior-rays.json'), JSON.stringify(await page.evaluate(traceCabinExterior)));
   if (process.argv.includes('--settled'))
     await writeFile(
       path.join(out, 'stability.json'),
