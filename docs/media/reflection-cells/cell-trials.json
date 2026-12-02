@@ -1,0 +1,214 @@
+{
+  "trials": {
+    "stable-256-b": {
+      "routes": [
+        {
+          "traversal": 0,
+          "fps": 27.56671608598965,
+          "p95Ms": 49.92000000000116,
+          "maxMs": 299.90000000000146,
+          "medianSubmitMs": 28.600000001490116
+        },
+        {
+          "traversal": 1,
+          "fps": 31.59180206010404,
+          "p95Ms": 33.5,
+          "maxMs": 50.10000000000582,
+          "medianSubmitMs": 29.0
+        },
+        {
+          "traversal": 2,
+          "fps": 33.207757778707965,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 33.5,
+          "medianSubmitMs": 27.80000000447035
+        },
+        {
+          "traversal": 3,
+          "fps": 33.05463737118415,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 50.10000000000582,
+          "medianSubmitMs": 27.850000001490116
+        }
+      ],
+      "bundle": "d263a825215f4204eef69a40cbb0045e812662bd8eb76917cb0a0fdf37fc7873",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "viewport": [
+        1920,
+        1080
+      ],
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "emptyPageMedianIntervalMs": 16.69999999999999
+    },
+    "stable-128-b": {
+      "routes": [
+        {
+          "traversal": 0,
+          "fps": 27.35569297257531,
+          "p95Ms": 33.5,
+          "maxMs": 283.1999999999971,
+          "medianSubmitMs": 29.200000002980232
+        },
+        {
+          "traversal": 1,
+          "fps": 31.874430813735454,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 33.5,
+          "medianSubmitMs": 29.600000001490116
+        },
+        {
+          "traversal": 2,
+          "fps": 31.453190252154137,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 50,
+          "medianSubmitMs": 29.599999997764826
+        },
+        {
+          "traversal": 3,
+          "fps": 31.59180206010404,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 50.099999999998545,
+          "medianSubmitMs": 29.399999998509884
+        }
+      ],
+      "bundle": "7cc6eb60109cc4ba3059ecb77ee616df8eb4ca4aaf2c44f9dcc34ad7162835bc",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "viewport": [
+        1920,
+        1080
+      ],
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "emptyPageMedianIntervalMs": 16.699999999999932
+    },
+    "stable-128-c": {
+      "routes": [
+        {
+          "traversal": 0,
+          "fps": 26.249034961949928,
+          "p95Ms": 50.0,
+          "maxMs": 283.3000000000029,
+          "medianSubmitMs": 30.599999994039536
+        },
+        {
+          "traversal": 1,
+          "fps": 30.7755967620969,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 50.099999999998545,
+          "medianSubmitMs": 30.5
+        },
+        {
+          "traversal": 2,
+          "fps": 30.382720147062546,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 50.19999999999709,
+          "medianSubmitMs": 30.69999999552965
+        },
+        {
+          "traversal": 3,
+          "fps": 31.453190252154137,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 33.700000000004366,
+          "medianSubmitMs": 29.599999997764826
+        }
+      ],
+      "bundle": "7cc6eb60109cc4ba3059ecb77ee616df8eb4ca4aaf2c44f9dcc34ad7162835bc",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "viewport": [
+        1920,
+        1080
+      ],
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "emptyPageMedianIntervalMs": 16.699999999999932
+    },
+    "stable-256-c": {
+      "routes": [
+        {
+          "traversal": 0,
+          "fps": 27.88975344520482,
+          "p95Ms": 35.149999999999906,
+          "maxMs": 316.5,
+          "medianSubmitMs": 28.299999997019768
+        },
+        {
+          "traversal": 1,
+          "fps": 33.51923835276882,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 33.5,
+          "medianSubmitMs": 27.700000002980232
+        },
+        {
+          "traversal": 2,
+          "fps": 32.75169262949302,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 33.400000000001455,
+          "medianSubmitMs": 28.399999998509884
+        },
+        {
+          "traversal": 3,
+          "fps": 33.52018253006959,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 33.5,
+          "medianSubmitMs": 27.649999998509884
+        }
+      ],
+      "bundle": "d263a825215f4204eef69a40cbb0045e812662bd8eb76917cb0a0fdf37fc7873",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "viewport": [
+        1920,
+        1080
+      ],
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "emptyPageMedianIntervalMs": 16.699999999999875
+    }
+  },
+  "convergedImages": [
+    {
+      "frame": 0,
+      "meanAbsoluteChannelOn255": 4.018775720164609e-06,
+      "pixelsOver2": 2,
+      "pixelsOver8": 0,
+      "maximum": 5
+    },
+    {
+      "frame": 44,
+      "meanAbsoluteChannelOn255": 3.858024691358025e-06,
+      "pixelsOver2": 0,
+      "pixelsOver8": 0,
+      "maximum": 2
+    },
+    {
+      "frame": 83,
+      "meanAbsoluteChannelOn255": 1.0770318930041153e-05,
+      "pixelsOver2": 3,
+      "pixelsOver8": 1,
+      "maximum": 14
+    },
+    {
+      "frame": 119,
+      "meanAbsoluteChannelOn255": 5.1440329218107e-06,
+      "pixelsOver2": 1,
+      "pixelsOver8": 0,
+      "maximum": 4
+    }
+  ]
+}

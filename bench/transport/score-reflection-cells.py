@@ -56,7 +56,9 @@ for row,kind in enumerate(('old','stable')):
 canvas.save(args.out/'reflection-probes.jpg',quality=93)
 
 # Paired camera, vehicle detail, wind and simulation witnesses run independently of PMREM readback.
-runs = ['stable-128-a','stable-256-a','stable-256-b','stable-128-b']
+image_runs = ['stable-128-a','stable-256-a']
+# Two reverse-order pairs from clean runs. The earlier pair supplies converged images only.
+runs = ['stable-256-b','stable-128-b','stable-128-c','stable-256-c']
 if all((args.root/run/'pace-headless.json').is_file() for run in runs):
     timings, rows, baseline = {}, [], None
     for run in runs:
@@ -78,7 +80,7 @@ if all((args.root/run/'pace-headless.json').is_file() for run in runs):
         w=csv.writer(output);w.writerow(['trial','traversal','frame','intervalMs','cpuUpdateMs','cpuSubmitMs']);w.writerows(rows)
     deltas = []
     for frame in (0,44,83,119):
-        a,b=[np.array(Image.open(args.root/run/f'frame-{frame}.png').convert('RGB'),dtype=np.int16) for run in runs[:2]]
+        a,b=[np.array(Image.open(args.root/run/f'frame-{frame}.png').convert('RGB'),dtype=np.int16) for run in image_runs]
         assert a.shape == b.shape == (1080,1920,3)
         delta = np.abs(a-b)
         deltas.append({'frame':frame,'meanAbsoluteChannelOn255':float(delta.mean()),'pixelsOver2':int((delta.max(axis=2)>2).sum()),
@@ -87,7 +89,7 @@ if all((args.root/run/'pace-headless.json').is_file() for run in runs):
     frame = 83
     pair = Image.new('RGB',(1440,444),(23,28,30))
     pen=ImageDraw.Draw(pair)
-    for i,run in enumerate(runs[:2]):
+    for i,run in enumerate(image_runs):
         tile=Image.open(args.root/run/f'frame-{frame}.png').convert('RGB').resize((720,405),Image.Resampling.LANCZOS)
         pair.paste(tile,(720*i,39))
         pen.text((720*i+12,9),f'{run.split("-")[1]} m tree cells | identical camera and traffic',font=font(18),fill='white')

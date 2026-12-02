@@ -121,7 +121,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
     // the original mesh and material; their bounds contain only this stand.
     const strips = new Map<number, Placement[]>();
     for (const p of placements) {
-      const key = Math.floor((p.z + 64) / 128);
+      const key = Math.floor((p.z + 128) / 256);
       if (!strips.has(key)) strips.set(key, []);
       strips.get(key)!.push(p);
     }

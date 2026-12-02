@@ -3,6 +3,7 @@ import {build, preview} from 'vite';
 import {existsSync} from 'node:fs';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
+import {treeCellWidth} from './tree-partition.mjs';
 
 const variants=['control','shared-wind','wide-cells'];
 const variant=process.argv[2];
@@ -23,12 +24,7 @@ const plugin={
       const scope=variant==='shared-wind'?'.setGroup(renderGroup)':'';
       source=source.replace(pattern,name+' = uniform('+initial+')'+scope);
     }
-    if (variant==='wide-cells') {
-      const original='Math.floor((p.z + 64) / 128)';
-      if (!source.includes(original)) throw Error('Vegetation partition changed.');
-      source=source.replace(original,'Math.floor((p.z + 128) / 256)');
-    }
-    return source;
+    return treeCellWidth(source, variant === 'wide-cells' ? 256 : 128);
   },
 };
 await build({plugins:[plugin],build:{outDir}});

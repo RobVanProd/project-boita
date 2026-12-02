@@ -1,6 +1,7 @@
 import { build } from 'vite';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import {treeCellWidth} from './tree-partition.mjs';
 
 const width = Number(process.argv[2]);
 const outDir = process.argv[3];
@@ -11,9 +12,7 @@ const changeCells = {
   async load(id) {
     if (!id.endsWith('/vegetation/index.ts')) return;
     const source = await readFile(id, 'utf8');
-    const anchor = 'const key = Math.floor((p.z + 64) / 128);';
-    if (!source.includes(anchor)) throw Error('Tree partition control has changed');
-    return source.replace(anchor, 'const key = Math.floor((p.z + ' + width / 2 + ') / ' + width + ');');
+    return treeCellWidth(source,width);
   },
 };
 await build({ plugins: [changeCells], build: { outDir: path.resolve(outDir) } });

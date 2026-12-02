@@ -34,8 +34,8 @@
     ]
   },
   "inputs": {
-    "geometrySha256": "e2d0bdc37cabb78effabdc4a031b9c6435c1253ebf402317f22652c6de99bf51",
-    "materialSha256": "0f545d6dc37caa720912c69a8aaa253f221a5a68541bacf28a800f1379c62694",
+    "geometrySha256": "75392b28884448cdb2a43ba853f34a698045f3d7dc36b50a3700d6c57ea0dfba",
+    "materialSha256": "f174afd292c6121a7f17b87f240b630fd95cd92e05b94d5a9cd1efe032887d3e",
     "fileSha256": {
       "public/assets/pbr/asphalt_02_diff_1k.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
       "public/assets/pbr/brushed_concrete_diff_1k.jpg": "4054ed6eb65cd063356ffb4a88706b7d7b78c5435051c48bf0ee64290f04bc8c",

@@ -2,6 +2,8 @@
 
 An original, interactive coastal rendering study in TypeScript, Three.js and WebGPU. Explore a **330 m coastal road**, a weathered service yard, a small working marina, coastal vegetation and shallow water, with a detailed licensed hero coupe. The owner's local build uses Epic's City Sample Vehicles for moving and parked traffic. Reproduction details are in [asset licenses](docs/ASSET_LICENSES.md).
 
+The [station lighting and reflection comparisons](docs/STATION_LIGHTING.md) cover the production foliage bake, nearby vehicle reflections and startup hitch.
+
 The [station oak and production replay](docs/STATION_OAK.md) covers the current tree, surrounding verge, glass controls and frame timing.
 
 The [ten-metre street comparisons](docs/STATION_ACCEPTANCE.md) show the new rooted verge, wet-ground diagnostics, three-angle windshield test, and a matched oak study in Blender Cycles.
