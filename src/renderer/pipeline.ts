@@ -2,7 +2,7 @@ import type { WindshieldReflections } from '../atmosphere/windshield-reflections
 import { validateTemporalVisibility } from './temporal-visibility';
 import type { TrafficReflections } from '../atmosphere/traffic-reflections';
 import { Mesh, type Object3D, type RenderTarget, Vector2, Matrix4, type PerspectiveCamera, type Scene } from 'three';
-import { PostProcessing, type WebGPURenderer } from 'three/webgpu';
+import { PostProcessing, type TextureNode, type WebGPURenderer } from 'three/webgpu';
 import { diffuseResponse, transportAttachment, installTransportChannels } from './transport-channels';
 import { TransportInspection, readLinearTarget, type TransportView } from './transport-inspection';
 import type { CoastalIrradiance } from '../atmosphere/irradiance';
@@ -121,7 +121,11 @@ export class ImagePipeline {
       this.renderer.getDrawingBufferSize(this.targetSize);
       this.litTarget=rtt(light,this.targetSize.x,this.targetSize.y);
       const temporal=traa(this.litTarget,sceneDepth,motion,this.camera);
-      validateTemporalVisibility(temporal,this.camera);
+      const priorMotion = scenePass.getPreviousTextureNode('velocity') as TextureNode;
+      validateTemporalVisibility(temporal,this.camera,priorMotion);
+      // PassNode disposes its attached targets; release the other ping-pong
+      // texture as well when the quality profile or the whole renderer changes.
+      this.disposables.push({dispose:()=>scenePass.getPreviousTexture('velocity').dispose()});
       this.temporal=temporal as TemporalResolve;
       // Materials can survive a quality switch. Keep their lens uniform valid
       // when a new temporal resolve takes ownership of jitter.
