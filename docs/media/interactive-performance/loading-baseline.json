@@ -1,0 +1,707 @@
+{
+  "bundle": "9fe24f126961805219da951809db719dd4bf96f03341ea28af104e58f1e7a8e9",
+  "cache": "Separate browser process per launch. Fresh profile in each cold run, same profile persisted for paired warm run. OS file and system driver caches retained.",
+  "systemVideoDrivers": {
+    "Name": "AMD Radeon RX 7800 XT",
+    "DriverVersion": "32.0.32029.2010",
+    "DriverDate": "/Date(1794960000000)/"
+  },
+  "trials": [
+    {
+      "pair": 1,
+      "cache": "cold",
+      "sourceFileSha256": "01ad14ddb859db8c0fe8fddf023bea1e866d2b08eaae3d8648610f57d1f220e6",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "navigationMs": [
+        {
+          "responseStart": 2313.6999999955297,
+          "responseEnd": 2314.0999999940395,
+          "domContentLoaded": 2752.5
+        }
+      ],
+      "stagesMs": [
+        [
+          2320.2999999970198,
+          "Preparing the coast\u2026"
+        ],
+        [
+          2752.39999999851,
+          "Connecting to the graphics adapter\u2026"
+        ],
+        [
+          3157.5,
+          "Shaping the terrain and coastline\u2026"
+        ],
+        [
+          3483.1999999955297,
+          "Building the marina and coastal road\u2026"
+        ],
+        [
+          5663.89999999851,
+          "Growing the coastal canopy\u2026"
+        ],
+        [
+          8019.19999999553,
+          "Setting the sea in motion\u2026"
+        ],
+        [
+          8136.69999999553,
+          "Loading surface detail and skylight\u2026"
+        ],
+        [
+          8819.29999999702,
+          "Compiling light, shadows and water\u2026"
+        ],
+        [
+          37136.29999999702,
+          "Welcome to Tidewater Reach."
+        ]
+      ],
+      "preparationMs": [],
+      "firstDrawStartMs": 8826.5,
+      "firstDrawValidatedMs": 28309.5,
+      "interactiveMs": 37143.79999999702,
+      "encodedHttpBytes": 115793677,
+      "resources": {
+        "document": {
+          "resources": 2,
+          "encodedBytes": 3785,
+          "cached": 0
+        },
+        "bundle": {
+          "resources": 2,
+          "encodedBytes": 419230,
+          "cached": 0
+        },
+        "pbr": {
+          "resources": 16,
+          "encodedBytes": 14546061,
+          "cached": 0
+        },
+        "surface-response": {
+          "resources": 6,
+          "encodedBytes": 14063670,
+          "cached": 0
+        },
+        "vehicles": {
+          "resources": 19,
+          "encodedBytes": 64342929,
+          "cached": 0
+        },
+        "driver": {
+          "resources": 4,
+          "encodedBytes": 1383287,
+          "cached": 0
+        },
+        "site-surfaces": {
+          "resources": 5,
+          "encodedBytes": 2914756,
+          "cached": 0
+        },
+        "vegetation": {
+          "resources": 17,
+          "encodedBytes": 13454151,
+          "cached": 0
+        },
+        "lighting": {
+          "resources": 1,
+          "encodedBytes": 3850315,
+          "cached": 0
+        },
+        "sky": {
+          "resources": 1,
+          "encodedBytes": 815493,
+          "cached": 0
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "cache": "cold",
+      "sourceFileSha256": "f6f3299600493002304065f514c7c7c86ebef0604713212e4180eaf76d889be5",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "navigationMs": [
+        {
+          "responseStart": 2328.39999999851,
+          "responseEnd": 2328.89999999851,
+          "domContentLoaded": 2691.3000000044703
+        }
+      ],
+      "stagesMs": [
+        [
+          2336.3000000044703,
+          "Preparing the coast\u2026"
+        ],
+        [
+          2691.2000000029802,
+          "Connecting to the graphics adapter\u2026"
+        ],
+        [
+          3099,
+          "Shaping the terrain and coastline\u2026"
+        ],
+        [
+          3435.3000000044703,
+          "Building the marina and coastal road\u2026"
+        ],
+        [
+          4717.20000000298,
+          "Growing the coastal canopy\u2026"
+        ],
+        [
+          6812.60000000149,
+          "Setting the sea in motion\u2026"
+        ],
+        [
+          6927.20000000298,
+          "Loading surface detail and skylight\u2026"
+        ],
+        [
+          7660.5,
+          "Compiling light, shadows and water\u2026"
+        ],
+        [
+          35221.20000000298,
+          "Welcome to Tidewater Reach."
+        ]
+      ],
+      "preparationMs": [],
+      "firstDrawStartMs": 7667.80000000447,
+      "firstDrawValidatedMs": 27553.09999999404,
+      "interactiveMs": 35225,
+      "encodedHttpBytes": 115793677,
+      "resources": {
+        "document": {
+          "resources": 2,
+          "encodedBytes": 3785,
+          "cached": 0
+        },
+        "bundle": {
+          "resources": 2,
+          "encodedBytes": 419230,
+          "cached": 0
+        },
+        "pbr": {
+          "resources": 16,
+          "encodedBytes": 14546061,
+          "cached": 0
+        },
+        "surface-response": {
+          "resources": 6,
+          "encodedBytes": 14063670,
+          "cached": 0
+        },
+        "vehicles": {
+          "resources": 19,
+          "encodedBytes": 64342929,
+          "cached": 0
+        },
+        "driver": {
+          "resources": 4,
+          "encodedBytes": 1383287,
+          "cached": 0
+        },
+        "site-surfaces": {
+          "resources": 5,
+          "encodedBytes": 2914756,
+          "cached": 0
+        },
+        "vegetation": {
+          "resources": 17,
+          "encodedBytes": 13454151,
+          "cached": 0
+        },
+        "lighting": {
+          "resources": 1,
+          "encodedBytes": 3850315,
+          "cached": 0
+        },
+        "sky": {
+          "resources": 1,
+          "encodedBytes": 815493,
+          "cached": 0
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "cache": "cold",
+      "sourceFileSha256": "de71670f841ed0a097d34350645abf3b8a990c911d0c8be073fc9048a7094e06",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "navigationMs": [
+        {
+          "responseStart": 2382,
+          "responseEnd": 2382.60000000149,
+          "domContentLoaded": 2781.60000000149
+        }
+      ],
+      "stagesMs": [
+        [
+          2390.2000000029802,
+          "Preparing the coast\u2026"
+        ],
+        [
+          2781.5,
+          "Connecting to the graphics adapter\u2026"
+        ],
+        [
+          3187.2000000029802,
+          "Shaping the terrain and coastline\u2026"
+        ],
+        [
+          3502.5,
+          "Building the marina and coastal road\u2026"
+        ],
+        [
+          4865.20000000298,
+          "Growing the coastal canopy\u2026"
+        ],
+        [
+          7120.60000000149,
+          "Setting the sea in motion\u2026"
+        ],
+        [
+          7255.39999999851,
+          "Loading surface detail and skylight\u2026"
+        ],
+        [
+          7995.89999999851,
+          "Compiling light, shadows and water\u2026"
+        ],
+        [
+          37433,
+          "Welcome to Tidewater Reach."
+        ]
+      ],
+      "preparationMs": [],
+      "firstDrawStartMs": 8003.60000000149,
+      "firstDrawValidatedMs": 29429.19999999553,
+      "interactiveMs": 37438.79999999702,
+      "encodedHttpBytes": 115793677,
+      "resources": {
+        "document": {
+          "resources": 2,
+          "encodedBytes": 3785,
+          "cached": 0
+        },
+        "bundle": {
+          "resources": 2,
+          "encodedBytes": 419230,
+          "cached": 0
+        },
+        "pbr": {
+          "resources": 16,
+          "encodedBytes": 14546061,
+          "cached": 0
+        },
+        "surface-response": {
+          "resources": 6,
+          "encodedBytes": 14063670,
+          "cached": 0
+        },
+        "vehicles": {
+          "resources": 19,
+          "encodedBytes": 64342929,
+          "cached": 0
+        },
+        "driver": {
+          "resources": 4,
+          "encodedBytes": 1383287,
+          "cached": 0
+        },
+        "site-surfaces": {
+          "resources": 5,
+          "encodedBytes": 2914756,
+          "cached": 0
+        },
+        "vegetation": {
+          "resources": 17,
+          "encodedBytes": 13454151,
+          "cached": 0
+        },
+        "lighting": {
+          "resources": 1,
+          "encodedBytes": 3850315,
+          "cached": 0
+        },
+        "sky": {
+          "resources": 1,
+          "encodedBytes": 815493,
+          "cached": 0
+        }
+      }
+    },
+    {
+      "pair": 1,
+      "cache": "warm",
+      "sourceFileSha256": "df2c398a3438e0c952af3dfa139c278e568471d068853d14b38f7248bda2eeb0",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "navigationMs": [
+        {
+          "responseStart": 7.5,
+          "responseEnd": 8.5,
+          "domContentLoaded": 170.60000000149012
+        }
+      ],
+      "stagesMs": [
+        [
+          20.900000005960464,
+          "Preparing the coast\u2026"
+        ],
+        [
+          170.40000000596046,
+          "Connecting to the graphics adapter\u2026"
+        ],
+        [
+          352.80000000447035,
+          "Shaping the terrain and coastline\u2026"
+        ],
+        [
+          698.3000000044703,
+          "Building the marina and coastal road\u2026"
+        ],
+        [
+          2088.10000000149,
+          "Growing the coastal canopy\u2026"
+        ],
+        [
+          4152.80000000447,
+          "Setting the sea in motion\u2026"
+        ],
+        [
+          4276.5,
+          "Loading surface detail and skylight\u2026"
+        ],
+        [
+          4973.10000000149,
+          "Compiling light, shadows and water\u2026"
+        ],
+        [
+          26183.80000000447,
+          "Welcome to Tidewater Reach."
+        ]
+      ],
+      "preparationMs": [],
+      "firstDrawStartMs": 4980.30000000447,
+      "firstDrawValidatedMs": 21203.10000000149,
+      "interactiveMs": 26184.10000000149,
+      "encodedHttpBytes": 10912,
+      "resources": {
+        "document": {
+          "resources": 1,
+          "encodedBytes": 127,
+          "cached": 0
+        },
+        "bundle": {
+          "resources": 2,
+          "encodedBytes": 358,
+          "cached": 0
+        },
+        "pbr": {
+          "resources": 16,
+          "encodedBytes": 2864,
+          "cached": 0
+        },
+        "surface-response": {
+          "resources": 6,
+          "encodedBytes": 1074,
+          "cached": 0
+        },
+        "vehicles": {
+          "resources": 19,
+          "encodedBytes": 2413,
+          "cached": 0
+        },
+        "driver": {
+          "resources": 4,
+          "encodedBytes": 664,
+          "cached": 0
+        },
+        "site-surfaces": {
+          "resources": 5,
+          "encodedBytes": 895,
+          "cached": 0
+        },
+        "vegetation": {
+          "resources": 17,
+          "encodedBytes": 2211,
+          "cached": 0
+        },
+        "lighting": {
+          "resources": 1,
+          "encodedBytes": 127,
+          "cached": 0
+        },
+        "sky": {
+          "resources": 1,
+          "encodedBytes": 179,
+          "cached": 0
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "cache": "warm",
+      "sourceFileSha256": "f67c4f157b2b1f80b0e22ab911796f770153d18cf11da4f81f090f4414f078dd",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "navigationMs": [
+        {
+          "responseStart": 4.300000004470348,
+          "responseEnd": 5.300000004470348,
+          "domContentLoaded": 121.10000000149012
+        }
+      ],
+      "stagesMs": [
+        [
+          16.30000000447035,
+          "Preparing the coast\u2026"
+        ],
+        [
+          120.90000000596046,
+          "Connecting to the graphics adapter\u2026"
+        ],
+        [
+          241.40000000596046,
+          "Shaping the terrain and coastline\u2026"
+        ],
+        [
+          560.1000000014901,
+          "Building the marina and coastal road\u2026"
+        ],
+        [
+          1980.9000000059605,
+          "Growing the coastal canopy\u2026"
+        ],
+        [
+          4112.10000000149,
+          "Setting the sea in motion\u2026"
+        ],
+        [
+          4220.60000000149,
+          "Loading surface detail and skylight\u2026"
+        ],
+        [
+          4868.60000000149,
+          "Compiling light, shadows and water\u2026"
+        ],
+        [
+          32070.10000000149,
+          "Welcome to Tidewater Reach."
+        ]
+      ],
+      "preparationMs": [],
+      "firstDrawStartMs": 4876.30000000447,
+      "firstDrawValidatedMs": 27193.60000000149,
+      "interactiveMs": 32075.80000000447,
+      "encodedHttpBytes": 10912,
+      "resources": {
+        "document": {
+          "resources": 1,
+          "encodedBytes": 127,
+          "cached": 0
+        },
+        "bundle": {
+          "resources": 2,
+          "encodedBytes": 358,
+          "cached": 0
+        },
+        "pbr": {
+          "resources": 16,
+          "encodedBytes": 2864,
+          "cached": 0
+        },
+        "surface-response": {
+          "resources": 6,
+          "encodedBytes": 1074,
+          "cached": 0
+        },
+        "vehicles": {
+          "resources": 19,
+          "encodedBytes": 2413,
+          "cached": 0
+        },
+        "driver": {
+          "resources": 4,
+          "encodedBytes": 664,
+          "cached": 0
+        },
+        "site-surfaces": {
+          "resources": 5,
+          "encodedBytes": 895,
+          "cached": 0
+        },
+        "vegetation": {
+          "resources": 17,
+          "encodedBytes": 2211,
+          "cached": 0
+        },
+        "lighting": {
+          "resources": 1,
+          "encodedBytes": 127,
+          "cached": 0
+        },
+        "sky": {
+          "resources": 1,
+          "encodedBytes": 179,
+          "cached": 0
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "cache": "warm",
+      "sourceFileSha256": "4413d50833f15afef3b5df50754332dba1c29b4bd39c71bb495039b1d78df480",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "navigationMs": [
+        {
+          "responseStart": 4.399999998509884,
+          "responseEnd": 5,
+          "domContentLoaded": 117.19999999552965
+        }
+      ],
+      "stagesMs": [
+        [
+          14.100000001490116,
+          "Preparing the coast\u2026"
+        ],
+        [
+          117.10000000149012,
+          "Connecting to the graphics adapter\u2026"
+        ],
+        [
+          251.39999999850988,
+          "Shaping the terrain and coastline\u2026"
+        ],
+        [
+          582.2999999970198,
+          "Building the marina and coastal road\u2026"
+        ],
+        [
+          1875.1000000014901,
+          "Growing the coastal canopy\u2026"
+        ],
+        [
+          3936.89999999851,
+          "Setting the sea in motion\u2026"
+        ],
+        [
+          4063.89999999851,
+          "Loading surface detail and skylight\u2026"
+        ],
+        [
+          4726.60000000149,
+          "Compiling light, shadows and water\u2026"
+        ],
+        [
+          26027.5,
+          "Welcome to Tidewater Reach."
+        ]
+      ],
+      "preparationMs": [],
+      "firstDrawStartMs": 4733.79999999702,
+      "firstDrawValidatedMs": 21293.39999999851,
+      "interactiveMs": 26042,
+      "encodedHttpBytes": 10912,
+      "resources": {
+        "document": {
+          "resources": 1,
+          "encodedBytes": 127,
+          "cached": 0
+        },
+        "bundle": {
+          "resources": 2,
+          "encodedBytes": 358,
+          "cached": 0
+        },
+        "pbr": {
+          "resources": 16,
+          "encodedBytes": 2864,
+          "cached": 0
+        },
+        "surface-response": {
+          "resources": 6,
+          "encodedBytes": 1074,
+          "cached": 0
+        },
+        "vehicles": {
+          "resources": 19,
+          "encodedBytes": 2413,
+          "cached": 0
+        },
+        "driver": {
+          "resources": 4,
+          "encodedBytes": 664,
+          "cached": 0
+        },
+        "site-surfaces": {
+          "resources": 5,
+          "encodedBytes": 895,
+          "cached": 0
+        },
+        "vegetation": {
+          "resources": 17,
+          "encodedBytes": 2211,
+          "cached": 0
+        },
+        "lighting": {
+          "resources": 1,
+          "encodedBytes": 127,
+          "cached": 0
+        },
+        "sky": {
+          "resources": 1,
+          "encodedBytes": 179,
+          "cached": 0
+        }
+      }
+    }
+  ],
+  "cold": {
+    "budgetMs": 45000,
+    "medianInteractiveMs": 37143.79999999702,
+    "medianFirstDrawValidatedMs": 28309.5,
+    "pass": true
+  },
+  "warm": {
+    "budgetMs": 30000,
+    "medianInteractiveMs": 26184.10000000149,
+    "medianFirstDrawValidatedMs": 21293.39999999851,
+    "pass": true
+  }
+}
