@@ -1,6 +1,8 @@
 import { RIGID_SHADOW_LAYER } from './vehicle-shadows';
 import { Matrix4, PerspectiveCamera, type Camera, type CoordinateSystem, type DirectionalLight } from 'three';
-import type { NodeBuilder, NodeFrame, WebGPURenderer } from 'three/webgpu';
+import type { CabinSunVisibility, ComparisonInputs } from './cabin-sun';
+import { mix, vec4 } from 'three/tsl';
+import type { Node, NodeBuilder, NodeFrame, WebGPURenderer } from 'three/webgpu';
 import { CSMShadowNode, type CSMShadowNodeData } from 'three/addons/csm/CSMShadowNode.js';
 
 type CSMInitContext = { camera: Camera; renderer: Pick<WebGPURenderer, 'coordinateSystem'> };
@@ -16,15 +18,32 @@ const initializeCSM = (CSMShadowNode.prototype as CSMShadowNode & {
 /** Cascades follow the scene camera without changing the temporal-AA camera. */
 export class CameraBoundCSMShadowNode extends CSMShadowNode {
   readonly sceneCamera: PerspectiveCamera;
+  cabinSun?: CabinSunVisibility;
   private readonly shadowCamera: PerspectiveCamera;
   private readonly previousProjection = new Matrix4();
   private shadowCoordinateSystem: CoordinateSystem;
 
-  constructor(light: DirectionalLight, camera: PerspectiveCamera, data: CSMShadowNodeData = {}) {
+  constructor(
+    light: DirectionalLight, camera: PerspectiveCamera, data: CSMShadowNodeData = {},
+    private readonly closeFilter?: (inputs: ComparisonInputs) => Node,
+  ) {
     super(light, data);
     this.sceneCamera = camera;
     this.shadowCamera = camera.clone();
     this.shadowCoordinateSystem = camera.coordinateSystem;
+  }
+
+  override setup(builder: NodeBuilder) {
+    if (this.closeFilter) {
+      // Each driver material needs one close projection. Building a second full CSM
+      // graph would also declare a second uniform array named cascades in r181.
+      if (this.camera === null) this._init(builder);
+      return (this as unknown as { _shadowNodes: Node[] })._shadowNodes[0];
+    }
+    const streetShadow = super.setup(builder) as Node;
+    const cabin = this.cabinSun;
+    if (!cabin || !cabin.includes(builder.object)) return streetShadow;
+    return mix(streetShadow, vec4(cabin.node), cabin.weight);
   }
 
   private synchronizeCamera(): boolean {
@@ -54,6 +73,7 @@ export class CameraBoundCSMShadowNode extends CSMShadowNode {
     this.synchronizeCamera();
     initializeCSM.call(this, { camera: this.shadowCamera, renderer: builder.renderer });
     for (const light of this.lights) light.shadow!.camera.layers.enable(RIGID_SHADOW_LAYER);
+    if (this.closeFilter) Object.assign(this.lights[0].shadow!, { filterNode: this.closeFilter });
   }
 
   override updateFrustums(): void {
@@ -65,5 +85,6 @@ export class CameraBoundCSMShadowNode extends CSMShadowNode {
     const lensChanged = this.synchronizeCamera();
     if (lensChanged && this.mainFrustum !== null) super.updateFrustums();
     super.updateBefore(frame);
+    this.cabinSun?.update(this.sceneCamera);
   }
 }

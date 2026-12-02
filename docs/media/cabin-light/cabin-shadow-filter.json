@@ -213,6 +213,26 @@
           "meanAbsDifferenceToResolutionControl": 0.2738374497718764,
           "unshadowedControlMeanAbsDifference": 0.0
         },
+        "cabin-cascade": {
+          "pixels": 21082,
+          "meanDirect": 0.20072836864896726,
+          "meanSunFraction": 0.5447834081262701,
+          "adjacentPairs": 41079,
+          "largeJumpsPer1000": 367.9008739258502,
+          "p99Jump": 0.395538165288653,
+          "halfLightContourDisplacementPxP50P95P99": [
+            6.0,
+            38.948684188300895,
+            52.18988366873687
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            2.23606797749979,
+            12.03743512091305,
+            53.00547121122069
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.04093914826583543,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
         "cabinRayReference": {
           "exteriorVisibilityMinimum": 0.9,
           "samples": 19,
@@ -226,7 +246,8 @@
               "original": 0.7093533378196388,
               "filter-linear": 0.6617631485002384,
               "reference": 0.6365418030760606,
-              "cabin-local": 0.8315327458298335
+              "cabin-local": 0.8315327458298335,
+              "cabin-cascade": 0.6875529843003926
             },
             {
               "x": 880,
@@ -236,7 +257,8 @@
               "original": 0.5353790939670185,
               "filter-linear": 0.6517321782124279,
               "reference": 0.8209718513883666,
-              "cabin-local": 0.829830686936941
+              "cabin-local": 0.829830686936941,
+              "cabin-cascade": 0.8072359718274457
             },
             {
               "x": 881,
@@ -246,7 +268,8 @@
               "original": 0.536046486273918,
               "filter-linear": 0.6427452768484094,
               "reference": 0.6733752595868903,
-              "cabin-local": 0.8387352684218653
+              "cabin-local": 0.8387352684218653,
+              "cabin-cascade": 0.614682170838806
             },
             {
               "x": 881,
@@ -256,7 +279,8 @@
               "original": 0.71033318299515,
               "filter-linear": 0.6298847656369423,
               "reference": 0.4189610709513728,
-              "cabin-local": 0.8304022822675579
+              "cabin-local": 0.8304022822675579,
+              "cabin-cascade": 0.3937514248886075
             },
             {
               "x": 882,
@@ -266,7 +290,8 @@
               "original": 0.6523481263829973,
               "filter-linear": 0.5905841275564179,
               "reference": 0.28563030644303417,
-              "cabin-local": 0.8790082169226087
+              "cabin-local": 0.8790082169226087,
+              "cabin-cascade": 0.25538733910562983
             },
             {
               "x": 883,
@@ -276,7 +301,8 @@
               "original": 0.6511693588806788,
               "filter-linear": 0.6103577494185572,
               "reference": 0.9951544132891758,
-              "cabin-local": 0.7542007397793946
+              "cabin-local": 0.7542007397793946,
+              "cabin-cascade": 0.9871552254340731
             },
             {
               "x": 884,
@@ -286,7 +312,8 @@
               "original": 0.590546979403745,
               "filter-linear": 0.6525015688695868,
               "reference": 1.0,
-              "cabin-local": 0.9615742234546513
+              "cabin-local": 0.9615742234546513,
+              "cabin-cascade": 1.0
             },
             {
               "x": 885,
@@ -296,7 +323,8 @@
               "original": 0.5898292829481222,
               "filter-linear": 0.6714417665230048,
               "reference": 1.0,
-              "cabin-local": 0.9884069587527461
+              "cabin-local": 0.9884069587527461,
+              "cabin-cascade": 1.0
             },
             {
               "x": 885,
@@ -306,7 +334,8 @@
               "original": 0.58934591590991,
               "filter-linear": 0.6780525534417062,
               "reference": 1.0,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 1.0
             },
             {
               "x": 886,
@@ -316,7 +345,8 @@
               "original": 0.706058571610109,
               "filter-linear": 0.6969413772430147,
               "reference": 1.0,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 1.0
             },
             {
               "x": 887,
@@ -326,7 +356,8 @@
               "original": 0.8235253709822749,
               "filter-linear": 0.7185839360088292,
               "reference": 1.0,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 1.0
             },
             {
               "x": 888,
@@ -336,7 +367,8 @@
               "original": 0.8238470586875379,
               "filter-linear": 0.7410808362089323,
               "reference": 1.0,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 1.0
             },
             {
               "x": 889,
@@ -346,7 +378,8 @@
               "original": 0.8234559247079477,
               "filter-linear": 0.7527167800944199,
               "reference": 1.0,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 1.0
             },
             {
               "x": 889,
@@ -356,7 +389,8 @@
               "original": 0.8235591151911612,
               "filter-linear": 0.7511232888118675,
               "reference": 1.0,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 1.0
             },
             {
               "x": 890,
@@ -366,7 +400,8 @@
               "original": 0.8237295007000911,
               "filter-linear": 0.7605480191973435,
               "reference": 1.0,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 1.0
             },
             {
               "x": 891,
@@ -376,7 +411,8 @@
               "original": 0.8233065672916631,
               "filter-linear": 0.7698092576874765,
               "reference": 1.0,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 1.0
             },
             {
               "x": 892,
@@ -386,7 +422,8 @@
               "original": 0.7645418142398297,
               "filter-linear": 0.7726641707444122,
               "reference": 1.0,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 1.0
             },
             {
               "x": 893,
@@ -396,7 +433,8 @@
               "original": 0.7644073227510034,
               "filter-linear": 0.7641871690834572,
               "reference": 1.0,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 1.0
             },
             {
               "x": 893,
@@ -406,28 +444,32 @@
               "original": 0.7647573445745071,
               "filter-linear": 0.7441168891400715,
               "reference": 1.0,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 1.0
             }
           ],
           "meanAbsoluteError": {
             "original": 0.2891820865622472,
             "filter-linear": 0.3020613231985729,
             "reference": 0.1141771208034263,
-            "cabin-local": 0.057174151454442206
+            "cabin-local": 0.057174151454442206,
+            "cabin-cascade": 0.1186439412423708
           },
           "mutuallyClearExterior": {
-            "points": 15,
+            "points": 13,
             "meanExteriorAcrossOriginalSelection": {
               "original": 0.9806125690239469,
               "filter-linear": 0.978014251988332,
               "reference": 0.9617120019763683,
-              "cabin-local": 0.9949830967633112
+              "cabin-local": 0.9949830967633112,
+              "cabin-cascade": 0.9482281508438387
             },
             "interiorOnlyMeanAbsoluteError": {
-              "original": 0.273216831281432,
-              "filter-linear": 0.27428273183194907,
-              "reference": 0.02736111416793571,
-              "cabin-local": 0.03694479149890866
+              "original": 0.243821388420186,
+              "filter-linear": 0.2622091101953902,
+              "reference": 0.00037273743929417275,
+              "cabin-local": 0.01847031467793169,
+              "cabin-cascade": 0.0009880595819943784
             }
           }
         }
@@ -511,6 +553,26 @@
           "meanAbsDifferenceToResolutionControl": 0.18762670149445032,
           "unshadowedControlMeanAbsDifference": 0.0
         },
+        "cabin-cascade": {
+          "pixels": 111554,
+          "meanDirect": 0.014209490901704846,
+          "meanSunFraction": 0.2818313687012082,
+          "adjacentPairs": 221980,
+          "largeJumpsPer1000": 50.450491035228396,
+          "p99Jump": 0.09929124883686422,
+          "halfLightContourDisplacementPxP50P95P99": [
+            6.0,
+            119.9208072020865,
+            236.00781680928827
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            6.708203932499369,
+            66.09605191160735,
+            118.60763005328215
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.015905738114434867,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
         "cabinRayReference": {
           "exteriorVisibilityMinimum": 0.9,
           "samples": 37,
@@ -524,7 +586,8 @@
               "original": 0.5888923394570229,
               "filter-linear": 0.6383947653342938,
               "reference": 1.0,
-              "cabin-local": 0.22787873886390078
+              "cabin-local": 0.22787873886390078,
+              "cabin-cascade": 1.0
             },
             {
               "x": 712,
@@ -534,7 +597,8 @@
               "original": 0.7650248860993208,
               "filter-linear": 0.6728542231030564,
               "reference": 1.0,
-              "cabin-local": 0.2759873908091175
+              "cabin-local": 0.2759873908091175,
+              "cabin-cascade": 1.0
             },
             {
               "x": 715,
@@ -544,7 +608,8 @@
               "original": 0.7650480252963979,
               "filter-linear": 0.705094990950366,
               "reference": 1.0,
-              "cabin-local": 0.3277596301358855
+              "cabin-local": 0.3277596301358855,
+              "cabin-cascade": 1.0
             },
             {
               "x": 718,
@@ -554,7 +619,8 @@
               "original": 0.7645426902918525,
               "filter-linear": 0.731793791399004,
               "reference": 1.0,
-              "cabin-local": 0.3811435865449001
+              "cabin-local": 0.3811435865449001,
+              "cabin-cascade": 1.0
             },
             {
               "x": 720,
@@ -564,7 +630,8 @@
               "original": 0.7646605774618817,
               "filter-linear": 0.7519772724281601,
               "reference": 1.0,
-              "cabin-local": 0.42007974894468963
+              "cabin-local": 0.42007974894468963,
+              "cabin-cascade": 1.0
             },
             {
               "x": 723,
@@ -574,7 +641,8 @@
               "original": 0.7647649609605232,
               "filter-linear": 0.7780305451360766,
               "reference": 1.0,
-              "cabin-local": 0.4390299303153507
+              "cabin-local": 0.4390299303153507,
+              "cabin-cascade": 1.0
             },
             {
               "x": 726,
@@ -584,7 +652,8 @@
               "original": 0.7645310812308087,
               "filter-linear": 0.7924800863129121,
               "reference": 1.0,
-              "cabin-local": 0.47576162823367063
+              "cabin-local": 0.47576162823367063,
+              "cabin-cascade": 1.0
             },
             {
               "x": 729,
@@ -594,7 +663,8 @@
               "original": 0.7644486741217847,
               "filter-linear": 0.8128303157520176,
               "reference": 1.0,
-              "cabin-local": 0.492921856273784
+              "cabin-local": 0.492921856273784,
+              "cabin-cascade": 1.0
             },
             {
               "x": 732,
@@ -604,7 +674,8 @@
               "original": 0.7648385204064255,
               "filter-linear": 0.8335203560986653,
               "reference": 1.0,
-              "cabin-local": 0.5076439391559382
+              "cabin-local": 0.5076439391559382,
+              "cabin-cascade": 1.0
             },
             {
               "x": 735,
@@ -614,7 +685,8 @@
               "original": 0.9414041175474512,
               "filter-linear": 0.8482435160991563,
               "reference": 1.0,
-              "cabin-local": 0.5012973652427192
+              "cabin-local": 0.5012973652427192,
+              "cabin-cascade": 1.0
             },
             {
               "x": 738,
@@ -624,7 +696,8 @@
               "original": 0.9414410647851356,
               "filter-linear": 0.8584738196015437,
               "reference": 1.0,
-              "cabin-local": 0.46669323092914433
+              "cabin-local": 0.46669323092914433,
+              "cabin-cascade": 1.0
             },
             {
               "x": 741,
@@ -634,7 +707,8 @@
               "original": 0.9411928015221466,
               "filter-linear": 0.868501729763978,
               "reference": 1.0,
-              "cabin-local": 0.40532494265009855
+              "cabin-local": 0.40532494265009855,
+              "cabin-cascade": 1.0
             },
             {
               "x": 743,
@@ -644,7 +718,8 @@
               "original": 0.9413006886708024,
               "filter-linear": 0.8781232466547595,
               "reference": 1.0,
-              "cabin-local": 0.3292833473355054
+              "cabin-local": 0.3292833473355054,
+              "cabin-cascade": 1.0
             },
             {
               "x": 746,
@@ -654,7 +729,8 @@
               "original": 0.941163673703799,
               "filter-linear": 0.8902249947744065,
               "reference": 1.0,
-              "cabin-local": 0.23455142085407502
+              "cabin-local": 0.23455142085407502,
+              "cabin-cascade": 1.0
             },
             {
               "x": 749,
@@ -664,7 +740,8 @@
               "original": 0.9413357784375598,
               "filter-linear": 0.8977712724987106,
               "reference": 1.0,
-              "cabin-local": 0.17593510742561957
+              "cabin-local": 0.17593510742561957,
+              "cabin-cascade": 1.0
             },
             {
               "x": 752,
@@ -674,7 +751,8 @@
               "original": 0.941492892032026,
               "filter-linear": 0.912717715313108,
               "reference": 1.0,
-              "cabin-local": 0.15158571847807512
+              "cabin-local": 0.15158571847807512,
+              "cabin-cascade": 1.0
             },
             {
               "x": 755,
@@ -684,7 +762,8 @@
               "original": 0.9413077160785256,
               "filter-linear": 0.9239520116397846,
               "reference": 1.0,
-              "cabin-local": 0.164296170180348
+              "cabin-local": 0.164296170180348,
+              "cabin-cascade": 1.0
             },
             {
               "x": 758,
@@ -694,7 +773,8 @@
               "original": 0.9410537884323954,
               "filter-linear": 0.9198667003593737,
               "reference": 1.0,
-              "cabin-local": 0.21885705069434894
+              "cabin-local": 0.21885705069434894,
+              "cabin-cascade": 1.0
             },
             {
               "x": 761,
@@ -704,7 +784,8 @@
               "original": 0.9412751842072228,
               "filter-linear": 0.917192603199663,
               "reference": 1.0,
-              "cabin-local": 0.23850869811292652
+              "cabin-local": 0.23850869811292652,
+              "cabin-cascade": 1.0
             },
             {
               "x": 763,
@@ -714,7 +795,8 @@
               "original": 0.9411507611059864,
               "filter-linear": 0.9154192803665177,
               "reference": 1.0,
-              "cabin-local": 0.23690984660800157
+              "cabin-local": 0.23690984660800157,
+              "cabin-cascade": 1.0
             },
             {
               "x": 766,
@@ -724,7 +806,8 @@
               "original": 0.9410585183876432,
               "filter-linear": 0.9145207734199112,
               "reference": 1.0,
-              "cabin-local": 0.22051690985858344
+              "cabin-local": 0.22051690985858344,
+              "cabin-cascade": 1.0
             },
             {
               "x": 769,
@@ -734,7 +817,8 @@
               "original": 0.9412652443692009,
               "filter-linear": 0.9122665501530218,
               "reference": 1.0,
-              "cabin-local": 0.18545946847453915
+              "cabin-local": 0.18545946847453915,
+              "cabin-cascade": 1.0
             },
             {
               "x": 772,
@@ -744,7 +828,8 @@
               "original": 0.9412476961863498,
               "filter-linear": 0.9133917463410277,
               "reference": 1.0,
-              "cabin-local": 0.16702639293562713
+              "cabin-local": 0.16702639293562713,
+              "cabin-cascade": 1.0
             },
             {
               "x": 775,
@@ -754,7 +839,8 @@
               "original": 0.8236730232120255,
               "filter-linear": 0.9108838143456384,
               "reference": 1.0,
-              "cabin-local": 0.16176651725472554
+              "cabin-local": 0.16176651725472554,
+              "cabin-cascade": 1.0
             },
             {
               "x": 778,
@@ -764,7 +850,8 @@
               "original": 0.9412564995118049,
               "filter-linear": 0.9063869917587951,
               "reference": 1.0,
-              "cabin-local": 0.16793301814220954
+              "cabin-local": 0.16793301814220954,
+              "cabin-cascade": 1.0
             },
             {
               "x": 781,
@@ -774,7 +861,8 @@
               "original": 0.9414053622428429,
               "filter-linear": 0.9004668504442912,
               "reference": 1.0,
-              "cabin-local": 0.21237576359430252
+              "cabin-local": 0.21237576359430252,
+              "cabin-cascade": 1.0
             },
             {
               "x": 783,
@@ -784,7 +872,8 @@
               "original": 0.9412537754841049,
               "filter-linear": 0.8979883014470651,
               "reference": 1.0,
-              "cabin-local": 0.25646187779075463
+              "cabin-local": 0.25646187779075463,
+              "cabin-cascade": 1.0
             },
             {
               "x": 786,
@@ -794,7 +883,8 @@
               "original": 0.9408914701946556,
               "filter-linear": 0.8933390708784917,
               "reference": 1.0,
-              "cabin-local": 0.2934953588494913
+              "cabin-local": 0.2934953588494913,
+              "cabin-cascade": 1.0
             },
             {
               "x": 789,
@@ -804,7 +894,8 @@
               "original": 0.9412352248961651,
               "filter-linear": 0.8858324191624257,
               "reference": 1.0,
-              "cabin-local": 0.30398357184776026
+              "cabin-local": 0.30398357184776026,
+              "cabin-cascade": 1.0
             },
             {
               "x": 792,
@@ -814,7 +905,8 @@
               "original": 0.9410753349281494,
               "filter-linear": 0.8826749125143852,
               "reference": 1.0,
-              "cabin-local": 0.34396260660998695
+              "cabin-local": 0.34396260660998695,
+              "cabin-cascade": 1.0
             },
             {
               "x": 795,
@@ -824,7 +916,8 @@
               "original": 0.941327147633927,
               "filter-linear": 0.8800549352144817,
               "reference": 1.0,
-              "cabin-local": 0.4068485716085178
+              "cabin-local": 0.4068485716085178,
+              "cabin-cascade": 1.0
             },
             {
               "x": 798,
@@ -834,7 +927,8 @@
               "original": 0.8827072122323455,
               "filter-linear": 0.8772874279943812,
               "reference": 1.0,
-              "cabin-local": 0.4797036785213619
+              "cabin-local": 0.4797036785213619,
+              "cabin-cascade": 1.0
             },
             {
               "x": 801,
@@ -844,7 +938,8 @@
               "original": 0.8824158711639281,
               "filter-linear": 0.8745820455947755,
               "reference": 1.0,
-              "cabin-local": 0.5474441896872226
+              "cabin-local": 0.5474441896872226,
+              "cabin-cascade": 1.0
             },
             {
               "x": 804,
@@ -854,7 +949,8 @@
               "original": 0.8829143100379714,
               "filter-linear": 0.8735781194186204,
               "reference": 1.0,
-              "cabin-local": 0.5903183147070649
+              "cabin-local": 0.5903183147070649,
+              "cabin-cascade": 1.0
             },
             {
               "x": 806,
@@ -864,7 +960,8 @@
               "original": 0.8828280124281659,
               "filter-linear": 0.8751000584602503,
               "reference": 1.0,
-              "cabin-local": 0.631398366665447
+              "cabin-local": 0.631398366665447,
+              "cabin-cascade": 1.0
             },
             {
               "x": 809,
@@ -874,7 +971,8 @@
               "original": 0.8826533861871542,
               "filter-linear": 0.8749911565160455,
               "reference": 1.0,
-              "cabin-local": 0.6722411808662478
+              "cabin-local": 0.6722411808662478,
+              "cabin-cascade": 1.0
             },
             {
               "x": 812,
@@ -884,14 +982,16 @@
               "original": 0.8821653912106847,
               "filter-linear": 0.8700443236627439,
               "reference": 1.0,
-              "cabin-local": 0.6549822604425761
+              "cabin-local": 0.6549822604425761,
+              "cabin-cascade": 1.0
             }
           ],
           "meanAbsoluteError": {
             "original": 0.11912854859037329,
             "filter-linear": 0.14349046664562418,
             "reference": 0.0,
-            "cabin-local": 0.6495306109285265
+            "cabin-local": 0.6495306109285265,
+            "cabin-cascade": 0.0
           },
           "mutuallyClearExterior": {
             "points": 4,
@@ -899,13 +999,15 @@
               "original": 0.9801929298566213,
               "filter-linear": 0.9785715939995225,
               "reference": 1.0,
-              "cabin-local": 0.532372435817768
+              "cabin-local": 0.532372435817768,
+              "cabin-cascade": 1.0
             },
             "interiorOnlyMeanAbsoluteError": {
               "original": 0.14537167736892387,
               "filter-linear": 0.14520433782504508,
               "reference": 0.0,
-              "cabin-local": 0.35216308912968597
+              "cabin-local": 0.35216308912968597,
+              "cabin-cascade": 0.0
             }
           }
         }
@@ -987,6 +1089,26 @@
             34.438350715445125
           ],
           "meanAbsDifferenceToResolutionControl": 0.24768860697383754,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "cabin-cascade": {
+          "pixels": 54111,
+          "meanDirect": 0.02505975099581778,
+          "meanSunFraction": 0.2655626558078242,
+          "adjacentPairs": 106628,
+          "largeJumpsPer1000": 474.1437521101399,
+          "p99Jump": 0.6056345225559417,
+          "halfLightContourDisplacementPxP50P95P99": [
+            18.027756377319946,
+            87.32582556865147,
+            102.42070103255493
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            2.0,
+            13.416407864998739,
+            19.209372712298546
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.03699170039015652,
           "unshadowedControlMeanAbsDifference": 0.0
         }
       }
@@ -1071,6 +1193,26 @@
           "meanAbsDifferenceToResolutionControl": 0.17682137282265115,
           "unshadowedControlMeanAbsDifference": 0.0
         },
+        "cabin-cascade": {
+          "pixels": 15812,
+          "meanDirect": 0.12991224307613736,
+          "meanSunFraction": 0.4421216821784084,
+          "adjacentPairs": 30818,
+          "largeJumpsPer1000": 134.62911285612304,
+          "p99Jump": 0.1757436321257764,
+          "halfLightContourDisplacementPxP50P95P99": [
+            9.848857801796104,
+            99.11483044132136,
+            103.75055342008157
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            11.0,
+            78.98741315650258,
+            90.19709287256434
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.03303452563915973,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
         "cabinRayReference": {
           "exteriorVisibilityMinimum": 0.9,
           "samples": 10,
@@ -1084,7 +1226,8 @@
               "original": 0.7095486041829935,
               "filter-linear": 0.6059182233527967,
               "reference": 1.0,
-              "cabin-local": 0.920851032757697
+              "cabin-local": 0.920851032757697,
+              "cabin-cascade": 1.0
             },
             {
               "x": 707,
@@ -1096,7 +1239,8 @@
               "original": 0.47939316456236203,
               "filter-linear": 0.5631141535769546,
               "reference": 0.9968833131577293,
-              "cabin-local": 0.9554661165897775
+              "cabin-local": 0.9554661165897775,
+              "cabin-cascade": 1.0
             },
             {
               "x": 710,
@@ -1108,7 +1252,8 @@
               "original": 0.48217254791227715,
               "filter-linear": 0.5189746748697384,
               "reference": 0.8797026790959356,
-              "cabin-local": 0.8621397860611022
+              "cabin-local": 0.8621397860611022,
+              "cabin-cascade": 0.9559196929129579
             },
             {
               "x": 713,
@@ -1118,7 +1263,8 @@
               "original": 0.4820484295161372,
               "filter-linear": 0.5192584825451002,
               "reference": 0.8784152033875795,
-              "cabin-local": 0.8552188321177899
+              "cabin-local": 0.8552188321177899,
+              "cabin-cascade": 0.9537891580657133
             },
             {
               "x": 716,
@@ -1128,7 +1274,8 @@
               "original": 0.4817797546087874,
               "filter-linear": 0.5249670817822193,
               "reference": 0.9001862284775526,
-              "cabin-local": 0.9089583054867488
+              "cabin-local": 0.9089583054867488,
+              "cabin-cascade": 0.9632857358181491
             },
             {
               "x": 718,
@@ -1138,7 +1285,8 @@
               "original": 0.4816785145731037,
               "filter-linear": 0.5255152031199971,
               "reference": 0.9040888362444282,
-              "cabin-local": 0.9200748246372045
+              "cabin-local": 0.9200748246372045,
+              "cabin-cascade": 0.9640089535101479
             },
             {
               "x": 721,
@@ -1148,7 +1296,8 @@
               "original": 0.4822528309561635,
               "filter-linear": 0.5159590456981196,
               "reference": 0.8689001140309751,
-              "cabin-local": 0.9357688428205501
+              "cabin-local": 0.9357688428205501,
+              "cabin-cascade": 0.9368400578369124
             },
             {
               "x": 724,
@@ -1158,7 +1307,8 @@
               "original": 0.4830758403895334,
               "filter-linear": 0.5057974384999645,
               "reference": 0.82801547724235,
-              "cabin-local": 0.9945738873624713
+              "cabin-local": 0.9945738873624713,
+              "cabin-cascade": 0.8972130243302734
             },
             {
               "x": 727,
@@ -1168,7 +1318,8 @@
               "original": 0.4829902846836792,
               "filter-linear": 0.5061551859860298,
               "reference": 0.8476458244068674,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 0.8990943133015136
             },
             {
               "x": 730,
@@ -1178,14 +1329,16 @@
               "original": 0.48390222724164245,
               "filter-linear": 0.4939156174318175,
               "reference": 0.7917090152434846,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 0.81166431283971
             }
           ],
           "meanAbsoluteError": {
             "original": 0.4874289226322599,
             "filter-linear": 0.4884602550030648,
             "reference": 0.2857625293220427,
-            "cabin-local": 0.2282160177468418
+            "cabin-local": 0.2282160177468418,
+            "cabin-cascade": 0.2530024137210538
           },
           "mutuallyClearExterior": {
             "points": 10,
@@ -1193,13 +1346,15 @@
               "original": 0.9872421263292498,
               "filter-linear": 0.9875715792116339,
               "reference": 1.0,
-              "cabin-local": 1.0
+              "cabin-local": 1.0,
+              "cabin-cascade": 1.0
             },
             "interiorOnlyMeanAbsoluteError": {
               "original": 0.4834640608835977,
               "filter-linear": 0.484315017404677,
               "reference": 0.2857625293220427,
-              "cabin-local": 0.2282160177468418
+              "cabin-local": 0.2282160177468418,
+              "cabin-cascade": 0.2530024137210538
             }
           }
         }
@@ -1283,6 +1438,26 @@
           "meanAbsDifferenceToResolutionControl": 0.2652668477092597,
           "unshadowedControlMeanAbsDifference": 0.0
         },
+        "cabin-cascade": {
+          "pixels": 86385,
+          "meanDirect": 0.015263532043892854,
+          "meanSunFraction": 0.27119922587025613,
+          "adjacentPairs": 171513,
+          "largeJumpsPer1000": 80.94430159812958,
+          "p99Jump": 0.08959025947611443,
+          "halfLightContourDisplacementPxP50P95P99": [
+            109.62207806824317,
+            343.0901816987302,
+            393.00170339941513
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            13.601470508735444,
+            60.075781264350255,
+            92.34156125125692
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.06231472080865999,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
         "cabinRayReference": {
           "exteriorVisibilityMinimum": 0.9,
           "samples": 0,
@@ -1292,7 +1467,8 @@
             "original": null,
             "filter-linear": null,
             "reference": null,
-            "cabin-local": null
+            "cabin-local": null,
+            "cabin-cascade": null
           },
           "mutuallyClearExterior": {
             "points": 0,
@@ -1300,13 +1476,15 @@
               "original": null,
               "filter-linear": null,
               "reference": null,
-              "cabin-local": null
+              "cabin-local": null,
+              "cabin-cascade": null
             },
             "interiorOnlyMeanAbsoluteError": {
               "original": null,
               "filter-linear": null,
               "reference": null,
-              "cabin-local": null
+              "cabin-local": null,
+              "cabin-cascade": null
             }
           }
         }
@@ -1388,6 +1566,26 @@
             38.13854639271652
           ],
           "meanAbsDifferenceToResolutionControl": 0.06525648350662082,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "cabin-cascade": {
+          "pixels": 45957,
+          "meanDirect": 0.009524640954662936,
+          "meanSunFraction": 0.25923010799058366,
+          "adjacentPairs": 88880,
+          "largeJumpsPer1000": 47.72727272727273,
+          "p99Jump": 0.24263474564655868,
+          "halfLightContourDisplacementPxP50P95P99": [
+            6.0,
+            94.69559795997179,
+            128.25322461036987
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            5.830951894845301,
+            98.34596532129885,
+            135.55693284275054
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.012626282483946951,
           "unshadowedControlMeanAbsDifference": 0.0
         }
       }
@@ -1605,6 +1803,72 @@
         "currentWeight": 1,
         "normalBias": 0.006,
         "depthBias": -2e-05,
+        "depthAllocated": true,
+        "receivers": [
+          3,
+          4,
+          4
+        ]
+      }
+    },
+    "cabin-cascade": {
+      "bundle": "65b67218f8ab84e57d7b7880c318c0881b6c1bb452c1bf77b0861b5afd412423",
+      "shadows": [
+        {
+          "bias": -0.00012,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            86.07964482577597,
+            86.07964482577597
+          ],
+          "min": 1003,
+          "mag": 1003
+        },
+        {
+          "bias": -0.00024,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            188.05696961330722,
+            188.05696961330722
+          ],
+          "min": 1003,
+          "mag": 1003
+        },
+        {
+          "bias": -0.00036,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            519.1818538158373,
+            519.1818538158373
+          ],
+          "min": 1003,
+          "mag": 1003
+        }
+      ],
+      "cabinShadow": {
+        "texels": [
+          2048,
+          2048
+        ],
+        "span": 11.349502366304169,
+        "currentWeight": 1,
+        "normalBias": 0.065,
+        "depthBias": -0.00012,
         "depthAllocated": true,
         "receivers": [
           3,
@@ -1895,6 +2159,76 @@
           16.973824,
           16.973824000000008
         ]
+      },
+      "cabin-cascade": {
+        "cpu": [
+          22.700000002980232,
+          22.5,
+          22.100000008940697,
+          22.599999994039536,
+          22.200000002980232,
+          22.200000002980232,
+          22.5,
+          22.400000005960464,
+          22.600000008940697,
+          22.099999994039536,
+          22.100000008940697,
+          23.600000008940697,
+          22.5,
+          22.400000005960464,
+          22.5,
+          21.899999991059303,
+          22.200000002980232,
+          22.5,
+          22.100000008940697,
+          22.400000005960464,
+          22.200000002980232,
+          22.200000002980232,
+          22.099999994039536,
+          22.099999994039536,
+          22.200000002980232,
+          22.400000005960464,
+          22.299999997019768,
+          22.19999998807907,
+          22.200000002980232,
+          22.19999998807907,
+          22.100000008940697,
+          22.30000001192093
+        ],
+        "gpuActive": [
+          15.925248000000002,
+          16.056320000000003,
+          16.121856,
+          16.187392000000003,
+          16.121856,
+          15.859711999999998,
+          16.121856,
+          15.925247999999998,
+          15.990784,
+          16.05632,
+          16.05632,
+          16.252928000000004,
+          16.449536000000005,
+          16.187392000000006,
+          16.252928000000004,
+          15.859711999999996,
+          15.925247999999998,
+          16.05632,
+          15.990784,
+          16.05632,
+          15.990783999999998,
+          16.056320000000003,
+          15.925248,
+          15.663104,
+          15.925247999999998,
+          15.990784,
+          15.990783999999996,
+          15.72864,
+          15.859712,
+          15.794176000000002,
+          15.597568,
+          15.532031999999997
+        ]
       }
     },
     "V7": {
@@ -2176,6 +2510,76 @@
           12.845056,
           13.172736,
           12.976128
+        ]
+      },
+      "cabin-cascade": {
+        "cpu": [
+          18.100000008940697,
+          19,
+          18.799999997019768,
+          18.900000005960464,
+          19.299999997019768,
+          19.299999997019768,
+          19.299999997019768,
+          19.5,
+          19.599999994039536,
+          18.5,
+          20.100000008940697,
+          18.400000005960464,
+          18.400000005960464,
+          19,
+          18.900000005960464,
+          18.900000005960464,
+          18.899999991059303,
+          19.799999997019768,
+          18.299999997019768,
+          17.80000001192093,
+          17.899999991059303,
+          17.899999991059303,
+          17.799999997019768,
+          17.799999997019768,
+          17.600000008940697,
+          17.700000002980232,
+          17.700000002980232,
+          17.599999994039536,
+          17.900000005960464,
+          18.5,
+          18.5,
+          19.099999994039536
+        ],
+        "gpuActive": [
+          13.041664,
+          13.172736,
+          12.976128,
+          13.238272000000002,
+          13.434880000000001,
+          13.1072,
+          13.107200000000002,
+          13.369344000000002,
+          13.565952000000001,
+          13.369344000000002,
+          13.893632,
+          13.500416000000001,
+          13.303808000000002,
+          13.238272,
+          13.238272000000002,
+          13.303808,
+          13.303808000000002,
+          13.565952000000001,
+          13.238272,
+          13.041664,
+          12.910592000000001,
+          12.976128000000003,
+          12.77952,
+          12.713984000000002,
+          12.45184,
+          12.713984,
+          12.713984000000002,
+          12.386304,
+          12.582912,
+          12.648448,
+          12.45184,
+          12.910592000000001
         ]
       }
     }

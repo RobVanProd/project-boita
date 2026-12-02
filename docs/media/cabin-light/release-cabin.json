@@ -1,0 +1,678 @@
+{
+  "adapter": {
+    "vendor": "amd",
+    "architecture": "rdna-3",
+    "device": "",
+    "description": ""
+  },
+  "revision": "ca68956e81015466119af4a93a7e12a1be2b1d06",
+  "cameras": {
+    "V5": {
+      "world": [
+        0.909396745010024,
+        -1.734723475976807e-18,
+        -0.4159297538830006,
+        0,
+        -0.018181907116808456,
+        0.9990440910708092,
+        -0.03975326842029991,
+        0,
+        0.41553216291734774,
+        0.04371388905714823,
+        0.9085274445412919,
+        0,
+        -34.697264843377006,
+        3.6965,
+        6.014348843065084,
+        1
+      ],
+      "projection": [
+        0.8829481371285883,
+        0,
+        0,
+        0,
+        0,
+        1.5696855771174902,
+        0,
+        0,
+        0,
+        0,
+        -1.000031250976593,
+        -1,
+        0,
+        0,
+        -0.07500234382324447,
+        0
+      ]
+    },
+    "V7": {
+      "world": [
+        -0.9965576695665035,
+        -1.734723475976807e-18,
+        0.08290241991751178,
+        0,
+        0.016593765628175605,
+        0.9797631811141102,
+        0.19947119059011129,
+        0,
+        -0.0812247386604391,
+        0.200160208166257,
+        -0.9763905124981418,
+        0,
+        -35.38127967138661,
+        3.9565,
+        4.064342762289184,
+        1
+      ],
+      "projection": [
+        1.6336186186926502,
+        0,
+        0,
+        0,
+        0,
+        2.9042108776758226,
+        0,
+        0,
+        0,
+        0,
+        -1.0000500025001249,
+        -1,
+        0,
+        0,
+        -0.120006000300015,
+        0
+      ]
+    }
+  },
+  "cabinShadow": {
+    "texels": [
+      2048,
+      2048
+    ],
+    "span": 11.349502366304169,
+    "currentWeight": 1,
+    "normalBias": 0.065,
+    "depthBias": -0.00012,
+    "depthAllocated": true,
+    "gpuAttachments": [
+      {
+        "slot": "texture",
+        "format": "rgba8unorm",
+        "width": 2048,
+        "height": 2048,
+        "layers": 1,
+        "samples": 1,
+        "mips": 1
+      },
+      {
+        "slot": "depthTexture",
+        "format": "depth24plus",
+        "width": 2048,
+        "height": 2048,
+        "layers": 1,
+        "samples": 1,
+        "mips": 1
+      }
+    ],
+    "receivers": [
+      3,
+      4,
+      2
+    ]
+  },
+  "sunReference": {
+    "directions": 13,
+    "radiusDegrees": 0.266,
+    "geometry": "current posed production depth casters",
+    "opaqueMeshes": 28,
+    "excludedCutouts": []
+  },
+  "bundle": "0e6233be673242b3b2d9aea46364a692cec9f97a78c4e33e9c7d7f6bbe43c474",
+  "method": {
+    "sun": "posed production shadow-casting meshes, cabin only, 13 solar disk directions",
+    "eligible": "registered skin or shirt, 5x5 material interior, unshadowed direct luminance > 0.004",
+    "bands": "full street retained for both fixed beauty frames",
+    "components": [
+      "skin",
+      "shirt",
+      "dash and gasket"
+    ],
+    "hash": "SHA-256 of two consecutive identical full-resolution float readbacks after a normal render"
+  },
+  "stability": [
+    {
+      "label": "V5 original direct",
+      "frame": 2,
+      "digest": "efcbd7ea63abba3f806f85706fe4163685c116278ce4cc5e1e984afce4af70b2"
+    },
+    {
+      "label": "V5 no-receiver-shadow direct",
+      "frame": 2,
+      "digest": "ac3b3df2b2c6ca8b3e3a6f7a20ab46a2d998758f38498f4acb78a454be94edef"
+    },
+    {
+      "label": "V5 no-cabin-casters direct",
+      "frame": 2,
+      "digest": "10cd04b11f3f6ea0afc7b2efb7c09b01b084c79a7e59645489adaface40c086c"
+    },
+    {
+      "label": "V5 id albedo",
+      "frame": 2,
+      "digest": "1cbcd584b2a8de5f852f0d633912d71590e73ed5747e9c2e4bdf463192400045"
+    },
+    {
+      "label": "V7 original direct",
+      "frame": 2,
+      "digest": "1aa336f2773bf1e47f33bcc6741c4a3955369dd1d76498da7140e4ff499ca4e2"
+    },
+    {
+      "label": "V7 no-receiver-shadow direct",
+      "frame": 2,
+      "digest": "b4e3e61cdc42c45a11b448d9891bedb0802bc7074a856830357e3997800b2ab4"
+    },
+    {
+      "label": "V7 no-cabin-casters direct",
+      "frame": 2,
+      "digest": "9034cfa66a1888d25a800db504c4e970558f1b43d0e13b35d3524418635d60db"
+    },
+    {
+      "label": "V7 id albedo",
+      "frame": 2,
+      "digest": "749f717cfea5bd7bdd42a4c6ae7f3611dd1338f9903047c91df9af83ea0663ef"
+    },
+    {
+      "label": "V1 range close",
+      "frame": 2,
+      "digest": "75e03800fe48ff649e52d896bdaf78a7a0bd788c3cad073a5afadab0668e8f47"
+    },
+    {
+      "label": "V1 range street",
+      "frame": 2,
+      "digest": "75e03800fe48ff649e52d896bdaf78a7a0bd788c3cad073a5afadab0668e8f47"
+    },
+    {
+      "label": "V5 range close",
+      "frame": 2,
+      "digest": "efcbd7ea63abba3f806f85706fe4163685c116278ce4cc5e1e984afce4af70b2"
+    },
+    {
+      "label": "V5 range street",
+      "frame": 2,
+      "digest": "ab101fcd609c26cbb041dbea88afd84a90d97b6addd3490417bc8c9fae9d0c26"
+    },
+    {
+      "label": "V5 cabinOnlyStreet",
+      "frame": 2,
+      "digest": "d2ef5e738b1a31af077ba43cda5bf7c2fd57fa64c588086c8882c00ad78ff013"
+    },
+    {
+      "label": "V5 cabinOnlyClose",
+      "frame": 2,
+      "digest": "18a86b540d0cd117393c455ef7344f47800c1f80e57816d10c369f304b3a2b50"
+    },
+    {
+      "label": "V5 unshadowed",
+      "frame": 2,
+      "digest": "ac3b3df2b2c6ca8b3e3a6f7a20ab46a2d998758f38498f4acb78a454be94edef"
+    },
+    {
+      "label": "V5 id",
+      "frame": 2,
+      "digest": "1cbcd584b2a8de5f852f0d633912d71590e73ed5747e9c2e4bdf463192400045"
+    },
+    {
+      "label": "V5 normal albedo",
+      "frame": 2,
+      "digest": "76977be86a4402b77b7ae5524f4fc7c34c9eb693aa4cf7e49debc189fe83c22a"
+    },
+    {
+      "label": "V5 normal indirect",
+      "frame": 2,
+      "digest": "c56c49781228665f760ecd037a050b5d840f5e16448b0676082e0a7440fb0f99"
+    },
+    {
+      "label": "V5 normal reflections",
+      "frame": 2,
+      "digest": "2935825f2ce3fb91590c3742bd85b5f00d1280712a3c2aa0fee7f10b0e32693b"
+    },
+    {
+      "label": "V7 range close",
+      "frame": 2,
+      "digest": "1aa336f2773bf1e47f33bcc6741c4a3955369dd1d76498da7140e4ff499ca4e2"
+    },
+    {
+      "label": "V7 range street",
+      "frame": 2,
+      "digest": "84d0613a8c75e631d4327034bc055e10ed7d82075ac7a0fd5902acfc17b9c3d3"
+    },
+    {
+      "label": "V7 cabinOnlyStreet",
+      "frame": 2,
+      "digest": "7c8ebd9e57ee5dc5c25a4787aa8809d518cf2e01874d9d2788aeedd107652f96"
+    },
+    {
+      "label": "V7 cabinOnlyClose",
+      "frame": 2,
+      "digest": "4c4536f962929d385e38e4ac8a730939b0adaa1a5f38892dada93f5657e8ceac"
+    },
+    {
+      "label": "V7 unshadowed",
+      "frame": 2,
+      "digest": "b4e3e61cdc42c45a11b448d9891bedb0802bc7074a856830357e3997800b2ab4"
+    },
+    {
+      "label": "V7 id",
+      "frame": 2,
+      "digest": "749f717cfea5bd7bdd42a4c6ae7f3611dd1338f9903047c91df9af83ea0663ef"
+    },
+    {
+      "label": "V7 normal albedo",
+      "frame": 2,
+      "digest": "95977a7893bfb3629e6f47793e8da479b21f900b1001bbc89f0a58018b0fa58e"
+    },
+    {
+      "label": "V7 normal indirect",
+      "frame": 2,
+      "digest": "f74cf92291c1ef3283acd3cff461a3b8173d348e4604f41263ecab4d208d3c71"
+    },
+    {
+      "label": "V7 normal reflections",
+      "frame": 2,
+      "digest": "d402c9714c100302c15f49e2fbd1f178ee8b0c8920acd89e9ecd4bb14eaea341"
+    },
+    {
+      "label": "V2 range close",
+      "frame": 2,
+      "digest": "3a500dcb9fa7d4feeefc3cc05d1d488de09cef219ec5778f500a6db1d19a7e8a"
+    },
+    {
+      "label": "V2 range street",
+      "frame": 2,
+      "digest": "3a500dcb9fa7d4feeefc3cc05d1d488de09cef219ec5778f500a6db1d19a7e8a"
+    }
+  ],
+  "views": {
+    "V1": {
+      "weight": 0,
+      "updates": false,
+      "cabinComponents": null,
+      "exteriorShadowCasters": 324,
+      "eye": [
+        -43,
+        91,
+        32.00000000000001
+      ],
+      "width": 1920,
+      "height": 1080,
+      "repeat": {
+        "peak": 4.8427734375,
+        "mean": 0.01780840955597996,
+        "channelsAbove1eMinus5": 1746251
+      },
+      "fallback": {
+        "peak": 0,
+        "mean": 0,
+        "channelsAbove1eMinus5": 0
+      }
+    },
+    "V5": {
+      "weight": 1,
+      "updates": true,
+      "cabinComponents": {
+        "albedo": [
+          {
+            "pixels": 29546,
+            "median": 0.42093076171875
+          },
+          {
+            "pixels": 138275,
+            "median": 0.06830875244140625
+          },
+          {
+            "pixels": 103278,
+            "median": 0.003696441650390625
+          }
+        ],
+        "indirect": [
+          {
+            "pixels": 29546,
+            "median": 0.15145306396484373
+          },
+          {
+            "pixels": 138275,
+            "median": 0.015486895751953124
+          },
+          {
+            "pixels": 103278,
+            "median": 0.00034257988929748534
+          }
+        ],
+        "reflections": [
+          {
+            "pixels": 29546,
+            "median": 0.01808696594238281
+          },
+          {
+            "pixels": 138275,
+            "median": 0.00684563217163086
+          },
+          {
+            "pixels": 103278,
+            "median": 0.004051529312133789
+          }
+        ],
+        "direct": [
+          {
+            "pixels": 29546,
+            "median": 0.11802943115234374
+          },
+          {
+            "pixels": 138275,
+            "median": 0.0026848854064941406
+          },
+          {
+            "pixels": 103278,
+            "median": 0.002207040977478027
+          }
+        ]
+      },
+      "exteriorShadowCasters": 324,
+      "eye": [
+        -34.697264843377006,
+        3.6965,
+        6.014348843065084
+      ],
+      "width": 1920,
+      "height": 1080,
+      "repeat": {
+        "peak": 0.8602447509765625,
+        "mean": 0.012006310299575452,
+        "channelsAbove1eMinus5": 2270075
+      },
+      "fallback": {
+        "peak": 0.57537841796875,
+        "mean": 0.0019653072605127996,
+        "channelsAbove1eMinus5": 1393539
+      },
+      "diagnosticTimingsMs": {
+        "submissions": [
+          24.30000001192093,
+          23.299999997019768,
+          24.399999991059303,
+          21.5,
+          23.299999997019768,
+          23.700000002980232,
+          23.099999994039536,
+          20.400000005960464,
+          21.400000005960464,
+          21.599999994039536,
+          20.299999997019768,
+          20.400000005960464,
+          20.5,
+          22.200000002980232,
+          22,
+          20.299999997019768,
+          20.599999994039536,
+          20.600000008940697,
+          20.5,
+          20.399999991059303,
+          20.200000002980232,
+          20.399999991059303,
+          21.100000008940697,
+          21.099999994039536,
+          20.5,
+          23.5,
+          22,
+          22.700000002980232,
+          22.900000005960464,
+          23.799999997019768,
+          23.19999998807907,
+          23.599999994039536
+        ],
+        "activePassSums": [
+          17.170432000000005,
+          17.367040000000003,
+          17.367040000000003,
+          16.777216000000003,
+          16.515072000000004,
+          16.777216000000003,
+          16.908288000000006,
+          16.252928000000004,
+          15.728639999999999,
+          15.532032000000001,
+          15.269888000000002,
+          15.007744,
+          14.942207999999999,
+          15.597567999999997,
+          15.859712,
+          15.204352,
+          15.269888,
+          14.942207999999999,
+          14.942207999999999,
+          14.811136,
+          15.138816,
+          14.942207999999997,
+          15.007744,
+          15.40096,
+          15.138816,
+          15.990783999999998,
+          16.384000000000007,
+          16.318464000000006,
+          16.71168,
+          17.039360000000002,
+          17.039360000000002,
+          17.104896000000007
+        ],
+        "medianSubmission": 21.549999997019768,
+        "medianActivePassSum": 15.794176
+      },
+      "regions": {
+        "skin": {
+          "eligiblePoints": 59,
+          "meanAbsoluteSunFractionError": {
+            "street": 0.004001958767615468,
+            "close": 0.0
+          }
+        },
+        "shirt": {
+          "eligiblePoints": 102,
+          "meanAbsoluteSunFractionError": {
+            "street": 0.004603842367505277,
+            "close": 0.0
+          }
+        }
+      }
+    },
+    "V7": {
+      "weight": 1,
+      "updates": true,
+      "cabinComponents": {
+        "albedo": [
+          {
+            "pixels": 23552,
+            "median": 0.42338137207031246
+          },
+          {
+            "pixels": 98971,
+            "median": 0.06848965454101563
+          },
+          {
+            "pixels": 72984,
+            "median": 0.11752901611328125
+          }
+        ],
+        "indirect": [
+          {
+            "pixels": 23552,
+            "median": 0.12959359130859374
+          },
+          {
+            "pixels": 98971,
+            "median": 0.025399395751953126
+          },
+          {
+            "pixels": 72984,
+            "median": 0.010705946350097655
+          }
+        ],
+        "reflections": [
+          {
+            "pixels": 23552,
+            "median": 0.012203330993652343
+          },
+          {
+            "pixels": 98971,
+            "median": 0.008478331756591797
+          },
+          {
+            "pixels": 72984,
+            "median": 0.004196371459960937
+          }
+        ],
+        "direct": [
+          {
+            "pixels": 23552,
+            "median": 0.035137789916992186
+          },
+          {
+            "pixels": 98971,
+            "median": 0.007604859161376953
+          },
+          {
+            "pixels": 72984,
+            "median": 0.0012131058692932128
+          }
+        ]
+      },
+      "exteriorShadowCasters": 324,
+      "eye": [
+        -35.38127967138661,
+        3.9565,
+        4.064342762289184
+      ],
+      "width": 1920,
+      "height": 1080,
+      "repeat": {
+        "peak": 0.65673828125,
+        "mean": 0.0028219235981546283,
+        "channelsAbove1eMinus5": 3016691
+      },
+      "fallback": {
+        "peak": 0.623779296875,
+        "mean": 0.0016334104346908598,
+        "channelsAbove1eMinus5": 1922856
+      },
+      "diagnosticTimingsMs": {
+        "submissions": [
+          17.299999997019768,
+          17.30000001192093,
+          18.400000005960464,
+          17.100000008940697,
+          17.299999997019768,
+          17.80000001192093,
+          17.399999991059303,
+          17.19999998807907,
+          18.299999997019768,
+          18.400000005960464,
+          17.900000005960464,
+          18,
+          19.900000005960464,
+          20.299999997019768,
+          22.099999994039536,
+          19,
+          21.30000001192093,
+          20.399999991059303,
+          19.19999998807907,
+          19.099999994039536,
+          24.899999991059303,
+          20.599999994039536,
+          21.299999997019768,
+          20.599999994039536,
+          19.700000002980232,
+          21.200000002980232,
+          19.200000002980232,
+          21.299999997019768,
+          20.899999991059303,
+          21.700000002980232,
+          19.900000005960464,
+          20.299999997019768
+        ],
+        "activePassSums": [
+          12.648448000000002,
+          12.517376,
+          12.845056000000001,
+          12.517376000000002,
+          12.648448,
+          12.910592000000001,
+          12.648448,
+          12.45184,
+          12.648448,
+          12.910592000000001,
+          12.845056000000001,
+          12.779520000000002,
+          13.238271999999998,
+          13.828095999999999,
+          14.221311999999998,
+          14.221312000000001,
+          14.548992,
+          14.942208,
+          14.41792,
+          14.155776,
+          15.663103999999999,
+          15.466496000000001,
+          15.007744,
+          14.942208,
+          14.680064,
+          14.614528,
+          14.352384,
+          14.548992,
+          14.942208,
+          15.07328,
+          15.07328,
+          14.876672000000001
+        ],
+        "medianSubmission": 19.450000002980232,
+        "medianActivePassSum": 14.221312
+      },
+      "regions": {
+        "skin": {
+          "eligiblePoints": 14,
+          "meanAbsoluteSunFractionError": {
+            "street": 0.14285714285714285,
+            "close": 0.14285714285714285
+          }
+        },
+        "shirt": {
+          "eligiblePoints": 71,
+          "meanAbsoluteSunFractionError": {
+            "street": 0.0,
+            "close": 0.0
+          }
+        }
+      }
+    },
+    "V2": {
+      "weight": 0,
+      "updates": false,
+      "cabinComponents": null,
+      "exteriorShadowCasters": 324,
+      "eye": [
+        -31.949999999999996,
+        4.300000000000001,
+        -31.000000000000007
+      ],
+      "width": 1920,
+      "height": 1080,
+      "repeat": {
+        "peak": 34.09375,
+        "mean": 0.033720958597638066,
+        "channelsAbove1eMinus5": 3742627
+      },
+      "fallback": {
+        "peak": 0,
+        "mean": 0,
+        "channelsAbove1eMinus5": 0
+      }
+    }
+  }
+}

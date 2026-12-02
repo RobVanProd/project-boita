@@ -1,3 +1,4 @@
+import { CabinSunVisibility } from './renderer/cabin-sun';
 import { batchSettlementCasters } from './renderer/vehicle-shadows';
 import { retainInstanceMatrixUploads } from './renderer/instance-matrix-uploads';
 import { TrafficReflections } from './atmosphere/traffic-reflections';
@@ -296,6 +297,7 @@ async function start(){
   const field=await loadCoastalIrradiance(query.get('skyVisibility')!=='legacy');
   if(query.get('probe')!=='off')field.bind(scene);
   atmosphere=new Atmosphere(scene,context.renderer,camera,getRenderProfile(quality),reflections,field,query.get('atmosphere')==='legacy');
+  if(context.backend==='webgpu' && quality!=='mobile') atmosphere.csm.cabinSun = new CabinSunVisibility(vehicles.hero, atmosphere.sun, camera);
   progress('Loading surface detail and skylight…',75);await awaitTextures();
   // Freeze the requested cloud phase before capturing the reflection sky.
   let firstDrawStart=0, launchMeshes=0;

@@ -12,6 +12,7 @@ p.add_argument("out", type=Path)
 p.add_argument("--linear", type=Path)
 p.add_argument("--reference", type=Path)
 p.add_argument("--local", type=Path, help="Optional bounded cabin sun source")
+p.add_argument("--close", type=Path, help="Optional driver-only close cascade")
 arg = p.parse_args()
 arg.out.mkdir(exist_ok=True, parents=True)
 cap = json.loads((arg.native / "capture.json").read_text())
@@ -40,6 +41,8 @@ for view, (x, y, w, h) in cap["crops"].items():
         }
         if arg.local:
             roots["cabin-local"] = arg.local
+        if arg.close:
+            roots["cabin-cascade"] = arg.close
         inputs = {
             k: json.loads((root / "capture.json").read_text())
             for k, root in roots.items()
@@ -234,6 +237,7 @@ for view, (x, y, w, h) in cap["crops"].items():
         "Linear comparison, same 17 taps",
         "Eight-metre first-cascade reference",
         "Six-metre cabin map",
+        "Close cascade for cabin receivers",
     ]
     for i, k in enumerate(modes):
         im = (

@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DirectionalLight, Group, OrthographicCamera, PerspectiveCamera, Scene, WebGLCoordinateSystem, WebGPUCoordinateSystem, type CoordinateSystem } from 'three';
+import { DirectionalLight, Group, Mesh, MeshStandardMaterial, OrthographicCamera, PerspectiveCamera, Scene, WebGLCoordinateSystem, WebGPUCoordinateSystem, type CoordinateSystem } from 'three';
 import { NodeFrame, type NodeBuilder } from 'three/webgpu';
 import { CameraBoundCSMShadowNode } from '../src/renderer/shadow-camera';
+import { CabinSunVisibility } from '../src/renderer/cabin-sun';
+import { RIGID_SHADOW_LAYER } from '../src/renderer/vehicle-shadows';
 
 function fixture(rendererCoordinates: CoordinateSystem = WebGPUCoordinateSystem, cameraCoordinates: CoordinateSystem = rendererCoordinates) {
   const camera = new PerspectiveCamera(49, 16 / 9, 0.1, 3000);
@@ -127,4 +129,34 @@ test('CSM refreshes real lens changes and follows current world pose without rec
   assert.equal(csm.sceneCamera, camera);
   assert.equal(csm.lights.length, 3, 'Repeated material setup must not allocate more cascades');
   assert.ok(csm.lights.every(light => light.position.toArray().every(Number.isFinite)));
+});
+
+
+test('the close cabin projection leaves the street cascades intact and stops updating at distance', () => {
+  const { csm, camera, builder } = fixture();
+  const vehicle = new Group(), skin = new Mesh(undefined, new MeshStandardMaterial()), outside = new Mesh();
+  skin.material.name = 'driver-anatomical-skin';
+  const seat = new Mesh(), face = new Mesh(), gaze = new Group();
+  seat.name = 'InteriorSeatsColor1';
+  gaze.userData.assetId = 'lee-perry-smith-head';
+  gaze.add(face);
+  vehicle.add(skin, outside, seat, gaze);
+  const streetSplits = [...csm.breaks], streetBounds = shadowBounds(csm);
+  const cabin = new CabinSunVisibility(vehicle, csm.light as DirectionalLight, camera);
+  csm.cabinSun = cabin;
+  assert.equal(cabin.includes(skin), true);
+  assert.equal(cabin.includes(outside), false);
+  assert.equal(cabin.includes(seat), true);
+  assert.equal(cabin.includes(face), true);
+  cabin.node.setup(builder);
+  assert.equal(cabin.node.lights.length, 1);
+  assert.ok(cabin.light.shadow!.camera.layers.isEnabled(RIGID_SHADOW_LAYER));
+  for (const [distance, weight] of [[2, 1], [6, 0.5], [12, 0], [3, 1]]) {
+    camera.position.set(0, 1.2, distance);
+    csm.updateBefore(new NodeFrame());
+    assert.equal(cabin.weight.value, weight);
+    assert.equal(cabin.light.shadow!.autoUpdate, weight > 0);
+    assert.deepEqual(csm.breaks, streetSplits);
+    assert.deepEqual(shadowBounds(csm), streetBounds);
+  }
 });

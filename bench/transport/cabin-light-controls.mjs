@@ -31,6 +31,25 @@ try {
   });
   page.on('pageerror', (e) => errors.push(e.message));
   if (study === 'frozen') await page.addInitScript(installGPUTimestamps);
+  if (process.env.BIOTA_SHADER_ERRORS === '1')
+    await page.addInitScript(() => {
+      for (const name of ['createBindGroupLayout', 'createPipelineLayout', 'createShaderModule']) {
+        const orig = GPUDevice.prototype[name];
+        GPUDevice.prototype[name] = function (desc) {
+          this.pushErrorScope('validation');
+          const item = orig.call(this, desc);
+          void this.popErrorScope().then((err) => {
+            if (err) console.error(name, desc.label ?? '', err.message);
+          });
+          if (name === 'createShaderModule')
+            void item.getCompilationInfo().then((info) => {
+              for (const m of info.messages.filter((q) => q.type === 'error'))
+                console.error('WGSL', m.lineNum, m.message);
+            });
+          return item;
+        };
+      }
+    });
   await page.goto(url.href, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(
     () => window.__BIOTA__?.ready || !document.querySelector('#unsupported')?.hidden,
@@ -62,7 +81,7 @@ try {
     minify: true,
   });
   await page.addScriptTag({ content: math.outputFiles[0].text });
-  const info = await page.evaluate(async (study) => {
+  const info = await page.evaluate(async ({ study, settled }) => {
     const a = window.__BIOTA_TRANSPORT__,
       app = window.__BIOTA__,
       d = app.getDiagnostics(false);
@@ -135,7 +154,14 @@ try {
         t.needsUpdate = true;
       }
     }
+    const cabinMembers = new Set();
+    hero.traverse((o) => cabinMembers.add(o));
+    const exteriorCasters = [];
+    a.scene.traverse((o) => {
+      if (o.isMesh && o.castShadow && !cabinMembers.has(o)) exteriorCasters.push(o);
+    });
     function restore() {
+      for (const o of exteriorCasters) o.castShadow = true;
       shadows.forEach((s, i) => {
         const original = shadowState[i];
         s.normalBias = original.normalBias;
@@ -176,6 +202,8 @@ try {
         });
       } else if (mode === 'no-receiver-shadow') {
         affected.forEach((o) => (o.receiveShadow = false));
+      } else if (mode === 'cabin-only') {
+        for (const o of exteriorCasters) o.castShadow = false;
       } else if (mode === 'no-cabin-casters') {
         all.forEach((o) => (o.castShadow = false));
       } else if (mode === 'no-gloss') {
@@ -280,8 +308,11 @@ try {
       const alphaCutouts = [];
       for (const o of all) {
         const s = o.material;
-        if (!s.visible || s.transparent || s.transmission > 0 || !s.colorWrite || !o.layers.isEnabled(0))
-          continue;
+        // Match the submitted depth geometry, including the rigid depth-only batches.
+        const casts = settled
+          ? o.castShadow && (o.layers.isEnabled(0) || o.layers.isEnabled(30))
+          : o.layers.isEnabled(0);
+        if (!s.visible || s.transparent || s.transmission > 0 || !s.colorWrite || !casts) continue;
         if (s.alphaTest > 0) {
           alphaCutouts.push(o.name);
           continue;
@@ -347,11 +378,19 @@ try {
       sunReference = {
         directions: rays.length,
         radiusDegrees: 0.266,
+        geometry: settled ? 'current posed production depth casters' : 'visible opaque car triangles',
         opaqueMeshes: obstacles.length,
         excludedCutouts: alphaCutouts,
       };
     }
-    window.__cabinControls = { a, poses, override, restore };
+    window.__cabinControls = {
+      a,
+      poses,
+      override,
+      restore,
+      witness,
+      exteriorCount: exteriorCasters.length,
+    };
     return {
       adapter: d.adapter,
       revision: d.commit,
@@ -372,6 +411,19 @@ try {
             normalBias: a.atmosphere.csm.cabinSun.light.shadow.normalBias,
             depthBias: a.atmosphere.csm.cabinSun.light.shadow.bias,
             depthAllocated: !!a.atmosphere.csm.cabinSun.light.shadow.map?.depthTexture,
+            gpuAttachments: ['texture', 'depthTexture'].map((key) => {
+              const attachment = a.atmosphere.csm.cabinSun.light.shadow.map?.[key];
+              const gpu = attachment && a.renderer.backend.get(attachment)?.texture;
+              return {
+                slot: key,
+                format: gpu?.format ?? null,
+                width: gpu?.width ?? null,
+                height: gpu?.height ?? null,
+                layers: gpu?.depthOrArrayLayers ?? null,
+                samples: gpu?.sampleCount ?? null,
+                mips: gpu?.mipLevelCount ?? null,
+              };
+            }),
             receivers: groups.map((g) => g.filter((o) => a.atmosphere.csm.cabinSun.includes(o)).length),
           }
         : null,
@@ -385,16 +437,51 @@ try {
         ]),
       ),
     };
-  }, study);
+  }, { study, settled: process.argv.includes('--settled') });
   await writeFile(
     path.join(out, 'capture.json'),
     JSON.stringify({ bundle, source: url.href, info, crops }, null, 2),
   );
+  await page.evaluate((strict) => {
+    const controls = window.__cabinControls;
+    controls.stability = [];
+    controls.read = async (view, label) => {
+      if (!strict) return controls.a.captureLinear(view);
+      const { a, lockedCamera } = controls;
+      if (lockedCamera) {
+        a.camera.copy(lockedCamera, false);
+        a.camera.updateMatrixWorld(true);
+      }
+      // Submit the changed caster/material state on the normal renderer first.
+      await new Promise(requestAnimationFrame);
+      a.pipeline.render();
+      if (lockedCamera) {
+        a.camera.copy(lockedCamera, false);
+        a.camera.updateMatrixWorld(true);
+      }
+      let prior;
+      for (let frame = 1; frame <= 6; frame++) {
+        await new Promise(requestAnimationFrame);
+        const field = await a.captureLinear(view);
+        const digest = Array.from(
+          new Uint8Array(await crypto.subtle.digest('SHA-256', field.data.buffer)),
+          (v) => v.toString(16).padStart(2, '0'),
+        ).join('');
+        if (digest === prior) {
+          controls.stability.push({ label, frame, digest });
+          return field;
+        }
+        prior = digest;
+      }
+      throw Error('Unstable native readback at ' + label);
+    };
+  }, process.argv.includes('--settled'));
   for (const [preset, crop] of Object.entries(crops)) {
     await page.evaluate((p) => {
       const { a, poses } = window.__cabinControls;
       a.camera.copy(poses[p], false);
       a.camera.updateMatrixWorld();
+      window.__cabinControls.lockedCamera = a.camera.clone(false);
       a.pipeline.resetHistory();
     }, preset);
     const filterStudy = [
@@ -437,7 +524,7 @@ try {
       await page.evaluate((m) => window.__cabinControls.override(m), mode);
       for (const view of views) {
         const data = await page.evaluate(
-          async ({ view, crop }) => {
+          async ({ view, crop, label }) => {
             const { a } = window.__cabinControls;
             if (view === 'display') {
               a.pipeline.resetHistory();
@@ -447,7 +534,7 @@ try {
               }
               return a.renderer.domElement.toDataURL('image/png').split(',')[1];
             }
-            const { width, data } = await a.captureLinear(view);
+            const { width, data } = await window.__cabinControls.read(view, label);
             const [x, y, w, h] = crop,
               dest = new Float32Array(w * h * 3);
             for (let j = 0; j < h; j++)
@@ -467,7 +554,7 @@ try {
               r.readAsDataURL(zip);
             });
           },
-          { view, crop },
+          { view, crop, label: `${preset} ${mode} ${view}` },
         );
         await writeFile(
           path.join(out, [preset, mode, view].join('-') + (view === 'display' ? '.png' : '.f32.gz')),
@@ -499,6 +586,149 @@ try {
       await writeFile(path.join(out, preset + '-timing.json'), JSON.stringify(timing));
     }
   }
+  if (process.argv.includes('--range')) {
+    const range = await page.evaluate(async (crops) => {
+      const { a, poses, restore } = window.__cabinControls,
+        cabin = a.atmosphere.csm.cabinSun;
+      if (!cabin) throw Error('Missing ordinary close-cabin source');
+      const result = {},
+        sourceUpdate = cabin.update;
+      const difference = (a, b) => {
+        let peak = 0,
+          sum = 0,
+          changed = 0;
+        for (let i = 0; i < a.length; i++) {
+          if ((i & 3) === 3) continue;
+          const d = Math.abs(a[i] - b[i]);
+          peak = Math.max(peak, d);
+          sum += d;
+          changed += Number(d > 1e-5);
+        }
+        return { peak, mean: sum / (a.length * 0.75), channelsAbove1eMinus5: changed };
+      };
+      const beauty = async () => {
+        a.pipeline.resetHistory();
+        for (let i = 0; i < 20; i++) {
+          await new Promise(requestAnimationFrame);
+          a.pipeline.render();
+        }
+        return a.renderer.domElement.toDataURL('image/png').split(',')[1];
+      };
+      for (const preset of ['V1', 'V5', 'V7', 'V2']) {
+        restore();
+        window.__BIOTA__.setPreset(preset);
+        if (poses[preset]) a.camera.copy(poses[preset], false);
+        a.camera.updateMatrixWorld(true);
+        window.__cabinControls.lockedCamera = a.camera.clone(false);
+        a.pipeline.resetHistory();
+        const first = await a.captureLinear('direct'),
+          state = { weight: cabin.weight.value, updates: cabin.light.shadow.autoUpdate };
+        const standard = await window.__cabinControls.read('direct', preset + ' range close');
+        const near = preset === 'V5' || preset === 'V7';
+        const closeImage = near ? await beauty() : null;
+        try {
+          cabin.update = function (camera) {
+            sourceUpdate.call(this, camera);
+            this.weight.value = 0;
+            this.light.shadow.autoUpdate = false;
+          };
+          const ordinary = await window.__cabinControls.read('direct', preset + ' range street');
+          const streetImage = near ? await beauty() : null;
+          let directSamples = [],
+            cabinComponents = null;
+          if (near) {
+            const controls = window.__cabinControls;
+            const rows = controls.witness[preset].filter((w) => w.cabinSunVisibility !== undefined);
+            directSamples = rows.map(({ x, y }) => ({ x, y }));
+            const measure = async (fieldName, view = 'direct') => {
+              const field = await controls.read(view, preset + ' ' + fieldName);
+              directSamples.forEach((sample, i) => {
+                const { x, y, line } = rows[i],
+                  cell = 4 * (y * field.width + x),
+                  d = field.data;
+                if (view !== 'albedo') {
+                  sample[fieldName] = 0.2126 * d[cell] + 0.7152 * d[cell + 1] + 0.0722 * d[cell + 2];
+                  return;
+                }
+                let interior = true;
+                for (let dy = -2; dy <= 2; dy++)
+                  for (let dx = -2; dx <= 2; dx++) {
+                    const k = cell + 4 * (dy * field.width + dx);
+                    if (d[k + line] < 0.98 || d[k + 1 - line] + d[k + 2] >= 0.01) interior = false;
+                  }
+                sample.materialInterior = interior;
+              });
+              return view === 'albedo' ? field : null;
+            };
+            controls.override('cabin-only');
+            await measure('cabinOnlyStreet');
+            cabin.update = sourceUpdate;
+            await measure('cabinOnlyClose');
+            controls.override('no-receiver-shadow');
+            await measure('unshadowed');
+            controls.override('id');
+            const ids = await measure('id', 'albedo');
+            restore();
+            const [left, top, w, h] = crops[preset],
+              pixels = [[], [], []];
+            for (let y = top; y < top + h; y++)
+              for (let x = left; x < left + w; x++) {
+                const k = 4 * (y * ids.width + x);
+                for (let c = 0; c < 3; c++)
+                  if (
+                    ids.data[k + c] > 0.98 &&
+                    ids.data[k + ((c + 1) % 3)] + ids.data[k + ((c + 2) % 3)] < 0.01
+                  )
+                    pixels[c].push(k);
+              }
+            cabinComponents = {};
+            for (const component of ['albedo', 'indirect', 'reflections', 'direct']) {
+              const field =
+                component === 'direct'
+                  ? standard
+                  : await controls.read(component, preset + ' normal ' + component);
+              cabinComponents[component] = pixels.map((indices) => {
+                const sorted = indices
+                  .map(
+                    (k) => 0.2126 * field.data[k] + 0.7152 * field.data[k + 1] + 0.0722 * field.data[k + 2],
+                  )
+                  .sort((a, b) => a - b);
+                return { pixels: sorted.length, median: sorted[Math.floor(sorted.length / 2)] ?? null };
+              });
+            }
+          }
+          result[preset] = {
+            ...state,
+            closeImage,
+            streetImage,
+            directSamples,
+            cabinComponents,
+            exteriorShadowCasters: window.__cabinControls.exteriorCount,
+            eye: a.camera.position.toArray(),
+            width: standard.width,
+            height: standard.height,
+            repeat: difference(first.data, standard.data),
+            fallback: difference(standard.data, ordinary.data),
+          };
+        } finally {
+          cabin.update = sourceUpdate;
+        }
+      }
+      return result;
+    }, crops);
+    for (const [preset, row] of Object.entries(range))
+      for (const key of ['closeImage', 'streetImage']) {
+        if (row[key])
+          await writeFile(path.join(out, `${preset}-${key}.png`), Buffer.from(row[key], 'base64'));
+        delete row[key];
+      }
+    await writeFile(path.join(out, 'range.json'), JSON.stringify(range, null, 2));
+  }
+  if (process.argv.includes('--settled'))
+    await writeFile(
+      path.join(out, 'stability.json'),
+      JSON.stringify(await page.evaluate(() => window.__cabinControls.stability), null, 2),
+    );
 } finally {
   await browser.close();
 }

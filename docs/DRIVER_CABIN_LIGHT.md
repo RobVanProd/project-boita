@@ -1,18 +1,45 @@
 # Driver and dashboard lighting controls
 
-The camera sees repeated bands across the driver's forearm and sleeve in the existing noon cockpit. The reviewed frame uses the anatomically connected arm rig. We hold the camera, pose, geometry, material inputs, weather, simulation time 42, exposure and native 1920 Ã— 1080 resolution fixed across controls.
+The camera sees repeated bands across the driver's forearm and sleeve in the existing noon cockpit. The reviewed frame uses the anatomically connected arm rig. We hold the camera, pose, geometry, material inputs, weather, simulation time 42, exposure and native 1920 × 1080 resolution fixed across controls.
 
 ## Measured components
 
 ![Registered cockpit and its material, normal, direct, shadow and indirect controls](media/cabin-light/V5-cabin-controls.jpg)
 
-The stepped forearm remains in the direct-only and specular-free renders. Its albedo is constant. The GPU shading normals follow the smoothly interpolated posed normals within 0.02Â° at the registered V5 samples. Removing receiver shadowing reduces the summed direct-luminance changes across the nine fully registered forearm edges from 0.295 to 0.031. Removing car casters alone reduces this to 0.134. Removing specular leaves 0.273. The tree and car still cast physically relevant shadows in ordinary rendering. The V7 line crosses different surface orientations and has a smaller shadow contribution to its largest pixel changes. The cotton weave itself generates high-frequency variation in both views. [Exterior controls](media/cabin-light/V7-cabin-controls.jpg) Â· [Raw registered edge and material measurements](media/cabin-light/cabin-light.json)
+The stepped forearm remains in the direct-only and specular-free renders. Its albedo is constant. The GPU shading normals follow the smoothly interpolated posed normals within 0.02° at the registered V5 samples. Removing receiver shadowing reduces the summed direct-luminance changes across the nine fully registered forearm edges from 0.295 to 0.031. Removing car casters alone reduces this to 0.134. Removing specular leaves 0.273. The tree and car still cast physically relevant shadows in ordinary rendering. The V7 line crosses different surface orientations and has a smaller shadow contribution to its largest pixel changes. The cotton weave itself generates high-frequency variation in both views. [Exterior controls](media/cabin-light/V7-cabin-controls.jpg) Â· [Raw registered edge and material measurements](media/cabin-light/cabin-light.json)
 
-In V5 the tagged dashboard/gasket material pixels have median albedo luminance 0.0037, median indirect diffuse 0.0004 and median reflected environment 0.0042. Median opaque outgoing luminance is 0.0201. By comparison, the forearm has mean albedo 0.3127, mean direct 0.1258 and mean diffuse indirect 0.1128. The V7 crop sees a different mixture of dashboard surfaces, with median albedo 0.1175. The dark interior includes very dark substrates while skin receives substantial indirect light. These results isolate the contributing signals; physical calibration of the cabin still needs a matched lighting reference. [Prior independent cabin-opening survey](CABIN_REFLECTIONS.md)
+In V5 the tagged dashboard/gasket material pixels have median albedo luminance 0.0037, median indirect diffuse 0.0004 and median reflected environment 0.0042. Median opaque outgoing luminance is 0.0201. By comparison, the forearm has mean albedo 0.3127, mean direct 0.1258 and mean diffuse indirect 0.1128. The V7 crop sees a different mixture of dashboard surfaces, with median albedo 0.1175. The dark interior includes very dark substrates while skin receives substantial indirect light. Physical calibration of the cabin still needs a matched lighting reference. [Prior independent cabin-opening survey](CABIN_REFLECTIONS.md)
+
+## Close cabin shadows
+
+![Same camera and sun. The right view uses a closer shadow projection for the driver and dashboard](media/cabin-light/V5-cabin-close.jpg)
+
+The full-quality WebGPU renderer now uses an additional close sun projection for the driver, head scan, cabin controls, seats and interior panels. The same occluders cast it as the street shadow, including the cabin roof, vegetation, and rigid components on the vehicle shadow layer. Its coverage is 11.35 m wide at the registered lens, with 2,048 texels per side, giving 5.54 mm per texel in the light’s projection plane. The original street projections remain available as the viewer moves away. The local contribution is full within five metres of the cab center and fades to zero at seven metres. [View through the windshield](media/cabin-light/V7-cabin-close.jpg)
+
+The matched street images show finer shadows crossing both the sleeve and forearm. The indirect-light field, exposure and glass response are common to both images. The near-field map allocates one single-sample 2,048 by 2,048 RGBA8 color attachment (16 MiB) and one depth24plus attachment. The implementation-dependent physical depth allocation was not measured.
+
+### Current production-rig check
+
+The full-street visual pair switches only the cabin shadow source. Both frames settle for 20 draws with the same time, camera, scene and display transform. A separate geometric control keeps the street visible and disables exterior shadow casters for its direct-light readbacks. It traces the frozen car's actual shadow-casting depth meshes, including the combined rigid casters and deformed arms, using 13 directions across the solar disk. All hardware fractions are normalized by the unshadowed direct radiance at the same pixel. The two-pixel material-ID margin and minimum unshadowed luminance of 0.004 apply equally to both sources. Two consecutive identical SHA-256 hashes on the entire 1920 by 1080 float buffer must follow a normal rendered frame for each measurement. [Native configuration and readback hashes](media/cabin-light/release-cabin.json) · [Per-pixel sun witnesses](media/cabin-light/release-cabin-witnesses.csv)
+
+The release control retained 28 posed or rigidly batched car casters and temporarily disabled 324 exterior mesh casters. Each of the 30 native fields matched on its first two measured reads. The following values are mean absolute errors in the sun visibility fraction.
+
+| Current registered region | Eligible pixels | Original street map | Close cabin map |
+| --- | ---: | ---: | ---: |
+| V5 forearm | 59 | 0.0040 | 0.0000 |
+| V5 sleeve | 102 | 0.0046 | 0.0000 |
+| V7 forearm | 14 | 0.1429 | 0.1429 |
+| V7 sleeve | 71 | 0.0000 | 0.0000 |
+
+The geometric reference had clear sun at 244 of these 246 points. At the two remaining V7 pixels, (710, 830) and (741, 821), the forearm or hand blocked all 13 reference rays, while both runtime maps returned full sun. The modest differences in this isolated car test and the much larger changes in the full-street images indicate that exterior casters produce much of the visible change. The isolated rays give no ground truth for foliage shadows. From the V1 and V2 far cameras, all 6,220,800 direct-radiance channels matched exactly with the close source switched on or off. The local map disabled its updates at both positions.
+
+The current opaque V5 dashboard/gasket region contained 103,278 pixels, with median albedo luminance 0.00370, direct radiance 0.00221, diffuse indirect radiance 0.000343, and reflected radiance 0.00405. The skin medians were 0.421, 0.118, 0.151 and 0.0181 respectively. Surface selection also matters: the V7 dashboard/gasket region had an albedo median of 0.118. These material and light terms explain why increasing cabin exposure would change much more than the dark dashboard. Their absolute calibration still needs a matched cabin-lighting reference.
+
+The immutable full-asset build was measured on the Radeon RX 7800 XT at native 1080p. Median CPU submission and active GPU pass sums across 32 diagnostic renders were 21.55 / 15.79 ms at V5 and 19.45 / 14.22 ms at V7. The raw samples accompany the configuration. These snapshot timings do not establish paced-route throughput.
 
 ## Registered comparisons
 
-The V5 cabin image uses the 680 Ã— 480 crop at (350, 570). The V7 exterior image uses the same crop size at (620, 390). The forearm and shirt lines in V5 run from (879, 966) to (926, 797) and from (523, 836) to (814, 924). V7 uses (704, 832) to (871, 784) and (840, 670) to (1092, 754). Coordinates start at the top left. The capture records actual material IDs and preserves a two-pixel interior margin. The independent triangle rays interpolate vertex normals in the posed skinned geometry.
+The V5 cabin image uses the 680 × 480 crop at (350, 570). The V7 exterior image uses the same crop size at (620, 390). The forearm and shirt lines in V5 run from (879, 966) to (926, 797) and from (523, 836) to (814, 924). V7 uses (704, 832) to (871, 784) and (840, 670) to (1092, 754). Coordinates start at the top left. The capture records actual material IDs and preserves a two-pixel interior margin. The independent triangle rays interpolate vertex normals in the posed skinned geometry.
 
 For adjacent samples of the same surface within 6 mm of each other, a band edge has an absolute scene-linear opaque-luminance change of at least 2.5% of their mean, using a 0.02 luminance floor. This statistic describes local transitions along the registered lines. It cannot establish the cause on its own.
 
@@ -25,24 +52,24 @@ The original colors remain available through both the ordinary glass and the opa
 
 ## Sampling, shadow extent and sunlight through the cab
 
-Three.js r181 samples 17 depth comparisons. The nearest cascade covers 86.08 m across 2,048 texels, or 42 mm per texel, and offsets receivers 65 mm along the geometric normal. Those distances are appreciable on a driver's forearm. The following fresh builds use the same later textured driver, sun and registered cameras. They open separate browsers and create the comparison textures with their intended filters. The eight-metre control reduces the closest map's width to 11.41 m, or 5.6 mm per texel, keeping all three map sizes and the other two splits fixed. [Source fingerprints](media/cabin-light/source-inputs.json) · [Build hashes, view matrices, visibility and timing samples](media/cabin-light/cabin-shadow-filter.json)
+Three.js r181 samples 17 depth comparisons. The nearest cascade covers 86.08 m across 2,048 texels, or 42 mm per texel, and offsets receivers 65 mm along the geometric normal. Those distances are appreciable on a driver's forearm. These historical single-read controls use the earlier textured driver, sun and registered cameras. They open separate browsers and create the comparison textures with their intended filters. The settled current-rig check above supersedes single reads for production acceptance. The eight-metre control reduces the closest map's width to 11.41 m, or 5.6 mm per texel, keeping all three map sizes and the other two splits fixed. [Source fingerprints](media/cabin-light/source-inputs.json) · [Build hashes, view matrices, visibility and timing samples](media/cabin-light/cabin-shadow-filter.json)
 
 ![Cockpit view and shadow fraction through the same textured driver and cab](media/cabin-light/V5-shadow-comparison.jpg)
 
 We also traced 13 rays within the sun's 0.266° angular radius from each sampled posed surface. Rays tested 56 opaque vehicle meshes in world space with a seven-metre limit. No alpha-cutout meshes were omitted from this specimen. Only points with at least 90% exterior visibility in the car-casters-off control enter the comparison. Error is the mean absolute difference between direct visibility in the renderer and the fraction of unobstructed rays. [Exterior windshield view and shadow fraction](media/cabin-light/V7-shadow-comparison.jpg)
 
-| Region | Eligible points | Original | Linear comparison | Eight-metre first split | Pickup-centered 1,024� map |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| V5 forearm | 19 | 0.289 | 0.302 | 0.114 | 0.057 |
-| V5 sleeve | 37 | 0.119 | 0.143 | 0.000 | 0.650 |
-| V7 forearm | 10 | 0.487 | 0.488 | 0.286 | 0.228 |
+| Region | Eligible points | Original | Linear comparison | Eight-metre first split | Pickup-centered 1,024² map | Cabin-only close cascade |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| V5 forearm | 19 | 0.289 | 0.302 | 0.114 | 0.057 | 0.119 |
+| V5 sleeve | 37 | 0.119 | 0.143 | 0.000 | 0.650 | 0.000 |
+| V7 forearm | 10 | 0.487 | 0.488 | 0.286 | 0.228 | 0.253 |
 | V7 sleeve | 0 | — | — | — |
 
 Linear comparison alone reduced adjacent V5 forearm visibility jumps above 0.04 from 120 to 47 per thousand eligible pixel pairs. The sleeve fell from 22 to 0.5. Both regions moved farther from the independent geometric result. The eight-metre control improved geometric agreement while revealing sharper internal occluders. Changing a global split would reassign street shadows from eight metres to the original first split, so the resolution control remains experimental.
 
-A fourth build retained the original street cascades and used a six-metre-wide, 1,024� map for the driver and dashboard at close range. Its 6 mm normal offset and 0.00002 depth bias improved agreement on the skin in both views. The V5 sleeve failed the comparison. Removing the car casters showed that the separate local map also changed the visible contribution of exterior occluders at the registered sleeve points. Mean exterior visibility fell from 0.980 to 0.532. Only four sleeve points remained at least 90% exterior-clear in every build. On those four, dividing composite visibility by each build�s own exterior visibility gave cabin-occlusion errors of 0.145 in the original and 0.352 in the local-map candidate. The public street keeps its original shadow behavior while this configuration is investigated.
+A fourth build retained the original street cascades and used a six-metre-wide, 1,024² map for the driver and dashboard at close range. Its 6 mm normal offset and 0.00002 depth bias improved agreement on the skin in both views. The V5 sleeve failed the comparison. Removing the car casters showed that the separate local map also changed the visible contribution of exterior occluders at the registered sleeve points. Mean exterior visibility fell from 0.980 to 0.532. Only four sleeve points remained at least 90% exterior-clear in every build. On those four, dividing composite visibility by each build’s own exterior visibility gave cabin-occlusion errors of 0.145 in the original and 0.352 in the local-map candidate. This pickup-centered configuration was rejected.
 
-Median CPU submission and active GPU pass sums in milliseconds were 21.95 / 15.73 at V5 and 18.10 / 12.48 at V7 for the original. Linear comparison measured 20.00 / 14.29 and 16.40 / 11.34, and the shorter split measured 21.25 / 14.94 and 16.25 / 11.27. The pickup-centered map measured 22.55 / 15.99 and 19.60 / 13.89. Each value describes 32 diagnostic renders in one session. Small timing differences need a paced repeated test before they support a performance claim.
+Median CPU submission and active GPU pass sums in milliseconds were 21.95 / 15.73 at V5 and 18.10 / 12.48 at V7 for the original. Linear comparison measured 20.00 / 14.29 and 16.40 / 11.34, and the shorter split measured 21.25 / 14.94 and 16.25 / 11.27. The pickup-centered map measured 22.55 / 15.99 and 19.60 / 13.89. The cabin-only close cascade measured 22.20 / 15.99 and 18.50 / 13.11. Each value describes 32 diagnostic renders in one session. Small timing differences need a paced repeated test before they support a performance claim.
 
 An earlier attempt to change an allocated depth texture's filter and re-upload it at runtime reduced V5 mean skin visibility from 0.620 to 0.022. Restoring the setting on that texture failed to recover its original result. The source-built comparisons above use fresh allocations throughout.
 
@@ -55,4 +82,6 @@ node bench/transport/cabin-light-controls.mjs http://127.0.0.1:5550 output/base 
 node bench/transport/cabin-light-controls.mjs http://127.0.0.1:5551 output/linear EXPECTED_LINEAR_SHA frozen
 node bench/transport/cabin-light-controls.mjs http://127.0.0.1:5552 output/short-split EXPECTED_SHORT_SPLIT_SHA frozen
 python bench/transport/score-cabin-filter.py output/base output/report --linear output/linear --reference output/short-split
+node bench/transport/cabin-light-controls.mjs http://127.0.0.1:5588 output/production EXPECTED_PRODUCTION_SHA frozen --range --settled
+python bench/transport/score-cabin-release.py output/production output/report
 ```
