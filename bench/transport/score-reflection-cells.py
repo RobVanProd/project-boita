@@ -35,17 +35,22 @@ for kind in ('old', 'stable'):
     summary[kind]['coverageDifference'] = difference(pmrem(a,'coverage'),pmrem(b,'coverage'))
 assert all(summary['stable'][k] for k in ('lit','silhouettes')), summary
 (args.out/'probes.json').write_text(json.dumps({'partitions':receipts,'agreementAcrossWidths':summary},indent=2)+'\n')
-canvas = Image.new('RGB',(1050,508),(23,28,30))
+canvas = Image.new('RGB',(1044,638),(23,28,30))
 draw=ImageDraw.Draw(canvas)
 draw.text((15,8),'Roadside reflection probe | wet station',font=font(24),fill='white')
 for row,kind in enumerate(('old','stable')):
     a,b = [pmrem(kind+'-'+str(w),'radiance') for w in (128,256)]
-    for col,values in enumerate((a,b,np.abs(a-b)*12)):
+    for col,values in enumerate((a,b,np.abs(a-b))):
         display=np.clip(1.055*np.maximum(values,0)**(1/2.4)-.055,0,1)
-        image=Image.fromarray((display*255+.5).astype('uint8'))
-        image.thumbnail((334,175))
-        x,y=14+col*345,46+row*229
-        label=('Batch bounds' if kind=='old' else 'Individual placements')+' | '+['128 m','256 m','difference, 12x linear'][col]
+        if col == 2:
+            changed=np.any(values>0,axis=2)
+            pixels=np.zeros((*changed.shape,3),dtype='uint8')
+            pixels[changed]=[255,183,70]
+        else:
+            pixels=(display*255+.5).astype('uint8')
+        image=Image.fromarray(pixels)
+        x,y=14+col*345,46+row*296
+        label=('Batch bounds' if kind=='old' else 'Individual placements')+' | '+['128 m','256 m','changed radiance texels'][col]
         draw.text((x,y),label,font=font(16),fill='white')
         canvas.paste(image,(x,y+29))
 canvas.save(args.out/'reflection-probes.jpg',quality=93)
