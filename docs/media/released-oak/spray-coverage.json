@@ -1,0 +1,25 @@
+{
+  "view": "back",
+  "nativeFoliagePixels": 23936,
+  "alphaTest": 0.28,
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "differingExportedAlphaTexels": 0,
+  "original": {
+    "identifiedPixels": 21352,
+    "jointWithNative": 21055,
+    "maskIoU": 0.8688565179713613
+  },
+  "invertedV": {
+    "identifiedPixels": 20753,
+    "jointWithNative": 18839,
+    "maskIoU": 0.7287814313346228
+  },
+  "fixedMip2Alpha": {
+    "identifiedPixels": 22844,
+    "jointWithNative": 22492,
+    "maskIoU": 0.9260540184453228
+  }
+}

@@ -32,6 +32,8 @@ Each measurement uses pixels where removing native wood changes albedo and both 
 
 The backlit and overcast images show noticeably denser, darker sprays in WebGPU. Removing the sprays from the native albedo pass changed 23,936 pixels in the backlit view. The Cycles material-ID pass selected 21,352 foliage pixels at the same camera. In front light those counts were 18,900 and 16,304. These two mask methods respond differently to subpixel edges.
 
+All 1,048,576 exported alpha texels match the released PNG exactly. The UV transform is the identity and the browser reports `flipY=true`; the exporter transfers the same UVs to Blender. In a backlit Cycles control, reversing the atlas vertically lowered the intersection-over-union of the native and Cycles foliage masks from **0.869 to 0.729**. In a separate control, with the original orientation and pigment, averaging only alpha over 4 × 4 texels before thresholding raised the overlap to **0.926**. Cycles then identified 22,844 foliage pixels. Filtering accounts for a measurable part of the apparent canopy thickness. This fixed-footprint control approximates one level of minification; the runtime selects a footprint per fragment. [Alpha sampling control](media/released-oak/spray-coverage.json)
+
 On the joint foliage mask with a one-pixel margin, the runtime composite is 76.3% below Cycles backlit, 64.8% below front-lit and 75.8% below overcast. The masks contain 11,832, 7,842 and 11,837 pixels respectively. They can include different individual blades or different proportions of bright background along the primary rays. This compares the appearance of the crown, including transmission and filtering. The [original resolved-blade experiment](OAK_MATCHED_LIGHT.md#individual-leaves) remains useful for separating those effects. The released tree measurements retain the authored brightness settings.
 
 ![Street field, isolated field, Cycles, paired sky contributions and paired bounce contributions](media/released-oak/matched-oak-light.jpg)
@@ -69,4 +71,5 @@ python bench/transport/oak-study-reference.py "$work/frozen" --materials authore
 python bench/transport/oak-field-reference.py "$work/frozen" "$work/matched" --no-blade-cameras --samples 64 --threads 3
 node bench/transport/oak-field-native.mjs $url "$work/frozen" "$work/matched"
 python bench/transport/oak-field-score.py "$work/frozen" "$work/matched" "$work/review"
+python bench/transport/oak-spray-coverage.py "$work/frozen" "$work/matched" "$work/review/spray-coverage.json" --threads 3
 ```
