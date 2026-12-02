@@ -37,6 +37,12 @@ The workshop and bank holdouts show flat, open grass beyond the rooted strip, wi
 The independent night drive also exposed repeated bright horizontal marks under the hero rear bumper in motion. Preserve that recording and reproduce the effect in matched motion before editing the night lighting.
 
 
+### Grass-to-ground contact
+
+An independent vertical ray through each of 164,863 production instance origins found 12,335 more than a centimetre above the terrain and 13,353 more than a centimetre below. The most deeply buried origin was 11.43 cm beneath the surface. The meadow, dune, photographic verge, rosette and pennywort placements had sampled the continuous design height between terrain vertices. The renderer draws triangles across those vertices. The bank runners already used triangle heights.
+
+Low plants now sit on the drawn triangles and use the local triangle heights for orientation. The same 164,863 origins all fall within 0.002 mm of their independently raycast surface. In the standing-bank window, 516 of 6,062 origins previously exceeded one centimetre, and zero do after placement. These distances establish root contact. Blade shape, visible soil coverage and distance transitions need their own comparisons. [Counts by plant group](media/coastal-candidate/ground-contact.json) · [Reproducible survey](../bench/transport/ground-contact.ts)
+
 ### Driver scalp
 
 In the ordinary passenger view, two skin-coloured patches broke through the driver's dark hair. The original hair was shaped around cross-sections of an approximate head. Each hair shell and lock now fits the first skin intersection on a horizontal ray through the actual released head. A local mask keeps the ear clear. The procedural head still uses its authored hairline.

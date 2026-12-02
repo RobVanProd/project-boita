@@ -1,0 +1,146 @@
+{
+  "before": {
+    "units": "mm above vertical triangle intersection",
+    "seed": 20261201,
+    "standingBank": "-28 < x < -5; -36 < z < 0 metres",
+    "statistics": {
+      "Bank grass runners": {
+        "count": 35978,
+        "min": -0.00034372047963415753,
+        "median": -1.8167156667914242e-07,
+        "max": 0.000333797437690464,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "all": {
+        "count": 164863,
+        "min": -114.28975568357913,
+        "median": 0,
+        "max": 57.643060886128694,
+        "above10mm": 12335,
+        "belowMinus10mm": 13353
+      },
+      "standingBank": {
+        "count": 6062,
+        "min": -28.10700568321778,
+        "median": -2.687933431388956e-06,
+        "max": 28.380899911340407,
+        "above10mm": 163,
+        "belowMinus10mm": 353
+      },
+      "Meadow grass": {
+        "count": 107484,
+        "min": -114.28975568357913,
+        "median": 0,
+        "max": 55.74047773782809,
+        "above10mm": 10076,
+        "belowMinus10mm": 10526
+      },
+      "Dune grass": {
+        "count": 14000,
+        "min": -28.064139366897223,
+        "median": -2.23578409907077,
+        "max": 57.643060886128694,
+        "above10mm": 1313,
+        "belowMinus10mm": 2381
+      },
+      "Photographic verge": {
+        "count": 1420,
+        "min": -25.86754256762447,
+        "median": 0,
+        "max": 24.34738435386663,
+        "above10mm": 86,
+        "belowMinus10mm": 54
+      },
+      "Coastal rosettes": {
+        "count": 3867,
+        "min": -29.517434477746463,
+        "median": 0.2370825052651071,
+        "max": 32.892654760807716,
+        "above10mm": 531,
+        "belowMinus10mm": 303
+      },
+      "Pennywort": {
+        "count": 2114,
+        "min": -29.122884396031168,
+        "median": 3.344757790159747,
+        "max": 25.931309838014727,
+        "above10mm": 329,
+        "belowMinus10mm": 89
+      }
+    }
+  },
+  "after": {
+    "units": "mm above vertical triangle intersection",
+    "seed": 20261201,
+    "standingBank": "-28 < x < -5; -36 < z < 0 metres",
+    "statistics": {
+      "Bank grass runners": {
+        "count": 35978,
+        "min": -0.00034372047963415753,
+        "median": -1.8167156667914242e-07,
+        "max": 0.000333797437690464,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "all": {
+        "count": 164863,
+        "min": -0.001901555044980796,
+        "median": 0,
+        "max": 0.0018938380890176632,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "standingBank": {
+        "count": 6062,
+        "min": -0.00016449956774522434,
+        "median": 8.386322747355734e-07,
+        "max": 0.00017570163635127756,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "Meadow grass": {
+        "count": 107484,
+        "min": -0.001901555044980796,
+        "median": 0,
+        "max": 0.0018938380890176632,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "Dune grass": {
+        "count": 14000,
+        "min": -0.00037318392998031413,
+        "median": -2.729692027969577e-07,
+        "max": 0.00033043706793023375,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "Photographic verge": {
+        "count": 1420,
+        "min": -0.00021470130207035254,
+        "median": 0,
+        "max": 0.000189069666589603,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "Coastal rosettes": {
+        "count": 3867,
+        "min": -0.00035661435049405554,
+        "median": 0,
+        "max": 0.000276118676367787,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "Pennywort": {
+        "count": 2114,
+        "min": -0.0001832530500678331,
+        "median": 2.058641257463023e-06,
+        "max": 0.00023649292302252434,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      }
+    }
+  },
+  "scope": "Actual instance matrix origins of six production vegetation classes. Direct vertical raycasts against a separate BVH of the graded terrain. Same seed and placement counts. Barycentric root placement also supplies the slope for each instance.",
+  "baseline": "c0be0d8a33b11f48f8764048f6de55ddb5b6bdec"
+}

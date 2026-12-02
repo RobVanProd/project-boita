@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
-import { DataTexture, Group, InstancedMesh, Mesh } from 'three';
+import { DataTexture, Group, InstancedMesh, Mesh, Raycaster, Vector3 } from 'three';
 import { prepareVergeAsset } from '../src/vegetation/verge-scan';
 import { createVegetation } from '../src/vegetation';
 import { layout } from '../src/world/layout';
@@ -43,6 +43,26 @@ test('licensed verge uses checked source specimens, textures and bounded instanc
     assert.ok(clumps >= 800 && triangles < 1_650_000, 'tufts should fill habitat patches within their authored budget');
     assert.equal(vegetation.assets.find(a => a.id===manifest.id)?.count, clumps * 3);
     assert.ok(scans.every(m => m.frustumCulled && !m.castShadow && m.receiveShadow));
+    // The analytic grade misses the triangulated surface on parts of the
+    // shoulder. Check a real placement from each affected population.
+    const down=new Vector3(0,-1,0), ray=new Raycaster();
+    for(const prefix of ['Meadow grass','Dune grass','Photographic verge','Coastal rosettes','Pennywort']){
+      let verified=false;
+      for(const m of vegetation.group.children){
+        if(!(m instanceof InstancedMesh) || !m.name.startsWith(prefix))continue;
+        for(let i=0;i<m.count;i+=7) {
+          const [x,y,z]=m.instanceMatrix.array.slice(16*i+12,16*i+15);
+          ray.set(new Vector3(x,40,z),down);
+          const hit=ray.intersectObjects(terrain.children,false)[0];
+          assert.ok(hit,prefix);
+          if(Math.abs(hit.point.y-layout.heightAt(x,z))<.012)continue;
+          assert.ok(Math.abs(y-hit.point.y)<.0001,prefix+' roots meet the drawn triangles');
+          verified=true;break;
+        }
+        if(verified)break;
+      }
+      assert.ok(verified,prefix+' includes a root on a sloped triangle');
+    }
     const rooted = vegetation.group.getObjectByName('Rooted roadside turf');
     assert.ok(rooted instanceof InstancedMesh && rooted.count === 1 && rooted.instanceMatrix.count === 1);
     assert.equal(rooted.material, scans[0].material, 'the instanced wind, leaf transmission and registered scan maps are shared');

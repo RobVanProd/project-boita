@@ -234,7 +234,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
   const deposits=bankDeposits(layout,group);
   const bufferSize = new Vector2();
   const groundNormal = new Vector3(), root = new Vector3(), scale = new Vector3(), yaw = new Quaternion();
-  function placeGroundCover(mesh: InstancedMesh, placements: Placement[], ground=layout.heightAt) {
+  function placeGroundCover(mesh: InstancedMesh, placements: Placement[], ground=support) {
     placements.forEach((p, i) => {
       groundNormal.set(ground(p.x - .2, p.z) - ground(p.x + .2, p.z), .4,
         ground(p.x, p.z - .2) - ground(p.x, p.z + .2)).normalize();
@@ -264,6 +264,14 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
   }
   const photographicVerge = createVergePatches(layout, windPosition(true));
   const gradedTerrain=terrain?.children.flatMap(o=>o instanceof Mesh && o.name.startsWith('graded-terrain-and-seabed-tile-')?[o.geometry]:[])??[];
+  // Analytic grades can differ centimetres from the triangles between samples.
+  // Seat every low plant on the same surface that shades the visible ground.
+  const renderedGround=gradedTerrain.length
+    ? bankGround(gradedTerrain,{left:-180,right:52,near:-192,far:192}) : layout.heightAt;
+  function support(x:number,z:number) {
+    const y=renderedGround(x,z);
+    return Number.isFinite(y)?y:layout.heightAt(x,z);
+  }
   const rooted=photographicVerge && gradedTerrain.length?buildStationTurf(layout,gradedTerrain).geometry:null;
   if(rooted && photographicVerge) {
     const mesh=new InstancedMesh(rooted,photographicVerge.material,1);
@@ -283,7 +291,6 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
   }
   let bankCount=0;
   if(photographicVerge && gradedTerrain.length) {
-    const support=bankGround(gradedTerrain,{left:-56,right:42,near:-163,far:163});
     const cells=bankRunners(layout,deposits,support);
     const runners=runnerGeometry();
     for(const [cell,plants] of cells){
