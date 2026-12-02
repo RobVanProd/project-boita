@@ -1,0 +1,528 @@
+{
+  "samples": [
+    {
+      "weather": "night",
+      "frame": 1,
+      "second": 42.03333333333334,
+      "maxMatrixDelta": 0.0
+    },
+    {
+      "weather": "night",
+      "frame": 15,
+      "second": 42.50000000000008,
+      "maxMatrixDelta": 0.0
+    },
+    {
+      "weather": "night",
+      "frame": 45,
+      "second": 43.500000000000234,
+      "maxMatrixDelta": 0.0
+    },
+    {
+      "weather": "night",
+      "frame": 75,
+      "second": 44.50000000000039,
+      "maxMatrixDelta": 0.0
+    },
+    {
+      "weather": "wet",
+      "frame": 1,
+      "second": 42.03333333333334,
+      "maxMatrixDelta": 0.0
+    },
+    {
+      "weather": "wet",
+      "frame": 15,
+      "second": 42.50000000000008,
+      "maxMatrixDelta": 0.0
+    },
+    {
+      "weather": "wet",
+      "frame": 45,
+      "second": 43.500000000000234,
+      "maxMatrixDelta": 0.0
+    },
+    {
+      "weather": "wet",
+      "frame": 75,
+      "second": 44.50000000000019,
+      "maxMatrixDelta": 1.341149413747189e-12
+    },
+    {
+      "weather": "noon",
+      "frame": 1,
+      "second": 42.03333333333333,
+      "maxMatrixDelta": 0.0
+    },
+    {
+      "weather": "noon",
+      "frame": 15,
+      "second": 42.49999999999997,
+      "maxMatrixDelta": 8.029132914089132e-13
+    },
+    {
+      "weather": "noon",
+      "frame": 45,
+      "second": 43.499999999999915,
+      "maxMatrixDelta": 2.26840768391412e-12
+    },
+    {
+      "weather": "noon",
+      "frame": 75,
+      "second": 44.49999999999986,
+      "maxMatrixDelta": 3.852917984659143e-12
+    },
+    {
+      "weather": "dusk",
+      "frame": 1,
+      "second": 42.03333333333333,
+      "maxMatrixDelta": 0.0
+    },
+    {
+      "weather": "dusk",
+      "frame": 15,
+      "second": 42.49999999999997,
+      "maxMatrixDelta": 8.029132914089132e-13
+    },
+    {
+      "weather": "dusk",
+      "frame": 45,
+      "second": 43.499999999999915,
+      "maxMatrixDelta": 2.26840768391412e-12
+    },
+    {
+      "weather": "dusk",
+      "frame": 75,
+      "second": 44.49999999999986,
+      "maxMatrixDelta": 3.852917984659143e-12
+    }
+  ],
+  "measurements": [
+    {
+      "bundle": "9fe24f126961805219da951809db719dd4bf96f03341ea28af104e58f1e7a8e9",
+      "gpuFrames": [
+        {
+          "raf": 89042.8,
+          "passMs": 17.62918400000001,
+          "passCount": 23,
+          "gpuSpanMs": 43.12268799543381
+        },
+        {
+          "raf": 89076.2,
+          "passMs": 17.039360000000002,
+          "passCount": 23,
+          "gpuSpanMs": 30.40870399773121
+        },
+        {
+          "raf": 89092.7,
+          "passMs": 17.432576000000005,
+          "passCount": 23,
+          "gpuSpanMs": 31.260672003030777
+        },
+        {
+          "raf": 89126.1,
+          "passMs": 17.563648000000004,
+          "passCount": 23,
+          "gpuSpanMs": 32.04710400104523
+        },
+        {
+          "raf": 89159.4,
+          "passMs": 17.694720000000004,
+          "passCount": 23,
+          "gpuSpanMs": 28.77030400186777
+        },
+        {
+          "raf": 89192.8,
+          "passMs": 17.498112000000006,
+          "passCount": 23,
+          "gpuSpanMs": 34.01318399608135
+        },
+        {
+          "raf": 89226.1,
+          "passMs": 17.62918400000001,
+          "passCount": 23,
+          "gpuSpanMs": 30.998527996242046
+        },
+        {
+          "raf": 89259.3,
+          "passMs": 17.76025600000001,
+          "passCount": 23,
+          "gpuSpanMs": 31.71942400187254
+        },
+        {
+          "raf": 89292.7,
+          "passMs": 17.432576,
+          "passCount": 23,
+          "gpuSpanMs": 36.634624004364014
+        },
+        {
+          "raf": 89326.1,
+          "passMs": 17.891328000000005,
+          "passCount": 23,
+          "gpuSpanMs": 30.14655999839306
+        },
+        {
+          "raf": 89359.4,
+          "passMs": 16.973824000000008,
+          "passCount": 23,
+          "gpuSpanMs": 32.83353599905968
+        },
+        {
+          "raf": 89392.7,
+          "passMs": 17.694720000000007,
+          "passCount": 23,
+          "gpuSpanMs": 31.653888002038002
+        },
+        {
+          "raf": 89426,
+          "passMs": 17.170432000000005,
+          "passCount": 23,
+          "gpuSpanMs": 30.801920004189014
+        },
+        {
+          "raf": 89459.4,
+          "passMs": 17.039360000000002,
+          "passCount": 23,
+          "gpuSpanMs": 28.24601600319147
+        },
+        {
+          "raf": 89492.8,
+          "passMs": 16.973824000000008,
+          "passCount": 23,
+          "gpuSpanMs": 30.801919996738434
+        },
+        {
+          "raf": 89509.5,
+          "passMs": 16.515072000000004,
+          "passCount": 23,
+          "gpuSpanMs": 30.93299200385809
+        },
+        {
+          "raf": 89542.8,
+          "passMs": 16.646144000000007,
+          "passCount": 23,
+          "gpuSpanMs": 34.79961600154638
+        },
+        {
+          "raf": 89592.8,
+          "passMs": 16.908288000000002,
+          "passCount": 23,
+          "gpuSpanMs": 32.44032000005245
+        },
+        {
+          "raf": 89609.5,
+          "passMs": 16.71168000000001,
+          "passCount": 23,
+          "gpuSpanMs": 28.57369600236416
+        },
+        {
+          "raf": 89642.8,
+          "passMs": 17.432576000000005,
+          "passCount": 23,
+          "gpuSpanMs": 29.229056000709534
+        },
+        {
+          "raf": 89676.1,
+          "passMs": 16.580608000000005,
+          "passCount": 23,
+          "gpuSpanMs": 29.81887999922037
+        },
+        {
+          "raf": 89709.3,
+          "passMs": 16.580608,
+          "passCount": 23,
+          "gpuSpanMs": 31.326207995414734
+        },
+        {
+          "raf": 89742.7,
+          "passMs": 16.252928000000004,
+          "passCount": 23,
+          "gpuSpanMs": 30.736384004354477
+        },
+        {
+          "raf": 89776.1,
+          "passMs": 15.925247999999998,
+          "passCount": 23,
+          "gpuSpanMs": 30.40870399773121
+        },
+        {
+          "raf": 89809.5,
+          "passMs": 16.121856,
+          "passCount": 23,
+          "gpuSpanMs": 33.947648003697395
+        },
+        {
+          "raf": 89842.8,
+          "passMs": 16.58060800000001,
+          "passCount": 23,
+          "gpuSpanMs": 28.639232002198696
+        },
+        {
+          "raf": 89859.5,
+          "passMs": 16.449536000000005,
+          "passCount": 23,
+          "gpuSpanMs": 31.129600003361702
+        },
+        {
+          "raf": 89892.8,
+          "passMs": 16.580608,
+          "passCount": 23,
+          "gpuSpanMs": 29.425664000213146
+        },
+        {
+          "raf": 89926,
+          "passMs": 16.777216000000003,
+          "passCount": 23,
+          "gpuSpanMs": 31.064064003527164
+        },
+        {
+          "raf": 89959.3,
+          "passMs": 16.31846400000001,
+          "passCount": 23,
+          "gpuSpanMs": 27.262975998222828
+        },
+        {
+          "raf": 89992.7,
+          "passMs": 15.794175999999998,
+          "passCount": 23,
+          "gpuSpanMs": 28.704768002033234
+        },
+        {
+          "raf": 90009.5,
+          "passMs": 16.121856,
+          "passCount": 23,
+          "gpuSpanMs": 29.425664000213146
+        },
+        {
+          "raf": 90042.8,
+          "passMs": 15.794175999999998,
+          "passCount": 23,
+          "gpuSpanMs": 35.19283200055361
+        },
+        {
+          "raf": 90076.1,
+          "passMs": 16.580608000000005,
+          "passCount": 23,
+          "gpuSpanMs": 33.88211200386286
+        }
+      ],
+      "activeMedianMs": 16.842752000000004,
+      "elapsedMedianMs": 30.965760000050068,
+      "recordedSeconds": 6.03330000000016,
+      "recordingCallbacks": 202
+    },
+    {
+      "bundle": "4ac7c84795485e2ea570a9a95ee5bf1b748b846cb84829b33cdb1ae438d4c9e4",
+      "gpuFrames": [
+        {
+          "raf": 75667.2,
+          "passMs": 17.235968000000007,
+          "passCount": 23,
+          "gpuSpanMs": 40.1080319955945
+        },
+        {
+          "raf": 75700.6,
+          "passMs": 17.170432000000005,
+          "passCount": 23,
+          "gpuSpanMs": 29.09798400104046
+        },
+        {
+          "raf": 75733.9,
+          "passMs": 17.367040000000003,
+          "passCount": 23,
+          "gpuSpanMs": 30.277631998062134
+        },
+        {
+          "raf": 75750.6,
+          "passMs": 17.629184000000006,
+          "passCount": 23,
+          "gpuSpanMs": 31.588352002203465
+        },
+        {
+          "raf": 75784,
+          "passMs": 18.21900800000001,
+          "passCount": 23,
+          "gpuSpanMs": 29.62227199971676
+        },
+        {
+          "raf": 75817.3,
+          "passMs": 17.956864000000003,
+          "passCount": 23,
+          "gpuSpanMs": 32.636927999556065
+        },
+        {
+          "raf": 75850.6,
+          "passMs": 17.498112000000006,
+          "passCount": 23,
+          "gpuSpanMs": 31.19513599574566
+        },
+        {
+          "raf": 75883.9,
+          "passMs": 17.498112000000003,
+          "passCount": 23,
+          "gpuSpanMs": 32.57139199972153
+        },
+        {
+          "raf": 75917.3,
+          "passMs": 16.973824000000004,
+          "passCount": 23,
+          "gpuSpanMs": 30.539776004850864
+        },
+        {
+          "raf": 75950.6,
+          "passMs": 17.563648000000008,
+          "passCount": 23,
+          "gpuSpanMs": 32.04710400104523
+        },
+        {
+          "raf": 75983.9,
+          "passMs": 17.301504000000005,
+          "passCount": 23,
+          "gpuSpanMs": 32.899071998894215
+        },
+        {
+          "raf": 76017.3,
+          "passMs": 17.563648000000004,
+          "passCount": 23,
+          "gpuSpanMs": 36.9623040035367
+        },
+        {
+          "raf": 76050.6,
+          "passMs": 16.973824000000004,
+          "passCount": 23,
+          "gpuSpanMs": 44.56447999924421
+        },
+        {
+          "raf": 76100.7,
+          "passMs": 17.367040000000006,
+          "passCount": 23,
+          "gpuSpanMs": 29.36012800037861
+        },
+        {
+          "raf": 76133.9,
+          "passMs": 16.777216000000003,
+          "passCount": 23,
+          "gpuSpanMs": 30.801919996738434
+        },
+        {
+          "raf": 76150.6,
+          "passMs": 17.301504000000005,
+          "passCount": 23,
+          "gpuSpanMs": 29.163520000874996
+        },
+        {
+          "raf": 76183.9,
+          "passMs": 16.973824000000004,
+          "passCount": 23,
+          "gpuSpanMs": 28.966912001371384
+        },
+        {
+          "raf": 76217.3,
+          "passMs": 16.777216000000006,
+          "passCount": 23,
+          "gpuSpanMs": 31.850496001541615
+        },
+        {
+          "raf": 76250.6,
+          "passMs": 16.384,
+          "passCount": 23,
+          "gpuSpanMs": 30.801920004189014
+        },
+        {
+          "raf": 76284,
+          "passMs": 16.318464000000002,
+          "passCount": 23,
+          "gpuSpanMs": 30.736383996903896
+        },
+        {
+          "raf": 76317.3,
+          "passMs": 16.384000000000004,
+          "passCount": 23,
+          "gpuSpanMs": 29.55673599988222
+        },
+        {
+          "raf": 76350.6,
+          "passMs": 16.842752000000008,
+          "passCount": 23,
+          "gpuSpanMs": 31.12959999591112
+        },
+        {
+          "raf": 76367.3,
+          "passMs": 16.515072000000004,
+          "passCount": 23,
+          "gpuSpanMs": 29.09798400104046
+        },
+        {
+          "raf": 76400.6,
+          "passMs": 16.646144000000003,
+          "passCount": 23,
+          "gpuSpanMs": 30.998528003692627
+        },
+        {
+          "raf": 76434,
+          "passMs": 16.711680000000012,
+          "passCount": 23,
+          "gpuSpanMs": 31.326208002865314
+        },
+        {
+          "raf": 76467.3,
+          "passMs": 16.449536000000002,
+          "passCount": 23,
+          "gpuSpanMs": 30.93299199640751
+        },
+        {
+          "raf": 76500.6,
+          "passMs": 15.663103999999997,
+          "passCount": 23,
+          "gpuSpanMs": 33.685503996908665
+        },
+        {
+          "raf": 76534,
+          "passMs": 16.121855999999998,
+          "passCount": 23,
+          "gpuSpanMs": 30.998528003692627
+        },
+        {
+          "raf": 76567.3,
+          "passMs": 16.384000000000004,
+          "passCount": 23,
+          "gpuSpanMs": 32.50585599988699
+        },
+        {
+          "raf": 76600.7,
+          "passMs": 16.318464000000002,
+          "passCount": 23,
+          "gpuSpanMs": 28.50816000252962
+        },
+        {
+          "raf": 76634,
+          "passMs": 16.05632,
+          "passCount": 23,
+          "gpuSpanMs": 30.40870399773121
+        },
+        {
+          "raf": 76650.6,
+          "passMs": 16.384000000000004,
+          "passCount": 23,
+          "gpuSpanMs": 27.26297600567341
+        },
+        {
+          "raf": 76684,
+          "passMs": 16.384000000000007,
+          "passCount": 23,
+          "gpuSpanMs": 30.60531199723482
+        },
+        {
+          "raf": 76717.3,
+          "passMs": 16.318464000000006,
+          "passCount": 23,
+          "gpuSpanMs": 30.277632005512714
+        }
+      ],
+      "activeMedianMs": 16.809984000000007,
+      "elapsedMedianMs": 30.86745600029826,
+      "recordedSeconds": 6.033500000000025,
+      "recordingCallbacks": 168
+    }
+  ]
+}

@@ -1,0 +1,655 @@
+{
+  "bundles": [
+    "9fe24f126961805219da951809db719dd4bf96f03341ea28af104e58f1e7a8e9",
+    "4ac7c84795485e2ea570a9a95ee5bf1b748b846cb84829b33cdb1ae438d4c9e4"
+  ],
+  "registration": {
+    "bundle": "9fe24f126961805219da951809db719dd4bf96f03341ea28af104e58f1e7a8e9",
+    "details": {
+      "source": "de902c005480287fb02a686bb0422692728bdd24",
+      "backend": "webgpu",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "preset": "V0",
+      "weather": "night",
+      "profile": "high",
+      "seed": 20261201
+    },
+    "roi": {
+      "x": 680,
+      "y": 700,
+      "w": 576,
+      "h": 248
+    },
+    "seconds": 42,
+    "step": 0.03333333333333333,
+    "samples": [
+      {
+        "name": "motion-start",
+        "camera": [
+          0.9989444530839038,
+          4.336808689942018e-19,
+          -0.04593451483253456,
+          0,
+          -0.0053522130879273995,
+          0.9931885410701579,
+          -0.11639534226932287,
+          0,
+          0.04562163377129052,
+          0.1165183328362168,
+          0.9921401839685291,
+          0,
+          -35.04146278705015,
+          5.0264999999999995,
+          13.21833331682749,
+          1
+        ],
+        "projection": [
+          1.0579086367573118,
+          0,
+          0,
+          0,
+          0,
+          1.880726465346332,
+          0,
+          0,
+          0,
+          0,
+          -1.0000916750702147,
+          -1,
+          0,
+          0,
+          -0.22002016851544723,
+          0
+        ],
+        "time": 42.03333333333334,
+        "fleet": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      {
+        "name": "motion-moving",
+        "camera": [
+          0.9989398036755898,
+          0,
+          -0.046035514905060776,
+          0,
+          -0.005363975832518755,
+          0.9931885553806932,
+          -0.11639467867595954,
+          0,
+          0.04572194654476368,
+          0.11651821085483469,
+          0.9921355805248323,
+          0,
+          -35.32321503290731,
+          5.0264999999999995,
+          9.823392537160196,
+          1
+        ],
+        "projection": [
+          1.0579086367573118,
+          0,
+          0,
+          0,
+          0,
+          1.880726465346332,
+          0,
+          0,
+          0,
+          0,
+          -1.0000916750702147,
+          -1,
+          0,
+          0,
+          -0.22002016851544723,
+          0
+        ],
+        "time": 42.50000000000008,
+        "fleet": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      {
+        "name": "motion-settled",
+        "camera": [
+          0.9989398036755898,
+          0,
+          -0.046035514905060776,
+          0,
+          -0.005363975832518755,
+          0.9931885553806932,
+          -0.11639467867595954,
+          0,
+          0.04572194654476368,
+          0.11651821085483469,
+          0.9921355805248323,
+          0,
+          -35.32321503290731,
+          5.0264999999999995,
+          9.823392537160196,
+          1
+        ],
+        "projection": [
+          1.0579086367573118,
+          0,
+          0,
+          0,
+          0,
+          1.880726465346332,
+          0,
+          0,
+          0,
+          0,
+          -1.0000916750702147,
+          -1,
+          0,
+          0,
+          -0.22002016851544723,
+          0
+        ],
+        "time": 42.50000000000008,
+        "fleet": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      {
+        "name": "cut-start",
+        "camera": [
+          0.9989444530839038,
+          4.336808689942018e-19,
+          -0.04593451483253456,
+          0,
+          -0.0053522130879273995,
+          0.9931885410701579,
+          -0.11639534226932287,
+          0,
+          0.04562163377129052,
+          0.1165183328362168,
+          0.9921401839685291,
+          0,
+          -35.04146278705015,
+          5.0264999999999995,
+          13.21833331682749,
+          1
+        ],
+        "projection": [
+          1.0579086367573118,
+          0,
+          0,
+          0,
+          0,
+          1.880726465346332,
+          0,
+          0,
+          0,
+          0,
+          -1.0000916750702147,
+          -1,
+          0,
+          0,
+          -0.22002016851544723,
+          0
+        ],
+        "time": 42.03333333333334,
+        "fleet": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      {
+        "name": "cut-moving",
+        "camera": [
+          0.9989398036755898,
+          0,
+          -0.046035514905060776,
+          0,
+          -0.005363975832518755,
+          0.9931885553806932,
+          -0.11639467867595954,
+          0,
+          0.04572194654476368,
+          0.11651821085483469,
+          0.9921355805248323,
+          0,
+          -35.32321503290731,
+          5.0264999999999995,
+          9.823392537160196,
+          1
+        ],
+        "projection": [
+          1.0579086367573118,
+          0,
+          0,
+          0,
+          0,
+          1.880726465346332,
+          0,
+          0,
+          0,
+          0,
+          -1.0000916750702147,
+          -1,
+          0,
+          0,
+          -0.22002016851544723,
+          0
+        ],
+        "time": 42.50000000000008,
+        "fleet": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      {
+        "name": "cut-settled",
+        "camera": [
+          0.9989398036755898,
+          0,
+          -0.046035514905060776,
+          0,
+          -0.005363975832518755,
+          0.9931885553806932,
+          -0.11639467867595954,
+          0,
+          0.04572194654476368,
+          0.11651821085483469,
+          0.9921355805248323,
+          0,
+          -35.32321503290731,
+          5.0264999999999995,
+          9.823392537160196,
+          1
+        ],
+        "projection": [
+          1.0579086367573118,
+          0,
+          0,
+          0,
+          0,
+          1.880726465346332,
+          0,
+          0,
+          0,
+          0,
+          -1.0000916750702147,
+          -1,
+          0,
+          0,
+          -0.22002016851544723,
+          0
+        ],
+        "time": 42.50000000000008,
+        "fleet": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "unchanged": {
+    "motion-start": {
+      "scene": [
+        "1261ae03de020f775d36fc9f04d7af328734bc665f19524e955565ccc962d1b6",
+        "1261ae03de020f775d36fc9f04d7af328734bc665f19524e955565ccc962d1b6"
+      ],
+      "lit": [
+        "f0c58064d14be0f87b926fa9d2ad230bf0d42145ae3308499a8a5a904fde7069",
+        "f0c58064d14be0f87b926fa9d2ad230bf0d42145ae3308499a8a5a904fde7069"
+      ],
+      "velocity": [
+        "e3d7a9b8029ac7ab6de5a6b58761b016161ae6c95128da2844b15d36bba1a200",
+        "e3d7a9b8029ac7ab6de5a6b58761b016161ae6c95128da2844b15d36bba1a200"
+      ]
+    },
+    "motion-moving": {
+      "scene": [
+        "14eff03b1da6b86fb07b290eb201997274f978c467693ac1f2d4ba9bf0f54361",
+        "14eff03b1da6b86fb07b290eb201997274f978c467693ac1f2d4ba9bf0f54361"
+      ],
+      "lit": [
+        "533f9d51e57cac104dc95d934bdda43081317e1b55e5ca2a062c1acd1c194272",
+        "533f9d51e57cac104dc95d934bdda43081317e1b55e5ca2a062c1acd1c194272"
+      ],
+      "velocity": [
+        "69f07c834a047b36d7edbde9292f8dc52dbda1152b34fbfc9b5521631fe60d63",
+        "69f07c834a047b36d7edbde9292f8dc52dbda1152b34fbfc9b5521631fe60d63"
+      ]
+    },
+    "motion-settled": {
+      "scene": [
+        "1e5795fadc82b4733668f73c97bc39e569bc7a07ffffdbb5fd3e2d612a46280b",
+        "1e5795fadc82b4733668f73c97bc39e569bc7a07ffffdbb5fd3e2d612a46280b"
+      ],
+      "lit": [
+        "582f6e11e77db9edab58809d78d69a85a2a6b87851bdc9540df411f0943ae6e0",
+        "582f6e11e77db9edab58809d78d69a85a2a6b87851bdc9540df411f0943ae6e0"
+      ],
+      "velocity": [
+        "3c1956144b8e87e7b93927521fbaf906afd755f3602d7affd46232bf7076befb",
+        "3c1956144b8e87e7b93927521fbaf906afd755f3602d7affd46232bf7076befb"
+      ]
+    },
+    "cut-start": {
+      "scene": [
+        "3f85cc70eef3f01259c7806a66a7ba4bed74abad617daa618a8d3818c84af0e9",
+        "3f85cc70eef3f01259c7806a66a7ba4bed74abad617daa618a8d3818c84af0e9"
+      ],
+      "lit": [
+        "437261a981aebe1b2d85236e7f21e7f740d9c3ad7a29e875a0b413736e92afd9",
+        "437261a981aebe1b2d85236e7f21e7f740d9c3ad7a29e875a0b413736e92afd9"
+      ],
+      "velocity": [
+        "c1158bc80cb4fb72a827f2327ddcfebede1f5d3d2ab4e6f6ad84bfb210ce29d0",
+        "c1158bc80cb4fb72a827f2327ddcfebede1f5d3d2ab4e6f6ad84bfb210ce29d0"
+      ]
+    },
+    "cut-moving": {
+      "scene": [
+        "14eff03b1da6b86fb07b290eb201997274f978c467693ac1f2d4ba9bf0f54361",
+        "14eff03b1da6b86fb07b290eb201997274f978c467693ac1f2d4ba9bf0f54361"
+      ],
+      "lit": [
+        "533f9d51e57cac104dc95d934bdda43081317e1b55e5ca2a062c1acd1c194272",
+        "533f9d51e57cac104dc95d934bdda43081317e1b55e5ca2a062c1acd1c194272"
+      ],
+      "velocity": [
+        "69f07c834a047b36d7edbde9292f8dc52dbda1152b34fbfc9b5521631fe60d63",
+        "69f07c834a047b36d7edbde9292f8dc52dbda1152b34fbfc9b5521631fe60d63"
+      ]
+    },
+    "cut-settled": {
+      "scene": [
+        "1e5795fadc82b4733668f73c97bc39e569bc7a07ffffdbb5fd3e2d612a46280b",
+        "1e5795fadc82b4733668f73c97bc39e569bc7a07ffffdbb5fd3e2d612a46280b"
+      ],
+      "lit": [
+        "582f6e11e77db9edab58809d78d69a85a2a6b87851bdc9540df411f0943ae6e0",
+        "582f6e11e77db9edab58809d78d69a85a2a6b87851bdc9540df411f0943ae6e0"
+      ],
+      "velocity": [
+        "3c1956144b8e87e7b93927521fbaf906afd755f3602d7affd46232bf7076befb",
+        "3c1956144b8e87e7b93927521fbaf906afd755f3602d7affd46232bf7076befb"
+      ]
+    }
+  },
+  "road": {
+    "motion-start": [
+      {
+        "maxBrightRow": 0.00045672571286559105,
+        "rmsRow": 0.0028438917361199856,
+        "rowVariation": 0.0012987819500267506,
+        "mean": -0.0025299969129264355
+      },
+      {
+        "maxBrightRow": 0.00045747170224785805,
+        "rmsRow": 0.002806230913847685,
+        "rowVariation": 0.0012617192696779966,
+        "mean": -0.0025065906811505556
+      }
+    ],
+    "motion-moving": [
+      {
+        "maxBrightRow": 0.05658035725355148,
+        "rmsRow": 0.0350029319524765,
+        "rowVariation": 0.027097409591078758,
+        "mean": -0.022157074883580208
+      },
+      {
+        "maxBrightRow": 0.002999808406457305,
+        "rmsRow": 0.02636222541332245,
+        "rowVariation": 0.01600640080869198,
+        "mean": -0.020946647971868515
+      }
+    ],
+    "motion-settled": [
+      {
+        "maxBrightRow": 0.0134552251547575,
+        "rmsRow": 0.008931785821914673,
+        "rowVariation": 0.006058261264115572,
+        "mean": -0.006563098635524511
+      },
+      {
+        "maxBrightRow": 0.009745973162353039,
+        "rmsRow": 0.008159727789461613,
+        "rowVariation": 0.005294477101415396,
+        "mean": -0.0062088374979794025
+      }
+    ],
+    "cut-start": [
+      {
+        "maxBrightRow": 0.016842618584632874,
+        "rmsRow": 0.009212917648255825,
+        "rowVariation": 0.00490780221298337,
+        "mean": 0.007796878926455975
+      },
+      {
+        "maxBrightRow": 0.0,
+        "rmsRow": 0.0,
+        "rowVariation": 0.0,
+        "mean": 0.0
+      }
+    ],
+    "cut-moving": [
+      {
+        "maxBrightRow": 0.05725438892841339,
+        "rmsRow": 0.034916460514068604,
+        "rowVariation": 0.0268561989068985,
+        "mean": -0.022313760593533516
+      },
+      {
+        "maxBrightRow": 0.002999808406457305,
+        "rmsRow": 0.026361841708421707,
+        "rowVariation": 0.016012100502848625,
+        "mean": -0.020941806957125664
+      }
+    ],
+    "cut-settled": [
+      {
+        "maxBrightRow": 0.013411571271717548,
+        "rmsRow": 0.008944368921220303,
+        "rowVariation": 0.006054166238754988,
+        "mean": -0.00658398075029254
+      },
+      {
+        "maxBrightRow": 0.0098068593069911,
+        "rmsRow": 0.008160239085555077,
+        "rowVariation": 0.005296205170452595,
+        "mean": -0.006208036094903946
+      }
+    ]
+  }
+}

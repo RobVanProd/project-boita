@@ -1,4 +1,5 @@
 import type { WindshieldReflections } from '../atmosphere/windshield-reflections';
+import { validateTemporalVisibility } from './temporal-visibility';
 import type { TrafficReflections } from '../atmosphere/traffic-reflections';
 import { Mesh, type Object3D, type RenderTarget, Vector2, type Matrix4, type PerspectiveCamera, type Scene } from 'three';
 import { PostProcessing, type WebGPURenderer } from 'three/webgpu';
@@ -119,6 +120,7 @@ export class ImagePipeline {
       this.renderer.getDrawingBufferSize(this.targetSize);
       this.litTarget=rtt(light,this.targetSize.x,this.targetSize.y);
       const temporal=traa(this.litTarget,sceneDepth,motion,this.camera);
+      validateTemporalVisibility(temporal,this.camera);
       this.temporal=temporal as TemporalResolve;
       const history=this.temporal._historyRenderTarget, beauty=this.litTarget.renderTarget;
       const updateTemporal=temporal.updateBefore.bind(temporal);
