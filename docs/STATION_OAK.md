@@ -65,6 +65,10 @@ For the original tree, the WebGPU field and the Cycles scene now share the exact
 
 In the three-angle study, the near-static scenery probe changed the two oblique views substantially. At 44.8° the sky-only reflected luminance was 0.355 and the street probe returned 0.183. The dark dashboard and gasket transmitted only 0.00191 into the sampled pane. A bright red object crossing the measured mirror ray remained absent from the windshield as the camera moved. This identifies a limitation of the static scenery capture; changing the pane opacity would leave the missing object unresolved. [Camera motion, cabin samples and mirror-ray witness](CABIN_REFLECTIONS.md)
 
+## Verified street build
+
+Street source `f6f7f6e3` produced module `index-iVbt5ZOV.js`, SHA-256 `49198dba47b8ad3d7890ae12d77513948fc2898e3034f7e954f15a70b49c2443`. All 48 combinations of eight cameras and six weather settings rendered at native 1920 × 1080 on AMD RDNA 3. Eleven required vehicle and oak resources loaded in each weather session. These views check regressions across the island. The registered station and neutral-fork pictures above show the change in the tree. [48-view contact sheet](media/station-oak/camera-weather-grid.jpg) · [Per-view checks](media/station-oak/camera-weather.csv) · [Source build on GitHub](https://github.com/RobVanProd/project-boita/actions/runs/46907409885)
+
 ## Reproduction
 
 On the workstation, build the street in a separate output directory to retain installed studies. Start Vite's preview against that directory. The tests below require native desktop Chrome. The video additionally uses FFmpeg.
