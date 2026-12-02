@@ -1,0 +1,41 @@
+{
+  "maskPolygonPreviewPixels": [
+    [
+      591,
+      279
+    ],
+    [
+      897,
+      193
+    ],
+    [
+      897,
+      235
+    ],
+    [
+      592,
+      312
+    ]
+  ],
+  "previewSize": [
+    900,
+    506
+  ],
+  "view": "V4 noon, t=42, native high, linearized sRGB screen luminance after display transform",
+  "samples": [
+    {
+      "bundle": "dbaeec7e1a32a6112785a4e6ce9e3cf68ea299541f37490e7956b49f3c906577",
+      "nativeImageSha256": "da7cd2f189f5c09ed2af3110a446299427997fbdf322d9ccaf3b64523e816836",
+      "pixels": 52588,
+      "aboveDisplayLinear0.6": 0.7438388986080474,
+      "standardDeviation": 0.14803282579988822
+    },
+    {
+      "bundle": "abc139b7e4b92ea2d1f3ef13a540836863104af91edf02db53a97af5023deaa3",
+      "nativeImageSha256": "617e0a5beb6d04326610d6b8dca0768d4876d27981235a80c9b84eef03943c5b",
+      "pixels": 52588,
+      "aboveDisplayLinear0.6": 0.3181143987221419,
+      "standardDeviation": 0.19920263328579765
+    }
+  ]
+}

@@ -99,3 +99,7 @@ The original specification PDF embedded seven 1920 × 1080 frames. The owner sup
 ## Sea-grape foliage
 
 Forest and Kim Starr photographed this *Coccoloba uvifera* leaf at Lido Beach. BIOTA traces its outline, removes the background, resamples the image and registers the petiole on an original folded leaf mesh. The source and derivative use CC BY 3.0. [Original photograph](https://commons.wikimedia.org/wiki/File:Starr_031108-0019_Coccoloba_uvifera.jpg) · [License](https://creativecommons.org/licenses/by/3.0/) · [Source and derivative hashes](../assets/sea-grape.json)
+
+## Propeller wake coverage
+
+Rijkswaterstaat, Data-ICT-Dienst, Beeldarchief Rijkswaterstaat supplied the photograph *Propeller-wake*. The photographer is uncredited. BIOTA crops the water surface, estimates bubble coverage from linearized luminance, blends the edges into a repeating scalar field and resamples to 512 × 256. The original and derivative are licensed CC BY 3.0 NL. The generator verifies the source JPEG. [Source photograph](https://commons.wikimedia.org/wiki/File:Propeller-wake.jpg) · [License](https://creativecommons.org/licenses/by/3.0/nl/) · [Rebuild script](../scripts/build-wake-coverage.py)

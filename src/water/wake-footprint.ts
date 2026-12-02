@@ -63,7 +63,7 @@ export function createWakeFootprint() {
         const offset = propeller ? -3.10 : 1.44;
         section.x = boat.x+fx*offset+fz*spread-age*.032*wind;
         section.z = boat.z+fz*offset-fx*spread+age*.013*wind;
-        section.width = propeller ? .42+opening*(.72+.25*pulse)+Math.sqrt(age)*.54*(1+mixing*.42)
+        section.width = propeller ? .42+opening*(.44+.21*pulse)+Math.sqrt(age)*.40*(1+mixing*.42)
           : .09+opening*.33+age*(.11+.046*mixing);
         section.density = (propeller?1.10:.79)*pulse*Math.min(1,boat.speed/5.7)
           * Math.exp(-age/(propeller?7.5:2.8))*Math.min(1,(ageSeconds-age)/2);

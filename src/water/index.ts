@@ -1,3 +1,4 @@
+import { wakeCoverageTexture } from '../materials/textures';
 import {
   BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Group,
   Mesh, Vector3,
@@ -205,17 +206,24 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
   const wake = createWakeFootprint();
   const wakeOrigin = uniform(wake.origin);
   const mask = texture(wake.map, positionWorld.xz.sub(wakeOrigin).div(wake.extent)).rg;
+  const bubbles = typeof document==='undefined' ? wake.map : wakeCoverageTexture();
   material.foamCoverageNode = Fn(() => {
     const coverage = float(0).toVar();
+    // The two stretched patches have different orientation and scale. Sample
+    // at world scale so their structure stays attached to the water in motion.
+    const eddy = vec2(sin(sheet.y.mul(.77).add(sheet.x.mul(.22))), cos(sheet.x.mul(.63).sub(sheet.y.mul(.31))));
+    const advected = sheet.add(eddy.mul(.31));
+    const largeUV = vec2(advected.dot(vec2(.86,.51)).div(6.2),advected.dot(vec2(-.51,.86)).div(3.1));
+    const smallUV = vec2(sheet.dot(vec2(-.28,.96)).div(2.9),sheet.dot(vec2(-.96,-.28)).div(1.45)).add(.37);
+    const largeDx=dFdx(largeUV).toVar(),largeDy=dFdy(largeUV).toVar();
+    const smallDx=dFdx(smallUV).toVar(),smallDy=dFdy(smallUV).toVar();
     If(mask.r.greaterThan(0), () => {
-      // Large eddies open holes in the old wash. The youngest propeller trail
-      // retains a dense core. Filter subpixel bubbles toward their area mean.
-      const resolved = smoothstep(.035, .21, footprint).oneMinus();
-      const fine = bubble.mul(resolved);
-      const pocket = eddy.mul(.70).add(fine.mul(.56)).add(mask.r.mul(.85));
-      const connected = smoothstep(-.15, .40, pocket);
-      const foam = mix(connected, float(1), mask.g.mul(.66));
-      coverage.assign(mask.r.mul(foam).mul(.88));
+      const broad = texture(bubbles,largeUV).grad(largeDx,largeDy).r;
+      const detail = texture(bubbles,smallUV).grad(smallDx,smallDy).r;
+      const pattern = broad.mul(.81).add(detail.mul(.19));
+      const occupied = smoothstep(mask.r.oneMinus().mul(.37), .92, pattern);
+      const dense = mix(occupied, float(1), mask.g.pow(4).mul(.45));
+      coverage.assign(mask.r.mul(dense).mul(.94));
     });
     return coverage;
   })();
@@ -290,6 +298,7 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
     {id: 'biota-coastal-waves-v1', kind: 'water', source: 'Original analytic wave/absorption shader: src/water/index.ts; shared spectrum src/water/waves.ts', license: 'Project-owned original', version: '1', seed: layout.seed},
     {id: 'biota-launch-skipper', kind: 'character', source: 'Original seated operator mesh: src/water/skipper.ts', license: 'Project-owned original', version: '1', seed: 0, count: 1},
     {id: 'biota-working-launch-v1', kind: 'boat', source: 'Original mesh: src/water/boat.ts', license: 'Project-owned original', version: '1', seed: 0, dimensions: [2.34, 3.64, 6.3], count: 1},
+    {id:'rws-propeller-wake',kind:'material',source:'Rijkswaterstaat, Data-ICT-Dienst, Beeldarchief Rijkswaterstaat. https://commons.wikimedia.org/wiki/File:Propeller-wake.jpg',license:'CC BY 3.0 NL',version:'linearized monochrome coverage, 512x256',seed:0},
     {id: 'biota-world-wake-v1', kind: 'water', source: 'Original surface-integrated wake from the emission history: src/water/wake-footprint.ts', license: 'Project-owned original', version: '2', seed: 0},
   ];
   group.userData.boatName = boat.name;

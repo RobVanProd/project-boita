@@ -85,4 +85,12 @@ The surrounding live oaks use the photographed twig sprays already visible on th
 
 ![Registered workshop camera, with an enlarged apron crop on the lower row](media/coastal-candidate/workshop-canopy.jpg)
 
-Both panels use the same native High WebGPU camera, weather and time. The right panel shows the full-twig experiment. The published compact woodland representation and small adjustment to the upstream asphalt repair require a repeat image. The release bake includes the measured sea-grape cutout and the registered yard pigment. [Image fingerprints and bake census](media/coastal-candidate/workshop-canopy.json) · [Field provenance](../public/assets/lighting/provenance.json) · [Sea-grape source and derivative](../assets/sea-grape.json)
+Both panels use the same native High WebGPU camera, weather and time. The right panel is the clean production build of e33af2d with compact woodland geometry, the corrected pavement and the complete local City Sample fleet. The bank, workshop and V2 road captures all loaded successfully. The release bake includes the measured sea-grape cutout and the registered yard pigment. [Image fingerprints and bake census](media/coastal-candidate/workshop-canopy.json) · [Field provenance](../public/assets/lighting/provenance.json) · [Sea-grape source and derivative](../assets/sea-grape.json)
+
+### Breaking up the propeller wash
+
+The clean surface-integrated wake still produced a long, nearly white stripe astern. A trial with folded procedural noise broke it into conspicuously similar swirls. The released material samples the shapes of foam rafts from a photograph of a propeller wake. Its scalar coverage mixes locally lit bubbles with the existing moving water. The narrower propeller core follows the same emission history. The source scale and bright/clear endpoints are empirical.
+
+![Noon wash before and after, same boat, camera and simulation time](media/coastal-candidate/propeller-wash.jpg)
+
+In a 52,588-pixel strip astern at 1920 × 1080, pixels above 0.60 display-linear luminance fell from 74.4% to 31.8%. The registered clip shows openings in the wash as the launch turns. This measures the white stripe in this view. A physical foam fraction, the shoreline breakers and the heavy tour cost require separate checks. [Capture and region](media/coastal-candidate/propeller-wash.json) · [Six seconds in motion](media/coastal-candidate/propeller-wash.mp4) · [Image credit](ASSET_LICENSES.md#propeller-wake-coverage)
