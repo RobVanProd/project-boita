@@ -53,7 +53,7 @@ function gripTrack(profile:ReturnType<typeof steeringRimProfile>,contact:Vector3
 }
 
 function armSkin(parent:Group, upper:Bone, forearm:Bone, hand:Bone, shoulder:Vector3,
-  elbow:Vector3, wrist:Vector3, centre:Vector3, orientation:Quaternion, side:number, skin:MeshStandardMaterial, pivot:Group, rest:Quaternion, wheelContact:Vector3, profile:ReturnType<typeof steeringRimProfile>) {
+  elbow:Vector3, wrist:Vector3, centre:Vector3, orientation:Quaternion, side:number, skin:MeshStandardMaterial, pivot:Group, rest:Quaternion, wheelContact:Vector3, profile:ReturnType<typeof steeringRimProfile>,releaseMaterial:()=>void) {
   const axis = wrist.clone().sub(elbow), normal = axis.clone().normalize();
   const across = new Vector3(.06,1,.19).applyQuaternion(orientation);
   across.addScaledVector(normal,-normal.dot(across)).normalize();
@@ -110,7 +110,11 @@ function armSkin(parent:Group, upper:Bone, forearm:Bone, hand:Bone, shoulder:Vec
   // r181 initializes the first skeleton when compiling the shared velocity node.
   // The second arm uses the same pipeline and needs its own initial pose too.
   Object.assign(skeleton,{previousBoneMatrices:skeleton.boneMatrices.slice()});
-  g.addEventListener('dispose',()=>skeleton.dispose());
+  function disposeArm() {
+    g.removeEventListener('dispose',disposeArm);
+    skeleton.dispose();releaseMaterial();
+  }
+  g.addEventListener('dispose',disposeArm);
   return fitRimPads(g,positions,pivot.position,rest,wheelContact,profile,indices);
 }
 function joint(parent:Group,raw:Group,origin:Vector3,restEnd:Vector3,name:string) {
@@ -130,10 +134,12 @@ export function fitDriverArms(parent:Group,pivot:Group,shirt:MeshStandardMateria
   const rest=pivot.quaternion.clone(),inverse=rest.clone().invert(),rotation=new Quaternion(),rim=rimSurface(pivot),points=rim.points,profile=steeringRimProfile(rim.edges);
   const armSkinMaterial=skin.clone();
   armSkinMaterial.name='driver-anatomical-skin';
-  if(typeof document!=='undefined'){
+  if(typeof document!=='undefined' && typeof document.createElementNS==='function'){
     armSkinMaterial.map=driverArmTexture();
     armSkinMaterial.color.setRGB(1,1,1);
   }
+  let liveArms=2;
+  const releaseMaterial=()=>{if(--liveArms===0)armSkinMaterial.dispose();};
   const arms=[-1,1].map(side=>{
     const high=side>0,shoulder=new Vector3(side*.174+(high?.005:0),high?.858:.844,high?.436:.416);
     const elbowRest=new Vector3(side*(high?.236:.239),high?.704:.662,high?.667:.654);
@@ -160,7 +166,7 @@ export function fitDriverArms(parent:Group,pivot:Group,shirt:MeshStandardMateria
     upperBone.position.copy(shoulder);
     upperBone.quaternion.setFromUnitVectors(up,elbowRest.clone().sub(shoulder).normalize());
     parent.add(upperBone);
-    const fitPads=armSkin(parent,upperBone,forearm,hand,shoulder,elbowRest,wristRest,centre,orientation,side,armSkinMaterial,pivot,rest,wheelLocal,profile);
+    const fitPads=armSkin(parent,upperBone,forearm,hand,shoulder,elbowRest,wristRest,centre,orientation,side,armSkinMaterial,pivot,rest,wheelLocal,profile,releaseMaterial);
     const wrist=new Vector3(),elbow=new Vector3(),axis=new Vector3(),bend=new Vector3(),shoulderNow=new Vector3();
     return (t:number,angle:number)=>{
       const turn=Math.abs(angle),direction=Math.sign(angle),leading=direction*side>0;
