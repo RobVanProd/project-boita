@@ -6,6 +6,7 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { Group, MeshStandardMaterial } from 'three';
 import response from '../assets/surface-response.json';
 import yard from '../assets/service-yard.json';
+import binder from '../assets/service-yard-binder.json';
 import paint from '../assets/service-yard-paint.json';
 import { PNG } from 'pngjs';
 import { loadYardBounce } from '../scripts/yard-bounce';
@@ -138,4 +139,20 @@ test('all 18 parking dividers follow the ground and integrate the same worn pigm
   const total=sums.reduce((a,b)=>a+b,0);
   const bake=Object.values(paint.areaPerSquareMetre).reduce((a,b)=>a+b,0);
   assert.ok(Math.abs(total-bake)<.00002);
+});
+
+
+test('the fine binder restores measured aggregate contrast and unit mean energy',async()=>{
+  const atlas=response.find(r=>r.asset==='asphalt_02')!;
+  const bytes=await readFile(new URL(atlas.path,root));
+  const {data}=PNG.sync.read(bytes);
+  let sum=0,sumSq=0;
+  for(let i=3;i<data.length;i+=4){
+    const reflectance=(data[i]-binder.alphaZero)*binder.linearGain/binder.alphaSteps;
+    sum+=reflectance;sumSq+=reflectance*reflectance;
+  }
+  const n=data.length/4,mean=sum/n,rms=Math.sqrt(sumSq/n-mean*mean);
+  assert.ok(Math.abs(mean-1)<.00001);
+  assert.ok(Math.abs(rms-binder.sourceRmsGrain)<.001);
+  assert.equal(createHash('sha256').update(await readFile(new URL(binder.source,root))).digest('hex'),binder.sourceSha256);
 });

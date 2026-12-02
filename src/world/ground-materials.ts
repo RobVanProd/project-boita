@@ -1,3 +1,4 @@
+import binder from '../../assets/service-yard-binder.json';
 import strip from '../../assets/service-yard-paint.json';
 import { Color, DoubleSide } from 'three';
 import { MeshStandardNodeMaterial, type Node } from 'three/webgpu';
@@ -27,12 +28,14 @@ export function asphaltFinish(use:'lane'|'turn'|'repair'|'yard'|'cut',wetness:No
   // The photo's archived luma is stored in the top half of alpha. Centre it
   // at the actual asphalt source median (approximately 0.36 sRGB).
   const stain=yard?float(0):broad.a.mul(2).sub(1.38).clamp(-.33,.46);
-  const aggregate=fine.a.mul(2).sub(1.36).clamp(-.3,.5);
+  // The 50 mm yard pigment map cannot resolve exposed aggregate. Recover the
+  // registered scan's unit-mean fine reflectance only where binder is exposed.
+  const grain=yard?mix(fine.a.mul(255).sub(binder.alphaZero).mul(binder.linearGain/binder.alphaSteps),float(1),mineral).mul(binder.oldMean):float(1);
   const mask=attribute('color','vec3');
   const polishing=use==='lane'?mask.r:float(use==='repair'?.18:0);
   const dust=use==='lane'?mask.g:mineral;
   const repair=use==='repair'?mask.r:float(use==='cut'?.66:1);
-  const dryTone=stain.mul(yard?.14:.76).add(1).mul(aggregate.mul(yard?.67:0).add(1))
+  const dryTone=stain.mul(yard?.14:.76).add(1).mul(grain)
     .mul(polishing.mul(-.14).add(1)).mul(repair);
   const dryRough=mix(fine.b,broad.b,yard?mineral.mul(.37).add(.6):float(.20)).sub(polishing.mul(.105)).add(dust.mul(.035));
   // Lower, burnished wheel tracks retain a more continuous film than raised grit.

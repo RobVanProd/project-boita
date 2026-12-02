@@ -103,7 +103,7 @@
       "public/assets/site-surfaces/service-yard-paint.png": "e93dba4d64c7327dcf198116d53e440611ac40d36287f944a0f226e343f5d35a",
       "public/assets/site-surfaces/service-yard-response.png": "49e7ab6304c7778ca41f36a8b1ede7ed401a5e9d93f8279bb10898891e9d0984",
       "public/assets/surface-response/aerial_asphalt_01_2k.png": "bf2dfeb78a997d6997b992fb44f935e866d034a121b4c5b85f72d5e336017b89",
-      "public/assets/surface-response/asphalt_02_1k.png": "a96bb6ad3ad0de5f0b1a0c182839af6bbd715811614c3f2d3083cbfb656199d4",
+      "public/assets/surface-response/asphalt_02_1k.png": "46020d2a8287267f421248a72a83234682b67b2a493631592823d6cc618d4910",
       "public/assets/surface-response/brushed_concrete_1k.png": "1150e590f9b37b6afbde1b64bfbcda5de99ababdd014c18a258ec7787d3a4e2a",
       "public/assets/vegetation/island_tree_02/textures/island_tree_02_arm_1k.jpg": "ada61dd4fad023e699b6314b8b76590017b301719bf74ffc9e20b95893ed62b6",
       "public/assets/vegetation/island_tree_02/textures/island_tree_02_branches_arm_1k.jpg": "9e3f82263247ce4f619692cea4c4f6fe9936ff465a86623481849062642c7d05",
@@ -209,6 +209,12 @@
   "yardReflectance": {
     "albedo": "07f8e0d48bfcce3a82d68e852d3721ec5bc6b3c6d9297fd36f2477bdb6e9343d",
     "response": "49e7ab6304c7778ca41f36a8b1ede7ed401a5e9d93f8279bb10898891e9d0984",
+    "binderGrain": {
+      "source": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+      "packed": "46020d2a8287267f421248a72a83234682b67b2a493631592823d6cc618d4910",
+      "linearGain": 6.899594637814569,
+      "footprintMetres": 0.05
+    },
     "paintCoverage": "e93dba4d64c7327dcf198116d53e440611ac40d36287f944a0f226e343f5d35a",
     "paintAreaM2": 5.391395261155382,
     "areaAverageMetres": 1
@@ -221,7 +227,7 @@
     "occupiedCells": 109776,
     "secondarySurfaces": 262906
   },
-  "bytes": 3914246,
+  "bytes": 3914298,
   "uncompressedBytes": 7335674,
-  "sha256": "28a425f2833dc41604585fafb53683cfd17f4be35ea6aa125f595bd445ec357f"
+  "sha256": "2503168967cb8bf3c714a8cf72fc02318942a2c0aaa57aef9809ca215e2a5b01"
 }
