@@ -1,4 +1,4 @@
-import { BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, MeshPhysicalMaterial, Vector3 } from 'three';
+import { BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, MeshPhysicalMaterial, Ray, Vector3 } from 'three';
 import { seededRandom, smoothstep } from '../core/random';
 import { fabricMesh, garmentSurface } from './work-shirt';
 
@@ -26,15 +26,56 @@ function scalp(v:number,a:number) {
   return new Vector3(.003+.008*rise**3+(w*bulge+wave*(1-rise)+temple)*s,
     y+.006*s*rise*(1-rise),cz+(d+(wave+.003)*(1-rise)+temple)*f);
 }
-export function addDriverHair(head:Group,map:MeshStandardMaterial['map']){
+/** Keep the cut outside the actual scanned skull. Sample horizontal slices of the
+ * indexed face only; a ray from inside the skull reaches skin before an outer ear. */
+function fittedScalp(scan: BufferGeometry) {
+  const pos = scan.getAttribute('position'), index = scan.getIndex();
+  if (!index) throw Error('The driver scalp requires an indexed scan');
+  const binHeight = .006;
+  const slices = new Map<number, number[]>();
+  for (let i = 0; i < index.count; i += 3) {
+    const heights = [pos.getY(index.getX(i)), pos.getY(index.getX(i+1)), pos.getY(index.getX(i+2))];
+    const low = Math.floor(Math.min(...heights) / binHeight), high = Math.floor(Math.max(...heights) / binHeight);
+    for (let bin = low; bin <= high; bin++) {
+      let triangles = slices.get(bin);
+      if (!triangles) { triangles = []; slices.set(bin, triangles); }
+      triangles.push(i);
+    }
+  }
+  const ray = new Ray(), a = new Vector3(), b = new Vector3(), c = new Vector3(), hit = new Vector3();
+  return (v: number, angle: number) => {
+    const point = scalp(v, angle);
+    ray.origin.set(.003, point.y, -.006);
+    ray.direction.subVectors(point, ray.origin);
+    const radius = ray.direction.length();
+    if (radius < .00001) return point;
+    ray.direction.divideScalar(radius);
+    let skinRadius = Infinity;
+    for (const i of slices.get(Math.floor(point.y / binHeight)) ?? []) {
+      a.fromBufferAttribute(pos,index.getX(i)); b.fromBufferAttribute(pos,index.getX(i+1)); c.fromBufferAttribute(pos,index.getX(i+2));
+      if (ray.intersectTriangle(a,b,c,false,hit)) skinRadius = Math.min(skinRadius,hit.distanceTo(ray.origin));
+    }
+    if (Number.isFinite(skinRadius)) {
+      const clearance = .002 + .0015 * Math.sin(7*angle+2*v)**2;
+      // The scan includes protruding ears. Keep the original lock behind the pinna
+      // and blend onto the scanned cranium above it.
+      const pinna = Math.hypot((point.z+.003)/.022,(point.y+.009)/.035);
+      const fit = smoothstep(.83,1.14,pinna);
+      if (radius < skinRadius+clearance) ray.at(radius+(skinRadius+clearance-radius)*fit,point);
+    }
+    return point;
+  };
+}
+export function addDriverHair(head:Group,map:MeshStandardMaterial['map'], scan?:BufferGeometry){
+  const surface = scan ? fittedScalp(scan) : scalp;
   const hair=new MeshPhysicalMaterial({color:0x30251d,map,roughness:.90,envMapIntensity:.37,specularIntensity:.16,side:DoubleSide});
   hair.name='driver-cropped-dark-hair';
-  const scalpMesh=fabricMesh(head,garmentSurface(24,112,scalp),hair);scalpMesh.name='driver-hairline';
+  const scalpMesh=fabricMesh(head,garmentSurface(24,112,surface),hair);scalpMesh.name='driver-hairline';
   const rng=seededRandom(11272),pos:number[]=[],color:number[]=[],normals:number[]=[],tri:number[]=[];
   const locks=hair.clone();locks.map=null;locks.vertexColors=true;locks.name='driver-hair-locks';
   for(let i=0;i<1100;i++){
     const a=(rng()*2-1)*Math.PI,v=.008+.89*rng(),run=.072+.17*rng();
-    const root=scalp(v,a),toward=(a<-.28?-.14:.18)*(1-v)+.025*Math.sin(a*4),end=scalp(Math.min(.995,v+run),a+toward);
+    const root=surface(v,a),toward=(a<-.28?-.14:.18)*(1-v)+.025*Math.sin(a*4),end=surface(Math.min(.995,v+run),a+toward);
     const axis=end.clone().sub(root).normalize(),normal=new Vector3(root.x,Math.max(.009,root.y-.02),root.z+.006).normalize();
     const wide=axis.clone().cross(normal).normalize(),width=.0007+.0016*rng();
     const crest=root.clone().lerp(end,.55).addScaledVector(normal,.0012+.0018*rng());

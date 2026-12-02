@@ -79,7 +79,7 @@ export function dressDriver(driver:Group,skin:MeshStandardMaterial) {
   }
 
   }
-  addDriverHair(head,croppedHair());
+  addDriverHair(head,croppedHair(),scanned?.geometry);
   return head;
 }
 

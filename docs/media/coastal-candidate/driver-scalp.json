@@ -1,0 +1,31 @@
+{
+  "before": {
+    "paired": 1568,
+    "misses": 0,
+    "breachCount": 109,
+    "minMm": -3.698393825359067,
+    "medianMm": 7.5115418508526215
+  },
+  "after": {
+    "paired": 1568,
+    "misses": 0,
+    "breachCount": 0,
+    "minMm": 1.5927772714778716,
+    "medianMm": 7.5115418508526215
+  },
+  "photo": {
+    "before": "bench/results/lighting-release/de902c005480287fb02a686bb0422692728bdd24/matrix/V5-noon.png",
+    "after": "bench/results/standing-goal/grip/V5-noon.png",
+    "afterBundle": "f95bf909912b1d26b4baf7547b06c91660763293f411530a28dcad5addd0b963",
+    "crop": [
+      0,
+      75,
+      520,
+      501
+    ],
+    "settleFrames": [
+      12,
+      64
+    ]
+  }
+}

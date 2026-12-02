@@ -4,7 +4,7 @@
 
 | Gate | Starting status | Evidence or outstanding measurement |
 | --- | --- | --- |
-| Ten reference categories and seven visual dimensions | FAIL | The wide bank, crown, cabin and shoreline still have visible shortcomings. Independent baseline and holdout review is underway. |
+| Ten reference categories and seven visual dimensions | FAIL | The wide bank, crown, cabin and shoreline still have visible shortcomings. All ten starting categories scored 2–3. Night motion exposed repeated outlines on the road. [Review and captures](COASTAL_REVIEW.md) |
 | Current oak lighting and crown coverage | FAIL | Bark bias exceeds 10% under all three lights. Establish normalized absolute error, gray-patch floor, reference convergence and resolved-leaf comparisons. [Baseline](RELEASED_OAK_LIGHT.md) |
 | Windshield optics | FAIL | The prototype recovers 85% centrally and 43% near the edges. Ordinary production uses static reflection. [Baseline](WINDSHIELD_NEAR_FIELD.md) |
 | Production inputs and stable donor selection | PASS at baseline | Decoded assets, field fingerprints, actual car detail and batch-independent donors were checked. [Receipts](STATION_LIGHTING.md) |
@@ -25,3 +25,14 @@
 The workshop and bank holdouts show flat, open grass beyond the rooted strip, with isolated crowns and little transition from turf to the sandier bank. Test whether mapping the measured crown footprints and the exposed dune margin to separate photographic ground surfaces gives the broad bank visible soil and litter transitions while preserving the managed turf and worn paths. Use the existing CC0 2 m Leafy Grass scan and 15 m Aerial Grass Rock scan at their survey scales. Compare the same wet bank, overhead workshop, V1, and V2 views. Reject a conspicuous material boundary, tiled pattern, change in shoreline/wet-road controls, or missing shader inputs. Continue with rooted mid-distance plant groups where a surface change leaves visible blades disconnected from the ground.
 
 The independent night drive also exposed repeated bright horizontal marks under the hero rear bumper in motion. Preserve that recording and reproduce the effect in matched motion before editing the night lighting.
+
+
+### Driver scalp
+
+In the ordinary passenger view, two skin-coloured patches broke through the driver's dark hair. The original hair was shaped around cross-sections of an approximate head. Each hair shell and lock now fits the first skin intersection on a horizontal ray through the actual released head. A local mask keeps the ear clear. The procedural head still uses its authored hairline.
+
+The same 1,568 rays through the crown and lower back of the head found 109 crossings before and zero after, with 1.59 mm minimum clearance after fitting. An earlier ear-mask experiment still exposed a smaller patch in the native cabin even though its original 1,239 crown-only rays passed. The final ear mask and the extra lower probes cover that regression. The two native high noon frames use the same V5 camera, time and head scan. The starting frame settled for 12 callbacks and the new frame for 64. Ground and hand experiments in the latter build fall outside the crop. [Geometry receipt](media/coastal-candidate/driver-scalp.json)
+
+![Before and after, same native cabin image region](media/coastal-candidate/driver-scalp.jpg)
+
+Run the geometry survey against the installed scan with `node --import tsx bench/transport/driver-scalp.ts bench/results/scalp-clearance.json`. Vision and clearance checks apply to the visible scalp defect. The driver's wrist transition, arm shading and cabin lighting still need work.
