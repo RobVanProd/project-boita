@@ -81,7 +81,7 @@ try {
     minify: true,
   });
   await page.addScriptTag({ content: math.outputFiles[0].text });
-  const info = await page.evaluate(async ({ study, settled }) => {
+  const info = await page.evaluate(async ({ study, settled, biasStudy, crops }) => {
     const a = window.__BIOTA_TRANSPORT__,
       app = window.__BIOTA__,
       d = app.getDiagnostics(false);
@@ -256,11 +256,17 @@ try {
     const witness = {};
     for (const [preset, segments] of Object.entries(lines)) {
       witness[preset] = [];
-      for (const [line, [start, end]] of segments.entries()) {
+      const paths = segments.map(([start, end], line) => ({ start, end, line, grid: false }));
+      if (biasStudy) {
+        const [left, top, width, height] = crops[preset];
+        for (let y = top + 12; y < top + height; y += 24)
+          paths.push({ start: [left + 12, y], end: [left + width - 1, y], grid: true });
+      }
+      for (const { line, start, end, grid } of paths) {
         const count = Math.ceil(Math.hypot(end[0] - start[0], end[1] - start[1]));
         const ray = new Raycaster(),
           ndc = new Vector2();
-        for (let i = 0; i <= count; i++) {
+        for (let i = 0; i <= count; i += grid ? 24 : 1) {
           const x = Math.round(start[0] + ((end[0] - start[0]) * i) / count),
             y = Math.round(start[1] + ((end[1] - start[1]) * i) / count);
           ray.setFromCamera(ndc.set(((x + 0.5) / 1920) * 2 - 1, 1 - ((y + 0.5) / 1080) * 2), poses[preset]);
@@ -278,8 +284,11 @@ try {
             }
             normal.addScaledVector(n, w.getComponent(j));
           }
+          const channel = grid ? records.get(o.material).label - 1 : line;
+          if (channel > 1) continue;
           witness[preset].push({
-            line,
+            grid,
+            line: channel,
             x,
             y,
             t: hit.faceIndex,
@@ -361,7 +370,8 @@ try {
       rc.near = 0.0005;
       rc.far = 7;
       for (const rows of Object.values(witness))
-        for (let k = 0; k < rows.length; k += 3) {
+        for (let k = 0; k < rows.length; k++) {
+          if (k % 3 && !rows[k].grid) continue;
           const row = rows[k],
             names = {};
           let open = 0;
@@ -437,7 +447,7 @@ try {
         ]),
       ),
     };
-  }, { study, settled: process.argv.includes('--settled') });
+  }, { study, settled: process.argv.includes('--settled'), biasStudy: process.argv.includes('--cabin-bias'), crops });
   await writeFile(
     path.join(out, 'capture.json'),
     JSON.stringify({ bundle, source: url.href, info, crops }, null, 2),
@@ -587,12 +597,13 @@ try {
     }
   }
   if (process.argv.includes('--range')) {
-    const range = await page.evaluate(async (crops) => {
+    const range = await page.evaluate(async ({ crops, biasStudy }) => {
       const { a, poses, restore } = window.__cabinControls,
         cabin = a.atmosphere.csm.cabinSun;
       if (!cabin) throw Error('Missing ordinary close-cabin source');
       const result = {},
         sourceUpdate = cabin.update;
+      const normalOffsetFactors = [['quarterBias', 0.25], ['tenthBias', 0.1]];
       const difference = (a, b) => {
         let peak = 0,
           sum = 0,
@@ -636,6 +647,7 @@ try {
           const streetImage = near ? await beauty() : null;
           let directSamples = [],
             cabinComponents = null;
+          const biasImages = {};
           if (near) {
             const controls = window.__cabinControls;
             const rows = controls.witness[preset].filter((w) => w.cabinSunVisibility !== undefined);
@@ -664,6 +676,17 @@ try {
             await measure('cabinOnlyStreet');
             cabin.update = sourceUpdate;
             await measure('cabinOnlyClose');
+            if (biasStudy) {
+              const original = cabin.light.shadow.normalBias;
+              try {
+                for (const [name, factor] of normalOffsetFactors) {
+                  cabin.light.shadow.normalBias = original * factor;
+                  await measure(name);
+                }
+              } finally {
+                cabin.light.shadow.normalBias = original;
+              }
+            }
             controls.override('no-receiver-shadow');
             await measure('unshadowed');
             controls.override('id');
@@ -696,11 +719,25 @@ try {
                 return { pixels: sorted.length, median: sorted[Math.floor(sorted.length / 2)] ?? null };
               });
             }
+            if (biasStudy) {
+              const shade = cabin.light.shadow,
+                original = shade.normalBias;
+              try {
+                for (const [name, factor] of normalOffsetFactors) {
+                  shade.normalBias = original * factor;
+                  await controls.read('direct', preset + ' street ' + name);
+                  biasImages[name] = await beauty();
+                }
+              } finally {
+                shade.normalBias = original;
+              }
+            }
           }
           result[preset] = {
             ...state,
             closeImage,
             streetImage,
+            ...biasImages,
             directSamples,
             cabinComponents,
             exteriorShadowCasters: window.__cabinControls.exteriorCount,
@@ -715,9 +752,9 @@ try {
         }
       }
       return result;
-    }, crops);
+    }, { crops, biasStudy: process.argv.includes('--cabin-bias') });
     for (const [preset, row] of Object.entries(range))
-      for (const key of ['closeImage', 'streetImage']) {
+      for (const key of ['closeImage', 'streetImage', 'quarterBias', 'tenthBias']) {
         if (row[key])
           await writeFile(path.join(out, `${preset}-${key}.png`), Buffer.from(row[key], 'base64'));
         delete row[key];

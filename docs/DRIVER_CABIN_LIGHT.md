@@ -37,6 +37,10 @@ The current opaque V5 dashboard/gasket region contained 103,278 pixels, with med
 
 The immutable full-asset build was measured on the Radeon RX 7800 XT at native 1080p. Median CPU submission and active GPU pass sums across 32 diagnostic renders were 21.55 / 15.79 ms at V5 and 19.45 / 14.22 ms at V7. The raw samples accompany the configuration. These snapshot timings do not establish paced-route throughput.
 
+### Registered receiver-offset experiment
+
+The 65 mm street normal offset is almost twelve close-map texels at V7. The following experiment holds the light, depth bias, PCF kernel, maps, two cameras and calibrated materials fixed. The alternative normal offsets are 16.25 mm and 6.5 mm. In addition to both original lines, a preselected 24-pixel grid covers the entire 680 by 480 crop, starting 12 pixels in from each edge. The same posed solar-disk oracle, material margin and direct luminance threshold apply to all three variants. We report mean absolute error and erroneous full sun or full shade for every view and material. A candidate must improve the two-sided error on the independent grid, retain each view/material mean error within 0.01 of the current source, and recover at least one of the two documented blocked forearm points. Any qualifying change also needs a real-street visual check for self-shadow acne. [Registered experiment code](../bench/transport/cabin-light-controls.mjs)
+
 ## Registered comparisons
 
 The V5 cabin image uses the 680 × 480 crop at (350, 570). The V7 exterior image uses the same crop size at (620, 390). The forearm and shirt lines in V5 run from (879, 966) to (926, 797) and from (523, 836) to (814, 924). V7 uses (704, 832) to (871, 784) and (840, 670) to (1092, 754). Coordinates start at the top left. The capture records actual material IDs and preserves a two-pixel interior margin. The independent triangle rays interpolate vertex normals in the posed skinned geometry.
