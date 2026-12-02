@@ -1,0 +1,515 @@
+{
+  "back": {
+    "input": {
+      "weather": "noon",
+      "geometrySha256": "5d722fbd12c594625c56d6a2f4e3ce1de51b732d3b7d1213da6430a67717fd76",
+      "textures": [
+        [
+          "texture-0.png",
+          "3a0462d54ab6ebd5ab0268f303ffe0e7cc21128696cfa4d17ba6540b89d9a16d"
+        ],
+        [
+          "texture-1.png",
+          "a040f8784634a4d113fbf14b8922ce5d27510340080851a61565397983c6351c"
+        ],
+        [
+          "texture-2.png",
+          "3ccf6e2b13c2cdfc555ba28c5b0682c153aacfd0734f7c1fdbb74429f118e49f"
+        ],
+        [
+          "texture-3.png",
+          "d281be48f8b8d723356f28f34578aa0cd31476e9a1f204e04e0a1c09bcf3916e"
+        ]
+      ],
+      "bakeSha256": "562a9cbd73a16f56b66d8f9387a41c892f3202093cfd7d30037294d054b520b1",
+      "groundBounds": [
+        -105.61198425292969,
+        54.38801956176758,
+        2.63313364982605,
+        -106.19999694824219,
+        53.79999923706055
+      ],
+      "sun": [
+        0.6162146452403874,
+        0.741980411720831,
+        -0.2640919908173089
+      ],
+      "voxelMetres": 1.25,
+      "angularRays": 64,
+      "firstHitSkyRays": 12,
+      "textureSamplesPerTriangle": 16,
+      "counts": [
+        {
+          "name": "Coastal live oak: wood",
+          "triangles": 204268,
+          "coveredTriangles": 204268,
+          "meanCoverage": 1
+        },
+        {
+          "name": "Coastal live oak: leaves",
+          "triangles": 562800,
+          "coveredTriangles": 562800,
+          "meanCoverage": 0.6250404228855722
+        }
+      ],
+      "grid": {
+        "triangles": 767068,
+        "surfaceSamples": 767754,
+        "occupiedCells": 744,
+        "secondarySurfaces": 17843
+      }
+    },
+    "native": {
+      "settings": [
+        {
+          "name": "mid",
+          "camera": [
+            0.39391929857916774,
+            2.7755575615628914e-17,
+            0.9191450300180579,
+            0,
+            -0.08620447358923271,
+            0.9955922219353047,
+            0.03694477439538544,
+            0,
+            -0.9150936427164709,
+            -0.09378767308086201,
+            0.39218298973563037,
+            0,
+            -34.562857873836194,
+            6.233057422114629,
+            -22.36391043339498,
+            1
+          ],
+          "projection": [
+            1.5454560484432254,
+            0,
+            0,
+            0,
+            0,
+            2.7474774194546225,
+            0,
+            0,
+            0,
+            0,
+            -1.0001428775539363,
+            -1,
+            0,
+            0,
+            -0.050007143877696815,
+            0
+          ],
+          "scale": [
+            5.38484812,
+            5.371733613847028,
+            5.801099804438335
+          ]
+        },
+        {
+          "name": "leaf-1",
+          "camera": [
+            -0.13444107630784982,
+            1.1102230246251564e-16,
+            -0.9909215897341155,
+            0,
+            -0.5481458110806302,
+            0.8330699261893082,
+            0.07436846020792891,
+            0,
+            0.8255069851875306,
+            0.5531677007675172,
+            -0.1119988188147546,
+            0,
+            -23.377053012549876,
+            10.875089740157128,
+            -14.354765191636979,
+            1
+          ],
+          "projection": [
+            1.5454560484432254,
+            0,
+            0,
+            0,
+            0,
+            2.7474774194546225,
+            0,
+            0,
+            0,
+            0,
+            -1.0001428775539363,
+            -1,
+            0,
+            0,
+            -0.050007143877696815,
+            0
+          ],
+          "scale": [
+            5.38484812,
+            5.371733613847028,
+            5.801099804438335
+          ]
+        },
+        {
+          "name": "leaf-2",
+          "camera": [
+            0.7260213948295864,
+            -2.7755575615628914e-17,
+            0.6876721124560031,
+            0,
+            0.36012399219483193,
+            0.8519116022605866,
+            -0.3802069596673063,
+            0,
+            -0.5858358740806578,
+            0.5236856341362,
+            0.6185060739517214,
+            0,
+            -33.03221157640219,
+            8.767872786223888,
+            -30.549364218115805,
+            1
+          ],
+          "projection": [
+            1.5454560484432254,
+            0,
+            0,
+            0,
+            0,
+            2.7474774194546225,
+            0,
+            0,
+            0,
+            0,
+            -1.0001428775539363,
+            -1,
+            0,
+            0,
+            -0.050007143877696815,
+            0
+          ],
+          "scale": [
+            5.38484812,
+            5.371733613847028,
+            5.801099804438335
+          ]
+        },
+        {
+          "name": "leaf-3",
+          "camera": [
+            -0.9619011549186071,
+            -1.3877787807814455e-17,
+            0.27339745457163594,
+            0,
+            0.21142180797915522,
+            0.6340244408780504,
+            0.7438506755257406,
+            0,
+            -0.17334066331386566,
+            0.7733129858970642,
+            -0.6098688244819641,
+            0,
+            -24.417098769173027,
+            9.9940989741683,
+            -35.8720763733983,
+            1
+          ],
+          "projection": [
+            1.5454560484432254,
+            0,
+            0,
+            0,
+            0,
+            2.7474774194546225,
+            0,
+            0,
+            0,
+            0,
+            -1.0001428775539363,
+            -1,
+            0,
+            0,
+            -0.050007143877696815,
+            0
+          ],
+          "scale": [
+            5.38484812,
+            5.371733613847028,
+            5.801099804438335
+          ]
+        }
+      ],
+      "hashes": {
+        "texture-0.png": "3a0462d54ab6ebd5ab0268f303ffe0e7cc21128696cfa4d17ba6540b89d9a16d",
+        "texture-1.png": "a040f8784634a4d113fbf14b8922ce5d27510340080851a61565397983c6351c",
+        "texture-2.png": "3ccf6e2b13c2cdfc555ba28c5b0682c153aacfd0734f7c1fdbb74429f118e49f",
+        "texture-3.png": "d281be48f8b8d723356f28f34578aa0cd31476e9a1f204e04e0a1c09bcf3916e",
+        "geometry.bin": "5d722fbd12c594625c56d6a2f4e3ce1de51b732d3b7d1213da6430a67717fd76",
+        "scene.json": "7fa43b4bbb8ed020762592d6d873a3a551e27b01ef3eac1d8a16e0a8fdf5939c"
+      },
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "backend": "webgpu",
+      "source": "851d91f8e799b18e0b012d5a073c44ef350fe91c",
+      "bundle": "247b480eaf9560eda683abe0d729132de8c9f637f5ce23e7a74554acef9a749e",
+      "field": "562a9cbd73a16f56b66d8f9387a41c892f3202093cfd7d30037294d054b520b1"
+    }
+  },
+  "front": {
+    "input": {
+      "weather": "noon",
+      "geometrySha256": "5d722fbd12c594625c56d6a2f4e3ce1de51b732d3b7d1213da6430a67717fd76",
+      "textures": [
+        [
+          "texture-0.png",
+          "3a0462d54ab6ebd5ab0268f303ffe0e7cc21128696cfa4d17ba6540b89d9a16d"
+        ],
+        [
+          "texture-1.png",
+          "a040f8784634a4d113fbf14b8922ce5d27510340080851a61565397983c6351c"
+        ],
+        [
+          "texture-2.png",
+          "3ccf6e2b13c2cdfc555ba28c5b0682c153aacfd0734f7c1fdbb74429f118e49f"
+        ],
+        [
+          "texture-3.png",
+          "d281be48f8b8d723356f28f34578aa0cd31476e9a1f204e04e0a1c09bcf3916e"
+        ]
+      ],
+      "bakeSha256": "562a9cbd73a16f56b66d8f9387a41c892f3202093cfd7d30037294d054b520b1",
+      "groundBounds": [
+        -105.61198425292969,
+        54.38801956176758,
+        2.63313364982605,
+        -106.19999694824219,
+        53.79999923706055
+      ],
+      "sun": [
+        0.6162146452403874,
+        0.741980411720831,
+        -0.2640919908173089
+      ],
+      "voxelMetres": 1.25,
+      "angularRays": 64,
+      "firstHitSkyRays": 12,
+      "textureSamplesPerTriangle": 16,
+      "counts": [
+        {
+          "name": "Coastal live oak: wood",
+          "triangles": 204268,
+          "coveredTriangles": 204268,
+          "meanCoverage": 1
+        },
+        {
+          "name": "Coastal live oak: leaves",
+          "triangles": 562800,
+          "coveredTriangles": 562800,
+          "meanCoverage": 0.6250404228855722
+        }
+      ],
+      "grid": {
+        "triangles": 767068,
+        "surfaceSamples": 767754,
+        "occupiedCells": 744,
+        "secondarySurfaces": 17843
+      }
+    },
+    "native": {
+      "settings": [
+        {
+          "name": "mid",
+          "camera": [
+            -0.3939192985791672,
+            0,
+            -0.9191450300180578,
+            0,
+            0.08620447358923274,
+            0.9955922219353047,
+            -0.03694477439538542,
+            0,
+            0.9150936427164708,
+            -0.093787673080862,
+            -0.3921829897356298,
+            0,
+            -16.66110300262865,
+            6.233057422114629,
+            -30.036091092483925,
+            1
+          ],
+          "projection": [
+            1.5454560484432254,
+            0,
+            0,
+            0,
+            0,
+            2.7474774194546225,
+            0,
+            0,
+            0,
+            0,
+            -1.0001428775539363,
+            -1,
+            0,
+            0,
+            -0.050007143877696815,
+            0
+          ],
+          "scale": [
+            5.38484812,
+            5.371733613847028,
+            5.801099804438335
+          ]
+        }
+      ],
+      "hashes": {
+        "texture-0.png": "3a0462d54ab6ebd5ab0268f303ffe0e7cc21128696cfa4d17ba6540b89d9a16d",
+        "texture-1.png": "a040f8784634a4d113fbf14b8922ce5d27510340080851a61565397983c6351c",
+        "texture-2.png": "3ccf6e2b13c2cdfc555ba28c5b0682c153aacfd0734f7c1fdbb74429f118e49f",
+        "texture-3.png": "d281be48f8b8d723356f28f34578aa0cd31476e9a1f204e04e0a1c09bcf3916e",
+        "geometry.bin": "5d722fbd12c594625c56d6a2f4e3ce1de51b732d3b7d1213da6430a67717fd76",
+        "scene.json": "a40dec89ef97da56bdc43ed2d4b37c37cf4726b8c01b0e7eae1e71336657c952"
+      },
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "backend": "webgpu",
+      "source": "851d91f8e799b18e0b012d5a073c44ef350fe91c",
+      "bundle": "247b480eaf9560eda683abe0d729132de8c9f637f5ce23e7a74554acef9a749e",
+      "field": "562a9cbd73a16f56b66d8f9387a41c892f3202093cfd7d30037294d054b520b1"
+    }
+  },
+  "overcast": {
+    "input": {
+      "weather": "overcast",
+      "geometrySha256": "4dd2e0dbd9abd81cc40ab9deeab30dbfccd7b71abcfd7af487e0bafe58aaf777",
+      "textures": [
+        [
+          "texture-0.png",
+          "3a0462d54ab6ebd5ab0268f303ffe0e7cc21128696cfa4d17ba6540b89d9a16d"
+        ],
+        [
+          "texture-1.png",
+          "a040f8784634a4d113fbf14b8922ce5d27510340080851a61565397983c6351c"
+        ],
+        [
+          "texture-2.png",
+          "3ccf6e2b13c2cdfc555ba28c5b0682c153aacfd0734f7c1fdbb74429f118e49f"
+        ],
+        [
+          "texture-3.png",
+          "d281be48f8b8d723356f28f34578aa0cd31476e9a1f204e04e0a1c09bcf3916e"
+        ]
+      ],
+      "bakeSha256": "dda0d42ffeefaf364e1cec2c84329bd1c7b54b345f4fc160ffd686dc946ce98a",
+      "groundBounds": [
+        -105.61198425292969,
+        54.38801956176758,
+        2.63313364982605,
+        -106.19999694824219,
+        53.79999923706055
+      ],
+      "sun": [
+        -0.60114540191395,
+        0.39258167407295147,
+        -0.6960630969529948
+      ],
+      "voxelMetres": 1.25,
+      "angularRays": 64,
+      "firstHitSkyRays": 12,
+      "textureSamplesPerTriangle": 16,
+      "counts": [
+        {
+          "name": "Coastal live oak: wood",
+          "triangles": 204268,
+          "coveredTriangles": 204268,
+          "meanCoverage": 1
+        },
+        {
+          "name": "Coastal live oak: leaves",
+          "triangles": 562800,
+          "coveredTriangles": 562800,
+          "meanCoverage": 0.6250404228855722
+        }
+      ],
+      "grid": {
+        "triangles": 767068,
+        "surfaceSamples": 767742,
+        "occupiedCells": 752,
+        "secondarySurfaces": 17859
+      }
+    },
+    "native": {
+      "settings": [
+        {
+          "name": "mid",
+          "camera": [
+            0.39391929857916774,
+            2.7755575615628914e-17,
+            0.9191450300180579,
+            0,
+            -0.08620447358923271,
+            0.9955922219353047,
+            0.03694477439538544,
+            0,
+            -0.9150936427164709,
+            -0.09378767308086201,
+            0.39218298973563037,
+            0,
+            -34.562857873836194,
+            6.233057422114629,
+            -22.36391043339498,
+            1
+          ],
+          "projection": [
+            1.5454560484432254,
+            0,
+            0,
+            0,
+            0,
+            2.7474774194546225,
+            0,
+            0,
+            0,
+            0,
+            -1.0001428775539363,
+            -1,
+            0,
+            0,
+            -0.050007143877696815,
+            0
+          ],
+          "scale": [
+            2.3580031461847044,
+            2.5353947521045397,
+            2.9124214482406905
+          ]
+        }
+      ],
+      "hashes": {
+        "texture-0.png": "3a0462d54ab6ebd5ab0268f303ffe0e7cc21128696cfa4d17ba6540b89d9a16d",
+        "texture-1.png": "a040f8784634a4d113fbf14b8922ce5d27510340080851a61565397983c6351c",
+        "texture-2.png": "3ccf6e2b13c2cdfc555ba28c5b0682c153aacfd0734f7c1fdbb74429f118e49f",
+        "texture-3.png": "d281be48f8b8d723356f28f34578aa0cd31476e9a1f204e04e0a1c09bcf3916e",
+        "geometry.bin": "4dd2e0dbd9abd81cc40ab9deeab30dbfccd7b71abcfd7af487e0bafe58aaf777",
+        "scene.json": "1b99757a8e02e31137c0d1737c7e963c06030a93a72b3ed50a5d8ed387a5fde9"
+      },
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "backend": "webgpu",
+      "source": "851d91f8e799b18e0b012d5a073c44ef350fe91c",
+      "bundle": "247b480eaf9560eda683abe0d729132de8c9f637f5ce23e7a74554acef9a749e",
+      "field": "dda0d42ffeefaf364e1cec2c84329bd1c7b54b345f4fc160ffd686dc946ce98a"
+    }
+  }
+}

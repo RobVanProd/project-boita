@@ -3,6 +3,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
+import {createHash} from 'node:crypto';
 
 const [base,out,scope='all']=process.argv.slice(2);
 if(!base||!out)throw Error('Usage: node bench/transport/capture-automotive.mjs LOOPBACK_URL OUTPUT');
@@ -18,16 +19,20 @@ try{
  await page.waitForFunction(()=>document.querySelector('#unsupported')?.hidden===false||(window.__BIOTA__?.ready&&typeof window.__vehicleOptics==='function'),null,{timeout:90000});
  if(!await page.evaluate(()=>window.__BIOTA__?.ready))throw Error(await page.locator('#unsupported').innerText());
  const diagnostic=await page.evaluate(()=>{window.autoStudy=window.__vehicleOptics();const d=window.__BIOTA__.getDiagnostics(false);return {backend:d.backend,adapter:d.adapter,seed:d.seed,weather:d.weather,commit:d.commit}});
+ const source=await page.locator('script[src]').first().getAttribute('src');
+ const response=await page.request.get(new URL(source,u).href);
+ if(!response.ok())throw Error('Missing optical study module');
+ diagnostic.bundle=createHash('sha256').update(await response.body()).digest('hex');
  if(diagnostic.backend!=='webgpu'||/software|swiftshader|llvmpipe/i.test(JSON.stringify(diagnostic)))throw Error('Hardware WebGPU required');
  const audit=await page.evaluate(()=>window.autoStudy.colorAudit());await writeFile(path.join(out,'color.json'),JSON.stringify(audit,null,2));
  const rows=[];
  for(const angle of [8,45,70]){console.log('Measuring pane at',angle);
-  const {data,images}=await page.evaluate(angle=>window.autoStudy.glass(angle),angle);
+  const {data,images}=await page.evaluate(({angle,site})=>window.autoStudy.glass(angle,site),{angle,site:scope==='site'});
   for(const [key,b64] of Object.entries(images))await writeFile(path.join(out,'pane-'+angle+'-'+key+'.jpg'),Buffer.from(b64,'base64'));
   rows.push(data);
  }
  await writeFile(path.join(out,'pane.json'),JSON.stringify({diagnostic,rows},null,2));
- if(scope!=='glass'){
+ if(scope==='all'){
  const info=await page.evaluate(async()=>{window.paintStudy=await window.autoStudy.paint();return window.paintStudy.info});
  await writeFile(path.join(out,'paint.json'),JSON.stringify(info,null,2));
  const enc=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate','24','-c:v','mjpeg','-i','pipe:0','-an','-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',path.join(out,'paint-strips.mp4')],{stdio:['pipe','ignore','inherit']});

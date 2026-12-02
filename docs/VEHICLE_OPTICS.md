@@ -12,6 +12,8 @@ The street coupe's windshield has one air–glass–air sheet. The former shader
 
 All three views kept the production cabin, pose, environment and exposure. The test inspected scene-linear pixels where a ray hit the windshield once with cabin geometry behind it. Rendering the identical pane against black and white shader controls isolated its angular weight. The windshield is colorless, with no tint texture. Near frontal incidence the sampled reflected blue radiance was 0.0548 and transmitted cabin blue was 0.0297. A bright sky over a dim cabin can therefore dominate the glass even at 7.69% reflectance. Middle-angle samples included a particularly bright environment reflection. Cabin illumination and the accuracy of the environment reflected from that location remain separate review items. [Linear samples, camera matrices and paint inventory](media/station/optics.json)
 
+The [windshield environment and cabin study](CABIN_REFLECTIONS.md) keeps this calculated weighting and moves the camera through a fixed reflection target.
+
 ## Pickup panel curvature
 
 The strip test rotates the incorporated City Sample pickup through 72 poses at 24 fps under four rectangular neutral lights. The original body normal map, substrate roughness of 0.40, metallic parameter of 0.57, full clearcoat and coat roughness of 0.06 remain active. The bright bands trace the wheel arches and reveal an angular transition across the rear panel. This pass changes the windshield on the coupe. The pickup provides a separate paint and geometry control. [Moving strip reflections](media/station/paint-strips.mp4)

@@ -1,5 +1,5 @@
 /** Camera and material controls for the local vehicle study; all input geometry comes from the running street. */
-import {Box3,Color,DataTexture,DoubleSide,EquirectangularReflectionMapping,FloatType,HalfFloatType,LinearSRGBColorSpace,Mesh,NoToneMapping,OrthographicCamera,PlaneGeometry,SRGBColorSpace,UnsignedByteType,Raycaster,RenderTarget,RGBAFormat,Scene,Vector2,Vector3} from 'three';
+import {Box3,Color,DataTexture,DoubleSide,EquirectangularReflectionMapping,FloatType,HalfFloatType,LinearSRGBColorSpace,Matrix3,Mesh,NoToneMapping,OrthographicCamera,PlaneGeometry,SRGBColorSpace,UnsignedByteType,Raycaster,RenderTarget,RGBAFormat,Scene,Vector2,Vector3} from 'three';
 import {MeshBasicNodeMaterial,PMREMGenerator} from 'three/webgpu';
 import {texture,vec3} from 'three/tsl';
 import {textureInventory} from '../../src/materials/textures';
@@ -40,11 +40,11 @@ export function vehicleOptics(){
  const next=()=>new Promise(requestAnimationFrame);
  async function shot(){a.pipeline.resetHistory();for(let i=0;i<24;i++){await next();a.pipeline.render()}return renderer.domElement.toDataURL('image/jpeg',.95).split(',')[1]}
  const glInfo={material:production.name,linearColor:production.color.toArray(),textureSlots:texInfo(production),roughness:production.roughness,metalness:production.metalness,thickness:production.thickness,meshArea:area2/2,triangles:(index?.count??pos.count)/3,center:center.toArray(),normal:normal.toArray(),exposure:renderer.toneMappingExposure,toneMapping:renderer.toneMapping,outputSpace:renderer.outputColorSpace,workingSpace:LinearSRGBColorSpace};
- async function glass(deg){
+ async function glass(deg,surroundings=false){
   const dir=normal.clone().multiplyScalar(Math.cos(deg*Math.PI/180)).addScaledVector(transverse,Math.sin(deg*Math.PI/180));
   camera.position.copy(center).addScaledVector(dir,2.2);camera.lookAt(center);camera.fov=38;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
-  const offsets=[],cosines=[],shells=new Set(),backing={};const ray=new Raycaster(),heroMeshes=[];
-  hero.traverse(o=>{if(o.isMesh&&o!==pane&&o.visible)heroMeshes.push(o)});
+  const offsets=[],cosines=[],backHits=[],shells=new Set(),backing={};let middle;const ray=new Raycaster(),heroMeshes=[];
+  hero.traverseVisible(o=>{if(o.isMesh&&o!==pane)heroMeshes.push(o)});
   const {width:w,height:h}=renderer.domElement;
   for(let y=-14;y<=14;y+=3)for(let x=-18;x<=18;x+=3){
    const px=Math.floor(w/2)+x,py=Math.floor(h/2)+y;
@@ -54,22 +54,143 @@ export function vehicleOptics(){
    shells.add(new Set(hits.map(v=>Math.round(v.distance*1000))).size);
    const back=blockers.find(v=>v.distance>hit.distance+.002);
    if(!back)continue;
-   const n=(hit.normal??hit.face.normal).clone().transformDirection(pane.matrixWorld);
+   const n=(hit.normal??hit.face.normal).clone().applyNormalMatrix(new Matrix3().getNormalMatrix(pane.matrixWorld));
+   if(!middle || Math.abs(x)+Math.abs(y)<middle.distance)middle={distance:Math.abs(x)+Math.abs(y),point:hit.point.clone(),mirrored:ray.ray.direction.clone().reflect(n).normalize(),back,fromEye:ray.ray.direction.clone()};
    cosines.push(Math.abs(ray.ray.direction.dot(n)));offsets.push(4*(py*w+px));
+   backHits.push({back,fromEye:ray.ray.direction.clone()});
    backing[back.object.name]=(backing[back.object.name]??0)+1;
   }
   if(offsets.length<4)throw Error('No verified windshield pixels at '+deg+' degrees');
-  const results={},images={};
+  const results={},images={},sampledY={};
+  const sampleY=data=>offsets.map(i=>.2126*data[i]+.7152*data[i+1]+.0722*data[i+2]);
   for(const mode of ['combined','cabin','black','white']){
    pane.visible=mode!=='cabin';pane.material=mode==='black'?black:mode==='white'?white:production;
-   await next();results[mode]=rgb(await capture(),offsets);
+   await next();const pixels=await capture();results[mode]=rgb(pixels,offsets);
+   if(surroundings)sampledY[mode]=sampleY(pixels);
    if(mode==='combined'||mode==='cabin')images[mode]=await shot();
   }
   pane.material=production;pane.visible=true;
   const channel=(a,b)=>a.map((v,i)=>v-b[i]);
   const refl=channel(results.combined,results.black),trans=results.black;
   if(lum(channel(results.white,results.black))<.015||lum(results.cabin)<.00001)throw Error('Unresolved native pane at '+deg+' degrees: '+JSON.stringify(results));
-  return {images,data:{requestedAngle:deg,actualMeanAngle:cosines.reduce((t,c)=>t+Math.acos(c)*180/Math.PI,0)/cosines.length,sampledRays:offsets.length,rayDepths:[...shells],backing,camera:camera.matrixWorld.toArray(),independentPolarizationsF:cosines.map(c=>sheetF(c,true)).reduce((a,b)=>a+b)/cosines.length,priorModelF:cosines.map(c=>sheetF(c,false)).reduce((a,b)=>a+b)/cosines.length,measuredF:lum(channel(results.white,results.black)),linear:results,reflectedRGB:round(refl),transmittedRGB:round(trans),reflectedShare:lum(refl)/lum(results.combined),pane:glInfo}};
+  let site;
+  if(surroundings){
+   const probe=a.reflections;
+   const cameraPosition=camera.position.clone(),cameraRotation=camera.quaternion.clone(),fov=camera.fov,near=camera.near;
+   const restoreCamera=()=>{camera.position.copy(cameraPosition);camera.quaternion.copy(cameraRotation);camera.fov=fov;camera.near=near;camera.updateProjectionMatrix();camera.updateMatrixWorld(true)};
+   const reflectionView=async(point=middle.point,direction=middle.mirrored,returnCamera=restoreCamera)=>{
+    camera.position.copy(point).addScaledVector(direction,.035);
+    camera.lookAt(camera.position.clone().add(direction));camera.fov=23;camera.near=.025;
+    camera.updateProjectionMatrix();camera.updateMatrixWorld(true);pane.visible=false;
+    const centrePixels=[];
+    for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++)centrePixels.push(4*((Math.floor(h/2)+j)*w+Math.floor(w/2)+i));
+    const value=rgb(await capture(),centrePixels),photo=await shot();
+    returnCamera();pane.visible=true;return {value,photo};
+   };
+   // Attribution retains the original pane, exact incident angle and cabin backing.
+   const active=probe.active.value,rough=production.roughness;
+   probe.active.value=0;
+   const skyImage=rgb(await capture(),offsets);
+   images.sky=await shot();
+   pane.material=black;
+   const skyOnly=channel(skyImage,rgb(await capture(),offsets));
+   pane.material=production;probe.active.value=active;
+   production.roughness=.18;
+   const broad=await capture(),rougher=channel(rgb(broad,offsets),trans);images.rough=await shot();
+   const rasterIndex=new Map(offsets.map((offset,i)=>[offset,i]));
+   function contrast(samples){
+    const weighted=samples.map((v,i)=>v-sampledY.black[i]);
+    let power=0,pairs=0;
+    for(let i=0;i<offsets.length;i++)for(const step of [3*4,3*w*4]){
+      const j=rasterIndex.get(offsets[i]+step);if(j===undefined)continue;
+      power+=(weighted[j]-weighted[i])**2;pairs++;
+    }
+    return {pairs,gradientRms:pairs?Math.sqrt(power/pairs):0,mean:weighted.reduce((u,v)=>u+v,0)/weighted.length};
+   }
+   const edgeContrast={spacingPixels:3,actual:contrast(sampledY.combined),rougher:contrast(sampleY(broad))};
+   production.roughness=rough;
+   const environment=await reflectionView();images.mirror=environment.photo;
+   pane.visible=false;
+   const cabinChannels={};
+   for(const name of ['albedo','direct','indirect','visibility'])cabinChannels[name]=rgb((await a.captureLinear(name)).data,offsets);
+   pane.visible=true;
+   // A finite object crossing the reflected ray tests whether a scene change can enter the captured probe.
+   let movingCard=null;
+   if(deg===45){
+    const mat=new MeshBasicNodeMaterial({color:0xff1208,side:DoubleSide,fog:false});
+    const card=new Mesh(new PlaneGeometry(1.2,.9),mat);card.name='Reflection study moving witness';
+    card.position.copy(middle.point).addScaledVector(middle.mirrored,2.5);card.lookAt(middle.point);scene.add(card);card.updateMatrixWorld(true);
+    const observed=await reflectionView();images.mirrorCard=observed.photo;
+    const paneWithCard=channel(rgb(await capture(),offsets),trans);images.paneCard=await shot();
+    movingCard={distance:2.5,size:[1.2,.9],directRayWithCard:observed.value,paneWithCard};
+    const path=[];
+    const centerOffsets=[];
+    for(let row=-4;row<=4;row++)for(let col=-4;col<=4;col++)centerOffsets.push(4*((Math.floor(h/2)+row)*w+Math.floor(w/2)+col));
+    for(const [tag,travel] of [['left',-.85],['center',0],['right',.85]]){
+     const cameraHere=()=>{restoreCamera();camera.position.addScaledVector(transverse,travel);camera.lookAt(center);camera.updateMatrixWorld(true)};
+     cameraHere();
+     ray.setFromCamera(new Vector2(0,0),camera);
+     const hit=ray.intersectObject(pane,false)[0];
+     if(!hit)throw Error('Moving-camera ray missed the windshield');
+     const n=(hit.normal??hit.face.normal).clone().applyNormalMatrix(new Matrix3().getNormalMatrix(pane.matrixWorld));
+     const mirrored=ray.ray.direction.clone().reflect(n).normalize();
+     const sample={travel,eye:camera.position.toArray(),point:hit.point.toArray(),direction:mirrored.toArray()};
+     for(const present of [false,true]){
+      card.visible=present;
+      const onPane=rgb(await capture(),centerOffsets),direct=await reflectionView(hit.point,mirrored,cameraHere);
+      sample[present?'present':'absent']={pane:onPane,ray:direct.value};
+      if(present){images[tag+'Ray']=direct.photo;images[tag+'Pane']=await shot();}
+     }
+     path.push(sample);
+    }
+    movingCard.cameraPath=path;restoreCamera();
+    scene.remove(card);card.geometry.dispose();mat.dispose();
+   }
+   // Cosine-weighted rays from the visible backing into its outward hemisphere.
+   // Original shell glass is transmissive in this binary opening test. Opaque cabin surfaces stop a ray.
+   const openingRay=new Raycaster();openingRay.far=6;
+   function opening({back,fromEye}){
+    const worldN=new Matrix3().getNormalMatrix(back.object.matrixWorld);
+    const backN=(back.normal??back.face.normal).clone().applyNormalMatrix(worldN);
+    if(backN.dot(fromEye)>0)backN.negate();
+    const tangent=new Vector3(1,0,0);
+    if(Math.abs(tangent.dot(backN))>.9)tangent.set(0,0,1);
+    tangent.addScaledVector(backN,-tangent.dot(backN)).normalize();
+    const bitan=backN.clone().cross(tangent),start=back.point.clone().addScaledVector(backN,.002);
+    const field=a.field.sampleAt(back.point,backN);
+    let open=0,openAboveHorizon=0,upward=0;
+    for(let i=0;i<96;i++){
+     const u=(i+.5)/96,t=i*Math.PI*(3-Math.sqrt(5));
+     const dir=backN.clone().multiplyScalar(Math.sqrt(1-u)).addScaledVector(tangent,Math.sqrt(u)*Math.cos(t)).addScaledVector(bitan,Math.sqrt(u)*Math.sin(t));
+     openingRay.set(start,dir);
+     // Keep other triangles of the backing mesh. Skip only the emitting face;
+     // a seat back or limb belonging to that very mesh can close the opening.
+     const blocked=openingRay.intersectObjects(heroMeshes,false).some(hit=>{
+      if(hit.object===back.object&&hit.faceIndex===back.faceIndex)return false;
+      const m=Array.isArray(hit.object.material)?hit.object.material[hit.face.materialIndex]:hit.object.material;
+      return !/glass|windshield/i.test(m.name);
+     });
+     if(dir.y>0)upward++;
+     if(!blocked){open++;if(dir.y>0)openAboveHorizon++;}
+    }
+    return {object:back.object.name,point:back.point.toArray(),fieldSkyVisibility:field.skyVisibility,
+      fieldVisibility:field.visibility,fieldBounceE:field.bounceIrradiance.toArray(),open,openAboveHorizon,upward,samples:96};
+   }
+   const surveyMaterials=new Map();
+   for(const object of heroMeshes)for(const m of [].concat(object.material)){
+    if(!surveyMaterials.has(m)){surveyMaterials.set(m,m.side);m.side=DoubleSide;}
+   }
+   let loci;
+   try{
+    loci=[...new Set([0,.25,.5,.75,1].map(q=>Math.round(q*(backHits.length-1))))].map(i=>opening(backHits[i]));
+   }finally{
+    for(const [m,originalSide] of surveyMaterials)m.side=originalSide;
+   }
+   const cabinOpening={distance:6,originOffset:.002,loci};
+   site={actual:refl,skyOnly,rougher,roughness:rough,roughnessControl:.18,cabinChannels,mirrorDirection:middle.mirrored.toArray(),point:middle.point.toArray(),directRay:environment.value,movingCard,
+    cabinOpening,edgeContrast,captureCentre:[-36.8,4.05,-15]};
+  }
+  return {images,data:{site,requestedAngle:deg,actualMeanAngle:cosines.reduce((t,c)=>t+Math.acos(c)*180/Math.PI,0)/cosines.length,sampledRays:offsets.length,rayDepths:[...shells],backing,camera:camera.matrixWorld.toArray(),independentPolarizationsF:cosines.map(c=>sheetF(c,true)).reduce((a,b)=>a+b)/cosines.length,priorModelF:cosines.map(c=>sheetF(c,false)).reduce((a,b)=>a+b)/cosines.length,measuredF:lum(channel(results.white,results.black)),linear:results,reflectedRGB:round(refl),transmittedRGB:round(trans),reflectedShare:lum(refl)/lum(results.combined),pane:glInfo}};
  }
  async function colorAudit(){
   const size=32,rt=new RenderTarget(size,size,{type:HalfFloatType}),room=new Scene(),eye=new OrthographicCamera(-1,1,1,-1,.1,3);
@@ -93,7 +214,7 @@ export function vehicleOptics(){
     renderer.toneMapping=mode;renderer.toneMappingExposure=exp;t.dispose();
    }
   }finally{renderer.setRenderTarget(null);renderer.toneMapping=mode;renderer.toneMappingExposure=exp;rt.dispose();quad.geometry.dispose();mat.dispose();}
-  const maps=textureInventory(),wrong=maps.filter(m=>{const color=/_diff_|-diff\.|-albedo\./.test(m.url);return color?(m.colorSpace!=='srgb'):(m.colorSpace==='srgb')});
+  const maps=textureInventory(),wrong=maps.filter(m=>{const color=/_diff_|-diff\.|-albedo\.|station-oak\/sprigs\.png$/.test(m.url);return color?(m.colorSpace!=='srgb'):(m.colorSpace==='srgb')});
   if(Math.abs(rows[0].sceneLinear-.21586)>.003||Math.abs(rows[1].sceneLinear-128/255)>.003||Math.abs(rows[0].outputByteWithToneMappingDisabled-128)>1||Math.abs(rows[1].outputByteWithToneMappingDisabled-188)>1)throw Error('Color probe failed '+JSON.stringify(rows));
   return {rows,maps,reviewRoleAssignments:wrong,productionExposure:exp,productionToneMapping:mode,output:renderer.outputColorSpace};
  }

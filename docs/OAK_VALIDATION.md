@@ -4,6 +4,8 @@ The backlit trunk loses detail in both renderers, but the real-time trunk is dar
 
 ![Authored oak, direct light, indirect light, AO disabled and Cycles under three lighting conditions](media/oak/oak-light.jpg)
 
+A follow-up isolates the effect of the street field by baking the same tree and neutral ground traced in Cycles. [Matched light and resolved leaf measurements](OAK_MATCHED_LIGHT.md)
+
 ## Bark, leaves and ambient occlusion
 
 The table uses the mid-distance camera and the same 18%-reflectance neutral ground. Front and back use opposite camera positions around the same noon sun. Overcast uses the backlit camera. Each row uses visible bark pixels at least one pixel inside an agreed Cycles material boundary. Percentages compare mean WebGPU luminance to the mean of two independent Cycles renders.
