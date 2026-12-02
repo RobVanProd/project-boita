@@ -6,6 +6,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
 parser = argparse.ArgumentParser()
 parser.add_argument("native", type=Path)
@@ -89,3 +90,23 @@ for k, v in source["cohorts"].items():
         v["fullClose"]["points"],
         [round(entry["meanAbsoluteError"], 3) for entry in v.values()],
     )
+
+# Identical full-street conditions; compare the shipping map with the depth control.
+sheet = Image.new("RGB", (1360, 1018), (25, 30, 31))
+draw = ImageDraw.Draw(sheet)
+font = ImageFont.load_default(size=18)
+for y, (view, box) in enumerate(
+    [("V5", (350, 570, 1030, 1050)), ("V7", (620, 390, 1300, 870))]
+):
+    for x, (tag, title) in enumerate(
+        [
+            ("closeImage", "Current close projection"),
+            ("fineDepth", "6.5 mm normal and one-tenth depth bias"),
+        ]
+    ):
+        im = Image.open(args.native / f"{view}-{tag}.png").convert("RGB").crop(box)
+        draw.text(
+            (x * 680 + 9, y * 509 + 4), f"{view}  {title}", font=font, fill="white"
+        )
+        sheet.paste(im, (x * 680, y * 509 + 29))
+sheet.save(out / "exterior-cabin-controls.jpg", quality=93, subsampling=0)

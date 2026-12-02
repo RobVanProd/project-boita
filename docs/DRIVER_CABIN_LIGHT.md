@@ -47,6 +47,23 @@ At those two forearm misses the posed triangles' normals have solar-direction do
 
 The same run also registers a full-street test at the unchanged lines and 24-pixel grid. Thirteen directions per point traverse the current native scene’s exterior depth-casting meshes, using their actual world and instance transforms. The reference deforms each plant forward to the frozen wind phase, tests bilinear leaf alpha at the triangle hit and records the first opaque surface in each direction. Its unobstructed directions are intersected with the posed car’s unobstructed directions. Each measured source is normalized by the same pixel with receiver shadows disabled. The ideal leaf coverage uses its original image, while runtime shadow filtering can select another level of detail. The source records unsupported caster deformations and checks that rays rise above the highest actual scene caster before termination.
 
+### Where the skin and sleeve shadows come from
+
+All first exterior intersections in the measured bundle were with coastal live-oak leaves (6,697 rays) or their supporting wood (233 rays). The trace considered 32 exterior instances in the cone around the cabin. All had supported deformation. Rays terminated over 141 m above the highest scene caster. In the 418-pixel held-out grid the reference mean sun visibility was 0.274. Only three pixels were fully lit and 89 were fully blocked. The remaining pixels saw a partially open solar disk in this foliage. [Actual blockers, per-region results and coverage assumptions](media/cabin-light/exterior-sun.json) · [Per-pixel cabin and exterior sun masks](media/cabin-light/exterior-sun-witnesses.csv)
+
+| Source | Full-street grid mean absolute error | Car-only grid mean absolute error |
+| --- | ---: | ---: |
+| Original wide street projected shadow | 0.173 | — |
+| Close projection with 65 mm normal offset | 0.219 | 0.078 |
+| 6.5 mm normal offset | 0.162 | 0.039 |
+| 6.5 mm normal, one-tenth original depth offset | 0.154 | 0.050 |
+| 6.5 mm normal, one-fiftieth original depth offset | 0.150 | 0.076 |
+| 6.5 mm normal, zero depth offset | 0.150 | 0.091 |
+
+The original close projection improved the shape of the visible dappled shadows while increasing full-street visibility error. Lower normal and depth offsets moved the pattern toward its traced location, but two original back-facing hand triangles still leaked substantial sun. With zero depth offset their mean visibility remained 0.895 despite complete geometric blockage. In the previously correct V5 sleeve control this setting instead raised the isolated error from zero to 0.113. None of the offset pairs passed the complete registered criterion. The full-street result is a physical calibration gate for future cabin changes. [Full-street camera comparison](media/cabin-light/exterior-cabin-controls.jpg) · [Isolated depth-offset controls](media/cabin-light/depth-bias-controls.json) · [Depth-offset witnesses](media/cabin-light/depth-bias-witnesses.csv)
+
+The next isolated filter test computes the receiving triangle’s shadow-space depth gradient and compares each of 16 texel-center depths against that texel’s predicted receiver depth. Current light, camera, wind, displacements, 418-point grid, solar disk, and photographs are reused. The same offset and local-regression criteria apply, together with a full-street grid error below the original wide street control.
+
 ## Registered comparisons
 
 The V5 cabin image uses the 680 × 480 crop at (350, 570). The V7 exterior image uses the same crop size at (620, 390). The forearm and shirt lines in V5 run from (879, 966) to (926, 797) and from (523, 836) to (814, 924). V7 uses (704, 832) to (871, 784) and (840, 670) to (1092, 754). Coordinates start at the top left. The capture records actual material IDs and preserves a two-pixel interior margin. The independent triangle rays interpolate vertex normals in the posed skinned geometry.
@@ -94,4 +111,7 @@ node bench/transport/cabin-light-controls.mjs http://127.0.0.1:5552 output/short
 python bench/transport/score-cabin-filter.py output/base output/report --linear output/linear --reference output/short-split
 node bench/transport/cabin-light-controls.mjs http://127.0.0.1:5588 output/production EXPECTED_PRODUCTION_SHA frozen --range --settled
 python bench/transport/score-cabin-release.py output/production output/report
+node bench/transport/cabin-light-controls.mjs http://127.0.0.1:5588 output/depth EXPECTED_PRODUCTION_SHA frozen --settled --range --cabin-bias --depth-bias --exterior-rays
+python bench/transport/score-cabin-bias.py output/depth output/report --depth-bias
+python bench/transport/score-cabin-exterior.py output/depth output/report
 ```

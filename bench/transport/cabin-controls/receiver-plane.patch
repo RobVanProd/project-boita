@@ -1,0 +1,47 @@
+--- a/src/renderer/cabin-sun.ts
++++ b/src/renderer/cabin-sun.ts
+@@ -8,7 +8,7 @@
+   Vector3,
+   type DepthTexture,
+ } from 'three';
+-import { PCFShadowFilter, uniform } from 'three/tsl';
++import { float, texture, uniform, vec2 } from 'three/tsl';
+ import type { Node } from 'three/webgpu';
+ import { CameraBoundCSMShadowNode } from './shadow-camera';
+
+@@ -18,11 +18,30 @@
+   shadow: object;
+   depthLayer: Node;
+ };
+-const comparisonKernel = PCFShadowFilter as unknown as (inputs: ComparisonInputs) => Node;
+-// r181 passes these four comparison inputs together although its declaration is positional.
+-function filteredCabinDepth(inputs: ComparisonInputs) {
+-  inputs.depthTexture.minFilter = inputs.depthTexture.magFilter = LinearFilter;
+-  return comparisonKernel(inputs);
++/** Warp depth comparison to the posed receiver plane at each sampled texel.
++ * A broad bias otherwise exchanges missing blockers for dark stripes on sloping skin. */
++function filteredCabinDepth({ depthTexture, shadowCoord, shadow }: ComparisonInputs) {
++  depthTexture.minFilter = depthTexture.magFilter = LinearFilter;
++  const {x,y} = (shadow as {mapSize:{x:number,y:number}}).mapSize;
++  const mapSize = vec2(x,y);
++  const uv = shadowCoord.xy.mul(mapSize).sub(.5).toVar();
++  const coord = uv.floor().toVar(), fraction = uv.sub(coord).toVar();
++  const uvX = uv.dFdx().toVar(), uvY = uv.dFdy().toVar();
++  const zX = shadowCoord.z.dFdx(), zY = shadowCoord.z.dFdy();
++  const det = uvX.x.mul(uvY.y).sub(uvX.y.mul(uvY.x)).toVar();
++  const slope = vec2(zX.mul(uvY.y).sub(zY.mul(uvX.y)),
++    zY.mul(uvX.x).sub(zX.mul(uvY.x))).div(det.abs().max(1e-8)).mul(det.sign()).toVar();
++  let result:Node = float(0);
++  for (let y = -1; y <= 2; y++) {
++    for (let x = -1; x <= 2; x++) {
++      const cell = vec2(x, y), delta = cell.sub(fraction);
++      const weight = vec2(2).sub(delta.abs());
++      const center = coord.add(cell).add(.5).div(mapSize);
++      const receiverDepth = shadowCoord.z.add(delta.dot(slope).clamp(-.0002,.0002));
++      result = result.add(texture(depthTexture, center).compare(receiverDepth).mul(weight.x).mul(weight.y));
++    }
++  }
++  return result.div(16);
+ }
+
+ /** Driver materials retain the street shadow outside close viewing distance. */
