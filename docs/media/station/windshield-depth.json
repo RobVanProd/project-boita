@@ -1,0 +1,3148 @@
+{
+  "info": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "captureResolution": 256,
+    "paneBox": [
+      59.49641308745569,
+      194.39945919934624,
+      1101.3959155668413,
+      760.2539483334599
+    ],
+    "sampleCount": 193,
+    "normal": [
+      -0.015715297983054217,
+      0.9781611731519355,
+      -0.20725286185559244
+    ],
+    "registrationLiftMetres": 1.45,
+    "center": [
+      -35.27407420052133,
+      3.7556824316329704,
+      5.221781664862764
+    ],
+    "eye": [
+      -34.27423588463361,
+      5.883318860250266,
+      7.537701907380508
+    ],
+    "direction": [
+      -0.31808206614728324,
+      0.2951723074029851,
+      -0.900942344513717
+    ],
+    "vehicle": "city-04",
+    "source": "/Game/CitySampleVehicles/vehicle04_Truck/BP_vehicle04_Truck"
+  },
+  "adapter": {
+    "vendor": "amd",
+    "architecture": "rdna-3",
+    "device": "",
+    "description": ""
+  },
+  "backend": "webgpu",
+  "weather": "noon",
+  "seed": 20261201,
+  "revision": "6e38bd798fd87ed15ccab006761e79c603561fc2",
+  "bundleSha256": "4f76f14b45d9b001aee59dcc9fcdb547c89c56937996eda54072a69f4b6e4a25",
+  "depth": {
+    "resolution": [
+      256,
+      256
+    ],
+    "worldEye": [
+      -34.2244033822353,
+      2.7816138172031177,
+      8.194891401758031
+    ],
+    "worldForward": [
+      -0.31808206614728357,
+      0.2951723074029856,
+      -0.9009423445137167
+    ],
+    "rows": [
+      {
+        "x": 503,
+        "y": 214,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": -0.0007781982421875,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 541,
+        "y": 214,
+        "edge": true,
+        "truth": false,
+        "observed": true,
+        "delta": 0.07328287760416667,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 619,
+        "y": 214,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 657,
+        "y": 214,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 696,
+        "y": 214,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0.003173828125,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 734,
+        "y": 214,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": -0.0009435017903645834,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.7265625,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 7.574773178257606,
+          "errorMetres": 3.8482106782576064
+        }
+      },
+      {
+        "x": 310,
+        "y": 255,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 348,
+        "y": 255,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 4.046875,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 8.064288038732538,
+          "errorMetres": 4.017413038732538
+        }
+      },
+      {
+        "x": 387,
+        "y": 255,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.93359375,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 8.107472900740003,
+          "errorMetres": 4.173879150740003
+        }
+      },
+      {
+        "x": 426,
+        "y": 255,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": -0.006449381510416667,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.896484375,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 8.27264300996664,
+          "errorMetres": 4.3761586349666395
+        }
+      },
+      {
+        "x": 464,
+        "y": 255,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": -0.006062825520833333,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.9609375,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 8.261583823936594,
+          "errorMetres": 4.3006463239365935
+        }
+      },
+      {
+        "x": 503,
+        "y": 255,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0.00640869140625,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.953125,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 8.02171001554822,
+          "errorMetres": 4.068585015548219
+        }
+      },
+      {
+        "x": 541,
+        "y": 255,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 4.0078125,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 7.997780901337307,
+          "errorMetres": 3.9899684013373067
+        }
+      },
+      {
+        "x": 580,
+        "y": 255,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0.0021514892578125,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.99609375,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 8.094918272678875,
+          "errorMetres": 4.098824522678875
+        }
+      },
+      {
+        "x": 619,
+        "y": 255,
+        "edge": true,
+        "truth": false,
+        "observed": true,
+        "delta": 0.023860931396484375,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 657,
+        "y": 255,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 696,
+        "y": 255,
+        "edge": true,
+        "truth": false,
+        "observed": true,
+        "delta": 0.027682940165201824,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 734,
+        "y": 255,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0.0004857381184895833,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 811,
+        "y": 255,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0.010264078776041666,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 850,
+        "y": 255,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": -0.00010172526041666667,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 271,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.24238077799479166,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.703125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.6939420605806115,
+          "errorMetres": 0.009182939419388525
+        }
+      },
+      {
+        "x": 310,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.21881103515625,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.6484375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.651130923539627,
+          "errorMetres": 0.0026934235396272044
+        }
+      },
+      {
+        "x": 348,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.21205647786458334,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 7.58984375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 7.248675040012438,
+          "errorMetres": 0.34116870998756177
+        }
+      },
+      {
+        "x": 387,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.7890625,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 8.011860748706667,
+          "errorMetres": 4.222798248706667
+        }
+      },
+      {
+        "x": 426,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.19156901041666666,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 7.77734375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 7.90956293662337,
+          "errorMetres": 0.13221918662337018
+        }
+      },
+      {
+        "x": 464,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1920166015625,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 7.61328125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 7.608554118267479,
+          "errorMetres": 0.004727131732520817
+        }
+      },
+      {
+        "x": 503,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.197235107421875,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 7.53125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 7.587957756195236,
+          "errorMetres": 0.056707756195235604
+        }
+      },
+      {
+        "x": 541,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": -0.0002721150716145833,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.859375,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 7.567774724790534,
+          "errorMetres": 3.7083997247905343
+        }
+      },
+      {
+        "x": 580,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.88671875,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 7.538256198495719,
+          "errorMetres": 3.651537448495719
+        }
+      },
+      {
+        "x": 619,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.8359375,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 7.067427662685009,
+          "errorMetres": 3.2314901626850094
+        }
+      },
+      {
+        "x": 657,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.2023512919743856,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 7.6484375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 7.647865296925522,
+          "errorMetres": 0.0005722030744781392
+        }
+      },
+      {
+        "x": 696,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0.0003026326497395833,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.82421875,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 7.579327951210611,
+          "errorMetres": 3.755109201210611
+        }
+      },
+      {
+        "x": 734,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": -4.9591064453125e-05,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 7.5,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 7.5538901356881745,
+          "errorMetres": 0.05389013568817447
+        }
+      },
+      {
+        "x": 773,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 7.71875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 7.711755324900732,
+          "errorMetres": 0.006994675099267766
+        }
+      },
+      {
+        "x": 811,
+        "y": 295,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 850,
+        "y": 295,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 889,
+        "y": 295,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0.0024210611979166665,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 966,
+        "y": 295,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0.0037027994791666665,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.6171875,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 5.8778812270862755,
+          "errorMetres": 2.2606937270862755
+        }
+      },
+      {
+        "x": 233,
+        "y": 335,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.796875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.79216272404579,
+          "errorMetres": 0.004712275954210199
+        }
+      },
+      {
+        "x": 271,
+        "y": 335,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.7734375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.766783568204227,
+          "errorMetres": 0.006653931795773005
+        }
+      },
+      {
+        "x": 310,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1979548136393229,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.68359375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.687058809570051,
+          "errorMetres": 0.0034650595700513875
+        }
+      },
+      {
+        "x": 348,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.18935139973958334,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.71875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.725921201225654,
+          "errorMetres": 0.0071712012256544
+        }
+      },
+      {
+        "x": 387,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.18194580078125,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.6796875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.681634250874987,
+          "errorMetres": 0.001946750874987302
+        }
+      },
+      {
+        "x": 426,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.17236328125,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.6328125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.629226956792184,
+          "errorMetres": 0.003585543207815789
+        }
+      },
+      {
+        "x": 464,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1727294921875,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.5859375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.580550883703853,
+          "errorMetres": 0.0053866162961471176
+        }
+      },
+      {
+        "x": 503,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.19986470540364584,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.36328125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.532937793388141,
+          "errorMetres": 0.1696565433881414
+        }
+      },
+      {
+        "x": 541,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.18328348795572916,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.3125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.32690693686915,
+          "errorMetres": 0.0144069368691504
+        }
+      },
+      {
+        "x": 580,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1819585164388021,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.26171875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.273776993683956,
+          "errorMetres": 0.012058243683956249
+        }
+      },
+      {
+        "x": 619,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.18170674641927084,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.23046875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.219593422227021,
+          "errorMetres": 0.010875327772978949
+        }
+      },
+      {
+        "x": 657,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.18102582295735678,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.23046875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.187010810259266,
+          "errorMetres": 0.0434579397407342
+        }
+      },
+      {
+        "x": 696,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.18134562174479166,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.2265625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.24733152263522,
+          "errorMetres": 0.020769022635220402
+        }
+      },
+      {
+        "x": 734,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": 0.0024058024088541665,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.60546875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.296619510748997,
+          "errorMetres": 0.3088492392510034
+        }
+      },
+      {
+        "x": 773,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.18380363782246908,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.55859375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.55911894327159,
+          "errorMetres": 0.0005251932715903962
+        }
+      },
+      {
+        "x": 811,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.18496394157409668,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.52734375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.52256607497295,
+          "errorMetres": 0.004777675027050066
+        }
+      },
+      {
+        "x": 850,
+        "y": 335,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.18560214837392172,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.55078125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.523181303440696,
+          "errorMetres": 0.0275999465593042
+        }
+      },
+      {
+        "x": 889,
+        "y": 335,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.18583778540293375,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.91796875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.923806970898944,
+          "errorMetres": 0.0058382208989442574
+        }
+      },
+      {
+        "x": 927,
+        "y": 335,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.18572771549224854,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.87109375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.866206704852021,
+          "errorMetres": 0.004887045147978775
+        }
+      },
+      {
+        "x": 966,
+        "y": 335,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.11988321940104167,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.82421875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.826520708407454,
+          "errorMetres": 0.0023019584074539523
+        }
+      },
+      {
+        "x": 1004,
+        "y": 335,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0.004842122395833333,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.4296875,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 5.793918366824343,
+          "errorMetres": 2.364230866824343
+        }
+      },
+      {
+        "x": 1043,
+        "y": 335,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": -0.0010782877604166667,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.90234375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.914671695206291,
+          "errorMetres": 0.012327945206290991
+        }
+      },
+      {
+        "x": 194,
+        "y": 376,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 7.03125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 7.060380405929731,
+          "errorMetres": 0.02913040592973104
+        }
+      },
+      {
+        "x": 233,
+        "y": 376,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": -0.000148773193359375,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.875965521723907,
+          "errorMetres": 0.000965521723906626
+        }
+      },
+      {
+        "x": 271,
+        "y": 376,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": -0.0002759297688802083,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.8203125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.820910441340471,
+          "errorMetres": 0.0005979413404713085
+        }
+      },
+      {
+        "x": 310,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.3515625,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 7.030819829225829,
+          "errorMetres": 3.6792573292258286
+        }
+      },
+      {
+        "x": 348,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.18208821614583334,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.73046875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.735982858661078,
+          "errorMetres": 0.005514108661078154
+        }
+      },
+      {
+        "x": 387,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.16895548502604166,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.6796875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.684607269159054,
+          "errorMetres": 0.0049197691590538994
+        }
+      },
+      {
+        "x": 426,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.15882364908854166,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.6328125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.627798708039363,
+          "errorMetres": 0.00501379196063656
+        }
+      },
+      {
+        "x": 464,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.169158935546875,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.57421875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.572660572312348,
+          "errorMetres": 0.001558177687652318
+        }
+      },
+      {
+        "x": 503,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.15325927734375,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.5234375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.511518186873567,
+          "errorMetres": 0.011919313126433018
+        }
+      },
+      {
+        "x": 541,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.16185506184895834,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.45703125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.453729493802125,
+          "errorMetres": 0.0033017561978754273
+        }
+      },
+      {
+        "x": 580,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.16138458251953125,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.39453125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.400617284622644,
+          "errorMetres": 0.006086034622644121
+        }
+      },
+      {
+        "x": 619,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.16133594512939453,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.34765625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.34783543610206,
+          "errorMetres": 0.00017918610206013597
+        }
+      },
+      {
+        "x": 657,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.16171741485595703,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.296875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.29709724809007,
+          "errorMetres": 0.00022224809007020951
+        }
+      },
+      {
+        "x": 696,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.16283512115478516,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.2421875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.247283781541802,
+          "errorMetres": 0.0050962815418023055
+        }
+      },
+      {
+        "x": 734,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1648228963216146,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.203125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.220585935216004,
+          "errorMetres": 0.017460935216004003
+        }
+      },
+      {
+        "x": 773,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1686579386393229,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.17578125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.171834633099433,
+          "errorMetres": 0.003946616900567079
+        }
+      },
+      {
+        "x": 811,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.16895105441411337,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.21484375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.177839741469242,
+          "errorMetres": 0.037004008530757915
+        }
+      },
+      {
+        "x": 850,
+        "y": 376,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.17066240310668945,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.984375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.986928513688514,
+          "errorMetres": 0.0025535136885137533
+        }
+      },
+      {
+        "x": 889,
+        "y": 376,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.17196273803710938,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.94921875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.946638242978792,
+          "errorMetres": 0.002580507021208156
+        }
+      },
+      {
+        "x": 927,
+        "y": 376,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1723175048828125,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.90625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.911651140642255,
+          "errorMetres": 0.0054011406422551644
+        }
+      },
+      {
+        "x": 966,
+        "y": 376,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.15762837727864584,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.859375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.983260583618597,
+          "errorMetres": 0.12388558361859658
+        }
+      },
+      {
+        "x": 1004,
+        "y": 376,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.17200724283854166,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.8046875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.803795979848954,
+          "errorMetres": 0.000891520151045988
+        }
+      },
+      {
+        "x": 1043,
+        "y": 376,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0.007771809895833333,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.328125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.330148459227364,
+          "errorMetres": 0.0020234592273640217
+        }
+      },
+      {
+        "x": 155,
+        "y": 416,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 194,
+        "y": 416,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": -9.918212890625e-05,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 7.17578125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 7.177423456625706,
+          "errorMetres": 0.001642206625706244
+        }
+      },
+      {
+        "x": 233,
+        "y": 416,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": -0.0007781982421875,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 7.0234375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 7.021454263691238,
+          "errorMetres": 0.0019832363087619598
+        }
+      },
+      {
+        "x": 271,
+        "y": 416,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.13145573933919272,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.9609375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.964147515823081,
+          "errorMetres": 0.0032100158230807807
+        }
+      },
+      {
+        "x": 310,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.15217971801757812,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.92578125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.914978726594246,
+          "errorMetres": 0.010802523405754272
+        }
+      },
+      {
+        "x": 348,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1471099853515625,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.83984375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.850064842799549,
+          "errorMetres": 0.01022109279954897
+        }
+      },
+      {
+        "x": 387,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.155853271484375,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.7734375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.787068858400307,
+          "errorMetres": 0.013631358400306937
+        }
+      },
+      {
+        "x": 426,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.15293375651041666,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.7109375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.722589881991945,
+          "errorMetres": 0.011652381991945404
+        }
+      },
+      {
+        "x": 464,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.13637288411458334,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.65234375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.660167219476337,
+          "errorMetres": 0.007823469476337053
+        }
+      },
+      {
+        "x": 503,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1442718505859375,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.59375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.597269300234567,
+          "errorMetres": 0.0035193002345668134
+        }
+      },
+      {
+        "x": 541,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1432774861653646,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.5390625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.5375222860956885,
+          "errorMetres": 0.0015402139043114715
+        }
+      },
+      {
+        "x": 580,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.14408365885416666,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.47265625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.476297232396365,
+          "errorMetres": 0.003640982396365011
+        }
+      },
+      {
+        "x": 619,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.14454142252604166,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.4140625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.414998351443272,
+          "errorMetres": 0.0009358514432715737
+        }
+      },
+      {
+        "x": 657,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.14565531412760416,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.34765625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.352087606391242,
+          "errorMetres": 0.004431356391242147
+        }
+      },
+      {
+        "x": 696,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1474310557047526,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.2734375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.278695528417656,
+          "errorMetres": 0.005258028417656213
+        }
+      },
+      {
+        "x": 734,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.15036646525065103,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.22265625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.2156759117778435,
+          "errorMetres": 0.00698033822215649
+        }
+      },
+      {
+        "x": 773,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.15183591842651367,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.15625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.1532424538029975,
+          "errorMetres": 0.0030075461970024975
+        }
+      },
+      {
+        "x": 811,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.15425781408945718,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.1171875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.248223470520873,
+          "errorMetres": 0.13103597052087324
+        }
+      },
+      {
+        "x": 850,
+        "y": 416,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.15658203760782877,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.015625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.013261773449946,
+          "errorMetres": 0.002363226550054165
+        }
+      },
+      {
+        "x": 889,
+        "y": 416,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1589202880859375,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.03515625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.0390593960991845,
+          "errorMetres": 0.003903146099184518
+        }
+      },
+      {
+        "x": 927,
+        "y": 416,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.16051228841145834,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.9453125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.9225040457789255,
+          "errorMetres": 0.02280845422107447
+        }
+      },
+      {
+        "x": 966,
+        "y": 416,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.16124979654947916,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.88671875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.884946784989716,
+          "errorMetres": 0.0017719650102838713
+        }
+      },
+      {
+        "x": 1004,
+        "y": 416,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.16159566243489584,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.83203125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.831388159930932,
+          "errorMetres": 0.0006430900690679309
+        }
+      },
+      {
+        "x": 1043,
+        "y": 416,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1631011962890625,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.3828125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.368590238905853,
+          "errorMetres": 0.01422226109414737
+        }
+      },
+      {
+        "x": 1082,
+        "y": 416,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": -0.00013224283854166666,
+        "shippingMarch": "no crossing",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.15234375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.157094939634787,
+          "errorMetres": 0.004751189634786712
+        }
+      },
+      {
+        "x": 117,
+        "y": 457,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": -0.0006917317708333334,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 155,
+        "y": 457,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 194,
+        "y": 457,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0.0035807291666666665,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 233,
+        "y": 457,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0.0007384618123372396,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 271,
+        "y": 457,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0.000644683837890625,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 310,
+        "y": 457,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.001102447509765625,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 348,
+        "y": 457,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.004206339518229167,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 387,
+        "y": 457,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": -0.0055999755859375,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.7734375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.595347806307388,
+          "errorMetres": 0.17808969369261174
+        }
+      },
+      {
+        "x": 426,
+        "y": 457,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": -0.007893880208333334,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 2.748046875,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 7.025058462200734,
+          "errorMetres": 4.277011587200734
+        }
+      },
+      {
+        "x": 464,
+        "y": 457,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": 0.0008341471354166666,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 503,
+        "y": 457,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": 0.0100555419921875,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 2.71875,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 7.665837745808365,
+          "errorMetres": 4.947087745808365
+        }
+      },
+      {
+        "x": 541,
+        "y": 457,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 2.736328125,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 6.691252575374415,
+          "errorMetres": 3.954924450374415
+        }
+      },
+      {
+        "x": 580,
+        "y": 457,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": 0.00103759765625,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 2.755859375,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 6.600565062396943,
+          "errorMetres": 3.844705687396943
+        }
+      },
+      {
+        "x": 619,
+        "y": 457,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.12956110636393228,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.484375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.4977897654798,
+          "errorMetres": 0.013414765479799584
+        }
+      },
+      {
+        "x": 657,
+        "y": 457,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.127349853515625,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.41015625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.41414173270437,
+          "errorMetres": 0.003985482704369936
+        }
+      },
+      {
+        "x": 696,
+        "y": 457,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.13336944580078125,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.3203125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.31988557017505,
+          "errorMetres": 0.0004269298249504061
+        }
+      },
+      {
+        "x": 734,
+        "y": 457,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1230926513671875,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.28125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.278019162695595,
+          "errorMetres": 0.0032308373044047656
+        }
+      },
+      {
+        "x": 773,
+        "y": 457,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.13838895161946616,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.21875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.22178497356116,
+          "errorMetres": 0.0030349735611601147
+        }
+      },
+      {
+        "x": 811,
+        "y": 457,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.14094225565592447,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.1171875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.116175833938247,
+          "errorMetres": 0.0010116660617534023
+        }
+      },
+      {
+        "x": 850,
+        "y": 457,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.14362716674804688,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.07421875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.071192212786714,
+          "errorMetres": 0.003026537213285607
+        }
+      },
+      {
+        "x": 889,
+        "y": 457,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.14634195963541666,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.01171875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.014202832590511,
+          "errorMetres": 0.0024840825905112496
+        }
+      },
+      {
+        "x": 927,
+        "y": 457,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.14865620930989584,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.95703125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.959023247916581,
+          "errorMetres": 0.001991997916580779
+        }
+      },
+      {
+        "x": 966,
+        "y": 457,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 3.005859375,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 5.886013553255706,
+          "errorMetres": 2.8801541782557063
+        }
+      },
+      {
+        "x": 1004,
+        "y": 457,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.03515625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.973470492270329,
+          "errorMetres": 0.061685757729670776
+        }
+      },
+      {
+        "x": 1043,
+        "y": 457,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.15218098958333334,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.83203125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.8352926148916495,
+          "errorMetres": 0.003261364891649521
+        }
+      },
+      {
+        "x": 1082,
+        "y": 457,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": -0.004496256510416667,
+        "shippingMarch": "no crossing",
+        "fineMarch": "no crossing",
+        "reprojection": null
+      },
+      {
+        "x": 117,
+        "y": 497,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0.0013987223307291667,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 155,
+        "y": 497,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0.0013249715169270833,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 194,
+        "y": 497,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": -0.0030059814453125,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 233,
+        "y": 497,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0.0047607421875,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 271,
+        "y": 497,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": -0.0005544026692708334,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 310,
+        "y": 497,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.0008799235026041666,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 348,
+        "y": 497,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": 0.00075531005859375,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 387,
+        "y": 497,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": 0.0006917317708333334,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 426,
+        "y": 497,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.00010935465494791667,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 464,
+        "y": 497,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.00010426839192708333,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 503,
+        "y": 497,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -9.918212890625e-05,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 541,
+        "y": 497,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.00010172526041666667,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 580,
+        "y": 497,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": -7.62939453125e-05,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 2.578125,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 6.975656102252618,
+          "errorMetres": 4.397531102252618
+        }
+      },
+      {
+        "x": 619,
+        "y": 497,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": 0.008753458658854166,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 2.63671875,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 7.2046445648050135,
+          "errorMetres": 4.5679258148050135
+        }
+      },
+      {
+        "x": 657,
+        "y": 497,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 2.6015625,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 7.384340624819316,
+          "errorMetres": 4.782778124819316
+        }
+      },
+      {
+        "x": 696,
+        "y": 497,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 2.69140625,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 6.480686134443163,
+          "errorMetres": 3.7892798844431628
+        }
+      },
+      {
+        "x": 734,
+        "y": 497,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.12383143107096355,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.390625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.378287804966682,
+          "errorMetres": 0.012337195033317983
+        }
+      },
+      {
+        "x": 773,
+        "y": 497,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.12667528788248697,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.28515625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.281134582550116,
+          "errorMetres": 0.004021667449883637
+        }
+      },
+      {
+        "x": 811,
+        "y": 497,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.12956937154134116,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.203125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.206599347877062,
+          "errorMetres": 0.003474347877062023
+        }
+      },
+      {
+        "x": 850,
+        "y": 497,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1325352986653646,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.078125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.085203217591461,
+          "errorMetres": 0.007078217591461211
+        }
+      },
+      {
+        "x": 889,
+        "y": 497,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.13529332478841147,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.23828125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.258717544854562,
+          "errorMetres": 0.02043629485456222
+        }
+      },
+      {
+        "x": 927,
+        "y": 497,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 2.84765625,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 6.2483350820566725,
+          "errorMetres": 3.4006788320566725
+        }
+      },
+      {
+        "x": 966,
+        "y": 497,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.92578125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.0762474946689204,
+          "errorMetres": 0.15046624466892045
+        }
+      },
+      {
+        "x": 1004,
+        "y": 497,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.015370686848958334,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.875901747694551,
+          "errorMetres": 0.0009017476945514247
+        }
+      },
+      {
+        "x": 1043,
+        "y": 497,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1471405029296875,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.81640625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.8185738863216905,
+          "errorMetres": 0.0021676363216904804
+        }
+      },
+      {
+        "x": 541,
+        "y": 537,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.00012715657552083334,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 580,
+        "y": 537,
+        "edge": false,
+        "truth": false,
+        "observed": true,
+        "delta": 0.013966878255208334,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 619,
+        "y": 537,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.00013224283854166666,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 657,
+        "y": 537,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.00011189778645833333,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 696,
+        "y": 537,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": 0.005411783854166667,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 2.49609375,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 6.771936741067965,
+          "errorMetres": 4.275842991067965
+        }
+      },
+      {
+        "x": 734,
+        "y": 537,
+        "edge": false,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.62109375,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.637785224534319,
+          "errorMetres": 0.016691474534319184
+        }
+      },
+      {
+        "x": 773,
+        "y": 537,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 811,
+        "y": 537,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 850,
+        "y": 537,
+        "edge": false,
+        "truth": true,
+        "observed": true,
+        "delta": 0.1220703125,
+        "shippingMarch": "donor",
+        "fineMarch": "donor",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.20703125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.218432919332134,
+          "errorMetres": 0.011401669332133935
+        }
+      },
+      {
+        "x": 889,
+        "y": 537,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 2.673828125,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 6.128564227679132,
+          "errorMetres": 3.4547361026791323
+        }
+      },
+      {
+        "x": 927,
+        "y": 537,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 2.724609375,
+          "tag": 0,
+          "alpha": 1,
+          "targetDepth": 6.043214776732749,
+          "errorMetres": 3.318605401732749
+        }
+      },
+      {
+        "x": 966,
+        "y": 537,
+        "edge": true,
+        "truth": true,
+        "observed": true,
+        "delta": 0.01934814453125,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 6,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.999943895138275,
+          "errorMetres": 5.6104861725359e-05
+        }
+      },
+      {
+        "x": 1004,
+        "y": 537,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 5.94921875,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 5.952773906063649,
+          "errorMetres": 0.0035551560636486457
+        }
+      },
+      {
+        "x": 657,
+        "y": 578,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": 0.007527669270833333,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 696,
+        "y": 578,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": 0.0002848307291666667,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 734,
+        "y": 578,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.0001220703125,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 773,
+        "y": 578,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 811,
+        "y": 578,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 850,
+        "y": 578,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 889,
+        "y": 578,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 927,
+        "y": 578,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.17578125,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.174871616588843,
+          "errorMetres": 0.0009096334111573512
+        }
+      },
+      {
+        "x": 966,
+        "y": 578,
+        "edge": true,
+        "truth": true,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": {
+          "inside": true,
+          "depth": 6.0625,
+          "tag": 1,
+          "alpha": 1,
+          "targetDepth": 6.068904288113826,
+          "errorMetres": 0.006404288113825984
+        }
+      },
+      {
+        "x": 773,
+        "y": 618,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.0011393229166666667,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 811,
+        "y": 618,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.0001220703125,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 850,
+        "y": 618,
+        "edge": false,
+        "truth": false,
+        "observed": false,
+        "delta": -0.0001220703125,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 889,
+        "y": 618,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 927,
+        "y": 618,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0.0037027994791666665,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 966,
+        "y": 618,
+        "edge": true,
+        "truth": false,
+        "observed": true,
+        "delta": 0.0201416015625,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 811,
+        "y": 659,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0.0008036295572916666,
+        "shippingMarch": "outside capture direction",
+        "fineMarch": "outside capture direction",
+        "reprojection": null
+      },
+      {
+        "x": 850,
+        "y": 659,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": -0.003509521484375,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 889,
+        "y": 659,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": -0.00347900390625,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 927,
+        "y": 659,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": 0,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 889,
+        "y": 699,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": -0.004872639973958333,
+        "shippingMarch": "static block at crossing",
+        "fineMarch": "static block at crossing",
+        "reprojection": null
+      },
+      {
+        "x": 927,
+        "y": 699,
+        "edge": true,
+        "truth": false,
+        "observed": false,
+        "delta": -0.004150390625,
+        "shippingMarch": "outside capture direction",
+        "fineMarch": "outside capture direction",
+        "reprojection": null
+      }
+    ]
+  },
+  "errors": [],
+  "summary": {
+    "all": {
+      "samples": 193,
+      "missingDonor": 49,
+      "nativeAndCoarseClassificationAgree": 185,
+      "coarseMarchOnMisses": {
+        "static block at crossing": 47,
+        "donor": 1,
+        "no crossing": 1
+      },
+      "fineMarchOnMisses": {
+        "static block at crossing": 47,
+        "donor": 2
+      },
+      "reprojectedReferenceHitOnMisses": {
+        "projected static blocker": 29,
+        "projected donor depth within 15 cm": 17,
+        "different projected donor surface": 3
+      }
+    },
+    "edge": {
+      "samples": 100,
+      "missingDonor": 36,
+      "nativeAndCoarseClassificationAgree": 94,
+      "coarseMarchOnMisses": {
+        "static block at crossing": 35,
+        "no crossing": 1
+      },
+      "fineMarchOnMisses": {
+        "static block at crossing": 35,
+        "donor": 1
+      },
+      "reprojectedReferenceHitOnMisses": {
+        "projected static blocker": 19,
+        "projected donor depth within 15 cm": 16,
+        "different projected donor surface": 1
+      }
+    }
+  }
+}

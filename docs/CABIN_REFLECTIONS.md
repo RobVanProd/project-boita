@@ -1,5 +1,7 @@
 # Windshield environment and cabin light
 
+The following measurements describe the static-source control. A later test follows the moving City Sample pickup into the hero glass and measures coverage across the pane. [Nearby traffic comparison and native cost](WINDSHIELD_NEAR_FIELD.md)
+
 The cloudy reflection has two measurable contributors. The sampled dashboard and gasket are extremely dark, and the windshield reflects a bright sky filtered with a fixed scenery capture about **20.3 m away**. Stationary scenery changes the reflection substantially. A nearby object newly introduced into the world can be plainly visible along the mirror direction and absent from the pane as the camera moves.
 
 ![Street, distant-probe control, roughness control, scene along reflected direction and cabin at three matched poses](media/station/cabin-site.jpg)

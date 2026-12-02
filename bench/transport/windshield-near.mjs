@@ -1,4 +1,5 @@
 import { Box3, BoxGeometry, Color, DoubleSide, Frustum, Matrix3, Matrix4, Mesh, MeshBasicMaterial, Raycaster, Vector2, Vector3 } from 'three';
+import {readLinearTarget} from '../../src/renderer/transport-inspection';
 import {windshieldFrame} from '../../src/atmosphere/windshield-reflections';
 
 export function windshieldStudy(){
@@ -100,6 +101,57 @@ export function windshieldStudy(){
      return {offset:x,rays:selected.length,firstFrameCentroidX:selected.length?selected.reduce((sum,s)=>sum+s.x,0)/selected.length:null};
    });
  }
+ async function depthStudy(){
+   block(false);place(0);system.enabled=true;
+   changeDonor(0);const black=await capture();changeDonor(1);const white=await capture();changeDonor('authored');
+   const {width,height,data}=await readLinearTarget(renderer,system.target,1);
+   const probe=system.view,origin=probe.position,forward=probe.getWorldDirection(new Vector3()),scratch=new Vector3();
+   function sample(point){
+     const clip=scratch.copy(point).project(probe),u=clip.x*.5+.5,v=.5-clip.y*.5;
+     if(u<0||u>=1||v<0||v>=1)return {inside:false,depth:0,tag:0,alpha:0};
+     const i=4*(Math.floor(v*height)*width+Math.floor(u*width));
+     return {inside:true,depth:data[i],tag:data[i+1],alpha:data[i+3]};
+   }
+   function march(s,stepRatio=1.50,stepOffset=.07,maxSteps=12,bisections=5){
+     const slope=forward.dot(s.dir),offset=forward.dot(s.point.clone().sub(origin));
+     if(slope<=.25)return 'outside capture direction';
+     const get=t=>sample(s.point.clone().addScaledVector(s.dir,t));
+     let low=.05,high=0;
+     for(let k=0;k<maxSteps;k++){
+       const t=low*stepRatio+stepOffset,h=get(t);
+       if(h.inside&&h.alpha>.5&&h.depth<=offset+slope*t){high=t;break}
+       low=t;
+     }
+     if(!high)return 'no crossing';
+     for(let k=0;k<bisections;k++){
+       const t=(low+high)/2,h=get(t);
+       if(h.alpha>.5&&h.depth<=offset+slope*t)high=t;else low=t;
+     }
+     const h=get(high),err=Math.abs(offset+slope*high-h.depth);
+     if(!h.inside||!h.alpha)return 'left capture';
+     if(high>14)return 'outside world radius';
+     if(h.tag<.5)return 'static block at crossing';
+     if(err>.20)return 'depth discontinuity';
+     return 'donor';
+   }
+   const rows=[];
+   for(const s of samples){
+     const i=4*(s.y*w+s.x);
+     const delta=([0,1,2].reduce((sum,k)=>sum+white[i+k]-black[i+k],0))/3;
+     ray.set(s.point.clone().addScaledVector(s.dir,.006),s.dir);ray.near=0;ray.far=14;
+     const hit=ray.intersectObjects(visibleDonors,false)[0];
+     const self=hit?ray.intersectObjects(heroMeshes,false)[0]:null;
+     const truth=!!hit&&!(self?.distance<hit.distance);
+     let reprojection=null;
+     if(truth){
+       const h=sample(hit.point),targetZ=forward.dot(hit.point.clone().sub(origin));
+       reprojection={...h,targetDepth:targetZ,errorMetres:Math.abs(h.depth-targetZ)};
+     }
+     rows.push({x:s.x,y:s.y,edge:s.edge,truth,observed:delta>.012,delta,
+       shippingMarch:march(s),fineMarch:march(s,1.12,.024,40,8),reprojection});
+   }
+   return {resolution:[width,height],worldEye:origin.toArray(),worldForward:forward.toArray(),rows};
+ }
  async function timing(){
    place(0);block(false);changeDonor('authored');system.enabled=true;
    for(let i=0;i<15;i++){await next();system.prepare(camera)}
@@ -119,5 +171,5 @@ export function windshieldStudy(){
    }
    return {captureCpu:cpu,captureGpu:gpu.frames,stages:gpu.stages,fullSubmission:onOff};
  }
- return {pose,motion,timing,info:{resolution:[w,h],captureResolution:system.target.width,paneBox:ext,sampleCount:samples.length,normal:normal.toArray(),registrationLiftMetres:1.45,center:center.toArray(),eye:camera.position.toArray(),direction:direction.toArray(),vehicle:pickup.userData.cityVehicleId,source:pickup.userData.sourceAsset}};
+ return {pose,motion,depthStudy,timing,info:{resolution:[w,h],captureResolution:system.target.width,paneBox:ext,sampleCount:samples.length,normal:normal.toArray(),registrationLiftMetres:1.45,center:center.toArray(),eye:camera.position.toArray(),direction:direction.toArray(),vehicle:pickup.userData.cityVehicleId,source:pickup.userData.sourceAsset}};
 }

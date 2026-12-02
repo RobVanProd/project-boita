@@ -1,5 +1,6 @@
 """Make matched pane crops and summarize the registered, linear readbacks."""
 import json
+from collections import Counter
 from pathlib import Path
 import statistics
 import sys
@@ -36,3 +37,35 @@ data["summary"]={"crop":box,"captureMedianCpuMs":statistics.median(timing["captu
   "groupsOrder":["truePositive","falseNegative","falsePositive","trueNegative"]}
 (output/"windshield-near.json").write_text(json.dumps(data,indent=2)+"\n")
 print(json.dumps(data["summary"], indent=2))
+
+depth_path = source / "windshield-depth.json"
+if depth_path.exists():
+    depth = json.loads(depth_path.read_text())
+    rows = depth["depth"]["rows"]
+    # A separate comparison renderer is never used here. Both CPU marches read
+    # the same tagged GPU surface as the shader at its own capture resolution.
+    counts = {}
+    for key, subset in [("all", rows), ("edge", [r for r in rows if r["edge"]])]:
+        missed = [r for r in subset if r["truth"] and not r["observed"]]
+        source_states = Counter()
+        for r in missed:
+            h = r["reprojection"]
+            if not h["inside"] or h["alpha"] < .5:
+                state = "no projected depth"
+            elif h["tag"] < .5:
+                state = "projected static blocker"
+            elif h["errorMetres"] <= .15:
+                state = "projected donor depth within 15 cm"
+            else:
+                state = "different projected donor surface"
+            source_states[state] += 1
+        counts[key] = {
+            "samples": len(subset), "missingDonor": len(missed),
+            "nativeAndCoarseClassificationAgree": sum(r["observed"] == (r["shippingMarch"]=="donor") for r in subset),
+            "coarseMarchOnMisses": dict(Counter(r["shippingMarch"] for r in missed)),
+            "fineMarchOnMisses": dict(Counter(r["fineMarch"] for r in missed)),
+            "reprojectedReferenceHitOnMisses": dict(source_states),
+        }
+    depth["summary"] = counts
+    (output/"windshield-depth.json").write_text(json.dumps(depth,indent=2)+"\n")
+    print(json.dumps(counts,indent=2))

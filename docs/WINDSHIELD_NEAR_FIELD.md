@@ -19,6 +19,12 @@ For each pickup position, 193 primary rays hit visible windshield triangles. The
 
 Across the three unblocked poses the interior sample band detects 125 of 147 ray-confirmed hits (85%). The outer sample bands detect 62 of 144 (43%). Static world geometry can block in the capture. The CPU reference includes the hero and controlled blocker but omits the general static scenery. Coverage around an occluding silhouette and the color of the entire pane both require visual inspection.
 
+## Why the edge misses persist
+
+At the centered pickup pose, a second native readback records the depth and donor tag sampled from the actual auxiliary render target. Replaying the production lookup in CPU code agrees with the measured native pane classification at 185/193 points, including 94/100 in the outer bands. The CPU replay uses a binary donor decision, while the measured native pane also weights coverage, Fresnel and filtering.
+
+Of the 36 edge reference hits missing from the pane, 35 stop at a static-tagged depth in the replay. A finer march using up to 40 steps and eight bisections reaches that static depth in the same 35 cases. Projecting the independent ray’s actual pickup intersection into the capture gives more detail. At 19 of the missing positions the capture contains a static blocker. At 16 it stores pickup depth within 15 cm of the reference intersection, but the ray lookup did not recover that contribution. The one remaining projection lands on a different pickup surface. The static tag combines hero and scenery occluders. This evidence localizes the undercoverage to first-surface visibility and lookup on this registered pose; it does not identify which asset caused every discrepancy. [Per-ray coordinates, native depth and independent march classifications](media/station/windshield-depth.json)
+
 ## Motion and cost
 
 Two matched seven-step sweeps moved the pickup from −2.25 m to +2.25 m in increments of 0.75 m. Each sample reads the first unjittered production-material render after the new transform. The black and white donor paths isolate its current return. The observed centroids progressed through **810, 734, 700, 678, 661, 572 and 489 px**. At the three shared poses the first-render results agree with the settled source measurements. Display-side temporal resolve can have its own history. This experiment measures when the source picks up a transform.
@@ -46,5 +52,6 @@ In a second terminal, capture the registered controls and generate the compariso
 ```powershell
 $out = 'bench/results/windshield-near'
 node bench/transport/capture-windshield.mjs http://127.0.0.1:5486/index.html "$out/data"
+node bench/transport/capture-windshield.mjs http://127.0.0.1:5486/index.html "$out/data" depth
 python bench/transport/score-windshield.py "$out/data" "$out/review"
 ```
