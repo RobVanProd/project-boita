@@ -106,8 +106,27 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { setPlantCove
   const leafyPigment = texture(pigments,leafyUV).depth(int(4)).rgb;
   const bankResponse = texture(responses,bankUV).depth(int(3));
   const leafyResponse = texture(responses,leafyUV).depth(int(4));
+  const understoryUV=groundUV.div(1.30),forestUV=groundUV.div(3.001);
+  const lowPlants=texture(pigments,understoryUV).depth(int(8)).rgb;
+  const debris=texture(pigments,forestUV).depth(int(9)).rgb;
+  const plantResponse=texture(responses,understoryUV).depth(int(8));
+  const debrisResponse=texture(responses,forestUV).depth(int(9));
   const originalLand=mix(grassColor,mix(soilColor,sandColor,mineralWear),soilFraction);
-  const landColor=mix(mix(originalLand,bankPigment,bank),leafyPigment,litter);
+  const thatch=texture(pigments,groundUV.div(2)).depth(int(7)).rgb;
+  const thatchResponse=texture(responses,groundUV.div(2)).depth(int(7));
+  // The photographed soil includes its bare patches. Its distribution follows
+  // where the mown verge gives way to the bank, even between living shoots.
+  const bankInterior=smoothstep(7.15,9.8,eastOffset.add(clumps.mul(.68)))
+    .mul(smoothstep(6,12,inland)).mul(smoothstep(.55,1.45,pathWear)).mul(station.g.oneMinus());
+  // Exposed, drier parts of the sandy slope carry dormant stubble. Use the
+  // local photographed relief to resolve a narrow transition between surfaces.
+  const establishment=smoothstep(.27,.73,cover);
+  const drySignal=bank.mul(.51).add(establishment.oneMinus().mul(.31)).add(clumps.mul(.29));
+  const dryChoice=smoothstep(.47,.61,drySignal.sub(plantResponse.a.sub(.75).mul(.88)));
+  const loose=smoothstep(.22,.78,clumps.add(debrisResponse.a.sub(.75).mul(2)).add(.51));
+  const surveyed=mix(lowPlants,thatch,dryChoice);
+  const openLand=mix(mix(originalLand,bankPigment,bank),surveyed,bankInterior);
+  const landColor=mix(openLand,mix(leafyPigment,debris,loose),litter);
   // Washed shell sand and darker marine growth occupy different parts of the submerged bank.
   const bedDepth = p.y.negate().max(0);
   const submerged = smoothstep(.06, 1.6, bedDepth);
@@ -144,7 +163,8 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { setPlantCove
   const bladeMean=vec3(grassResponse.rg,grassResponse.a).mul(2).sub(1);
   const mineralNormal=mix(scanNormal(soilResponse),scanNormal(sandResponse),mineralWear);
   const originalNormal=mix(bladeMean.normalize(),mineralNormal,soilFraction);
-  const landNormal=mix(mix(originalNormal,scanNormal(bankResponse),bank),scanNormal(leafyResponse),litter);
+  const openNormal=mix(mix(originalNormal,scanNormal(bankResponse),bank),mix(scanNormal(plantResponse),scanNormal(thatchResponse),dryChoice),bankInterior);
+  const landNormal=mix(openNormal,mix(scanNormal(leafyResponse),scanNormal(debrisResponse),loose),litter);
   const bedNormal=mix(mix(scanNormal(sandResponse),scanNormal(coralResponse),looseFraction),scanNormal(coastResponse),rockFraction);
   const n=mix(mix(scanNormal(sandResponse),bedNormal,submerged),landNormal,biome).normalize();
   // Absorption darkens grass and soil without levelling the blade and grain
@@ -160,7 +180,8 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { setPlantCove
   const originalRough=mix(turfRough,mix(soilResponse.b,sandResponse.b,mineralWear),soilFraction).sub(trafficWear.mul(.065));
   // Keep the scanned slope distribution on porous ground. Damp packed soil
   // exposes more coherent microfacets than a mat of separate grass blades.
-  const landRough=mix(mix(originalRough,bankResponse.b,bank),leafyResponse.b,litter);
+  const openRough=mix(mix(originalRough,bankResponse.b,bank),mix(plantResponse.b,thatchResponse.b,dryChoice),bankInterior);
+  const landRough=mix(openRough,mix(leafyResponse.b,debrisResponse.b,loose),litter);
   const dampLandRough=landRough.mul(mix(float(.92),float(.76),soilFraction));
   const wetRough=mix(float(.26),dampLandRough,biome);
   const bedRough=mix(mix(sandResponse.b,coralResponse.b,looseFraction),coastResponse.b,rockFraction);
@@ -215,7 +236,10 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { setPlantCove
     {id:'littoral-rock-bed',kind:'material',source:'https://polyhaven.com/a/coast_sand_rocks_02',license:'CC0-1.0',version:'15m survey, 1k',seed:0},
     {id:'carbonate-bed',kind:'material',source:'https://polyhaven.com/a/coral_ground_02',license:'CC0-1.0',version:'2m survey, 1k',seed:0},
     {id:'coastal-bank-ground',kind:'material',source:'https://polyhaven.com/a/aerial_grass_rock',license:'CC0-1.0',version:'15m survey, 1k',seed:0},
-    {id:'oak-litter-ground',kind:'material',source:'https://polyhaven.com/a/leafy_grass',license:'CC0-1.0',version:'2m survey, 1k',seed:0},
+    {id:'exposed-bank-stubble',kind:'material',source:'https://polyhaven.com/a/sparse_grass',license:'CC0-1.0',version:'1k, pigment, normal and roughness',seed:0},
+    {id:'coastal-bank-understorey',kind:'material',source:'https://polyhaven.com/a/brown_mud_leaves_01',license:'CC0-1.0',version:'1.30m, pigment, normal, roughness and relief',seed:0},
+    {id:'coastal-bank-twigs',kind:'material',source:'https://polyhaven.com/a/forest_leaves_02',license:'CC0-1.0',version:'3.001m, pigment, normal, roughness and relief',seed:0},
+    {id:'oak-litter-ground',kind:'material',source:'https://polyhaven.com/a/dry_decay_leaves',license:'CC0-1.0',version:'2m survey, 1k',seed:0},
     {id:'dry-verge-leaf-litter',kind:'material',source:'https://polyhaven.com/a/dry_decay_leaves — Amal Kumar',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0,count:3},
     {id:'terrain-compact-soil-pbr',kind:'material',source:'https://polyhaven.com/a/dry_mud_field_001',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
     {id:'terrain-sand-pbr',kind:'material',source:'https://polyhaven.com/a/sandy_gravel_02; albedo corrected by scripts/balance_sand.py',license:'CC0-1.0',version:'1k-balanced-albedo',seed:0},

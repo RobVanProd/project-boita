@@ -28,6 +28,8 @@ test('packed surface response retains registered normal XY and measured roughnes
       pixels('public/assets/pbr/'+record.asset+'_nor_gl_'+size+'.jpg'),
       pixels('public/assets/pbr/'+record.asset+'_rough_'+size+'.jpg')]);
     assert.equal(packed.width,record.width);assert.equal(normal.width,record.sourceWidth);
+    const hasHeight = ['brown_mud_leaves_01','forest_leaves_02'].includes(record.asset);
+    const height = hasHeight ? await pixels('public/assets/pbr/'+record.asset+'_disp_'+size+'.jpg') : null;
     const block=record.sourceWidth/record.width;
     const errors:number[]=[],roughness:number[]=[];
     for(let y=9;y<packed.width;y+=29)for(let x=13;x<packed.width;x+=31){
@@ -37,6 +39,10 @@ test('packed surface response retains registered normal XY and measured roughnes
         offsets[0]+=normal.data[s];offsets[1]+=normal.data[s+1];offsets[2]+=rough.data[s];
       }
       // Independent JPEG decoders and canvas' alpha rounding may differ by a byte.
+      if(height){
+        const encoded=128+Math.floor(height.data[t]/2);
+        assert.ok(Math.abs(packed.data[t+3]-encoded)<=1,record.asset+' relief channel is unregistered');
+      }
       if(record.asset==='grass_004'){
         assert.ok(Math.abs(packed.data[t+3]-normal.data[(y*normal.width+x)*4+2])<=1,'Turf variance requires the original, unnormalized normal Z.');
       }

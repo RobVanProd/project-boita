@@ -7,7 +7,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'public/assets/pbr'
-ASSETS = {'aerial_grass_rock': 15.0, 'sandy_gravel_02': 2.5, 'asphalt_02': 3.0, 'leafy_grass': 2.0, 'sparse_grass': 2.0, 'brushed_concrete': 2.5, 'aerial_asphalt_01': 30.0, 'dry_mud_field_001': 3.0, 'wood_planks_grey': 1.5, 'gravel_floor_02': 2.0, 'dry_decay_leaves': 2.0, 'jolcham_oak_bark_01': 1.0, 'coast_sand_rocks_02': 15.0, 'coral_ground_02': 2.0}
+ASSETS = {'aerial_grass_rock': 15.0, 'sandy_gravel_02': 2.5, 'asphalt_02': 3.0, 'leafy_grass': 2.0, 'sparse_grass': 2.0, 'brushed_concrete': 2.5, 'aerial_asphalt_01': 30.0, 'dry_mud_field_001': 3.0, 'wood_planks_grey': 1.5, 'gravel_floor_02': 2.0, 'dry_decay_leaves': 2.0, 'jolcham_oak_bark_01': 1.0, 'coast_sand_rocks_02': 15.0, 'coral_ground_02': 2.0, 'brown_mud_leaves_01': 1.30, 'forest_leaves_02': 3.001}
 CHANNELS = {'Diffuse': 'diff', 'nor_gl': 'nor_gl', 'Rough': 'rough'}
 
 def fetch(asset):
@@ -16,7 +16,10 @@ def fetch(asset):
         data = json.load(r)
     records = []
     resolution = '2k' if asset == 'aerial_asphalt_01' else '1k'
-    for channel, suffix in CHANNELS.items():
+    channels = dict(CHANNELS)
+    if asset in ('brown_mud_leaves_01', 'forest_leaves_02'):
+        channels['Displacement'] = 'disp'
+    for channel, suffix in channels.items():
         source = data[channel][resolution]['jpg']
         path = DEST / f'{asset}_{suffix}_{resolution}.jpg'
         blob = urllib.request.urlopen(urllib.request.Request(source['url'], headers={'User-Agent': 'BIOTA-research-scene/0.1'}), timeout=60).read()

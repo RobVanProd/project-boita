@@ -17,6 +17,8 @@ Poly Haven's asset license explicitly permits use and redistribution under CC0: 
 | Leafy Grass | Charlotte Baglioni | CC0-1.0 | 2m per tile | https://polyhaven.com/a/leafy_grass |
 | Sparse Grass | Amal Kumar | CC0-1.0 | 2m per tile | https://polyhaven.com/a/sparse_grass |
 | Gravel Floor 02 | Dimitrios Savva (photography), Jenelle van Heerden (processing) | CC0-1.0 | 2 m per tile | https://polyhaven.com/a/gravel_floor_02 |
+| Brown Mud Leaves 01 | Rob Tuytel | CC0-1.0 | 1.30 m per tile | https://polyhaven.com/a/brown_mud_leaves_01 |
+| Forest Leaves 02 | Rob Tuytel | CC0-1.0 | 3.001 m per tile | https://polyhaven.com/a/forest_leaves_02 |
 | Dry Decay Leaves | Amal Kumar | CC0-1.0 | 2 m per tile | https://polyhaven.com/a/dry_decay_leaves |
 
 The beach, seafloor and gravel shoulder share a derivative of Dario Barresi’s Sandy Gravel 02 albedo. A broad brightness and colour gradient in the source scan repeated across the coast every 2.5 m. `scripts/balance_sand.py` measures that gradient in linear light, filters it across the wrapped tile boundary and divides it out per channel. The manifest records the source and derivative hashes. The normal and roughness maps retain their original texel alignment.
@@ -107,3 +109,7 @@ Rijkswaterstaat, Data-ICT-Dienst, Beeldarchief Rijkswaterstaat supplied the phot
 ## Driver arms and hands
 
 MakeHuman Community supplies the CC0 base mesh, rig weights and middle-aged male diffuse skin. BIOTA extracts the arm and hand topology, fits it around the pickup steering wheel and crops the original skin to the UVs used on the arm. The rebuild script pins the mesh revision and verifies the downloaded skin, rig and geometry hashes. [Core asset license](https://static.makehumancommunity.org/about/license.html) · [System skin pack](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) · [Rebuild script](../scripts/build-driver-grip.py)
+
+## Soil and litter on the coastal bank
+
+The bank retains the two scans’ registered pigment, OpenGL normals, roughness and displacement. Height is encoded in the upper half of the packed response alpha channel. The ground shader uses it at soil, stubble and loose litter boundaries. [Source files, authors and fingerprints](../assets/materials.json) · [Channel packer](../scripts/pack_ground_response.py)

@@ -5,7 +5,7 @@ import json
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ('asphalt_02', 'aerial_asphalt_01', 'brushed_concrete', 'grass_004', 'dry_mud_field_001', 'sandy_gravel_02', 'aerial_grass_rock', 'leafy_grass', 'coast_sand_rocks_02', 'coral_ground_02')
+ASSETS = ('asphalt_02', 'aerial_asphalt_01', 'brushed_concrete', 'grass_004', 'dry_mud_field_001', 'sandy_gravel_02', 'aerial_grass_rock', 'leafy_grass', 'coast_sand_rocks_02', 'coral_ground_02', 'dry_decay_leaves', 'sparse_grass', 'brown_mud_leaves_01', 'forest_leaves_02')
 
 def pack():
     out = ROOT / 'public/assets/surface-response'
@@ -23,6 +23,9 @@ def pack():
         if 'asphalt' in asset:
             value = scan('diff').convert('L').point(lambda v: 128 + v // 2)
             channels = (nx, ny, roughness, value)
+        elif asset in ('brown_mud_leaves_01','forest_leaves_02'):
+            height = scan('disp').convert('L').point(lambda v: 128 + v // 2)
+            channels = (nx, ny, roughness, height)
         elif asset == 'grass_004':
             # The average normal's length measures unresolved blade directions in each mip.
             channels = (nx, ny, roughness, nz)

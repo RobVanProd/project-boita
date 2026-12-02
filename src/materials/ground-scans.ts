@@ -2,7 +2,7 @@ import { DataArrayTexture, LinearFilter, LinearMipmapLinearFilter, RepeatWrappin
 import { awaitTextures, materialResponse, materialTexture, trackTexturePreparation } from './textures';
 
 /** One array binding per optical channel. Each repeatable scan retains its own mip chain. */
-export const landScans=['grass_004','dry_mud_field_001','sandy_gravel_02','aerial_grass_rock','leafy_grass','coast_sand_rocks_02','coral_ground_02'] as const;
+export const landScans=['grass_004','dry_mud_field_001','sandy_gravel_02','aerial_grass_rock','dry_decay_leaves','coast_sand_rocks_02','coral_ground_02','sparse_grass','brown_mud_leaves_01','forest_leaves_02'] as const;
 export function landScanLayers(color:boolean) {
   const maps=landScans.map(name=>color?materialTexture(name==='sandy_gravel_02'?'sandy_gravel_02_balanced':name,'diff'):materialResponse(name));
   const layers=new DataArrayTexture(new Uint8Array(4*maps.length),1,1,maps.length);

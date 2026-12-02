@@ -68,5 +68,33 @@
     "sourceWidth": 1024,
     "path": "public/assets/surface-response/coral_ground_02_1k.png",
     "sha256": "657a036ed1e5f2865e70fe711820c5aaf03b760215940c28733fdaa71268c319"
+  },
+  {
+    "asset": "dry_decay_leaves",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/dry_decay_leaves_1k.png",
+    "sha256": "df54f24299c8b173ea0f71cb9ceb4339b556017c90461ea2269bced3682ddac2"
+  },
+  {
+    "asset": "sparse_grass",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/sparse_grass_1k.png",
+    "sha256": "48d7324a7af82febe87b822acbd4b1587ee6d8bfede73b5d27fea06cb18784b9"
+  },
+  {
+    "asset": "brown_mud_leaves_01",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/brown_mud_leaves_01_1k.png",
+    "sha256": "7a86ac29dac4f7b8c74c7b461a401872609d3197b093f8cfd8696de4794a35d7"
+  },
+  {
+    "asset": "forest_leaves_02",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/forest_leaves_02_1k.png",
+    "sha256": "008adbdf86b83dfec9ddb59d226f2a99e232e8041f4f795dd088b6402b7b5054"
   }
 ]

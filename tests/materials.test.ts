@@ -17,7 +17,9 @@ test('every imported material has recorded source, license, correct channel colo
     assert.ok(host === 'polyhaven.com' || host === 'ambientcg.com');
     assert.equal(new URL(material.licenseSource).hostname, host);
     assert.ok(material.physicalWidthMetres > 0 && material.resolution >= 1024);
-    assert.deepEqual(material.files.map((file) => file.channel).sort(), ['diff', 'nor_gl', 'rough']);
+    const expected = ['diff', 'nor_gl', 'rough'];
+    if (['brown_mud_leaves_01', 'forest_leaves_02'].includes(material.id)) expected.push('disp');
+    assert.deepEqual(material.files.map(file => file.channel).sort(), expected.sort());
     for (const derived of material.derivatives ?? []) {
       assert.ok(material.files.some(source => source.path === derived.sourcePath && source.channel === derived.channel));
       await readFile(path.join(root, derived.generator));
