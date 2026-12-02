@@ -3,6 +3,8 @@
 import {
   Box3,
   BoxGeometry,
+  BufferGeometry,
+  Float32BufferAttribute,
   Color,
   Frustum,
   Matrix3,
@@ -52,12 +54,27 @@ function texel(map, raw, channel) {
     }
   return value;
 }
-function sourceSet(root, domain, kind) {
+function sourceSet(root, domain, kind, skinned = 'both') {
   const parts = [];
   function add(o, matrix) {
-    const b = o.geometry.boundingBox.clone().applyMatrix4(matrix);
+    if ((skinned === 'exclude' && o.isSkinnedMesh) || (skinned === 'only' && !o.isSkinnedMesh)) return;
+    let geometry = o.geometry;
+    if (o.isSkinnedMesh) {
+      const count = geometry.attributes.position.count,
+        pos = new Float32Array(count * 3),
+        vector = new Vector3();
+      for (let i = 0; i < count; i++) o.getVertexPosition(i, vector).toArray(pos, i * 3);
+      const posed = new BufferGeometry();
+      posed.setAttribute('position', new Float32BufferAttribute(pos, 3));
+      if (geometry.attributes.uv) posed.setAttribute('uv', geometry.attributes.uv);
+      posed.setIndex(geometry.index);
+      posed.drawRange = { ...geometry.drawRange };
+      posed.computeBoundingBox();
+      geometry = posed;
+    }
+    const b = geometry.boundingBox.clone().applyMatrix4(matrix);
     if (!domain.intersectsBox(b)) return;
-    const mesh = new Mesh(o.geometry, o.material);
+    const mesh = new Mesh(geometry, o.material);
     mesh.matrixWorld.copy(matrix);
     mesh.matrixAutoUpdate = false;
     mesh.name = o.name;
@@ -104,7 +121,7 @@ function referenceTree(parts) {
   const mid = parts.length >>> 1;
   return { bounds, children: [referenceTree(parts.slice(0, mid)), referenceTree(parts.slice(mid))] };
 }
-function nearest(roots, ray, far) {
+function nearest(roots, ray, far, omit) {
   let winner = null;
   const scratch = new Vector3();
   const stack = roots.filter(Boolean);
@@ -116,7 +133,7 @@ function nearest(roots, ray, far) {
       continue;
     }
     for (const s of node.parts) {
-      if (!ray.ray.intersectsBox(s.b)) continue;
+      if (s.kind===omit || !ray.ray.intersectsBox(s.b)) continue;
       const m = s.mesh.material;
       ray.firstHitOnly = m.alphaTest <= 0;
       ray.far = winner?.distance ?? far;
@@ -160,7 +177,13 @@ export function registeredWindshield() {
     secondRay = new Raycaster(),
     normalMatrix = new Matrix3().getNormalMatrix(pane.matrixWorld);
   const domain = new Box3(center.clone().addScalar(-16), center.clone().addScalar(16));
-  const coherent = sourceSet(hero, domain, 'hero');
+  const coherent = sourceSet(hero, domain, 'hero', 'exclude');
+  const movingArms = [];
+  hero.traverseVisible((o) => {
+    if (o.isSkinnedMesh) movingArms.push(o);
+  });
+  const movingArm = movingArms[0];
+  const bones = movingArm?.skeleton.bones.map((b) => ({ bone: b, position: b.position.clone() })) ?? [];
   const surroundings = ['coastal-terrain', 'Palmetto Bay — built environment', 'Coastal vegetation'].flatMap(
     (name) => {
       const group = scene.getObjectByName(name);
@@ -232,6 +255,8 @@ export function registeredWindshield() {
     });
   let blocker, remove;
   function pose(s) {
+    for (const { bone, position } of bones) bone.position.copy(position);
+    hero.updateWorldMatrix(true, true);
     remove?.();
     if (blocker) scene.remove(blocker);
     remove = null;
@@ -273,6 +298,22 @@ export function registeredWindshield() {
       blocker.rotation.y = Math.atan2(dir.x, dir.z);
       scene.add(blocker);
       remove = system.trackBlockers(blocker);
+    }
+    if (s.armAcross !== undefined) {
+      if (!movingArm) throw Error('Missing actual articulated arm');
+      const from = new Box3().setFromObject(movingArm, true).getCenter(new Vector3());
+      const target = center.clone().addScaledVector(dir, 1.45).addScaledVector(across, s.armAcross);
+      const delta = target.sub(from);
+      // Move the bones, leaving the mesh transform and bind pose fixed. The distal joint
+      // gets its own offset so a rigid-mesh transform cannot reproduce the control.
+      for (const [j, { bone }] of bones.entries()) {
+        const point = bone
+          .getWorldPosition(new Vector3())
+          .add(delta)
+          .addScaledVector(across, (j - 1) * s.bend);
+        bone.position.copy(bone.parent.worldToLocal(point));
+      }
+      hero.updateWorldMatrix(true, true);
     }
     return car;
   }
@@ -323,6 +364,7 @@ export function registeredWindshield() {
       car = pose(spec);
     const sources = [
       ...environmentRoots,
+      referenceTree(sourceSet(hero, domain, 'posed-driver', 'only')),
       referenceTree(sourceSet(car, domain, 'donor')),
       referenceTree(sourceSet(blocker, domain, 'blocker')),
     ];
@@ -375,6 +417,7 @@ export function registeredWindshield() {
         witness?.kind ?? 'sky',
         pair[1].covered?.[i] ?? null,
         blackControl?.[i] ?? null,
+        spec.armAcross!==undefined && witness?.kind==='posed-driver' ? nearest(sources,secondRay,registration.distanceMetres,'posed-driver')?.kind==='donor' : null,
       ]);
     }
     const frustum = new Frustum().setFromProjectionMatrix(
@@ -436,12 +479,16 @@ export function registeredWindshield() {
     const { car } = referencePose(1);
     setMask(car, null);
     system.enabled = true;
-    const frames = [], prepare = system.prepare;
+    const frames = [],
+      prepare = system.prepare;
     let prepareCpu = 0;
-    system.prepare = function(...args) {
+    system.prepare = function (...args) {
       const start = performance.now();
-      try { return prepare.apply(this,args); }
-      finally { prepareCpu = performance.now()-start; }
+      try {
+        return prepare.apply(this, args);
+      } finally {
+        prepareCpu = performance.now() - start;
+      }
     };
     try {
       for (let i = 0; i < 8; i++) {
@@ -450,14 +497,18 @@ export function registeredWindshield() {
         a.pipeline.render();
         const submitted = performance.now();
         await renderer.backend.device.queue.onSubmittedWorkDone();
-        frames.push({reflectionCpu:prepareCpu, totalCpu:submitted-start, drained:performance.now()-start});
+        frames.push({
+          reflectionCpu: prepareCpu,
+          totalCpu: submitted - start,
+          drained: performance.now() - start,
+        });
       }
     } finally {
       system.prepare = prepare;
     }
     return { frames, stats: { ...system.rays.stats } };
   }
-  async function timing() {
+  async function timing(animateArm = false) {
     const { car } = referencePose(1);
     setMask(car, null);
     system.enabled = true;
@@ -465,21 +516,58 @@ export function registeredWindshield() {
       await new Promise(requestAnimationFrame);
       system.prepare(camera);
     }
-    const cpu = [];
+    const cpu = [],
+      uploads = [];
+    const distal = movingArm?.skeleton.bones.at(-1);
+    const originalRotation = distal?.rotation.z;
     window.__worldTimes.arm();
     for (let i = 0; i < 32; i++) {
       await new Promise(requestAnimationFrame);
       car.position.addScaledVector(across, 0.015 * Math.sin(i * 0.4));
+      if (animateArm && distal) {
+        distal.rotation.z = originalRotation + 0.08 * Math.sin(i * 0.25);
+        hero.updateWorldMatrix(true, true);
+      }
       car.updateWorldMatrix(true, true);
       const t = performance.now();
       system.prepare(camera);
       cpu.push(performance.now() - t);
+      uploads.push(system.rays?.stats.posedUploadBytes ?? 0);
+    }
+    if (animateArm && distal) {
+      distal.rotation.z = originalRotation;
+      hero.updateWorldMatrix(true, true);
     }
     const gpu = await window.__worldTimes.collect(32);
-    return { cpu, gpu, stats: system.rays?.stats };
+    return { cpu, gpu, posedUploadBytes: uploads, stats: system.rays?.stats };
+  }
+  async function armUpdates() {
+    const n = specs.length;
+    const offsets = [-0.55, -0.17, 0.11, 0.46];
+    for (const [j, armAcross] of offsets.entries())
+      specs.push({ ...specs[1], rig: 'posed-driver', armAcross, bend: (j % 2 ? 1 : -1) * 0.12 });
+    const rowsByMode = [];
+    for (const mask of [0, 1]) {
+      const start = referencePose(1);
+      setMask(start.car, mask);
+      await read(start.grid);
+      const frames = [];
+      for (let j = 0; j < offsets.length; j++) {
+        const { grid } = referencePose(n + j);
+        frames.push(await read(grid));
+      }
+      rowsByMode.push(frames);
+    }
+    const results = [];
+    for (let j = 0; j < offsets.length; j++)
+      results.push(await one(n + j, false, [rowsByMode[0][j], rowsByMode[1][j]]));
+    specs.length = n;
+    setMask(referencePose(1).car, null);
+    return results;
   }
   return {
     one,
+    armUpdates,
     firstUpdates,
     firstExposure,
     timing,

@@ -1,6 +1,6 @@
 import {
   BufferGeometry, DirectionalLight, Frustum, Group, HalfFloatType, HemisphereLight,
-  InstancedMesh, Material, Matrix3, Matrix4, Mesh, MeshBasicMaterial, Object3D,
+  InstancedMesh, SkinnedMesh, Material, Matrix3, Matrix4, Mesh, MeshBasicMaterial, Object3D,
   PerspectiveCamera, RenderTarget, Scene, Sphere, Texture, Vector2, Vector3, Vector4, DoubleSide, Plane, WebGPUCoordinateSystem,
 } from 'three';
 import Color4 from 'three/src/renderers/common/Color4.js';
@@ -197,7 +197,13 @@ export class WindshieldReflections {
         }
         material = mask;
       }
-      const proxy = source instanceof InstancedMesh ? new InstancedMesh(source.geometry, material, 0) : new Mesh(source.geometry, material);
+      const proxy = source instanceof InstancedMesh ? new InstancedMesh(source.geometry, material, 0)
+        : source instanceof SkinnedMesh ? new SkinnedMesh(source.geometry, material) : new Mesh(source.geometry, material);
+      if (proxy instanceof SkinnedMesh && source instanceof SkinnedMesh) {
+        proxy.bindMode = source.bindMode;
+        proxy.bind(source.skeleton, source.bindMatrix);
+        proxy.frustumCulled = false;
+      }
       if (proxy instanceof InstancedMesh && source instanceof InstancedMesh) {
         proxy.instanceMatrix = source.instanceMatrix; proxy.count = source.count;
         if (!source.boundingSphere) source.computeBoundingSphere();

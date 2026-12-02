@@ -1,0 +1,495 @@
+{
+  "registrations": {
+    "bind pose": {
+      "info": {
+        "resolution": [
+          1920,
+          1080
+        ],
+        "sourceBranches": 8144,
+        "heroBranches": 54,
+        "registration": 1,
+        "total": 25,
+        "backend": "webgpu",
+        "activeSource": "curved rays",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "revision": "903419ca3a0b3ce08f522c8ff3ffa0f78f412d7b",
+        "sourceDirty": true,
+        "bundle": "6358edfd992480d71a4f70a6e1bea93bb97fbc2d5fa1c86e4ba2dde2b23a4030"
+      },
+      "method": "ordinary",
+      "registrationHash": "5efb58c4a4e2b65fc6c37e3a0f80267a71a5118253fb1a38072367f0901ef5bd"
+    },
+    "posed triangles": {
+      "info": {
+        "resolution": [
+          1920,
+          1080
+        ],
+        "sourceBranches": 8144,
+        "heroBranches": 54,
+        "registration": 1,
+        "total": 25,
+        "backend": "webgpu",
+        "activeSource": "curved rays",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "revision": "903419ca3a0b3ce08f522c8ff3ffa0f78f412d7b",
+        "sourceDirty": true,
+        "bundle": "2878e1952ac4b8d4f56a94fcc846abe8445b6cf535d1244cd22f66658100bf6c"
+      },
+      "method": "ordinary",
+      "registrationHash": "5efb58c4a4e2b65fc6c37e3a0f80267a71a5118253fb1a38072367f0901ef5bd"
+    }
+  },
+  "poses": [
+    {
+      "pose": {
+        "rig": "posed-driver",
+        "donor": "city-04",
+        "cameraTravel": 0,
+        "donorOffset": 0,
+        "blocker": false,
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45,
+        "armAcross": -0.55,
+        "bend": -0.12
+      },
+      "samples": 530,
+      "variants": {
+        "bind pose": {
+          "center": [
+            224,
+            0,
+            3,
+            68
+          ],
+          "edge": [
+            149,
+            0,
+            0,
+            86
+          ],
+          "trueMovedBlockerAgainstDonor": 3,
+          "leakedDonorThroughSkin": 3
+        },
+        "posed triangles": {
+          "center": [
+            224,
+            0,
+            0,
+            71
+          ],
+          "edge": [
+            149,
+            0,
+            0,
+            86
+          ],
+          "trueMovedBlockerAgainstDonor": 3,
+          "leakedDonorThroughSkin": 0
+        }
+      }
+    },
+    {
+      "pose": {
+        "rig": "posed-driver",
+        "donor": "city-04",
+        "cameraTravel": 0,
+        "donorOffset": 0,
+        "blocker": false,
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45,
+        "armAcross": -0.17,
+        "bend": 0.12
+      },
+      "samples": 530,
+      "variants": {
+        "bind pose": {
+          "center": [
+            224,
+            0,
+            3,
+            68
+          ],
+          "edge": [
+            149,
+            0,
+            0,
+            86
+          ],
+          "trueMovedBlockerAgainstDonor": 3,
+          "leakedDonorThroughSkin": 3
+        },
+        "posed triangles": {
+          "center": [
+            224,
+            0,
+            0,
+            71
+          ],
+          "edge": [
+            149,
+            0,
+            0,
+            86
+          ],
+          "trueMovedBlockerAgainstDonor": 3,
+          "leakedDonorThroughSkin": 0
+        }
+      }
+    },
+    {
+      "pose": {
+        "rig": "posed-driver",
+        "donor": "city-04",
+        "cameraTravel": 0,
+        "donorOffset": 0,
+        "blocker": false,
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45,
+        "armAcross": 0.11,
+        "bend": -0.12
+      },
+      "samples": 530,
+      "variants": {
+        "bind pose": {
+          "center": [
+            225,
+            0,
+            2,
+            68
+          ],
+          "edge": [
+            149,
+            0,
+            0,
+            86
+          ],
+          "trueMovedBlockerAgainstDonor": 2,
+          "leakedDonorThroughSkin": 2
+        },
+        "posed triangles": {
+          "center": [
+            225,
+            0,
+            0,
+            70
+          ],
+          "edge": [
+            149,
+            0,
+            0,
+            86
+          ],
+          "trueMovedBlockerAgainstDonor": 2,
+          "leakedDonorThroughSkin": 0
+        }
+      }
+    },
+    {
+      "pose": {
+        "rig": "posed-driver",
+        "donor": "city-04",
+        "cameraTravel": 0,
+        "donorOffset": 0,
+        "blocker": false,
+        "id": "central",
+        "side": 0.27,
+        "rise": 0.32,
+        "distance": 3.7,
+        "fov": 34,
+        "lift": 1.45,
+        "armAcross": 0.46,
+        "bend": 0.12
+      },
+      "samples": 530,
+      "variants": {
+        "bind pose": {
+          "center": [
+            224,
+            0,
+            3,
+            68
+          ],
+          "edge": [
+            149,
+            0,
+            0,
+            86
+          ],
+          "trueMovedBlockerAgainstDonor": 3,
+          "leakedDonorThroughSkin": 3
+        },
+        "posed triangles": {
+          "center": [
+            224,
+            0,
+            0,
+            71
+          ],
+          "edge": [
+            149,
+            0,
+            0,
+            86
+          ],
+          "trueMovedBlockerAgainstDonor": 3,
+          "leakedDonorThroughSkin": 0
+        }
+      }
+    }
+  ],
+  "timing": {
+    "bind pose": {
+      "medianCpuMs": 1.0,
+      "medianActiveGpuMs": 4.849664,
+      "cpuMs": [
+        0.9000000059604645,
+        1,
+        0.9000000059604645,
+        1,
+        1.0999999940395355,
+        1.4000000059604645,
+        1.300000011920929,
+        1.0999999940395355,
+        1,
+        1,
+        0.8999999910593033,
+        1,
+        1,
+        1.3999999910593033,
+        1.0999999940395355,
+        0.7999999970197678,
+        0.7999999970197678,
+        0.9000000059604645,
+        1,
+        0.8999999910593033,
+        1,
+        1,
+        0.8999999910593033,
+        0.800000011920929,
+        0.9000000059604645,
+        1,
+        1.0999999940395355,
+        1,
+        0.8999999910593033,
+        0.9000000059604645,
+        0.800000011920929,
+        0.8999999910593033
+      ],
+      "activeGpuMs": [
+        4.784128,
+        4.849664,
+        4.784128,
+        4.9152,
+        4.980735999999999,
+        4.784128,
+        4.849664,
+        4.980735999999999,
+        4.980735999999999,
+        4.784128,
+        4.9152,
+        4.980735999999999,
+        4.849664,
+        4.849664,
+        4.849664,
+        4.784128,
+        4.784128,
+        4.849664,
+        4.9152,
+        5.046271999999999,
+        4.784128,
+        4.718592,
+        4.9152,
+        4.849664,
+        4.784128,
+        4.849664,
+        4.849664,
+        5.046271999999999,
+        4.849664,
+        4.849664,
+        4.718592,
+        4.784128
+      ],
+      "deliveredPosedRowBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "memory": {
+        "placements": 61,
+        "geometryBytes": 82942720,
+        "frameBytes": 10672,
+        "reservedGeometryBytes": 100073472,
+        "reservedFrameBytes": 65536,
+        "pinnedGeometryBytes": 60395872
+      }
+    },
+    "posed triangles": {
+      "medianCpuMs": 1.7000000029802322,
+      "medianActiveGpuMs": 4.849664,
+      "cpuMs": [
+        2.5,
+        1.7000000029802322,
+        1.5999999940395355,
+        1.5,
+        1.9000000059604645,
+        1.8999999910593033,
+        1.9000000059604645,
+        1.7000000029802322,
+        1.5999999940395355,
+        1.7999999970197678,
+        1.7999999970197678,
+        1.5,
+        1.8999999910593033,
+        1.7999999970197678,
+        2.0999999940395355,
+        1.7999999970197678,
+        1.7000000029802322,
+        1.5,
+        1.5999999940395355,
+        1.699999988079071,
+        1.7999999970197678,
+        1.5999999940395355,
+        1.699999988079071,
+        1.7000000029802322,
+        1.5999999940395355,
+        1.5999999940395355,
+        1.5,
+        1.7000000029802322,
+        1.7999999970197678,
+        1.800000011920929,
+        1.8999999910593033,
+        2.2000000029802322
+      ],
+      "activeGpuMs": [
+        4.9152,
+        4.849664,
+        4.718592,
+        4.980735999999999,
+        5.046272,
+        4.718592,
+        4.849664,
+        4.784128,
+        4.849664,
+        4.849664,
+        4.849664,
+        5.046272,
+        4.784128,
+        4.9152,
+        4.849664,
+        4.784128,
+        4.718592,
+        4.980735999999999,
+        4.849664,
+        4.9152,
+        4.9152,
+        4.849664,
+        4.784128,
+        4.784128,
+        4.849664,
+        4.849664,
+        4.9152,
+        5.046272,
+        4.849664,
+        4.849664,
+        4.849664,
+        4.784128
+      ],
+      "deliveredPosedRowBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "memory": {
+        "placements": 61,
+        "geometryBytes": 82943040,
+        "frameBytes": 10672,
+        "reservedGeometryBytes": 100073472,
+        "reservedFrameBytes": 65536,
+        "pinnedGeometryBytes": 60396192,
+        "posedUploadBytes": 0
+      }
+    }
+  }
+}

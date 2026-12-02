@@ -11,12 +11,14 @@ import {
   Mesh,
   NearestFilter,
   RGBAFormat,
+  SkinnedMesh,
   Texture,
   UnsignedByteType,
   Vector2,
   Vector3,
 } from 'three';
 import { CENTER, MeshBVH } from 'three-mesh-bvh';
+import { PosedWindshieldMesh } from './windshield-posed';
 import type { Node, WebGPURenderer } from 'three/webgpu';
 import { texture, uniform, wgsl, wgslFn } from 'three/tsl';
 
@@ -27,7 +29,7 @@ const box = new Box3(),
   temp = new Matrix4(),
   inverse = new Matrix4();
 type RayPart = { source: Mesh; proxy: Mesh; ancestors?: { visible: boolean }[] };
-type Placement = { part: RayPart; matrix: Matrix4; bounds: Box3 };
+type Placement = { part: RayPart; matrix: Matrix4; bounds: Box3; geometry?: BufferGeometry };
 type Range = { start: number; end: number };
 type Paint = Material & {
   color?: Color;
@@ -122,6 +124,43 @@ function octahedral(x: number, y: number, z: number) {
 
 class GeometryTable extends FloatTable {
   private ranges = new Map<BufferGeometry, Range>();
+  private mutableStarts = new Map<BufferGeometry, number>();
+  has(g: BufferGeometry) {
+    return this.ranges.has(g);
+  }
+  private dirtyRows = new Map<BufferGeometry, [number, number]>();
+  private staging = new Map<BufferGeometry, DataTexture>();
+
+  posedUploadBytes = 0;
+  get stagedPoseBytes() {
+    let bytes = 0;
+    for (const rows of this.staging.values()) bytes += rows.image.data?.byteLength ?? 0;
+    return bytes;
+  }
+  override upload(dynamic = false, renderer?: WebGPURenderer) {
+    this.posedUploadBytes = 0;
+    const full = this.uploaded < 0 || (this.node.value as DataTexture).image.data !== this.data;
+    super.upload(dynamic, renderer);
+    if (!full && this.dirtyRows.size) {
+      if (!renderer) this.node.value.needsUpdate = true;
+      else
+        for (const [key, [begin, end]] of this.dirtyRows) {
+          const slice = this.data.subarray(begin * WIDTH * 4, end * WIDTH * 4);
+          this.posedUploadBytes += slice.byteLength;
+          let rows = this.staging.get(key);
+          if (!rows) {
+            rows = floatImage(slice, WIDTH, end - begin);
+            this.staging.set(key, rows);
+          } else {
+            rows.image.data = slice;
+            rows.needsUpdate = true;
+          }
+          renderer.initTexture(rows);
+          renderer.copyTextureToTexture(rows, this.node.value, null, new Vector2(0, begin));
+        }
+    }
+    this.dirtyRows.clear();
+  }
   private pinned = new Map<BufferGeometry, Range>();
   pinnedLength = 0;
   pin() {
@@ -130,36 +169,51 @@ class GeometryTable extends FloatTable {
   }
   retain(active: Placement[]) {
     // Leave fleet LODs resident; recycle scenery between distant stretches of road.
-    if (this.length < 8 * 1024 * 1024 || !active.some((p) => !this.ranges.has(p.part.source.geometry)))
+    if (
+      this.length < 8 * 1024 * 1024 ||
+      !active.some((p) => !this.ranges.has(p.geometry ?? p.part.source.geometry))
+    )
       return;
     this.ranges = new Map(this.pinned);
     this.length = this.pinnedLength;
     this.uploaded = Math.min(this.uploaded, this.length);
   }
   override dispose() {
+    for (const t of this.staging.values()) t.dispose();
+    this.staging.clear();
+    this.dirtyRows.clear();
+    this.mutableStarts.clear();
     this.ranges.clear();
     this.pinned.clear();
     super.dispose();
   }
-  get(g: BufferGeometry) {
+  get(g: BufferGeometry, posedTree?: MeshBVH) {
     const cached = this.ranges.get(g);
-    if (cached) return cached;
+    if (cached && !posedTree) return cached;
+    const used = this.length;
+    if (posedTree) {
+      if (cached) this.length = this.mutableStarts.get(g)!;
+      else this.mutableStarts.set(g, this.length);
+    }
     // Build on a descriptor sharing read-only vertex attributes. The production
     // index order, geometry groups and draw ranges stay owned by the renderer.
-    const input = new BufferGeometry(),
-      pos = g.getAttribute('position'),
+    const pos = g.getAttribute('position'),
       uv = g.getAttribute('uv'),
       norm = g.getAttribute('normal');
-    input.setAttribute('position', pos);
-    input.setIndex(g.index);
-    input.drawRange = { ...g.drawRange };
-    const bvh = new MeshBVH(input, {
-      strategy: CENTER,
-      maxLeafTris: 8,
-      indirect: true,
-      setBoundingBox: false,
-      verbose: false,
-    });
+    let bvh = posedTree;
+    if (!bvh) {
+      const input = new BufferGeometry();
+      input.setAttribute('position', pos);
+      input.setIndex(g.index);
+      input.drawRange = { ...g.drawRange };
+      bvh = new MeshBVH(input, {
+        strategy: CENTER,
+        maxLeafTris: 8,
+        indirect: true,
+        setBoundingBox: false,
+        verbose: false,
+      });
+    }
     const serialized = MeshBVH.serialize(bvh, { cloneBuffers: false }) as ReturnType<
       typeof MeshBVH.serialize
     > & { indirectBuffer: Uint32Array };
@@ -203,6 +257,12 @@ class GeometryTable extends FloatTable {
     }
     const range = { start, end: this.length };
     this.ranges.set(g, range);
+    if (cached && posedTree) {
+      if (start !== cached.start || this.length !== cached.end)
+        throw Error('Refitting changed windshield blocker topology');
+      this.dirtyRows.set(g, [Math.floor(triangles / WIDTH), Math.ceil(this.length / WIDTH)]);
+      this.length = used;
+    }
     return range;
   }
 }
@@ -396,18 +456,46 @@ export class WindshieldRayScene {
     reservedGeometryBytes: 0,
     reservedFrameBytes: 0,
     pinnedGeometryBytes: 0,
+    posedUploadBytes: 0,
+    posedAuxiliaryBytes: 0,
+    posedStagingTextureBytes: 0,
   };
+  private poses = new WeakMap<SkinnedMesh, PosedWindshieldMesh>();
+  private sourcePoses = new WeakMap<BufferGeometry, PosedWindshieldMesh>();
+  private liveGeometry(part: RayPart) {
+    const source = part.source;
+    if (!(source instanceof SkinnedMesh)) return source.geometry;
+    let pose = this.poses.get(source);
+    if (!pose || pose.original !== source.geometry) {
+      this.stats.posedAuxiliaryBytes -= pose?.auxiliaryBytes ?? 0;
+      pose = new PosedWindshieldMesh(source, !!part.proxy.userData.windshieldDonor);
+      this.stats.posedAuxiliaryBytes += pose.auxiliaryBytes;
+      this.poses.set(source, pose);
+      this.sourcePoses.set(pose.geometry, pose);
+    } else pose.update();
+    return pose.geometry;
+  }
+  private triangleRange(g: BufferGeometry) {
+    const pose = this.sourcePoses.get(g);
+    if (pose && (pose.needsPacking || !this.geometry.has(g))) {
+      const range = this.geometry.get(g, pose.tree);
+      pose.needsPacking = false;
+      return range;
+    }
+    return this.geometry.get(g);
+  }
   async prime(parts: RayPart[], alternates: Iterable<BufferGeometry>) {
     const geometries = new Set(alternates);
-    for (const { source, proxy } of parts) {
-      geometries.add(source.geometry);
+    for (const part of parts) {
+      const { source, proxy } = part;
+      geometries.add(this.liveGeometry(part));
       const material = source.material as Paint;
       if (proxy.userData.windshieldDonor || material.alphaTest) this.tiles.get(material.map);
       if (material.alphaTest) this.tiles.get(material.alphaMap);
     }
     let slice = performance.now();
     for (const g of geometries) {
-      this.geometry.get(g);
+      this.triangleRange(g);
       if (performance.now() - slice > 18) {
         await new Promise<void>((done) => requestAnimationFrame(() => done()));
         slice = performance.now();
@@ -536,9 +624,11 @@ export class WindshieldRayScene {
       chosen: Placement[] = [];
     for (const part of parts) {
       if (!part.proxy.visible || !part.proxy.userData.windshieldDonor) continue;
-      const defined = this.bounds(part.source).clone().applyMatrix4(part.source.matrixWorld);
+      const geometry = this.liveGeometry(part);
+      if (!geometry.boundingBox) geometry.computeBoundingBox();
+      const defined = geometry.boundingBox!.clone().applyMatrix4(part.source.matrixWorld);
       region.union(defined);
-      chosen.push({ part, matrix: part.source.matrixWorld, bounds: defined });
+      chosen.push({ part, matrix: part.source.matrixWorld, bounds: defined, geometry });
     }
     if (!chosen.length) {
       this.count.value = 0;
@@ -548,8 +638,11 @@ export class WindshieldRayScene {
     region.intersect(box.expandByScalar(14.01));
     for (const part of parts) {
       if (!part.proxy.visible || part.proxy.userData.windshieldDonor) continue;
-      const b = this.bounds(part.source).clone().applyMatrix4(part.source.matrixWorld);
-      if (region.intersectsBox(b)) chosen.push({ part, matrix: part.source.matrixWorld, bounds: b });
+      const geometry = this.liveGeometry(part);
+      if (!geometry.boundingBox) geometry.computeBoundingBox();
+      const b = geometry.boundingBox!.clone().applyMatrix4(part.source.matrixWorld);
+      if (region.intersectsBox(b))
+        chosen.push({ part, matrix: part.source.matrixWorld, bounds: b, geometry });
     }
     this.collectStatic(region, chosen);
     this.geometry.retain(chosen);
@@ -582,7 +675,7 @@ export class WindshieldRayScene {
     for (const { addr, place } of records) {
       const { part, matrix } = place,
         surface = (part.proxy.userData.windshieldDonor ? part.proxy.material : part.source.material) as Paint;
-      const { start, end } = this.geometry.get(part.source.geometry);
+      const { start, end } = this.triangleRange(place.geometry ?? part.source.geometry);
       frame.data[(addr + 1) * 4 + 3] = frame.length;
       const e = inverse.copy(matrix).invert().elements;
       for (let row = 0; row < 3; row++) frame.put(e[row], e[4 + row], e[8 + row], e[12 + row]);
@@ -604,6 +697,8 @@ export class WindshieldRayScene {
     this.geometry.upload(false, this.renderer);
     frame.upload(true);
     this.tiles.upload();
+    this.stats.posedUploadBytes = this.geometry.posedUploadBytes;
+    this.stats.posedStagingTextureBytes = this.geometry.stagedPoseBytes;
     this.stats.placements = chosen.length;
     this.stats.geometryBytes = this.geometry.length * 16;
     this.stats.frameBytes = frame.length * 16;

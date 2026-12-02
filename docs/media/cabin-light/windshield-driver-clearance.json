@@ -1,0 +1,1394 @@
+{
+  "source": "posed production CarConcept and articulated driver",
+  "panes": 2880,
+  "maximumTangentAngleDeg": 89.90945963545231,
+  "lowestConservativeClearanceM": -1.4517979190392722,
+  "rows": [
+    {
+      "turn": -2.8,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4321795788541722
+    },
+    {
+      "turn": -2.8,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.40140883153888
+    },
+    {
+      "turn": -2.8,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4322718655257862
+    },
+    {
+      "turn": -2.8,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4014112616609087
+    },
+    {
+      "turn": -2.8,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.432285493919303
+    },
+    {
+      "turn": -2.8,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4014109810213067
+    },
+    {
+      "turn": -2.625,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4307416800459225
+    },
+    {
+      "turn": -2.625,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4013904680826283
+    },
+    {
+      "turn": -2.625,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4308606606972996
+    },
+    {
+      "turn": -2.625,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4013972663458671
+    },
+    {
+      "turn": -2.625,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4308784177480025
+    },
+    {
+      "turn": -2.625,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4013962995475566
+    },
+    {
+      "turn": -2.4499999999999997,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4290023936176317
+    },
+    {
+      "turn": -2.4499999999999997,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3879287812024859
+    },
+    {
+      "turn": -2.4499999999999997,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4291236394557674
+    },
+    {
+      "turn": -2.4499999999999997,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.387923493396034
+    },
+    {
+      "turn": -2.4499999999999997,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4291417959557793
+    },
+    {
+      "turn": -2.4499999999999997,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3879243913296704
+    },
+    {
+      "turn": -2.275,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4279363940320235
+    },
+    {
+      "turn": -2.275,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.382962116740308
+    },
+    {
+      "turn": -2.275,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4280557542529675
+    },
+    {
+      "turn": -2.275,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3829509385555299
+    },
+    {
+      "turn": -2.275,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4280736477024507
+    },
+    {
+      "turn": -2.275,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3829527688311574
+    },
+    {
+      "turn": -2.0999999999999996,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.429163606787622
+    },
+    {
+      "turn": -2.0999999999999996,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3886642030251517
+    },
+    {
+      "turn": -2.0999999999999996,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4292915524295058
+    },
+    {
+      "turn": -2.0999999999999996,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3886667498989527
+    },
+    {
+      "turn": -2.0999999999999996,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4293107207329954
+    },
+    {
+      "turn": -2.0999999999999996,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3886664179600512
+    },
+    {
+      "turn": -1.9249999999999998,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4286469132409298
+    },
+    {
+      "turn": -1.9249999999999998,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.396998761058482
+    },
+    {
+      "turn": -1.9249999999999998,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4287462721925577
+    },
+    {
+      "turn": -1.9249999999999998,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3970304574780572
+    },
+    {
+      "turn": -1.9249999999999998,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4287610348502775
+    },
+    {
+      "turn": -1.9249999999999998,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3970255829440086
+    },
+    {
+      "turn": -1.75,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4278926100657152
+    },
+    {
+      "turn": -1.75,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3962921699186137
+    },
+    {
+      "turn": -1.75,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.427987809904867
+    },
+    {
+      "turn": -1.75,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3963247294833878
+    },
+    {
+      "turn": -1.75,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.428001945953063
+    },
+    {
+      "turn": -1.75,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3963197196036927
+    },
+    {
+      "turn": -1.575,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.426696493620358
+    },
+    {
+      "turn": -1.575,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3876175746389556
+    },
+    {
+      "turn": -1.575,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4268025843632997
+    },
+    {
+      "turn": -1.575,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3876230739487647
+    },
+    {
+      "turn": -1.575,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4268184130204309
+    },
+    {
+      "turn": -1.575,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.387622277735245
+    },
+    {
+      "turn": -1.4,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4250603967681807
+    },
+    {
+      "turn": -1.4,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3788947268798575
+    },
+    {
+      "turn": -1.4,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4251687657420882
+    },
+    {
+      "turn": -1.4,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3788834355642678
+    },
+    {
+      "turn": -1.4,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4251849664205944
+    },
+    {
+      "turn": -1.4,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3788852841249597
+    },
+    {
+      "turn": -1.2249999999999999,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4237127358765198
+    },
+    {
+      "turn": -1.2249999999999999,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.376920182011881
+    },
+    {
+      "turn": -1.2249999999999999,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.423819363230133
+    },
+    {
+      "turn": -1.2249999999999999,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3769057192277427
+    },
+    {
+      "turn": -1.2249999999999999,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4238353066706508
+    },
+    {
+      "turn": -1.2249999999999999,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.376908067214436
+    },
+    {
+      "turn": -1.0499999999999998,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4249859090860895
+    },
+    {
+      "turn": -1.0499999999999998,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3845968192281621
+    },
+    {
+      "turn": -1.0499999999999998,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.425092413380586
+    },
+    {
+      "turn": -1.0499999999999998,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3846014687954993
+    },
+    {
+      "turn": -1.0499999999999998,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4251083262592883
+    },
+    {
+      "turn": -1.0499999999999998,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3846008074087917
+    },
+    {
+      "turn": -0.875,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4285487683994411
+    },
+    {
+      "turn": -0.875,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3926989734400275
+    },
+    {
+      "turn": -0.875,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4286631076743885
+    },
+    {
+      "turn": -0.875,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.392734331805328
+    },
+    {
+      "turn": -0.875,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4286801982432382
+    },
+    {
+      "turn": -0.875,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3927288831284461
+    },
+    {
+      "turn": -0.7000000000000002,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4298723447605097
+    },
+    {
+      "turn": -0.7000000000000002,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4027938463711593
+    },
+    {
+      "turn": -0.7000000000000002,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.429998814176633
+    },
+    {
+      "turn": -0.7000000000000002,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4028447670248583
+    },
+    {
+      "turn": -0.7000000000000002,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4300177370974396
+    },
+    {
+      "turn": -0.7000000000000002,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4028368656445709
+    },
+    {
+      "turn": -0.5249999999999999,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4295146631369602
+    },
+    {
+      "turn": -0.5249999999999999,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.411463812418814
+    },
+    {
+      "turn": -0.5249999999999999,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4296394111281574
+    },
+    {
+      "turn": -0.5249999999999999,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.411533305171328
+    },
+    {
+      "turn": -0.5249999999999999,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4296580843381765
+    },
+    {
+      "turn": -0.5249999999999999,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.411522489465474
+    },
+    {
+      "turn": -0.3500000000000001,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4278453516160372
+    },
+    {
+      "turn": -0.3500000000000001,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4196509616913522
+    },
+    {
+      "turn": -0.3500000000000001,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4279658931362613
+    },
+    {
+      "turn": -0.3500000000000001,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4197367222066026
+    },
+    {
+      "turn": -0.3500000000000001,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4279839675016035
+    },
+    {
+      "turn": -0.3500000000000001,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4197233530197901
+    },
+    {
+      "turn": -0.17499999999999982,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4261885427972978
+    },
+    {
+      "turn": -0.17499999999999982,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4267872981224676
+    },
+    {
+      "turn": -0.17499999999999982,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.426301502564303
+    },
+    {
+      "turn": -0.17499999999999982,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4268873694030935
+    },
+    {
+      "turn": -0.17499999999999982,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4263184469712196
+    },
+    {
+      "turn": -0.17499999999999982,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4268717521066274
+    },
+    {
+      "turn": 0,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4241246780436496
+    },
+    {
+      "turn": 0,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4331779637086222
+    },
+    {
+      "turn": 0,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.424231251557552
+    },
+    {
+      "turn": 0,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4332926919008426
+    },
+    {
+      "turn": 0,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4242472339542593
+    },
+    {
+      "turn": 0,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4332747735905738
+    },
+    {
+      "turn": 0.17499999999999982,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4210280229006824
+    },
+    {
+      "turn": 0.17499999999999982,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4383911094755901
+    },
+    {
+      "turn": 0.17499999999999982,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4211301779994188
+    },
+    {
+      "turn": 0.17499999999999982,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4385176711433005
+    },
+    {
+      "turn": 0.17499999999999982,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4211454877320775
+    },
+    {
+      "turn": 0.17499999999999982,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.438497894391273
+    },
+    {
+      "turn": 0.3500000000000001,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4164846300464156
+    },
+    {
+      "turn": 0.3500000000000001,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.442605234094089
+    },
+    {
+      "turn": 0.3500000000000001,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4165761817454523
+    },
+    {
+      "turn": 0.3500000000000001,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4427379107415872
+    },
+    {
+      "turn": 0.3500000000000001,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4165898858890202
+    },
+    {
+      "turn": 0.3500000000000001,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4427171699288528
+    },
+    {
+      "turn": 0.5249999999999999,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4104579159188946
+    },
+    {
+      "turn": 0.5249999999999999,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.445852030724395
+    },
+    {
+      "turn": 0.5249999999999999,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4105503134516004
+    },
+    {
+      "turn": 0.5249999999999999,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.445999249923648
+    },
+    {
+      "turn": 0.5249999999999999,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.410564129727105
+    },
+    {
+      "turn": 0.5249999999999999,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4459762283813498
+    },
+    {
+      "turn": 0.7000000000000002,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4022288943698578
+    },
+    {
+      "turn": 0.7000000000000002,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.446556488104799
+    },
+    {
+      "turn": 0.7000000000000002,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4023209887409314
+    },
+    {
+      "turn": 0.7000000000000002,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4467087668189844
+    },
+    {
+      "turn": 0.7000000000000002,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.402334739382293
+    },
+    {
+      "turn": 0.7000000000000002,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4466848421911669
+    },
+    {
+      "turn": 0.875,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3921741149215654
+    },
+    {
+      "turn": 0.875,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.444509388054716
+    },
+    {
+      "turn": 0.875,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3922546070592632
+    },
+    {
+      "turn": 0.875,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4446441677605522
+    },
+    {
+      "turn": 0.875,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3922665931744715
+    },
+    {
+      "turn": 0.875,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4446231062430723
+    },
+    {
+      "turn": 1.0499999999999998,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3832066233808054
+    },
+    {
+      "turn": 1.0499999999999998,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.439680948801764
+    },
+    {
+      "turn": 1.0499999999999998,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3832410131650517
+    },
+    {
+      "turn": 1.0499999999999998,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4398034521672136
+    },
+    {
+      "turn": 1.0499999999999998,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3832460902336425
+    },
+    {
+      "turn": 1.0499999999999998,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4397843308525067
+    },
+    {
+      "turn": 1.2249999999999996,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3760187784960793
+    },
+    {
+      "turn": 1.2249999999999996,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4369349018397686
+    },
+    {
+      "turn": 1.2249999999999996,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3760464800031529
+    },
+    {
+      "turn": 1.2249999999999996,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4370544596553043
+    },
+    {
+      "turn": 1.2249999999999996,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.376050521974744
+    },
+    {
+      "turn": 1.2249999999999996,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4370358011790518
+    },
+    {
+      "turn": 1.3999999999999995,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3778323543173188
+    },
+    {
+      "turn": 1.3999999999999995,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4398079654562765
+    },
+    {
+      "turn": 1.3999999999999995,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.377860107745223
+    },
+    {
+      "turn": 1.3999999999999995,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.439931581476267
+    },
+    {
+      "turn": 1.3999999999999995,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3778641616402214
+    },
+    {
+      "turn": 1.3999999999999995,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.43991228356864
+    },
+    {
+      "turn": 1.5750000000000002,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3856495707012084
+    },
+    {
+      "turn": 1.5750000000000002,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4437112835255639
+    },
+    {
+      "turn": 1.5750000000000002,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3856802226962843
+    },
+    {
+      "turn": 1.5750000000000002,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.44384514103679
+    },
+    {
+      "turn": 1.5750000000000002,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3856847376151595
+    },
+    {
+      "turn": 1.5750000000000002,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.443824235248685
+    },
+    {
+      "turn": 1.75,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3952070100162313
+    },
+    {
+      "turn": 1.75,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4469960356638543
+    },
+    {
+      "turn": 1.75,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3952762311953548
+    },
+    {
+      "turn": 1.75,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.447136151936332
+    },
+    {
+      "turn": 1.75,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3952865110659372
+    },
+    {
+      "turn": 1.75,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4471142692225436
+    },
+    {
+      "turn": 1.9249999999999998,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3957368155169934
+    },
+    {
+      "turn": 1.9249999999999998,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.447613794224986
+    },
+    {
+      "turn": 1.9249999999999998,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3958037531298895
+    },
+    {
+      "turn": 1.9249999999999998,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4477593857481135
+    },
+    {
+      "turn": 1.9249999999999998,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3958136872131048
+    },
+    {
+      "turn": 1.9249999999999998,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4477366460559948
+    },
+    {
+      "turn": 2.0999999999999996,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.386415597981882
+    },
+    {
+      "turn": 2.0999999999999996,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4451270625054626
+    },
+    {
+      "turn": 2.0999999999999996,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3864418668048426
+    },
+    {
+      "turn": 2.0999999999999996,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4452740184142936
+    },
+    {
+      "turn": 2.0999999999999996,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3864457164031305
+    },
+    {
+      "turn": 2.0999999999999996,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4452510366915219
+    },
+    {
+      "turn": 2.2749999999999995,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.381357763036682
+    },
+    {
+      "turn": 2.2749999999999995,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4427346042396834
+    },
+    {
+      "turn": 2.2749999999999995,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3813795343185817
+    },
+    {
+      "turn": 2.2749999999999995,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4428667008282996
+    },
+    {
+      "turn": 2.2749999999999995,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3813826849502178
+    },
+    {
+      "turn": 2.2749999999999995,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4428460514474926
+    },
+    {
+      "turn": 2.45,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3850031286364044
+    },
+    {
+      "turn": 2.45,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4447881511718128
+    },
+    {
+      "turn": 2.45,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3850218487143315
+    },
+    {
+      "turn": 2.45,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4449244740393703
+    },
+    {
+      "turn": 2.45,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.385024550722925
+    },
+    {
+      "turn": 2.45,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4449031607142861
+    },
+    {
+      "turn": 2.625,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3932694178525085
+    },
+    {
+      "turn": 2.625,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4481334072135392
+    },
+    {
+      "turn": 2.625,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3933061846494406
+    },
+    {
+      "turn": 2.625,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4482888346117644
+    },
+    {
+      "turn": 2.625,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3933115171908577
+    },
+    {
+      "turn": 2.625,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4482645304615545
+    },
+    {
+      "turn": 2.8,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3922322830513365
+    },
+    {
+      "turn": 2.8,
+      "phase": 0,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4516298909109548
+    },
+    {
+      "turn": 2.8,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3922631523374611
+    },
+    {
+      "turn": 2.8,
+      "phase": 4.5,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4517979190392722
+    },
+    {
+      "turn": 2.8,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.3922675868725112
+    },
+    {
+      "turn": 2.8,
+      "phase": 12.75,
+      "arm": "Driver forearm and hand",
+      "pointCount": 2225,
+      "clearance": -1.4517716526728295
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { installGPUTimestamps } from './world-timestamps.mjs';
 const [base, root, startArg, endArg] = process.argv.slice(2),
   start = Number(startArg ?? 0);
 const readiness = startArg === 'readiness';
+const poseControl = startArg === 'driver';
 const url = new URL(base),
   method = url.searchParams.get('windshieldReflections') ?? 'ordinary';
 if (!['localhost', '127.0.0.1'].includes(url.hostname)) throw Error('Use a local immutable fixture build');
@@ -78,7 +79,9 @@ try {
       ...window.optics.info,
       total: window.optics.specs.length,
       backend: d.backend,
-      activeSource: window.__BIOTA_TRANSPORT__.windshieldReflections?.rays ? 'curved rays' : 'projected depth',
+      activeSource: window.__BIOTA_TRANSPORT__.windshieldReflections?.rays
+        ? 'curved rays'
+        : 'projected depth',
       adapter: d.adapter,
       revision: d.commit,
       sourceDirty: d.sourceDirty,
@@ -92,6 +95,14 @@ try {
     .digest('hex');
   console.log(JSON.stringify(info));
   await writeFile(root + '/capture.json', JSON.stringify({ info, method, registrationHash }, null, 2));
+  if (poseControl) {
+    const rows = await page.evaluate(() => window.optics.armUpdates());
+    const timing = await page.evaluate(() => window.optics.timing(true));
+    await writeFile(root + '/posed-driver.json', JSON.stringify({ rows, timing }));
+    for (const row of rows)
+      console.log(row.spec.armAcross, row.groups, row.pixels.filter((p) => p[6] === 'posed-driver').length);
+    if (errors.length) throw Error(errors.join('\n'));
+  }
   if (readiness) {
     const receipt = await page.evaluate(async () => {
       const entries = (name) =>
@@ -129,7 +140,11 @@ try {
     console.log(i, row.spec.rig, row.groups, row.stats);
     if (errors.length) throw Error(errors.join('\n').slice(0, 1600));
   }
-  if (!readiness && Number(endArg ?? info.total) > info.total - recipe.firstRenderSweep.donorOffsets.length) {
+  if (
+    !readiness &&
+    !poseControl &&
+    Number(endArg ?? info.total) > info.total - recipe.firstRenderSweep.donorOffsets.length
+  ) {
     for (const { id, row } of await page.evaluate(() => window.optics.firstUpdates())) {
       await writeFile(root + '/' + id + '.json', JSON.stringify(row));
       console.log(id, 'first', row.groups);
