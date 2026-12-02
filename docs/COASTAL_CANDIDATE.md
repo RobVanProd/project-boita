@@ -15,6 +15,8 @@
 
 ## Current gate results
 
+The independent review of clean production build `e1dbb00` scored four reference categories at 3 and six at 2. The widest recurring defects were the sparse bank and rigid palm leaves, lighting across the road and service yard, and the driver and skipper at close range. All 48 ordinary camera and weather checks rendered at native 1080p on the RX 7800 XT. [Independent scores and native crops](COASTAL_PREFLIGHT_E1.md) · [48-view gallery](COASTAL_INTEGRATED_RELEASE.md)
+
 | Area | Latest measurement | Status |
 | --- | --- | --- |
 | Windshield | All 5,701 eligible samples and 7,716 absences passed the registered static and moving vehicle controls. On the articulated driver, 11 of 11 rays had seen exterior light through the moved arm. Refitting to the posed triangles on the first render closed all 11. [Whole-pane and articulated controls](WINDSHIELD_RAY_VISIBILITY.md) | Registered optics PASS. Final integrated motion and cost UNVERIFIED. |

@@ -1,0 +1,31 @@
+# Coastal visual preflight · 2 December 2026, second review
+
+**FAIL on production source `e1dbb00`. Four of ten reference categories score 3 (credible but below reference); six score 2 (clearly artificial).** The strongest advances are the finer broadleaf crowns above the road, the continuous-looking human grip and the breakup of the wake and seabed. The repeated failures that occupy the most ordinary screen area are the vegetation-to-ground transition, the separation of illuminated surfaces on the road and service lot, and the appearance of people and their immediate surroundings at close range.
+
+One independent agent reviewed the ten actual 3840 × 2160 originals, the 48 production camera/weather combinations, ten longer-settled 1920 × 1080 images, all ten additional still holdouts and the six-second stern-turn recording. The original image digests matched the frozen inventory. The 64-frame settled stills, holdouts and movie report the same production JavaScript SHA-256, `a264be85230e6233b7860f873c51ca0d617ff9102e31ae885b3dd4d022df8dfe`. Earlier reviewer scores are preserved separately. [Source filenames and original review](COASTAL_REVIEW.md) · [Integrated gallery](COASTAL_INTEGRATED_RELEASE.md) · [Acceptance rubric](BIOTA_STANDING_GOAL.md)
+
+| Reference category and fixed view | Proportions | Asset detail | Light | Contact | Vegetation / terrain | Water / air | Motion | Overall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sunset drive · V0 sunset | 3 | 3 | 2 | 3 | 3 | 3 | U | 2 |
+| Passing traffic · V2 noon | 4 | 3 | 3 | 3 | 2 | 3 | U | 3 |
+| Footpath · V1 noon and closer path | 3 | 2 | 3 | 3 | 2 | 3 | U | 2 |
+| Service yard · V1 noon and closer lot | 3 | 3 | 2 | 3 | 2 | 2 | U | 3 |
+| Coastal horizon · V3 noon | 3 | 3 | 3 | 3 | 3 | 3 | U | 3 |
+| Boat, wake and bed · V4 noon and stern turn | 3 | 3 | 3 | 2 | — | 3 | 3* | 3 |
+| Driver in low sun · V7 sunset | 3 | 3 | 2 | 3 | — | — | U | 2 |
+| Daylight occupants · V7 noon | 3 | 3 | 2 | 3 | — | — | U | 2 |
+| Dusk road · V0 dusk | 3 | 3 | 2 | 3 | 2 | 2 | U | 2 |
+| Headlight reach · V0 night | 3 | 2 | 2 | 2 | — | 3 | U | 2 |
+| **Mean of scored categories** | **3.10** | **2.80** | **2.40** | **2.80** | **2.33** | **2.75** | **3.00*** | |
+
+Overall scores are reviewer judgments of the complete composition. A dash means the dimension falls outside the relevant view. U means the review set lacked a matching current motion recording. *Only the stern-turn recording supports a current motion score. Its 307 encoded frames at 1920 × 1080 cover about six seconds, including a changing heading and a near-horizon sightline. The hull stays visually coherent through the turn and its foam separates into broken streaks. The skipper's torso and the uniform inner walls remain conspicuously simple as the camera follows. Frame delivery has a separate acceptance gate. The original V0-night trail result remains historical; this review cannot establish whether it recurs on the current build.
+
+## Priorities from the ordinary images
+
+1. **Connect the ground, plants and light from foot level to aerial distance. Severe in the registered bank and palm views.** In `bank-low-noon.png` at (90, 540), folded, sparsely spaced blades stand over a broad mottled plane. `bank.png` retains this gap in wet light. In `palm-stem-noon.png` at (685, 175), the hanging frond forms a comb of equally broad strips with sharp angular bends. The silhouette and unusually dark stem persist under overcast light. The V1 noon crop at (105, 250) confirms that the former coarse broadleaf cards now form a much finer crown. In the closer `path-scale-noon.png` at (640, 300), the supporting ground and footpath still read as smooth pigment fields. Test rooted low cover, irregularly occupied bare patches and plausible palm anatomy together in these three views. Extra noise in albedo alone would leave the blade and frond silhouettes unchanged.
+2. **Give the road and working yard a readable distribution of light, material and use.** V0 sunset at (20, 310) shows the trailer and real texture on the workshop wall, while the large yard, its empty bays and the road beyond remain similarly grey. In V0 dusk at (600, 345), cars and figures silhouette against narrow changes in road brightness. At night the extreme reverses: V0 night at (800, 605) shows a bright body hotspot across the hero's rear and a nearly white plate, while distant vehicles and ground lose much of their form. In the closer `bay-edge-noon.png` and `bay-edge-wet.png` at (780, 505), aggregate and cracks survive and the wet bay receives a broad sky reflection. This rules out treating the whole lot as a single untextured plane. Check emitter-to-receiver energy and material roughness separately, together with where activity leaves wear around workshop approaches. The sunset references use a different sun/road alignment; their brightness is unsuitable as a grading target.
+3. **Finish human-scale subjects in the cabin and aboard the launch. Severe in the stern-quarter view.** V7 noon at (780, 700) verifies that fingers now articulate around the wheel and the forearm has skin detail. In the whole V7 noon and sunset views, the face and shirt remain weakly modelled by light under broad reflected sky. The driver has a rigid silhouette. In `stern-quarter.png` at (585, 235), the cap, head, spherical shoulder and tube-like arm read as assembled primitives beside a nearly featureless seat and deck. In `launch.png` at (780, 460), the bow retains a thin bright separation above its reflected silhouette. That gives the bow a suspended appearance in this view. It does not by itself establish a geometric gap. Test waterline/contact with a grazing, moving camera and retain the existing deck, hull and wake improvements while upgrading crew and nearby surfaces.
+
+All crop coordinates are upper-left (x, y) in the original 1920 × 1080 image. The panels below contain unscaled 548 × 310 pixel regions. Full on-disk sources for this review are the release's `validation/references`, `validation/matrix` and `e1-views` folders under `bench/results/standing-goal/coastal-integrated`. [Registered cameras](../bench/transport/holdout-poses.json)
+
+![Native crops of the improved crown and grip, and the remaining ground, palm, lot, night lighting and skipper defects](media/coastal-review/e1-native-crops.jpg)
