@@ -71,3 +71,15 @@ The close-road holdout reads the two actual RGBA16F wet-road attachments at ten 
 ![Pickup and registered wet-road reflection captures](media/interactive-performance/heavy-tour/near-mirror.jpg)
 
 The subsequent wet-road correction and the registered articulated-driver proof are documented in [Wet-road hit coverage and articulated traffic](WET_TRAFFIC_COVERAGE.md).
+
+## Ordinary tours with the repaired launch and articulated driver
+
+The ordinary desktop build at `370ac61` ran three consecutive 60-second V6 wet tours in foreground Chrome at 1920 × 1080 on the Radeon RX 7800 XT. Each used the local production City Sample fleet. The bundle SHA-256 was `e3f6d5dfa706aacaa68783474af48b45ba69156d3e579fae1269e0fc5dd297b1`. The browser delivered a 16.7 ms median and 16.8 ms p95 on the empty page. [Empty-page intervals](media/interactive-performance/370ac61/empty-page.json)
+
+| Tour and raw recording | Mean fps | p95 frame (ms) | p99 frame (ms) | Maximum (ms) | Slowest 10 s (fps) | Frames / measured seconds in 35–55 s | Heavy-section fps |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [First](media/interactive-performance/370ac61/tour-first.json.gz) | 38.91 | 33.5 | 50.1 | 83.3 | 27.20 | 574 / 20.0004 | 28.70 |
+| [Route-warmed 1](media/interactive-performance/370ac61/tour-warm-1.json.gz) | 39.47 | 33.4 | 50.0 | 50.3 | 28.75 | 583 / 20.0168 | 29.13 |
+| [Route-warmed 2](media/interactive-performance/370ac61/tour-warm-2.json.gz) | 38.41 | 33.5 | 50.1 | 51.0 | 27.10 | 568 / 20.0004 | 28.40 |
+
+All three traversals fell below 30 fps over a complete ten-second window. The first tour's slowest window began 31.77 seconds into the route. Between 35 and 40 seconds, it delivered 26.8 fps while median CPU render submission took 33.9 ms and scene update took 2.3 ms. The corresponding median submission remained above 31 ms in both of the next five-second sections. A registered rerun beginning at 34 seconds targets this heavier stretch. The first V6 wet navigation reached readiness in 44.66 s. The default navigation gate uses V3 and three separate cold/warm pairs. [Timing summary](media/interactive-performance/370ac61/timing.json) · [Every frame](media/interactive-performance/370ac61/frames.csv.gz) · [Every complete ten-second window](media/interactive-performance/370ac61/rolling-10s.csv.gz)
