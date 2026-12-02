@@ -52,6 +52,30 @@ for view, points in cohorts.items():
             results[(view, group, cohort, name)].append((expected, value))
             if ray["grid"]:
                 results[("all", "both", "grid", name)].append((expected, value))
+# Use a separately rotated solar disk to check convergence of the primary 13 rays.
+if source.get("independentDirections", 0):
+    count = source["independentDirections"]
+    compare = defaultdict(list)
+    for view, points in cohorts.items():
+        for ray, sample in zip(points, ranges[view]["directSamples"], strict=True):
+            if "independentOpen" not in ray:
+                continue
+            ideal = ray["independentOpen"] / count
+            previous = (ray["exteriorMask"] & ray["cabinMask"]).bit_count() / 13
+            for key in ("fullStreet", "fullClose", "fineDepthFull"):
+                compare[key].append(
+                    (ideal, previous, sample[key] / sample["unshadowed"])
+                )
+    source["angularConvergence"] = {}
+    for key, values in compare.items():
+        ideal, previous, gpu = np.asarray(values).T
+        source["angularConvergence"][key] = {
+            "points": len(ideal),
+            "meanAbsoluteOracleDifference": float(abs(ideal - previous).mean()),
+            "error13": float(abs(gpu - previous).mean()),
+            "error65": float(abs(gpu - ideal).mean()),
+            "p95Error65": float(np.percentile(abs(gpu - ideal), 95)),
+        }
 source["cohorts"] = {}
 for (view, group, cohort, name), pairs in results.items():
     expected, observed = np.array(pairs).T

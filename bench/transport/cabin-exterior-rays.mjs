@@ -1,5 +1,5 @@
 /** Runs inside the registered native cabin fixture, independently of any shadow map. */
-export function traceCabinExterior() {
+export function traceCabinExterior(confidence) {
   const { a, witness } = window.__cabinControls;
   const {
     Mesh,
@@ -35,6 +35,19 @@ export function traceCabinExterior() {
         .normalize(),
     );
   }
+  const independent = [sun];
+  if (confidence)
+    for (let i = 0; i < 64; i++) {
+      const r = disk * Math.sqrt((i + 0.5) / 64),
+        angle = 1.19 - i * 2.39996323;
+      independent.push(
+        sun
+          .clone()
+          .addScaledVector(u, r * Math.cos(angle))
+          .addScaledVector(v, r * Math.sin(angle))
+          .normalize(),
+      );
+    }
   const margin = Math.max(...origins.map((p) => p.distanceTo(center))) + maxDistance * disk + 1;
   const test = new Raycaster(),
     query = new Raycaster();
@@ -46,7 +59,8 @@ export function traceCabinExterior() {
     sources = new Map(),
     found = new Map(),
     alphaImages = new Map();
-  const unsupported = new Set(), distances = new Map();
+  const unsupported = new Set(),
+    distances = new Map();
   const car = a.scene.getObjectByName('CarConcept-unbranded-licensed-hero'),
     excluded = new Set();
   car.traverse((o) => excluded.add(o));
@@ -168,6 +182,20 @@ export function traceCabinExterior() {
     maxDistance * Math.min(...directions.map((d) => d.y)) -
     highestCaster;
   if (clearance <= 1) throw Error('Exterior sun rays end below scene ' + clearance);
+  function firstExterior() {
+    return query.intersectObjects(obstacles, false).find((h) => {
+      const source = sources.get(h.object),
+        m = source.mats[h.face.materialIndex];
+      if (!m.visible || m.transmission > 0) return false;
+      const opacity =
+        m.alphaTest > 0 ? m.opacity * coverage(m.map, h.uv, 3) * coverage(m.alphaMap, h.uv, 1) : 1;
+      return opacity >= m.alphaTest;
+    });
+  }
+  const local = new Raycaster();
+  local.firstHitOnly = true;
+  local.near = 0.0005;
+  local.far = 7;
   const counts = {};
   for (const [view, points] of Object.entries(witness)) {
     const captured = [];
@@ -177,14 +205,7 @@ export function traceCabinExterior() {
       for (const [k, d] of directions.entries()) {
         query.ray.origin.fromArray(row.world).addScaledVector(d, 0.0005);
         query.ray.direction.copy(d);
-        const hit = query.intersectObjects(obstacles, false).find((h) => {
-          const source = sources.get(h.object),
-            m = source.mats[h.face.materialIndex];
-          if (!m.visible || m.transmission > 0) return false;
-          const opacity =
-            m.alphaTest > 0 ? m.opacity * coverage(m.map, h.uv, 3) * coverage(m.alphaMap, h.uv, 1) : 1;
-          return opacity >= m.alphaTest;
-        });
+        const hit = firstExterior();
         if (hit) {
           const tag = sources.get(hit.object).name;
           found.set(tag, (found.get(tag) ?? 0) + 1);
@@ -192,7 +213,22 @@ export function traceCabinExterior() {
           distances.get(tag).push(hit.distance);
         } else visible |= 1 << k;
       }
+      let independentOpen;
+      if (confidence && row.grid && window.__cabinControls.eligible[view].has(row.x + ',' + row.y)) {
+        independentOpen = 0;
+        for (const d of independent) {
+          query.ray.origin.fromArray(row.world).addScaledVector(d, 0.0005);
+          query.ray.direction.copy(d);
+          local.ray.copy(query.ray);
+          if (
+            !local.intersectObjects(window.__cabinControls.cabinSolarObstacles, false).length &&
+            !firstExterior()
+          )
+            independentOpen++;
+        }
+      }
       captured.push({
+        independentOpen,
         x: row.x,
         y: row.y,
         line: row.line,
@@ -204,6 +240,7 @@ export function traceCabinExterior() {
     counts[view] = captured;
   }
   return {
+    independentDirections: confidence ? independent.length : 0,
     maxDistance,
     highestCaster,
     clearance,
@@ -216,11 +253,21 @@ export function traceCabinExterior() {
     candidates: [...new Set([...sources.values()].map((o) => o.name))],
     unsupported: [...unsupported],
     blockedDirectionsByFirstSurface: Object.fromEntries(found),
-    firstBlockerDistanceMeters: Object.fromEntries([...distances].map(([name, values]) => {
-      values.sort((a,b) => a-b);
-      return [name,{samples:values.length,min:values[0],median:values[Math.floor(values.length/2)],
-        p95:values[Math.floor(values.length*.95)],max:values.at(-1)}];
-    })),
+    firstBlockerDistanceMeters: Object.fromEntries(
+      [...distances].map(([name, values]) => {
+        values.sort((a, b) => a - b);
+        return [
+          name,
+          {
+            samples: values.length,
+            min: values[0],
+            median: values[Math.floor(values.length / 2)],
+            p95: values[Math.floor(values.length * 0.95)],
+            max: values.at(-1),
+          },
+        ];
+      }),
+    ),
     views: counts,
   };
 }

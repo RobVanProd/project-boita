@@ -5,6 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { build } from 'esbuild';
 import { installCabinDepthCapture } from './cabin-depth-source.mjs';
+import { captureCabinSweep } from './cabin-sweep.mjs';
 import { traceCabinExterior } from './cabin-exterior-rays.mjs';
 import { installGPUTimestamps } from './world-timestamps.mjs';
 
@@ -302,7 +303,7 @@ try {
         }
       }
     }
-    let sunReference = null;
+    let sunReference = null, cabinSolarObstacles = null;
     if (study === 'frozen') {
       const {
         Mesh,
@@ -351,6 +352,7 @@ try {
         m.raycast = acceleratedRaycast;
         obstacles.push(m);
       }
+      cabinSolarObstacles = obstacles;
       const toSun = a.atmosphere.state.sunDirection.clone().normalize(),
         u = new Vector3(0, 1, 0).cross(toSun).normalize(),
         v = toSun.clone().cross(u).normalize();
@@ -402,6 +404,7 @@ try {
       override,
       restore,
       witness,
+      cabinSolarObstacles,
       exteriorCount: exteriorCasters.length,
     };
     return {
@@ -783,6 +786,9 @@ try {
           cabin.update = sourceUpdate;
         }
       }
+      window.__cabinControls.eligible = Object.fromEntries(Object.entries(result).map(([view,row])=>[
+        view,new Set(row.directSamples.filter(r=>r.materialInterior && r.unshadowed>.004).map(r=>r.x+','+r.y))
+      ]));
       return result;
     }, { crops, biasStudy: process.argv.includes('--cabin-bias'), depthStudy: process.argv.includes('--depth-bias') });
     for (const [preset, row] of Object.entries(range))
@@ -794,7 +800,16 @@ try {
     await writeFile(path.join(out, 'range.json'), JSON.stringify(range, null, 2));
   }
   if (process.argv.includes('--exterior-rays'))
-    await writeFile(path.join(out,'exterior-rays.json'), JSON.stringify(await page.evaluate(traceCabinExterior)));
+    await writeFile(path.join(out,'exterior-rays.json'), JSON.stringify(await page.evaluate(traceCabinExterior,process.argv.includes('--disk-confidence'))));
+  if (process.argv.includes('--sweep')) {
+    const sweep=await page.evaluate(captureCabinSweep);
+    for(const [label, variant] of Object.entries(sweep.variants)) {
+      const dir=path.join(out,'sweep',label);await mkdir(dir,{recursive:true});
+      for(const [i,frame] of variant.frames.entries()) await writeFile(path.join(dir,String(i).padStart(3,'0')+'.webp'),Buffer.from(frame,'base64'));
+      delete variant.frames;
+    }
+    await writeFile(path.join(out,'sweep.json'),JSON.stringify(sweep));
+  }
   if (process.argv.includes('--settled'))
     await writeFile(
       path.join(out, 'stability.json'),
