@@ -1,0 +1,384 @@
+{
+  "recipeSHA256": "2a82e245907006b9b8ebb350e1f58861f424419df1869d2275440feddfbd0d26",
+  "matchedFrames": 120,
+  "witnessVehicles": 10,
+  "settings": {
+    "weather": "wet",
+    "sun": [
+      -0.5275364126539664,
+      0.6140215589310384,
+      -0.5870969753729627
+    ],
+    "sky": {
+      "id": "kloofendal_38d_partly_cloudy_puresky",
+      "kind": "sky",
+      "source": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
+      "license": "CC0-1.0",
+      "version": "d250aaf9e25af106894bcf34e6574c63f98ad3bc558d167328132aee15adf4e5",
+      "seed": 0
+    },
+    "wind": 0.8,
+    "wetness": 0.85,
+    "exposure": 1,
+    "toneMapping": 4,
+    "outputColorSpace": "srgb",
+    "seed": 20261201,
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "commit": "5b832aae755b0cb2844e91812e0ea00acdc839fe",
+    "backend": "webgpu",
+    "vehicles": 10,
+    "width": 1920,
+    "height": 1080
+  },
+  "before": {
+    "warmFrameIntervalMs": {
+      "p50": 36.1,
+      "p95": 36.7,
+      "p99": 106.7,
+      "max": 287.4
+    },
+    "cpuUpdateMs": {
+      "p50": 1.7,
+      "p95": 2.5,
+      "p99": 3,
+      "max": 7.5
+    },
+    "cpuSubmitMs": {
+      "p50": 29.1,
+      "p95": 38.4,
+      "p99": 46.3,
+      "max": 99.3
+    },
+    "gpuPassSumMs": {
+      "p50": 11.207,
+      "p95": 11.534,
+      "p99": 11.665,
+      "max": 11.731
+    },
+    "gpuPassMeanMs": {
+      "render:scene MRT": 5.3559296,
+      "render:SSGI": 2.220578133333333,
+      "render:shadow cascade 1": 1.0376533333333335,
+      "render:shadow cascade 0": 0.8896511999999999,
+      "render:shadow cascade 2": 0.8475989333333331,
+      "render:road reflections": 0.30638079999999995,
+      "render:presentation and other": 0.21353813333333327,
+      "render:temporal resolve": 0.14964053333333335,
+      "render:GI composition": 0.10048853333333335,
+      "render:GI input": 0.05515946666666668
+    },
+    "cpuStageMeanMs": {
+      "scene MRT": 14.07083333342646,
+      "shadow cascade 2": 4.34916666659216,
+      "shadow cascade 1": 4.259166666679082,
+      "road reflections": 3.789166666536282,
+      "shadow cascade 0": 3.5458333333643752,
+      "presentation and other": 0.7316666665176553,
+      "SSGI": 0.11083333343267426,
+      "temporal resolve": 0.1033333335382242,
+      "GI input": 0.04916666643694046,
+      "GI composition": 0.04833333340163034
+    },
+    "sampledCpu": [
+      {
+        "function": "_renderObjectDirect",
+        "script": "index-Cl5VNQDV.js",
+        "line": 74,
+        "sampledSelfMs": 570.6
+      },
+      {
+        "function": "writeBuffer",
+        "script": "",
+        "line": 0,
+        "sampledSelfMs": 385.82
+      },
+      {
+        "function": "updateByType",
+        "script": "index-Cl5VNQDV.js",
+        "line": 74,
+        "sampledSelfMs": 321.95
+      },
+      {
+        "function": "update",
+        "script": "index-Cl5VNQDV.js",
+        "line": 57,
+        "sampledSelfMs": 149.53
+      },
+      {
+        "function": "_projectObject",
+        "script": "index-Cl5VNQDV.js",
+        "line": 74,
+        "sampledSelfMs": 144.46
+      },
+      {
+        "function": "updateForRender",
+        "script": "index-Cl5VNQDV.js",
+        "line": 71,
+        "sampledSelfMs": 127.8
+      },
+      {
+        "function": "update",
+        "script": "index-Cl5VNQDV.js",
+        "line": 74,
+        "sampledSelfMs": 101.49
+      },
+      {
+        "function": "setVertexBuffer",
+        "script": "",
+        "line": 0,
+        "sampledSelfMs": 100.15
+      },
+      {
+        "function": "getAttributes",
+        "script": "index-Cl5VNQDV.js",
+        "line": 63,
+        "sampledSelfMs": 93.61
+      },
+      {
+        "function": "setBindGroup",
+        "script": "",
+        "line": 0,
+        "sampledSelfMs": 92.08
+      },
+      {
+        "function": "get",
+        "script": "index-Cl5VNQDV.js",
+        "line": 63,
+        "sampledSelfMs": 91.79
+      },
+      {
+        "function": "getForRender",
+        "script": "index-Cl5VNQDV.js",
+        "line": 63,
+        "sampledSelfMs": 89.03
+      },
+      {
+        "function": "Gi",
+        "script": "index-Cl5VNQDV.js",
+        "line": 433,
+        "sampledSelfMs": 81.42
+      },
+      {
+        "function": "draw",
+        "script": "index-Cl5VNQDV.js",
+        "line": 431,
+        "sampledSelfMs": 77.07
+      },
+      {
+        "function": "_update",
+        "script": "index-Cl5VNQDV.js",
+        "line": 63,
+        "sampledSelfMs": 73.31
+      },
+      {
+        "function": "f",
+        "script": "index-Cl5VNQDV.js",
+        "line": 431,
+        "sampledSelfMs": 68.46
+      },
+      {
+        "function": "needsRenderUpdate",
+        "script": "index-Cl5VNQDV.js",
+        "line": 431,
+        "sampledSelfMs": 65.76
+      },
+      {
+        "function": "updateMatrixWorld",
+        "script": "index-Cl5VNQDV.js",
+        "line": 1,
+        "sampledSelfMs": 63.9
+      },
+      {
+        "function": "updateNumber",
+        "script": "index-Cl5VNQDV.js",
+        "line": 74,
+        "sampledSelfMs": 53.0
+      },
+      {
+        "function": "setIndexBuffer",
+        "script": "",
+        "line": 0,
+        "sampledSelfMs": 47.81
+      }
+    ],
+    "bundle": "41575b11defe3dd9ddc381f1d86293c9ce755e0aa2c7f1dc65380209a50ecda7"
+  },
+  "after": {
+    "warmFrameIntervalMs": {
+      "p50": 35.8,
+      "p95": 36.3,
+      "p99": 90.5,
+      "max": 282.4
+    },
+    "cpuUpdateMs": {
+      "p50": 1.7,
+      "p95": 2.4,
+      "p99": 3,
+      "max": 7
+    },
+    "cpuSubmitMs": {
+      "p50": 27.9,
+      "p95": 31.5,
+      "p99": 35.8,
+      "max": 88.8
+    },
+    "gpuPassSumMs": {
+      "p50": 11.469,
+      "p95": 11.796,
+      "p99": 11.928,
+      "max": 11.993
+    },
+    "gpuPassMeanMs": {
+      "render:scene MRT": 5.558545066666666,
+      "render:SSGI": 2.2183935999999997,
+      "render:shadow cascade 1": 1.0736981333333335,
+      "render:shadow cascade 0": 0.9202346666666665,
+      "render:shadow cascade 2": 0.8891050666666666,
+      "render:road reflections": 0.31730346666666664,
+      "render:presentation and other": 0.21463039999999992,
+      "render:temporal resolve": 0.14472533333333332,
+      "render:GI composition": 0.10212693333333335,
+      "render:GI input": 0.0540672
+    },
+    "cpuStageMeanMs": {
+      "scene MRT": 14.162499999720607,
+      "shadow cascade 2": 4.339166666598369,
+      "shadow cascade 1": 4.02166666680326,
+      "road reflections": 3.669166666517654,
+      "shadow cascade 0": 3.414166666598367,
+      "presentation and other": 0.7825000000496709,
+      "temporal resolve": 0.09833333355685066,
+      "SSGI": 0.09833333346371839,
+      "GI composition": 0.05583333338921271,
+      "GI input": 0.053333333289871644
+    },
+    "sampledCpu": [
+      {
+        "function": "_renderObjectDirect",
+        "script": "index-0gZ7htb4.js",
+        "line": 74,
+        "sampledSelfMs": 588.77
+      },
+      {
+        "function": "writeBuffer",
+        "script": "",
+        "line": 0,
+        "sampledSelfMs": 383.47
+      },
+      {
+        "function": "updateByType",
+        "script": "index-0gZ7htb4.js",
+        "line": 74,
+        "sampledSelfMs": 285.01
+      },
+      {
+        "function": "update",
+        "script": "index-0gZ7htb4.js",
+        "line": 57,
+        "sampledSelfMs": 150.83
+      },
+      {
+        "function": "_projectObject",
+        "script": "index-0gZ7htb4.js",
+        "line": 74,
+        "sampledSelfMs": 132.56
+      },
+      {
+        "function": "update",
+        "script": "index-0gZ7htb4.js",
+        "line": 74,
+        "sampledSelfMs": 127.49
+      },
+      {
+        "function": "getAttributes",
+        "script": "index-0gZ7htb4.js",
+        "line": 63,
+        "sampledSelfMs": 110.54
+      },
+      {
+        "function": "updateForRender",
+        "script": "index-0gZ7htb4.js",
+        "line": 71,
+        "sampledSelfMs": 110.53
+      },
+      {
+        "function": "setVertexBuffer",
+        "script": "",
+        "line": 0,
+        "sampledSelfMs": 105.97
+      },
+      {
+        "function": "_update",
+        "script": "index-0gZ7htb4.js",
+        "line": 63,
+        "sampledSelfMs": 102.7
+      },
+      {
+        "function": "get",
+        "script": "index-0gZ7htb4.js",
+        "line": 63,
+        "sampledSelfMs": 82.87
+      },
+      {
+        "function": "getForRender",
+        "script": "index-0gZ7htb4.js",
+        "line": 63,
+        "sampledSelfMs": 80.64
+      },
+      {
+        "function": "setBindGroup",
+        "script": "",
+        "line": 0,
+        "sampledSelfMs": 79.49
+      },
+      {
+        "function": "updateMatrixWorld",
+        "script": "index-0gZ7htb4.js",
+        "line": 1,
+        "sampledSelfMs": 74.87
+      },
+      {
+        "function": "draw",
+        "script": "index-0gZ7htb4.js",
+        "line": 431,
+        "sampledSelfMs": 71.41
+      },
+      {
+        "function": "qi",
+        "script": "index-0gZ7htb4.js",
+        "line": 433,
+        "sampledSelfMs": 67.31
+      },
+      {
+        "function": "needsRenderUpdate",
+        "script": "index-0gZ7htb4.js",
+        "line": 431,
+        "sampledSelfMs": 62.24
+      },
+      {
+        "function": "updateAttributes",
+        "script": "index-0gZ7htb4.js",
+        "line": 63,
+        "sampledSelfMs": 56.16
+      },
+      {
+        "function": "updateNumber",
+        "script": "index-0gZ7htb4.js",
+        "line": 74,
+        "sampledSelfMs": 51.57
+      },
+      {
+        "function": "updateMatrix3",
+        "script": "index-0gZ7htb4.js",
+        "line": 74,
+        "sampledSelfMs": 48.7
+      }
+    ],
+    "bundle": "cbe24d3aedd99539e9586ce719a8ed6fe679ce429bcc80b61c668feb23efc642"
+  }
+}

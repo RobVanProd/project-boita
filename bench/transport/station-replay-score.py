@@ -24,6 +24,9 @@ def cpu_samples(folder):
     return [{'function':k[0],'script':k[1],'line':k[2],'sampledSelfMs':round(number,2)} for k,number in sorted(attribution.items(),key=lambda r:-r[1])[:20]]
 def summarize(folder):
     c=read(folder/'capture.json');profile=read(folder/'profile.json');pace=read(folder/'pace.json')
+    for run in (profile,pace):
+        assert c['bundle']==run['bundle'] and c['recipeSHA256']==run['recipeSHA256'], 'build or replay recipe changed between runs'
+        assert c['settings']==run['settings'], 'capture, profile and pace need identical settings'
     assert c['signatures']==profile['signatures'], 'profile trajectory drifted'
     assert len(c['signatures'])==120 and len(pace['states'])==360
     for start in (0,120,240):
@@ -43,7 +46,7 @@ def main():
     args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     a,baseline=summarize(args.before);b,candidate=summarize(args.after)
     assert a['recipeSHA256']==b['recipeSHA256'] and a['signatures']==b['signatures'], 'input or observed transforms drifted'
-    for k in ('sky','wind','wetness','sun','exposure','toneMapping','outputColorSpace','seed','width','height','vehicles'):
+    for k in ('sky','wind','wetness','sun','exposure','toneMapping','outputColorSpace','seed','width','height','vehicles','weather','backend','adapter'):
         assert a['settings'][k]==b['settings'][k], f'{k} changed'
     audit={'recipeSHA256':a['recipeSHA256'],'matchedFrames':len(a['states']),'witnessVehicles':a['settings']['vehicles'],'settings':b['settings'],'before':baseline,'after':candidate}
     (args.output/'replay-summary.json').write_text(json.dumps(audit,indent=2)+'\n',encoding='utf8')

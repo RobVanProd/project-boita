@@ -2,6 +2,35 @@
 
 The station is the existing stretch of sidewalk, road and verge beside the yellow pickup. An eye-height camera sees the plants against the soil and the pavement in the same frame. The comparisons use the full street, including passing traffic. Private reference screenshots remain in the local review archive.
 
+## Compare the released build
+
+The left panel shows the previous street and the right panel shows the current release. Look along the near edge of the sidewalk while the camera is still, then follow the same patch as the camera moves. The new runners cover part of the formerly pale ground. Beyond the ten-metre strip the bank is still visibly sparse.
+
+![The same street, vehicles and simulation instant before and after the revision](media/station/wet-frame-83.jpg)
+
+The four-second video preserves all 120 samples and the original 1920 × 1080 resolution of each panel. The first 1.5 seconds hold the camera still while traffic and wind advance. The previous and released builds matched on every measured camera matrix, vehicle transform and simulation instant. [Native side-by-side MP4](https://raw.githubusercontent.com/RobVanProd/project-boita/main/docs/media/station/wet-drive.mp4) · [Opening frame](media/station/wet-frame-0.jpg) · [Noon and overcast standing views](media/verge/rooted-verge-standing.jpg) · [Close views](media/verge/rooted-verge-close.jpg)
+
+## Frame pacing and cost
+
+The RX 7800 XT ran three warmed passes of the fixed wet route on the High profile at 1920 × 1080 in Chrome WebGPU. The wall-clock statistics pool 357 intervals per build. Each run omits its first interval. GPU timestamps and CPU pass attribution come from a separate run through the identical transforms.
+
+| Measurement | Previous street | Released street |
+| --- | ---: | ---: |
+| Frame interval, median | 36.1 ms | 35.8 ms |
+| Frame interval, 95th percentile | 36.7 ms | 36.3 ms |
+| Frame interval, 99th percentile | 106.7 ms | 90.5 ms |
+| Longest interval | 287.4 ms | 282.4 ms |
+| CPU world update, median | 1.7 ms | 1.7 ms |
+| CPU render submission, median | 29.1 ms | 27.9 ms |
+| GPU pass duration sum, median | 11.21 ms | 11.47 ms |
+| FPS in successive paced runs | 27.18 / 29.57 / 30.82 | 28.24 / 33.44 / 33.19 |
+
+The released GPU spends 5.56 ms per frame on the principal scene pass, 2.88 ms across the three shadow cascades, 2.22 ms on screen-space indirect light and 0.32 ms on moving traffic reflections. Mean CPU submission times were 14.16 ms on the principal scene pass and 11.78 ms on the cascades. The 60 fps target allows 16.67 ms for the complete frame. This replay exceeds it and shows long stalls. The paired runs show a median GPU increase of 0.26 ms across all station changes. Run-to-run variation prevents a claim of improved pacing. An isolated parked-wheel batching trial produced no repeatable gain. [Frame intervals and CPU samples](media/station/frame-times.csv) · [Per-frame GPU measurements](media/station/gpu-times.csv) · [Pass means, percentiles and sampled CPU functions](media/station/replay-summary.json) · [Batching experiment](STATION_PROFILE.md)
+
+## Release checks
+
+Source revision `5b832aae` produced street module `index-0gZ7htb4.js`, SHA-256 `cbe24d3aedd99539e9586ce719a8ed6fe679ce429bcc80b61c668feb23efc642`. All eight cameras across all six weather settings loaded five City Sample models, ten vehicles and six traffic drivers on native AMD RDNA 3. The published source builds with the public fallback fleet. Reproducing the vehicle views requires the licensed local assets. [48-view contact sheet](media/station/camera-weather-grid.jpg) · [Per-view release checks](media/station/camera-weather.csv) · [Source and build checks](https://github.com/RobVanProd/project-boita/actions/runs/46841010621) · [Asset and import guide](ASSET_LICENSES.md)
+
 ## Fixed replay
 
 The stored recipe locks a 43° vertical lens, native 1920 × 1080 output and simulation time starting at 42 seconds. The camera stays still for the first 45 of 120 frames while wind and traffic continue. It then moves five metres along the sidewalk. The capture writes each frame to the encoder in order at 30 samples per simulation second. Playback rate is specified by the recipe. Interactive throughput is measured on separate warmed runs. [Camera and time recipe](../bench/transport/station-replay.json)

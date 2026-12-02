@@ -1,6 +1,7 @@
 import { build, preview } from 'vite';
 import path from 'node:path';
 import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 
 const variant = process.argv[2];
 if (!['baseline', 'batched'].includes(variant)) throw Error('Choose baseline or batched.');
@@ -13,8 +14,9 @@ const parked = 'const parked=fleet?car.group:batchStatic(car.group);';
 const plugin = {
   name: 'parked-wheel-study',
   enforce: 'pre',
-  transform(source, id) {
+  async load(id) {
     if (!id.endsWith('/world/vehicles.ts')) return;
+    const source = await readFile(id, 'utf8');
     if (!source.includes(parked)) throw Error('Parked vehicle construction has changed.');
     return "import { batchParkedWheels } from '/bench/transport/parked-wheel-study';\n"
       + source.replace(parked, 'if (fleet) batchParkedWheels(car.group);\n    ' + parked);

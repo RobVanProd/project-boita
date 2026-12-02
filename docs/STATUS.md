@@ -1,6 +1,6 @@
 # BIOTA status
 
-For screenshots and measurements available directly on GitHub, open the [roadside study](ROADSIDE_STUDY.md). Build and import instructions are in the [project README](../README.md) and [lab guide](../bench/transport/README.md). The development history below identifies local preview addresses and generated experiment files on the capture workstation. Run-specific files under `bench/results/` are local artifacts.
+For screenshots and measurements available directly on GitHub, open the [current street comparisons](STATION_ACCEPTANCE.md). Build and import instructions are in the [project README](../README.md) and [lab guide](../bench/transport/README.md). The development history below identifies local preview addresses and generated experiment files on the capture workstation. Run-specific files under `bench/results/` are local artifacts.
 
 ## December station revision
 
