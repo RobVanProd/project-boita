@@ -1,0 +1,213 @@
+{
+  "sha": "5c69500793f6489c7f9172f532ff86352151b38c94aee2c89229377628421ba8",
+  "url": "http://127.0.0.1:5538/?preset=V4&weather=noon&quality=high&time=42&freeze=1&hideUI=1&transportFixture=1",
+  "roi": {
+    "x": 1200,
+    "y": 395,
+    "w": 720,
+    "h": 355
+  },
+  "candidateBundle": "dbaeec7e1a32a6112785a4e6ce9e3cf68ea299541f37490e7956b49f3c906577",
+  "pixels": 255600,
+  "threshold": "max absolute channel difference > 0.002",
+  "buffers": {
+    "scene": {
+      "zero": {
+        "changedPixels": 0,
+        "meanAbsoluteRGBA": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxAbsoluteRGBA": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "authored": {
+        "changedPixels": 137443,
+        "meanAbsoluteRGBA": [
+          0.18926046314746933,
+          0.19315727806986777,
+          0.1756674682664946,
+          0.0
+        ],
+        "maxAbsoluteRGBA": [
+          1.272247314453125,
+          1.1868896484375,
+          1.08172607421875,
+          0.0
+        ]
+      }
+    },
+    "normal": {
+      "zero": {
+        "changedPixels": 143847,
+        "meanAbsoluteRGBA": [
+          0.014079447630472213,
+          0.008304075709717562,
+          0.007386336110194151,
+          0.3624373153901436
+        ],
+        "maxAbsoluteRGBA": [
+          0.370849609375,
+          0.6448974609375,
+          0.5023193359375,
+          0.97119140625
+        ]
+      },
+      "authored": {
+        "changedPixels": 143847,
+        "meanAbsoluteRGBA": [
+          0.014079447630472213,
+          0.008304075709717562,
+          0.007386336110194151,
+          0.3624373153901436
+        ],
+        "maxAbsoluteRGBA": [
+          0.370849609375,
+          0.6448974609375,
+          0.5023193359375,
+          0.97119140625
+        ]
+      }
+    },
+    "velocity": {
+      "zero": {
+        "changedPixels": 143847,
+        "meanAbsoluteRGBA": [
+          0.0,
+          0.0,
+          0.2670484444345107,
+          0.3768198424624352
+        ],
+        "maxAbsoluteRGBA": [
+          0.0,
+          0.0,
+          0.73974609375,
+          0.89990234375
+        ]
+      },
+      "authored": {
+        "changedPixels": 143847,
+        "meanAbsoluteRGBA": [
+          0.0,
+          0.0,
+          0.2670484444345107,
+          0.3768198424624352
+        ],
+        "maxAbsoluteRGBA": [
+          0.0,
+          0.0,
+          0.73974609375,
+          0.89990234375
+        ]
+      }
+    },
+    "transport": {
+      "zero": {
+        "changedPixels": 143847,
+        "meanAbsoluteRGBA": [
+          0.17021279805982617,
+          0.2406655545786886,
+          0.28856236154111525,
+          0.5511240275924755
+        ],
+        "maxAbsoluteRGBA": [
+          0.479248046875,
+          0.525390625,
+          0.62255859375,
+          0.99951171875
+        ]
+      },
+      "authored": {
+        "changedPixels": 143847,
+        "meanAbsoluteRGBA": [
+          0.17021279805982617,
+          0.2406655545786886,
+          0.28856236154111525,
+          0.5511240275924755
+        ],
+        "maxAbsoluteRGBA": [
+          0.479248046875,
+          0.525390625,
+          0.62255859375,
+          0.99951171875
+        ]
+      }
+    },
+    "lit": {
+      "zero": {
+        "changedPixels": 143879,
+        "meanAbsoluteRGBA": [
+          0.015410976374000077,
+          0.022010651264158958,
+          0.02625475691144642,
+          0.0
+        ],
+        "maxAbsoluteRGBA": [
+          0.116943359375,
+          0.1763458251953125,
+          0.2012939453125,
+          0.0
+        ]
+      },
+      "authored": {
+        "changedPixels": 144016,
+        "meanAbsoluteRGBA": [
+          0.1753081573203136,
+          0.17465026883312235,
+          0.1543473515553467,
+          0.0
+        ],
+        "maxAbsoluteRGBA": [
+          1.19732666015625,
+          1.10211181640625,
+          1.00140380859375,
+          0.0
+        ]
+      }
+    },
+    "resolved": {
+      "zero": {
+        "changedPixels": 145483,
+        "meanAbsoluteRGBA": [
+          0.014682567596482185,
+          0.02111118465871878,
+          0.025178420653039116,
+          0.0
+        ],
+        "maxAbsoluteRGBA": [
+          0.116943359375,
+          0.1727294921875,
+          0.2012939453125,
+          0.0
+        ]
+      },
+      "authored": {
+        "changedPixels": 145599,
+        "meanAbsoluteRGBA": [
+          0.16518645715988672,
+          0.16490047255289014,
+          0.14538311523287695,
+          0.0
+        ],
+        "maxAbsoluteRGBA": [
+          1.1658935546875,
+          1.08056640625,
+          0.97491455078125,
+          0.0
+        ]
+      }
+    }
+  },
+  "screenshots": {
+    "Wake geometry hidden": "a012b8e0b188354dcb9256a7f6e0c3f6fc0e70cc584d86b9c27db34e1e87869a",
+    "Same ribbons at zero opacity": "8d990040174d843b8e877513efe801d8512497e7050082f0476ef1a1ae966a5d",
+    "Released foam ribbons": "a4a4ee846522dc55525766137492766a3f956e12c46614b7dfa34f88dd34fba4",
+    "Foam on the moving water surface": "da7cd2f189f5c09ed2af3110a446299427997fbdf322d9ccaf3b64523e816836"
+  }
+}

@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BufferAttribute, Mesh, Ray, Vector3 } from 'three';
-import { createWater } from '../src/water';
-import { boatPosition, sampleWaveHeight } from '../src/water/waves';
+import { createWakeFootprint } from '../src/water/wake-footprint';
+import { boatPosition } from '../src/water/waves';
 import { layout } from '../src/world/layout';
 import { makeCabbagePalm, makePalm } from '../src/vegetation/species';
 import { footpathDistance, PATH_START_X, PATH_START_Z } from '../src/world/footpath';
@@ -22,37 +21,31 @@ test('atlas palm fronds retain crown length and droop with fewer submitted trian
   }
 });
 
-test('the wake clears actual ocean triangles along the moving launch trail', () => {
-  const water = createWater(layout);
+test('propeller foam follows the stern, clears its window and survives a backwards seek', () => {
+  const wake = createWakeFootprint();
   try {
-    const ocean = water.group.getObjectByName('Continuous analytic coastal surface') as Mesh;
-    const grid = ocean.geometry.getAttribute('position') as BufferAttribute;
-    const wake = water.group.getObjectByName('World-space wake 0') as Mesh;
-    const foam = wake.geometry.getAttribute('position') as BufferAttribute;
-    let stride = 1;
-    while (grid.getZ(stride) === grid.getZ(0)) stride++;
-    const rows = grid.count / stride;
-    const ray = new Ray(new Vector3(), new Vector3(0, -1, 0)), hit = new Vector3();
-    for (const time of [11, 42, 43.3]) {
-      water.update({time, delta: .016, wind: 1.3, weather: 'noon', wetness: 0, sunDirection: new Vector3(0, 1, 0)});
-      const vertex = (index: number) => {
-        const p = new Vector3().fromBufferAttribute(grid, index);
-        p.y = sampleWaveHeight(p.x, p.z, time, 1.3); return p;
-      };
-      for (let k = 1; k < foam.count; k += 11) {
-        const x = foam.getX(k), z = foam.getZ(k);
-        let col = 0, row = 0;
-        while (col + 1 < stride && grid.getX(col + 1) < x) col++;
-        while (row + 1 < rows && grid.getZ((row + 1) * stride) < z) row++;
-        const a = row * stride + col;
-        const points = [vertex(a), vertex(a + stride), vertex(a + 1), vertex(a + stride + 1)];
-        ray.origin.set(x, 5, z);
-        const intersection = ray.intersectTriangle(points[0], points[1], points[2], false, hit)
-          ?? ray.intersectTriangle(points[2], points[1], points[3], false, hit);
-        assert.ok(intersection && Math.abs(foam.getY(k) - intersection.y - .026) < .0001);
+    wake.update(42, 1);
+    const data = wake.map.image.data as Uint8Array;
+    const width = wake.map.image.width;
+    const spacing = wake.extent / width;
+    const launch = boatPosition(42);
+    const x = launch.x - 3.1 * Math.sin(launch.heading);
+    const z = launch.z - 3.1 * Math.cos(launch.heading);
+    const texel = (px:number, pz:number) => 2 * (Math.floor((pz-wake.origin.y)/spacing)*width + Math.floor((px-wake.origin.x)/spacing));
+    assert.ok(data[texel(x,z)] > 95 && data[texel(x,z)+1] > 105, 'fresh wash belongs at the stern');
+    const original = data.slice(), origin = wake.origin.clone();
+    for (const seconds of [54, 77, 260]) {
+      wake.update(seconds, 1.5);
+      for (let i=0; i<width; i++) {
+        for (const edge of [i, (width-1)*width+i, i*width, i*width+width-1]) {
+          assert.equal(data[2*edge] + data[2*edge+1], 0, 'wake clipped by its moving boundary');
+        }
       }
     }
-  } finally { water.dispose?.(); }
+    wake.update(42, 1);
+    assert.deepEqual(data, original);
+    assert.deepEqual(wake.origin.toArray(), origin.toArray());
+  } finally { wake.map.dispose(); }
 });
 
 test('the planted verge keeps the walkable shortcut open and supports the Sabal crown', () => {

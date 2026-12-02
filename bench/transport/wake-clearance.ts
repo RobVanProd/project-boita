@@ -5,6 +5,7 @@ import { sampleWaveHeight } from '../../src/water/waves';
 import { layout } from '../../src/world/layout';
 import { writeFile } from 'node:fs/promises';
 const water=createWater(layout);
+if(!water.group.getObjectByName('World-space wake 0')) throw Error('This historical mesh-clearance test measures the 976ff3a ribbon wake. Use its worktree to reproduce it.');
 const grid=(water.group.getObjectByName('Continuous analytic coastal surface') as Mesh).geometry.getAttribute('position');
 let stride=1;
 while(grid.getZ(stride)===grid.getZ(0))stride++;

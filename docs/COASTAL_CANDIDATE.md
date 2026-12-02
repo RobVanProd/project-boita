@@ -4,7 +4,7 @@
 
 | Gate | Starting status | Evidence or outstanding measurement |
 | --- | --- | --- |
-| Ten reference categories and seven visual dimensions | FAIL | The wide bank, crown, cabin and shoreline still have visible shortcomings. All ten starting categories scored 2�3. Night motion exposed repeated outlines on the road. [Review and captures](COASTAL_REVIEW.md) |
+| Ten reference categories and seven visual dimensions | FAIL | The wide bank, crown, cabin and shoreline still have visible shortcomings. All ten starting categories scored 2–3. Night motion exposed repeated outlines on the road. [Review and captures](COASTAL_REVIEW.md) |
 | Current oak lighting and crown coverage | FAIL | Bark bias exceeds 10% under all three lights. Establish normalized absolute error, gray-patch floor, reference convergence and resolved-leaf comparisons. [Baseline](RELEASED_OAK_LIGHT.md) |
 | Windshield optics | FAIL | The prototype recovers 85% centrally and 43% near the edges. Ordinary production uses static reflection. [Baseline](WINDSHIELD_NEAR_FIELD.md) |
 | Production inputs and stable donor selection | PASS at baseline | Decoded assets, field fingerprints, actual car detail and batch-independent donors were checked. [Receipts](STATION_LIGHTING.md) |
@@ -12,6 +12,16 @@
 | Interactive pacing | UNVERIFIED | The starting 60.08 s tour had 2,169 complete rolling windows. Its slowest window averaged 30.75 fps. Strict p95 was 33.4 ms. Three full runs on the integrated release remain due. [Starting tour calculation](media/coastal-candidate/starting-tour-windows.json) |
 | Navigation-to-ready loading | UNVERIFIED | A validated first draw covers only part of navigation-to-ready time. Three cold/warm pairs and matched controls remain. |
 | Independent final review | UNVERIFIED | Submit the integrated slice once the engineering and provisional visual gates pass. |
+
+## Current gate results
+
+| Area | Latest measurement | Status |
+| --- | --- | --- |
+| Windshield | Curved rays are the desktop default at `840110b`. All 5,701 eligible samples and 7,716 absences passed the 25-pose registration, including pane edges, off-screen traffic and blockers. The first close frame drained in 41.2 ms after preparation. [Optical controls](WINDSHIELD_RAY_VISIBILITY.md) | Registered optics PASS. Final integrated motion and cost UNVERIFIED. |
+| Oak | Lighting evaluated at wood face corners reduced normalized absolute error to 22.5%, 19.5% and 18.6% in the three-light experiment. The limit is 15% in each condition. [Bark, foliage and coverage](OAK_TRANSPORT_GATE.md) | FAIL |
+| Interactive performance | The first and two route-warmed native tours of `840110b` had slowest complete ten-second windows of 27.50, 26.90 and 27.35 fps. Each falls below the 30 fps floor. | FAIL |
+| Loading | The starting bundle took median 37.14 s cold and 26.18 s warm from navigation to interactive readiness over three paired foreground Chrome launches. All six used the full fleet and ordinary renderer. | Starting build PASS. Final integrated build UNVERIFIED. |
+| Coast | A zero-opacity control reproduced the straight-edged dark wake. Integrating foam on the water surface removed that edge. Foam breakup, the wider shoreline and frame cost remain under review. [Matched wake](#water-surface-and-transparent-wake) | Visual review open |
 
 ## Current work
 
@@ -46,12 +56,23 @@ The registered wet bank and service lot overlook show the oak dripline, sandy op
 
 ![Workshop overlook with new ground surfaces](media/coastal-candidate/workshop-bank.jpg)
 
-Under the boat, the former seabed mixed brightened sand with darkened lawn turf. A 15 m littoral rock survey and 2 m carbonate survey now supply registered colour, surface normals and roughness. These are terrestrial scans used to represent submerged material. The water column still controls light transmission. The revised wake follows the launch's emission history with variable lateral spread and foam decay. The native before/after shows a more finely divided seabed. Repeating bright wave crests in the wake and the shape of the boat's shadow remain visible. [Coast Sand Rocks 02](https://polyhaven.com/a/coast_sand_rocks_02) � [Coral Ground 02](https://polyhaven.com/a/coral_ground_02)
+Under the boat, the former seabed mixed brightened sand with darkened lawn turf. A 15 m littoral rock survey and 2 m carbonate survey now supply registered colour, surface normals and roughness. These are terrestrial scans used to represent submerged material. The water column still controls light transmission. The revised wake follows the launch's emission history with variable lateral spread and foam decay. The native before/after shows a more finely divided seabed. Repeating bright wave crests in the wake and the shape of the boat's shadow remain visible. [Coast Sand Rocks 02](https://polyhaven.com/a/coast_sand_rocks_02) · [Coral Ground 02](https://polyhaven.com/a/coral_ground_02)
 
 ![Boat above the noon shoal](media/coastal-candidate/shoal-noon.jpg)
 
 ![Same fixed oblique shoal view in overcast light](media/coastal-candidate/shoal-overcast.jpg)
 
-The comparison build used native high WebGPU, the installed fleet and the frozen camera recipe. The later land-light bake also incorporates average drowned-bed reflectance and water-column attenuation. It needs a repeat capture on the integrated build. The 6 s boat recording is a visual witness. Its encoded frame rate measures delivery of the clip. Use the full ordinary foreground tours for the interactive gate. [Native capture hashes](media/coastal-candidate/bank-and-shoal.json) � [Six-second native boat recording](media/coastal-candidate/working-launch.mp4) � [Lighting inputs](../public/assets/lighting/provenance.json)
+The comparison build used native high WebGPU, the installed fleet and the frozen camera recipe. The later land-light bake also incorporates average drowned-bed reflectance and water-column attenuation. It needs a repeat capture on the integrated build. The 6 s boat recording is a visual witness. Its encoded frame rate measures delivery of the clip. Use the full ordinary foreground tours for the interactive gate. [Native capture hashes](media/coastal-candidate/bank-and-shoal.json) · [Six-second native boat recording](media/coastal-candidate/working-launch.mp4) · [Lighting inputs](../public/assets/lighting/provenance.json)
 
 The night temporal fix and its registered moving-road comparisons are on main. An independent review of the integrated night road and the lamp material correction remain open. [Moving-road experiment](NIGHT_ROAD_MOTION.md)
+
+
+### Water surface and transparent wake
+
+In the fixed noon boat camera, hiding the wake geometry removed a dark rectangle. Keeping the same ribbons drawn at zero opacity left every sampled pre-GI channel identical to hidden water. The transparent fragments still wrote their packed reflectance, normals and diffuse-light data over the water. That changed the lighting pass at 143,879 of the 255,600 pixels in the registered region, using a 0.002 linear threshold. The two upper crops show these controls.
+
+The water shader now evaluates foam coverage from the launch's emission history. It mixes the light scattered by bubbles with reflection and transmission on the same wave surface. A two-channel 384 × 384 texture replaces three transparent ribbon draws. The 25 cm grid follows the launch with fixed world alignment, and reconstructs the same trail after a time seek. The lower pair shows the original wake and the surface treatment at the same native noon camera and time. The white core is still too continuous in parts of the trail. The shallow shoreline breakers use their existing mesh and need a separate control.
+
+![Hidden and zero-opacity wake controls above the two rendered wakes](media/coastal-candidate/wake-surface.jpg)
+
+The source capture uses bundle `5c695007` from `976ff3a`. The experimental surface build uses `dbaeec7e` with the same starting scene and private fleet. Both ran at 1920 × 1080 on the RX 7800 XT. The surface still settled for 64 callbacks. The three ribbon controls share a fixed 32-phase sequence. The buffer calculation compares only those three matched controls. [Full hashes and per-channel errors](media/coastal-candidate/wake-buffers.json) · [Capture](../bench/transport/wake-buffers.mjs) · [Scoring and crops](../bench/transport/score-wake-buffers.py)

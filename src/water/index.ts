@@ -5,11 +5,12 @@ import {
 import { MeshStandardNodeMaterial } from 'three/webgpu';
 import type { Node } from 'three/webgpu';
 import {
-  abs, attribute, cameraPosition, cameraViewMatrix, color, cos, dFdx, dFdy, exp, float, Fn, mix, mx_noise_float, positionLocal,
-  positionPrevious, positionWorld, refract, sin, smoothstep, uniform, uv, vec2, vec3,
+  abs, attribute, cameraPosition, cameraViewMatrix, cos, dFdx, dFdy, exp, float, Fn, If, mix, mx_noise_float, positionLocal,
+  positionPrevious, positionWorld, refract, sin, smoothstep, texture, uniform, uv, vec2, vec3,
 } from 'three/tsl';
 import type { AssetRecord, EnvironmentState, WorldLayout, WorldSystem } from '../core/types';
 import { createLaunch, addLaunchLights } from './boat';
+import { createWakeFootprint } from './wake-footprint';
 import { createSkipper } from './skipper';
 import { boatPosition, MICRO_WAVES, sampleWaveHeight, WAVE_COMPONENTS } from './waves';
 import { SANDBANK } from '../world/layout';
@@ -185,9 +186,9 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
   const boat = createLaunch(); group.add(boat);
   const runningLights=addLaunchLights(boat);
   const skipper = createSkipper(); boat.add(skipper.group);
-  const foamMaterial = new MeshStandardNodeMaterial({color: '#f4f3e7', roughness: .91, metalness: 0, transparent: true, depthWrite: false, side: DoubleSide});
-  foamMaterial.name = 'Advected launch foam';
-  foamMaterial.positionNode = Fn(() => {
+  const shoreMaterial = new MeshStandardNodeMaterial({color: '#f4f3e7', roughness: .91, metalness: 0, transparent: true, depthWrite: false, side: DoubleSide});
+  shoreMaterial.name = 'Shoreline foam';
+  shoreMaterial.positionNode = Fn(() => {
     positionPrevious.assign(attribute('previousPosition', 'vec3'));
     return positionLocal;
   })();
@@ -201,25 +202,27 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
   const bubble = mx_noise_float(sheet.mul(5.7).add(eddy.mul(1.9)));
   const strands = smoothstep(.02, .36, bubble.add(eddy.mul(.68)).abs());
   const islands = smoothstep(-.37, .25, eddy.add(bubble.mul(.42)));
-  const churn = exp(u.y.mul(-14));
-  const pocket = eddy.mul(.75).add(bubble.mul(.58)).add(edge.mul(.42)).sub(.34);
-  const cover = smoothstep(-.16, .33, pocket.add(churn.mul(.24)));
-  const wakeEdge = smoothstep(-.02, .60, edge.add(eddy.mul(.43)).add(bubble.mul(.25)));
-  foamMaterial.colorNode = mix(color('#a7cfc1'), color('#f1ecda'), cover.mul(.76).add(churn.mul(.24)));
-  foamMaterial.opacityNode = attribute('foam', 'float').mul(wakeEdge)
-    .mul(cover.mul(.76).add(churn.mul(.30)).add(.095)).clamp(0, .95);
-  const wakeSegments = 128, wakeColumns = 11;
-  const wakeMeshes = [-1, 0, 1].map(side => {
-    const mesh = new Mesh(ribbonGeometry(wakeSegments, wakeColumns), foamMaterial); mesh.name = `World-space wake ${side}`;
-    mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.renderOrder = 2;
-    group.add(mesh); return mesh;
-  });
+  const wake = createWakeFootprint();
+  const wakeOrigin = uniform(wake.origin);
+  const mask = texture(wake.map, positionWorld.xz.sub(wakeOrigin).div(wake.extent)).rg;
+  material.foamCoverageNode = Fn(() => {
+    const coverage = float(0).toVar();
+    If(mask.r.greaterThan(0), () => {
+      // Large eddies open holes in the old wash. The youngest propeller trail
+      // retains a dense core. Filter subpixel bubbles toward their area mean.
+      const resolved = smoothstep(.035, .21, footprint).oneMinus();
+      const fine = bubble.mul(resolved);
+      const pocket = eddy.mul(.70).add(fine.mul(.56)).add(mask.r.mul(.85));
+      const connected = smoothstep(-.15, .40, pocket);
+      const foam = mix(connected, float(1), mask.g.mul(.66));
+      coverage.assign(mask.r.mul(foam).mul(.88));
+    });
+    return coverage;
+  })();
 
   // Thin, broken shore foam forms only over the sloped, shallow coastal bed.
   const shoreSegments = 350;
   const shoreGeometry = ribbonGeometry(shoreSegments);
-  const shoreMaterial = foamMaterial.clone(); shoreMaterial.name = 'Shoreline foam';
-  shoreMaterial.colorNode = null;
   shoreMaterial.opacityNode = attribute('foam', 'float').mul(edge).mul(strands).mul(islands).mul(.67);
   const shoreFoam = new Mesh(shoreGeometry, shoreMaterial); shoreFoam.name = 'Shallow breakers';
   shoreFoam.frustumCulled = false; shoreFoam.renderOrder = 2; group.add(shoreFoam);
@@ -233,11 +236,9 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
     if (initializedFoam && previousClock.value === t && previousWind.value === w) {
       // A still needs one history sync after motion, then no CPU mesh uploads.
       if (foamMoved) {
-        for (const mesh of [...wakeMeshes, shoreFoam]) {
-          const positions = mesh.geometry.getAttribute('position') as Float32BufferAttribute;
-          const previous = mesh.geometry.getAttribute('previousPosition') as Float32BufferAttribute;
-          previous.copy(positions); previous.needsUpdate = true;
-        }
+        const positions = shoreGeometry.getAttribute('position') as Float32BufferAttribute;
+        const previous = shoreGeometry.getAttribute('previousPosition') as Float32BufferAttribute;
+        previous.copy(positions); previous.needsUpdate = true;
         foamMoved = false;
       }
       return;
@@ -261,46 +262,7 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
     skipper.head.rotation.y = .43 * Math.max(0, Math.sin(t * .21 + .6)) ** 6
       - .28 * Math.max(0, Math.sin(t * .16 - 1.7)) ** 5;
     skipper.head.rotation.z = -roll * .48; skipper.head.rotation.x = -pitch * .32;
-    for (let wi = 0; wi < wakeMeshes.length; wi++) {
-      const side = wi - 1, geometry = wakeMeshes[wi].geometry;
-      const positions = geometry.getAttribute('position') as Float32BufferAttribute;
-      const previousPositions = geometry.getAttribute('previousPosition') as Float32BufferAttribute;
-      previousPositions.copy(positions);
-      const foam = geometry.getAttribute('foam') as Float32BufferAttribute;
-      for (let i = 0; i <= wakeSegments; i++) {
-        const age = i / wakeSegments * 13;
-        // Analytic history is world-space and deterministic across cuts and time scrubbing.
-        const history = boatPosition(t - age);
-        const fx = Math.sin(history.heading), fz = Math.cos(history.heading);
-        const opening = 1 - Math.exp(-age * 4);
-        const emitted=t-age;
-        const reach=1-Math.exp(-age*.78);
-        const mixing=Math.sin(emitted*1.27+1.6*Math.sin(emitted*.71))*.51
-          +Math.sin(emitted*2.63-.8*Math.cos(emitted*.31))*.31+Math.cos(emitted*.43)*.18;
-        const discharge=.83+.17*Math.sin(emitted*3.17+2.1*Math.sin(emitted*.79));
-        const lateralWidth=.70+opening*.37+age*(.22+.16*cruise);
-        const shear=mixing*reach*(.30+.14*age);
-        const spread=side*lateralWidth+shear;
-        const origin=side===0?-3.10:1.44;
-        const centerX=history.x+fx*origin+fz*spread-age*.032*w;
-        const centerZ=history.z+fz*origin-fx*spread+age*.013*w;
-        // Entrained propeller wash spreads and loses bubble coverage. Vortices
-        // shed from the chines move to either side along the vessel's history.
-        const halfWidth=side===0?.42+opening*(.72+.25*discharge)+Math.sqrt(age)*.54*(1+mixing*.42)
-          :.09+opening*.33+age*(.11+.046*mixing);
-        const density=(side===0?1.10:.79)*discharge*Math.min(1,history.speed/5.7)
-          *Math.exp(-age/(side===0?7.5:2.80));
-        for (let e = 0; e < wakeColumns; e++) {
-          const sign = e / (wakeColumns - 1) * 2 - 1;
-          const x = centerX + fz * halfWidth * sign, z = centerZ - fx * halfWidth * sign;
-          positions.setXYZ(i * wakeColumns + e, x, foamPlane.at(x, z) + .026, z);
-          foam.setX(i * wakeColumns + e, density);
-        }
-      }
-      if (!initializedFoam) previousPositions.copy(positions);
-      previousPositions.needsUpdate = true;
-      positions.needsUpdate = true; foam.needsUpdate = true; geometry.computeVertexNormals();
-    }
+    wake.update(t, w);
     const shorePositions = shoreGeometry.getAttribute('position') as Float32BufferAttribute;
     const previousShorePositions = shoreGeometry.getAttribute('previousPosition') as Float32BufferAttribute;
     previousShorePositions.copy(shorePositions);
@@ -328,11 +290,12 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
     {id: 'biota-coastal-waves-v1', kind: 'water', source: 'Original analytic wave/absorption shader: src/water/index.ts; shared spectrum src/water/waves.ts', license: 'Project-owned original', version: '1', seed: layout.seed},
     {id: 'biota-launch-skipper', kind: 'character', source: 'Original seated operator mesh: src/water/skipper.ts', license: 'Project-owned original', version: '1', seed: 0, count: 1},
     {id: 'biota-working-launch-v1', kind: 'boat', source: 'Original mesh: src/water/boat.ts', license: 'Project-owned original', version: '1', seed: 0, dimensions: [2.34, 3.64, 6.3], count: 1},
-    {id: 'biota-world-wake-v1', kind: 'water', source: 'Original deterministic world-space wake history: src/water/index.ts', license: 'Project-owned original', version: '1', seed: 0},
+    {id: 'biota-world-wake-v1', kind: 'water', source: 'Original surface-integrated wake from the emission history: src/water/wake-footprint.ts', license: 'Project-owned original', version: '2', seed: 0},
   ];
   group.userData.boatName = boat.name;
   group.userData.water = {model: `${WAVE_COMPONENTS.length} irregular analytic gravity waves + ${MICRO_WAVES.length} filtered normal-only micro-waves`, refraction: 'depth-valid LOD0 framebuffer refraction with one extinction model', scattering: 'homogeneous single-scattering approximation from shared shadowed direct/environment irradiance', wake: 'analytic world-space trail with age spread, wind drift, decay', gpuFFT: false, screenSpaceReflection: true};
   return {group, launch: boat, assets, update, dispose() {
+    wake.map.dispose();
     group.traverse(o => { if (o instanceof Mesh) { o.geometry.dispose(); const list = Array.isArray(o.material) ? o.material : [o.material]; list.forEach(m => m.dispose()); } });
   }};
 }

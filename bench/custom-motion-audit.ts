@@ -91,7 +91,7 @@ const environment = (time: number) => ({ time, delta: 0, weather: 'sunset' as co
   wind: .7, wetness: 0, sunDirection: new Vector3(0, 1, 0) });
 water.update(environment(42)); water.update(environment(42));
 const sourceWater = water.group.children.find(object => object.name === 'Continuous analytic coastal surface') as Mesh;
-const sourceFoam = water.group.children.find(object => object.name === 'World-space wake 0') as Mesh;
+const sourceFoam = water.group.children.find(object => object.name === 'Shallow breakers') as Mesh;
 function velocityMaterial(source: NodeMaterial) {
   const material = new MeshBasicNodeMaterial({ side: DoubleSide, toneMapped: false });
   material.positionNode = source.positionNode;

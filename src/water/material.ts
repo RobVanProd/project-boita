@@ -16,7 +16,7 @@ class CoastalWaterLightingModel extends PhysicalLightingModel {
   private waterIrradiance: Node | null = null;
   private readonly opaque=viewportTexture(screenUV,float(0));
   private readonly depth=viewportDepthTexture();
-  constructor(private opticalPath: Node, private columnDepth: Node) { super(false, false, false, false, false, false); }
+  constructor(private opticalPath: Node, private columnDepth: Node, private foamCoverage: Node) { super(false, false, false, false, false, false); }
 
   private surfaceReflectance() {
     const f0 = ((WATER_IOR - 1) / (WATER_IOR + 1)) ** 2;
@@ -92,7 +92,10 @@ class CoastalWaterLightingModel extends PhysicalLightingModel {
     const inscattered = this.waterIrradiance!.mul(DOWNWELLING_SURFACE_TRANSMITTANCE * WATER_TO_AIR_RADIANCE / Math.PI)
       .mul(scattering).mul(this.surfaceReflectance().oneMinus());
     const context = builder.getContext() as {outgoingLight: Node};
-    context.outgoingLight.addAssign(inscattered);
+    // Bubble rafts scatter the incident light at the wave surface. Integrating
+    // their coverage here keeps depth, motion and deferred attachments on water.
+    const litFoam = this.waterIrradiance!.mul(vec3(.79, .81, .77)).div(Math.PI);
+    context.outgoingLight.assign(mix(context.outgoingLight.add(inscattered), litFoam, this.foamCoverage));
   }
 }
 
@@ -100,6 +103,7 @@ export class CoastalWaterMaterial extends MeshPhysicalNodeMaterial {
   static override get type() { return 'BiotaCoastalWaterMaterial'; }
   volumePathNode: Node = float(1);
   columnDepthNode: Node = float(0);
+  foamCoverageNode: Node = float(0);
   constructor(parameters: MeshPhysicalNodeMaterialParameters) { super(parameters); }
-  override setupLightingModel() { return new CoastalWaterLightingModel(this.volumePathNode, this.columnDepthNode); }
+  override setupLightingModel() { return new CoastalWaterLightingModel(this.volumePathNode, this.columnDepthNode, this.foamCoverageNode); }
 }
