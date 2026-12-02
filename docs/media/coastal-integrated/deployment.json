@@ -1,0 +1,120 @@
+{
+  "endpoint": "http://127.0.0.1:5185/",
+  "candidateEndpoint": "http://127.0.0.1:5586/",
+  "archiveEndpoint": "http://127.0.0.1:5241/",
+  "sourceCommit": "e1dbb000fc98795ec17a45634d611a82b6507f23",
+  "moduleSHA256": "a264be85230e6233b7860f873c51ca0d617ff9102e31ae885b3dd4d022df8dfe",
+  "verifiedAtUTC": "2026-12-02T22:41:21.502754+00:00",
+  "candidateFilesVerified": 185,
+  "previousFilesRetainedOutsideCandidate": 1,
+  "runtimeAssetsMatchedOverHTTP": 16,
+  "archiveFilesHashPreserved": 207,
+  "archiveNavigations": [
+    {
+      "entry": "/lab/",
+      "target": "http://127.0.0.1:5241/lab/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+      "sha256": "e80e89f2f33880f5c290cd5cb8dc538ff680cc25d85a16284114aa49a6b7a20b",
+      "scripts": [
+        "/lab/assets/index-CTbs6VHt.js"
+      ]
+    },
+    {
+      "entry": "/lab-feffe39a/",
+      "target": "http://127.0.0.1:5241/lab-feffe39a/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+      "sha256": "beae3d04c204427b78505b25dcceb7b0368ab9c654d5a1fc009ad2d134a9cbb5",
+      "scripts": [
+        "/lab-feffe39a/assets/index-K7GYb1tE.js"
+      ]
+    },
+    {
+      "entry": "/lab-leaf-control/",
+      "target": "http://127.0.0.1:5241/lab-leaf-control/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+      "sha256": "540d0a584a6e9f2186bbb24f037bb11df105bd3fe3c80fc319905ea99ff0af7e",
+      "scripts": [
+        "/lab-leaf-control/assets/index-DLagXQyL.js"
+      ]
+    },
+    {
+      "entry": "/lab-leaf-transport/",
+      "target": "http://127.0.0.1:5241/lab-leaf-transport/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+      "sha256": "592650e6ab197d142b14ffc4d6f193cde7645a11cf130464810d5c7c3f452917",
+      "scripts": [
+        "/lab-leaf-transport/assets/index-BEqqq5sl.js"
+      ]
+    },
+    {
+      "entry": "/lab-oak/",
+      "target": "http://127.0.0.1:5241/lab-oak/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+      "sha256": "4b0ce87d34469f0f120596c81accb5db67fdf4fe90433915e5378257041c1983",
+      "scripts": [
+        "/lab-oak/assets/index-d0jpXw6Y.js"
+      ]
+    },
+    {
+      "entry": "/lab-oak-base/",
+      "target": "http://127.0.0.1:5241/lab-oak-base/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+      "sha256": "11537e808f38b69033ff0eb4f824a35071214fe4c9fa3bb0c503a3fdcb0b450b",
+      "scripts": [
+        "/lab-oak-base/assets/index-9BJSt4Dv.js"
+      ]
+    },
+    {
+      "entry": "/lab-oak-optics/",
+      "target": "http://127.0.0.1:5241/lab-oak-optics/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+      "sha256": "a78687d9551315936e75e509611d9605c9a975637dd3d449de4fc631212673d5",
+      "scripts": [
+        "/lab-oak-optics/assets/index-DYQT7ssh.js"
+      ]
+    },
+    {
+      "entry": "/lab-vehicle-optics/",
+      "target": "http://127.0.0.1:5241/lab-vehicle-optics/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1#capture",
+      "sha256": "c9ab859dabc2854dd0cbdfff01e460ba7e97c0a3b03eb1208b44ff2bdfaa0eb5",
+      "scripts": [
+        "/lab-vehicle-optics/assets/index-D-h8ojeR.js"
+      ]
+    },
+    {
+      "entry": "/lab-vehicle-optics-corrected/",
+      "target": "http://127.0.0.1:5241/lab-vehicle-optics-corrected/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1#capture",
+      "sha256": "846c2c24781cc7b152a766a9e8469f655ba181307eeb7f5a4be69dfaa88091e3",
+      "scripts": [
+        "/lab-vehicle-optics-corrected/assets/index-HBD6aRjf.js"
+      ]
+    },
+    {
+      "entry": "/oak-scaffold/",
+      "target": "http://127.0.0.1:5241/oak-scaffold/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1#capture",
+      "sha256": "81e88e6d69f87e22833ec54b8c66ff64a52e79284f2ca58b5f9e1699b4ec0056",
+      "scripts": [
+        "/oak-scaffold/assets/index-DyvW1yVH.js"
+      ]
+    },
+    {
+      "entry": "/oak-scaffold/inspect.html",
+      "target": "http://127.0.0.1:5241/oak-scaffold/inspect.html?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1#capture",
+      "sha256": "a5d83e4ee112ae0de58368248871c0d35ef36675cd38a2aa0757985db282c4d2",
+      "scripts": [
+        "/oak-scaffold/assets/index-DyvW1yVH.js",
+        "/oak-scaffold/oak-viewer.mjs"
+      ]
+    },
+    {
+      "entry": "/oak-study/",
+      "target": "http://127.0.0.1:5241/oak-study/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1#capture",
+      "sha256": "42491abd4fe7c5aeeca1fd40aa89064c8eb8e26657591074e02b080b79816679",
+      "scripts": [
+        "/oak-study/assets/index-BFjs35_o.js"
+      ]
+    },
+    {
+      "entry": "/oak-study/inspect.html",
+      "target": "http://127.0.0.1:5241/oak-study/inspect.html?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1#capture",
+      "sha256": "ca0810dbb713c7050afdc6e4ec753848038a5702cc0603ca78a0dfe22572980a",
+      "scripts": [
+        "/oak-study/assets/index-BFjs35_o.js",
+        "/oak-study/oak-viewer.mjs"
+      ]
+    }
+  ]
+}
