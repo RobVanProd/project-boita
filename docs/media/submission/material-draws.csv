@@ -1,0 +1,642 @@
+pass,family,material,drawsOver120Frames
+shadow 1,City fleet,ShadowMaterial,8160
+shadow 2,City fleet,ShadowMaterial,8160
+shadow 2,vegetation,ShadowMaterial,7512
+shadow 1,vegetation,ShadowMaterial,6859
+shadow 0,City fleet,ShadowMaterial,6240
+main scene,vegetation,(unnamed),5820
+shadow 0,vegetation,ShadowMaterial,4931
+main scene,terrain and water,photographic-turf-soil-and-shore,4094
+main scene,City fleet,(unnamed),3221
+traffic reflections,City fleet,(unnamed),3193
+main scene,vegetation,"BIOTA thin leaf (grass, 160 micrometres)",2730
+shadow 2,vegetation,"BIOTA thin leaf (broadleaf, 230 micrometres)",2597
+shadow 1,vegetation,"BIOTA thin leaf (broadleaf, 230 micrometres)",2418
+main scene,vegetation,"BIOTA thin leaf (broadleaf, 230 micrometres)",2040
+main scene,City fleet,MI_vehCar_vehicle02_20_m_veh_rim,1920
+traffic reflections,City fleet,MI_vehCar_vehicle02_20_m_veh_rim,1904
+shadow 1,vegetation,"BIOTA thin leaf (feather-palm, 280 micrometres)",1680
+shadow 2,vegetation,"BIOTA thin leaf (feather-palm, 280 micrometres)",1680
+shadow 0,vegetation,"BIOTA thin leaf (broadleaf, 230 micrometres)",1560
+shadow 2,vegetation,"BIOTA thin leaf (fan-palm, 320 micrometres)",1440
+main scene,vegetation,"BIOTA thin leaf (feather-palm, 280 micrometres)",1379
+shadow 0,hero coupe,ShadowMaterial,1320
+shadow 0,vegetation,"BIOTA thin leaf (feather-palm, 280 micrometres)",1320
+shadow 1,hero coupe,ShadowMaterial,1320
+shadow 2,hero coupe,ShadowMaterial,1320
+main scene,vegetation,Grass Medium 02 photographic blades,1320
+shadow 0,hero coupe,carconcept-Glass,1200
+shadow 1,City fleet,Coastal registration,1200
+shadow 1,hero coupe,carconcept-Glass,1200
+shadow 2,City fleet,Coastal registration,1200
+shadow 2,hero coupe,carconcept-Glass,1200
+presentation,Bloom [ High Pass ],Bloom_separable,1200
+main scene,terrain and water,(unnamed),1192
+shadow 1,vegetation,"BIOTA thin leaf (fan-palm, 320 micrometres)",1119
+shadow 1,built environment,ShadowMaterial,1080
+shadow 2,built environment,ShadowMaterial,1080
+shadow 0,City fleet,Coastal registration,960
+shadow 1,vegetation,"BIOTA thin leaf (sea-grape, 420 micrometres)",960
+shadow 2,vegetation,"BIOTA thin leaf (sea-grape, 420 micrometres)",960
+main scene,vegetation,"BIOTA thin leaf (fan-palm, 320 micrometres)",960
+main scene,City fleet,MI_vehCar_vehicle02_21_m_veh_tire,960
+traffic reflections,City fleet,MI_vehCar_vehicle02_21_m_veh_tire,952
+shadow 0,vegetation,"BIOTA thin leaf (fan-palm, 320 micrometres)",939
+main scene,City fleet,MI_vehVan_vehicle01_0_m_veh_undercar,840
+traffic reflections,City fleet,MI_vehVan_vehicle01_0_m_veh_undercar,833
+shadow 0,vegetation,original-siding,720
+shadow 1,vegetation,original-siding,720
+shadow 1,City fleet,Lee Perry-Smith photographic skin,720
+shadow 2,vegetation,original-siding,720
+shadow 2,City fleet,Lee Perry-Smith photographic skin,720
+main scene,vegetation,galvanized-hardware,720
+main scene,City fleet,MI_vehCar_vehicle02_9_m_veh_undercar,720
+main scene,vegetation,graded-gravel-pavement-transition,720
+main scene,terrain and water,Advected launch foam,720
+traffic reflections,City fleet,MI_vehCar_vehicle02_9_m_veh_undercar,714
+main scene,hero coupe,driver-skin,664
+traffic reflections,hero coupe,driver-skin,662
+main scene,City fleet,sedan-contact-occlusion,643
+main scene,City fleet,Coastal registration,639
+traffic reflections,City fleet,Coastal registration,634
+main scene,City fleet,Lee Perry-Smith photographic skin,620
+traffic reflections,City fleet,Lee Perry-Smith photographic skin,615
+shadow 0,vegetation,galvanized-hardware,600
+shadow 1,vegetation,galvanized-hardware,600
+shadow 1,terrain and water,ShadowMaterial,600
+shadow 2,vegetation,galvanized-hardware,600
+shadow 2,terrain and water,ShadowMaterial,600
+main scene,City fleet,MI_vehTruck_vehicle04_13_m_veh_rim,600
+main scene,City fleet,MI_vehTruck_vehicle04_14_m_veh_tire,600
+main scene,vegetation,"BIOTA thin leaf (sea-grape, 420 micrometres)",600
+traffic reflections,City fleet,MI_vehTruck_vehicle04_13_m_veh_rim,595
+traffic reflections,City fleet,MI_vehTruck_vehicle04_14_m_veh_tire,595
+main scene,hero coupe,carconcept-Glass,510
+shadow 0,City fleet,Lee Perry-Smith photographic skin,480
+shadow 0,hero coupe,carconcept-Disc,480
+shadow 0,hero coupe,carconcept-Brake,480
+shadow 0,hero coupe,driver-skin,480
+shadow 0,vegetation,"BIOTA thin leaf (sea-grape, 420 micrometres)",480
+shadow 1,hero coupe,carconcept-Disc,480
+shadow 1,hero coupe,carconcept-Brake,480
+shadow 1,hero coupe,driver-skin,480
+shadow 2,hero coupe,carconcept-Disc,480
+shadow 2,hero coupe,carconcept-Brake,480
+shadow 2,hero coupe,driver-skin,480
+main scene,City fleet,MI_vehCar_vehicle02_17_m_veh_caliper,480
+main scene,City fleet,MI_vehVan_vehicle09_14_m_veh_rim,480
+main scene,City fleet,MI_vehVan_vehicle09_15_m_veh_tire,480
+main scene,City fleet,MI_vehVan_vehicle01_21_m_veh_rim,480
+main scene,City fleet,MI_vehVan_vehicle01_22_m_veh_tire,480
+traffic reflections,City fleet,MI_vehCar_vehicle02_17_m_veh_caliper,476
+traffic reflections,City fleet,MI_vehVan_vehicle09_14_m_veh_rim,476
+traffic reflections,City fleet,MI_vehVan_vehicle09_15_m_veh_tire,476
+traffic reflections,City fleet,MI_vehVan_vehicle01_21_m_veh_rim,476
+traffic reflections,City fleet,MI_vehVan_vehicle01_22_m_veh_tire,476
+main scene,hero coupe,carconcept-Tireside,396
+main scene,hero coupe,carconcept-Tiretread,396
+main scene,hero coupe,carconcept-Rim1,395
+traffic reflections,hero coupe,carconcept-Tiretread,394
+traffic reflections,hero coupe,carconcept-Tireside,393
+main scene,hero coupe,carconcept-Rim2,392
+traffic reflections,hero coupe,carconcept-Rim1,392
+main scene,hero coupe,carconcept-Disc,391
+main scene,hero coupe,carconcept-Brake,391
+traffic reflections,hero coupe,carconcept-Rim2,389
+traffic reflections,hero coupe,carconcept-Disc,388
+traffic reflections,hero coupe,carconcept-Brake,388
+shadow 0,hero coupe,driver-cotton-shirt,360
+shadow 1,hero coupe,driver-cotton-shirt,360
+shadow 1,City fleet,MI_vehCar_vehicle02_5_m_veh_glass_inner,360
+shadow 1,City fleet,MI_vehCar_vehicle02_0_m_veh_glass_red_inner,360
+shadow 1,City fleet,MI_vehCar_vehicle02_3_m_veh_window,360
+shadow 1,City fleet,MI_vehCar_vehicle02_1_m_veh_glass_amber_inner,360
+shadow 1,City fleet,MI_vehCar_vehicle02_4_m_veh_glass,360
+shadow 1,City fleet,MI_vehCar_vehicle02_6_m_veh_windshield,360
+shadow 1,City fleet,MI_vehCar_vehicle02_19_m_veh_glass_amber,360
+shadow 2,hero coupe,driver-cotton-shirt,360
+shadow 2,City fleet,MI_vehCar_vehicle02_5_m_veh_glass_inner,360
+shadow 2,City fleet,MI_vehCar_vehicle02_0_m_veh_glass_red_inner,360
+shadow 2,City fleet,MI_vehCar_vehicle02_3_m_veh_window,360
+shadow 2,City fleet,MI_vehCar_vehicle02_1_m_veh_glass_amber_inner,360
+shadow 2,City fleet,MI_vehCar_vehicle02_4_m_veh_glass,360
+shadow 2,City fleet,MI_vehCar_vehicle02_6_m_veh_windshield,360
+shadow 2,City fleet,MI_vehCar_vehicle02_19_m_veh_glass_amber,360
+main scene,vegetation,original-siding,360
+shadow 0,built environment,ShadowMaterial,330
+main scene,hero coupe,driver-cotton-shirt,288
+traffic reflections,hero coupe,driver-cotton-shirt,286
+shadow 0,vegetation,weathered-road-white,240
+shadow 0,vegetation,rubber-dock-fenders,240
+shadow 0,City fleet,MI_vehVan_vehicle09_11_m_veh_carpaint,240
+shadow 0,City fleet,MI_vehCar_vehicle02_19_m_veh_glass_amber,240
+shadow 0,City fleet,MI_vehCar_vehicle02_6_m_veh_windshield,240
+shadow 0,City fleet,MI_vehCar_vehicle02_1_m_veh_glass_amber_inner,240
+shadow 0,City fleet,MI_vehCar_vehicle02_4_m_veh_glass,240
+shadow 0,City fleet,MI_vehCar_vehicle02_3_m_veh_window,240
+shadow 0,hero coupe,driver-tinted-lenses,240
+shadow 0,City fleet,MI_vehCar_vehicle02_0_m_veh_glass_red_inner,240
+shadow 0,City fleet,MI_vehCar_vehicle02_5_m_veh_glass_inner,240
+shadow 0,City fleet,MI_vehCar_vehicle03_4_m_veh_glass_inner,240
+shadow 0,City fleet,MI_vehCar_vehicle03_2_m_veh_glass_red,240
+shadow 0,City fleet,MI_vehCar_vehicle03_1_m_veh_glass_red_inner,240
+shadow 0,City fleet,MI_vehCar_vehicle03_5_m_veh_glass_amber_inner,240
+shadow 0,City fleet,MI_vehCar_vehicle03_3_m_veh_glass_amber,240
+shadow 0,City fleet,MI_vehCar_vehicle03_8_m_veh_window,240
+shadow 0,City fleet,MI_vehCar_vehicle03_0_m_veh_glass,240
+shadow 0,City fleet,MI_vehCar_vehicle03_6_m_veh_windshield,240
+shadow 0,City fleet,MI_vehTruck_vehicle04_21_m_veh_windshield,240
+shadow 0,City fleet,MI_vehTruck_vehicle04_16_m_veh_glass_amber_inner,240
+shadow 0,City fleet,MI_vehTruck_vehicle04_17_m_veh_glass_amber,240
+shadow 0,City fleet,MI_vehTruck_vehicle04_11_m_veh_glass,240
+shadow 0,City fleet,MI_vehTruck_vehicle04_10_m_veh_window,240
+shadow 0,City fleet,MI_vehTruck_vehicle04_19_m_veh_glass_red_inner,240
+shadow 0,City fleet,MI_vehTruck_vehicle04_18_m_veh_glass_red,240
+shadow 1,vegetation,weathered-road-white,240
+shadow 1,vegetation,rubber-dock-fenders,240
+shadow 1,City fleet,MI_vehVan_vehicle09_11_m_veh_carpaint,240
+shadow 1,City fleet,MI_vehVan_vehicle01_23_m_veh_windshield,240
+shadow 1,City fleet,MI_vehVan_vehicle01_19_m_veh_glass_inner,240
+shadow 1,City fleet,MI_vehVan_vehicle01_16_m_veh_glass,240
+shadow 1,City fleet,MI_vehVan_vehicle01_15_m_veh_glass_amber_inner,240
+shadow 1,City fleet,MI_vehVan_vehicle01_17_m_veh_glass_amber,240
+shadow 1,City fleet,MI_vehVan_vehicle01_12_m_veh_window,240
+shadow 1,City fleet,MI_vehVan_vehicle01_20_m_veh_glass_red,240
+shadow 1,City fleet,MI_vehVan_vehicle01_18_m_veh_glass_red_inner,240
+shadow 1,hero coupe,driver-tinted-lenses,240
+shadow 1,City fleet,MI_vehCar_vehicle03_4_m_veh_glass_inner,240
+shadow 1,City fleet,MI_vehCar_vehicle03_2_m_veh_glass_red,240
+shadow 1,City fleet,MI_vehCar_vehicle03_1_m_veh_glass_red_inner,240
+shadow 1,City fleet,MI_vehCar_vehicle03_5_m_veh_glass_amber_inner,240
+shadow 1,City fleet,MI_vehCar_vehicle03_3_m_veh_glass_amber,240
+shadow 1,City fleet,MI_vehCar_vehicle03_8_m_veh_window,240
+shadow 1,City fleet,MI_vehCar_vehicle03_0_m_veh_glass,240
+shadow 1,City fleet,MI_vehCar_vehicle03_6_m_veh_windshield,240
+shadow 1,City fleet,MI_vehTruck_vehicle04_21_m_veh_windshield,240
+shadow 1,City fleet,MI_vehTruck_vehicle04_16_m_veh_glass_amber_inner,240
+shadow 1,City fleet,MI_vehTruck_vehicle04_17_m_veh_glass_amber,240
+shadow 1,City fleet,MI_vehTruck_vehicle04_11_m_veh_glass,240
+shadow 1,City fleet,MI_vehTruck_vehicle04_10_m_veh_window,240
+shadow 1,City fleet,MI_vehTruck_vehicle04_19_m_veh_glass_red_inner,240
+shadow 1,City fleet,MI_vehTruck_vehicle04_18_m_veh_glass_red,240
+shadow 2,vegetation,weathered-road-white,240
+shadow 2,vegetation,rubber-dock-fenders,240
+shadow 2,City fleet,MI_vehVan_vehicle09_11_m_veh_carpaint,240
+shadow 2,City fleet,MI_vehVan_vehicle01_23_m_veh_windshield,240
+shadow 2,City fleet,MI_vehVan_vehicle01_19_m_veh_glass_inner,240
+shadow 2,City fleet,MI_vehVan_vehicle01_16_m_veh_glass,240
+shadow 2,City fleet,MI_vehVan_vehicle01_15_m_veh_glass_amber_inner,240
+shadow 2,City fleet,MI_vehVan_vehicle01_17_m_veh_glass_amber,240
+shadow 2,City fleet,MI_vehVan_vehicle01_12_m_veh_window,240
+shadow 2,City fleet,MI_vehVan_vehicle01_20_m_veh_glass_red,240
+shadow 2,City fleet,MI_vehVan_vehicle01_18_m_veh_glass_red_inner,240
+shadow 2,hero coupe,driver-tinted-lenses,240
+shadow 2,City fleet,MI_vehCar_vehicle03_4_m_veh_glass_inner,240
+shadow 2,City fleet,MI_vehCar_vehicle03_2_m_veh_glass_red,240
+shadow 2,City fleet,MI_vehCar_vehicle03_1_m_veh_glass_red_inner,240
+shadow 2,City fleet,MI_vehCar_vehicle03_5_m_veh_glass_amber_inner,240
+shadow 2,City fleet,MI_vehCar_vehicle03_3_m_veh_glass_amber,240
+shadow 2,City fleet,MI_vehCar_vehicle03_8_m_veh_window,240
+shadow 2,City fleet,MI_vehCar_vehicle03_0_m_veh_glass,240
+shadow 2,City fleet,MI_vehCar_vehicle03_6_m_veh_windshield,240
+shadow 2,City fleet,MI_vehTruck_vehicle04_21_m_veh_windshield,240
+shadow 2,City fleet,MI_vehTruck_vehicle04_16_m_veh_glass_amber_inner,240
+shadow 2,City fleet,MI_vehTruck_vehicle04_17_m_veh_glass_amber,240
+shadow 2,City fleet,MI_vehTruck_vehicle04_11_m_veh_glass,240
+shadow 2,City fleet,MI_vehTruck_vehicle04_10_m_veh_window,240
+shadow 2,City fleet,MI_vehTruck_vehicle04_19_m_veh_glass_red_inner,240
+shadow 2,City fleet,MI_vehTruck_vehicle04_18_m_veh_glass_red,240
+main scene,terrain and water,outlying-clay-roof,240
+main scene,terrain and water,outlying-weathered-tin,240
+main scene,vegetation,weathered-road-white,240
+main scene,vegetation,rubber-dock-fenders,240
+main scene,vegetation,turnaround-road-asphalt,240
+main scene,vegetation,original-concrete,240
+main scene,City fleet,MI_vehCar_vehicle02_12_m_veh_interior,240
+main scene,City fleet,MI_vehCar_vehicle02_11_m_veh_plastic_gloss,240
+main scene,City fleet,MI_vehCar_vehicle02_10_m_veh_rubber_smooth,240
+main scene,City fleet,MI_vehCar_vehicle02_18_m_veh_light,240
+main scene,City fleet,MI_vehCar_vehicle02_15_m_veh_carpaint,240
+main scene,City fleet,MI_vehCar_vehicle02_7_m_veh_metal_steel,240
+main scene,City fleet,MI_vehCar_vehicle02_2_m_veh_metal_chrome,240
+main scene,City fleet,MI_vehCar_vehicle02_14_m_veh_mirror,240
+main scene,City fleet,MI_vehCar_vehicle02_8_m_veh_plastic_matte,240
+main scene,City fleet,MI_vehCar_vehicle02_13_m_veh_engine,240
+main scene,City fleet,MI_vehVan_vehicle09_11_m_veh_carpaint,240
+main scene,City fleet,MI_vehVan_vehicle01_1_m_veh_caliper,240
+main scene,City fleet,MI_vehCar_vehicle02_5_m_veh_glass_inner,240
+main scene,City fleet,MI_vehCar_vehicle02_0_m_veh_glass_red_inner,240
+main scene,City fleet,MI_vehCar_vehicle02_3_m_veh_window,240
+main scene,City fleet,MI_vehCar_vehicle02_4_m_veh_glass,240
+main scene,City fleet,MI_vehCar_vehicle02_1_m_veh_glass_amber_inner,240
+main scene,City fleet,MI_vehCar_vehicle02_6_m_veh_windshield,240
+main scene,City fleet,MI_vehCar_vehicle02_19_m_veh_glass_amber,240
+main scene,vegetation,weathered-lot-gravel,240
+main scene,terrain and water,Shoreline foam,240
+traffic reflections,City fleet,MI_vehCar_vehicle02_12_m_veh_interior,238
+traffic reflections,City fleet,MI_vehCar_vehicle02_11_m_veh_plastic_gloss,238
+traffic reflections,City fleet,MI_vehCar_vehicle02_10_m_veh_rubber_smooth,238
+traffic reflections,City fleet,MI_vehCar_vehicle02_18_m_veh_light,238
+traffic reflections,City fleet,MI_vehCar_vehicle02_15_m_veh_carpaint,238
+traffic reflections,City fleet,MI_vehCar_vehicle02_2_m_veh_metal_chrome,238
+traffic reflections,City fleet,MI_vehCar_vehicle02_7_m_veh_metal_steel,238
+traffic reflections,City fleet,MI_vehCar_vehicle02_14_m_veh_mirror,238
+traffic reflections,City fleet,MI_vehCar_vehicle02_8_m_veh_plastic_matte,238
+traffic reflections,City fleet,MI_vehCar_vehicle02_13_m_veh_engine,238
+traffic reflections,City fleet,MI_vehVan_vehicle09_11_m_veh_carpaint,238
+traffic reflections,City fleet,MI_vehVan_vehicle01_1_m_veh_caliper,238
+main scene,hero coupe,carconcept-panel,206
+main scene,hero coupe,carconcept-Interior 1,205
+traffic reflections,hero coupe,carconcept-panel,205
+traffic reflections,hero coupe,carconcept-Interior 1,204
+main scene,hero coupe,carconcept-Interior 3 Carmine,201
+traffic reflections,hero coupe,carconcept-Interior 3 Carmine,200
+main scene,hero coupe,carconcept-Hardware,194
+traffic reflections,hero coupe,carconcept-Hardware,193
+main scene,hero coupe,driver-tinted-lenses,190
+main scene,hero coupe,driver-hand-knuckles,188
+traffic reflections,hero coupe,driver-hand-knuckles,187
+shadow 0,terrain and water,coastal-stucco-3,120
+shadow 0,terrain and water,outlying-clay-roof,120
+shadow 0,terrain and water,outlying-shaded-openings,120
+shadow 0,terrain and water,coastal-stucco-0,120
+shadow 0,terrain and water,coastal-stucco-1,120
+shadow 0,terrain and water,outlying-weathered-tin,120
+shadow 0,terrain and water,coastal-stucco-2,120
+shadow 0,vegetation,weathered-workshop-standing-seam,120
+shadow 0,vegetation,workshop-exposed-clapboard,120
+shadow 0,vegetation,original-motorworks-sign,120
+shadow 0,vegetation,salt-faded-shed-roof,120
+shadow 0,vegetation,cut-asphalt-edge,120
+shadow 0,vegetation,maintenance-skiff-faded-teal,120
+shadow 0,vegetation,deposited-leaf-litter-slab,120
+shadow 0,terrain and water,deposited-leaf-litter-turf,120
+shadow 0,vegetation,Grass Medium 02 photographic blades,120
+shadow 0,vegetation,road-and-workshop-lamp-lenses,120
+shadow 0,vegetation,road-centre-ochre,120
+shadow 0,vegetation,turnaround-road-asphalt,120
+shadow 0,hero coupe,driver-acetate-frame,120
+shadow 0,vegetation,original-concrete,120
+shadow 0,hero coupe,driver-hair-locks,120
+shadow 0,hero coupe,driver-cropped-dark-hair,120
+shadow 0,hero coupe,Lee Perry-Smith photographic skin,120
+shadow 0,hero coupe,driver-ribbed-crewneck,120
+shadow 0,hero coupe,carconcept-License,120
+shadow 0,vegetation,preservative-treated-wood,120
+shadow 0,vegetation,unlit-interior-wood,120
+shadow 0,vegetation,original-metal,120
+shadow 0,vegetation,local-repair-seams,120
+shadow 0,vegetation,licensed-tree-branches: shared wind,120
+shadow 0,vegetation,licensed-tree-leaves: shared wind,120
+shadow 0,vegetation,licensed-tree-trunk: shared wind,120
+shadow 0,terrain and water,ShadowMaterial,120
+shadow 0,vegetation,painted-marina-trim,120
+shadow 0,vegetation,original-wood,120
+shadow 0,vegetation,marina-standing-seam,120
+shadow 0,vegetation,tidehouse-exposed-clapboard,120
+shadow 0,vegetation,original-tidehouse-sign,120
+shadow 0,vegetation,marina-road-sign,120
+shadow 0,vegetation,safety-ring-painted-cork,120
+shadow 0,vegetation,speed-limit-103,120
+shadow 0,vegetation,faded-woven-windsock,120
+shadow 0,City fleet,MI_vehVan_vehicle09_3_m_veh_glass_red,120
+shadow 0,City fleet,MI_vehVan_vehicle09_2_m_veh_glass_red_inner,120
+shadow 0,City fleet,MI_vehVan_vehicle09_5_mi_veh_glass,120
+shadow 0,City fleet,MI_vehVan_vehicle09_4_m_veh_glass_inner,120
+shadow 0,City fleet,MI_vehVan_vehicle09_1_m_veh_glass_amber,120
+shadow 0,City fleet,MI_vehVan_vehicle09_0_m_veh_glass_amber_inner,120
+shadow 0,City fleet,MI_vehVan_vehicle09_6_m_veh_window,120
+shadow 0,City fleet,MI_vehVan_vehicle09_17_m_veh_windshield,120
+shadow 0,vegetation,marina-window-glass,120
+shadow 0,City fleet,MI_vehVan_vehicle01_18_m_veh_glass_red_inner,120
+shadow 0,City fleet,MI_vehVan_vehicle01_20_m_veh_glass_red,120
+shadow 0,City fleet,MI_vehVan_vehicle01_19_m_veh_glass_inner,120
+shadow 0,City fleet,MI_vehVan_vehicle01_16_m_veh_glass,120
+shadow 0,City fleet,MI_vehVan_vehicle01_17_m_veh_glass_amber,120
+shadow 0,City fleet,MI_vehVan_vehicle01_15_m_veh_glass_amber_inner,120
+shadow 0,City fleet,MI_vehVan_vehicle01_12_m_veh_window,120
+shadow 0,City fleet,MI_vehVan_vehicle01_23_m_veh_windshield,120
+shadow 1,terrain and water,coastal-stucco-3,120
+shadow 1,terrain and water,outlying-clay-roof,120
+shadow 1,terrain and water,outlying-shaded-openings,120
+shadow 1,terrain and water,coastal-stucco-0,120
+shadow 1,terrain and water,coastal-stucco-1,120
+shadow 1,terrain and water,outlying-weathered-tin,120
+shadow 1,terrain and water,coastal-stucco-2,120
+shadow 1,vegetation,weathered-workshop-standing-seam,120
+shadow 1,vegetation,workshop-exposed-clapboard,120
+shadow 1,vegetation,original-motorworks-sign,120
+shadow 1,vegetation,salt-faded-shed-roof,120
+shadow 1,vegetation,cut-asphalt-edge,120
+shadow 1,vegetation,maintenance-skiff-faded-teal,120
+shadow 1,vegetation,deposited-leaf-litter-slab,120
+shadow 1,terrain and water,deposited-leaf-litter-turf,120
+shadow 1,vegetation,Grass Medium 02 photographic blades,120
+shadow 1,vegetation,road-and-workshop-lamp-lenses,120
+shadow 1,vegetation,road-centre-ochre,120
+shadow 1,vegetation,turnaround-road-asphalt,120
+shadow 1,hero coupe,driver-acetate-frame,120
+shadow 1,vegetation,original-concrete,120
+shadow 1,hero coupe,driver-hair-locks,120
+shadow 1,hero coupe,driver-cropped-dark-hair,120
+shadow 1,hero coupe,Lee Perry-Smith photographic skin,120
+shadow 1,hero coupe,driver-ribbed-crewneck,120
+shadow 1,hero coupe,carconcept-License,120
+shadow 1,vegetation,preservative-treated-wood,120
+shadow 1,vegetation,unlit-interior-wood,120
+shadow 1,vegetation,original-metal,120
+shadow 1,vegetation,local-repair-seams,120
+shadow 1,vegetation,licensed-tree-branches: shared wind,120
+shadow 1,vegetation,licensed-tree-leaves: shared wind,120
+shadow 1,vegetation,licensed-tree-trunk: shared wind,120
+shadow 1,vegetation,painted-marina-trim,120
+shadow 1,vegetation,original-wood,120
+shadow 1,vegetation,marina-standing-seam,120
+shadow 1,vegetation,tidehouse-exposed-clapboard,120
+shadow 1,vegetation,original-tidehouse-sign,120
+shadow 1,vegetation,marina-road-sign,120
+shadow 1,vegetation,safety-ring-painted-cork,120
+shadow 1,vegetation,speed-limit-103,120
+shadow 1,vegetation,faded-woven-windsock,120
+shadow 1,terrain and water,Upholstery and canopy,120
+shadow 1,terrain and water,Rails and steering gear,120
+shadow 1,terrain and water,Moulded deck and gunwales,120
+shadow 1,terrain and water,Outboard and rub rail,120
+shadow 1,terrain and water,Painted hull,120
+shadow 1,terrain and water,Flotation ring,120
+shadow 1,City fleet,MI_vehVan_vehicle09_3_m_veh_glass_red,120
+shadow 1,City fleet,MI_vehVan_vehicle09_2_m_veh_glass_red_inner,120
+shadow 1,City fleet,MI_vehVan_vehicle09_5_mi_veh_glass,120
+shadow 1,City fleet,MI_vehVan_vehicle09_4_m_veh_glass_inner,120
+shadow 1,City fleet,MI_vehVan_vehicle09_1_m_veh_glass_amber,120
+shadow 1,City fleet,MI_vehVan_vehicle09_0_m_veh_glass_amber_inner,120
+shadow 1,City fleet,MI_vehVan_vehicle09_6_m_veh_window,120
+shadow 1,City fleet,MI_vehVan_vehicle09_17_m_veh_windshield,120
+shadow 1,vegetation,marina-window-glass,120
+shadow 2,terrain and water,coastal-stucco-3,120
+shadow 2,terrain and water,outlying-clay-roof,120
+shadow 2,terrain and water,outlying-shaded-openings,120
+shadow 2,terrain and water,coastal-stucco-0,120
+shadow 2,terrain and water,coastal-stucco-1,120
+shadow 2,terrain and water,outlying-weathered-tin,120
+shadow 2,terrain and water,coastal-stucco-2,120
+shadow 2,terrain and water,causeway-paving,120
+shadow 2,terrain and water,causeway-riprap,120
+shadow 2,terrain and water,bridge-concrete,120
+shadow 2,vegetation,speed-limit--104,120
+shadow 2,terrain and water,harbor-steel,120
+shadow 2,vegetation,weathered-workshop-standing-seam,120
+shadow 2,vegetation,workshop-exposed-clapboard,120
+shadow 2,vegetation,original-motorworks-sign,120
+shadow 2,vegetation,salt-faded-shed-roof,120
+shadow 2,vegetation,cut-asphalt-edge,120
+shadow 2,vegetation,maintenance-skiff-faded-teal,120
+shadow 2,vegetation,deposited-leaf-litter-slab,120
+shadow 2,terrain and water,deposited-leaf-litter-turf,120
+shadow 2,vegetation,Grass Medium 02 photographic blades,120
+shadow 2,vegetation,road-and-workshop-lamp-lenses,120
+shadow 2,vegetation,road-centre-ochre,120
+shadow 2,vegetation,turnaround-road-asphalt,120
+shadow 2,hero coupe,driver-acetate-frame,120
+shadow 2,vegetation,original-concrete,120
+shadow 2,hero coupe,driver-hair-locks,120
+shadow 2,hero coupe,driver-cropped-dark-hair,120
+shadow 2,hero coupe,Lee Perry-Smith photographic skin,120
+shadow 2,hero coupe,driver-ribbed-crewneck,120
+shadow 2,hero coupe,carconcept-License,120
+shadow 2,vegetation,preservative-treated-wood,120
+shadow 2,vegetation,unlit-interior-wood,120
+shadow 2,vegetation,original-metal,120
+shadow 2,vegetation,local-repair-seams,120
+shadow 2,vegetation,licensed-tree-branches: shared wind,120
+shadow 2,vegetation,licensed-tree-leaves: shared wind,120
+shadow 2,vegetation,licensed-tree-trunk: shared wind,120
+shadow 2,vegetation,painted-marina-trim,120
+shadow 2,vegetation,original-wood,120
+shadow 2,vegetation,marina-standing-seam,120
+shadow 2,vegetation,tidehouse-exposed-clapboard,120
+shadow 2,vegetation,original-tidehouse-sign,120
+shadow 2,vegetation,marina-road-sign,120
+shadow 2,vegetation,safety-ring-painted-cork,120
+shadow 2,vegetation,speed-limit-103,120
+shadow 2,vegetation,faded-woven-windsock,120
+shadow 2,terrain and water,Upholstery and canopy,120
+shadow 2,terrain and water,Rails and steering gear,120
+shadow 2,terrain and water,Moulded deck and gunwales,120
+shadow 2,terrain and water,Outboard and rub rail,120
+shadow 2,terrain and water,Painted hull,120
+shadow 2,terrain and water,Flotation ring,120
+shadow 2,City fleet,MI_vehVan_vehicle09_3_m_veh_glass_red,120
+shadow 2,City fleet,MI_vehVan_vehicle09_2_m_veh_glass_red_inner,120
+shadow 2,City fleet,MI_vehVan_vehicle09_5_mi_veh_glass,120
+shadow 2,City fleet,MI_vehVan_vehicle09_4_m_veh_glass_inner,120
+shadow 2,City fleet,MI_vehVan_vehicle09_1_m_veh_glass_amber,120
+shadow 2,City fleet,MI_vehVan_vehicle09_0_m_veh_glass_amber_inner,120
+shadow 2,City fleet,MI_vehVan_vehicle09_6_m_veh_window,120
+shadow 2,City fleet,MI_vehVan_vehicle09_17_m_veh_windshield,120
+shadow 2,vegetation,marina-window-glass,120
+main scene,terrain and water,outlying-salt-pine-and-live-oak,120
+main scene,terrain and water,coastal-stucco-3,120
+main scene,terrain and water,coastal-stucco-1,120
+main scene,City fleet,MI_vehTruck_vehicle04_6_m_veh_metal_steel,120
+main scene,City fleet,MI_vehTruck_vehicle04_5_m_veh_rubber_smooth,120
+main scene,City fleet,MI_vehTruck_vehicle04_15_m_veh_light,120
+main scene,City fleet,MI_vehTruck_vehicle04_7_m_veh_plastic_matte,120
+main scene,City fleet,MI_vehTruck_vehicle04_2_m_veh_metal_chrome,120
+main scene,City fleet,MI_vehTruck_vehicle04_1_m_veh_carpaint,120
+main scene,City fleet,MI_vehTruck_vehicle04_0_m_veh_undercar,120
+main scene,City fleet,MI_vehTruck_vehicle04_4_m_veh_plastic_gloss,120
+main scene,City fleet,MI_vehTruck_vehicle04_9_m_veh_interior,120
+main scene,vegetation,service-yard-aerial-asphalt,120
+main scene,vegetation,cut-asphalt-edge,120
+main scene,City fleet,MI_vehTruck_vehicle04_8_m_veh_mirror,120
+main scene,vegetation,forecourt-corner-asphalt,120
+main scene,vegetation,deposited-leaf-litter-slab,120
+main scene,terrain and water,deposited-leaf-litter-turf,120
+main scene,City fleet,MI_vehTruck_vehicle04_12_m_veh_engine,120
+main scene,terrain and water,outlying-shaded-openings,120
+main scene,terrain and water,coastal-stucco-0,120
+main scene,vegetation,preservative-treated-wood,120
+main scene,vegetation,road-aggregate-repairs,120
+main scene,vegetation,road-centre-ochre,120
+main scene,terrain and water,coastal-stucco-2,120
+main scene,vegetation,worn-edge-line,120
+main scene,vegetation,worn-centre-line,120
+main scene,vegetation,travel-worn-road-asphalt,120
+main scene,vegetation,licensed-tree-branches: shared wind,120
+main scene,vegetation,licensed-tree-leaves: shared wind,120
+main scene,vegetation,licensed-tree-trunk: shared wind,120
+main scene,vegetation,road-and-workshop-lamp-lenses,120
+main scene,vegetation,original-metal,120
+main scene,vegetation,unlit-interior-wood,120
+main scene,vegetation,painted-marina-trim,120
+main scene,vegetation,dry-leaves-at-the-curb,120
+main scene,vegetation,original-wood,120
+main scene,vegetation,walk-brushed-concrete,120
+main scene,vegetation,local-repair-seams,120
+main scene,City fleet,MI_vehVan_vehicle09_7_m_veh_metal_chrome,120
+main scene,City fleet,MI_vehVan_vehicle09_20_m_veh_mirror,120
+main scene,City fleet,MI_vehVan_vehicle09_18_m_veh_engine,120
+main scene,City fleet,MI_vehVan_vehicle09_21_m_veh_rubber_smooth,120
+main scene,City fleet,MI_vehVan_vehicle09_9_m_veh_plastic_gloss,120
+main scene,City fleet,MI_vehVan_vehicle09_10_m_veh_light,120
+main scene,City fleet,MI_vehVan_vehicle09_12_m_veh_metal_steel,120
+main scene,City fleet,MI_vehVan_vehicle09_13_m_veh_plastic_matte,120
+main scene,City fleet,MI_vehVan_vehicle09_16_m_veh_undercar,120
+main scene,City fleet,MI_vehVan_vehicle09_22_m_veh_interior,120
+main scene,vegetation,marina-standing-seam,120
+main scene,vegetation,safety-ring-painted-cork,120
+main scene,vegetation,tidehouse-exposed-clapboard,120
+main scene,vegetation,original-tidehouse-sign,120
+main scene,vegetation,faded-woven-windsock,120
+main scene,vegetation,marina-road-sign,120
+main scene,vegetation,speed-limit-103,120
+main scene,City fleet,MI_vehVan_vehicle01_10_m_veh_interior,120
+main scene,City fleet,MI_vehVan_vehicle01_4_m_veh_rubber_smooth,120
+main scene,City fleet,MI_vehVan_vehicle01_7_m_veh_carpaint,120
+main scene,City fleet,MI_vehVan_vehicle01_3_m_veh_light,120
+main scene,City fleet,MI_vehVan_vehicle01_6_m_veh_plastic_gloss,120
+main scene,City fleet,MI_vehVan_vehicle01_5_m_veh_metal_chrome,120
+main scene,City fleet,MI_vehVan_vehicle01_13_m_veh_metal_steel,120
+main scene,City fleet,MI_vehVan_vehicle01_11_m_veh_plastic_matte,120
+main scene,City fleet,MI_vehVan_vehicle01_9_m_veh_mirror,120
+main scene,City fleet,MI_vehVan_vehicle01_14_m_veh_engine,120
+main scene,City fleet,MI_vehVan_vehicle01_23_m_veh_windshield,120
+main scene,City fleet,MI_vehVan_vehicle01_19_m_veh_glass_inner,120
+main scene,City fleet,MI_vehVan_vehicle01_16_m_veh_glass,120
+main scene,City fleet,MI_vehVan_vehicle01_15_m_veh_glass_amber_inner,120
+main scene,City fleet,MI_vehVan_vehicle01_17_m_veh_glass_amber,120
+main scene,City fleet,MI_vehVan_vehicle01_12_m_veh_window,120
+main scene,City fleet,MI_vehVan_vehicle01_20_m_veh_glass_red,120
+main scene,City fleet,MI_vehVan_vehicle01_18_m_veh_glass_red_inner,120
+main scene,terrain and water,"BIOTA coastal water: absorption, scattering, refraction",120
+main scene,City fleet,MI_vehVan_vehicle09_3_m_veh_glass_red,120
+main scene,City fleet,MI_vehVan_vehicle09_2_m_veh_glass_red_inner,120
+main scene,City fleet,MI_vehVan_vehicle09_5_mi_veh_glass,120
+main scene,City fleet,MI_vehVan_vehicle09_4_m_veh_glass_inner,120
+main scene,City fleet,MI_vehVan_vehicle09_1_m_veh_glass_amber,120
+main scene,City fleet,MI_vehVan_vehicle09_0_m_veh_glass_amber_inner,120
+main scene,City fleet,MI_vehVan_vehicle09_6_m_veh_window,120
+main scene,City fleet,MI_vehVan_vehicle09_17_m_veh_windshield,120
+main scene,vegetation,marina-window-glass,120
+main scene,City fleet,MI_vehTruck_vehicle04_21_m_veh_windshield,120
+main scene,vegetation,forecourt-wheel-and-service-wear,120
+main scene,City fleet,MI_vehTruck_vehicle04_10_m_veh_window,120
+main scene,City fleet,MI_vehTruck_vehicle04_11_m_veh_glass,120
+main scene,City fleet,MI_vehTruck_vehicle04_16_m_veh_glass_amber_inner,120
+main scene,City fleet,MI_vehTruck_vehicle04_17_m_veh_glass_amber,120
+main scene,City fleet,MI_vehTruck_vehicle04_19_m_veh_glass_red_inner,120
+main scene,City fleet,MI_vehTruck_vehicle04_18_m_veh_glass_red,120
+GI input,RTT,RTT,120
+SSGI,SSGI,SSGI,120
+GI composition,RTT,RTT,120
+temporal resolve,TRAA,TRAA.resolve,120
+presentation,Bloom [ High Pass ],Bloom_highPass,120
+presentation,Bloom [ High Pass ],Bloom_comp,120
+presentation,Post-Processing,PostProcessing,120
+traffic reflections,City fleet,MI_vehTruck_vehicle04_6_m_veh_metal_steel,119
+traffic reflections,City fleet,MI_vehTruck_vehicle04_5_m_veh_rubber_smooth,119
+traffic reflections,City fleet,MI_vehTruck_vehicle04_15_m_veh_light,119
+traffic reflections,City fleet,MI_vehTruck_vehicle04_2_m_veh_metal_chrome,119
+traffic reflections,City fleet,MI_vehTruck_vehicle04_7_m_veh_plastic_matte,119
+traffic reflections,City fleet,MI_vehTruck_vehicle04_0_m_veh_undercar,119
+traffic reflections,City fleet,MI_vehTruck_vehicle04_4_m_veh_plastic_gloss,119
+traffic reflections,City fleet,MI_vehTruck_vehicle04_1_m_veh_carpaint,119
+traffic reflections,City fleet,MI_vehTruck_vehicle04_9_m_veh_interior,119
+traffic reflections,City fleet,MI_vehTruck_vehicle04_8_m_veh_mirror,119
+traffic reflections,City fleet,MI_vehTruck_vehicle04_12_m_veh_engine,119
+traffic reflections,City fleet,MI_vehVan_vehicle09_18_m_veh_engine,119
+traffic reflections,City fleet,MI_vehVan_vehicle09_7_m_veh_metal_chrome,119
+traffic reflections,City fleet,MI_vehVan_vehicle09_20_m_veh_mirror,119
+traffic reflections,City fleet,MI_vehVan_vehicle09_21_m_veh_rubber_smooth,119
+traffic reflections,City fleet,MI_vehVan_vehicle09_10_m_veh_light,119
+traffic reflections,City fleet,MI_vehVan_vehicle09_9_m_veh_plastic_gloss,119
+traffic reflections,City fleet,MI_vehVan_vehicle09_13_m_veh_plastic_matte,119
+traffic reflections,City fleet,MI_vehVan_vehicle09_12_m_veh_metal_steel,119
+traffic reflections,City fleet,MI_vehVan_vehicle09_16_m_veh_undercar,119
+traffic reflections,City fleet,MI_vehVan_vehicle09_22_m_veh_interior,119
+traffic reflections,City fleet,MI_vehVan_vehicle01_10_m_veh_interior,119
+traffic reflections,City fleet,MI_vehVan_vehicle01_4_m_veh_rubber_smooth,119
+traffic reflections,City fleet,MI_vehVan_vehicle01_3_m_veh_light,119
+traffic reflections,City fleet,MI_vehVan_vehicle01_11_m_veh_plastic_matte,119
+traffic reflections,City fleet,MI_vehVan_vehicle01_7_m_veh_carpaint,119
+traffic reflections,City fleet,MI_vehVan_vehicle01_6_m_veh_plastic_gloss,119
+traffic reflections,City fleet,MI_vehVan_vehicle01_5_m_veh_metal_chrome,119
+traffic reflections,City fleet,MI_vehVan_vehicle01_13_m_veh_metal_steel,119
+traffic reflections,City fleet,MI_vehVan_vehicle01_9_m_veh_mirror,119
+traffic reflections,City fleet,MI_vehVan_vehicle01_14_m_veh_engine,119
+main scene,other vehicles,sedan-contact-occlusion,114
+main scene,hero coupe,carconcept-Paint 1 Carmine,111
+main scene,hero coupe,carconcept-Mechanical,111
+main scene,hero coupe,carconcept-Paint 2 Carmine,111
+traffic reflections,hero coupe,carconcept-Paint 1 Carmine,111
+traffic reflections,hero coupe,carconcept-Paint 2 Carmine,111
+traffic reflections,hero coupe,carconcept-Mechanical,110
+main scene,hero coupe,carconcept-Panel Sides,106
+main scene,hero coupe,carconcept-Signallight,106
+traffic reflections,hero coupe,carconcept-Signallight,106
+main scene,hero coupe,carconcept-Floormat,105
+main scene,hero coupe,carconcept-Interior 2,105
+main scene,hero coupe,carconcept-Brakelight,105
+traffic reflections,hero coupe,carconcept-Panel Sides,105
+traffic reflections,hero coupe,carconcept-Brakelight,105
+main scene,hero coupe,carconcept-License,104
+traffic reflections,hero coupe,carconcept-Floormat,104
+traffic reflections,hero coupe,carconcept-Interior 2,104
+traffic reflections,hero coupe,carconcept-License,103
+main scene,hero coupe,carconcept-Mirror,102
+traffic reflections,hero coupe,carconcept-Mirror,102
+main scene,hero coupe,driver-trouser-fabric,96
+main scene,hero coupe,Lee Perry-Smith photographic skin,96
+main scene,hero coupe,driver-cropped-dark-hair,96
+main scene,hero coupe,driver-ribbed-crewneck,96
+main scene,hero coupe,driver-hair-locks,96
+traffic reflections,hero coupe,driver-trouser-fabric,96
+traffic reflections,hero coupe,Lee Perry-Smith photographic skin,96
+traffic reflections,hero coupe,driver-cropped-dark-hair,96
+traffic reflections,hero coupe,driver-hair-locks,96
+main scene,City fleet,MI_vehCar_vehicle03_11_m_veh_tire,95
+main scene,hero coupe,carconcept-Headlight,95
+main scene,hero coupe,driver-acetate-frame,95
+traffic reflections,hero coupe,driver-acetate-frame,95
+traffic reflections,hero coupe,driver-ribbed-crewneck,95
+main scene,hero coupe,carconcept-Dashboard,94
+traffic reflections,hero coupe,carconcept-Headlight,94
+traffic reflections,hero coupe,carconcept-Dashboard,93
+traffic reflections,City fleet,MI_vehCar_vehicle03_11_m_veh_tire,92
+main scene,City fleet,MI_vehCar_vehicle03_10_m_veh_rim,91
+traffic reflections,City fleet,MI_vehCar_vehicle03_10_m_veh_rim,88
+main scene,City fleet,MI_vehCar_vehicle03_17_m_veh_undercar,73
+traffic reflections,City fleet,MI_vehCar_vehicle03_17_m_veh_undercar,70
+main scene,terrain and water,Rails and steering gear,54
+main scene,terrain and water,Outboard and rub rail,54
+main scene,terrain and water,Moulded deck and gunwales,54
+main scene,terrain and water,Painted hull,54
+main scene,terrain and water,Upholstery and canopy,52
+main scene,terrain and water,Flotation ring,46
+main scene,City fleet,MI_vehCar_vehicle03_12_m_veh_carpaint,41
+traffic reflections,City fleet,MI_vehCar_vehicle03_12_m_veh_carpaint,41
+main scene,City fleet,MI_vehCar_vehicle03_13_m_veh_metal_chrome,40
+main scene,City fleet,MI_vehCar_vehicle03_15_m_veh_light,40
+main scene,City fleet,MI_vehCar_vehicle03_5_m_veh_glass_amber_inner,40
+main scene,City fleet,MI_vehCar_vehicle03_3_m_veh_glass_amber,40
+main scene,City fleet,MI_vehCar_vehicle03_0_m_veh_glass,40
+traffic reflections,City fleet,MI_vehCar_vehicle03_13_m_veh_metal_chrome,40
+main scene,City fleet,MI_vehCar_vehicle03_7_m_veh_rubber_smooth,39
+traffic reflections,City fleet,MI_vehCar_vehicle03_15_m_veh_light,39
+traffic reflections,City fleet,MI_vehCar_vehicle03_7_m_veh_rubber_smooth,39
+main scene,City fleet,MI_vehCar_vehicle03_19_m_veh_interior,38
+traffic reflections,City fleet,MI_vehCar_vehicle03_19_m_veh_interior,38
+main scene,City fleet,MI_vehCar_vehicle03_4_m_veh_glass_inner,37
+main scene,City fleet,MI_vehCar_vehicle03_2_m_veh_glass_red,37
+main scene,City fleet,MI_vehCar_vehicle03_1_m_veh_glass_red_inner,37
+main scene,City fleet,MI_vehCar_vehicle03_18_m_veh_plastic_matte,35
+traffic reflections,City fleet,MI_vehCar_vehicle03_18_m_veh_plastic_matte,35
+main scene,City fleet,MI_vehCar_vehicle03_8_m_veh_window,33
+main scene,City fleet,MI_vehCar_vehicle03_16_m_veh_plastic_gloss,32
+traffic reflections,City fleet,MI_vehCar_vehicle03_16_m_veh_plastic_gloss,32
+main scene,City fleet,MI_vehCar_vehicle03_21_m_veh_mirror,26
+traffic reflections,City fleet,MI_vehCar_vehicle03_21_m_veh_mirror,26
+main scene,City fleet,MI_vehCar_vehicle03_6_m_veh_windshield,24
+main scene,City fleet,MI_vehCar_vehicle03_20_m_veh_engine,21
+traffic reflections,City fleet,MI_vehCar_vehicle03_20_m_veh_engine,21

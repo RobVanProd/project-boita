@@ -1,0 +1,316 @@
+{
+  "bundle": "f91b0cb1d3c639527aaa1e3f95f3b9b9b5038e7974b2d5d296dbede2f53aec00",
+  "recipe": "2a82e245907006b9b8ebb350e1f58861f424419df1869d2275440feddfbd0d26",
+  "settings": {
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "backend": "webgpu",
+    "commit": "471faf2155cf420afd2b655b87a1528784ad99a9",
+    "detail": [
+      {
+        "slot": 0,
+        "model": "city-04",
+        "panels": [
+          {
+            "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+            "variant": "close",
+            "triangles": 101060
+          },
+          {
+            "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+            "variant": "close",
+            "triangles": 8616
+          }
+        ]
+      },
+      {
+        "slot": 5,
+        "model": "city-04",
+        "panels": [
+          {
+            "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+            "variant": "standard",
+            "triangles": 4778
+          },
+          {
+            "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+            "variant": "standard",
+            "triangles": 262
+          }
+        ]
+      }
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "focus": true,
+    "visibility": "visible",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "pipelines": [
+    {
+      "frame": 66,
+      "pass": "main scene",
+      "family": "terrain and water",
+      "material": "Moulded deck and gunwales",
+      "method": "createRenderPipeline",
+      "label": "renderPipeline_Moulded deck and gunwales_884"
+    },
+    {
+      "frame": 71,
+      "pass": "main scene",
+      "family": "terrain and water",
+      "material": "(unnamed)",
+      "method": "createRenderPipeline",
+      "label": "renderPipeline_MeshPhysicalMaterial_889"
+    },
+    {
+      "frame": 71,
+      "pass": "main scene",
+      "family": "terrain and water",
+      "material": "(unnamed)",
+      "method": "createRenderPipeline",
+      "label": "renderPipeline_MeshPhysicalMaterial_889"
+    },
+    {
+      "frame": 72,
+      "pass": "main scene",
+      "family": "terrain and water",
+      "material": "(unnamed)",
+      "method": "createRenderPipeline",
+      "label": "renderPipeline_MeshStandardMaterial_895"
+    }
+  ],
+  "observerEvents": [
+    {
+      "type": "longtask",
+      "start": 43873.30000000447,
+      "ms": 67
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 43873.10000000149,
+      "ms": 67.80000000447035
+    },
+    {
+      "type": "longtask",
+      "start": 44210.70000000298,
+      "ms": 90
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 43977,
+      "ms": 166.60000000149012
+    },
+    {
+      "type": "longtask",
+      "start": 44301.60000000149,
+      "ms": 60
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 44210.60000000149,
+      "ms": 90.70000000298023
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 44301.30000000447,
+      "ms": 61.100000001490116
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 44362.60000000149,
+      "ms": 258.80000000447035
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 44621.5,
+      "ms": 150.10000000149012
+    }
+  ],
+  "pacing": {
+    "foreground": {
+      "visibility": "visible",
+      "focused": true,
+      "screen": [
+        1920,
+        1080
+      ],
+      "emptyPageRafMs": {
+        "mean": 20.108,
+        "p50": 18.0,
+        "p95": 18.2,
+        "p99": 215.4,
+        "maximum": 215.4
+      },
+      "runs": [
+        {
+          "run": 0,
+          "cameraEvents": 120,
+          "intervalMs": {
+            "mean": 44.782,
+            "p50": 36.2,
+            "p95": 54.4,
+            "p99": 216.9,
+            "maximum": 306
+          },
+          "cpuSubmitMs": {
+            "mean": 36.943,
+            "p50": 35.85,
+            "p95": 48,
+            "p99": 71.2,
+            "maximum": 94.5
+          }
+        },
+        {
+          "run": 1,
+          "cameraEvents": 120,
+          "intervalMs": {
+            "mean": 38.113,
+            "p50": 36.2,
+            "p95": 54.3,
+            "p99": 54.3,
+            "maximum": 54.4
+          },
+          "cpuSubmitMs": {
+            "mean": 35.059,
+            "p50": 35.4,
+            "p95": 39.5,
+            "p99": 42.9,
+            "maximum": 43.4
+          }
+        },
+        {
+          "run": 2,
+          "cameraEvents": 120,
+          "intervalMs": {
+            "mean": 37.07,
+            "p50": 36.2,
+            "p95": 54.3,
+            "p99": 54.3,
+            "maximum": 54.3
+          },
+          "cpuSubmitMs": {
+            "mean": 34.142,
+            "p50": 34.85,
+            "p95": 37.5,
+            "p99": 38.1,
+            "maximum": 39
+          }
+        },
+        {
+          "run": 3,
+          "cameraEvents": 120,
+          "intervalMs": {
+            "mean": 39.446,
+            "p50": 36.2,
+            "p95": 54.3,
+            "p99": 54.4,
+            "maximum": 54.5
+          },
+          "cpuSubmitMs": {
+            "mean": 36.355,
+            "p50": 36.2,
+            "p95": 41,
+            "p99": 46.1,
+            "maximum": 52.2
+          }
+        }
+      ]
+    },
+    "headless": {
+      "visibility": "visible",
+      "focused": true,
+      "screen": [
+        1920,
+        1080
+      ],
+      "emptyPageRafMs": {
+        "mean": 20.717,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 269.7,
+        "maximum": 269.7
+      },
+      "runs": [
+        {
+          "run": 0,
+          "cameraEvents": 120,
+          "intervalMs": {
+            "mean": 37.194,
+            "p50": 36.1,
+            "p95": 36.3,
+            "p99": 179,
+            "maximum": 287
+          },
+          "cpuSubmitMs": {
+            "mean": 30.893,
+            "p50": 30.0,
+            "p95": 32.7,
+            "p99": 64.6,
+            "maximum": 84.2
+          }
+        },
+        {
+          "run": 1,
+          "cameraEvents": 120,
+          "intervalMs": {
+            "mean": 32.157,
+            "p50": 36.1,
+            "p95": 36.3,
+            "p99": 36.4,
+            "maximum": 36.4
+          },
+          "cpuSubmitMs": {
+            "mean": 29.965,
+            "p50": 29.85,
+            "p95": 32.4,
+            "p99": 34.5,
+            "maximum": 34.6
+          }
+        },
+        {
+          "run": 2,
+          "cameraEvents": 120,
+          "intervalMs": {
+            "mean": 34.166,
+            "p50": 36.2,
+            "p95": 36.3,
+            "p99": 36.4,
+            "maximum": 52.5
+          },
+          "cpuSubmitMs": {
+            "mean": 31.98,
+            "p50": 32.2,
+            "p95": 33.5,
+            "p99": 34.2,
+            "maximum": 36.2
+          }
+        },
+        {
+          "run": 3,
+          "cameraEvents": 120,
+          "intervalMs": {
+            "mean": 35.429,
+            "p50": 36.2,
+            "p95": 53.6,
+            "p99": 54.5,
+            "maximum": 54.7
+          },
+          "cpuSubmitMs": {
+            "mean": 32.97,
+            "p50": 32.2,
+            "p95": 41,
+            "p99": 51.6,
+            "maximum": 52.8
+          }
+        }
+      ]
+    }
+  }
+}

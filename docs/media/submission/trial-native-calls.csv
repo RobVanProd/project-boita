@@ -1,0 +1,77 @@
+build,pass,family,frames,draws,uniformWrites,uniformBytes,allBufferWrites,allBufferBytes
+baseline,GI composition,RTT,120,120,0,0,0,0
+baseline,GI composition,pass setup,120,0,0,0,0,0
+baseline,GI input,RTT,120,120,0,0,0,0
+baseline,GI input,pass setup,120,0,0,0,0,0
+baseline,SSGI,SSGI,120,120,120,17280,120,17280
+baseline,SSGI,pass setup,120,0,0,0,0,0
+baseline,main scene,City fleet,120,25062,79996,24287840,79996,24287840
+baseline,main scene,hero coupe,120,6837,23945,6429952,23945,6429952
+baseline,main scene,other vehicles,120,114,226,65088,226,65088
+baseline,main scene,pass setup,120,0,0,0,0,0
+baseline,main scene,terrain and water,120,8000,19329,8837456,21233,23074616
+baseline,main scene,vegetation,120,21449,106145,140032304,106145,140032304
+baseline,presentation,Bloom [ High Pass ],120,1440,2640,480000,2640,480000
+baseline,presentation,Post-Processing,120,120,0,0,0,0
+baseline,presentation,pass setup,120,0,0,0,0,0
+baseline,shadow 0,City fleet,120,15120,8935,633408,8935,633408
+baseline,shadow 0,built environment,120,330,374,26944,374,26944
+baseline,shadow 0,hero coupe,120,5280,6272,524832,6272,524832
+baseline,shadow 0,pass setup,120,0,0,0,0,0
+baseline,shadow 0,terrain and water,120,1080,536,3263488,536,3263488
+baseline,shadow 0,vegetation,120,14510,38100,28275696,38940,30456816
+baseline,shadow 1,City fleet,120,19320,13248,918912,13248,918912
+baseline,shadow 1,built environment,120,1080,1145,78016,1145,78016
+baseline,shadow 1,hero coupe,120,5280,6272,524832,6272,524832
+baseline,shadow 1,pass setup,120,0,0,0,0,0
+baseline,shadow 1,terrain and water,120,2280,1948,3368064,1948,3368064
+baseline,shadow 1,vegetation,120,18316,52828,37905616,53668,43742416
+baseline,shadow 2,City fleet,120,19320,13248,918912,13248,918912
+baseline,shadow 2,built environment,120,1080,1145,78016,1145,78016
+baseline,shadow 2,hero coupe,120,5280,6272,524832,6272,524832
+baseline,shadow 2,pass setup,120,0,0,0,0,0
+baseline,shadow 2,terrain and water,120,2760,1948,3368064,1948,3368064
+baseline,shadow 2,vegetation,120,19589,57177,39606416,58017,45443216
+baseline,temporal resolve,TRAA,120,120,120,46080,120,46080
+baseline,temporal resolve,pass setup,120,0,0,0,0,0
+baseline,traffic reflections,City fleet,120,19521,23193,2685744,23193,2685744
+baseline,traffic reflections,hero coupe,120,6103,8235,973488,8235,973488
+baseline,traffic reflections,pass setup,120,0,0,0,0,0
+wind-commands,GI composition,RTT,120,120,0,0,0,0
+wind-commands,GI composition,pass setup,120,0,0,0,0,0
+wind-commands,GI input,RTT,120,120,0,0,0,0
+wind-commands,GI input,pass setup,120,0,0,0,0,0
+wind-commands,SSGI,SSGI,120,120,120,17280,120,17280
+wind-commands,SSGI,pass setup,120,0,0,0,0,0
+wind-commands,main scene,City fleet,120,25062,79996,24287840,79996,24287840
+wind-commands,main scene,hero coupe,120,6837,23945,6429952,23945,6429952
+wind-commands,main scene,other vehicles,120,114,226,65088,226,65088
+wind-commands,main scene,pass setup,120,0,0,0,0,0
+wind-commands,main scene,terrain and water,120,8000,19329,8837456,21233,23074616
+wind-commands,main scene,vegetation,120,21449,91897,137526592,91897,137526592
+wind-commands,presentation,Bloom [ High Pass ],120,1440,2640,480000,2640,480000
+wind-commands,presentation,Post-Processing,120,120,0,0,0,0
+wind-commands,presentation,pass setup,120,0,0,0,0,0
+wind-commands,shadow 0,City fleet,120,15120,8935,633408,8935,633408
+wind-commands,shadow 0,built environment,120,330,374,26944,374,26944
+wind-commands,shadow 0,hero coupe,120,5280,6272,524832,6272,524832
+wind-commands,shadow 0,pass setup,120,0,0,0,0,0
+wind-commands,shadow 0,terrain and water,120,1080,536,3263488,536,3263488
+wind-commands,shadow 0,vegetation,120,14510,32634,27576048,33474,29757168
+wind-commands,shadow 1,City fleet,120,19320,13248,918912,13248,918912
+wind-commands,shadow 1,built environment,120,1080,1145,78016,1145,78016
+wind-commands,shadow 1,hero coupe,120,5280,6272,524832,6272,524832
+wind-commands,shadow 1,pass setup,120,0,0,0,0,0
+wind-commands,shadow 1,terrain and water,120,2280,1948,3368064,1948,3368064
+wind-commands,shadow 1,vegetation,120,18316,45028,36907216,45868,42744016
+wind-commands,shadow 2,City fleet,120,19320,13248,918912,13248,918912
+wind-commands,shadow 2,built environment,120,1080,1145,78016,1145,78016
+wind-commands,shadow 2,hero coupe,120,5280,6272,524832,6272,524832
+wind-commands,shadow 2,pass setup,120,0,0,0,0,0
+wind-commands,shadow 2,terrain and water,120,2760,1948,3368064,1948,3368064
+wind-commands,shadow 2,vegetation,120,19589,48684,38519312,49524,44356112
+wind-commands,temporal resolve,TRAA,120,120,120,46080,120,46080
+wind-commands,temporal resolve,pass setup,120,0,0,0,0,0
+wind-commands,traffic reflections,City fleet,120,19521,23193,2685744,23193,2685744
+wind-commands,traffic reflections,hero coupe,120,6103,8235,973488,8235,973488
+wind-commands,traffic reflections,pass setup,120,0,0,0,0,0

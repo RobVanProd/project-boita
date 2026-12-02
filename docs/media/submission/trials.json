@@ -1,0 +1,358 @@
+{
+  "baseline-repeat": {
+    "bundle": "f91b0cb1d3c639527aaa1e3f95f3b9b9b5038e7974b2d5d296dbede2f53aec00",
+    "variant": "stills",
+    "startupPreparation": null,
+    "runs": [
+      {
+        "run": 0,
+        "fps": 24.99,
+        "meanIntervalMs": 40.019,
+        "p95IntervalMs": 70.5,
+        "maxIntervalMs": 304,
+        "medianSubmitMs": 31.2
+      },
+      {
+        "run": 1,
+        "fps": 28.39,
+        "meanIntervalMs": 35.225,
+        "p95IntervalMs": 53.1,
+        "maxIntervalMs": 54.3,
+        "medianSubmitMs": 32.85
+      },
+      {
+        "run": 2,
+        "fps": 32.19,
+        "meanIntervalMs": 31.062,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.4,
+        "medianSubmitMs": 28.75
+      },
+      {
+        "run": 3,
+        "fps": 31.55,
+        "meanIntervalMs": 31.692,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.3,
+        "medianSubmitMs": 28.75
+      }
+    ]
+  },
+  "spatial": {
+    "bundle": "09406da52458dda1c65cda06257de389972b703abf69ee2763f18fffd7157a47",
+    "variant": "stills",
+    "startupPreparation": null,
+    "runs": [
+      {
+        "run": 0,
+        "fps": 30.26,
+        "meanIntervalMs": 33.046,
+        "p95IntervalMs": 36.8,
+        "maxIntervalMs": 285.2,
+        "medianSubmitMs": 26.1
+      },
+      {
+        "run": 1,
+        "fps": 36.04,
+        "meanIntervalMs": 27.749,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.4,
+        "medianSubmitMs": 25.7
+      },
+      {
+        "run": 2,
+        "fps": 35.01,
+        "meanIntervalMs": 28.562,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.3,
+        "medianSubmitMs": 26.0
+      },
+      {
+        "run": 3,
+        "fps": 35.04,
+        "meanIntervalMs": 28.543,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.4,
+        "medianSubmitMs": 25.95
+      }
+    ],
+    "imageDifferencesFrom": "baseline-repeat",
+    "convergedFrameDifferences": [
+      {
+        "frame": 0,
+        "MAEon255": 0.0227,
+        "pixelsOver2": 4820,
+        "pixelsOver8": 2004,
+        "maxChannel": 61
+      },
+      {
+        "frame": 44,
+        "MAEon255": 0.0083,
+        "pixelsOver2": 1978,
+        "pixelsOver8": 301,
+        "maxChannel": 47
+      },
+      {
+        "frame": 83,
+        "MAEon255": 0.0115,
+        "pixelsOver2": 1918,
+        "pixelsOver8": 509,
+        "maxChannel": 83
+      },
+      {
+        "frame": 119,
+        "MAEon255": 0.0204,
+        "pixelsOver2": 4810,
+        "pixelsOver8": 1137,
+        "maxChannel": 52
+      }
+    ]
+  },
+  "wind": {
+    "bundle": "5f258df6d34dd3d460668e2f83d69538a29ffdb73fbbe7d5463eecd131ea0553",
+    "variant": "stills",
+    "startupPreparation": null,
+    "runs": [
+      {
+        "run": 0,
+        "fps": 28.65,
+        "meanIntervalMs": 34.91,
+        "p95IntervalMs": 36.7,
+        "maxIntervalMs": 303,
+        "medianSubmitMs": 27.7
+      },
+      {
+        "run": 1,
+        "fps": 32.78,
+        "meanIntervalMs": 30.504,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.5,
+        "medianSubmitMs": 27.5
+      },
+      {
+        "run": 2,
+        "fps": 34.48,
+        "meanIntervalMs": 29.003,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.7,
+        "medianSubmitMs": 27.0
+      },
+      {
+        "run": 3,
+        "fps": 33.86,
+        "meanIntervalMs": 29.532,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.3,
+        "medianSubmitMs": 27.1
+      }
+    ],
+    "imageDifferencesFrom": "baseline-repeat",
+    "convergedFrameDifferences": [
+      {
+        "frame": 0,
+        "MAEon255": 0.0,
+        "pixelsOver2": 0,
+        "pixelsOver8": 0,
+        "maxChannel": 1
+      },
+      {
+        "frame": 44,
+        "MAEon255": 0.0,
+        "pixelsOver2": 1,
+        "pixelsOver8": 0,
+        "maxChannel": 5
+      },
+      {
+        "frame": 83,
+        "MAEon255": 0.0,
+        "pixelsOver2": 1,
+        "pixelsOver8": 0,
+        "maxChannel": 5
+      },
+      {
+        "frame": 119,
+        "MAEon255": 0.0,
+        "pixelsOver2": 0,
+        "pixelsOver8": 0,
+        "maxChannel": 2
+      }
+    ]
+  },
+  "baseline": {
+    "bundle": "f91b0cb1d3c639527aaa1e3f95f3b9b9b5038e7974b2d5d296dbede2f53aec00",
+    "variant": "ordinary",
+    "startupPreparation": null,
+    "runs": [
+      {
+        "run": 0,
+        "fps": 26.89,
+        "meanIntervalMs": 37.194,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 287,
+        "medianSubmitMs": 30.0
+      },
+      {
+        "run": 1,
+        "fps": 31.1,
+        "meanIntervalMs": 32.157,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.4,
+        "medianSubmitMs": 29.85
+      },
+      {
+        "run": 2,
+        "fps": 29.27,
+        "meanIntervalMs": 34.166,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 52.5,
+        "medianSubmitMs": 32.2
+      },
+      {
+        "run": 3,
+        "fps": 28.23,
+        "meanIntervalMs": 35.429,
+        "p95IntervalMs": 53.6,
+        "maxIntervalMs": 54.7,
+        "medianSubmitMs": 32.2
+      }
+    ]
+  },
+  "prepared": {
+    "bundle": "f91b0cb1d3c639527aaa1e3f95f3b9b9b5038e7974b2d5d296dbede2f53aec00",
+    "variant": "prepare-launch",
+    "startupPreparation": {
+      "ms": 3430.7000000029802,
+      "parts": 9
+    },
+    "runs": [
+      {
+        "run": 0,
+        "fps": 33.01,
+        "meanIntervalMs": 30.295,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.3,
+        "medianSubmitMs": 28.1
+      },
+      {
+        "run": 1,
+        "fps": 33.32,
+        "meanIntervalMs": 30.013,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.3,
+        "medianSubmitMs": 27.9
+      },
+      {
+        "run": 2,
+        "fps": 32.81,
+        "meanIntervalMs": 30.479,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.4,
+        "medianSubmitMs": 28.2
+      },
+      {
+        "run": 3,
+        "fps": 33.01,
+        "meanIntervalMs": 30.296,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.3,
+        "medianSubmitMs": 27.9
+      }
+    ]
+  },
+  "wind-repeat": {
+    "bundle": "5f258df6d34dd3d460668e2f83d69538a29ffdb73fbbe7d5463eecd131ea0553",
+    "variant": "ordinary",
+    "startupPreparation": null,
+    "runs": [
+      {
+        "run": 0,
+        "fps": 27.58,
+        "meanIntervalMs": 36.262,
+        "p95IntervalMs": 36.4,
+        "maxIntervalMs": 306,
+        "medianSubmitMs": 29.35
+      },
+      {
+        "run": 1,
+        "fps": 31.83,
+        "meanIntervalMs": 31.42,
+        "p95IntervalMs": 36.2,
+        "maxIntervalMs": 54.3,
+        "medianSubmitMs": 28.9
+      },
+      {
+        "run": 2,
+        "fps": 32.17,
+        "meanIntervalMs": 31.087,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 36.3,
+        "medianSubmitMs": 29.2
+      },
+      {
+        "run": 3,
+        "fps": 30.73,
+        "meanIntervalMs": 32.546,
+        "p95IntervalMs": 36.3,
+        "maxIntervalMs": 52.3,
+        "medianSubmitMs": 29.6
+      }
+    ]
+  },
+  "pipelineOrigins": [
+    {
+      "frame": 66,
+      "pass": "main scene",
+      "family": "terrain and water",
+      "ancestry": [
+        "Moulded deck and gunwales",
+        "BIOTA 6 metre coastal launch",
+        "Coastal water and launch",
+        "Tidewater Reach"
+      ],
+      "material": "Moulded deck and gunwales",
+      "method": "createRenderPipeline",
+      "label": "renderPipeline_Moulded deck and gunwales_884"
+    },
+    {
+      "frame": 71,
+      "pass": "main scene",
+      "family": "terrain and water",
+      "ancestry": [
+        "BIOTA 6 metre coastal launch",
+        "Coastal water and launch",
+        "Tidewater Reach"
+      ],
+      "material": "(unnamed)",
+      "method": "createRenderPipeline",
+      "label": "renderPipeline_MeshPhysicalMaterial_889"
+    },
+    {
+      "frame": 71,
+      "pass": "main scene",
+      "family": "terrain and water",
+      "ancestry": [
+        "BIOTA 6 metre coastal launch",
+        "Coastal water and launch",
+        "Tidewater Reach"
+      ],
+      "material": "(unnamed)",
+      "method": "createRenderPipeline",
+      "label": "renderPipeline_MeshPhysicalMaterial_889"
+    },
+    {
+      "frame": 72,
+      "pass": "main scene",
+      "family": "terrain and water",
+      "ancestry": [
+        "Fitted workwear, flotation vest and boots",
+        "Launch skipper",
+        "BIOTA 6 metre coastal launch",
+        "Coastal water and launch",
+        "Tidewater Reach"
+      ],
+      "material": "(unnamed)",
+      "method": "createRenderPipeline",
+      "label": "renderPipeline_MeshStandardMaterial_895"
+    }
+  ]
+}

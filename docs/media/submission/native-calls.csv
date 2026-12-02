@@ -1,0 +1,39 @@
+pass,object family,frames,draws,uniformWrites,uniformBytes,bufferWrites,bufferBytes,buffers,allocatedBytes,mappedBuffers,mappedBytes,textureUploads,textures,pipelines,asyncPipelines,queueSubmits
+GI composition,RTT,120,120,0,0,0,0,0,0,0,0,0,0,0,0,0
+GI composition,pass setup,120,0,0,0,0,0,0,0,0,0,0,0,0,0,120
+GI input,RTT,120,120,0,0,0,0,0,0,0,0,0,0,0,0,0
+GI input,pass setup,120,0,0,0,0,0,0,0,0,0,0,0,0,0,120
+SSGI,SSGI,120,120,120,17280,120,17280,0,0,0,0,0,0,0,0,0
+SSGI,pass setup,120,0,0,0,0,0,0,0,0,0,0,0,0,0,120
+main scene,City fleet,120,25062,79996,24287840,79996,24287840,0,0,0,0,0,0,0,0,0
+main scene,hero coupe,120,6837,23945,6429952,23945,6429952,0,0,0,0,0,0,0,0,0
+main scene,other vehicles,120,114,226,65088,226,65088,0,0,0,0,0,0,0,0,0
+main scene,pass setup,120,0,0,0,0,0,0,0,0,0,0,0,0,0,120
+main scene,terrain and water,120,8000,19329,8837456,21233,23074616,55,363720,15,351384,0,0,4,0,0
+main scene,vegetation,120,21449,106145,140032304,106145,140032304,0,0,0,0,0,0,0,0,0
+presentation,Bloom [ High Pass ],120,1440,2640,480000,2640,480000,0,0,0,0,0,0,0,0,0
+presentation,Post-Processing,120,120,0,0,0,0,0,0,0,0,0,0,0,0,1440
+presentation,pass setup,120,0,0,0,0,0,0,0,0,0,0,0,0,0,120
+shadow 0,City fleet,120,15120,8935,633408,8935,633408,0,0,0,0,0,0,0,0,0
+shadow 0,built environment,120,330,374,26944,374,26944,0,0,0,0,0,0,0,0,0
+shadow 0,hero coupe,120,5280,6272,524832,6272,524832,0,0,0,0,0,0,0,0,0
+shadow 0,pass setup,120,0,0,0,0,0,0,0,0,0,0,0,0,0,120
+shadow 0,terrain and water,120,1080,536,3263488,536,3263488,0,0,0,0,0,0,0,0,0
+shadow 0,vegetation,120,14510,38100,28275696,38940,30456816,0,0,0,0,0,0,0,0,0
+shadow 1,City fleet,120,19320,13248,918912,13248,918912,0,0,0,0,0,0,0,0,0
+shadow 1,built environment,120,1080,1145,78016,1145,78016,0,0,0,0,0,0,0,0,0
+shadow 1,hero coupe,120,5280,6272,524832,6272,524832,0,0,0,0,0,0,0,0,0
+shadow 1,pass setup,120,0,0,0,0,0,0,0,0,0,0,0,0,0,120
+shadow 1,terrain and water,120,2280,1948,3368064,1948,3368064,0,0,0,0,0,0,0,0,0
+shadow 1,vegetation,120,18316,52828,37905616,53668,43742416,0,0,0,0,0,0,0,0,0
+shadow 2,City fleet,120,19320,13248,918912,13248,918912,0,0,0,0,0,0,0,0,0
+shadow 2,built environment,120,1080,1145,78016,1145,78016,0,0,0,0,0,0,0,0,0
+shadow 2,hero coupe,120,5280,6272,524832,6272,524832,0,0,0,0,0,0,0,0,0
+shadow 2,pass setup,120,0,0,0,0,0,0,0,0,0,0,0,0,0,120
+shadow 2,terrain and water,120,2760,1948,3368064,1948,3368064,0,0,0,0,0,0,0,0,0
+shadow 2,vegetation,120,19589,57177,39606416,58017,45443216,0,0,0,0,0,0,0,0,0
+temporal resolve,TRAA,120,120,120,46080,120,46080,0,0,0,0,0,0,0,0,0
+temporal resolve,pass setup,120,0,0,0,0,0,0,0,0,0,0,0,0,0,360
+traffic reflections,City fleet,120,19521,23193,2685744,23193,2685744,0,0,0,0,0,0,0,0,0
+traffic reflections,hero coupe,120,6103,8235,973488,8235,973488,0,0,0,0,0,0,0,0,0
+traffic reflections,pass setup,120,0,0,0,0,0,0,0,0,0,0,0,0,0,357
