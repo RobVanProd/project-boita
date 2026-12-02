@@ -30,6 +30,16 @@ All original pixels are visible wood in both paths. The two independent gray car
 
 The overcast street export uses the same ordinary seven fleet files, 753 subjects, 469 source geometries and 273 material records. Its wind is 0.9, compared with 0.5 at noon. Five built-environment transforms also change. Its baked environment and registered woodland deformation must follow the overcast camera's own scene. [Overcast source, field and fleet receipt](media/oak-gate/street-donors/overcast.json)
 
+### Imported material images across weather
+
+The two exact street exports reuse 166 surface and normal filenames. Twenty-four of their images differ across a total of 1,830,809 texels. A filename-only EXR cache could give a new overcast surface a previously converted noon image. The largest source differences in the linear RGB channels are 0.117, 0.112 and 0.066. The published noon comparisons used the noon-only cache.
+
+The importer now keys each derived EXR by its source pixel SHA-256, dimensions and conversion convention, and finishes writing it before exposing it to another reader. A test intentionally imported noon and overcast into one cache. All four channels of all 332 readbacks matched the corresponding source, including the transformed coordinates of the normal maps; 142 unchanged images reused their original path. Every noon EXR remained byte-for-byte identical to its archived input. [Real-asset cache check](media/oak-gate/street-donors/shared-exr-cache.json)
+
+```powershell
+python bench/transport/oak-donor-cache-check.py "$oak/street-donors/noon" "$oak/street-donors/overcast" "$oak/street-reference-overcast" docs/media/oak-gate/street-donors/shared-exr-cache.json --archived-noon "$oak/street-atlas/back/donor-bakes"
+```
+
 ## Initial full-frame comparison
 
 ![Original field, original receiver, filtered receiver and Cycles; native and enlarged](media/oak-gate/street-native/backlit-filtered-512.jpg)

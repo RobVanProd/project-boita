@@ -1,5 +1,5 @@
 """Executed inside the existing Cycles reference script after its primary fixture import."""
-import copy, os,struct,collections,hashlib
+import hashlib
 donor_root=Path(args.secondary_donors).resolve()
 donor_spec=json.loads((donor_root/"donors.json").read_text(encoding="utf-8-sig"))
 assert donor_spec['time']==spec['audit']['time'] and donor_spec['weather']==spec['lighting']['weather']
@@ -37,27 +37,10 @@ for t in spec['textures']:
     f=donor_root/t['filename'];im=identical.get((digest(f),t['colorSpace']))
     if im is not None:cache[t['id']]=im
 reused_images=len(cache)
+from cycles_donor_image_cache import exr_for_donor_map
+
 def external_baked(record,key,tree,uv):
-    info=record['baked'];f=donor_root/(info[key]+'.exr')
-    if not f.exists():
-        f=args.output.resolve()/'donor-bakes'/(info[key]+'.exr')
-        f.parent.mkdir(exist_ok=True)
-        # An external linear EXR allows Cycles to manage half-float image storage.
-        w,h=info['width'],info['height']
-        d=np.fromfile(donor_root/info[key],'<f2').reshape(h,w,4)
-        assert np.isfinite(d).all()
-        if key=='normal':
-            d=d[:,:,[0,2,1,3]].astype('f4');d[:,:,1]*=-1;d[:,:,:3]=d[:,:,:3]*.5+.5;d=d.astype('<f2')
-        def cstr(v):return v.encode()+b'\x00'
-        def attr(n,t,v):return cstr(n)+cstr(t)+struct.pack('<i',len(v))+v
-        channels=b''.join(cstr(c)+struct.pack('<i4xii',1,1,1) for c in ['A','B','G','R'])+b'\0'
-        box=struct.pack('<4i',0,0,w-1,h-1)
-        header=(struct.pack('<II',20000630,2)+attr('channels','chlist',channels)+attr('compression','compression',b'\0')+attr('dataWindow','box2i',box)+attr('displayWindow','box2i',box)+attr('lineOrder','lineOrder',b'\0')+attr('pixelAspectRatio','float',struct.pack('<f',1))+attr('screenWindowCenter','v2f',bytes(8))+attr('screenWindowWidth','float',struct.pack('<f',1))+b'\0')
-        with open(f,'wb') as dest:
-            dest.write(header);start=len(header)+8*h
-            dest.write((start+np.arange(h,dtype='<u8')*(8+8*w)).astype('<u8').tobytes())
-            for y in range(h):
-                dest.write(struct.pack('<ii',y,w*8));dest.write(np.ascontiguousarray(d[y][:,[3,2,1,0]].T,dtype='<f2').tobytes())
+    f=exr_for_donor_map(donor_root,args.output.resolve(),record['baked'],key)
     im=bpy.data.images.load(str(f),check_existing=True);im.colorspace_settings.name='Non-Color';im.alpha_mode='CHANNEL_PACKED'
     n=node(tree,'ShaderNodeTexImage',image=im);n.extension='EXTEND';attach(tree,n.inputs['Vector'],uv);return n
 baked_image=external_baked

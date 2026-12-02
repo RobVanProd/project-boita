@@ -1,0 +1,41 @@
+{
+  "namedMaps": 166,
+  "weatherDependent": 24,
+  "unchangedReused": 142,
+  "comparisons": 332,
+  "changedSourceTexels": 1830809,
+  "maxSourceDeltaRGBA": [
+    0.11669921875,
+    0.1119384765625,
+    0.0662841796875,
+    0.0
+  ],
+  "allFourChannelsExact": true,
+  "archivedNoonByteIdentical": true,
+  "changed": [
+    "bake-10-0-2-surface-bake-0-material.rgba16f",
+    "bake-11-0-2-surface-bake-0-material.rgba16f",
+    "bake-12-0-2-surface-bake-0-material.rgba16f",
+    "bake-13-0-2-surface-bake-0-material.rgba16f",
+    "bake-17-0-2-surface-bake-0-material.rgba16f",
+    "bake-24-0-2-surface-bake-0-material.rgba16f",
+    "bake-25-0-2-surface-bake-0-material.rgba16f",
+    "bake-3-0-2-surface-bake-0-material.rgba16f",
+    "bake-31-0-2-surface-bake-0-material.rgba16f",
+    "bake-32-0-2-surface-bake-0-material.rgba16f",
+    "bake-38-0-2-surface-bake-0-material.rgba16f",
+    "bake-39-0-2-surface-bake-0-material.rgba16f",
+    "bake-4-0-2-surface-bake-0-material.rgba16f",
+    "bake-45-0-2-surface-bake-0-material.rgba16f",
+    "bake-5-0-2-surface-bake-0-material.rgba16f",
+    "bake-59-0-2-surface-bake-0-material.rgba16f",
+    "bake-6-0-2-surface-bake-0-material.rgba16f",
+    "bake-61-0-2-surface-bake-0-material.rgba16f",
+    "bake-63-0-2-surface-bake-0-material.rgba16f",
+    "bake-65-0-2-surface-bake-0-material.rgba16f",
+    "bake-67-0-2-surface-bake-0-material.rgba16f",
+    "bake-69-0-2-surface-bake-0-material.rgba16f",
+    "bake-70-0-2-surface-bake-0-material.rgba16f",
+    "bake-71-0-2-surface-bake-0-material.rgba16f"
+  ]
+}
