@@ -1,0 +1,839 @@
+{
+  "bundle": "ebaa5d1662fed2a592395b73248c8193050c849787633afc609610adbb1ff94a",
+  "cache": "Separate browser process per launch. Fresh profile in each cold run, same profile persisted for paired warm run. OS file and system driver caches retained.",
+  "systemVideoDrivers": {
+    "Name": "AMD Radeon RX 7800 XT",
+    "DriverVersion": "32.0.32029.2010",
+    "DriverDate": "/Date(1794960000000)/"
+  },
+  "trials": [
+    {
+      "pair": 1,
+      "cache": "cold",
+      "sourceFileSha256": "fd7cdac02b210e0d239ba0715a4a72e1b721f0b671a0bb622ddcb6c599542ed5",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "navigationMs": [
+        {
+          "responseStart": 2237.7999999970198,
+          "responseEnd": 2238.2999999970198,
+          "domContentLoaded": 2794.2999999970198
+        }
+      ],
+      "stagesMs": [
+        [
+          2244.7999999970198,
+          "Preparing the coast\u2026"
+        ],
+        [
+          2794.1000000089407,
+          "Connecting to the graphics adapter\u2026"
+        ],
+        [
+          3089.7000000029802,
+          "Shaping the terrain and coastline\u2026"
+        ],
+        [
+          3418.2000000029802,
+          "Building the marina and coastal road\u2026"
+        ],
+        [
+          4993.9000000059605,
+          "Growing the coastal canopy\u2026"
+        ],
+        [
+          7002.100000008941,
+          "Setting the sea in motion\u2026"
+        ],
+        [
+          7157.600000008941,
+          "Loading surface detail and skylight\u2026"
+        ],
+        [
+          7861.5,
+          "Compiling light, shadows and water\u2026"
+        ],
+        [
+          39724.70000000298,
+          "Welcome to Tidewater Reach."
+        ]
+      ],
+      "preparationMs": [
+        {
+          "name": "biota-windshield-preparation",
+          "start": 7883.600000008941,
+          "duration": 5421.29999999702,
+          "detail": {
+            "placements": 7374,
+            "geometryBytes": 82593920,
+            "frameBytes": 1297760,
+            "reservedGeometryBytes": 100073472,
+            "reservedFrameBytes": 65536,
+            "pinnedGeometryBytes": 60396192,
+            "posedUploadBytes": 0,
+            "posedAuxiliaryBytes": 160968,
+            "posedStagingTextureBytes": 0
+          }
+        }
+      ],
+      "firstDrawStartMs": 13305,
+      "firstDrawValidatedMs": 26419.60000000894,
+      "interactiveMs": 39733.60000000894,
+      "encodedHttpBytes": 129643204,
+      "resources": {
+        "document": {
+          "resources": 2,
+          "encodedBytes": 3783,
+          "cached": 0
+        },
+        "bundle": {
+          "resources": 2,
+          "encodedBytes": 523417,
+          "cached": 0
+        },
+        "pbr": {
+          "resources": 20,
+          "encodedBytes": 17991729,
+          "cached": 0
+        },
+        "surface-response": {
+          "resources": 10,
+          "encodedBytes": 23352079,
+          "cached": 0
+        },
+        "site-surfaces": {
+          "resources": 5,
+          "encodedBytes": 2920499,
+          "cached": 0
+        },
+        "vehicles": {
+          "resources": 19,
+          "encodedBytes": 64470002,
+          "cached": 0
+        },
+        "driver": {
+          "resources": 5,
+          "encodedBytes": 1448580,
+          "cached": 0
+        },
+        "vegetation": {
+          "resources": 19,
+          "encodedBytes": 14112299,
+          "cached": 0
+        },
+        "water": {
+          "resources": 1,
+          "encodedBytes": 82501,
+          "cached": 0
+        },
+        "lighting": {
+          "resources": 1,
+          "encodedBytes": 3922822,
+          "cached": 0
+        },
+        "sky": {
+          "resources": 1,
+          "encodedBytes": 815493,
+          "cached": 0
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "cache": "cold",
+      "sourceFileSha256": "4ae0ee64b943454172b1589e7a3eabf811998dd29cb3d41670932d9629d722f2",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "navigationMs": [
+        {
+          "responseStart": 2580.5,
+          "responseEnd": 2581,
+          "domContentLoaded": 2927.0999999940395
+        }
+      ],
+      "stagesMs": [
+        [
+          2587.0999999940395,
+          "Preparing the coast\u2026"
+        ],
+        [
+          2927.0999999940395,
+          "Connecting to the graphics adapter\u2026"
+        ],
+        [
+          3325.7000000029802,
+          "Shaping the terrain and coastline\u2026"
+        ],
+        [
+          3661.7000000029802,
+          "Building the marina and coastal road\u2026"
+        ],
+        [
+          5216.399999991059,
+          "Growing the coastal canopy\u2026"
+        ],
+        [
+          7210.5999999940395,
+          "Setting the sea in motion\u2026"
+        ],
+        [
+          7340.79999999702,
+          "Loading surface detail and skylight\u2026"
+        ],
+        [
+          7996.5999999940395,
+          "Compiling light, shadows and water\u2026"
+        ],
+        [
+          38518,
+          "Welcome to Tidewater Reach."
+        ]
+      ],
+      "preparationMs": [
+        {
+          "name": "biota-windshield-preparation",
+          "start": 8016.70000000298,
+          "duration": 5434,
+          "detail": {
+            "placements": 7374,
+            "geometryBytes": 82593920,
+            "frameBytes": 1297760,
+            "reservedGeometryBytes": 100073472,
+            "reservedFrameBytes": 65536,
+            "pinnedGeometryBytes": 60396192,
+            "posedUploadBytes": 0,
+            "posedAuxiliaryBytes": 160968,
+            "posedStagingTextureBytes": 0
+          }
+        }
+      ],
+      "firstDrawStartMs": 13450.70000000298,
+      "firstDrawValidatedMs": 25067.09999999404,
+      "interactiveMs": 38521.20000000298,
+      "encodedHttpBytes": 129643204,
+      "resources": {
+        "document": {
+          "resources": 2,
+          "encodedBytes": 3783,
+          "cached": 0
+        },
+        "bundle": {
+          "resources": 2,
+          "encodedBytes": 523417,
+          "cached": 0
+        },
+        "pbr": {
+          "resources": 20,
+          "encodedBytes": 17991729,
+          "cached": 0
+        },
+        "surface-response": {
+          "resources": 10,
+          "encodedBytes": 23352079,
+          "cached": 0
+        },
+        "site-surfaces": {
+          "resources": 5,
+          "encodedBytes": 2920499,
+          "cached": 0
+        },
+        "vehicles": {
+          "resources": 19,
+          "encodedBytes": 64470002,
+          "cached": 0
+        },
+        "driver": {
+          "resources": 5,
+          "encodedBytes": 1448580,
+          "cached": 0
+        },
+        "vegetation": {
+          "resources": 19,
+          "encodedBytes": 14112299,
+          "cached": 0
+        },
+        "water": {
+          "resources": 1,
+          "encodedBytes": 82501,
+          "cached": 0
+        },
+        "lighting": {
+          "resources": 1,
+          "encodedBytes": 3922822,
+          "cached": 0
+        },
+        "sky": {
+          "resources": 1,
+          "encodedBytes": 815493,
+          "cached": 0
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "cache": "cold",
+      "sourceFileSha256": "aec3f94294d7639539bef33e03c173168647f3d0b4a0a4da2f42ad301129dd64",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "navigationMs": [
+        {
+          "responseStart": 2982.2000000029802,
+          "responseEnd": 2982.7000000029802,
+          "domContentLoaded": 3349.6000000089407
+        }
+      ],
+      "stagesMs": [
+        [
+          2989,
+          "Preparing the coast\u2026"
+        ],
+        [
+          3349.5,
+          "Connecting to the graphics adapter\u2026"
+        ],
+        [
+          3657.5,
+          "Shaping the terrain and coastline\u2026"
+        ],
+        [
+          3988.6000000089407,
+          "Building the marina and coastal road\u2026"
+        ],
+        [
+          5784,
+          "Growing the coastal canopy\u2026"
+        ],
+        [
+          7761.100000008941,
+          "Setting the sea in motion\u2026"
+        ],
+        [
+          7891.29999999702,
+          "Loading surface detail and skylight\u2026"
+        ],
+        [
+          8573.90000000596,
+          "Compiling light, shadows and water\u2026"
+        ],
+        [
+          39646.29999999702,
+          "Welcome to Tidewater Reach."
+        ]
+      ],
+      "preparationMs": [
+        {
+          "name": "biota-windshield-preparation",
+          "start": 8596,
+          "duration": 5330.20000000298,
+          "detail": {
+            "placements": 7374,
+            "geometryBytes": 82593920,
+            "frameBytes": 1297760,
+            "reservedGeometryBytes": 100073472,
+            "reservedFrameBytes": 65536,
+            "pinnedGeometryBytes": 60396192,
+            "posedUploadBytes": 0,
+            "posedAuxiliaryBytes": 160968,
+            "posedStagingTextureBytes": 0
+          }
+        }
+      ],
+      "firstDrawStartMs": 13926.29999999702,
+      "firstDrawValidatedMs": 25719.80000001192,
+      "interactiveMs": 39646.90000000596,
+      "encodedHttpBytes": 129643204,
+      "resources": {
+        "document": {
+          "resources": 2,
+          "encodedBytes": 3783,
+          "cached": 0
+        },
+        "bundle": {
+          "resources": 2,
+          "encodedBytes": 523417,
+          "cached": 0
+        },
+        "pbr": {
+          "resources": 20,
+          "encodedBytes": 17991729,
+          "cached": 0
+        },
+        "surface-response": {
+          "resources": 10,
+          "encodedBytes": 23352079,
+          "cached": 0
+        },
+        "site-surfaces": {
+          "resources": 5,
+          "encodedBytes": 2920499,
+          "cached": 0
+        },
+        "vehicles": {
+          "resources": 19,
+          "encodedBytes": 64470002,
+          "cached": 0
+        },
+        "driver": {
+          "resources": 5,
+          "encodedBytes": 1448580,
+          "cached": 0
+        },
+        "vegetation": {
+          "resources": 19,
+          "encodedBytes": 14112299,
+          "cached": 0
+        },
+        "water": {
+          "resources": 1,
+          "encodedBytes": 82501,
+          "cached": 0
+        },
+        "lighting": {
+          "resources": 1,
+          "encodedBytes": 3922822,
+          "cached": 0
+        },
+        "sky": {
+          "resources": 1,
+          "encodedBytes": 815493,
+          "cached": 0
+        }
+      }
+    },
+    {
+      "pair": 1,
+      "cache": "warm",
+      "sourceFileSha256": "91041b220c55c1b1508983bfde90afcf2cb3fb87161f6828ee4abf01acdf98bf",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "navigationMs": [
+        {
+          "responseStart": 5.799999997019768,
+          "responseEnd": 6.5999999940395355,
+          "domContentLoaded": 159.5
+        }
+      ],
+      "stagesMs": [
+        [
+          15.299999997019768,
+          "Preparing the coast\u2026"
+        ],
+        [
+          159.29999999701977,
+          "Connecting to the graphics adapter\u2026"
+        ],
+        [
+          292,
+          "Shaping the terrain and coastline\u2026"
+        ],
+        [
+          615.5999999940395,
+          "Building the marina and coastal road\u2026"
+        ],
+        [
+          2096,
+          "Growing the coastal canopy\u2026"
+        ],
+        [
+          4099.4000000059605,
+          "Setting the sea in motion\u2026"
+        ],
+        [
+          4230.20000000298,
+          "Loading surface detail and skylight\u2026"
+        ],
+        [
+          4876.5,
+          "Compiling light, shadows and water\u2026"
+        ],
+        [
+          29726.79999999702,
+          "Welcome to Tidewater Reach."
+        ]
+      ],
+      "preparationMs": [
+        {
+          "name": "biota-windshield-preparation",
+          "start": 4896.79999999702,
+          "duration": 1580,
+          "detail": {
+            "placements": 7374,
+            "geometryBytes": 82593920,
+            "frameBytes": 1297760,
+            "reservedGeometryBytes": 100073472,
+            "reservedFrameBytes": 65536,
+            "pinnedGeometryBytes": 60396192,
+            "posedUploadBytes": 0,
+            "posedAuxiliaryBytes": 160968,
+            "posedStagingTextureBytes": 0
+          }
+        }
+      ],
+      "firstDrawStartMs": 6476.9000000059605,
+      "firstDrawValidatedMs": 23246,
+      "interactiveMs": 29726.90000000596,
+      "encodedHttpBytes": 13060,
+      "resources": {
+        "document": {
+          "resources": 1,
+          "encodedBytes": 127,
+          "cached": 0
+        },
+        "bundle": {
+          "resources": 2,
+          "encodedBytes": 358,
+          "cached": 0
+        },
+        "pbr": {
+          "resources": 20,
+          "encodedBytes": 3580,
+          "cached": 0
+        },
+        "surface-response": {
+          "resources": 10,
+          "encodedBytes": 1790,
+          "cached": 0
+        },
+        "site-surfaces": {
+          "resources": 5,
+          "encodedBytes": 895,
+          "cached": 0
+        },
+        "vehicles": {
+          "resources": 19,
+          "encodedBytes": 2413,
+          "cached": 0
+        },
+        "driver": {
+          "resources": 5,
+          "encodedBytes": 843,
+          "cached": 0
+        },
+        "vegetation": {
+          "resources": 19,
+          "encodedBytes": 2569,
+          "cached": 0
+        },
+        "water": {
+          "resources": 1,
+          "encodedBytes": 179,
+          "cached": 0
+        },
+        "lighting": {
+          "resources": 1,
+          "encodedBytes": 127,
+          "cached": 0
+        },
+        "sky": {
+          "resources": 1,
+          "encodedBytes": 179,
+          "cached": 0
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "cache": "warm",
+      "sourceFileSha256": "e23b241387663ca10fc634d5f88b81a94201a1f0c30a32734d6e912398e8916e",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "navigationMs": [
+        {
+          "responseStart": 8.600000008940697,
+          "responseEnd": 9.600000008940697,
+          "domContentLoaded": 142.90000000596046
+        }
+      ],
+      "stagesMs": [
+        [
+          22.600000008940697,
+          "Preparing the coast\u2026"
+        ],
+        [
+          142.79999999701977,
+          "Connecting to the graphics adapter\u2026"
+        ],
+        [
+          271.6000000089407,
+          "Shaping the terrain and coastline\u2026"
+        ],
+        [
+          598.4000000059605,
+          "Building the marina and coastal road\u2026"
+        ],
+        [
+          2238.2000000029802,
+          "Growing the coastal canopy\u2026"
+        ],
+        [
+          4330.29999999702,
+          "Setting the sea in motion\u2026"
+        ],
+        [
+          4497.9000000059605,
+          "Loading surface detail and skylight\u2026"
+        ],
+        [
+          5162.100000008941,
+          "Compiling light, shadows and water\u2026"
+        ],
+        [
+          35944.90000000596,
+          "Welcome to Tidewater Reach."
+        ]
+      ],
+      "preparationMs": [
+        {
+          "name": "biota-windshield-preparation",
+          "start": 5182.9000000059605,
+          "duration": 5318.29999999702,
+          "detail": {
+            "placements": 7374,
+            "geometryBytes": 82593920,
+            "frameBytes": 1297760,
+            "reservedGeometryBytes": 100073472,
+            "reservedFrameBytes": 65536,
+            "pinnedGeometryBytes": 60396192,
+            "posedUploadBytes": 0,
+            "posedAuxiliaryBytes": 160968,
+            "posedStagingTextureBytes": 0
+          }
+        }
+      ],
+      "firstDrawStartMs": 10501.29999999702,
+      "firstDrawValidatedMs": 25440.10000000894,
+      "interactiveMs": 35946.5,
+      "encodedHttpBytes": 13060,
+      "resources": {
+        "document": {
+          "resources": 1,
+          "encodedBytes": 127,
+          "cached": 0
+        },
+        "bundle": {
+          "resources": 2,
+          "encodedBytes": 358,
+          "cached": 0
+        },
+        "pbr": {
+          "resources": 20,
+          "encodedBytes": 3580,
+          "cached": 0
+        },
+        "surface-response": {
+          "resources": 10,
+          "encodedBytes": 1790,
+          "cached": 0
+        },
+        "vehicles": {
+          "resources": 19,
+          "encodedBytes": 2413,
+          "cached": 0
+        },
+        "driver": {
+          "resources": 5,
+          "encodedBytes": 843,
+          "cached": 0
+        },
+        "site-surfaces": {
+          "resources": 5,
+          "encodedBytes": 895,
+          "cached": 0
+        },
+        "vegetation": {
+          "resources": 19,
+          "encodedBytes": 2569,
+          "cached": 0
+        },
+        "water": {
+          "resources": 1,
+          "encodedBytes": 179,
+          "cached": 0
+        },
+        "lighting": {
+          "resources": 1,
+          "encodedBytes": 127,
+          "cached": 0
+        },
+        "sky": {
+          "resources": 1,
+          "encodedBytes": 179,
+          "cached": 0
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "cache": "warm",
+      "sourceFileSha256": "945a0aa81e6dd44c13a06a52eeb8a7b9fa6c92789aaddf4f2ec26bd90dcd7709",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "navigationMs": [
+        {
+          "responseStart": 7.399999991059303,
+          "responseEnd": 8.199999988079071,
+          "domContentLoaded": 164.79999999701977
+        }
+      ],
+      "stagesMs": [
+        [
+          19.599999994039536,
+          "Preparing the coast\u2026"
+        ],
+        [
+          164.69999998807907,
+          "Connecting to the graphics adapter\u2026"
+        ],
+        [
+          300.09999999403954,
+          "Shaping the terrain and coastline\u2026"
+        ],
+        [
+          625.7999999970198,
+          "Building the marina and coastal road\u2026"
+        ],
+        [
+          2238.0999999940395,
+          "Growing the coastal canopy\u2026"
+        ],
+        [
+          4195.0999999940395,
+          "Setting the sea in motion\u2026"
+        ],
+        [
+          4317.899999991059,
+          "Loading surface detail and skylight\u2026"
+        ],
+        [
+          4945.5,
+          "Compiling light, shadows and water\u2026"
+        ],
+        [
+          29697.5,
+          "Welcome to Tidewater Reach."
+        ]
+      ],
+      "preparationMs": [
+        {
+          "name": "biota-windshield-preparation",
+          "start": 4965.79999999702,
+          "duration": 1633.7999999970198,
+          "detail": {
+            "placements": 7374,
+            "geometryBytes": 82593920,
+            "frameBytes": 1297760,
+            "reservedGeometryBytes": 100073472,
+            "reservedFrameBytes": 65536,
+            "pinnedGeometryBytes": 60396192,
+            "posedUploadBytes": 0,
+            "posedAuxiliaryBytes": 160968,
+            "posedStagingTextureBytes": 0
+          }
+        }
+      ],
+      "firstDrawStartMs": 6599.699999988079,
+      "firstDrawValidatedMs": 23097.60000000894,
+      "interactiveMs": 29705.59999999404,
+      "encodedHttpBytes": 13060,
+      "resources": {
+        "document": {
+          "resources": 1,
+          "encodedBytes": 127,
+          "cached": 0
+        },
+        "bundle": {
+          "resources": 2,
+          "encodedBytes": 358,
+          "cached": 0
+        },
+        "pbr": {
+          "resources": 20,
+          "encodedBytes": 3580,
+          "cached": 0
+        },
+        "surface-response": {
+          "resources": 10,
+          "encodedBytes": 1790,
+          "cached": 0
+        },
+        "site-surfaces": {
+          "resources": 5,
+          "encodedBytes": 895,
+          "cached": 0
+        },
+        "vehicles": {
+          "resources": 19,
+          "encodedBytes": 2413,
+          "cached": 0
+        },
+        "driver": {
+          "resources": 5,
+          "encodedBytes": 843,
+          "cached": 0
+        },
+        "vegetation": {
+          "resources": 19,
+          "encodedBytes": 2569,
+          "cached": 0
+        },
+        "water": {
+          "resources": 1,
+          "encodedBytes": 179,
+          "cached": 0
+        },
+        "lighting": {
+          "resources": 1,
+          "encodedBytes": 127,
+          "cached": 0
+        },
+        "sky": {
+          "resources": 1,
+          "encodedBytes": 179,
+          "cached": 0
+        }
+      }
+    }
+  ],
+  "cold": {
+    "budgetMs": 45000,
+    "medianInteractiveMs": 39646.90000000596,
+    "medianFirstDrawValidatedMs": 25719.80000001192,
+    "pass": true
+  },
+  "warm": {
+    "budgetMs": 30000,
+    "medianInteractiveMs": 29726.90000000596,
+    "medianFirstDrawValidatedMs": 23246,
+    "pass": true
+  }
+}

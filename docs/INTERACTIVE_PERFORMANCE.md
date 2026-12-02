@@ -83,3 +83,17 @@ The ordinary desktop build at `370ac61` ran three consecutive 60-second V6 wet t
 | [Route-warmed 2](media/interactive-performance/370ac61/tour-warm-2.json.gz) | 38.41 | 33.5 | 50.1 | 51.0 | 27.10 | 568 / 20.0004 | 28.40 |
 
 All three traversals fell below 30 fps over a complete ten-second window. The first tour's slowest window began 31.77 seconds into the route. Between 35 and 40 seconds, it delivered 26.8 fps while median CPU render submission took 33.9 ms and scene update took 2.3 ms. The corresponding median submission remained above 31 ms in both of the next five-second sections. A registered rerun beginning at 34 seconds targets this heavier stretch. The first V6 wet navigation reached readiness in 44.66 s. The default navigation gate uses V3 and three separate cold/warm pairs. [Timing summary](media/interactive-performance/370ac61/timing.json) · [Every frame](media/interactive-performance/370ac61/frames.csv.gz) · [Every complete ten-second window](media/interactive-performance/370ac61/rolling-10s.csv.gz)
+
+![All three ten-second rolling frame-rate curves on the repaired coastal tour](media/interactive-performance/370ac61/rolling-10s.png)
+
+## Integrated default startup on the coastal street
+
+The production build at `ca68956` includes the repaired launch, ground contact and posed windshield occlusion. These six foreground navigations used default V3 sunset, 1920 x 1080 High, Chrome 158, the RX 7800 XT and the installed City Sample fleet. Each pair used a new browser profile and reused it in a new browser process for its warm navigation. The served JavaScript SHA-256 was `ebaa5d1662fed2a592395b73248c8193050c849787633afc609610adbb1ff94a`. [All stage, cache and driver measurements](media/interactive-performance/ca68956/loading.json)
+
+| Pair | Cold ready | Warm ready | Windshield preparation, cold / warm | Validated first draw, cold / warm |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | [39.73 s](media/interactive-performance/ca68956/cold-1.json.gz) | [29.73 s](media/interactive-performance/ca68956/warm-1.json.gz) | 5.42 / 1.58 s | 26.42 / 23.25 s |
+| 2 | [38.52 s](media/interactive-performance/ca68956/cold-2.json.gz) | [35.95 s](media/interactive-performance/ca68956/warm-2.json.gz) | 5.43 / 5.32 s | 25.07 / 25.44 s |
+| 3 | [39.65 s](media/interactive-performance/ca68956/cold-3.json.gz) | [29.71 s](media/interactive-performance/ca68956/warm-3.json.gz) | 5.33 / 1.63 s | 25.72 / 23.10 s |
+
+Median navigation-to-ready was **39.65 s cold** and **29.73 s warm**, inside the respective 45 s and 30 s budgets. Every cold navigation transferred 129,643,204 encoded HTTP bytes and every warm navigation transferred 13,060. The slower second warm start spent 3.74 s longer on windshield preparation and 2.19 s longer on its validated first draw than the first warm start. All six validated first draws included the nine visible launch meshes. The previous baseline medians were 37.14 s cold and 26.18 s warm. [Baseline conditions](#navigation-baseline)
