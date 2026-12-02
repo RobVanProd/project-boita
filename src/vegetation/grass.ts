@@ -1,3 +1,4 @@
+import { footpathDistance } from '../world/footpath';
 import type { WorldLayout } from '../core/types';
 import { seededRandom, smoothstep } from '../core/random';
 import { forecourtFilletEdge } from '../world/pavement';
@@ -17,7 +18,7 @@ export function grassCanGrow(layout: WorldLayout, x: number, z: number): boolean
   for (const sign of [-1, 1]) {
     if (Math.hypot(x - layout.roadX(sign * 155), z - sign * 155) < 9.2) return false;
   }
-  if (z > -71.3 && z < 107.3 && offset > 4.22 && offset < 6.58) return false;
+  if (z > -71.3 && z < 107.3 && offset > 4.22 && offset < 6.25) return false;
   // The lot follows the curved road; the opposite verge remains vegetated.
   if (x > -71.4 && x < layout.roadX(z) - 3.9 && z > -54.4 && z < 10.4) return false;
   for (const marginZ of [-.3, 0, .3]) {
@@ -29,12 +30,12 @@ export function grassCanGrow(layout: WorldLayout, x: number, z: number): boolean
   if (Math.abs(z - 75) < 3.15 && x > layout.roadX(z) + 3.9 && x < layout.shoreX(z) + 2) return false;
   if (x > 6 && Math.abs(z - 55) < 1.75) return false;
   if (x > layout.shoreX(z) - 5.15) return false;
-  return layout.heightAt(x, z) > .25;
+  return layout.heightAt(x, z) > .25 && footpathDistance(x, z) >= .49;
 }
 
 function vergeEdge(z: number, side: number) {
   const halfPavement = 4.225 + 4.625 * smoothstep(125, 155, Math.abs(z));
-  return Math.max(halfPavement + .55, side > 0 && z > -71 && z < 108 ? 6.66 : 5.55);
+  return Math.max(halfPavement + .55, side > 0 && z > -71 && z < 108 ? 6.33 + .07 * Math.sin(z * .93) + .04 * Math.sin(z * 2.17) : 5.55);
 }
 
 export function scatterGrass(layout: WorldLayout, layer: 'meadow' | 'dune'): GrassPlacement[] {
@@ -46,14 +47,16 @@ export function scatterGrass(layout: WorldLayout, layer: 'meadow' | 'dune'): Gra
     const zone = random();
     if (layer === 'dune') {
       z = -180 + random() * 360;
-      x = layout.shoreX(z) - 6 - random() * 10;
-    } else if (zone < .66) {
+      const duneWidth = 9.5 + 3.2 * Math.sin(z * .074) + 2.5 * Math.sin(z * .131);
+      x = layout.shoreX(z) - 5.2 - random() * duneWidth;
+    } else if (zone < .69) {
       // Dense narrow verge plus a softer falloff into unmown meadow.
       z = -154 + random() * 308;
       const side = random() > .5 ? 1 : -1;
-      const margin = random() < .78 ? random() * 2.3 : 2.3 + random() * 4;
+      const width = 10 + 3.4 * Math.sin(z * .069 + side) + 2.5 * Math.sin(z * .157);
+      const margin = random() ** 2.58 * width;
       x = layout.roadX(z) + side * (vergeEdge(z, side) + margin);
-    } else if (zone < .85) {
+    } else if (zone < .88) {
       const edge = random();
       if (edge < .54) { x = -71.6 - random() * 3; z = -55 + random() * 66; }
       else {
@@ -75,7 +78,11 @@ export function scatterGrass(layout: WorldLayout, layer: 'meadow' | 'dune'): Gra
     const slopeX = (layout.heightAt(x + .2, z) - layout.heightAt(x - .2, z)) / .4;
     const slopeZ = (layout.heightAt(x, z + .2) - layout.heightAt(x, z - .2)) / .4;
     if (Math.hypot(slopeX, slopeZ) > .58) continue;
-    placements.push({ x, z, angle: random() * Math.PI * 2, scale: .77 + random() * .42 });
+    // Short grass across the walked margin grades into taller seed patches.
+    const roadMargin = Math.abs(x - layout.roadX(z)) - vergeEdge(z, Math.sign(x - layout.roadX(z)));
+    const growth = layer === 'dune' ? .7 + patch * .58
+      : .24 + smoothstep(.12, 3.1, roadMargin) * .57 + patch * .32;
+    placements.push({ x, z, angle: random() * Math.PI * 2, scale: growth * (.77 + random() * .42) * (.42 + .58 * smoothstep(.49, 1, footpathDistance(x, z))) });
   }
   return placements;
 }

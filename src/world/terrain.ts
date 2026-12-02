@@ -1,22 +1,27 @@
-import { BufferAttribute, Color, Group, Mesh, PlaneGeometry, IcosahedronGeometry, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
+import { createSeabedLight } from '../water/seabed-light';
+import { DOWNWELLING_PATH_PER_DEPTH, DOWNWELLING_SURFACE_TRANSMITTANCE, WATER_EXTINCTION_PER_METRE } from '../water/optics';
+import { PATH_START_Z, PATH_END_Z, PATH_START_X, PATH_END_X } from './footpath';
+import { buildTerrainTiles } from './terrain-grid';
+import { createVergeDeposit } from './verge-deposits';
+import { Color, Group, Mesh, IcosahedronGeometry, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
 import { MeshStandardNodeMaterial } from 'three/webgpu';
-import { color, float, Fn, mix, mx_noise_float, normalMap, positionLocal, positionPrevious, positionWorld, smoothstep, texture, vec2, vec3, uniform } from 'three/tsl';
+import { color, exp, float, Fn, mix, mx_noise_float, normalMap, positionLocal, positionPrevious, positionWorld, smoothstep, texture, vec2, vec3, uniform } from 'three/tsl';
 import type { WorldLayout, WorldSystem } from '../core/types';
 import { seededRandom } from '../core/random';
-import { materialTexture } from '../materials/textures';
+import { scanNormal } from './ground-materials';
+import { materialResponse, materialTexture } from '../materials/textures';
+import { createHarbor } from './harbor';
+import { createOuterWaterfront } from './outer-waterfront';
+import { createCoastalHinterland } from './backcountry';
 import { staticInstancePreviousPosition } from '../renderer/instance-motion';
 
 export function createTerrain(layout: WorldLayout): WorldSystem {
   const group = new Group(); group.name = 'coastal-terrain';
   const wetness = uniform(0);
-  const grass = materialTexture('leafy_grass', 'diff');
-  const sparse = materialTexture('sparse_grass', 'diff');
-  const sand = materialTexture('sandy_gravel_02', 'diff');
-  const grassNormal = materialTexture('leafy_grass', 'nor_gl');
-  const sparseNormal = materialTexture('sparse_grass', 'nor_gl');
-  const sandNormal = materialTexture('sandy_gravel_02', 'nor_gl');
-  const grassRough = materialTexture('leafy_grass', 'rough');
-  const sandRough = materialTexture('sandy_gravel_02', 'rough');
+  const seabedLight=createSeabedLight();
+  const grass = materialTexture('grass_004','diff');
+  const soilPhoto = materialTexture('dry_mud_field_001','diff');
+  const sand = materialTexture('sandy_gravel_02_balanced','diff');
   const p = positionWorld;
   const shore = p.z.div(101).sin().mul(10).add(p.z.div(29).sin().mul(2.4)).add(15);
   const inland = shore.sub(p.x);
@@ -25,47 +30,112 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   const macro = mx_noise_float(p.xz.mul(0.024));
   const dryShore = smoothstep(5, 20, inland.add(macro.mul(5)));
   const shoulderGrass = smoothstep(5.2, 8.5, shoulder.add(mx_noise_float(p.xz.mul(0.3)).mul(1.1)));
-  const biome = dryShore.mul(shoulderGrass);
-  const grassUV = p.xz.div(2);
-  const sparseUV = p.xz.div(2).add(vec2(0.37,0.61));
-  const sandUV = p.xz.div(2.5);
-  const material = new MeshStandardNodeMaterial({roughness:0.91, metalness:0});
-  const sparseAmount = smoothstep(-0.30,0.45,macro).mul(0.40);
-  // The scan includes trampled dry litter. A restrained regrowth tint restores
-  // green leaf albedo while the separate sparse-soil patches retain dry browns.
-  const regrowth=texture(grass,grassUV).rgb.mul(vec3(0.62,0.93,0.48));
-  const grassColor = mix(regrowth,texture(sparse,sparseUV).rgb,sparseAmount);
-  const sandColor = texture(sand, sandUV).rgb.mul(color('#e4dbb7'));
-  const macroVariation = macro.mul(0.12).add(0.97);
-  const tidalWet = float(1).sub(smoothstep(-0.2, 1.6, p.y));
-  const damp = tidalWet.max(wetness.mul(0.75));
-  material.colorNode = mix(sandColor, grassColor, biome).mul(macroVariation).mul(float(1).sub(damp.mul(0.3)));
-  const landNormal=mix(texture(grassNormal,grassUV),texture(sparseNormal,sparseUV),sparseAmount);
-  // Both turf layers share the leafy-ground roughness. This keeps the complete
-  // lighting shader within WebGPU's baseline 16 sampled-texture limit.
-  const landRough=texture(grassRough,grassUV).r;
-  material.normalNode = normalMap(mix(texture(sandNormal,sandUV),landNormal,biome),vec2(0.45));
-  material.roughnessNode = mix(texture(sandRough,sandUV).r,landRough,biome).mul(0.25).add(0.65).sub(damp.mul(0.3));
+  // Mown turf reaches the back edge of the sidewalk. Abrasion exposes soil in
+  // small irregular pockets where it meets the slab, rather than a continuous trench.
+  const eastOffset = p.x.sub(road);
+  const walkLength = smoothstep(-73,-69,p.z).mul(smoothstep(105,108,p.z).oneMinus());
+  const turfEdge = eastOffset.add(mx_noise_float(p.xz.mul(1.7)).mul(.34))
+    .add(mx_noise_float(p.xz.mul(.34)).mul(.43));
+  const walkTurf = smoothstep(5.85,6.57,turfEdge).mul(walkLength);
+  const keyInterior=smoothstep(.65,2.35,p.y).mul(smoothstep(35,65,p.x));
+  const biome = dryShore.mul(shoulderGrass.max(walkTurf)).max(keyInterior);
+  // Perturb sample origins over metres, preserving the scan's scale and tangent axes locally.
+  const warp = vec2(p.z.mul(.091).add(p.x.mul(.041)).sin(), p.x.mul(.118).sub(p.z.mul(.054)).sin()).mul(.74);
+  const groundUV = p.xz.add(warp);
+  const grassUV = groundUV.div(1.4);
+  const soilUV = groundUV.div(3).add(vec2(0.37,0.61));
+  const sandUV = groundUV.div(2.5);
+  const pathU = p.z.sub(PATH_START_Z).div(PATH_END_Z-PATH_START_Z).clamp(0,1);
+  const angle = pathU.mul(Math.PI*2);
+  const pathCentre = vec2(pathU.mul(PATH_END_X-PATH_START_X).add(PATH_START_X).add(angle.sin().mul(2.40)).sub(angle.mul(2).sin().mul(1.45)),
+    pathU.mul(PATH_END_Z-PATH_START_Z).add(PATH_START_Z));
+  const pathDistance = p.xz.distance(pathCentre);
+  const pathEdge = mx_noise_float(p.xz.mul(2.3)).mul(.15).add(mx_noise_float(p.xz.mul(.34)).mul(.33));
+  const pathWear = pathDistance.add(pathEdge);
+  const wear = smoothstep(.26,.90,pathWear).oneMinus();
+  const pathMargin = smoothstep(.9,2.6,pathWear).oneMinus();
+  const material = new MeshStandardNodeMaterial({roughness:1, metalness:0});
+  material.name='photographic-turf-soil-and-shore';
+  const clumps = mx_noise_float(p.xz.mul(.59).add(vec2(macro.mul(1.8),0)));
+  const soil = mx_noise_float(p.xz.mul(.19)).mul(.63).add(macro.mul(.54)).add(clumps.mul(.26));
+  const vergeTurf = smoothstep(5.8,6.55,turfEdge).mul(smoothstep(10,17,eastOffset).oneMinus()).mul(walkLength);
+  // Use the same metre-scale establishment pattern as the living grass. In
+  // the poorly colonised gaps, foot traffic and rain expose the coastal soil.
+  const cover=p.x.mul(.31).add(p.z.mul(.073).sin()).sin().mul(p.z.mul(.19).cos()).mul(.26)
+    .add(p.x.mul(.093).sub(p.z.mul(.057)).sin().mul(.15)).add(.54);
+  const openTurf=smoothstep(.30,.63,cover).oneMinus().mul(vergeTurf);
+  const sparseAmount = smoothstep(-.16,.46,soil).mul(float(.78).sub(vergeTurf.mul(.44))).max(openTurf.mul(.74));
+  // Fines exposed at the two real access points. The sidewalk flares into a
+  // narrow shortcut at -49 and crosses a much wider launch apron at +75.
+  // Broken cover along the cutoff's outer turn gives way to established turf.
+  const turnWear=smoothstep(0,5.8,p.xz.distance(vec2(PATH_START_X,PATH_START_Z))).oneMinus()
+    .mul(smoothstep(.55,1.65,pathWear).oneMinus());
+  const launchEdge=p.z.sub(75).abs().sub(3.0).abs().add(clumps.mul(.53));
+  const apronWear=smoothstep(.05,1.55,launchEdge).oneMinus().mul(vergeTurf);
+  const trafficWear=wear.max(turnWear.mul(.90)).max(apronWear.mul(.78));
+  // Wear removes living cover and exposes packed earth. The same coverage controls
+  // albedo, roughness and tangent normal, from the footpath centre to its ragged margin.
+  const soilFraction=sparseAmount.oneMinus().mul(pathMargin.mul(.23).oneMinus()).mul(trafficWear.mul(.98).oneMinus()).oneMinus();
+  const grassColor=texture(grass,grassUV).rgb;
+  const soilColor=texture(soilPhoto,soilUV).rgb;
+  const sandColor=texture(sand,sandUV).rgb;
+  // Shell-bearing gravel is exposed where the path is repeatedly worn down.
+  // It grades from drier compact earth to the sandy boardwalk approach.
+  const mineralWear=trafficWear.mul(pathU.mul(.30).add(.22)).add(apronWear.mul(.22)).clamp();
+  const landColor=mix(grassColor,mix(soilColor,sandColor,mineralWear),soilFraction);
+  // Washed shell sand and darker marine growth occupy different parts of the submerged bank.
+  const bedDepth = p.y.negate().max(0);
+  const submerged = smoothstep(.06, 1.6, bedDepth);
+  // Light reaches the shallow bank well beyond the exposed wash zone.
+  // Sand windows cut through irregular patches of dark submerged vegetation.
+  const patches = macro.mul(.44).add(mx_noise_float(p.xz.mul(.18)).mul(.83)).add(clumps.mul(.26));
+  const meadow = smoothstep(-.12, .23, patches).mul(smoothstep(.5, 1.75, bedDepth));
+  const sandyBed = mix(sandColor.mul(color('#e4dbb7')).mul(vec3(1.53, 1.83, 1.77)), grassColor.mul(vec3(.33, .51, .42)), meadow);
+  // Bottom illumination crosses the column before the refracted view ray
+  // returns to the surface. The water material handles that return path.
+  const downLight = exp(vec3(...WATER_EXTINCTION_PER_METRE).mul(bedDepth.mul(-DOWNWELLING_PATH_PER_DEPTH)))
+    .mul(DOWNWELLING_SURFACE_TRANSMITTANCE);
+  // Tidal wrack collects in discontinuous bands at the upper wash limit.
+  const washDistance = inland.sub(macro.mul(2.8)).sub(p.z.mul(.47).sin().mul(.28)).sub(2.8).abs();
+  const wrack = smoothstep(.07,.5,washDistance).oneMinus().mul(smoothstep(-.15,.3,macro)).mul(.38);
+  const beach = mix(sandColor.mul(wrack.oneMinus()), sandyBed.mul(seabedLight.focus).mul(downLight), submerged);
+  const macroVariation=macro.mul(.12).add(1);
+  const tidalWet=float(1).sub(smoothstep(-.2,1.6,p.y));
+  const damp=tidalWet.max(wetness.mul(float(.52).add(soilFraction.mul(.22))));
+  const grainWetness=damp.mul(submerged.oneMinus());
+  const grassResponse=texture(materialResponse('grass_004'),grassUV);
+  const soilResponse=texture(materialResponse('dry_mud_field_001'),soilUV);
+  const sandResponse=texture(materialResponse('sandy_gravel_02'),sandUV);
+  material.colorNode=mix(beach,landColor,biome).mul(macroVariation).mul(grainWetness.mul(-.37).add(1));
+  const bladeMean=vec3(grassResponse.rg,grassResponse.a).mul(2).sub(1);
+  const mineralNormal=mix(scanNormal(soilResponse),scanNormal(sandResponse),mineralWear);
+  const landNormal=mix(bladeMean.normalize(),mineralNormal,soilFraction);
+  const n=mix(scanNormal(sandResponse),landNormal,biome).normalize();
+  material.normalNode=normalMap(n.mul(.5).add(.5),vec2(float(.72).sub(wear.mul(.18)).sub(grainWetness.mul(.19))));
+  // Waxy blade faces are locally smooth. Once the footprint spans several blades,
+  // their normals cancel. Carry the mean unit normal's lost length into the
+  // microfacet slope variance, using the same normal amplitude as the BRDF.
+  const agreement=bladeMean.length().clamp(.08,1);
+  const slopeVariance=agreement.oneMinus().div(agreement).mul(.72*.72);
+  const turfRough=grassResponse.b.pow(4).add(slopeVariance).min(1).pow(.25);
+  const landRough=mix(turfRough,mix(soilResponse.b,sandResponse.b,mineralWear),soilFraction).sub(trafficWear.mul(.065));
+  material.roughnessNode=mix(mix(sandResponse.b,landRough,biome),float(.26),grainWetness).clamp(.19,1);
 
-  // Near grid spacing is 1.30 Ã— 1.65 m; outer patches use coarser sampling of
-  // the same height field. Runtime terrain LOD and stitched transitions are absent.
+  // Each tile keeps its own bounds, and fine samples survive where the grade changes.
   const makePatch = (width:number, depth:number, sx:number, sz:number, cx:number, cz:number, name:string) => {
-    const g = new PlaneGeometry(width,depth,sx,sz); g.rotateX(-Math.PI/2);g.translate(cx,0,cz);
-    const a = g.getAttribute('position') as BufferAttribute;
-    const uv=g.getAttribute('uv') as BufferAttribute;
-    for(let i=0;i<a.count;i++){
-      a.setY(i,layout.heightAt(a.getX(i),a.getZ(i)));
-      // Tangent basis follows the same world X/Z axes as all material layers.
-      uv.setXY(i,a.getX(i),a.getZ(i));
-    }
-    uv.needsUpdate=true;
-    a.needsUpdate=true;g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
-    const mesh=new Mesh(g,material);mesh.name=name;mesh.receiveShadow=true;group.add(mesh);
+    const tiles=buildTerrainTiles(layout,width,depth,sx,sz,cx,cz);
+    tiles.forEach((geometry,index)=>{
+      const mesh=new Mesh(geometry,material);
+      mesh.name=name+'-tile-'+index;mesh.receiveShadow=true;group.add(mesh);
+    });
   };
   makePatch(520,660,400,400,-8,0,'graded-terrain-and-seabed');
+  const verge = createVergeDeposit(layout, group.children.map(object => (object as Mesh).geometry), 'turf');
+  group.add(verge.mesh);
   makePatch(450,1700,100,220,-493,0,'inland-extension');
   makePatch(380,620,100,160,-78,-640,'north-headland');
   makePatch(380,620,100,160,-78,640,'south-headland');
+  makePatch(360,248,72,50,292,-741,'outer-key-and-shoals');
 
   const rng=seededRandom(layout.seed+43);
   const rockMaterial = new MeshStandardNodeMaterial({color:'#817d6d',roughness:0.96});
@@ -88,11 +158,17 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
     rocks.setColorAt(count,new Color().setHSL(0.10,0.07+rng()*0.08,0.36+rng()*0.18));count++;
   }
   rocks.count=count;rocks.castShadow=true;rocks.receiveShadow=true;rocks.name='tidal-stones';rocks.computeBoundingSphere();group.add(rocks);
-  return { group, update:e=>{wetness.value=e.wetness;}, assets:[
+  const hinterland=createCoastalHinterland(layout);
+  const town=createOuterWaterfront(layout);
+  group.add(hinterland.group,createHarbor(layout),town.group);
+  return { group, update:e=>{wetness.value=e.wetness;verge.wetness(e.wetness);seabedLight.update(e);town.update(e.weather);}, assets:[
+    hinterland.asset,town.asset,
+    {id:'north-inlet-harbor',kind:'harbor',source:'Original graded island, nine-span road bridge, working wharf and harbor buildings in src/world/harbor.ts',license:'Project original',version:'1',seed:layout.seed,count:1},
     {id:'coastal-terrain',kind:'terrain',source:'Original authored height field and grade masks',license:'Project original',version:'1',seed:layout.seed,dimensions:[970,30,1900]},
-    {id:'terrain-grass-pbr',kind:'material',source:'https://polyhaven.com/a/leafy_grass',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
-    {id:'terrain-sparse-grass-pbr',kind:'material',source:'https://polyhaven.com/a/sparse_grass',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
-    {id:'terrain-sand-pbr',kind:'material',source:'https://polyhaven.com/a/sandy_gravel_02',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
+    {id:'terrain-grass-pbr',kind:'material',source:'https://ambientcg.com/view?id=Grass004',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
+    {id:'dry-verge-leaf-litter',kind:'material',source:'https://polyhaven.com/a/dry_decay_leaves — Amal Kumar',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0,count:3},
+    {id:'terrain-compact-soil-pbr',kind:'material',source:'https://polyhaven.com/a/dry_mud_field_001',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
+    {id:'terrain-sand-pbr',kind:'material',source:'https://polyhaven.com/a/sandy_gravel_02; albedo corrected by scripts/balance_sand.py',license:'CC0-1.0',version:'1k-balanced-albedo',seed:0},
     {id:'tidal-stones',kind:'props',source:'Original procedural geometry',license:'Project original',version:'1',seed:layout.seed+43,count},
   ]};
 }

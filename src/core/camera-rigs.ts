@@ -16,3 +16,11 @@ export function trackBoatCamera(
     target: new Vector3(...target).add(offset),
   };
 }
+
+/** Camera fixed to the hero car, with the cowl and windshield framing its driver. */
+export function windshieldCamera(position:Vector3,heading:number) {
+  const axis=new Vector3(Math.sin(heading),0,Math.cos(heading));
+  const eye=position.clone().addScaledVector(axis,2.08);eye.y+=1.28;
+  const target=position.clone().addScaledVector(axis,.45);target.y+=.947;
+  return {position:eye,target};
+}

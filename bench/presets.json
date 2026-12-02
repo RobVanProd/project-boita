@@ -5,13 +5,14 @@
   "timeSeconds": 42,
   "output": { "width": 1920, "height": 1080, "pixelRatio": 1 },
   "presets": [
-    { "id": "V0", "label": "Coast road", "reference": ["R0"], "position": [-27, 5.3, 88], "target": [-32, 3.4, 20], "fov": 56, "near": 0.1, "far": 2400, "requiresVehicleCamera": true },
-    { "id": "V1", "label": "Road and service lot", "reference": ["R1", "R5"], "position": [-43, 91, 32], "target": [-40, 2.65, -23], "fov": 48, "near": 0.1, "far": 2400 },
-    { "id": "V2", "label": "Pedestrian roadside", "reference": ["R2"], "position": [-42, 4.3, -10], "target": [-30, 3.7, -78], "fov": 55, "near": 0.08, "far": 2400 },
-    { "id": "V3", "label": "Coastal horizon", "reference": ["R3"], "position": [157, 4.4, 147], "target": [80, 2, 110], "fov": 49, "near": 0.1, "far": 3000 },
-    { "id": "V4", "label": "Boat and coastal water", "reference": ["R4"], "position": [123, 18, 146], "target": [118, 0, 131], "fov": 48, "near": 0.1, "far": 2400 },
-    { "id": "V5", "label": "Vehicle cabin", "reference": ["R6"], "position": [-34, 3.82, 0], "target": [-34, 3.7, -10], "fov": 65, "near": 0.035, "far": 2400, "requiresVehicleCamera": true },
-    { "id": "V6", "label": "Continuous review route", "reference": ["R0", "R2", "R3", "R4"], "position": [-27, 5.3, 88], "target": [-32, 3.4, 20], "fov": 50, "near": 0.1, "far": 3000 }
+    { "id": "V0", "label": "Coast road", "reference": ["R0"], "position": [-27, 5.3, 88], "target": [-32, 3.4, 20], "fov": 56, "near": 0.22, "far": 2400, "requiresVehicleCamera": true },
+    { "id": "V1", "label": "Road and service lot", "reference": ["R1", "R5"], "position": [-43, 91, 32], "target": [-40, 2.65, -23], "fov": 48, "near": 0.35, "far": 2400 },
+    { "id": "V2", "label": "Pedestrian roadside", "reference": ["R2"], "position": [-31.95, 4.3, -31], "target": [-34.65, 1.86, 10], "fov": 42, "near": 0.18, "far": 2400 },
+    { "id": "V3", "label": "Coastal horizon", "reference": ["R3"], "position": [131, 5.8, 161], "target": [112, 1.6, 109], "fov": 42, "near": 0.3, "far": 3000 },
+    { "id": "V4", "label": "Boat and coastal water", "reference": ["R4"], "position": [123, 18, 146], "target": [118, 0, 131], "fov": 48, "near": 0.25, "far": 2400 },
+    { "id": "V5", "label": "Vehicle cabin", "reference": ["R6"], "position": [-34, 3.82, 0], "target": [-34, 3.7, -10], "fov": 65, "near": 0.075, "far": 2400, "requiresVehicleCamera": true },
+    { "id": "V6", "label": "Continuous review route", "reference": ["R0", "R2", "R3", "R4"], "position": [-27, 5.3, 88], "target": [-32, 3.4, 20], "fov": 50, "near": 0.22, "far": 3000 },
+    { "id": "V7", "label": "Through the windshield", "reference": ["03e122c3", "5def97ae"], "position": [-34, 3.9, -3.2], "target": [-34, 3.69, 0], "fov": 38, "near": 0.12, "far": 2400, "requiresVehicleCamera": true }
   ],
   "route": [
     { "seconds": 0, "position": [-27, 5.3, 88], "target": [-32, 3.4, 20] },
@@ -22,12 +23,13 @@
     { "seconds": 60, "position": [-43, 91, 32], "target": [-40, 2.65, -23] }
   ],
   "weatherMatrix": {
-    "V0": ["noon", "sunset", "overcast", "wet"],
+    "V0": ["noon", "sunset", "overcast", "wet", "dusk", "night"],
     "V1": ["noon", "sunset", "overcast", "wet"],
     "V2": ["noon", "sunset", "overcast", "wet"],
     "V3": ["noon", "sunset", "overcast"],
     "V4": ["noon", "sunset", "overcast"],
     "V5": ["noon", "sunset", "overcast"],
-    "V6": ["noon", "sunset", "overcast", "wet"]
+    "V6": ["noon", "sunset", "overcast", "wet"],
+    "V7": ["noon", "sunset"]
   }
 }

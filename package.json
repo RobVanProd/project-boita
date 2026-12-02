@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
+    "build:lab": "node bench/transport/build-lab.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --import tsx --test tests/*.test.ts",
     "bench": "node --import tsx bench/run.ts",
@@ -14,15 +15,19 @@
     "bench:water-motion": "node --import tsx bench/custom-motion-audit.ts",
     "bench:startup": "node --import tsx bench/startup-validation.ts"
   },
-  "dependencies": { "three": "0.181.2" },
+  "dependencies": {
+    "three": "0.181.2"
+  },
   "devDependencies": {
     "@napi-rs/canvas": "1.2.1",
-    "@types/three": "0.181.0",
     "@types/node": "22.15.30",
+    "@types/pngjs": "6.0.5",
+    "@types/three": "0.181.0",
+    "playwright": "1.56.1",
+    "pngjs": "7.0.0",
+    "tsx": "4.20.6",
     "typescript": "5.9.3",
     "vite": "7.2.2",
-    "tsx": "4.20.6",
-    "playwright": "1.56.1",
     "webgpu": "0.6.2"
   }
 }

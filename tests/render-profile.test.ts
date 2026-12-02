@@ -26,7 +26,7 @@ test('mobile default requires both compact dimensions and a touch or coarse poin
   for (const width of [0, -1, NaN, Infinity]) assert.equal(selectInitialRenderProfile(null, { ...phone, width }).quality, 'high');
 });
 
-test('desktop quality and inspection retain their established shadow and antialiasing contracts', () => {
+test('high and inspection use depth-copy-compatible scene samples and full shadow budgets', () => {
   const high = getRenderProfile('high'), inspection = getRenderProfile('inspection');
   assert.equal(high.temporalAA, true);
   assert.equal(high.screenSpaceIndirectLight, true);
@@ -35,7 +35,7 @@ test('desktop quality and inspection retain their established shadow and antiali
   assert.equal(inspection.temporalAA, false);
   assert.equal(inspection.screenSpaceIndirectLight, false);
   assert.equal(inspection.bloom, false);
-  assert.equal(inspection.samples, 4);
+  assert.equal(inspection.samples, 0);
   for (const profile of [high, inspection]) {
     assert.equal(profile.shadowCascades, 3);
     assert.equal(profile.shadowMapSize, 2048);
@@ -45,7 +45,7 @@ test('desktop quality and inspection retain their established shadow and antiali
 
 test('mobile has an explicit smaller shadow budget and no temporal or screen GI claim', () => {
   const mobile = getRenderProfile('mobile'), high = getRenderProfile('high');
-  assert.equal(mobile.samples, 4);
+  assert.equal(mobile.samples, 0);
   assert.equal(mobile.temporalAA, false);
   assert.equal(mobile.screenSpaceIndirectLight, false);
   assert.equal(mobile.bloom, false);

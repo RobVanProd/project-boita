@@ -22,6 +22,11 @@ function staticInstanceMatrix(object: InstancedMesh): Node {
   return matrix;
 }
 
+/** Draw-specific transform for a node graph shared by several planted batches. */
+export function plantedInstanceMatrix(): Node {
+  return Fn((builder: NodeBuilder) => staticInstanceMatrix(builder.object as InstancedMesh))();
+}
+
 /**
  * Convert a previous, deformed geometry-local point to the instanced mesh's
  * local frame exactly once. The pinned r181.2 POSITION sub-build runs before

@@ -48,7 +48,7 @@ if(process.env.BIOTA_VULKAN_ICD)process.env.VK_ICD_FILENAMES=path.resolve(proces
 Object.assign(globalThis,globals);
 Object.defineProperty(globalThis,'VideoFrame',{value:class{},configurable:true});
 Object.defineProperty(globalThis,'self',{value:{requestAnimationFrame(){return 1;},cancelAnimationFrame(){}},configurable:true});
-const gpu=create(['backend=vulkan']);
+const gpu=create([process.platform === 'win32' && !process.env.BIOTA_VULKAN_ICD ? 'backend=d3d12' : 'backend=vulkan']);
 Object.defineProperty(globalThis.navigator,'gpu',{value:gpu,configurable:true});
 let device:GPUDevice|undefined,renderer:WebGPURenderer|undefined,surface:GPUTexture|undefined;
 let release:(()=>void)|undefined;

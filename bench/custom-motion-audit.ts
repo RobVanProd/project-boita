@@ -1,6 +1,6 @@
 /**
  * Small native diagnostic of the production water/foam previous-position nodes.
- * Always SOFTWARE_DIAGNOSTIC; this does not establish browser or hardware FPS.
+ * A correctness check of the reported native adapter. Frame rate is not measured.
  * Optional BIOTA_VULKAN_ICD selects an existing native Vulkan ICD.
  */
 import { create, globals } from 'webgpu';
@@ -18,6 +18,7 @@ import { WebGPURenderer, MeshBasicNodeMaterial, type NodeMaterial } from 'three/
 import { vec4, velocity } from 'three/tsl';
 import { createWater } from '../src/water';
 import { layout } from '../src/world/layout';
+import { classifyAdapter } from '../src/tools/validation';
 import { sampleWater } from '../src/water/waves';
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,7 +30,7 @@ const startedAt = new Date().toISOString();
 // fail. An interrupted run must remain visibly incomplete.
 await writeFile(path.join(output, 'result.json'), JSON.stringify({
   status: 'INCOMPLETE', passed: false, startedAt, stage: 'initializing native motion audit',
-  evidenceClass: 'SOFTWARE_DIAGNOSTIC', hardwareGate: 'BLOCKED', realtimePerformance: null,
+  evidenceClass: 'NATIVE_GPU_CORRECTNESS_DIAGNOSTIC', hardwareGate: 'BLOCKED', realtimePerformance: null,
 }, null, 2));
 const sourcePaths = ['src/water/index.ts', 'src/water/waves.ts', 'package-lock.json', 'bench/custom-motion-audit.ts'];
 const hashSources = async () => Object.fromEntries(await Promise.all(sourcePaths.map(async filename => [
@@ -45,7 +46,7 @@ Object.defineProperty(globalThis, 'self', { value: {
   cancelAnimationFrame() { animation.callback = null; },
 }, configurable: true });
 Object.defineProperty(globalThis, 'VideoFrame', { value: class {}, configurable: true });
-const gpu = create(['backend=vulkan']);
+const gpu = create([process.platform === 'win32' && !process.env.BIOTA_VULKAN_ICD ? 'backend=d3d12' : 'backend=vulkan']);
 Object.defineProperty(globalThis.navigator, 'gpu', { value: gpu, configurable: true });
 const adapter = await gpu.requestAdapter();
 if (!adapter) throw new Error('No native adapter; water/foam motion diagnostic did not render.');
@@ -157,7 +158,8 @@ const result = {
   status: passed ? 'PASSED' : 'FAILED', startedAt,
   commit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repository, encoding: 'utf8' }).trim(),
   sourceDirty: Boolean(execFileSync('git', ['status', '--porcelain'], { cwd: repository, encoding: 'utf8' }).trim()),
-  sourceHashes, sourceHashesAfter, changedSources, evidenceClass: 'SOFTWARE_DIAGNOSTIC',
+  sourceHashes, sourceHashesAfter, changedSources,
+  evidenceClass: classifyAdapter(adapter.info) === 'software' ? 'SOFTWARE_DIAGNOSTIC' : 'NATIVE_GPU_CORRECTNESS_DIAGNOSTIC',
   hardwareGate: 'BLOCKED', realtimePerformance: null,
   adapter: { vendor: adapter.info.vendor, description: adapter.info.description }, width, height,
   actualPositionNodes: 'createWater(layout) production nodes, attached to small plain-Mesh velocity-color probes',

@@ -2,8 +2,56 @@ import { BoxGeometry, BufferGeometry, CylinderGeometry, Float32BufferAttribute, 
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
+/** A six-face block with twelve planar edge bevels and eight clipped corners. */
+function chamferedBox(size:[number,number,number],r:number) {
+  const pos:number[]=[],normals:number[]=[],uv:number[]=[],index:number[]=[];
+  const half=size.map(v=>v*.5), axes=[0,1,2] as const;
+  function corner(face:number,signs:number[]) {
+    return new Vector3(...signs.map((s,a)=>s*(half[a]-(a===face?0:r))) as [number,number,number]);
+  }
+  function polygon(points:Vector3[]) {
+    const n=new Vector3().crossVectors(points[1].clone().sub(points[0]),points[2].clone().sub(points[0])).normalize();
+    if(n.dot(points[0])<0){points.reverse();n.negate();}
+    const a=pos.length/3, abs=n.toArray().map(Math.abs);
+    const dominant=abs.indexOf(Math.max(...abs)),u=dominant===0?2:0,v=dominant===1?2:1;
+    const normalSign=Math.sign(n.getComponent(dominant));
+    const signU=dominant===0?-normalSign:dominant===2?normalSign:1;
+    const signV=dominant===1?-normalSign:1;
+    for(const point of points){
+      pos.push(...point.toArray());normals.push(...n.toArray());
+      uv.push(signU*point.getComponent(u)/size[u]+.5,signV*point.getComponent(v)/size[v]+.5);
+    }
+    index.push(a,a+1,a+2);
+    if(points.length===4)index.push(a,a+2,a+3);
+  }
+  for(const face of axes)for(const s of [-1,1]){
+    const a=(face+1)%3,b=(face+2)%3;
+    polygon([[-1,-1],[1,-1],[1,1],[-1,1]].map(([sa,sb])=>{
+      const signs=[0,0,0];signs[face]=s;signs[a]=sa;signs[b]=sb;return corner(face,signs);
+    }));
+  }
+  for(const along of axes)for(const sa of [-1,1])for(const sb of [-1,1]){
+    const a=(along+1)%3,b=(along+2)%3;
+    const start=[0,0,0];start[along]=-1;start[a]=sa;start[b]=sb;
+    const end=start.slice();end[along]=1;
+    polygon([corner(a,start),corner(a,end),corner(b,end),corner(b,start)]);
+  }
+  for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
+    polygon(axes.map(face=>corner(face,[x,y,z])));
+  }
+  const geometry=new BufferGeometry();
+  geometry.setAttribute('position',new Float32BufferAttribute(pos,3));
+  geometry.setAttribute('normal',new Float32BufferAttribute(normals,3));
+  geometry.setAttribute('uv',new Float32BufferAttribute(uv,2));
+  geometry.setIndex(index);return geometry;
+}
+
 export function box(parent: Object3D, size: [number, number, number], p: [number, number, number], material: Material, bevel = 0): Mesh {
-  const geometry = bevel > 0 ? new RoundedBoxGeometry(...size, 2, Math.min(bevel, ...size.map(v => v * .3))) : new BoxGeometry(...size);
+  const radius=Math.min(bevel,...size.map(v=>v*.3));
+  let geometry:BufferGeometry;
+  if(radius<=0)geometry=new BoxGeometry(...size);
+  else if(radius<=.041)geometry=chamferedBox(size,radius);
+  else geometry=new RoundedBoxGeometry(...size,radius<.068?1:2,radius);
   const mesh = new Mesh(geometry, material); mesh.position.set(...p); mesh.castShadow = mesh.receiveShadow = true; parent.add(mesh); return mesh;
 }
 export function rod(parent: Object3D, a: Vector3, b: Vector3, radius: number, material: Material, radiusEnd = radius, segments = 8): Mesh {

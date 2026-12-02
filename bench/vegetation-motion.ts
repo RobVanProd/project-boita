@@ -12,6 +12,8 @@ import { create, globals } from 'webgpu';
 import * as T from 'three';
 import { MeshStandardNodeMaterial, WebGPURenderer } from 'three/webgpu';
 import { attribute, Fn, positionLocal, positionPrevious, sin, uniform, vec3, velocity } from 'three/tsl';
+import { classifyAdapter } from '../src/tools/validation';
+import { coastalWindPosition } from '../src/vegetation/wind';
 import { ImagePipeline } from '../src/renderer/pipeline';
 import { staticInstancePreviousPosition } from '../src/renderer/instance-motion';
 
@@ -23,16 +25,16 @@ const startedAt = new Date().toISOString();
 // An interrupted rerun must leave an incomplete attempt, never stale success.
 await writeFile(path.join(output, 'motion-regression.json'), JSON.stringify({
   status: 'INCOMPLETE', stage: 'collecting source provenance', startedAt,
-  evidenceClass: 'SOFTWARE_DIAGNOSTIC', commit: null, sourceDirty: null, sourceHashes: {},
+  evidenceClass: 'NATIVE_GPU_CORRECTNESS_DIAGNOSTIC', commit: null, sourceDirty: null, sourceHashes: {},
 }, null, 2));
 const reports: Record<string, unknown>[] = [];
 const errors: string[] = [];
 const sourceHashes: Record<string, string> = {};
-for (const file of ['bench/vegetation-motion.ts', 'src/renderer/instance-motion.ts', 'src/renderer/pipeline.ts', 'src/vegetation/index.ts', 'package-lock.json']) {
+for (const file of ['bench/vegetation-motion.ts', 'src/renderer/instance-motion.ts', 'src/renderer/pipeline.ts', 'src/vegetation/index.ts', 'src/vegetation/wind.ts', 'package-lock.json']) {
   sourceHashes[file] = createHash('sha256').update(await readFile(file)).digest('hex');
 }
 const report = {
-  startedAt, evidenceClass: 'SOFTWARE_DIAGNOSTIC', performanceClaim: null, parityClaim: null,
+  startedAt, evidenceClass: 'NATIVE_GPU_CORRECTNESS_DIAGNOSTIC', performanceClaim: null, parityClaim: null,
   commit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   sourceDirty: Boolean(execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim()), sourceHashes,
   adapter: null as { vendor: string; description: string; architecture: string } | null,
@@ -49,10 +51,11 @@ Object.defineProperty(globalThis, 'self', { value: {
   requestAnimationFrame(callback: (time?: number) => void) { animation.callback = callback; return 1; },
   cancelAnimationFrame() { animation.callback = undefined; },
 }, configurable: true });
-const gpu = create(['backend=vulkan']);
+const gpu = create([process.platform === 'win32' && !process.env.BIOTA_VULKAN_ICD ? 'backend=d3d12' : 'backend=vulkan']);
 Object.defineProperty(globalThis.navigator, 'gpu', { value: gpu, configurable: true });
 const adapter = await gpu.requestAdapter();
 if (!adapter) throw new Error('Native WebGPU adapter unavailable; motion regression was not run.');
+if (classifyAdapter(adapter.info) === 'software') report.evidenceClass = 'SOFTWARE_DIAGNOSTIC';
 report.adapter = { vendor: adapter.info.vendor, description: adapter.info.description, architecture: adapter.info.architecture };
 await writeFile(path.join(output, 'motion-regression.json'), JSON.stringify({ ...report,
   status: 'INCOMPLETE', stage: 'initializing native device and renderer',
@@ -76,7 +79,7 @@ await renderer.init(); renderer.setSize(width, height, false); renderer.setPixel
 const target = new T.RenderTarget(width, height, { type: T.UnsignedByteType });
 renderer.setRenderTarget(target);
 
-interface Configuration { name: string; corrected: boolean; exactWind?: boolean; count?: number; multipleBatches?: boolean; objectStep?: number; windStep?: number }
+interface Configuration { name: string; corrected: boolean; exactWind?: boolean; productionWind?: boolean; gustPulse?: boolean; count?: number; multipleBatches?: boolean; objectStep?: number; windStep?: number }
 interface ShaderCapture { vertex: string; fragment: string }
 
 function cpuWind(base: T.Vector3) {
@@ -92,8 +95,9 @@ async function runCase(config: Configuration) {
   const camera = new T.PerspectiveCamera(49, 1, .1, 100); camera.position.set(0, 0, 5); camera.lookAt(0, 0, 0);
   const current = uniform(0), previous = uniform(0);
   const clock = uniform(42), wind = uniform(.7), previousClock = uniform(42), previousWind = uniform(.7);
+  if (config.gustPulse) wind.value = previousWind.value = 0;
   const material = new MeshStandardNodeMaterial({ color: '#223311', side: T.DoubleSide });
-  material.positionNode = Fn(() => {
+  material.positionNode = config.productionWind ? coastalWindPosition(clock, wind, previousClock, previousWind) : Fn(() => {
     const base = positionLocal.toVar();
     const phase = base.x.mul(.048).add(base.z.mul(.029));
     const weight = attribute('bend', 'float');
@@ -143,6 +147,8 @@ async function runCase(config: Configuration) {
   const frames: Record<string, unknown>[] = [];
   let worstError = 0, largestVelocity = 0;
   for (frame = 0; frame < 6; frame++) {
+    previousWind.value = wind.value;
+    if (config.gustPulse) wind.value = frame % 2 === 0 ? 0 : 1.8;
     previous.value = current.value; current.value += frame ? config.windStep ?? 0 : 0;
     for (const mesh of meshes) mesh.position.x += frame ? config.objectStep ?? 0 : 0;
     animation.callback?.(performance.now());
@@ -161,15 +167,21 @@ async function runCase(config: Configuration) {
       const delta = new T.Vector3(frame ? config.windStep ?? 0 : 0, 0, 0).applyMatrix3(new T.Matrix3().setFromMatrix4(instanceMatrix));
       delta.x += frame ? config.objectStep ?? 0 : 0;
       const expected = [camera.projectionMatrix.elements[0] * delta.x / 5, camera.projectionMatrix.elements[5] * delta.y / 5];
+      // A rising gust accelerates toward the negative world X axis on both
+      // rotated batches. Falling wind reverses the signed pixel motion.
+      const pulse = config.gustPulse && frame > 0 ? (frame % 2 ? -1 : 1) : 0;
       const values: number[][] = [];
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         const offset = ((py + dy) * width + px + dx) * 4;
         const value = [T.DataUtils.fromHalfFloat(raw[offset]), T.DataUtils.fromHalfFloat(raw[offset + 1])];
         values.push(value);
         largestVelocity = Math.max(largestVelocity, ...value.map(Math.abs));
-        worstError = Math.max(worstError, Math.abs(value[0] - expected[0]), Math.abs(value[1] - expected[1]));
+        if (pulse) {
+          assert.ok(value[0] * pulse > .004 && value[0] * pulse < .22, 'Wind pulse must move both batches in the shared wind direction');
+          assert.ok(Math.abs(value[1]) < .005, 'Horizontal wind must preserve world-space canopy height');
+        } else worstError = Math.max(worstError, Math.abs(value[0] - expected[0]), Math.abs(value[1] - expected[1]));
       }
-      frames.push({ frame, batch, probePixel: [px, py], expectedNdcVelocity: expected, measuredNdcVelocities: values });
+      frames.push({ frame, batch, probePixel: [px, py], expectedNdcVelocity: pulse ? null : expected, expectedWorldXDirection: pulse || null, measuredNdcVelocities: values });
     }
   }
   backend.createRenderPipeline = originalCreate;
@@ -192,6 +204,9 @@ try {
   await runCase({ name: 'fixed-whole-mesh-translation', corrected: true, objectStep: .05 });
   await runCase({ name: 'fixed-changing-wind', corrected: true, windStep: .04 });
   await runCase({ name: 'fixed-negative-motion', corrected: true, objectStep: -.05, windStep: -.04 });
+  await runCase({ name: 'production-spatial-wind-frozen', corrected: true, productionWind: true, multipleBatches: true });
+  await runCase({ name: 'production-spatial-wind-large-batch', corrected: true, productionWind: true, count: 1001 });
+  await runCase({ name: 'production-spatial-wind-rising-and-falling', corrected: true, productionWind: true, gustPulse: true, multipleBatches: true });
   assert.deepEqual(errors, []);
   await writeFile(path.join(output, 'motion-regression.json'), JSON.stringify({ ...report, status: 'PASS' }, null, 2));
 } catch (error) {

@@ -4,6 +4,7 @@ import {
   MirroredRepeatWrapping, NearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter,
   Quaternion, RepeatWrapping, Texture, Vector3,
 } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { assertRequiredGLTFTextures } from './gltf-validation';
 
@@ -122,6 +123,31 @@ export async function prepareVehicleAsset(options: VehicleAssetOptions = {}): Pr
   return preparing;
 }
 
+// normalizeVehicle bakes every primitive into its pivot's local space. Keep that pivot,
+// imported UV channels, tangents and material, then submit its solid panels together.
+function batchOpaquePanels(pivot:Group) {
+  const buckets=new Map<string,Mesh[]>();
+  for(const part of pivot.children){
+    if(part instanceof Group){batchOpaquePanels(part);continue;}
+    if(!(part instanceof Mesh)||Array.isArray(part.material)||part.material.transparent)continue;
+    const g=part.geometry;
+    const attributes=Object.keys(g.attributes).sort().map(k=>{
+      const a=g.getAttribute(k);return [k,a.array.constructor.name,a.itemSize,a.normalized].join('-');
+    }).join('/');
+    const key=part.material.uuid+'|'+Boolean(g.index)+'|'+attributes;
+    const bucket=buckets.get(key)??[];bucket.push(part);buckets.set(key,bucket);
+  }
+  for(const parts of buckets.values()){
+    if(parts.length<2)continue;
+    const geometry=mergeGeometries(parts.map(part=>part.geometry));
+    if(!geometry)throw Error('Could not merge compatible vehicle panels');
+    const mesh=new Mesh(geometry,parts[0].material);
+    mesh.name='rigid-'+parts[0].name;mesh.castShadow=mesh.receiveShadow=true;
+    mesh.userData.assetId='carconcept-ccby40';mesh.userData.sourcePanels=parts.map(p=>p.name);
+    pivot.remove(...parts);pivot.add(mesh);parts.forEach(part=>part.geometry.dispose());
+  }
+}
+
 function normalizeVehicle(scene: Group): ImportedVehicle {
   scene.updateMatrixWorld(true);
   const sourceWheels = wheelNames.map(name => {
@@ -168,7 +194,7 @@ function normalizeVehicle(scene: Group): ImportedVehicle {
       material.envMapIntensity = 1;
       if (material instanceof MeshPhysicalMaterial) {
         // Transparent closed glazing remains readable from the cabin without a second scene transmission pass.
-        if (original.name === 'Glass') { material.transmission = 0; material.transparent = true; material.opacity = .16; material.roughness = .055; material.metalness = 0; material.color.set(0xc4d1cf); material.side = DoubleSide; material.depthWrite = false; }
+        if (original.name === 'Glass') { material.transmission = 0; material.transparent = true; material.opacity = .085; material.forceSinglePass = true; material.roughness = .055; material.metalness = 0; material.color.set(0x667b78); material.side = DoubleSide; material.depthWrite = false; }
         if (original.name.startsWith('Paint')) { material.clearcoatRoughness = .14; material.normalScale.multiplyScalar(.35); }
       }
       if (original.name === 'Headlight') material.emissiveIntensity = .35;
@@ -181,7 +207,13 @@ function normalizeVehicle(scene: Group): ImportedVehicle {
       materials.set(original, material); return material;
     };
     const geometry = object.geometry.clone(); geometry.applyMatrix4(transform.clone().multiply(object.matrixWorld));
-    const material = Array.isArray(object.material) ? object.material.map(convertMaterial) : convertMaterial(object.material);
+    let material = Array.isArray(object.material) ? object.material.map(convertMaterial) : convertMaterial(object.material);
+    if (object.name === 'BodyWindshield' && material instanceof MeshPhysicalMaterial) {
+      // The raked front pane needs its own view-dependent reflectance. The other
+      // glass panels share the source material and keep their cabin visibility.
+      material = material.clone();
+      material.userData.laminatedWindshield = true;
+    }
     const mesh = new Mesh(geometry, material); mesh.name = object.name; mesh.castShadow = mesh.receiveShadow = true;
     mesh.userData.assetId = 'carconcept-ccby40';
     let ancestor = object.parent, wheelIndex = -1, steeringPart = object === steeringSource;
@@ -199,6 +231,7 @@ function normalizeVehicle(scene: Group): ImportedVehicle {
     } else group.add(mesh);
   });
   if (!brake) throw new Error('CarConcept brake light material is missing.');
+  batchOpaquePanels(group);
   group.updateMatrixWorld(true);
   const size = new Box3().setFromObject(group, true).getSize(new Vector3());
   const dimensions: [number, number, number] = [size.x, size.y, size.z];

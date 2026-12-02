@@ -1,4 +1,5 @@
 import test from 'node:test';
+import type { Intersection } from 'three';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -136,6 +137,7 @@ test('licensed hero has credible physical dimensions, rotating wheels, and a cab
     assert.ok(front&&front.distance>1.4,'Forward sight must not start inside the mannequin, upholstery or dashboard.');
     assert.equal((front.object as Mesh).material instanceof Array,false);
     assert.equal(((front.object as Mesh).material as {name:string}).name,'carconcept-Glass','The forward sight should first leave the cabin through its windshield.');
+    assert.equal(((front.object as Mesh).material as {userData:Record<string,unknown>}).userData.laminatedWindshield,true);
     assert.equal(front.object.name,'BodyWindshield');
   }finally{
     vehicles.dispose?.();
@@ -157,6 +159,13 @@ test('the full authored settlement has finite geometry and complete provenance r
     let meshes=0;settlement.group.traverse(o=>{if(o instanceof Mesh)meshes++;});
     assert.ok(meshes>10&&meshes<100,'Static material batching must keep the authored settlement bounded.');
     assert.ok(settlement.assets.some(a=>a.id==='polyhaven-asphalt-02'&&a.license==='CC0-1.0'));
+    // From behind the marina each window looks into the building through a cut in both the wall and its lap siding.
+    for(const z of [49.37,55.37,61.37]){
+      const hits:Intersection[]=new Raycaster(new Vector3(-10,4.64,z),new Vector3(1,0,0),0,2.2).intersectObject(settlement.group);
+      assert.deepEqual(hits.map(hit=>hit.object.name),['marina-window-glass']);
+    }
+    const adjacentWall=new Raycaster(new Vector3(-10,4.64,51.0),new Vector3(1,0,0),0,2.2).intersectObject(settlement.group);
+    assert.ok(adjacentWall.some(hit=>hit.object.name==='tidehouse-exposed-clapboard'));
     const transition=settlement.group.getObjectByName('graded-gravel-pavement-transition') as Mesh;
     assert.ok(transition,'The paved edge needs its graded transition.');
     const colors=transition.geometry.getAttribute('color');

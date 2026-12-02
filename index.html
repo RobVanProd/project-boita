@@ -19,16 +19,17 @@
     <aside id="settings" class="panel" aria-labelledby="settings-heading" hidden>
       <div class="panel-heading"><div><span class="eyebrow">SCENE CONTROLS</span><h2 id="settings-heading">Change the atmosphere</h2></div><button id="close-settings" class="icon-button" aria-label="Close environment controls">×</button></div>
       <label class="control-label">Light & weather</label>
-      <div class="weather-grid" role="group" aria-label="Weather"><button data-weather="sunset" class="selected"><span>◒</span>Golden hour</button><button data-weather="noon"><span>☀</span>Clear noon</button><button data-weather="overcast"><span>☁</span>Overcast</button><button data-weather="wet"><span>⌁</span>After the rain</button></div>
+      <div class="weather-grid" role="group" aria-label="Weather"><button data-weather="sunset" class="selected"><span>◒</span>Golden hour</button><button data-weather="noon"><span>☀</span>Clear noon</button><button data-weather="overcast"><span>☁</span>Overcast</button><button data-weather="wet"><span>⌁</span>After the rain</button><button data-weather="dusk"><span>&#9681;</span>Last light</button><button data-weather="night"><span>&#9790;</span>Moonlit road</button></div>
       <div class="range-label"><label for="wind">Sea breeze</label><output id="wind-value">0.7</output></div><input id="wind" type="range" min="0" max="2" step="0.05" value="0.7" />
       <div class="range-label"><label for="exposure">Exposure</label><output id="exposure-value">0.95</output></div><input id="exposure" type="range" min="0.5" max="1.6" step="0.01" value="0.95" />
-      <label class="control-label" for="quality">Render quality</label><select id="quality"><option value="high">Full — temporal AA & indirect light</option><option value="mobile">Mobile · efficient</option><option value="inspection">Inspection — MSAA, full scene</option></select>
+      <label class="control-label" for="quality">Render quality</label><select id="quality"><option value="high">Full — temporal AA & indirect light</option><option value="mobile">Mobile · efficient</option><option value="inspection">Inspection — FXAA, full scene</option></select>
       <p class="control-help">Reloads the scene; full quality remains available.</p>
       <div class="panel-row"><span>World motion</span><button id="motion-toggle" class="small-button" aria-pressed="false">Pause</button></div>
       <div class="panel-row"><span>Renderer diagnostics</span><button id="diagnostics-toggle" class="small-button" aria-controls="diagnostics" aria-expanded="false" aria-pressed="false">Show</button></div>
       <section id="diagnostics" class="diagnostics" aria-label="Renderer evidence" hidden>
         <div class="eyebrow">RENDERER EVIDENCE</div>
         <p id="preview-notice" class="preview-notice" hidden></p>
+        <label for="transport-view">Render buffer</label> <select id="transport-view"><option value="">Finished image</option></select>
         <pre id="diagnostics-text">Waiting for first frame…</pre>
         <p id="validation-status"></p>
       </section>
@@ -43,13 +44,14 @@
       <div class="scene-caption"><div class="eyebrow"><span class="live-dot"></span> TIDEWATER REACH <span class="caption-rule"></span> COASTAL STUDY 01</div><h1>Between land<br/> and the open sea.</h1><p id="view-description">Salt air. Slow water. The last light on the coast.</p></div>
       <div class="navigation">
         <div class="navigation-heading"><span>Choose a view <span class="view-count">/ 6</span></span><button id="tour-button" class="tour-button"><span class="play-symbol">▶</span> Take the tour</button></div>
-        <nav class="view-strip" aria-label="Six camera views">
+        <nav class="view-strip" aria-label="Camera views">
           <button data-view="V3" class="active" aria-pressed="true"><span>01</span>The coast</button>
           <button data-view="V0" aria-pressed="false"><span>02</span>Coastal road</button>
           <button data-view="V2" aria-pressed="false"><span>03</span>On foot</button>
           <button data-view="V1" aria-pressed="false"><span>04</span>From above</button>
           <button data-view="V4" aria-pressed="false"><span>05</span>Shallows</button>
           <button data-view="V5" aria-pressed="false"><span>06</span>Behind the wheel</button>
+          <button data-view="V7" aria-pressed="false"><span>07</span>Windshield</button>
         </nav>
         <div class="nav-bottom">
           <span class="control-hint control-hint--pointer"><span><kbd>DRAG</kbd> Look around</span><b>·</b><span><kbd>SCROLL</kbd> Move closer</span><span class="keyboard-flight"><b>·</b> <kbd>W A S D</kbd> Fly</span></span>

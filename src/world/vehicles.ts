@@ -1,7 +1,16 @@
-import { BufferGeometry, CanvasTexture, Color, CylinderGeometry, DataTexture, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group, LatheGeometry, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, Quaternion, Shape, SphereGeometry, SRGBColorSpace, TorusGeometry, Vector2, Vector3 } from 'three';
+import { batchVehicleCasters } from '../renderer/vehicle-shadows';
+import { BufferGeometry, CanvasTexture, Color, CylinderGeometry, DataTexture, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial, PlaneGeometry, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, Quaternion, Shape, SphereGeometry, SpotLight, SRGBColorSpace, TorusGeometry, Vector3 } from 'three';
 import type { EnvironmentState, WorldLayout, WorldSystem } from '../core/types';
 import { box, rod, quad, batchStatic } from './geometry';
-import { createTrafficRoute } from './traffic-route';
+import { configurePracticalLight, markCabinSurfaces } from './practical-light';
+import { createSupplyTruck } from './supply-truck';
+import type { CityFleet } from './city-fleet';
+import { addCityOccupant } from './city-occupant';
+import { createWorkPickup } from './work-pickup';
+import { dressDriver, addDriverNeck } from './driver';
+import { addWorkShirt } from './work-shirt';
+import { fitDriverArms } from './driver-arms';
+import { createTrafficRoute, CRUISE_SPEED, streetTraffic } from './traffic-route';
 import { smoothstep } from '../core/random';
 import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js';
 import { instantiateVehicleAsset, vehicleAssetStatus, type ImportedVehicle } from './vehicle-asset';
@@ -13,7 +22,7 @@ export interface VehicleSystem extends WorldSystem {
   getCabinPose(time: number): { position: Vector3; target: Vector3 };
   getChasePose(time: number): { position: Vector3; target: Vector3; fov: number };
 }
-interface Car { group: Group; wheels: Group[]; brake: MeshStandardMaterial; steering: Group | null; imported?: ImportedVehicle; }
+interface Car { gaze?:Group; updateDriverArms?:(time:number)=>void; group: Group; wheels: Group[]; brake?: MeshStandardMaterial; steering: Group | null; advanceWheels?: (distance:number, curvature:number)=>void; setBrakeIntensity?: (intensity:number)=>void; imported?: ImportedVehicle; wheelRadius?:number; wheelbase?:number; dimensions?:readonly number[]; beamMount?:[number,number,number]; }
 const AXLE_DISTANCE = 2.86;
 const TIRE_RADIUS = .344;
 
@@ -72,38 +81,50 @@ function createConceptCar(): Car | null {
       if(material.name==='carconcept-Interior 3 Carmine'){material.color.set(0x6c5e4f);material.roughness=.76;}
     }
   });
-  // A deliberately original resin mannequin, fitted to the model's central driving seat.
-  // Smooth joint volumes and constant rim contact provide a cabin material/pose diagnostic.
+  // Fit the clothed driver to the central seat with both hands on the rim.
   const driver=new Group();driver.name='original-driver-mannequin';driver.userData.assetId='driver-mannequin';group.add(driver);
-  const resin=new MeshStandardMaterial({color:0xa18a72,roughness:.66});resin.name='mannequin-matte-resin';
+  const resin=new MeshStandardMaterial({color:0xb78f80,roughness:.75});resin.name='driver-skin';
   const shirt=new MeshStandardMaterial({color:0x536761,roughness:.96});shirt.name='driver-cotton-shirt';
   const fabric=new MeshStandardMaterial({color:0x343e3b,roughness:.94});fabric.name='driver-trouser-fabric';
-  const torsoGeometry=new LatheGeometry([new Vector2(.115,0),new Vector2(.15,.04),new Vector2(.175,.18),new Vector2(.205,.30),new Vector2(.185,.36),new Vector2(.072,.40)],32);
-  const torso=new Mesh(torsoGeometry,shirt);torso.scale.z=.65;torso.position.set(0,.53,.45);torso.rotation.x=-.16;torso.castShadow=torso.receiveShadow=true;driver.add(torso);
-  const head=new Mesh(new SphereGeometry(1,32,24),resin);head.scale.set(.091,.117,.102);head.position.set(0,1.057,.39);head.rotation.x=.025;head.castShadow=head.receiveShadow=true;driver.add(head);
-  rod(driver,new Vector3(0,.91,.39),new Vector3(0,.99,.39),.046,resin,.042,18);
-  const nose=new Mesh(new SphereGeometry(1,16,12),resin);nose.scale.set(.020,.030,.024);nose.position.set(0,1.055,.485);driver.add(nose);
+  addWorkShirt(driver,shirt);
+  const head=dressDriver(driver,resin);
+  const neck=head.position.clone();driver.remove(head);head.position.set(0,0,0);
+  const gaze=batchStatic(head);gaze.position.copy(neck);gaze.name='driver-gaze';gaze.userData.assetId='lee-perry-smith-head';group.add(gaze);
+  addDriverNeck(driver,resin);
   for(const side of[-1,1]){
-    const ear=new Mesh(new SphereGeometry(1,16,12),resin);ear.scale.set(.016,.03,.021);ear.position.set(side*.091,1.055,.39);driver.add(ear);
-    const shoulder=new Vector3(side*.177,.868,.405),elbow=new Vector3(side*.219,.674,.68),hand=new Vector3(side*.15,.785,.959);
-    rod(driver,shoulder,elbow,.058,shirt,.05,18);rod(driver,elbow,hand,.039,resin,.028,18);
-    const joint=new Mesh(new SphereGeometry(.043,18,14),resin);joint.position.copy(elbow);driver.add(joint);
-    const palm=new Mesh(new SphereGeometry(1,20,14),resin);palm.scale.set(.028,.045,.025);palm.position.copy(hand);palm.castShadow=true;driver.add(palm);
-    for(let finger=0;finger<4;finger++){
-      const x=hand.x+side*(finger-1.5)*.011;
-      rod(driver,new Vector3(x,hand.y+.015,hand.z-.002),new Vector3(x,hand.y+.031,hand.z+.019),.0065,resin,.0056,8);
-      rod(driver,new Vector3(x,hand.y+.031,hand.z+.019),new Vector3(x,hand.y+.013,hand.z+.032),.0056,resin,.0046,8);
-    }
     rod(driver,new Vector3(side*.105,.495,.51),new Vector3(side*.16,.37,.94),.087,fabric,.073,18);
     rod(driver,new Vector3(side*.16,.37,.94),new Vector3(side*.12,.18,1.25),.067,fabric,.043,18);
   }
-  return{group,wheels:imported.wheels.map(w=>w.rolling),brake:imported.brake,steering:imported.steering,imported};
+  // The torso and legs share material batches. Head and articulated arms have independent poses.
+  const clothedDriver=batchStatic(driver);
+  clothedDriver.userData.assetId=driver.userData.assetId;
+  group.remove(driver);group.add(clothedDriver);
+  const updateDriverArms=fitDriverArms(group,imported.steering,shirt,resin);
+  return{group,gaze,updateDriverArms,wheels:imported.wheels.map(w=>w.rolling),brake:imported.brake,steering:imported.steering,imported};
 }
 
-function createSedan(color: number, plate: string, cabin = false): Car {
+function sedanContactOcclusion() {
+  // Separate near-contact occlusion remains visible when the car sits in open shade.
+  const width=144,height=256;
+  const canvas=document.createElement('canvas');
+  canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d')!,pixels=ctx.createImageData(width,height);
+  for(let j=0;j<height;j++)for(let i=0;i<width;i++){
+    const x=(i/(width-1)-.5)*2.72, z=(j/(height-1)-.5)*5.32;
+    const chassis=Math.exp(-((x/.85)**4+(z/1.95)**4));
+    const contact=Math.exp(-(((Math.abs(x)-.86)/.17)**2+((Math.abs(z)-1.43)/.24)**2));
+    pixels.data.set([0,0,0,Math.round(255*(.24*chassis+.36*contact))],4*(j*width+i));
+  }
+  ctx.putImageData(pixels,0,0);
+  const material=new MeshBasicMaterial({map:new CanvasTexture(canvas),transparent:true,depthWrite:false});
+  material.name='sedan-contact-occlusion';
+  return material;
+}
+
+function createSedan(color: number, plate: string, cabin = false, occlusion?:MeshBasicMaterial): Car {
   const car = new Group(); car.name=`original-sedan-${plate}`;car.userData.assetId='biota-original-sedan';
   const body = new Group(); body.name='sedan-shell';
-  const paint = new MeshPhysicalMaterial({color,metalness:.35,roughness:.29,clearcoat:1,clearcoatRoughness:.13});paint.name='layered-car-paint';
+  const paint = new MeshPhysicalMaterial({color,metalness:.21,roughness:.36,clearcoat:.78,clearcoatRoughness:.19});paint.name='layered-car-paint';
   const black = new MeshStandardMaterial({color:0x171e1c,roughness:.86});black.name='car-rubber-vinyl';
   const chrome = new MeshStandardMaterial({color:0xb7beb5,metalness:.9,roughness:.24});chrome.name='automotive-brushed-alloy';
   const glass = new MeshPhysicalMaterial({color:0xb2ceca,metalness:.04,roughness:.10,transparent:true,opacity:.32,side:DoubleSide});glass.name='car-glass';
@@ -183,6 +204,16 @@ function createSedan(color: number, plate: string, cabin = false): Car {
     const mirror=box(body,[.25,.13,.25],[s*1.045,1.18,.83],paint,.055);mirror.rotation.y=s*.20;
     box(body,[.20,.105,.018],[s*1.048,1.18,.698],chrome,.025);
     rod(body,new Vector3(s*.83,1.10,.83),new Vector3(s*.98,1.17,.83),.025,black,.025,8);
+    // Recessed liners hide the sunlit gap between tire, fender, and chassis.
+    for (const axle of [-1.43,1.43]) {
+      for(let i=0;i<16;i++) {
+        const a=i*Math.PI/16,b=(i+1)*Math.PI/16;
+        const liner=(x:number,t:number):[number,number,number]=>[s*x,.36+.416*Math.sin(t),axle+.416*Math.cos(t)];
+        const verts=[liner(.65,a),liner(.926,a),liner(.926,b),liner(.65,b)];
+        if(s===1)verts.reverse();
+        quad(body,verts,black);
+      }
+    }
     // Thin raised wheel-arch beading follows the arch instead of covering its opening.
     for(const z of[-1.43,1.43])for(let i=0;i<24;i++){
       const a=i/24*Math.PI,b=(i+1)/24*Math.PI;
@@ -235,6 +266,11 @@ function createSedan(color: number, plate: string, cabin = false): Car {
     for(const s of[-1,1]){box(body,[.055,.35,.96],[s*.785,.84,.10],leather,.02);box(body,[.035,.042,.22],[s*.75,.99,.14],chrome,.01);box(body,[.55,.025,.19],[s*.39,1.41,.38],leather,.025);}
   }
   car.add(batchStatic(body));
+  if(occlusion){
+    const shadow=new Mesh(new PlaneGeometry(2.72,5.32),occlusion);
+    shadow.rotation.x=-Math.PI/2;shadow.position.y=.013;
+    shadow.name='underbody-and-tire-contact';car.add(shadow);
+  }
 
   const wheels:Group[]=[];
   for(const x of[-.86,.86])for(const z of[-1.43,1.43]){
@@ -242,18 +278,26 @@ function createSedan(color: number, plate: string, cabin = false): Car {
     const tire=new Mesh(new CylinderGeometry(TIRE_RADIUS,TIRE_RADIUS,.21,32),black);tire.rotation.z=Math.PI/2;tire.castShadow=tire.receiveShadow=true;wheelRaw.add(tire);
     for(const s of[-1,1]){
       const shoulder=new Mesh(new TorusGeometry(.267,.077,10,36),black);shoulder.rotation.y=Math.PI/2;shoulder.position.x=s*.058;shoulder.castShadow=shoulder.receiveShadow=true;wheelRaw.add(shoulder);
+      if(s!==Math.sign(x))continue;
       const rim=new Mesh(new CylinderGeometry(.214,.214,.012,32),chrome);rim.rotation.z=Math.PI/2;rim.position.x=s*.111;rim.castShadow=true;wheelRaw.add(rim);
       const brakeDisc=new Mesh(new CylinderGeometry(.16,.16,.016,24),black);brakeDisc.rotation.z=Math.PI/2;brakeDisc.position.x=s*.12;wheelRaw.add(brakeDisc);
       for(let i=0;i<7;i++){const a=i*Math.PI*2/7;rod(wheelRaw,new Vector3(s*.135,Math.sin(a)*.05,Math.cos(a)*.05),new Vector3(s*.135,Math.sin(a+.08)*.19,Math.cos(a+.08)*.19),.025,chrome,.018,5);}
       const hub=new Mesh(new CylinderGeometry(.047,.047,.022,16),chrome);hub.rotation.z=Math.PI/2;hub.position.x=s*.145;wheelRaw.add(hub);
     }
-    const wheel=batchStatic(wheelRaw);wheel.position.set(x,TIRE_RADIUS,z);wheels.push(wheel);car.add(wheel);
+    wheelRaw.traverse(o=>{if(o instanceof Mesh)o.castShadow=o.receiveShadow=true;});
+    const wheel=batchStatic(wheelRaw);wheel.rotation.order='YXZ';wheel.position.set(x,TIRE_RADIUS,z);wheels.push(wheel);car.add(wheel);
   }
 
   const steering=new Group();steering.position.set(-.43,1.035,.35);steering.rotation.x=-.35;car.add(steering);
   const wheelRing=new Mesh(new TorusGeometry(.177,.018,10,36),black);wheelRing.castShadow=true;steering.add(wheelRing);
   for(const a of[.1,Math.PI-.1,Math.PI*1.5])rod(steering,new Vector3(),new Vector3(Math.cos(a)*.165,Math.sin(a)*.165,0),.016,chrome,.012,6);
   box(steering,[.11,.07,.045],[0,0,0],dashMat,.025);
+  const steeringParts=batchStatic(steering);
+  // batchStatic bakes its source transform; convert back to this rotating hub's local space.
+  steering.updateMatrix();
+  const inverseSteering=steering.matrix.clone().invert();
+  steeringParts.traverse(o=>{if(o instanceof Mesh)o.geometry.applyMatrix4(inverseSteering);});
+  steering.clear();steering.add(steeringParts);
   // Purposefully simple unbranded articulated mannequin for contact/material tests, not a human-fidelity claim.
   if(cabin){
     const driver=new Group();driver.name='original-driver-mannequin';car.add(driver);
@@ -272,42 +316,141 @@ function createSedan(color: number, plate: string, cabin = false): Car {
   return {group:car,wheels,brake,steering};
 }
 
-export function createVehicles(layout: WorldLayout): VehicleSystem {
+export function createVehicles(layout: WorldLayout, fleet?: CityFleet, viewer?:Vector3): VehicleSystem {
   const group=new Group();group.name='Coastal traffic and parked vehicles';
   const heroCar=createConceptCar()??createSedan(0x406b67,'BT 017',true);group.add(heroCar.group);
-  const traffic=[
-    {car:createSedan(0xd7d2ba,'PB 804'),speed:7.3,offset:-67,direction:1},
-    {car:createSedan(0x8d4c32,'LC 276'),speed:7.3,offset:14,direction:-1},
-    {car:createSedan(0x69747a,'TC 918'),speed:7.3,offset:132,direction:1},
-  ];for(const v of traffic)group.add(v.car.group);
-  const parked=[] as Car[];
-  for(const [i,z]of[-43,-34,-22,2].entries()){
-    const car=createSedan([0xa4a68e,0x6b8992,0xb4aaa0,0x8e3d33][i],`PM ${201+i*19}`);car.group.position.set(-64.3,2.6905,z);car.group.rotation.y=Math.PI/2;group.add(car.group);parked.push(car);
+  const occlusion=sedanContactOcclusion();
+  const heroContact=new Mesh(new PlaneGeometry(2.98,5.02),occlusion);
+  heroContact.name='coupe-underbody-contact';heroContact.rotation.order='YXZ';heroContact.rotation.x=-Math.PI/2;
+  group.add(heroContact);
+  const route=createTrafficRoute(layout);
+  const plateIds=['BF 291','MZ 678','PD 824','KV 340','GH 215','LA 604','SB 836','VH 493','CJ 158','NR 706'];
+  const cityCar=(slot:number,model:string)=>{
+    const car=fleet!.instantiate(slot,plateTexture(plateIds[slot]),model);
+    const [width,,length]=car.dimensions;
+    const contact=new Mesh(new PlaneGeometry(width*1.18,length*1.05),occlusion);
+    contact.name='vehicle-underbody-contact';contact.rotation.x=-Math.PI/2;contact.position.y=.012;
+    car.group.add(contact);
+    return car;
+  };
+  const fallbackRun=(car:Car,z:number,at:number)=>{
+    const phase=route.phaseAt(z,1)-at*CRUISE_SPEED;
+    return {car,sample:(time:number)=>route.sample(time,CRUISE_SPEED,phase)};
+  };
+  const traffic=fleet?streetTraffic.map(driver=>({
+    car:cityCar(driver.slot,driver.model),sample:route.driverAt(driver)
+  })):[
+    fallbackRun(createWorkPickup(layout.seed+661,false,occlusion),-23.2,42),
+    fallbackRun(createSedan(0x547184,'LC 276',false,occlusion),14,42),
+    fallbackRun(createSupplyTruck(layout.seed+659,occlusion),132,0),
+  ];
+  for(const {car} of traffic){
+    if(fleet)addCityOccupant(car.group,car.group.userData.cityVehicleId);
+    group.add(car.group);
+  }
+
+  const parkedModels=['city-01','city-02','city-04','city-03'];
+  const parkedStalls=[[-64.30,-44.86,-1.55],[-64.25,-33.91,1.58],[-64.52,-22.82,1.60],[-64.17,1.08,-1.55]];
+  for(const [i,[x,z,yaw]]of parkedStalls.entries()){
+    const car=fleet?cityCar(i+3,parkedModels[i]):(i===1?createWorkPickup(layout.seed+667,true,occlusion):createSedan([0xa4a68e,0,0xb4aaa0,0x8e3d33][i],`PM ${201+i*19}`,false,occlusion));
+    const parked=fleet?car.group:batchStatic(car.group);parked.name=car.group.name;
+    parked.userData=car.group.userData;parked.position.set(x,2.6905,z);parked.rotation.y=yaw;group.add(parked);
   }
   // One global phase gives the t=42 comparison a central-road drive while all camera presets share motion.
-  const route=createTrafficRoute(layout),heroPhase=route.phaseAt(6,-1)-42*7.3;
-  const trafficPhases=traffic.map(v=>route.phaseAt(v.offset,v.direction));
+  // The two lamps on each nose share one unshadowed low-beam light. Its
+  // target belongs to the same steering frame, so illumination follows the car.
+  const roadVehicles:Car[]=[heroCar,...traffic.map(v=>v.car)];
+  const lamps=roadVehicles.map((car,i)=>{
+    const mount=new Vector3(...(car.beamMount??[0,i===0?.59:.81,2.39] as const));
+    const heads=new Map<MeshStandardMaterial,number>();
+    car.group.traverse(o=>{
+      if(!(o instanceof Mesh))return;
+      for(const m of Array.isArray(o.material)?o.material:[o.material]){
+        if(!(m instanceof MeshStandardMaterial))continue;
+        if(m.name==='headlamp-cover'){
+          m.emissive.setHex(0xffe2ae);m.emissiveIntensity=0;
+        }
+        if(m.name==='headlamp-cover'||m.name==='carconcept-Headlight'||(m.emissiveMap&&/_m_veh_(light|bulb)$/i.test(m.name))){
+          heads.set(m,m.emissiveIntensity);
+        }
+      }
+    });
+    const width=car.dimensions?.[0]??car.imported?.dimensions[0]??1.88;
+    return {car,mount,halfSpacing:width*.35,heads,distance:0,index:i};
+  });
+  const beams=lamps.slice(0,4).map(()=>{
+    const beam=new SpotLight(0xffe2ac,1450,62,.68,.28,2);
+    beam.name='vehicle-low-beam';configurePracticalLight(beam,true);
+    beam.visible=false;group.add(beam,beam.target);
+    return beam;
+  });
+  const ranked=[...lamps];
+  function aimLowBeams(){
+    const eye=viewer??heroCar.group.position;
+    for(const lamp of lamps)lamp.distance=eye.distanceToSquared(lamp.car.group.position);
+    ranked.sort((a,b)=>a.distance-b.distance||a.index-b.index);
+    for(const [i,beam] of beams.entries()){
+      const {car,mount,halfSpacing,index}=ranked[i],body=car.group;
+      beam.userData.beamHalfSpacing=halfSpacing;
+      beam.position.copy(mount).applyQuaternion(body.quaternion).add(body.position);
+      beam.target.position.set(0,mount.y,15.3).applyQuaternion(body.quaternion).add(body.position);
+      beam.color.setHex(index===0?0xe3edff:0xffe2ac);
+      // Integrated flux for the pair (lumens) divided by the beam profile's
+      // effective solid angle (steradians) gives the peak candela.
+      beam.intensity=(index===0?262:229)/.0187;
+    }
+  }
+  markCabinSurfaces(group);
+  batchVehicleCasters(group);
+  let nightLights=false;
+  const heroPhase=route.phaseAt(6,-1)-42*CRUISE_SPEED;
   const getHeroPose=(time:number)=>route.sample(time,7.3,heroPhase);
-  const setCar=(car:Car,p:ReturnType<typeof route.sample>)=>{
+  const setCar=(car:Car,p:ReturnType<typeof route.sample>,runningLight:number)=>{
+    // d(speed)/dt for the braking section of the turnaround, from the route's
+    // smoothstep speed profile. This is deterministic when the clock is scrubbed.
+    const u=Math.max(0,Math.min(1,(Math.abs(p.position.z)-125)/23));
+    const decel=7.3*.62*6*u*(1-u)/23*p.speed*Math.sign(p.position.z)*Math.cos(p.heading);
+    const brakeIntensity=runningLight+smoothstep(.10,.65,decel)*1.5;
+    if(car.brake)car.brake.emissiveIntensity=brakeIntensity;
+    car.setBrakeIntensity?.(brakeIntensity);
     car.group.position.copy(p.position);car.group.rotation.y=p.heading;
-    const steeringAngle=Math.atan((car.imported?.wheelbase??AXLE_DISTANCE)*p.curvature);
-    if(car.imported){
+    const steeringAngle=Math.atan((car.imported?.wheelbase??car.wheelbase??AXLE_DISTANCE)*p.curvature);
+    if(car.advanceWheels){
+      car.advanceWheels(p.distance,p.curvature);
+    }else if(car.imported){
       for(const wheel of car.imported.wheels){
         wheel.rolling.rotation.x=p.distance/wheel.radius;
         wheel.steering.rotation.y=wheel.front?Math.atan(car.imported.wheelbase*p.curvature/(1-wheel.steering.position.x*p.curvature)):0;
       }
       car.imported.steering.quaternion.copy(car.imported.steeringRest).multiply(new Quaternion().setFromAxisAngle(new Vector3(0,0,1),-steeringAngle*7));
     }else{
-      for(const w of car.wheels)w.rotation.x=p.distance/TIRE_RADIUS;
-      for(const w of car.wheels)if(w.position.z>0)w.rotation.y=steeringAngle;
+      for(const w of car.wheels)w.rotation.x=p.distance/(car.wheelRadius??TIRE_RADIUS);
+      for(const w of car.wheels)if(w.position.z>0)w.rotation.y=Math.atan((car.wheelbase??AXLE_DISTANCE)*p.curvature/(1-w.position.x*p.curvature));
       if(car.steering)car.steering.rotation.z=-steeringAngle*7;
     }
   };
   const update=(env:EnvironmentState)=>{
-    setCar(heroCar,getHeroPose(env.time));
-    traffic.forEach((v,i)=>setCar(v.car,route.sample(env.time,v.speed,trafficPhases[i])));
-    // Brake intensity changes only for deliberate slow traffic, without random blinking.
-    heroCar.brake.emissiveIntensity=.11;
+    const night=env.weather==='night';
+    if(night!==nightLights){
+      nightLights=night;
+      for(const beam of beams)beam.visible=night;
+      for(const {heads} of lamps)for(const [material,day] of heads)material.emissiveIntensity=night?5.4:day;
+    }
+    const runningLight=night?1.65:env.weather==='sunset'||env.weather==='wet'?.25:.09;
+    const heroPose=getHeroPose(env.time);
+    setCar(heroCar,heroPose,runningLight);
+    heroContact.position.copy(heroPose.position);heroContact.position.y+=.012;
+    heroContact.rotation.y=heroPose.heading;
+    heroCar.updateDriverArms?.(env.time);
+    if(heroCar.gaze){
+      const t=env.time;
+      const glance=Math.max(0,Math.cos(t*.31+.55))**18;
+      heroCar.gaze.rotation.y=Math.atan(heroPose.curvature*6)*.65+.15*glance+.017*Math.sin(.7*t);
+      heroCar.gaze.rotation.x=.013*Math.sin(t*.64)-.016*glance;
+    }
+    for(const {car,sample} of traffic)setCar(car,sample(env.time),runningLight);
+    if(viewer)fleet?.updateDetail(viewer);
+    if(night)aimLowBeams();
   };
   const getCabinPose=(time:number)=>{
     const p=getHeroPose(time);
@@ -327,8 +470,13 @@ export function createVehicles(layout: WorldLayout): VehicleSystem {
     group,hero:heroCar.group,getHeroPose,getCabinPose,getChasePose,update,
     assets:[
       ...(heroCar.imported?[{id:'carconcept-ccby40',kind:'vehicle',source:'Eric Chadwick, ©2024 Darmstadt Graphics Group GmbH; original CC0 model by UnityFan. https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/CarConcept — unbranded subset, attribution and SHA-256 manifest in public/assets/vehicles/carconcept/',license:'CC-BY-4.0',version:'e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea-biota1',seed:layout.seed,dimensions:heroCar.imported.dimensions,count:1}]:[{id:'hero-load-failure',kind:'diagnostic',source:vehicleAssetStatus().error??'Licensed hero asset load failed',license:'Project original',version:'1',seed:0,count:1}]),
-      {id:'biota-original-sedan',kind:'vehicle',source:'Original wheel-arch-cut shell, layered paint, glass, interior and rotating wheel geometry in src/world/vehicles.ts',license:'Project original',version:'1',seed:layout.seed,dimensions:[2.37,1.55,4.83],count:heroCar.imported?7:8},
-      {id:'driver-mannequin',kind:'character-test',source:'Original simple resin mannequin with wheel-contact arm pose; not a photoreal human',license:'Project original',version:'1',seed:layout.seed,count:1},
+      ...(fleet?[...fleet.assetRecords,{id:'city-sample-traffic-drivers',kind:'character',source:'Fitted seats, hands, and clothing with the licensed driver head scan',license:'Project original and CC-BY-3.0',version:'2',seed:layout.seed,count:traffic.length}]:[
+      {id:'marina-supply-truck',kind:'vehicle',source:'Original cab-over work truck, hardware and weathered livery in src/world/supply-truck.ts',license:'Project original',version:'1',seed:layout.seed+659,dimensions:[2.52,2.99,5.91] as [number,number,number],count:1},
+      {id:'coastal-work-pickup',kind:'vehicle',source:'Original long-bed pickups, seeded paint wear, tied marina cargo and tools in src/world/work-pickup.ts',license:'Project original',version:'1',seed:layout.seed+661,count:2},
+      {id:'biota-original-sedan',kind:'vehicle',source:'Original wheel-arch-cut shell, layered paint, glass, interior and rotating wheel geometry in src/world/vehicles.ts',license:'Project original',version:'1',seed:layout.seed,dimensions:[2.37,1.55,4.83] as [number,number,number],count:heroCar.imported?4:5}]),
+      {id:'traffic-low-beams',kind:'lighting',source:'Original unshadowed road-projecting spotlights and emissive lenses in src/world/vehicles.ts',license:'Project original',version:'3',seed:layout.seed,count:beams.length},
+      {id:'lee-perry-smith-head',kind:'character',source:'Infinite, 3D Head Scan by Lee Perry-Smith via three.js r181',license:'CC-BY-3.0',version:'r181',seed:0,count:1},
+      {id:'driver-mannequin',kind:'character-test',source:'Original fitted driver body, work shirt, cap and wheel-contact arm pose',license:'Project original',version:'1',seed:layout.seed,count:1},
       {id:'dashboard-plate-textures',kind:'texture',source:'Original procedural dashboard, plate and sidewall graphics in src/world/vehicles.ts',license:'Project original',version:'1',seed:0,count:9},
     ],
     dispose(){group.traverse(o=>{if(o instanceof Mesh)o.geometry.dispose();});},

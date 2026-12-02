@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "skyVisibility": {
+    "model": "Cosine-weighted escape conditional on the PMREM horizon, using the same primary rays and signed-axis interpolation as the diffuse bounce.",
+    "horizonFade": [
+      -0.18,
+      -0.012
+    ],
+    "openAxes": [
+      0.5627511912202535,
+      0.5650944553350677,
+      1,
+      0.010691054874137906,
+      0.561409771719643,
+      0.5592804933174902
+    ],
+    "legacy": "BIR1 full-domain visibility and bounce block retained verbatim."
+  },
+  "domain": {
+    "origin": [
+      -136,
+      -3,
+      -211
+    ],
+    "spacing": [
+      4,
+      2.5,
+      5
+    ],
+    "count": [
+      47,
+      13,
+      87
+    ]
+  },
+  "worldSeed": 20261201,
+  "raysPerProbe": 64,
+  "secondarySkyRays": 12,
+  "voxelMetres": 1.25,
+  "traceMetres": 60,
+  "sunDirections": [
+    [
+      -0.6507633536003314,
+      0.23851359484431842,
+      0.7208455609111359
+    ],
+    [
+      -0.4217868638255551,
+      0.07203465324688933,
+      -0.9038289939119032
+    ],
+    [
+      -0.4695522882298325,
+      0.08121144680959244,
+      -0.8791617311537286
+    ],
+    [
+      0.6162146452403874,
+      0.741980411720831,
+      -0.2640919908173089
+    ],
+    [
+      -0.60114540191395,
+      0.39258167407295147,
+      -0.6960630969529948
+    ],
+    [
+      -0.5275364126539666,
+      0.6140215589310385,
+      -0.5870969753729627
+    ]
+  ],
+  "yardReflectance": {
+    "albedo": "2d91e140a8743a299d546c5a14c4428e0fdf9b226534dd8ebafb297226b28a0e",
+    "response": "4a838ded50d48e6ea8a0bcdad11fcc1d02c25811e38fc3c20ceb7fd59a4f9180",
+    "areaAverageMetres": 1
+  },
+  "source": "Actual static service yard, marina, terrain height field, trees and shrubs with covered leaf area, authored RGB and photographic mean albedo. Moving objects are receivers. Grass below voxel scale is represented by its ground reflectance.",
+  "units": "Dimensionless first-diffuse-hit transfer; runtime sky E and direct normal E match the scene lighting.",
+  "stats": {
+    "triangles": 1857666,
+    "surfaceSamples": 5795659,
+    "occupiedCells": 103813,
+    "secondarySurfaces": 252967
+  },
+  "bytes": 3849109,
+  "uncompressedBytes": 7335674,
+  "sha256": "a4f5a5b225b5b3cb72ffda8186b3be6b3f4a058c7a15489d7ed94d7ac1872514"
+}

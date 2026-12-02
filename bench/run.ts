@@ -25,7 +25,7 @@ if (args.has('help')) {
   npm run bench -- --mode=benchmark --matrix
   npm run bench -- --mode=video --preset=V6 --weather=sunset
 
-Options: --mode=capture|benchmark|video  --preset=V0,V1,...  --weather=sunset,noon,overcast,wet
+Options: --mode=capture|benchmark|video  --preset=V0,V1,...  --weather=sunset,noon,overcast,wet,dusk,night
          --matrix  --runs=3  --seconds=60  --warmup=10  --video-seconds=15
          --out=directory  --headed  --channel=chrome  --allow-software
          --quality=high|inspection|mobile  --diagnostic  --compat  --settle-frames=64
@@ -62,7 +62,7 @@ const url = args.get('url') ?? 'http://localhost:4173';
 const presetIds = (args.get('preset')?.split(',') ?? (mode === 'benchmark' ? ['V3'] : presets.presets.map((p) => p.id))) as PresetId[];
 const weatherIds = (args.get('weather')?.split(',') ?? ['sunset']) as Weather[];
 for (const id of presetIds) if (!presets.presets.some((p) => p.id === id)) throw new Error(`Invalid preset: ${id}`);
-for (const weather of weatherIds) if (!['sunset', 'noon', 'overcast', 'wet'].includes(weather)) throw new Error(`Invalid weather: ${weather}`);
+for (const weather of weatherIds) if (!['sunset', 'noon', 'overcast', 'wet', 'dusk', 'night'].includes(weather)) throw new Error(`Invalid weather: ${weather}`);
 const cases = args.has('matrix')
   ? Object.entries(presets.weatherMatrix).flatMap(([preset, weathers]) => weathers.map((weather) => ({ preset: preset as PresetId, weather: weather as Weather })))
   : presetIds.flatMap((preset) => weatherIds.map((weather) => ({ preset, weather })));
@@ -85,6 +85,13 @@ try {
     page.on('response', (response) => { if (response.status() >= 400) noteError('http', `${response.status()} ${response.url()}`); });
     const caseName = `${testCase.preset}-${testCase.weather}`;
     const startErrorCount = observedErrors.length;
+    const waitForScene = async () => {
+      await page.waitForFunction(() => window.__BIOTA__?.ready || document.getElementById('unsupported')?.hidden === false,
+        undefined, { timeout: 120000 });
+      if (!await page.evaluate(() => window.__BIOTA__?.ready)) {
+        throw new Error(await page.locator('#unsupported-message').innerText());
+      }
+    };
     try {
       const target = new URL(url);
       target.searchParams.set('capture', '1');
@@ -97,7 +104,9 @@ try {
       if (args.has('diagnostic')) target.searchParams.set('diagnostic', '1');
       if (args.has('compat')) target.searchParams.set('compat', '1');
       await page.goto(target.href, { waitUntil: 'networkidle', timeout: 120000 });
-      await page.waitForFunction(() => window.__BIOTA__?.ready === true, undefined, { timeout: 120000 });
+      await waitForScene();
+      // A canvas element screenshot may include an overlapping HTML control.
+      await page.addStyleTag({content:'#show-ui { visibility: hidden; }'});
       await page.evaluate(({ preset, weather, time }) => {
         window.__BIOTA__.freeze(true);
         window.__BIOTA__.setTime(time);
@@ -105,7 +114,7 @@ try {
         window.__BIOTA__.setWeather(weather);
       }, { ...testCase, time: presets.timeSeconds });
       // Weather may rebuild the reflection environment asynchronously.
-      await page.waitForFunction(() => window.__BIOTA__?.ready === true, undefined, { timeout: 120000 });
+      await waitForScene();
       await page.evaluate(() => window.__BIOTA__.freeze(false));
       await page.waitForTimeout(warmup * 1000);
       const initial = await page.evaluate(() => window.__BIOTA__.getDiagnostics());
@@ -137,16 +146,25 @@ try {
         }, { preset: testCase.preset, time: presets.timeSeconds });
         // Camera cuts/history allocation occur outside performance intervals.
         // In particular, every V6 repeat begins at route second zero.
-        await page.evaluate((requestedFrames) => new Promise<void>((resolve) => {
-          let remaining = requestedFrames;
-          const settle = () => { if (--remaining === 0) resolve(); else requestAnimationFrame(settle); };
-          requestAnimationFrame(settle);
-        }), settleFrames);
+        await page.evaluate(async (requestedFrames) => {
+          for (let i = 0; i < requestedFrames; i++) {
+            await new Promise<number>(resolve => requestAnimationFrame(resolve));
+          }
+        }, settleFrames);
+      };
+      const functionalDiagnostics = async () => {
+        const diagnostics = await page.evaluate(() => window.__BIOTA__.getDiagnostics());
+        const failures = [...diagnostics.errors, ...diagnostics.assetErrors, ...diagnostics.geometryErrors,
+          ...observedErrors.slice(startErrorCount).map(error => error.message)];
+        if (!diagnostics.ready || failures.length) {
+          throw new Error('Scene failed during capture: ' + failures.join(' | '));
+        }
+        return diagnostics;
       };
       if (mode === 'capture') {
         await resetCase();
         await page.locator('canvas').first().screenshot({ path: path.join(out, `${caseName}.png`) });
-        const diagnostics = await page.evaluate(() => window.__BIOTA__.getDiagnostics());
+        const diagnostics = await functionalDiagnostics();
         const result = { ...meta, status: 'CAPTURED', evidenceClass: eligibility.eligible ? 'hardware-functional' : 'software-or-unverified-functional', diagnostics, errors: observedErrors.slice(startErrorCount) };
         results.push(result);
         await writeFile(path.join(out, `${caseName}.json`), JSON.stringify(result, null, 2));
@@ -157,7 +175,7 @@ try {
         await page.waitForTimeout(videoSeconds * 1000);
         const result = { ...meta, status: 'RECORDED', performanceAccepted: false, clipSeconds: videoSeconds, motionStart,
           recordingIncludesLoadAndWarmup: true, recordingNote: 'Playwright records from page creation; motionStart marks the requested post-warm-up segment.',
-          diagnostics: await page.evaluate(() => window.__BIOTA__.getDiagnostics()) };
+          diagnostics: await functionalDiagnostics() };
         results.push(result);
         await writeFile(path.join(out, `${caseName}.json`), JSON.stringify(result, null, 2));
       } else {

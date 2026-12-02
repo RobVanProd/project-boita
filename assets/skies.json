@@ -1,0 +1,68 @@
+{
+  "night": {
+    "id": "qwantani_moonrise_puresky",
+    "path": "public/assets/sky/qwantani_moonrise_puresky.png",
+    "source": "https://polyhaven.com/a/qwantani_moonrise_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_moonrise_puresky_2k.hdr",
+    "md5": "e3e8fc9c9ef82b6eb37279f494b13900",
+    "license": "CC0-1.0",
+    "sha256": "7173becf5da500c256db1dcca435744998856a5080194eb4cb3e5189a39738ec",
+    "sunU": 0.600341796875,
+    "elevation": 0.24083498369804565
+  },
+  "dusk": {
+    "id": "industrial_sunset_puresky",
+    "path": "public/assets/sky/industrial_sunset_puresky.png",
+    "source": "https://polyhaven.com/a/industrial_sunset_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/industrial_sunset_puresky_2k.hdr",
+    "md5": "54457ed6fc7e0dcd7fcdcd0603892a7d",
+    "license": "CC0-1.0",
+    "sha256": "a2ebf61465a6889f453ca9c75e7278ff5d2068e0ca396c044f67d84925bef3f6",
+    "sunU": 0.601318359375,
+    "elevation": 0.07209709703062514
+  },
+  "sunset": {
+    "id": "kloppenheim_06_puresky",
+    "path": "public/assets/sky/kloppenheim_06_puresky.png",
+    "source": "https://polyhaven.com/a/kloppenheim_06_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloppenheim_06_puresky_2k.hdr",
+    "md5": "590a829b3cf71216451655e601d542c6",
+    "license": "CC0-1.0",
+    "sha256": "af8ca8a95010da5889b4d4d05926f97578c23febd96fa2129bd516cf88c05559",
+    "sunU": 0.613037109375,
+    "elevation": 0.08130098175793898
+  },
+  "noon": {
+    "id": "kloofendal_48d_partly_cloudy_puresky",
+    "path": "public/assets/sky/kloofendal_48d_partly_cloudy_puresky.png",
+    "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "md5": "2eba3a4d7eeb23cbfbeca364c97e7980",
+    "license": "CC0-1.0",
+    "sha256": "44165956f672a43214c3b92fc9a2ff5c17f9ce3c01fbf26ce94b343063f8ec63",
+    "sunU": 0.594970703125,
+    "elevation": 0.8360195293976744
+  },
+  "overcast": {
+    "id": "kloofendal_overcast_puresky",
+    "path": "public/assets/sky/kloofendal_overcast_puresky.png",
+    "source": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_overcast_puresky_2k.hdr",
+    "md5": "26462123fc5ce757a331553d05e4db37",
+    "license": "CC0-1.0",
+    "sha256": "e9659cb5aae88f51f3368c5a535cfc961adee33d9adf6239ea55a993dd8203da",
+    "sunU": 0.581787109375,
+    "elevation": 0.40343694721392365
+  },
+  "wet": {
+    "id": "kloofendal_38d_partly_cloudy_puresky",
+    "path": "public/assets/sky/kloofendal_38d_partly_cloudy_puresky.png",
+    "source": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_38d_partly_cloudy_puresky_2k.hdr",
+    "md5": "38ee83ed18b97311af058e41056999ea",
+    "license": "CC0-1.0",
+    "sha256": "d250aaf9e25af106894bcf34e6574c63f98ad3bc558d167328132aee15adf4e5",
+    "sunU": 0.599853515625,
+    "elevation": 0.6611457195787114
+  }
+}

@@ -8,3 +8,6 @@ bench/results/
 bench/runtime/
 .openai/*.zip
 *.log
+# Locally incorporated Fab assets from the owner's library.
+public/assets/vehicles/city-sample/
+public/assets/lab-vehicles/

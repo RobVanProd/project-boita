@@ -1,8 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createCanvas } from '@napi-rs/canvas';
+import { DataTexture } from 'three';
+import { PNG } from 'pngjs';
+import { readTextureMean } from '../scripts/irradiance-texture-mean';
 import { buildLeafMipChain, dilateLeafRgb, downsampleLeafMip } from '../src/vegetation/alpha-mips';
 import type { RgbaMip } from '../src/vegetation/alpha-mips';
+import { createLeafDataTexture } from '../src/vegetation/leaf-data-texture';
 import { createLeafClusterTexture, LEAF_ALPHA_THRESHOLD } from '../src/vegetation/textures';
 
 // Independent numerical integration of a minified cutout. It uses a different
@@ -33,6 +37,7 @@ test('real oak and sea grape retain projected cutout area through minification',
       const texture = createLeafClusterTexture(seed, broad)!;
       assert.equal(texture.generateMipmaps, false);
       assert.equal(texture.isDataTexture, true);
+      assert.equal(texture.flipY, false);
       const levels = texture.mipmaps as RgbaMip[];
       assert.deepEqual(levels.map(m => m.width), [512, 256, 128, 64, 32, 16, 8, 4, 2]);
       const reference = projectedCoverage(levels[0], LEAF_ALPHA_THRESHOLD);
@@ -71,4 +76,48 @@ test('leaf mip albedo filters in linear light instead of averaging sRGB bytes', 
   const mip = downsampleLeafMip(base);
   assert.ok(mip.data[0] >= 187 && mip.data[0] <= 188);
   assert.equal(mip.data[3], 255);
+});
+
+test('authored leaf mips and the exported base preserve the intended UV row order', () => {
+  const width = 13, height = 9;
+  const input = Uint8Array.from({length: width * height * 4}, (_, i) => (i * 11 + Math.floor(i / 4)) % 256);
+  const base = {width, height, data: input.slice()};
+  const expected = buildLeafMipChain(base, .28);
+  for (const flipSourceRows of [true, false]) {
+    const texture = createLeafDataTexture(base, .28, flipSourceRows);
+    assert.equal(texture.flipY, false);
+    assert.equal(texture.userData.alphaCoverage.sourceFlipY, flipSourceRows);
+    const levels = texture.mipmaps as RgbaMip[];
+    assert.equal(texture.image.data, levels[0].data);
+    assert.deepEqual(texture.userData.alphaCoverage.reports, expected.reports);
+    assert.deepEqual(base.data, input);
+    for (const [lod, {data, width, height}] of levels.entries()) {
+      const stride = width * 4;
+      for (let y = 0; y < height; y++) {
+        const sourceY = flipSourceRows ? height - 1 - y : y;
+        assert.deepEqual(data.subarray(y * stride, (y + 1) * stride),
+          expected.mipmaps[lod].data.subarray(sourceY * stride, (sourceY + 1) * stride));
+      }
+    }
+    texture.dispose();
+  }
+});
+
+test('the irradiance bake samples the same source texels in either equivalent PNG serialization', () => {
+  const width = 303, height = 258, top = new PNG({width, height}), bottom = new PNG({width, height});
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const rgba = [x % 256, y % 256, (x + y) % 256, y % 5 < 2 ? 255 : 0];
+    top.data.set(rgba, (y * width + x) * 4);
+    bottom.data.set(rgba, ((height - y - 1) * width + x) * 4);
+  }
+  const a = new DataTexture(PNG.sync.read(PNG.sync.write(top)).data, width, height);
+  const b = new DataTexture(PNG.sync.read(PNG.sync.write(bottom)).data, width, height);
+  assert.notDeepEqual(readTextureMean(a, .28), readTextureMean(b, .28), 'raw row-zero decimation must detect this fixture');
+  for (const sourceFlipY of [false, true]) {
+    a.flipY = sourceFlipY; b.flipY = !sourceFlipY;
+    b.userData.alphaCoverage = {sourceFlipY};
+    assert.deepEqual(readTextureMean(a, 0), readTextureMean(b, 0));
+    assert.deepEqual(readTextureMean(a, .28), readTextureMean(b, .28));
+  }
+  a.dispose(); b.dispose();
 });

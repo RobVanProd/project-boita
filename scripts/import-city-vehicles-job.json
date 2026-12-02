@@ -1,0 +1,48 @@
+{
+  "assetSource": "https://www.fab.com/listings/2909157b-ddfa-4cef-a925-69dc2467021f",
+  "vehicles": [
+    {
+      "id": "city-02",
+      "sourceAsset": "/Game/CitySampleVehicles/vehicle02_Car/BP_vehicle02_Car",
+      "textureSize": 1024,
+      "lod": 1,
+      "staticAssembly": true,
+      "atlasTileSize": 384
+    },
+    {
+      "id": "city-04",
+      "sourceAsset": "/Game/CitySampleVehicles/vehicle04_Truck/BP_vehicle04_Truck",
+      "textureSize": 1024,
+      "lod": 1,
+      "staticAssembly": true,
+      "atlasTileSize": 384
+    },
+    {
+      "id": "city-03",
+      "sourceAsset": "/Game/CitySampleVehicles/vehicle03_Car/BP_vehicle03_Car",
+      "textureSize": 1024,
+      "lod": 1,
+      "staticAssembly": true,
+      "atlasTileSize": 384
+    },
+    {
+      "id": "city-01",
+      "sourceAsset": "/Game/CitySampleVehicles/vehicle01_Van/BP_vehicle01_Van",
+      "textureSize": 1024,
+      "lod": 1,
+      "staticAssembly": true,
+      "atlasTileSize": 384
+    },
+    {
+      "id": "city-09",
+      "sourceAsset": "/Game/CitySampleVehicles/vehicle09_Van/BP_vehicle09_Van",
+      "textureSize": 1024,
+      "lod": 1,
+      "staticAssembly": true,
+      "atlasTileSize": 320,
+      "liveryPaint": "d8d6c8"
+    }
+  ],
+  "geometryOnly": true,
+  "sourceAtlases": true
+}

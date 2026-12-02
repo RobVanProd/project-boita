@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIOTA · Road lighting review</title>
+<style>
+*{box-sizing:border-box}body{background:#141819;color:#f3f3ee;font:16px/1.45 "Segoe UI",sans-serif;max-width:1600px;margin:auto;padding:clamp(18px,4vw,62px)}h1{font-size:clamp(27px,4vw,54px);font-weight:570;letter-spacing:-.045em;margin:0 0 18px}form{display:flex;gap:18px;flex-wrap:wrap}label{display:grid;gap:4px;color:#abb8b7;font-size:.87rem}select{font:inherit;font-size:1rem;color:#f7f6f1;background:#283334;border:1px solid #5a6665;padding:8px}main{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}figure{margin:0}img{width:100%;height:auto;display:block;background:black}figcaption{font-size:1rem;padding:.5rem 0;color:#e2e7e3}a{color:#b8dcd3}p{max-width:82ch;color:#bdc9c7}[hidden]{display:none!important} @media(max-width:750px){main{grid-template-columns:1fr}}
+</style><h1>Road lighting review</h1>
+<form><label>Camera or buffer<select id="view"><option value="V2">Roadside traffic</option><option value="V4">Marina</option><option value="fixture">20 m Cycles comparison</option><!-- RESOLVED_OPTION --><option value="error">Luminance error against Cycles</option><option value="buffers">Material and lighting buffers</option></select></label><label>Weather<select id="weather"><option value="noon">Noon</option><option value="sunset">Sunset</option><option value="overcast">Overcast</option><option value="wet">After rain</option></select></label>
+<label id="bufferChoice" hidden>Buffer<select id="buffer"><option value="albedo">Albedo</option><option value="normals">World normals</option><option value="roughness">Roughness</option><option value="direct">Direct light</option><option value="indirect">Indirect diffuse light</option><option value="visibility">Sky visibility</option><option value="reflections">Reflected environment</option></select></label></form>
+<main><figure><a id="openA"><img id="imageA" alt=""></a><figcaption id="labelA"></figcaption></figure><figure><a id="openB"><img id="imageB" alt=""></a><figcaption id="labelB"></figcaption></figure></main><p id="note"></p>
+<!-- SCORE_LINKS -->
+<p id="motionLinks" hidden><a id="roadVideo">Play the before-and-after road drive in this weather</a></p>
+<script>
+const data=/* CAPTURE_DATA */;
+const get=id=>document.getElementById(id);
+function draw(){
+ const view=get('view').value,record=data[get('weather').value],buffer=get('buffer'),pass=buffer.value;
+ let images,labels,description;
+ get('bufferChoice').hidden=view!=='buffers';
+ if(view==='buffers'){
+  images=[record.fixture[1],record.buffers[pass]];labels=['WebGPU composite',buffer.selectedOptions[0].textContent];
+  description='The buffers use unjittered samples from the live production shaders. Transparent surfaces are excluded from the property and lighting buffers. Black marks uncovered pixels.';
+ }else if(view==='resolved'){
+  images=record.resolved;labels=['Blender Cycles','WebGPU · production temporal resolve'];
+  description='The camera and scene are frozen. WebGPU settles the shipping temporal filter over 64 rendered frames. Both images share the same exposure and display transform.';
+ }else if(view==='error'){
+  images=record.error;labels=['WebGPU composite','Signed luminance error'];
+  description='Gray indicates agreement. Orange means WebGPU is brighter and blue means it is darker. Saturated color corresponds to a factor of two or more. Black marks reference luminance below 0.01.';
+ }else if(view==='fixture'){
+  images=record.fixture;labels=['Blender Cycles','WebGPU composite'];
+  description='Both views use the same clipped primary geometry, lens and display transform. Cycles averages two independent seeds. The WebGPU image includes screen-space indirect light. Click an image for native pixels.';
+ }else{
+  images=record[view];labels=['Earlier build','Current build'];
+  description='Matched production captures at simulation time 42 seconds, with the same weather preset, exposure, lens and High profile. Click either frame for native pixels.';
+ }
+ for(const [i,key] of ['A','B'].entries()){
+  get('image'+key).src=images[i];get('image'+key).alt=labels[i];get('open'+key).href=images[i];get('label'+key).textContent=labels[i];
+ }
+ get('note').textContent=description;
+ get('motionLinks').hidden=!record.motion;
+ if(record.motion)get('roadVideo').href=record.motion;
+}
+const selection=new URLSearchParams(location.search);
+for(const el of document.querySelectorAll('select')){
+ const value=selection.get(el.id);
+ if([...el.options].some(option=>option.value===value))el.value=value;
+ el.addEventListener('change',()=>{
+  if(location.protocol.startsWith('http')){
+   const url=new URL(location.href);
+   for(const control of document.querySelectorAll('select'))url.searchParams.set(control.id,control.value);
+   history.replaceState(null,'',url);
+  }
+  draw();
+ });
+}
+draw();
+</script></html>

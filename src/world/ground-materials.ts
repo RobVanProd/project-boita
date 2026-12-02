@@ -1,0 +1,68 @@
+import { DoubleSide } from 'three';
+import { MeshStandardNodeMaterial, type Node } from 'three/webgpu';
+import { attribute, float, mix, mx_noise_float, normalMap, positionWorld, texture, uv, vec2, vec3 } from 'three/tsl';
+import { materialResponse, materialTexture, serviceYardTexture } from '../materials/textures';
+
+// The packed response stores the original OpenGL normal XY and perceptual
+// roughness as linear data. Reconstruct Z before filtering the tangent lobes.
+export function scanNormal(response:Node) {
+  const xy=response.rg.mul(2).sub(1);
+  return vec3(xy,float(1).sub(xy.dot(xy)).max(.0001).sqrt());
+}
+
+export function asphaltFinish(use:'lane'|'turn'|'repair'|'yard'|'cut',wetness:Node) {
+  const mat=new MeshStandardNodeMaterial({metalness:0,roughness:1});
+  const yard=use==='yard';
+  // Register both scales to the road, including the physical origins of each scan.
+  const fineUV=yard?positionWorld.xz.div(3):uv();
+  const coarseUV=yard?positionWorld.xz.add(vec2(73,59)).div(vec2(40,74)):positionWorld.xz.add(vec2(3.7,-9.6)).div(30);
+  const fine=texture(materialResponse('asphalt_02'),fineUV);
+  const broad=texture(yard?serviceYardTexture('response'):materialResponse('aerial_asphalt_01','2k'),coarseUV);
+  const base=yard?texture(serviceYardTexture('albedo'),coarseUV).rgb:
+    texture(materialTexture('asphalt_02','diff'),fineUV).rgb;
+  // The yard photo composite records settled gravel coverage in response alpha.
+  // Less binder is visible through swept-in gravel, even after rain.
+  const mineral=yard?broad.a.mul(2).sub(1).clamp():float(0);
+  // The photo's archived luma is stored in the top half of alpha. Centre it
+  // at the actual asphalt source median (approximately 0.36 sRGB).
+  const stain=yard?float(0):broad.a.mul(2).sub(1.38).clamp(-.33,.46);
+  const aggregate=fine.a.mul(2).sub(1.36).clamp(-.3,.5);
+  const mask=attribute('color','vec3');
+  const polishing=use==='lane'?mask.r:float(use==='repair'?.18:0);
+  const dust=use==='lane'?mask.g:mineral;
+  const repair=use==='repair'?mask.r:float(use==='cut'?.66:1);
+  const dryTone=stain.mul(yard?.14:.76).add(1).mul(aggregate.mul(yard?.67:0).add(1))
+    .mul(polishing.mul(-.14).add(1)).mul(repair);
+  const dryRough=mix(fine.b,broad.b,yard?mineral.mul(.37).add(.6):float(.20)).sub(polishing.mul(.105)).add(dust.mul(.035));
+  // Lower, burnished wheel tracks retain a more continuous film than raised grit.
+  const film=wetness.mul(float(.63).add(polishing.mul(.27)).sub(dust.mul(.15)).sub(stain.mul(.20))).clamp();
+  const dryBase=base.mul(yard?.78:.67).mul(dryTone);
+  const dryColor=yard?dryBase:mix(dryBase,dryBase.mul(vec3(1.15,1.11,1.02)),dust);
+  mat.colorNode=dryColor.mul(film.mul(-.44).add(1));
+  mat.roughnessNode=mix(dryRough,float(.185),film).clamp(.16,.99);
+  const n=scanNormal(fine).xy.mul(mineral.mul(-.40).add(.75)).add(scanNormal(broad).xy.mul(mineral.mul(.44).add(.26))).mul(polishing.mul(-.25).add(1)).mul(film.mul(-.38).add(1));
+  mat.normalNode=normalMap(vec3(n,1).normalize().mul(.5).add(.5));
+  mat.name=({lane:'travel-worn-road-asphalt',turn:'turnaround-road-asphalt',yard:'service-yard-aerial-asphalt',repair:'road-aggregate-repairs',cut:'cut-asphalt-edge'})[use];
+  return mat;
+}
+
+export function sidewalkFinish(wetness:Node) {
+  const mat=new MeshStandardNodeMaterial({roughness:1,metalness:0,side:DoubleSide});
+  mat.name='walk-brushed-concrete';
+  const base=texture(materialTexture('brushed_concrete','diff'),uv()).rgb;
+  const response=texture(materialResponse('brushed_concrete'),uv());
+  // Exposure at slab edges and joints, shoe polishing in the middle, and
+  // water that wicks into the pores all affect the same material interface.
+  const shade=attribute('color','vec3').r;
+  const runoff=mx_noise_float(positionWorld.xz.mul(.36)).mul(.5).add(.5);
+  const margin=float(1).sub(shade).mul(2).clamp();
+  const lateral=positionWorld.x.sub(positionWorld.z.div(108).sin().mul(9).add(-34));
+  const track=lateral.sub(5.30).add(runoff.sub(.5).mul(.23)).abs().smoothstep(.20,.75).oneMinus();
+  const film=wetness.mul(float(.49).add(margin.mul(.26)).add(runoff.mul(.13))).clamp();
+  mat.colorNode=base.mul(shade.mul(.69).add(.31)).mul(runoff.sub(.5).mul(.13).add(1))
+    .mul(track.mul(.04).add(1)).mul(film.mul(-.39).add(1));
+  mat.roughnessNode=mix(response.b.sub(track.mul(.047)).add(margin.mul(.029)),float(.24),film).clamp(.17,.99);
+  const normal=scanNormal(response);
+  mat.normalNode=normalMap(normal.mul(.5).add(.5),vec2(float(.68).sub(track.mul(.09)).sub(film.mul(.21))));
+  return mat;
+}

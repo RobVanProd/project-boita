@@ -2,7 +2,7 @@ export type RenderQuality = 'high' | 'inspection' | 'mobile';
 
 export interface RenderProfile {
   readonly quality: RenderQuality;
-  readonly samples: 0 | 4;
+  readonly samples: 0;
   readonly temporalAA: boolean;
   readonly screenSpaceIndirectLight: boolean;
   readonly bloom: boolean;
@@ -17,11 +17,11 @@ const profiles: Record<RenderQuality, Readonly<RenderProfile>> = {
     shadowCascades: 3, shadowMapSize: 2048, shadowMaxFar: 360,
   }),
   inspection: Object.freeze({
-    quality: 'inspection', samples: 4, temporalAA: false, screenSpaceIndirectLight: false, bloom: false,
+    quality: 'inspection', samples: 0, temporalAA: false, screenSpaceIndirectLight: false, bloom: false,
     shadowCascades: 3, shadowMapSize: 2048, shadowMaxFar: 360,
   }),
   mobile: Object.freeze({
-    quality: 'mobile', samples: 4, temporalAA: false, screenSpaceIndirectLight: false, bloom: false,
+    quality: 'mobile', samples: 0, temporalAA: false, screenSpaceIndirectLight: false, bloom: false,
     shadowCascades: 1, shadowMapSize: 1024, shadowMaxFar: 160,
   }),
 };

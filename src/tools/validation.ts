@@ -1,4 +1,4 @@
-import { Box3, Matrix4, type BufferGeometry, type Object3D, type Material, type InstancedMesh, type LOD } from 'three';
+import { Box3, InstancedBufferAttribute, InstancedInterleavedBuffer, InterleavedBufferAttribute, Matrix4, type BufferGeometry, type Object3D, type Material, type InstancedMesh, type LOD } from 'three';
 import type { AssetRecord } from '../core/types';
 import type { TelemetrySnapshot } from './telemetry';
 
@@ -88,9 +88,10 @@ export function validateGeometry(geometry: BufferGeometry, label = geometry.name
     for (let i = 0; i < values.length; i++) {
       if (!Number.isFinite(values[i])) { errors.push(`${label}.${name}: nonfinite value at ${i}.`); break; }
     }
-    if (position && attribute.count !== position.count && name !== 'instanceMatrix' && name !== 'instanceColor') {
-      // InstancedBufferAttribute counts describe instances rather than vertices.
-      if (!('isInstancedBufferAttribute' in attribute && attribute.isInstancedBufferAttribute)) errors.push(`${label}.${name}: vertex count mismatch.`);
+    const instanceData = attribute instanceof InterleavedBufferAttribute ? attribute.data : attribute;
+    const perInstance = instanceData instanceof InstancedInterleavedBuffer || instanceData instanceof InstancedBufferAttribute;
+    if (position && !perInstance && attribute.count !== position.count && name !== 'instanceMatrix' && name !== 'instanceColor') {
+      errors.push(`${label}.${name}: vertex count mismatch.`);
     }
   }
   if (geometry.index && position) {

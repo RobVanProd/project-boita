@@ -1,3 +1,6 @@
+import { reflectedCoast } from './reflected-coast';
+import { DOWNWELLING_PATH_PER_DEPTH, DOWNWELLING_SURFACE_TRANSMITTANCE, WATER_EXTINCTION_PER_METRE, WATER_IOR, WATER_SCATTERING_ALBEDO, WATER_TO_AIR_RADIANCE } from './optics';
+export { WATER_EXTINCTION_PER_METRE, WATER_IOR, WATER_SCATTERING_ALBEDO, waterColumnOptics } from './optics';
 import { MeshPhysicalNodeMaterial, PhysicalLightingModel } from 'three/webgpu';
 import type { Node, NodeBuilder } from 'three/webgpu';
 import type { LightingModelDirectInput } from 'three/src/nodes/core/LightingModel.js';
@@ -9,22 +12,11 @@ import {
   viewportDepthTexture, viewportTexture,
 } from 'three/tsl';
 
-/** Estimated homogeneous coastal-water coefficients, per metre. Not field measurements. */
-export const WATER_EXTINCTION_PER_METRE = [.19, .074, .043] as const;
-/** Scattering/extinction ratio; deliberately low for a readable shallow seabed. */
-export const WATER_SCATTERING_ALBEDO = [.035, .12, .075] as const;
-export const WATER_IOR = 1.333;
-
-export function waterColumnOptics(pathMetres: number) {
-  const distance = Math.max(0, pathMetres);
-  const transmittance = WATER_EXTINCTION_PER_METRE.map(coefficient => Math.exp(-coefficient * distance));
-  const scatterWeight = transmittance.map((transmitted, i) => (1 - transmitted) * WATER_SCATTERING_ALBEDO[i]);
-  return {transmittance, scatterWeight};
-}
-
 class CoastalWaterLightingModel extends PhysicalLightingModel {
   private waterIrradiance: Node | null = null;
-  constructor(private opticalPath: Node) { super(false, false, false, false, false, false); }
+  private readonly opaque=viewportTexture(screenUV,float(0));
+  private readonly depth=viewportDepthTexture();
+  constructor(private opticalPath: Node, private columnDepth: Node) { super(false, false, false, false, false, false); }
 
   private surfaceReflectance() {
     const f0 = ((WATER_IOR - 1) / (WATER_IOR + 1)) ** 2;
@@ -34,7 +26,7 @@ class CoastalWaterLightingModel extends PhysicalLightingModel {
   private transmittedBackdrop() {
     // Keep the material transmissive for render ordering, but replace the stock
     // blurred framebuffer lookup: its mip footprint mixes the boat into the sea.
-    const opaque = viewportTexture(screenUV, float(0)), depth = viewportDepthTexture();
+    const {opaque,depth}=this;
     return Fn(() => {
       const ray = refract(positionWorld.sub(cameraPosition).normalize(), normalWorld, 1 / WATER_IOR);
       const exit = positionWorld.add(ray.mul(this.opticalPath));
@@ -65,7 +57,7 @@ class CoastalWaterLightingModel extends PhysicalLightingModel {
       const validFraction = smoothstep(0, .35, sampledWeight);
       const source = mix(fallback, sampledColor.div(sampledWeight.max(.0001)), validFraction);
       const transmitted = source.mul(exp(vec3(...WATER_EXTINCTION_PER_METRE).mul(this.opticalPath.negate())));
-      return vec4(transmitted.mul(this.surfaceReflectance().oneMinus()), 1);
+      return vec4(transmitted.mul(this.surfaceReflectance().oneMinus()).mul(WATER_TO_AIR_RADIANCE), 1);
     })();
   }
 
@@ -82,17 +74,23 @@ class CoastalWaterLightingModel extends PhysicalLightingModel {
     this.waterIrradiance!.addAssign(input.lightColor.mul(upView.dot(input.lightDirection).clamp(0, 1)));
   }
   override indirect(builder: NodeBuilder) {
+    const incoming=builder.getContext() as {radiance:Node};
+    incoming.radiance.assign(reflectedCoast(incoming.radiance,this.opaque,this.depth));
     super.indirect(builder);
     const context = builder.getContext() as {irradiance: Node; iblIrradiance: Node};
     this.waterIrradiance!.addAssign(context.irradiance.add(context.iblIrradiance));
   }
   override finish(builder: NodeBuilder) {
     super.finish(builder);
-    const extinction = exp(vec3(...WATER_EXTINCTION_PER_METRE).mul(this.opticalPath.negate()));
-    const scattering = vec3(...WATER_SCATTERING_ALBEDO).mul(vec3(1).sub(extinction));
-    // Homogeneous single-scattering approximation: incident irradiance is held
-    // constant along the path. No phase-function or underwater shadow march yet.
-    const inscattered = this.waterIrradiance!.mul(1 / Math.PI).mul(scattering).mul(this.surfaceReflectance().oneMinus());
+    // Integrate source irradiance falling with depth and extinction along
+    // the returning ray together. A deeply lit column cannot scatter more
+    // energy than the light that survives to each scattering location.
+    const totalPath = this.opticalPath.add(this.columnDepth.mul(DOWNWELLING_PATH_PER_DEPTH));
+    const extinction = exp(vec3(...WATER_EXTINCTION_PER_METRE).mul(totalPath.negate()));
+    const scattering = vec3(...WATER_SCATTERING_ALBEDO).mul(vec3(1).sub(extinction))
+      .mul(this.opticalPath.div(totalPath.max(.00001)));
+    const inscattered = this.waterIrradiance!.mul(DOWNWELLING_SURFACE_TRANSMITTANCE * WATER_TO_AIR_RADIANCE / Math.PI)
+      .mul(scattering).mul(this.surfaceReflectance().oneMinus());
     const context = builder.getContext() as {outgoingLight: Node};
     context.outgoingLight.addAssign(inscattered);
   }
@@ -101,6 +99,7 @@ class CoastalWaterLightingModel extends PhysicalLightingModel {
 export class CoastalWaterMaterial extends MeshPhysicalNodeMaterial {
   static override get type() { return 'BiotaCoastalWaterMaterial'; }
   volumePathNode: Node = float(1);
+  columnDepthNode: Node = float(0);
   constructor(parameters: MeshPhysicalNodeMaterialParameters) { super(parameters); }
-  override setupLightingModel() { return new CoastalWaterLightingModel(this.volumePathNode); }
+  override setupLightingModel() { return new CoastalWaterLightingModel(this.volumePathNode, this.columnDepthNode); }
 }

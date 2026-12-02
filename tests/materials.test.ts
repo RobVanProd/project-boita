@@ -13,11 +13,16 @@ test('every imported material has recorded source, license, correct channel colo
   assert.ok(materials.length > 0);
   for (const material of materials) {
     assert.equal(material.license, 'CC0-1.0');
-    assert.ok(new URL(material.source).hostname === 'polyhaven.com');
-    assert.ok(new URL(material.licenseSource).hostname === 'polyhaven.com');
+    const host = new URL(material.source).hostname;
+    assert.ok(host === 'polyhaven.com' || host === 'ambientcg.com');
+    assert.equal(new URL(material.licenseSource).hostname, host);
     assert.ok(material.physicalWidthMetres > 0 && material.resolution >= 1024);
     assert.deepEqual(material.files.map((file) => file.channel).sort(), ['diff', 'nor_gl', 'rough']);
-    for (const file of material.files) {
+    for (const derived of material.derivatives ?? []) {
+      assert.ok(material.files.some(source => source.path === derived.sourcePath && source.channel === derived.channel));
+      await readFile(path.join(root, derived.generator));
+    }
+    for (const file of [...material.files, ...material.derivatives ?? []]) {
       assert.ok(file.path.startsWith('public/assets/pbr/'));
       assert.equal(file.colorSpace, file.channel === 'diff' ? 'sRGB' : 'linear');
       assert.match(file.sha256, /^[a-f0-9]{64}$/);

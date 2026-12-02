@@ -1,0 +1,38 @@
+{
+  "edge": {
+    "diff": {
+      "path": "public/assets/site-surfaces/service-yard-edge-diff.jpg",
+      "sha256": "fdfd6b118651f90e5f9b10c183f8e8d317e277e6995bcf8bdab279a184cac56c"
+    },
+    "nor_gl": {
+      "path": "public/assets/site-surfaces/service-yard-edge-nor_gl.jpg",
+      "sha256": "47a87fc15addb8ba6bc14fd0e3e1be7969760f4597c4c382f77fa05a46ec5dd2"
+    },
+    "rough": {
+      "path": "public/assets/site-surfaces/service-yard-edge-rough.jpg",
+      "sha256": "65427023ddfe0e3f9fe97da76285157644387e90c51b2219999f1de63b07cf98"
+    }
+  },
+  "generator": "scripts/bake_service_yard.py",
+  "sources": [
+    "aerial_asphalt_01",
+    "sandy_gravel_02",
+    "gravel_floor_02"
+  ],
+  "license": "CC0-1.0",
+  "boundsXZ": [
+    -73,
+    -59,
+    -33,
+    15
+  ],
+  "pixelsPerMetre": 20,
+  "albedo": {
+    "path": "public/assets/site-surfaces/service-yard-albedo.jpg",
+    "sha256": "2d91e140a8743a299d546c5a14c4428e0fdf9b226534dd8ebafb297226b28a0e"
+  },
+  "response": {
+    "path": "public/assets/site-surfaces/service-yard-response.png",
+    "sha256": "4a838ded50d48e6ea8a0bcdad11fcc1d02c25811e38fc3c20ceb7fd59a4f9180"
+  }
+}

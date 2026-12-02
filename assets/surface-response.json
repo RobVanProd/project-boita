@@ -1,0 +1,44 @@
+[
+  {
+    "asset": "asphalt_02",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/asphalt_02_1k.png",
+    "sha256": "a96bb6ad3ad0de5f0b1a0c182839af6bbd715811614c3f2d3083cbfb656199d4"
+  },
+  {
+    "asset": "aerial_asphalt_01",
+    "width": 512,
+    "sourceWidth": 2048,
+    "path": "public/assets/surface-response/aerial_asphalt_01_2k.png",
+    "sha256": "bf2dfeb78a997d6997b992fb44f935e866d034a121b4c5b85f72d5e336017b89"
+  },
+  {
+    "asset": "brushed_concrete",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/brushed_concrete_1k.png",
+    "sha256": "1150e590f9b37b6afbde1b64bfbcda5de99ababdd014c18a258ec7787d3a4e2a"
+  },
+  {
+    "asset": "grass_004",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/grass_004_1k.png",
+    "sha256": "b05d1af543d47f7ce7717e2cd7096145dfb93162aa42155de588e094be639b1d"
+  },
+  {
+    "asset": "dry_mud_field_001",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/dry_mud_field_001_1k.png",
+    "sha256": "5cd23019500f36acb674f508150790bfc690bc0a6c3b517c6c76d6877b9fbe8d"
+  },
+  {
+    "asset": "sandy_gravel_02",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/sandy_gravel_02_1k.png",
+    "sha256": "4f541ea0650a93b9d7f5668b6d85059572128fac5cfeff236ee14bb1a11c7ed3"
+  }
+]

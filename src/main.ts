@@ -1,27 +1,40 @@
+import { TrafficReflections } from './atmosphere/traffic-reflections';
+import { isTransportView, TRANSPORT_VIEWS } from './renderer/transport-inspection';
+import { loadCoastalIrradiance } from './atmosphere/irradiance';
+import { reviewCameraPose } from './core/review-camera';
+import { RoadsideReflections } from './atmosphere/roadside-reflections';
 import './style.css';
-import { CatmullRomCurve3, PerspectiveCamera, REVISION, Scene, Vector2, Vector3 } from 'three';
+import { PerspectiveCamera, REVISION, Scene, Vector2, Vector3 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createRenderer, type RendererContext } from './renderer/renderer';
 import { ImagePipeline, type RenderQuality } from './renderer/pipeline';
 import { getRenderProfile, selectInitialRenderProfile } from './renderer/render-profile';
+import { createMooredSloop } from './water/moored-sloop';
+import { createSeabirds } from './atmosphere/seabirds';
 import { Atmosphere, WEATHER } from './atmosphere/environment';
 import { layout } from './world/layout';
 import { createTerrain } from './world/terrain';
 import { createSettlement } from './world/settlement';
+import { createPedestrians } from './world/pedestrians';
+import { loadBrowserCityFleet } from './world/city-fleet';
 import { createVehicles } from './world/vehicles';
+import { prepareDriverScan } from './world/driver-scan';
 import { prepareVehicleAsset } from './world/vehicle-asset';
 import { createVegetation } from './vegetation';
+import { prepareVergeAsset } from './vegetation/verge-scan';
 import { prepareTreeAsset } from './vegetation/licensed-tree';
 import { createWater } from './water';
 import { awaitTextures, textureFailures, textureInventory } from './materials/textures';
 import { FrameTelemetry } from './tools/telemetry';
 import { classifyAdapter, exportSceneManifest, hardwareEligibility, validateAssets, validateObjectTree } from './tools/validation';
-import { CAMERA_PRESETS, REVIEW_ROUTE } from './tools/presets';
+import { CAMERA_PRESETS } from './tools/presets';
 import type { BiotaApi, BiotaDiagnostics } from './tools/contracts';
 import type { PresetId, Weather, WorldSystem } from './core/types';
 import { CoastalAmbience } from './core/ambience';
-import { trackBoatCamera } from './core/camera-rigs';
+import { trackBoatCamera, windshieldCamera } from './core/camera-rigs';
 
+declare const __BIOTA_CITY_FLEET__:boolean;
+declare const __BIOTA_CITY_CLOSE__:boolean;
 declare const __BIOTA_COMMIT__:string;
 declare const __BIOTA_SOURCE_DIRTY__:boolean|null;
 const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id)! as T;
@@ -30,6 +43,7 @@ const errors:string[]=[];
 window.addEventListener('error',e=>errors.push(e.message));
 window.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
 const telemetry=new FrameTelemetry(36000);
+const audio=new CoastalAmbience();
 const scene=new Scene();scene.name='Tidewater Reach';
 const camera=new PerspectiveCamera(49,innerWidth/innerHeight,0.1,3000);
 let context:RendererContext;
@@ -55,14 +69,44 @@ let geometryErrors:string[]=[],assetErrors:string[]=[];
 let manualCamera=false;
 const keys=new Set<string>();
 const forward=new Vector3(),right=new Vector3(),move=new Vector3();
-const routePosition=new CatmullRomCurve3(REVIEW_ROUTE.map(v=>new Vector3(...v.position as [number,number,number])),false,'centripetal');
-const routeTarget=new CatmullRomCurve3(REVIEW_ROUTE.map(v=>new Vector3(...v.target as [number,number,number])),false,'centripetal');
-const description:Record<PresetId,string>={V0:'A road shaped by the shore. Follow the afternoon traffic.',V1:'A connected place, from the canopy to the service yard.',V2:'Small details. Changing light. The coast at walking height.',V3:'Salt air. Slow water. The last light on the coast.',V4:'Watch the seabed give way to deeper water.',V5:'Paint, glass, cloth and shade from inside the car.',V6:'One continuous route, from roadside to the open water.'};
+const description:Record<PresetId,string>={V0:'A road shaped by the shore. Follow the afternoon traffic.',V1:'A connected place, from the canopy to the service yard.',V2:'Small details. Changing light. The coast at walking height.',V3:'Salt air. Slow water. The last light on the coast.',V4:'Watch the seabed give way to deeper water.',V5:'Paint, glass, cloth and shade from inside the car.',V7:'Through the windshield on the coastal road.',V6:'One continuous route, from roadside to the open water.'};
 let toastTimer=0;
 function toast(message:string){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=window.setTimeout(()=>$('toast').hidden=true,3200);}
 function progress(message:string,percent:number){$('loading-status').textContent=message;$('loading-progress').style.width=`${percent}%`;}
 const yieldFrame=()=>new Promise<void>(r=>requestAnimationFrame(()=>r()));
 
+const preparedTourLighting = new Set<boolean>();
+let preparedWetTourDonors = false;
+let tourPreparation: Promise<void> | null = null;
+function prepareTour(): Promise<void> | undefined {
+  const night = weather === 'night';
+  if (preset !== 'V6' || quality !== 'high' || context.backend !== 'webgpu') return;
+  const warmSurfaces = !preparedTourLighting.has(night);
+  const warmWetDonors = weather==='wet' && !preparedWetTourDonors;
+  if (!warmSurfaces && !warmWetDonors) return;
+  if (tourPreparation) return tourPreparation.then(() => prepareTour());
+  // Shoreline, harbor and elevated views expose the scene's different material families.
+  const aim = new Vector3();
+  const sample = (seconds:number) => (lens:PerspectiveCamera) => {
+    reviewCameraPose(seconds,lens.position,aim);
+    lens.lookAt(aim);
+  };
+  const started = performance.now();
+  api.ready = false;
+  tourPreparation = (async () => {
+    const views = warmSurfaces ? [sample(1.5),sample(19.5),sample(33.2),sample(44.9),sample(48)] : [sample(1.5)];
+    pipeline.prepareCameraViews(views,{root:vehicles.group,warmSurfaces,warmWetDonors});
+    await context.waitForSubmission();
+    if(warmSurfaces) preparedTourLighting.add(night);
+    if(warmWetDonors) preparedWetTourDonors=true;
+    performance.measure('biota-tour-preparation',{start:started,end:performance.now()});
+  })().finally(() => {
+    tourPreparation = null;
+    lastNow = 0;
+    api.ready = ready && !renderFailed;
+  });
+  return tourPreparation;
+}
 function setPreset(id:PresetId,reset=true){
   const p=CAMERA_PRESETS.find(p=>p.id===id);if(!p)throw new Error(`Unknown camera preset ${id}`);
   preset=id;manualCamera=false;touring=id==='V6';routeTime=0;
@@ -71,15 +115,16 @@ function setPreset(id:PresetId,reset=true){
   document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(b=>{const selected=b.dataset.view===id;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));});
   $('tour-button').classList.toggle('active',touring);$('tour-button').innerHTML=touring?'<span class="play-symbol">■</span> End tour':'<span class="play-symbol">▶</span> Take the tour';
   $('view-description').textContent=description[id];
-  if(reset&&pipeline)pipeline.resetHistory();
+  if(reset&&pipeline){pipeline.resetHistory();void prepareTour()?.catch(fail);}
 }
+let weatherRequest=0;
 async function setWeather(value:Weather,instantWetness=false){
   if(!Object.hasOwn(WEATHER,value))throw new Error(`Unknown weather ${value}`);
-  ready=false;api.ready=false;weather=value;
+  const request=++weatherRequest;ready=false;api.ready=false;weather=value;
   document.querySelectorAll<HTMLButtonElement>('[data-weather]').forEach(b=>b.classList.toggle('selected',b.dataset.weather===value));
-  await atmosphere.setWeather(value);if(instantWetness)atmosphere.setWetnessImmediate();
+  await atmosphere.setWeather(value);if(request!==weatherRequest)return;if(instantWetness)atmosphere.setWetnessImmediate();
   syncWeatherControls();
-  pipeline?.resetHistory();if(!renderFailed){ready=true;api.ready=true;lastNow=0;}
+  pipeline?.resetHistory();if(!renderFailed){ready=true;api.ready=!tourPreparation;lastNow=0;await prepareTour();}
 }
 function syncWeatherControls(){
   document.querySelectorAll<HTMLButtonElement>('[data-weather]').forEach(b=>b.classList.toggle('selected',b.dataset.weather===weather));
@@ -98,13 +143,13 @@ function getDiagnostics(includeSamples=true):BiotaDiagnostics {
   const size=context?.renderer.getDrawingBufferSize(new Vector2())??new Vector2();
   const info=context?.renderer.info;
   return {
-    ready,backend:context?.backend??'unavailable',adapter:context?.adapter??null,
+    ready:ready&&!tourPreparation,backend:context?.backend??'unavailable',adapter:context?.adapter??null,
     threeRevision:REVISION,commit:__BIOTA_COMMIT__,sourceDirty:__BIOTA_SOURCE_DIRTY__,browser:navigator.userAgent,
     features:context?.features??[],limits:context?.limits??{},
     outputResolution:{width:size.x,height:size.y},internalResolution:{width:size.x,height:size.y},
     preset,weather,seed:layout.seed,time,frozen,quality,qualitySelectionReason:initialProfile.reason,diagnostic,
     errors:[...errors],geometryErrors:[...geometryErrors],assetErrors:[...assetErrors,...textureFailures()],
-    assets:systems.flatMap(s=>s.assets),telemetry:telemetry.snapshot(includeSamples),
+    assets:[...systems.flatMap(s=>s.assets),...(atmosphere?[atmosphere.skyAsset]:[])],telemetry:telemetry.snapshot(includeSamples),
     estimatedResidentBytes:null,drawCalls:info?.render.drawCalls??null,renderPassCalls:info?.render.frameCalls??null,triangles:info?.render.triangles??null,
   };
 }
@@ -113,12 +158,13 @@ window.__BIOTA__=api;
 
 function updateCamera(delta:number,elapsed=delta){
   if(preset==='V0'&&!manualCamera){const pose=vehicles.getChasePose(time);camera.position.copy(pose.position);controls.target.copy(pose.target);camera.lookAt(pose.target);if(camera.fov!==pose.fov){camera.fov=pose.fov;camera.updateProjectionMatrix();}}
+  if(preset==='V7'&&!manualCamera){const hero=vehicles.getHeroPose(time),pose=windshieldCamera(hero.position,hero.heading);camera.position.copy(pose.position);controls.target.copy(pose.target);camera.lookAt(pose.target);}
   if(preset==='V5'&&!manualCamera){const pose=vehicles.getCabinPose(time);camera.position.copy(pose.position);controls.target.copy(pose.target);camera.lookAt(pose.target);}
   if((preset==='V3'||preset==='V4')&&!manualCamera){const p=CAMERA_PRESETS.find(p=>p.id===preset)!;const pose=trackBoatCamera(time,p.position,p.target);camera.position.copy(pose.position);controls.target.copy(pose.target);camera.lookAt(pose.target);}
   if(touring){
     if(!frozen)routeTime+=elapsed;
     const t=Math.min(routeTime/60,1);
-    camera.position.copy(routePosition.getPoint(t));controls.target.copy(routeTarget.getPoint(t));camera.lookAt(controls.target);
+    reviewCameraPose(routeTime,camera.position,controls.target);camera.lookAt(controls.target);
     if(t===1){touring=false;toast('Tour complete. Explore freely or choose another perspective.');$('tour-button').classList.remove('active');$('tour-button').innerHTML='<span class="play-symbol">▶</span> Take the tour';}
   }
   move.set(0,0,0);camera.getWorldDirection(forward);right.crossVectors(forward,camera.up).normalize();
@@ -128,16 +174,17 @@ function updateCamera(delta:number,elapsed=delta){
   if(keys.has('a')||keys.has('arrowleft'))move.sub(right);
   if(keys.has('e'))move.y+=1;if(keys.has('q'))move.y-=1;
   if(move.lengthSq()>0){manualCamera=true;touring=false;move.normalize().multiplyScalar(delta*(keys.has('shift')?45:12));camera.position.add(move);controls.target.add(move);}
-  controls.update();
+  if(preset!=='V6'||manualCamera)controls.update();
 }
 function draw(now:number){
-  if(!ready||renderFailed)return;
+  if(!ready||renderFailed||tourPreparation)return;
   const rawDelta=lastNow?(now-lastNow)/1000:0;lastNow=now;
   const delta=Math.max(0,rawDelta);const started=performance.now();
   if(!frozen)time+=delta;
   atmosphere.update(time,frozen?0:delta);
   for(const system of systems)system.update(atmosphere.state);
   updateCamera(Math.min(delta,0.1),delta);
+  audio.update(atmosphere.state,camera,vehicles.hero.position,layout,preset==='V5'&&!manualCamera);
   const updated=performance.now();
   try{pipeline.render();}catch(error){fail(error);return;}
   const submitted=performance.now();
@@ -192,7 +239,7 @@ function wireControls(){
   $('tour-button').onclick=()=>{if(touring){touring=false;setPreset('V3');}else{setFrozen(false);setPreset('V6');}};
   $('capture-button').onclick=()=>{systems.forEach(s=>s.update(atmosphere.state));pipeline.render();saveDownload($<HTMLCanvasElement>('world').toDataURL('image/png'),`BIOTA-${preset}-${weather}.png`);toast('Scene image saved.');};
   $('evidence-button').onclick=downloadDiagnostics;
-  const audio=new CoastalAmbience();$('sound-button').onclick=()=>{void audio.toggle().then(on=>{$('sound-button').classList.toggle('is-on',on);$('sound-button').setAttribute('aria-label',on?'Mute coastal ambience':'Enable coastal ambience');});};
+  $('sound-button').onclick=()=>{void audio.toggle().then(on=>{$('sound-button').classList.toggle('is-on',on);$('sound-button').setAttribute('aria-label',on?'Mute coastal ambience':'Enable coastal ambience');});};
   $('show-ui').onclick=()=>setHidden(false);
   $('hide-controls').onclick=()=>{panel(false);setHidden(true);};
   controls.addEventListener('start',()=>{manualCamera=true;touring=false;});
@@ -204,7 +251,7 @@ function wireControls(){
     if(key==='d'&&e.altKey){e.preventDefault();keys.delete(key);diagnostics($('diagnostics').hidden);}
     if(key===' ')setFrozen(!frozen);
     if(key==='escape')panel(false);
-    if(/^[1-6]$/.test(key)){const order:PresetId[]=['V3','V0','V2','V1','V4','V5'];setPreset(order[Number(key)-1]);}
+    if(/^[1-7]$/.test(key)){const order:PresetId[]=['V3','V0','V2','V1','V4','V5','V7'];setPreset(order[Number(key)-1]);}
   });
   window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
   window.addEventListener('resize',resize);
@@ -219,34 +266,60 @@ function fail(error:unknown){
 }
 async function start(){
   progress('Connecting to the graphics adapter…',8);
-  context=await createRenderer($<HTMLCanvasElement>('world'),query.get('compat')==='1',errors);
+  context=await createRenderer($<HTMLCanvasElement>('world'),query.get('compat')==='1',errors,query.get('gpuTiming')==='1');
   resize();controls=new OrbitControls(camera,context.renderer.domElement);controls.enableDamping=true;controls.dampingFactor=0.08;controls.maxDistance=450;controls.minDistance=0.5;controls.maxPolarAngle=Math.PI*0.497;controls.enablePan=true;
   setPreset(preset,false);progress('Shaping the terrain and coastline…',20);await yieldFrame();
   const terrain=createTerrain(layout);systems.push(terrain);scene.add(terrain.group);
   progress('Building the marina and coastal road…',35);await yieldFrame();
-  const settlement=createSettlement(layout);
-  const vehicleAsset=await prepareVehicleAsset();
+  const settlement=createSettlement(layout,query.get('wallShadow')!=='legacy');
+  const [vehicleAsset,,cityFleet]=await Promise.all([prepareVehicleAsset(),prepareDriverScan(),
+    __BIOTA_CITY_FLEET__?loadBrowserCityFleet(__BIOTA_CITY_CLOSE__ && query.get('transportFixture')!=='1'):undefined]);
   if(vehicleAsset.state!=='ready')throw new Error(`The detailed hero vehicle could not load: ${vehicleAsset.error??'unknown asset error'}`);
-  vehicles=createVehicles(layout);systems.push(settlement,vehicles);scene.add(settlement.group,vehicles.group);
+  vehicles=createVehicles(layout,cityFleet,camera.position);
+  const residents=createPedestrians(layout);
+  systems.push(settlement,vehicles,residents);scene.add(settlement.group,vehicles.group,residents.group);
   progress('Growing the coastal canopy…',50);await yieldFrame();
-  const treeAsset=await prepareTreeAsset();
+  const [treeAsset,vergeAsset]=await Promise.all([prepareTreeAsset(),prepareVergeAsset()]);
+  if(vergeAsset.state!=='ready')throw new Error('The verge grass could not load: '+vergeAsset.error);
   if(treeAsset.state!=='ready')throw new Error(`The detailed coastal trees could not load: ${treeAsset.error??'unknown asset error'}`);
   const plants=createVegetation(layout);systems.push(plants);scene.add(plants.group);
   progress('Setting the sea in motion…',64);await yieldFrame();
   const water=createWater(layout);systems.push(water);scene.add(water.group);
-  atmosphere=new Atmosphere(scene,context.renderer,camera,getRenderProfile(quality));
+  const birds=createSeabirds(layout), sloop=createMooredSloop();systems.push(birds,sloop);scene.add(birds.group,sloop.group);
+  const reflections=new RoadsideReflections(context.renderer,[terrain.group,settlement.group,plants.group],vehicles.group,query.get('reflections')==='legacy',query.get('specularAA')!=='legacy');
+  const field=await loadCoastalIrradiance(query.get('skyVisibility')!=='legacy');
+  if(query.get('probe')!=='off')field.bind(scene);
+  atmosphere=new Atmosphere(scene,context.renderer,camera,getRenderProfile(quality),reflections,field,query.get('atmosphere')==='legacy');
   progress('Loading surface detail and skylight…',75);await awaitTextures();
   // Freeze the requested cloud phase before capturing the reflection sky.
   await context.validateStartup(async()=>{
     atmosphere.update(time,0);await atmosphere.setWeather(weather);atmosphere.setWetnessImmediate();
     systems.forEach(s=>s.update(atmosphere.state));
-    geometryErrors=validateObjectTree(scene);assetErrors=validateAssets(systems.flatMap(s=>s.assets));
+    geometryErrors=validateObjectTree(scene);assetErrors=validateAssets([...systems.flatMap(s=>s.assets),atmosphere.skyAsset]);
     if(geometryErrors.length||assetErrors.length||textureFailures().length)throw new Error(`Scene validation failed: ${[...geometryErrors,...assetErrors,...textureFailures()].slice(0,4).join('; ')}`);
     progress('Compiling light, shadows and water…',88);await yieldFrame();
-    pipeline=new ImagePipeline(context.renderer,scene,camera,quality,diagnostic);
-    await context.renderer.compileAsync(scene,camera);
+    const trafficReflections=context.backend==='webgpu'&&query.get('roadReflections')!=='off'
+      ?new TrafficReflections(context.renderer,scene,settlement.group,vehicles.group,atmosphere,quality==='mobile'?.25:.5,query.get('roadReflections')==='refresh'):undefined;
+    pipeline=new ImagePipeline(context.renderer,scene,camera,quality,diagnostic,atmosphere.skyProjection.value,field,query.get('screenGI')==='legacy'?'legacy':query.get('screenGI')==='off'?'off':'on',trafficReflections);
+    // Compile during the first real pass. Precompiling the default framebuffer
+    // caches single-output materials for the later normal/velocity attachments.
+    const selector=$<HTMLSelectElement>('transport-view');
+    for(const view of TRANSPORT_VIEWS){const o=document.createElement('option');o.value=view;o.textContent=view;selector.add(o);}
+    const requested=query.get('buffer');
+    if(isTransportView(requested)){pipeline.transportView=requested;selector.value=requested;}
+    selector.onchange=()=>{pipeline.transportView=isTransportView(selector.value)?selector.value:null;pipeline.resetHistory();};
     wireControls();updateCamera(0);pipeline.render();
+    if(query.get('transportFixture')==='1' && ['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
+      Object.assign(window,{__BIOTA_TRANSPORT__:{scene,renderer:context.renderer,camera,controls,atmosphere,pipeline,
+        captureCompositeLinear:()=>pipeline.readComposite(),
+        captureLinear:(view:unknown)=>{if(!isTransportView(view))throw Error('Unknown lighting view');return pipeline.readTransport(view);},
+        field, trafficReflections, stopLoop:()=>context.renderer.setAnimationLoop(null), setWeather:(w:Weather)=>setWeather(w,true)}});
+    }
   });
+  if(preset==='V6' && quality==='high' && context.backend==='webgpu'){
+    progress('Preparing the coastal tour…',96);await yieldFrame();
+    await prepareTour();pipeline.render();
+  }
   const cls=classifyAdapter(context.adapter);
   $('backend-badge').textContent=context.backend==='webgpu'?'WEBGPU':'WEBGL PREVIEW';
   if(cls!=='hardware'||context.backend!=='webgpu'){$('preview-notice').hidden=false;$('preview-notice').textContent=`${context.backend==='webgl'?'Compatibility preview':cls==='software'?'Software rendering preview':'Unverified graphics adapter'} · hardware performance not validated`;}

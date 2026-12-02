@@ -3,8 +3,21 @@ const cache = new Map<string, Texture>();
 const loader = new TextureLoader();
 const pending: Promise<unknown>[] = [];
 const failed: string[] = [];
-export function materialTexture(asset: string, channel: 'diff' | 'nor_gl' | 'rough'): Texture {
-  const url = `/assets/pbr/${asset}_${channel}_1k.jpg`;
+export function materialTexture(asset: string, channel: 'diff' | 'nor_gl' | 'rough', size:'1k'|'2k'='1k'): Texture {
+  const url = `/assets/pbr/${asset}_${channel}_${size}.jpg`;
+  return loadMaterialTexture(url, channel === 'diff');
+}
+export function materialResponse(asset: string, size:'1k'|'2k'='1k'): Texture {
+  return loadMaterialTexture(`/assets/surface-response/${asset}_${size}.png`, false);
+}
+export function serviceYardTexture(channel:'albedo'|'response'): Texture {
+  const albedo=channel==='albedo';
+  return loadMaterialTexture(`/assets/site-surfaces/service-yard-${channel}.${albedo?'jpg':'png'}`,albedo);
+}
+export function yardEdgeTexture(channel:'diff'|'nor_gl'|'rough'): Texture {
+  return loadMaterialTexture(`/assets/site-surfaces/service-yard-edge-${channel}.jpg`,channel==='diff');
+}
+function loadMaterialTexture(url:string, srgb:boolean) {
   const existing = cache.get(url);
   if (existing) return existing;
   let resolve!: () => void;
@@ -13,7 +26,7 @@ export function materialTexture(asset: string, channel: 'diff' | 'nor_gl' | 'rou
   const tex = loader.load(url, () => resolve(), undefined, () => { failed.push(url); resolve(); });
   tex.wrapS = tex.wrapT = RepeatWrapping;
   tex.anisotropy = 8;
-  if (channel === 'diff') tex.colorSpace = SRGBColorSpace;
+  if (srgb) tex.colorSpace = SRGBColorSpace;
   cache.set(url, tex);
   return tex;
 }

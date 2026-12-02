@@ -48,7 +48,7 @@ test('placement random stream is deterministic and seed-sensitive', () => {
 });
 
 test('all reference camera categories and continuous route are defined', () => {
-  assert.deepEqual(CAMERA_PRESETS.map((p) => p.id), ['V0', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6']);
+  assert.deepEqual(CAMERA_PRESETS.map((p) => p.id), ['V0', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6', 'V7']);
   for (const preset of CAMERA_PRESETS) {
     assert.ok([...preset.position, ...preset.target, preset.fov, preset.near, preset.far].every(Number.isFinite));
     assert.ok(preset.near > 0 && preset.far > preset.near);

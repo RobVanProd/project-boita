@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BoxGeometry, BufferAttribute, BufferGeometry, Group, Mesh, MeshBasicMaterial } from 'three';
+import { BoxGeometry, BufferAttribute, BufferGeometry, Group, InstancedInterleavedBuffer, InterleavedBuffer, InterleavedBufferAttribute, Mesh, MeshBasicMaterial } from 'three';
 import { validateAssets, validateGeometry, validateObjectTree } from '../src/tools/validation';
 
 test('asset manifest rejects missing provenance, duplicate IDs and nonfinite dimensions', () => {
@@ -21,6 +21,17 @@ test('geometry audit catches invalid shader inputs and illegal indices', () => {
   assert.ok(errors.some((e) => e.includes('nonfinite')));
   assert.ok(errors.some((e) => e.includes('index outside')));
   good.dispose(); bad.dispose();
+});
+
+test('interleaved instance history uses one matrix per instance, while vertex attributes still match position', () => {
+  const geometry = new BoxGeometry();
+  const history = new InstancedInterleavedBuffer(new Float32Array(2 * 16), 16, 1);
+  geometry.setAttribute('previousColumn', new InterleavedBufferAttribute(history, 4, 0));
+  assert.deepEqual(validateGeometry(geometry), []);
+  const shortNormals = new InterleavedBuffer(new Float32Array(6), 3);
+  geometry.setAttribute('normal', new InterleavedBufferAttribute(shortNormals, 3, 0));
+  assert.ok(validateGeometry(geometry).some((error) => error.includes('normal: vertex count mismatch')));
+  geometry.dispose();
 });
 
 test('object audit rejects nonfinite transforms across a scene hierarchy', () => {

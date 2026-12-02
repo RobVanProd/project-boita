@@ -1,11 +1,11 @@
 import {
-  DataTexture, Float32BufferAttribute, InstancedMesh, LinearFilter, LinearMipmapLinearFilter,
+  type DataTexture, Float32BufferAttribute, InstancedMesh,
   Matrix4, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Quaternion, Texture, Vector3,
 } from 'three';
 import { MeshPhysicalNodeMaterial } from 'three/webgpu';
 import type { Node } from 'three/webgpu';
 import type { AssetRecord, WorldLayout } from '../core/types';
-import { buildLeafMipChain } from './alpha-mips';
+import { createLeafDataTexture } from './leaf-data-texture';
 import { ThinLeafMaterial } from './material';
 import { instantiateTreeAsset, treeAssetRecord, treeAssetStatus, TREE_LEAF_ALPHA_CUTOFF } from './licensed-tree';
 
@@ -23,7 +23,7 @@ export function detailedTreePlacements(layout: WorldLayout): DetailedTreePlaceme
   ];
 }
 
-function coverageMap(source: Texture, cutoff: number): DataTexture {
+export function coverageMap(source: Texture, cutoff: number): DataTexture {
   const sourceImage = source.image as {width: number; height: number; data?: ArrayLike<number>};
   const {width, height} = sourceImage;
   let rgba: Uint8Array;
@@ -36,17 +36,13 @@ function coverageMap(source: Texture, cutoff: number): DataTexture {
     context.drawImage(source.image as CanvasImageSource, 0, 0);
     rgba = new Uint8Array(context.getImageData(0, 0, width, height).data);
   }
-  const chain = buildLeafMipChain({data: rgba, width, height}, cutoff);
-  const texture = new DataTexture(chain.mipmaps[0].data, width, height);
+  const texture = createLeafDataTexture({data: rgba, width, height}, cutoff, source.flipY);
   texture.name = `${source.name}: coverage-preserving mips`;
-  texture.colorSpace = source.colorSpace; texture.flipY = source.flipY;
+  texture.colorSpace = source.colorSpace;
   texture.channel = source.channel; texture.wrapS = source.wrapS; texture.wrapT = source.wrapT;
   texture.offset.copy(source.offset); texture.repeat.copy(source.repeat); texture.center.copy(source.center);
   texture.rotation = source.rotation; texture.matrix.copy(source.matrix); texture.matrixAutoUpdate = source.matrixAutoUpdate;
   texture.anisotropy = source.anisotropy;
-  texture.minFilter = LinearMipmapLinearFilter; texture.magFilter = LinearFilter;
-  texture.generateMipmaps = false; texture.mipmaps = chain.mipmaps; texture.needsUpdate = true;
-  texture.userData.alphaCoverage = {threshold: cutoff, referenceCoverage: chain.referenceCoverage, terminalMipSize: 2, reports: chain.reports};
   return texture;
 }
 

@@ -1,0 +1,5 @@
+# Licensed asset manifests hash the original bytes, including line endings.
+public/assets/**/*.gltf text eol=lf
+public/assets/**/*.json text eol=lf
+public/assets/**/*.md text eol=lf
+public/assets/**/*.txt text eol=lf

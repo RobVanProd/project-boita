@@ -1,18 +1,23 @@
 /**
  * Native Dawn render-to-texture diagnostic. No browser, browser flags, or DOM UI.
- * ALWAYS SOFTWARE_DIAGNOSTIC: not evidence of browser speed or hardware parity.
+ * Offline correctness diagnostic. Frame rate and browser performance are unmeasured.
  * BIOTA_VULKAN_ICD may select an existing native Vulkan ICD for this process only.
  */
 import { create, globals } from 'webgpu';
 import { createCanvas, loadImage, ImageData } from '@napi-rs/canvas';
+import { PNG } from 'pngjs';
+import { existsSync } from 'node:fs';
 import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Texture, Material, Mesh, TextureLoader } from 'three';
 import type { PresetId, Weather, WorldSystem } from '../src/core/types';
 import { getRenderProfile, isRenderQuality } from '../src/renderer/render-profile';
+import { classifyAdapter } from '../src/tools/validation';
+import { separateCutoutShadows } from '../src/renderer/shadow-overrides';
 import { parseSavedFrameNumbers, readFrame, type FrameReadback } from './frame-selection';
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -64,9 +69,10 @@ async function captureSourceHashes() {
   }
 }
 await captureSourceHashes();
+const nativeBackend = process.platform === 'win32' && !process.env.BIOTA_VULKAN_ICD ? 'd3d12' : 'vulkan';
 const metadata: Record<string, unknown> = {
-  evidenceClass: 'SOFTWARE_DIAGNOSTIC', hardwareGate: 'BLOCKED', parity: 'UNVERIFIED',
-  nativeApi: 'Dawn node-webgpu 0.6.2 / Vulkan', browser: null, commit, sourceDirty, sourceHashes,
+  evidenceClass: 'NATIVE_GPU_CORRECTNESS_DIAGNOSTIC', hardwareGate: 'BLOCKED', parity: 'UNVERIFIED',
+  nativeApi: 'Dawn node-webgpu 0.6.2 / ' + nativeBackend, browser: null, commit, sourceDirty, sourceHashes,
   width, height, internalWidth: width, internalHeight: height, preset, weather, quality, diagnostic: args.has('diagnostic'), time, frames, warmupFrames, skyOnly, motionStep, saveFrames,
   renderProfile: profile,
   profileSelectionReason: args.has('quality') ? 'explicit-cli' : skyOnly ? 'sky-only-default' : 'default-high',
@@ -95,7 +101,7 @@ if (process.env.BIOTA_VULKAN_ICD) {
   metadata.nativeIcd = { path: icd, sha256: createHash('sha256').update(bytes).digest('hex'), librarySha256: createHash('sha256').update(await readFile(library)).digest('hex') };
 }
 Object.assign(globalThis, globals);
-const gpu = create(['backend=vulkan']);
+const gpu = create(['backend=' + nativeBackend]);
 Object.defineProperty(globalThis.navigator, 'gpu', { value: gpu, configurable: true });
 
 // Three's frame manager is advanced explicitly. This is not a browser animation loop.
@@ -110,10 +116,12 @@ Object.defineProperty(globalThis, 'document', { value: {
 
 const adapter = await gpu.requestAdapter();
 let device: GPUDevice | null = null;
+let releaseShadowVariants: (() => void) | undefined;
 let renderer: import('three/webgpu').WebGPURenderer | null = null;
 try {
-  if (!adapter) throw new Error('Native Vulkan did not provide an adapter. No render attempted.');
+  if (!adapter) throw new Error('Native WebGPU did not provide an adapter. No render attempted.');
   metadata.adapter = { vendor: adapter.info.vendor, architecture: adapter.info.architecture, device: adapter.info.device, description: adapter.info.description };
+  if (classifyAdapter(adapter.info) === 'software') metadata.evidenceClass = 'SOFTWARE_DIAGNOSTIC';
   const requested = ['float32-filterable', 'float32-blendable', 'shader-f16', 'texture-compression-bc', 'texture-compression-etc2', 'texture-compression-astc', 'rg11b10ufloat-renderable', 'bgra8unorm-storage', 'depth-clip-control'].filter((name) => adapter.features.has(name as GPUFeatureName)) as GPUFeatureName[];
   device = await adapter.requestDevice({ requiredFeatures: requested });
   metadata.features = [...device.features];
@@ -136,6 +144,7 @@ try {
     unconfigure() { defaultTexture?.destroy(); defaultTexture = null; },
   };
   renderer = new WebGPURenderer({ canvas: nativeCanvas as unknown as HTMLCanvasElement, context: nativeContext as unknown as GPUCanvasContext, device, alpha: false, antialias: true, samples: 4 });
+  releaseShadowVariants = separateCutoutShadows(renderer);
   renderer.onDeviceLost = (info) => errors.push(`Device lost: ${info.message}`);
   await renderer.init();
   if (!(renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend) throw new Error('Native diagnostic refuses a non-WebGPU backend.');
@@ -152,7 +161,7 @@ try {
     };
   }
   const target = new T.RenderTarget(width, height, { type: T.UnsignedByteType, format: T.RGBAFormat, depthBuffer: true });
-  target.texture.name = 'SOFTWARE_DIAGNOSTIC-output';
+  target.texture.name = 'native-diagnostic-output';
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(49, width / height, .1, 3000);
   let renderFrame: () => void;
@@ -171,14 +180,44 @@ try {
     renderFrame = () => post.render();
   } else {
     // Decode the exact committed assets before constructors call the production loader.
-    const materialManifest = JSON.parse(await readFile(path.join(repository, 'assets/materials.json'), 'utf8')) as { files: { path: string; sha256: string }[] }[];
+    type MaterialMap = { path: string; sha256: string };
+    const materialManifest = JSON.parse(await readFile(path.join(repository, 'assets/materials.json'), 'utf8')) as { files: MaterialMap[]; derivatives?: MaterialMap[] }[];
     const decoded = new Map<string, { data: Uint8Array; width: number; height: number }>();
-    for (const record of materialManifest) for (const entry of record.files) {
+    const packedMaps = JSON.parse(await readFile(path.join(repository, 'assets/surface-response.json'), 'utf8')) as MaterialMap[];
+    const yardMaps = JSON.parse(await readFile(path.join(repository, 'assets/service-yard.json'), 'utf8')) as {albedo:MaterialMap;response:MaterialMap;edge:Record<string,MaterialMap>};
+    for (const entry of [...packedMaps,yardMaps.response]) {
+      const bytes = await readFile(path.join(repository, entry.path));
+      if (createHash('sha256').update(bytes).digest('hex') !== entry.sha256) throw new Error('Packed surface checksum mismatch: ' + entry.path);
+      // These PNGs store independent measurements in alpha. Drawing through a
+      // premultiplied canvas would perturb the normal and roughness channels.
+      const { data, width, height } = PNG.sync.read(bytes);
+      decoded.set('/' + entry.path.slice(7), { data, width, height });
+    }
+    for (const entry of [...materialManifest.flatMap(record=>[...record.files,...record.derivatives ?? []]),yardMaps.albedo,...Object.values(yardMaps.edge)]) {
       const bytes = await readFile(path.join(repository, entry.path));
       if (createHash('sha256').update(bytes).digest('hex') !== entry.sha256) throw new Error(`Texture checksum mismatch: ${entry.path}`);
       const image = await loadImage(bytes); const canvas = createCanvas(image.width, image.height);
       const ctx = canvas.getContext('2d'); ctx.drawImage(image, 0, 0);
       decoded.set('/' + entry.path.replace(/^public\//, ''), { data: new Uint8Array(ctx.getImageData(0, 0, image.width, image.height).data), width: image.width, height: image.height });
+    }
+    const skies = JSON.parse(await readFile(path.join(repository, 'assets/skies.json'), 'utf8')) as Record<string, {path:string; sha256:string}>;
+    for (const entry of Object.values(skies)) {
+      const bytes = await readFile(path.join(repository, entry.path));
+      if (createHash('sha256').update(bytes).digest('hex') !== entry.sha256) throw new Error('Sky checksum mismatch: ' + entry.path);
+      const image = await loadImage(bytes), canvas = createCanvas(image.width, image.height);
+      const ctx = canvas.getContext('2d'); ctx.drawImage(image, 0, 0);
+      decoded.set('/' + entry.path.slice(7), {data:new Uint8Array(ctx.getImageData(0, 0, image.width, image.height).data), width:image.width, height:image.height});
+    }
+    const driverDir=path.join(repository,'public/assets/driver');
+    const driverManifest=JSON.parse(await readFile(path.join(driverDir,'asset-manifest.json'),'utf8')) as {files:{path:string;sha256:string}[]};
+    let driverBytes:ArrayBuffer|undefined;
+    for(const entry of driverManifest.files){
+      const bytes=await readFile(path.join(driverDir,entry.path));
+      if(createHash('sha256').update(bytes).digest('hex')!==entry.sha256)throw Error('Driver checksum mismatch: '+entry.path);
+      if(entry.path.endsWith('.glb'))driverBytes=Uint8Array.from(bytes).buffer;
+      if(!entry.path.endsWith('.jpg'))continue;
+      const img=await loadImage(bytes),canvas=createCanvas(img.width,img.height),ctx=canvas.getContext('2d');
+      ctx.drawImage(img,0,0);decoded.set('/assets/driver/'+entry.path,{data:new Uint8Array(ctx.getImageData(0,0,img.width,img.height).data),width:img.width,height:img.height});
     }
     T.TextureLoader.prototype.load = (function (url: string, onLoad?: (texture: Texture) => void): Texture {
       const pixels = decoded.get(url); if (!pixels) throw new Error(`Native diagnostic has no registered texture: ${url}`);
@@ -189,15 +228,20 @@ try {
     const { layout } = await import('../src/world/layout');
     const { createTerrain } = await import('../src/world/terrain');
     const { createSettlement } = await import('../src/world/settlement');
+    const { createPedestrians } = await import('../src/world/pedestrians');
     const { createVehicles } = await import('../src/world/vehicles');
     const { prepareVehicleAsset } = await import('../src/world/vehicle-asset');
     const { createVegetation } = await import('../src/vegetation');
     const { prepareTreeAsset } = await import('../src/vegetation/licensed-tree');
     const { createWater } = await import('../src/water');
+    const { createMooredSloop } = await import('../src/water/moored-sloop');
+    const { createSeabirds } = await import('../src/atmosphere/seabirds');
+    const { RoadsideReflections }=await import('../src/atmosphere/roadside-reflections');
+    const { TrafficReflections }=await import('../src/atmosphere/traffic-reflections');
     const { Atmosphere } = await import('../src/atmosphere/environment');
     const { ImagePipeline } = await import('../src/renderer/pipeline');
-    const { CAMERA_PRESETS, REVIEW_ROUTE } = await import('../src/tools/presets');
-    const { trackBoatCamera } = await import('../src/core/camera-rigs');
+    const { CAMERA_PRESETS } = await import('../src/tools/presets');
+    const { trackBoatCamera, windshieldCamera } = await import('../src/core/camera-rigs');
     const { validateObjectTree, validateAssets, exportSceneManifest } = await import('../src/tools/validation');
     const p = CAMERA_PRESETS.find((candidate) => candidate.id === preset); if (!p) throw new Error(`Unknown preset ${preset}`);
     camera.position.fromArray(p.position); camera.lookAt(new T.Vector3(...p.target)); camera.fov = p.fov; camera.near = p.near; camera.far = p.far; camera.updateProjectionMatrix();
@@ -229,11 +273,47 @@ try {
       return {...status, manifest, bytesVerified: true};
     };
     console.log('Preparing licensed vehicle and tree from checked local glTF bytes…');
+    const { prepareDriverScan }=await import('../src/world/driver-scan');
+    if(!driverBytes)throw Error('Missing driver geometry');await prepareDriverScan(driverBytes);
     metadata.vehicleAsset = await prepareCheckedAsset('public/assets/vehicles/carconcept', 'CarConcept.gltf', prepareVehicleAsset);
+    const { prepareVergeAsset } = await import('../src/vegetation/verge-scan');
+    await prepareCheckedAsset('public/assets/vegetation/grass_medium_02', 'verge-tufts.gltf', prepareVergeAsset);
     metadata.treeAsset = await prepareCheckedAsset('public/assets/vegetation/island_tree_02', 'island_tree_02_lod2.gltf', prepareTreeAsset);
     console.log('Constructing original scene and source textures…');
-    const terrain = createTerrain(layout), settlement = createSettlement(layout), vehicles = createVehicles(layout), vegetation = createVegetation(layout), water = createWater(layout);
-    systems = [terrain, settlement, vehicles, vegetation, water]; systems.forEach((system) => scene.add(system.group));
+    const cityDirectory=path.join(repository,'public/assets/vehicles/city-sample');
+    let cityFleet;
+    if(existsSync(path.join(cityDirectory,'manifest.json'))){
+      const {loadCityFleet}=await import('../src/world/city-fleet');
+      const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+      const loader=new GLTFLoader();
+      // Node's render harness decodes embedded glTF images through the same native canvas as the other licensed assets.
+      loader.register(parser=>({
+        name:'NativeCityVehicleImages',
+        async loadTexture(index:number){
+          const def=parser.json.textures[index],image=parser.json.images[def.source];
+          if(image.bufferView===undefined)throw Error('Expected an embedded City Sample Vehicles image');
+          const bytes=await parser.getDependency('bufferView',image.bufferView);
+          const pixels=await loadImage(Buffer.from(bytes)),canvas=createCanvas(pixels.width,pixels.height);
+          const context=canvas.getContext('2d');context.drawImage(pixels,0,0);
+          const data=context.getImageData(0,0,pixels.width,pixels.height).data;
+          const texture=new T.DataTexture(new Uint8Array(data),pixels.width,pixels.height,T.RGBAFormat);
+          const sampler=parser.json.samplers?.[def.sampler]??{};
+          const filters:Record<number,typeof T.NearestFilter|typeof T.LinearFilter|typeof T.NearestMipmapNearestFilter|typeof T.LinearMipmapNearestFilter|typeof T.NearestMipmapLinearFilter|typeof T.LinearMipmapLinearFilter>={
+            9728:T.NearestFilter,9729:T.LinearFilter,9984:T.NearestMipmapNearestFilter,9985:T.LinearMipmapNearestFilter,9986:T.NearestMipmapLinearFilter,9987:T.LinearMipmapLinearFilter};
+          const wrap=(v:number)=>v===33071?T.ClampToEdgeWrapping:v===33648?T.MirroredRepeatWrapping:T.RepeatWrapping;
+          texture.minFilter=filters[sampler.minFilter]??T.LinearMipmapLinearFilter;
+          texture.magFilter=sampler.magFilter===9728?T.NearestFilter:T.LinearFilter;
+          texture.wrapS=wrap(sampler.wrapS);texture.wrapT=wrap(sampler.wrapT);
+          texture.generateMipmaps=true;texture.flipY=false;texture.needsUpdate=true;
+          parser.associations.set(texture,{textures:index});
+          return texture;
+        },
+      }));
+      cityFleet=await loadCityFleet(JSON.parse(await readFile(path.join(cityDirectory,'manifest.json'),'utf8')),
+        async file=>Uint8Array.from(await readFile(path.join(cityDirectory,file))).buffer,loader);
+    }
+    const terrain = createTerrain(layout), settlement = createSettlement(layout), vehicles = createVehicles(layout,cityFleet), vegetation = createVegetation(layout), water = createWater(layout);
+    systems = [terrain, settlement, vehicles, vegetation, water, createSeabirds(layout), createMooredSloop(), createPedestrians(layout)]; systems.forEach((system) => scene.add(system.group));
     if (skyOnly) systems.forEach((system) => { system.group.visible = false; });
     const converted = new Set<Texture>();
     const convertCanvasTexture = (texture: Texture) => {
@@ -251,7 +331,14 @@ try {
     metadata.convertedCanvasTextures = converted.size;
     await checkpoint('compiling physical sky environment');
     console.log('Compiling physical sky environment…');
-    const atmosphere = new Atmosphere(scene, renderer, camera, profile);
+    const roadside=skyOnly?undefined:new RoadsideReflections(renderer,[terrain.group,settlement.group,vegetation.group],vehicles.group);
+    const {CoastalIrradiance}=await import('../src/atmosphere/irradiance');
+    const probeFile=path.join(repository,'public/assets/lighting/coastal-irradiance.bin.gz');
+    const probeBytes=skyOnly||!existsSync(probeFile)?undefined:await readFile(probeFile);
+    const field=new CoastalIrradiance(probeBytes?gunzipSync(probeBytes):undefined);
+    field.bind(scene);
+    metadata.diffuseProbeSHA256=probeBytes?createHash('sha256').update(probeBytes).digest('hex'):null;
+    const atmosphere = new Atmosphere(scene, renderer, camera, profile,roadside,field);
     // Capture the reflection environment at the same cloud time as the still.
     atmosphere.update(time, 0);
     await atmosphere.setWeather(weather); atmosphere.setWetnessImmediate();
@@ -260,6 +347,8 @@ try {
       renderer.toneMappingExposure = exposure;
     }
     systems.forEach((system) => system.update(atmosphere.state));
+    const {reviewCameraPose}=await import('../src/core/review-camera');
+    const tourAim=new T.Vector3();
     const vectorOption = (name: string) => {
       const value = args.get(name); if (!value) return null;
       const components = value.split(',').map(Number);
@@ -267,13 +356,12 @@ try {
       return new T.Vector3(components[0], components[1], components[2]);
     };
     const positionOverride = vectorOption('position'), targetOverride = vectorOption('target');
-    const routePosition = new T.CatmullRomCurve3(REVIEW_ROUTE.map(point => new T.Vector3(...point.position as [number, number, number])), false, 'centripetal');
-    const routeTarget = new T.CatmullRomCurve3(REVIEW_ROUTE.map(point => new T.Vector3(...point.target as [number, number, number])), false, 'centripetal');
     const updatePresetCamera = (frameTime: number) => {
+      if (preset === 'V7') { const hero=vehicles.getHeroPose(frameTime),pose=windshieldCamera(hero.position,hero.heading);camera.position.copy(pose.position);camera.lookAt(pose.target); }
       if (preset === 'V5') { const pose = vehicles.getCabinPose(frameTime); camera.position.copy(pose.position); camera.lookAt(pose.target); }
       if (preset === 'V0') { const pose = vehicles.getChasePose(frameTime); camera.position.copy(pose.position); camera.lookAt(pose.target); camera.fov = pose.fov; camera.updateProjectionMatrix(); }
       if (preset === 'V3' || preset === 'V4') { const pose = trackBoatCamera(frameTime, p.position, p.target); camera.position.copy(pose.position); camera.lookAt(pose.target); }
-      if (preset === 'V6') { const u = Math.min(1, Math.max(0, (frameTime - time) / 60)); camera.position.copy(routePosition.getPoint(u)); camera.lookAt(routeTarget.getPoint(u)); }
+      if (preset === 'V6') { reviewCameraPose(frameTime-time,camera.position,tourAim);camera.lookAt(tourAim); }
       if (positionOverride) camera.position.copy(positionOverride);
       if (targetOverride) camera.lookAt(targetOverride);
     };
@@ -283,7 +371,7 @@ try {
     };
     metadata.camera = { position: camera.position.toArray(), quaternion: camera.quaternion.toArray(), targetOverride: targetOverride?.toArray() ?? null, fov: camera.fov, near: camera.near, far: camera.far };
     metadata.geometryErrors = validateObjectTree(scene); metadata.assetErrors = validateAssets(systems.flatMap((system) => system.assets));
-    metadata.assets = systems.flatMap((system) => system.assets);
+    metadata.assets = [...systems.flatMap((system) => system.assets),atmosphere.skyAsset];
     const manifest = exportSceneManifest(scene);
     await writeFile(path.join(output, 'scene-manifest.json'), JSON.stringify(manifest));
     metadata.sceneManifest = { file: 'scene-manifest.json', simulationTime: time, state: 'initial scene before captured sequence', objects: manifest.objectCount, instances: manifest.instanceCount, limitations: manifest.limitations };
@@ -295,7 +383,7 @@ try {
       toneMapping: renderer.toneMapping, environmentIntensity: scene.environmentIntensity,
       skyRadiance: atmosphere.skyRadiance.value,
       environmentCaptureRequestedTime: time,
-      antialiasing: profile.temporalAA ? 'TRAA' : '4xMSAA', screenSpaceIndirectLight: profile.screenSpaceIndirectLight,
+      antialiasing: profile.temporalAA ? 'TRAA' : 'FXAA', screenSpaceIndirectLight: profile.screenSpaceIndirectLight,
       bloom: profile.bloom && !args.has('diagnostic'),
     };
     metadata.temporalEvidence = {
@@ -305,11 +393,13 @@ try {
       historyStart: !profile.temporalAA ? 'not-used-by-profile' : warmupFrames > 0 ? 'fixed-time warm-up before captured sequence' : 'fresh history',
       previousStateUpdatedBeforeEachFrame: true, motionSuitePassed: false, cameraCutResetTested: false,
     };
-    const pipeline = new ImagePipeline(renderer, scene, camera, quality, args.has('diagnostic'));
+    const trafficReflections=skyOnly||args.get('roadReflections')==='off'?undefined:
+      new TrafficReflections(renderer,scene,settlement.group,vehicles.group,atmosphere,quality==='mobile'?.25:.5,args.get('roadReflections')==='refresh');
+    const pipeline = new ImagePipeline(renderer, scene, camera, quality, args.has('diagnostic'), atmosphere.skyProjection.value,field,'on',trafficReflections);
     renderFrame = () => pipeline.render();
   }
 
-  console.log(`Rendering ${smoke ? 'native smoke cube' : preset} ${width} × ${height}, ${quality}, ${frames} frames (SOFTWARE_DIAGNOSTIC)…`);
+  console.log(`Rendering ${smoke ? 'native smoke cube' : preset} ${width} × ${height}, ${quality}, ${frames} frames (native diagnostic)…`);
   renderer.setRenderTarget(target);
   const nativeRenderer = renderer;
   const readOutput = async () => {
@@ -375,6 +465,7 @@ try {
   const message = error instanceof Error ? error.stack ?? error.message : String(error);
   errors.push(message); metadata.status = 'FAILED'; metadata.stage = 'failed'; consoleError(message); process.exitCode = 1;
 } finally {
+  releaseShadowVariants?.();
   const initialHashes = { ...sourceHashes };
   let sourceAuditComplete = true;
   try { await captureSourceHashes(); }

@@ -1,0 +1,225 @@
+{
+  "street_bundle_sha256": "41575b11defe3dd9ddc381f1d86293c9ce755e0aa2c7f1dc65380209a50ecda7",
+  "previous_street_bundle_sha256": "25278d6983368dffc3cfb1a07796d5093fe59ae345499a49c8152da848f8ddbb",
+  "backend": "WebGPU",
+  "adapter": "AMD Radeon RX 7800 XT",
+  "profile": "high",
+  "frozen_camera_matrix": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "phase_seconds": 42,
+    "views": 48,
+    "settled_reference_views": 10,
+    "weather": [
+      "night",
+      "noon",
+      "sunset",
+      "dusk",
+      "overcast",
+      "wet"
+    ]
+  },
+  "wet_tour_1080p": {
+    "frames": 2251,
+    "seconds": 60.108,
+    "mean_fps": 37.466,
+    "frame_interval_ms": {
+      "mean": 26.691,
+      "p50": 18.3,
+      "p95": 36.3,
+      "p99": 36.4,
+      "max": 54.4
+    },
+    "stalls_over_100ms": 0
+  },
+  "roadside_v2_gpu": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "settled_frames": 64,
+    "measurement": "Summed native render and compute pass duration per frame",
+    "comparison": "Separate sessions on the same GPU; includes all street changes",
+    "conditions": [
+      {
+        "weather": "noon",
+        "frames": 152,
+        "previous_median_ms": 6.685,
+        "median_ms": 7.733,
+        "p95_ms": 7.93
+      },
+      {
+        "weather": "sunset",
+        "frames": 152,
+        "previous_median_ms": 6.947,
+        "median_ms": 8.192,
+        "p95_ms": 8.389
+      },
+      {
+        "weather": "overcast",
+        "frames": 152,
+        "previous_median_ms": 7.012,
+        "median_ms": 8.323,
+        "p95_ms": 8.52
+      },
+      {
+        "weather": "wet",
+        "frames": 152,
+        "previous_median_ms": 6.947,
+        "median_ms": 8.126,
+        "p95_ms": 8.389
+      }
+    ]
+  },
+  "close_pickup": {
+    "shared_geometry_payload_bytes": 4583480,
+    "triangles_added_per_visible_close_pickup": 104636,
+    "enter_m": 29,
+    "leave_m": 36
+  },
+  "experimental_scanned_oak": {
+    "bundle_sha256": "66a761e0d4bd3cfa27bd228319b86e1f2573c83a4df482983e4e82ecd6bad14d",
+    "geometry_sha256": "b4925775fc5c6d41d1368ff68eca65cf33ff2e7998aaa61cebc0072959a0ac6b",
+    "individual_blades": 281400,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "phase_seconds": 42,
+    "measurement": "Mean pre-display scene-linear luminance across visible oak-blade pixels in a fixed unjittered pass",
+    "geometry_comparison": "The independent Cycles reference uses broadleaf cards with different coverage and normals. These native pairs compare two lighting settings on the same photographed blades.",
+    "pairs": [
+      {
+        "weather": "noon",
+        "camera": "overview",
+        "visible_leaf_pixels": 147656,
+        "mean_leaf_luminance_without_transmitted_skylight": 0.068503,
+        "mean_leaf_luminance_with_transmitted_skylight": 0.087049,
+        "percent_change": 27.1
+      },
+      {
+        "weather": "noon",
+        "camera": "canopy",
+        "visible_leaf_pixels": 586794,
+        "mean_leaf_luminance_without_transmitted_skylight": 0.057087,
+        "mean_leaf_luminance_with_transmitted_skylight": 0.071813,
+        "percent_change": 25.8
+      },
+      {
+        "weather": "sunset",
+        "camera": "overview",
+        "visible_leaf_pixels": 148543,
+        "mean_leaf_luminance_without_transmitted_skylight": 0.016838,
+        "mean_leaf_luminance_with_transmitted_skylight": 0.024735,
+        "percent_change": 46.9
+      },
+      {
+        "weather": "sunset",
+        "camera": "canopy",
+        "visible_leaf_pixels": 587955,
+        "mean_leaf_luminance_without_transmitted_skylight": 0.012532,
+        "mean_leaf_luminance_with_transmitted_skylight": 0.019231,
+        "percent_change": 53.5
+      },
+      {
+        "weather": "overcast",
+        "camera": "overview",
+        "visible_leaf_pixels": 149071,
+        "mean_leaf_luminance_without_transmitted_skylight": 0.019351,
+        "mean_leaf_luminance_with_transmitted_skylight": 0.036186,
+        "percent_change": 87.0
+      },
+      {
+        "weather": "overcast",
+        "camera": "canopy",
+        "visible_leaf_pixels": 589295,
+        "mean_leaf_luminance_without_transmitted_skylight": 0.013938,
+        "mean_leaf_luminance_with_transmitted_skylight": 0.028193,
+        "percent_change": 102.3
+      },
+      {
+        "weather": "wet",
+        "camera": "overview",
+        "visible_leaf_pixels": 148779,
+        "mean_leaf_luminance_without_transmitted_skylight": 0.039098,
+        "mean_leaf_luminance_with_transmitted_skylight": 0.059074,
+        "percent_change": 51.1
+      },
+      {
+        "weather": "wet",
+        "camera": "canopy",
+        "visible_leaf_pixels": 588947,
+        "mean_leaf_luminance_without_transmitted_skylight": 0.029364,
+        "mean_leaf_luminance_with_transmitted_skylight": 0.046465,
+        "percent_change": 58.2
+      }
+    ]
+  },
+  "noon_driving_clip": {
+    "file": "noon-drive.mp4",
+    "source": "Released high-quality WebGPU street tour, 960 × 540 VP9 capture",
+    "resolution": [
+      854,
+      480
+    ],
+    "codec": "H.264",
+    "decoded_frames": 174,
+    "seconds": 7.895,
+    "bytes": 1374346,
+    "sha256": "93152f6ce08faeca256eab35190b64b1dbcbf1e088b47831698ffde19857fb51"
+  },
+  "paired_driving_clips": {
+    "noon": {
+      "file": "road-noon-comparison.mp4",
+      "dimensions": [
+        1280,
+        392
+      ],
+      "codec": "h264",
+      "seconds": 7.9,
+      "sha256": "ab13558c6c9fc681e27217c45581f48c7bfbda68aefe1a7802880ecfebe065b3"
+    },
+    "sunset": {
+      "file": "road-sunset-comparison.mp4",
+      "dimensions": [
+        1280,
+        392
+      ],
+      "codec": "h264",
+      "seconds": 7.866667,
+      "sha256": "ab4ca4d9c4872ff1322470f065d27571f62fbe653960ce19d2af63f5b78f64cf"
+    },
+    "overcast": {
+      "file": "road-overcast-comparison.mp4",
+      "dimensions": [
+        1280,
+        392
+      ],
+      "codec": "h264",
+      "seconds": 7.833008,
+      "sha256": "709f864c06fe8b5026d9bbeaa902b96a2784c71725c9da7814f859a761b58107"
+    },
+    "wet": {
+      "file": "road-wet-comparison.mp4",
+      "dimensions": [
+        1280,
+        392
+      ],
+      "codec": "h264",
+      "seconds": 7.866667,
+      "sha256": "761f95a9fc436189cd2f0dd3a2ec54a55aae3318e3cc040d50ce3b57c3df84df"
+    },
+    "night": {
+      "file": "road-night-comparison.mp4",
+      "dimensions": [
+        1280,
+        392
+      ],
+      "codec": "h264",
+      "seconds": 7.866667,
+      "sha256": "99c40fbb30edc6dde4b2c3dc6d0d13b473b10d9a7db4e329fb36dd227b6e2d19"
+    }
+  }
+}

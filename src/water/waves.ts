@@ -13,10 +13,11 @@ const irregularSpectrum = [
   [.36, 5.87, .19, 5.876], [.29, 4.93, -.71, 2.049], [.23, 4.09, 1.23, 4.787], [.18, 3.43, -.02, .237],
   [.14, 2.89, -1.40, 3.467], [.11, 2.43, .41, 1.381], [.085, 2.03, -.93, 5.023], [.065, 1.71, 1.67, 2.917],
 ] as const;
+const ONSHORE_ANGLE = Math.atan2(.38, -.92);
 const amplitudeNormalization = Math.sqrt(BASELINE_WAVE_VARIANCE * 2 / irregularSpectrum.reduce((sum, wave) => sum + wave[0] ** 2, 0));
 /** Metres, seconds, radians. The exact same array drives CPU and TSL evaluation. */
 export const WAVE_COMPONENTS: readonly WaveComponent[] = Object.freeze(irregularSpectrum.map(([weight, wavelength, angle, phase]) =>
-  Object.freeze({amplitude: weight * amplitudeNormalization, wavelength, angle, phase})));
+  Object.freeze({amplitude: weight * amplitudeNormalization, wavelength, angle: angle + ONSHORE_ANGLE, phase})));
 /** RMS slope, not height, is the conserved energy for normal-only detail. */
 export const BASELINE_MICRO_SLOPE_VARIANCE = [[.013, 1.11], [.0055, .69], [.0028, .37], [.0011, .19], [.0005, .091]]
   .reduce((sum, [amplitude, wavelength]) => sum + .5 * (amplitude * Math.PI * 2 / wavelength) ** 2, 0);
@@ -29,7 +30,13 @@ const microSpectrum = [
 const microSlopeNormalization = Math.sqrt(BASELINE_MICRO_SLOPE_VARIANCE * 2 / microSpectrum.reduce((sum, wave) => sum + wave[0] ** 2, 0));
 /** Irregular capillary/chop normal structure; deliberately not geometric displacement. */
 export const MICRO_WAVES: readonly WaveComponent[] = Object.freeze(microSpectrum.map(([weight, wavelength, angle, phase]) =>
-  Object.freeze({amplitude: weight * microSlopeNormalization * wavelength / (2 * Math.PI), wavelength, angle, phase})));
+  Object.freeze({amplitude: weight * microSlopeNormalization * wavelength / (2 * Math.PI), wavelength, angle: angle + ONSHORE_ANGLE, phase})));
+
+// Direction and frequency are fixed. Foam attachment points need only height.
+const geometrySpectrum = WAVE_COMPONENTS.map(wave => {
+  const k = Math.PI * 2 / wave.wavelength;
+  return {...wave, kx: k * Math.cos(wave.angle), kz: k * Math.sin(wave.angle), omega: Math.sqrt(9.81 * k)};
+});
 
 export function waveWindScale(wind: number): number { return .35 + Math.max(0, Math.min(2, wind)) * .65; }
 
@@ -41,13 +48,11 @@ export function sampleWater(x: number, z: number, time: number, wind = 1) {
   const q = Math.max(0, Math.min(1, distance / 13));
   const shallowDx = distance > 0 && distance < 13 ? 6 * q * (1 - q) / 13 : 0;
   let rawHeight = 0, rawX = 0, rawZ = 0;
-  for (const wave of WAVE_COMPONENTS) {
-    const k = Math.PI * 2 / wave.wavelength;
-    const dx = Math.cos(wave.angle), dz = Math.sin(wave.angle);
-    const phase = k * (dx * x + dz * z) - Math.sqrt(9.81 * k) * time + wave.phase;
+  for (const wave of geometrySpectrum) {
+    const phase = wave.kx * x + wave.kz * z - wave.omega * time + wave.phase;
     rawHeight += wave.amplitude * Math.sin(phase) * scale;
-    const slope = wave.amplitude * k * Math.cos(phase) * scale;
-    rawX += slope * dx; rawZ += slope * dz;
+    const slope = wave.amplitude * Math.cos(phase) * scale;
+    rawX += slope * wave.kx; rawZ += slope * wave.kz;
   }
   const slopeX = rawX * shallow + rawHeight * shallowDx;
   const slopeZ = rawZ * shallow - rawHeight * shallowDx * shoreDerivativeZ;
@@ -56,17 +61,24 @@ export function sampleWater(x: number, z: number, time: number, wind = 1) {
 }
 
 export function sampleWaveHeight(x: number, z: number, time: number, wind = 1): number {
-  return sampleWater(x, z, time, wind).height;
+  let height = 0;
+  for (const wave of geometrySpectrum) {
+    height += wave.amplitude * Math.sin(wave.kx * x + wave.kz * z - wave.omega * time + wave.phase);
+  }
+  return height * waveWindScale(wind) * smoothstep(0, 13, x - shoreX(z));
 }
 
-/** Slow working launch follows an offshore loop, always clear of marina dock fingers. */
+/** A working launch accelerates down the long axis and eases around each turn.
+ * t=42 retains the reviewed position and heading on the sandbank shoulder. */
 export function boatPosition(time: number) {
-  const theta = time * .018 + .6;
-  const x = 115 + Math.cos(theta) * 26;
-  // The northward offset routes the launch over the bank's shoulder, retaining
-  // clearance even under the conservative sum-of-wave-amplitudes envelope.
-  const z = 58 + Math.sin(theta) * 77;
-  const vx = -Math.sin(theta) * 26 * .018;
-  const vz = Math.cos(theta) * 77 * .018;
-  return { x, z, heading: Math.atan2(vx, vz), speed: Math.hypot(vx, vz) };
+  const phase = (time - 42) * .092;
+  const forwardX = -.84, forwardZ = Math.sqrt(1 - forwardX * forwardX);
+  const arc = Math.sin(phase) * 70, offset = (1 - Math.cos(phase)) * 25;
+  const x = 115 + Math.cos(1.356) * 26 + forwardX * arc + forwardZ * offset;
+  const z = 58 + Math.sin(1.356) * 77 + forwardZ * arc - forwardX * offset;
+  const along = Math.cos(phase) * 70 * .092, lateral = Math.sin(phase) * 25 * .092;
+  const vx = forwardX * along + forwardZ * lateral, vz = forwardZ * along - forwardX * lateral;
+  const speed = Math.hypot(vx, vz);
+  const turnRate = 70 * 25 * .092 ** 3 / (speed * speed);
+  return { x, z, heading: Math.atan2(vx, vz), speed, turnRate };
 }

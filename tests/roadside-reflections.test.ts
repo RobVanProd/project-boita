@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {BoxGeometry, DirectionalLight, Group, HemisphereLight, Mesh, MeshStandardMaterial, Scene, Texture, Vector3} from 'three';
+import {MeshLambertNodeMaterial, MeshStandardNodeMaterial, type PMREMGenerator, type WebGPURenderer} from 'three/webgpu';
+import StandardNodeLibrary from 'three/src/renderers/webgpu/nodes/StandardNodeLibrary.js';
+import {vec3} from 'three/tsl';
+import {RoadsideReflections} from '../src/atmosphere/roadside-reflections';
+
+test('wheel reflections use the physical road shader and reuse static sky coverage across weather',()=>{
+  const scenery=new Group(), cars=new Group(), geometry=new BoxGeometry(4,1,1);
+  const road=new MeshStandardNodeMaterial();
+  road.colorNode=vec3(.12,.11,.1);
+  const asphalt=new Mesh(geometry,road);
+  asphalt.position.set(-36,3,-14);
+  scenery.add(asphalt);
+  const rim=new MeshStandardMaterial({name:'MI_vehTruck_vehicle04_13_m_veh_rim',metalness:1,roughness:.2});
+  const tire=new MeshStandardMaterial({name:'MI_vehTruck_vehicle04_14_m_veh_tire'});
+  const wheel=new Mesh(geometry,rim), rubber=new Mesh(geometry,tire);
+  cars.add(wheel,rubber);
+  const renderer={library:new StandardNodeLibrary()} as WebGPURenderer;
+  const reflections=new RoadsideReflections(renderer,[scenery],cars);
+  const finish=wheel.material as unknown as MeshStandardNodeMaterial;
+  assert.ok(finish.envNode);
+  assert.equal(finish.metalness,1);
+  assert.equal(rubber.material,tire);
+  const captures:Scene[]=[];
+  const generated:Texture[]=[];
+  const generator={fromScene(scene:Scene){
+    captures.push(scene);
+    const texture=new Texture();generated.push(texture);
+    return {texture,dispose(){texture.dispose();}};
+  }} as unknown as PMREMGenerator;
+  const sky=new Mesh(), distant=new Texture(), sun=new DirectionalLight(), fill=new HemisphereLight();
+  for(let i=0;i<2;i++)reflections.refresh(generator,sky,distant,sun,fill,false,new Vector3(1,1,1));
+  assert.equal(captures.length,3);
+  assert.equal(captures[1],captures[2]);
+  assert.notEqual(captures[0],captures[1]);
+  const shell=captures[1].children.find(o=>o instanceof Mesh) as Mesh;
+  assert.ok(shell.material instanceof MeshLambertNodeMaterial);
+  assert.equal(shell.material.colorNode,road.colorNode);
+  for(const t of generated)t.dispose();
+  geometry.dispose();road.dispose();rim.dispose();tire.dispose();finish.dispose();distant.dispose();
+});

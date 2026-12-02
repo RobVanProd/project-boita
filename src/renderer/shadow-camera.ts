@@ -1,3 +1,4 @@
+import { RIGID_SHADOW_LAYER } from './vehicle-shadows';
 import { Matrix4, PerspectiveCamera, type Camera, type CoordinateSystem, type DirectionalLight } from 'three';
 import type { NodeBuilder, NodeFrame, WebGPURenderer } from 'three/webgpu';
 import { CSMShadowNode, type CSMShadowNodeData } from 'three/addons/csm/CSMShadowNode.js';
@@ -52,6 +53,7 @@ export class CameraBoundCSMShadowNode extends CSMShadowNode {
     this.shadowCoordinateSystem = builder.renderer.coordinateSystem;
     this.synchronizeCamera();
     initializeCSM.call(this, { camera: this.shadowCamera, renderer: builder.renderer });
+    for (const light of this.lights) light.shadow!.camera.layers.enable(RIGID_SHADOW_LAYER);
   }
 
   override updateFrustums(): void {

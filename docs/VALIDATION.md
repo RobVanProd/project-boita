@@ -4,9 +4,9 @@ This document separates build/function evidence, hardware performance and refere
 
 ## Current evidence boundary
 
-- The managed build environment has no `/dev/dri` hardware adapter available. Hardware performance is **BLOCKED** until a recorded local hardware run.
+- A Windows desktop with an AMD Radeon RX 7800 XT runs the interactive renderer through Chrome WebGPU. Raw development diagnostics are kept under `bench/results/living-coast/`. Formal acceptance requires the complete clean-build protocol below.
 - Agent visual review is provisional, and the rendered scene is currently **BELOW TARGET** in asset detail, environment richness and several view-specific defects. GTA VI reference parity has not been achieved. Formal acceptance remains **UNVERIFIED** until the view/weather suite and independent reviews meet the rubric.
-- The original user-supplied reference PDF was recovered for private assessment. Its seven embedded frames are 1920 × 1080. The specification's original capture-size description is not a measurement of the embedded PDF images. Do not publish reference screenshots in this repository.
+- The seven frames embedded in the original reference PDF measure 1920 × 1080. The Windows review additionally uses ten private 3840 × 2160 source images. The specification's original capture-size description is not a measurement of the embedded PDF images. Do not publish reference screenshots in this repository.
 - Unit tests exercise deterministic placement, scene scale, invalid data detection, telemetry and fail-closed hardware acceptance. They do not prove image quality.
 - Never present software-rendered captures as hardware performance evidence. The app and runner record the backend and adapter class.
 
@@ -28,19 +28,29 @@ The UI uses `recentSummary()` over at most 240 recent frames so a status refresh
 
 The ordinary device download uses `recentSnapshot()` (240 raw frames maximum) and `exportSceneManifest(scene,{includeInstances:false})`, rather than serializing the roughly 69 MB instance manifest on a phone. Its `reportKind` is `compact-device-diagnostics`; it is not a full performance evidence bundle. Browser benchmark `getDiagnostics()` still exports complete retained samples.
 
-Browser startup selects `mobile` only for a compact touch/coarse-pointer viewport (minimum dimension ≤820 CSS px) without a valid explicit quality query. The selection is made once, labeled in the interface and exported with its reason. Rotation does not silently change quality. `quality=high`, `inspection` and `mobile` always override that default. Mobile uses the same authored scene with 4× MSAA and one 1024² shadow cascade reaching 160 m; high/inspection retain three 2048² cascades reaching 360 m. Only high uses screen GI, velocity MRT, TRAA and optional bloom. Profile changes reload the scene to rebuild all shadow/material state. The benchmark always supplies explicit `quality=high` by default, so its target and gates are unchanged.
+Browser startup selects `mobile` only for a compact touch/coarse-pointer viewport (minimum dimension ≤820 CSS px) without a valid explicit quality query. The selection is made once, labeled in the interface and exported with its reason. Rotation does not silently change quality. `quality=high`, `inspection` and `mobile` always override that default. Mobile uses the same authored scene with post-process FXAA, single-sample water depth and one 1024² shadow cascade reaching 160 m; high/inspection retain three 2048² cascades reaching 360 m. Only high uses screen GI, velocity MRT, TRAA and optional bloom. Profile changes reload the scene to rebuild all shadow/material state. The benchmark always supplies explicit `quality=high` by default, so its target and gates are unchanged.
 
 `hardwareEligibility` fails closed for WebGL, missing adapters, unknown identity, fallback adapters, SwiftShader, llvmpipe, lavapipe, WARP and other software identifiers. A WebGPU class name or `isFallbackAdapter: false` alone cannot pass it.
+
+Local Chrome on Windows exposed two browser startup failures. A single-output precompile could be reused for the full-quality pass with three color attachments. The first submitted frame now compiles the actual pass inside the startup error scopes. The inspection/mobile depth copy requires a single-sample source and destination, so both profiles use FXAA after scene rendering.
+
+The pinned renderer assigns the original caster's alpha cutoff to a shared shadow material. Crossing zero increments its version and causes repeated shader key checks across the cascade. Each cascade now retains a separate alpha-tested override while Three continues to supply its shadow nodes and uniforms.
 
 ### Pinned-release temporal contract
 
 JavaScript setup order is not sufficient evidence of generated shader order. Although pinned Three.js 0.181.2's `NodeMaterial.setupPosition()` lists instancing before `positionNode`, captured vertex WGSL evaluates the custom `POSITION` sub-build first, then applies the instance matrix to `positionLocal`. Stock `positionPrevious` starts at the raw geometry position and does not receive that instance transform. BIOTA's former wind node therefore compared different coordinate frames, allowing stationary instanced plants to report false velocity and sample unrelated temporal history. The runnable `npm run bench:motion` regression retains the failing baseline, corrected cases, signed velocity-MRT readbacks and generated WGSL.
 
-`src/renderer/instance-motion.ts` now explicitly applies the fixed instance matrix to the previous deformed point exactly once. Vegetation, licensed tree batches and terrain rocks use that helper. It follows the pinned renderer's uniform-buffer path for small batches and interleaved-attribute path above 1,000 instances; whole-mesh movement still uses Three's previous model matrix. This contract covers **fixed instance matrices only**. Animated per-instance transforms would require a separate prior-instance buffer. The current wind deformation remains prototype-local, so each plant's instance transform rotates/scales its direction and the phase starts from prototype coordinates. A coherent wind field evaluated in world space remains unimplemented; the motion fix does not establish that feature.
+`src/renderer/instance-motion.ts` now explicitly applies the fixed instance matrix to the previous deformed point exactly once. Vegetation, licensed tree batches and terrain rocks use that helper. It follows the pinned renderer's uniform-buffer path for small batches and interleaved-attribute path above 1,000 instances; whole-mesh movement still uses Three's previous model matrix. This contract covers **fixed instance matrices only**. Animated per-instance transforms would require a separate prior-instance buffer. Wind samples a common world-space field at the planted coordinates. The native motion probe runs the production wind graph on separate rotated batches and on more than 1,000 instances. Rising and falling wind checks read signed velocity from the scene MRT. On Windows the native motion probes use D3D12 by default. An explicit Vulkan ICD selects Vulkan.
 
 Water and foam use ordinary meshes. Their custom previous positions come from the previous wave time/wind or an explicit previous-position attribute. `npm run bench:water-motion` checks those production position-node graphs in small native probes, including zero motion at frozen time and a known vertex displacement. Camera jitter must also remain intact during the main scene pass: `src/renderer/shadow-camera.ts` binds cascaded shadows to a private camera derived from the main lens and pose rather than rebuilding the jittered main projection. Unit tests and small velocity probes verify these specific contracts; the V6 route, ghosting/disocclusion inspection and full weather matrix remain separate acceptance work.
 
 The relevant installed source paths are `node_modules/three/src/materials/nodes/NodeMaterial.js`, `node_modules/three/src/nodes/core/SubBuildNode.js`, `node_modules/three/src/nodes/accessors/InstanceNode.js`, `node_modules/three/src/nodes/accessors/Position.js` and `node_modules/three/src/nodes/accessors/VelocityNode.js`. Upstream reading links: [NodeMaterial](https://github.com/mrdoob/three.js/blob/r181/src/materials/nodes/NodeMaterial.js), [SubBuildNode](https://github.com/mrdoob/three.js/blob/r181/src/nodes/core/SubBuildNode.js), [InstanceNode](https://github.com/mrdoob/three.js/blob/r181/src/nodes/accessors/InstanceNode.js), [Position](https://github.com/mrdoob/three.js/blob/r181/src/nodes/accessors/Position.js) and [VelocityNode](https://github.com/mrdoob/three.js/blob/r181/src/nodes/accessors/VelocityNode.js). The installed pinned package and captured WGSL govern implementation behavior.
+
+## Checking a public checkout
+
+The GitHub workflow installs the locked Node dependencies, runs the TypeScript test suite and Python atlas regression, and builds the street and both lab entry points. The Python regression uses NumPy and Pillow. The [roadside study](ROADSIDE_STUDY.md) includes the native captures, GPU measurements and Cycles comparison from the capture workstation.
+
+For a hardware smoke test of the bundled assets, use a clean checkout, build the three entries as described in the [README](../README.md), then open the street, `/lab/?labContext=cutaway&labView=pickup`, and `/lab-oak-optics/?oak=scans-backlit&labView=canopy` on loopback. The public station uses the original work pickup. With a native WebGPU adapter, check that each entry draws, cutaway controls respond, and the photographed crown appears in the canopy view.
 
 ## Local commands
 
@@ -81,10 +91,10 @@ The served bundle's embedded source-dirty flag must be exactly `false`, its full
 
 `bench/offscreen.ts` renders the same scene constructors and Three.js TSL pipeline through pinned `webgpu@0.6.2` (Dawn Node). It writes to native GPU textures and reads back a PNG. It does not launch a browser, emulate browser UI, or measure browser frame rate. The native API deliberately has no HTML canvas/image integration, so the harness decodes the exact checksum-verified JPEGs into RGBA `DataTexture`s and runs the original procedural Canvas2D texture drawing through pinned `@napi-rs/canvas@1.2.1`. See the [official Dawn Node documentation](https://dawn.googlesource.com/dawn/+/refs/heads/main/src/dawn/node/README.md) and [Node package limitations](https://github.com/dawn-gpu/node-webgpu#what-to-use-this-for).
 
-This diagnostic always labels its output `SOFTWARE_DIAGNOSTIC`, hardware performance `BLOCKED`, real-time performance `null`, and reference parity `UNVERIFIED`. The default full-quality path retains SSGI, temporal resolve and three 2048-pixel shadow cascades. It requests the portable default device limits; exceeding a sampler limit is an error to fix, not a reason to raise limits silently.
+The diagnostic records adapter identity. Software adapters receive `SOFTWARE_DIAGNOSTIC`; other adapters receive `NATIVE_GPU_CORRECTNESS_DIAGNOSTIC`. All native runs record real-time performance as `null` and leave hardware performance and reference parity unverified. The default full-quality path retains SSGI, temporal resolve and three 2048-pixel shadow cascades. It requests the portable default device limits; exceeding a sampler limit is an error to fix, not a reason to raise limits silently.
 
 ```sh
-# Uses an already installed native Vulkan driver; no browser is involved.
+# Uses the native D3D12 driver on Windows, or Vulkan on other platforms.
 node --import tsx bench/offscreen.ts --preset=V3 --weather=sunset --quality=high --frames=4
 
 # Optional process-scoped selection of an existing native Vulkan ICD.
@@ -136,6 +146,7 @@ Native vehicle and tree preparation use the same glTF parsers and normalization 
 | V3 | Near-water horizon with boat and coast: layered waves, sky/water match, distant shore haze, coherent silhouettes. |
 | V4 | Shallows: depth/absorption, seabed, waterline, foam persistence, boat buoyancy. |
 | V5 | Cabin: true vehicle camera, readable shade, glass/paint/vinyl/fabric distinction, driver contact. |
+| V7 | Front windshield and driver, including forward seat placement, skin lighting and glass readability. |
 | V6 | 60 s continuous route: unplanned views, LOD transitions, temporal stability, environmental continuity. |
 
 Clear noon, sunset and overcast apply to V0–V5; wet also applies to V0–V2 and V6. The stored matrix tests V6 in all four conditions as well. V0 uses the actual vehicle chase pose and V5 uses its cabin transform; fallback coordinates do not validate these views. V3 and V4 frame the boat at the fixed comparison time of 42 seconds. The V6 route retains aerial views in addition to ground and coastal angles.
@@ -145,6 +156,29 @@ Clear noon, sunset and overcast apply to V0–V5; wet also applies to V0–V2 an
 Score proportions/composition, asset/material detail, lighting/indirect light, shadows/contact, vegetation/terrain, water/atmosphere and motion/temporal stability independently, 0–5. Target: each applicable dimension averages at least 4, no individual score below 3, no severe defect. Keep scores per view, reviewer and reason. Use at least three independent humans when available. Agent scores remain provisional.
 
 Mask HUD and letterboxing in reference review. Do not compare unrelated scene pixels with SSIM or FLIP to claim parity. Those metrics may support aligned same-scene raster/path-trace diagnostics. Strong grading, bloom or vignette must not conceal incomplete lighting or geometry.
+
+## Sky bearing during camera motion
+
+With the production preview running, capture thirteen 960 × 540 high-quality WebGPU frames from V2 at noon. The fixture advances the simulation clock by 60 seconds with the camera fixed, translates the camera, then records ten yaw steps with their actual display-camera matrices.
+
+```sh
+node bench/sky-bearing.mjs --url=http://localhost:4173 --out=bench/results/sky-current
+python bench/sky-bearing.py --candidate bench/results/sky-current --out bench/results/sky-bearing.json
+```
+
+The CPU analysis uses optional Python packages NumPy, SciPy and Pillow. Add `--baseline bench/results/sky-before` to compare two captures over identical camera rays. The JSON records every fitted offset, motion and pass condition. A candidate passes with at least 1,000 textured sky rays visible in every image, a translation of at least 4 m and a yaw sweep of at least 10°. The stationary and translated offsets must each stay within 0.20 px. Across the yaw samples the median must stay within 0.12 px and the maximum within 0.25 px. Video presentation cadence is assessed separately from these geometric measurements.
+
+The roadside canopy and power lines can leave too few clearly visible cloud features in the original window. The full-width mode uses the upper third of the image with the same thresholds. Thin conductors antialiased against bright cloud can pass a color-based sky mask. Project the authored opaque conductor material into all thirteen saved poses to exclude finite foreground. For a before/after comparison, export both source shelves and verify identical geometry hashes before supplying one shared mask.
+
+```powershell
+node --import tsx bench/sky-occluders.mjs . bench/results/sky-current/geometry
+$mesh='bench/results/sky-current/geometry/foreground.json'
+python bench/sky-bearing.py --candidate bench/results/sky-current --baseline bench/results/sky-before --full-width --foreground $mesh --out bench/results/sky-bearing-geometry.json
+python bench/sky-bearing.py --candidate bench/results/sky-current --baseline bench/results/sky-before --full-width --foreground $mesh --cubic --out bench/results/sky-bearing-cubic.json
+python bench/sky-bearing-calibration.py --candidate bench/results/sky-current --baseline bench/results/sky-before --foreground $mesh --out bench/results/sky-bearing-calibration.json
+```
+
+The independent cubic estimator and the original bilinear estimator can both be checked against known subpixel displacements using the calibration command. Retain the original color-mask results, the common-ray count, the projected spatial span and the complete per-pose measurements.
 
 ## Automatic gates
 

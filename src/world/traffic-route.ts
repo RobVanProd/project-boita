@@ -7,6 +7,21 @@ export const TURN_CENTER_Z = 155;
 export function laneOffset(z: number): number { return 1.72 + (TURN_RADIUS - 1.72) * smoothstep(125, 155, Math.abs(z)); }
 const roadContactHeight = (z: number) => 2.6765 + .002 * smoothstep(145, 155, Math.abs(z));
 
+export const TRAFFIC_REFERENCE_TIME=42;
+export const CRUISE_SPEED=7.3;
+
+// Origins at the reference instant: a short northbound group, an approaching delivery van,
+// and two more vehicles spaced around the rest of the circuit. z is in road metres.
+export const streetTraffic = [
+  {model:'city-04',slot:0,z:-23.2,direction:1,pace:1.30,cycles:3,angle:.18},
+  {model:'city-02',slot:1,z:4.1,direction:1,pace:1.70,cycles:2,angle:1.64},
+  {model:'city-03',slot:2,z:-17.4,direction:-1,pace:1.05,cycles:3,angle:3.05},
+  {model:'city-09',slot:7,z:33.5,direction:-1,pace:1.25,cycles:2,angle:4.41},
+  {model:'city-01',slot:8,z:131,direction:1,pace:1.65,cycles:3,angle:.89},
+  {model:'city-02',slot:9,z:147,direction:-1,pace:1.90,cycles:2,angle:2.70},
+] as const;
+type TrafficDriver=typeof streetTraffic[number];
+
 /** One closed geometric route, with real paved turnarounds and lower speed on the bends. */
 export function createTrafficRoute(layout: WorldLayout) {
   const points: Vector3[] = [];
@@ -44,5 +59,17 @@ export function createTrafficRoute(layout: WorldLayout) {
     const distance=lap*length+distances[lo]+(distances[hi]-distances[lo])*f;
     return{position,heading,distance,curvature,speed:speed*(1-.62*smoothstep(125,148,Math.abs(position.z)))};
   }
-  return{curve,length,circuitTravel,phaseAt,sample};
+  function driverAt(driver:TrafficDriver){
+    const phase=phaseAt(driver.z,driver.direction);
+    const omega=2*Math.PI*driver.cycles*CRUISE_SPEED/circuitTravel;
+    // Bound relative excursions while allowing individual drivers to open and close gaps.
+    // The integrated speed is periodic on precisely the circuit period, including at clock scrubs.
+    return (time:number)=>{
+      const t=time-TRAFFIC_REFERENCE_TIME,angle=t*omega+driver.angle;
+      const shift=driver.pace*(Math.sin(angle)-Math.sin(driver.angle));
+      const speed=CRUISE_SPEED+driver.pace*omega*Math.cos(angle);
+      return sample(0,speed,phase+CRUISE_SPEED*t+shift);
+    };
+  }
+  return{curve,length,circuitTravel,phaseAt,sample,driverAt};
 }

@@ -5,17 +5,19 @@ import {
 import { MeshStandardNodeMaterial } from 'three/webgpu';
 import type { Node } from 'three/webgpu';
 import {
-  abs, attribute, cameraPosition, cameraViewMatrix, cos, dFdx, dFdy, exp, float, Fn, mix, positionLocal,
-  positionPrevious, positionWorld, refract, sin, smoothstep, uniform, uv, vec3,
+  abs, attribute, cameraPosition, cameraViewMatrix, color, cos, dFdx, dFdy, exp, float, Fn, mix, mx_noise_float, positionLocal,
+  positionPrevious, positionWorld, refract, sin, smoothstep, uniform, uv, vec2, vec3,
 } from 'three/tsl';
 import type { AssetRecord, EnvironmentState, WorldLayout, WorldSystem } from '../core/types';
-import { createLaunch } from './boat';
-import { boatPosition, MICRO_WAVES, sampleWater, WAVE_COMPONENTS } from './waves';
+import { createLaunch, addLaunchLights } from './boat';
+import { createSkipper } from './skipper';
+import { boatPosition, MICRO_WAVES, sampleWaveHeight, WAVE_COMPONENTS } from './waves';
 import { SANDBANK } from '../world/layout';
+import { harborKeyDepthNode } from '../world/harbor-key';
 import { CoastalWaterMaterial, WATER_EXTINCTION_PER_METRE, WATER_IOR } from './material';
 
+const nx = 288, nz = 420;
 function oceanGeometry(): BufferGeometry {
-  const nx = 288, nz = 420;
   const positions: number[] = [], uvs: number[] = [], indices: number[] = [];
   for (let j = 0; j <= nz; j++) {
     const v = j / nz * 2 - 1;
@@ -38,15 +40,56 @@ function oceanGeometry(): BufferGeometry {
   return geometry;
 }
 
-function ribbonGeometry(segments: number): BufferGeometry {
-  const geometry = new BufferGeometry();
-  const positions = new Float32Array((segments + 1) * 3 * 2);
-  const textureCoordinates = new Float32Array((segments + 1) * 2 * 2);
-  const foam = new Float32Array((segments + 1) * 2);
-  const indices: number[] = [];
+/** Match the wave triangles under foam. Raw analytic heights can dip below the
+ * interpolated raster surface between ocean grid vertices and cut a wake into dots. */
+function foamSurface(geometry: BufferGeometry) {
+  const vertices = geometry.getAttribute('position');
+  const xs = Array.from({length: nx + 1}, (_, i) => vertices.getX(i));
+  const zs = Array.from({length: nz + 1}, (_, j) => vertices.getZ(j * (nx + 1)));
+  const heights = new Float32Array(vertices.count), stamps = new Uint32Array(vertices.count);
+  let frame = 0, time = 0, wind = 0;
+  const interval = (value: number, grid: number[]) => {
+    let low = 0, high = grid.length - 1;
+    while (high - low > 1) {
+      const mid = (high + low) >>> 1;
+      if (value < grid[mid]) high = mid; else low = mid;
+    }
+    return low;
+  };
+  function height(i: number, j: number) {
+    const index = j * (nx + 1) + i;
+    if (stamps[index] !== frame) {
+      heights[index] = sampleWaveHeight(xs[i], zs[j], time, wind); stamps[index] = frame;
+    }
+    return heights[index];
+  }
+  return {
+    update(t: number, w: number) {
+      time = t; wind = w;
+      if (++frame >= 0xffffffff) { stamps.fill(0); frame = 1; }
+    },
+    at(x: number, z: number) {
+      const i = interval(x, xs), j = interval(z, zs);
+      const u = (x - xs[i]) / (xs[i + 1] - xs[i]), v = (z - zs[j]) / (zs[j + 1] - zs[j]);
+      const b = height(i + 1, j), c = height(i, j + 1);
+      if (u + v < 1) return height(i, j) * (1 - u - v) + b * u + c * v;
+      return height(i + 1, j + 1) * (u + v - 1) + b * (1 - v) + c * (1 - u);
+    },
+  };
+}
+
+function ribbonGeometry(segments: number, columns = 2): BufferGeometry {
+  const geometry = new BufferGeometry(), count = (segments + 1) * columns;
+  const positions = new Float32Array(count * 3), foam = new Float32Array(count);
+  const textureCoordinates = new Float32Array(count * 2), indices: number[] = [];
   for (let i = 0; i <= segments; i++) {
-    textureCoordinates.set([0, i / segments, 1, i / segments], i * 4);
-    if (i < segments) { const a = i * 2; indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    for (let j = 0; j < columns; j++) {
+      const a = i * columns + j;
+      textureCoordinates.set([j / (columns - 1), i / segments], a * 2);
+      if (i < segments && j < columns - 1) {
+        indices.push(a, a + columns, a + 1, a + 1, a + columns, a + columns + 1);
+      }
+    }
   }
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
   geometry.setAttribute('previousPosition', new Float32BufferAttribute(positions.slice(), 3));
@@ -77,7 +120,10 @@ export function createWater(layout: WorldLayout): WorldSystem {
     previousHeight = previousHeight.add(sin(previousPhase).mul(wave.amplitude));
   }
   const material = new CoastalWaterMaterial({
-    color: '#ffffff', metalness: 0, roughness: .235, ior: WATER_IOR,
+    // Water's interface reflects specular light and transmits the bed. Its
+    // surface Lambertian albedo is zero. The participating medium adds its
+    // separate physical scattering term in CoastalWaterLightingModel.finish.
+    color: '#000000', metalness: 0, roughness: .235, ior: WATER_IOR,
     transmission: 1, thickness: 2, attenuationDistance: 1,
     attenuationColor: new Color(...WATER_EXTINCTION_PER_METRE.map(v => Math.exp(-v)) as [number, number, number]), clearcoat: 0,
     envMapIntensity: 1.0,
@@ -89,15 +135,13 @@ export function createWater(layout: WorldLayout): WorldSystem {
   })();
   const shoreDistance = positionWorld.x.sub(shoreAt(positionWorld.z));
   const baseDepth = shoreDistance.mul(.17).add(.15).min(14);
-  const bankRadius = positionWorld.x.sub(SANDBANK.x).div(SANDBANK.sigmaX).pow(2)
-    .add(positionWorld.z.sub(SANDBANK.z).div(SANDBANK.sigmaZ).pow(2));
+  const bankX = positionWorld.x.sub(SANDBANK.x).div(SANDBANK.sigmaX), bankZ = positionWorld.z.sub(SANDBANK.z).div(SANDBANK.sigmaZ);
+  const bankRadius = bankX.mul(bankX).add(bankZ.mul(bankZ));
   const bankWeight = exp(bankRadius.negate()).mul(smoothstep(5, 28, shoreDistance));
   // Same continuous bathymetry as layout.seabedDepth; never paint a shallow tint
   // over a deep seafloor. Add current wave height to the physical water column.
-  const depth = mix(baseDepth, float(SANDBANK.depth), bankWeight).add(positionWorld.y).clamp(.02, 14.4);
-  // Refraction has neutral base colour and one Beer–Lambert attenuation model.
-  // In-scattering is accumulated separately from the same lighting environment.
-  material.colorNode = vec3(1);
+  const seabed = mix(baseDepth, float(SANDBANK.depth), bankWeight).min(harborKeyDepthNode(positionWorld.x, positionWorld.z));
+  const depth = seabed.add(positionWorld.y).clamp(.02, 14.4);
   material.transmissionNode = float(1);
   material.attenuationColorNode = exp(vec3(...WATER_EXTINCTION_PER_METRE).negate());
   material.attenuationDistanceNode = float(1);
@@ -131,14 +175,17 @@ export function createWater(layout: WorldLayout): WorldSystem {
   // Three expects a ray travel distance. Convert the vertical water column to
   // that distance so the refracted exit reaches the actual seabed near the bank.
   const opticalPath = depth.div(abs(refractedDirection.y).max(.15));
-  material.thicknessNode = opticalPath; material.volumePathNode = opticalPath;
+  material.thicknessNode = opticalPath; material.volumePathNode = opticalPath; material.columnDepthNode = depth;
   material.roughnessNode = float(.21).add(wind.mul(.025)).pow(2).add(unresolvedVariance).sqrt().clamp(.20, .38);
   const ocean = new Mesh(oceanGeometry(), material); ocean.name = 'Continuous analytic coastal surface';
   ocean.receiveShadow = true; ocean.castShadow = false; ocean.frustumCulled = false;
   group.add(ocean);
+  const foamPlane = foamSurface(ocean.geometry);
 
   const boat = createLaunch(); group.add(boat);
-  const foamMaterial = new MeshStandardNodeMaterial({color: '#d6ded3', roughness: .91, metalness: 0, transparent: true, depthWrite: false, side: DoubleSide});
+  const runningLights=addLaunchLights(boat);
+  const skipper = createSkipper(); boat.add(skipper.group);
+  const foamMaterial = new MeshStandardNodeMaterial({color: '#f4f3e7', roughness: .91, metalness: 0, transparent: true, depthWrite: false, side: DoubleSide});
   foamMaterial.name = 'Advected launch foam';
   foamMaterial.positionNode = Fn(() => {
     positionPrevious.assign(attribute('previousPosition', 'vec3'));
@@ -146,12 +193,24 @@ export function createWater(layout: WorldLayout): WorldSystem {
   })();
   const u = uv();
   const edge = float(1).sub(smoothstep(.15, 1, abs(u.x.mul(2).sub(1))));
-  const streak = sin(u.x.mul(75).add(sin(u.y.mul(190)).mul(2))).mul(.28).add(.52);
-  const breakup = smoothstep(-.5, .65, sin(u.x.mul(42).add(u.y.mul(480))).mul(sin(u.y.mul(170).sub(u.x.mul(91)))));
-  foamMaterial.opacityNode = attribute('foam', 'float').mul(edge).mul(streak).mul(breakup).mul(.68);
-  const wakeSegments = 84;
+  // Foam fragments inherit surface drift in metres. Two noise scales break the
+  // sheet into connected lace and leave clear water between dissolving patches.
+  const drift = vec2(.039, -.016).mul(clock).mul(wind);
+  const sheet = positionWorld.xz.add(drift);
+  const eddy = mx_noise_float(sheet.mul(.91));
+  const bubble = mx_noise_float(sheet.mul(5.7).add(eddy.mul(1.9)));
+  const strands = smoothstep(.02, .36, bubble.add(eddy.mul(.68)).abs());
+  const islands = smoothstep(-.37, .25, eddy.add(bubble.mul(.42)));
+  const churn = exp(u.y.mul(-14));
+  const pocket = eddy.mul(.75).add(bubble.mul(.58)).add(edge.mul(.42)).sub(.34);
+  const cover = smoothstep(-.16, .33, pocket.add(churn.mul(.24)));
+  const wakeEdge = smoothstep(-.02, .60, edge.add(eddy.mul(.43)).add(bubble.mul(.25)));
+  foamMaterial.colorNode = mix(color('#a7cfc1'), color('#f1ecda'), cover.mul(.76).add(churn.mul(.24)));
+  foamMaterial.opacityNode = attribute('foam', 'float').mul(wakeEdge)
+    .mul(cover.mul(.76).add(churn.mul(.30)).add(.095)).clamp(0, .95);
+  const wakeSegments = 108, wakeColumns = 7;
   const wakeMeshes = [-1, 0, 1].map(side => {
-    const mesh = new Mesh(ribbonGeometry(wakeSegments), foamMaterial); mesh.name = `World-space wake ${side}`;
+    const mesh = new Mesh(ribbonGeometry(wakeSegments, wakeColumns), foamMaterial); mesh.name = `World-space wake ${side}`;
     mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.renderOrder = 2;
     group.add(mesh); return mesh;
   });
@@ -160,26 +219,48 @@ export function createWater(layout: WorldLayout): WorldSystem {
   const shoreSegments = 350;
   const shoreGeometry = ribbonGeometry(shoreSegments);
   const shoreMaterial = foamMaterial.clone(); shoreMaterial.name = 'Shoreline foam';
-  shoreMaterial.opacityNode = attribute('foam', 'float').mul(edge).mul(breakup).mul(.28);
+  shoreMaterial.colorNode = null;
+  shoreMaterial.opacityNode = attribute('foam', 'float').mul(edge).mul(strands).mul(islands).mul(.67);
   const shoreFoam = new Mesh(shoreGeometry, shoreMaterial); shoreFoam.name = 'Shallow breakers';
   shoreFoam.frustumCulled = false; shoreFoam.renderOrder = 2; group.add(shoreFoam);
 
-  let initializedFoam = false;
+  let initializedFoam = false, foamMoved = false;
   function update(environment: EnvironmentState) {
+    runningLights.visible=environment.weather==='night'||environment.weather==='dusk';
     const t = environment.time, w = environment.wind;
     previousClock.value = clock.value; previousWind.value = wind.value;
     clock.value = t; wind.value = w;
-    const path = boatPosition(t), surface = sampleWater(path.x, path.z, t, w);
-    boat.position.set(path.x, surface.height + .05, path.z);
+    if (initializedFoam && previousClock.value === t && previousWind.value === w) {
+      // A still needs one history sync after motion, then no CPU mesh uploads.
+      if (foamMoved) {
+        for (const mesh of [...wakeMeshes, shoreFoam]) {
+          const positions = mesh.geometry.getAttribute('position') as Float32BufferAttribute;
+          const previous = mesh.geometry.getAttribute('previousPosition') as Float32BufferAttribute;
+          previous.copy(positions); previous.needsUpdate = true;
+        }
+        foamMoved = false;
+      }
+      return;
+    }
+    foamPlane.update(t, w);
+    const path = boatPosition(t);
+    const cruise = Math.min(1, path.speed / 6.7);
+    boat.position.set(path.x, sampleWaveHeight(path.x, path.z, t, w) + .05 + cruise * .09, path.z);
     boat.rotation.set(0, path.heading, 0);
     // Pitch and roll sample the very same geometry field as the rendered surface.
     const forward = new Vector3(Math.sin(path.heading), 0, Math.cos(path.heading));
     const lateral = new Vector3(forward.z, 0, -forward.x);
-    const front = sampleWater(path.x + forward.x * 2, path.z + forward.z * 2, t, w).height;
-    const back = sampleWater(path.x - forward.x * 2, path.z - forward.z * 2, t, w).height;
-    const port = sampleWater(path.x - lateral.x, path.z - lateral.z, t, w).height;
-    const starboard = sampleWater(path.x + lateral.x, path.z + lateral.z, t, w).height;
-    boat.rotateX(-Math.atan2(front - back, 4)); boat.rotateZ(Math.atan2(starboard - port, 2));
+    const front = sampleWaveHeight(path.x + forward.x * 2, path.z + forward.z * 2, t, w);
+    const back = sampleWaveHeight(path.x - forward.x * 2, path.z - forward.z * 2, t, w);
+    const port = sampleWaveHeight(path.x - lateral.x, path.z - lateral.z, t, w);
+    const starboard = sampleWaveHeight(path.x + lateral.x, path.z + lateral.z, t, w);
+    const pitch = -Math.atan2(front - back, 4) - cruise * .034;
+    const roll = Math.atan2(starboard - port, 2) - Math.atan(path.turnRate * path.speed / 9.81);
+    boat.rotateX(pitch); boat.rotateZ(roll);
+    // Brief scans to port and starboard, with a small counter-roll at the neck.
+    skipper.head.rotation.y = .43 * Math.max(0, Math.sin(t * .21 + .6)) ** 6
+      - .28 * Math.max(0, Math.sin(t * .16 - 1.7)) ** 5;
+    skipper.head.rotation.z = -roll * .48; skipper.head.rotation.x = -pitch * .32;
     for (let wi = 0; wi < wakeMeshes.length; wi++) {
       const side = wi - 1, geometry = wakeMeshes[wi].geometry;
       const positions = geometry.getAttribute('position') as Float32BufferAttribute;
@@ -187,19 +268,28 @@ export function createWater(layout: WorldLayout): WorldSystem {
       previousPositions.copy(positions);
       const foam = geometry.getAttribute('foam') as Float32BufferAttribute;
       for (let i = 0; i <= wakeSegments; i++) {
-        const age = i / wakeSegments * 28;
+        const age = i / wakeSegments * 13;
         // Analytic history is world-space and deterministic across cuts and time scrubbing.
         const history = boatPosition(t - age);
         const fx = Math.sin(history.heading), fz = Math.cos(history.heading);
-        const spread = side * (.5 + age * .23);
-        const centerX = history.x - fx * 3 + fz * spread + age * .026 * w;
-        const centerZ = history.z - fz * 3 - fx * spread + age * .011 * w;
-        const halfWidth = side === 0 ? .25 + age * .065 : .16 + age * .025;
-        for (let e = 0; e < 2; e++) {
-          const sign = e * 2 - 1;
+        const opening = 1 - Math.exp(-age * 4);
+        const lateralWidth = .70 + opening * .50 + age * .085;
+        const shear = Math.sin(t * .91 - age * 1.6 + .72 * side) * Math.min(.26, age * .12);
+        const spread = side * lateralWidth + shear;
+        // The side sheets start against the forward chines. The prop wash
+        // starts at the outboard, broadening into the side foam aft of the hull.
+        const origin = side === 0 ? -3.10 : 1.44;
+        const centerX = history.x + fx * origin + fz * spread - age * .032 * w;
+        const centerZ = history.z + fz * origin - fx * spread + age * .013 * w;
+        const widthVariation = 1 + .13 * Math.sin(history.x * .42 + history.z * .19);
+        const halfWidth = (side === 0 ? .42 + opening * .88 + age * .095 : .08 + opening * .41 + age * .035) * widthVariation;
+        const density = (side === 0 ? 1.18 : .86) * Math.min(1, history.speed / 5.7)
+          * Math.exp(-age / (side === 0 ? 8.5 : 1.48));
+        for (let e = 0; e < wakeColumns; e++) {
+          const sign = e / (wakeColumns - 1) * 2 - 1;
           const x = centerX + fz * halfWidth * sign, z = centerZ - fx * halfWidth * sign;
-          positions.setXYZ(i * 2 + e, x, sampleWater(x, z, t, w).height + .027, z);
-          foam.setX(i * 2 + e, Math.exp(-age / 11) * Math.min(1, age * 1.1) * (side === 0 ? 1 : .74));
+          positions.setXYZ(i * wakeColumns + e, x, foamPlane.at(x, z) + .026, z);
+          foam.setX(i * wakeColumns + e, density);
         }
       }
       if (!initializedFoam) previousPositions.copy(positions);
@@ -212,28 +302,31 @@ export function createWater(layout: WorldLayout): WorldSystem {
     const shoreAlpha = shoreGeometry.getAttribute('foam') as Float32BufferAttribute;
     for (let i = 0; i <= shoreSegments; i++) {
       const z = -285 + i / shoreSegments * 570;
-      const pulse = .5 + .5 * Math.sin(t * .6 - z * .045);
-      const distance = 1.4 + pulse * 1.1;
+      const shoreline = layout.shoreX(z);
+      const crest = sampleWaveHeight(shoreline + 9, z, t - .8, w);
+      const pulse = Math.max(0, Math.min(1, .43 + crest * 5.3));
+      const distance = 2.5 - pulse * 1.6;
       for (let e = 0; e < 2; e++) {
-        const x = layout.shoreX(z) + distance + (e * 2 - 1) * .48;
-        shorePositions.setXYZ(i * 2 + e, x, sampleWater(x, z, t, w).height + .018, z);
-        shoreAlpha.setX(i * 2 + e, (.35 + pulse * .4) * (.6 + .4 * Math.sin(z * .32)) * Math.min(1, w));
+        const x = shoreline + distance + (e * 2 - 1) * (.18 + pulse * .59);
+        shorePositions.setXYZ(i * 2 + e, x, foamPlane.at(x, z) + .019, z);
+        shoreAlpha.setX(i * 2 + e, pulse * (.39 + Math.min(1.4, w) * .43));
       }
     }
     if (!initializedFoam) previousShorePositions.copy(shorePositions);
     previousShorePositions.needsUpdate = true;
     shorePositions.needsUpdate = true; shoreAlpha.needsUpdate = true; shoreGeometry.computeVertexNormals();
-    initializedFoam = true;
+    initializedFoam = true; foamMoved = true;
   }
   update({time: 0, delta: 0, weather: 'sunset', wind: 1, wetness: 0, sunDirection: new Vector3(0, 1, 0)});
 
   const assets: AssetRecord[] = [
     {id: 'biota-coastal-waves-v1', kind: 'water', source: 'Original analytic wave/absorption shader: src/water/index.ts; shared spectrum src/water/waves.ts', license: 'Project-owned original', version: '1', seed: layout.seed},
+    {id: 'biota-launch-skipper', kind: 'character', source: 'Original seated operator mesh: src/water/skipper.ts', license: 'Project-owned original', version: '1', seed: 0, count: 1},
     {id: 'biota-working-launch-v1', kind: 'boat', source: 'Original mesh: src/water/boat.ts', license: 'Project-owned original', version: '1', seed: 0, dimensions: [2.34, 3.64, 6.3], count: 1},
     {id: 'biota-world-wake-v1', kind: 'water', source: 'Original deterministic world-space wake history: src/water/index.ts', license: 'Project-owned original', version: '1', seed: 0},
   ];
   group.userData.boatName = boat.name;
-  group.userData.water = {model: `${WAVE_COMPONENTS.length} irregular analytic gravity waves + ${MICRO_WAVES.length} filtered normal-only micro-waves`, refraction: 'depth-valid LOD0 framebuffer refraction with one extinction model', scattering: 'homogeneous single-scattering approximation from shared shadowed direct/environment irradiance', wake: 'analytic world-space trail with age spread, wind drift, decay', gpuFFT: false, screenSpaceReflection: false};
+  group.userData.water = {model: `${WAVE_COMPONENTS.length} irregular analytic gravity waves + ${MICRO_WAVES.length} filtered normal-only micro-waves`, refraction: 'depth-valid LOD0 framebuffer refraction with one extinction model', scattering: 'homogeneous single-scattering approximation from shared shadowed direct/environment irradiance', wake: 'analytic world-space trail with age spread, wind drift, decay', gpuFFT: false, screenSpaceReflection: true};
   return {group, assets, update, dispose() {
     group.traverse(o => { if (o instanceof Mesh) { o.geometry.dispose(); const list = Array.isArray(o.material) ? o.material : [o.material]; list.forEach(m => m.dispose()); } });
   }};

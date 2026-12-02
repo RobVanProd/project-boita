@@ -1,8 +1,9 @@
 import {
   BoxGeometry, BufferGeometry, Color, CylinderGeometry, DoubleSide, Float32BufferAttribute,
-  Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, SphereGeometry, TorusGeometry, Vector3,
+  Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PointLight, SphereGeometry, TorusGeometry, Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { batchStatic } from '../world/geometry';
 
 /** An original six-metre centre-console working launch, bow +Z. */
 export function createLaunch(): Group {
@@ -87,6 +88,33 @@ export function createLaunch(): Group {
     const fender = new Mesh(new SphereGeometry(.13, 10, 8), fabric); fender.scale.set(1, 2.2, 1); fender.position.set(x, .36, -1.8); boat.add(fender);
   }
   boat.traverse(o => { if (o instanceof Mesh) { o.castShadow = true; o.receiveShadow = true; } });
-  boat.userData.dimensions = [2.34, 3.64, 6.3];
-  return boat;
+  white.name = 'Moulded deck and gunwales'; hullPaint.name = 'Painted hull';
+  metal.name = 'Rails and steering gear'; fabric.name = 'Upholstery and canopy';
+  rubber.name = 'Outboard and rub rail'; red.name = 'Flotation ring';
+  // Windshield gets its own transparent sort position. The remaining rigid
+  // hardware moves with the hull and shares material draws in every shadow pass.
+  boat.remove(windshield);
+  const launch = batchStatic(boat); launch.add(windshield);
+  launch.userData.dimensions = [2.34, 3.64, 6.3];
+  launch.userData.assetId = 'biota-working-launch-v1';
+  return launch;
+}
+
+/** Small practicals travel with the launch. Their range stays within the cockpit and adjacent water. */
+export function addLaunchLights(launch:Group) {
+  const fixtures=new Group();fixtures.name='Launch running and cockpit lights';launch.add(fixtures);
+  function lens(x:number,y:number,z:number,color:number,radius:number,intensity:number) {
+    const material=new MeshStandardMaterial({color,emissive:color,emissiveIntensity:intensity,roughness:.24});
+    const mesh=new Mesh(new SphereGeometry(radius,12,8),material);
+    mesh.scale.set(1,.72,1);mesh.position.set(x,y,z);fixtures.add(mesh);
+  }
+  // The bow points along +Z. Port is on the left when looking forward.
+  lens(.812,2.426,.59,0xff3825,.056,4.2);
+  lens(-.812,2.426,.59,0x3cfa7e,.056,4.2);
+  lens(.64,3.083,.29,0xffefd5,.052,5.6);
+  lens(.28,2.342,-.68,0xffce88,.056,2.6);
+  const cockpit=new PointLight(0xffcf91,11,7,2);
+  cockpit.name='Warm cockpit work lamp';cockpit.position.set(.28,2.24,-.68);fixtures.add(cockpit);
+  fixtures.visible=false;
+  return fixtures;
 }

@@ -9,7 +9,8 @@ export class PlantGeometry {
   uvs: number[] = [];
   bends: number[] = [];
   indices: number[] = [];
-  constructor(public height: number) {}
+  private readonly tubeSeams: [number,number][] = [];
+  constructor(public height: number, private barkRepeatMetres?: number, private smoothTubes = false) {}
 
   vertex(p: Vector3, color: Color, u = 0, v = 0): number {
     const i = this.positions.length / 3;
@@ -105,17 +106,33 @@ export class PlantGeometry {
 
   tube(points: Vector3[], radii: number[], color: Color, sides = 7, ringRoughness = 0): void {
     const start = this.positions.length / 3;
+    let length = 0;
+    let previousNormal:Vector3|undefined;
     for (let k = 0; k < points.length; k++) {
       const p = points[k];
+      if (this.barkRepeatMetres && k > 0) length += p.distanceTo(points[k - 1]);
+      const v = this.barkRepeatMetres ? length / this.barkRepeatMetres : k / (points.length - 1) * this.height / 1.6;
       const tangent = (k === points.length - 1 ? p.clone().sub(points[k - 1]) : points[k + 1].clone().sub(p)).normalize();
+      if(this.smoothTubes && k>0 && k<points.length-1)
+        tangent.add(p.clone().sub(points[k-1]).normalize()).normalize();
       const axis = Math.abs(tangent.y) < .9 ? new Vector3(0, 1, 0) : new Vector3(1, 0, 0);
       const binormal = new Vector3().crossVectors(tangent, axis).normalize();
       const normal = new Vector3().crossVectors(binormal, tangent).normalize();
+      if(this.smoothTubes){
+        if(previousNormal){
+          normal.copy(previousNormal).addScaledVector(tangent,-previousNormal.dot(tangent)).normalize();
+          binormal.crossVectors(tangent,normal).normalize();
+        }
+        previousNormal=normal.clone();
+        const first=start+k*(sides+1);
+        this.tubeSeams.push([first,first+sides]);
+      }
       for (let j = 0; j <= sides; j++) {
         const a = j / sides * Math.PI * 2;
-        const radius = radii[k] * (1 + ringRoughness * Math.sin(k * 2.8 + j * 5.1));
+        const sector=this.smoothTubes ? j%sides : j;
+        const radius = radii[k] * (1 + ringRoughness * Math.sin(k * 2.8 + sector * 5.1));
         const point = p.clone().addScaledVector(normal, Math.cos(a) * radius).addScaledVector(binormal, Math.sin(a) * radius);
-        this.vertex(point, color, j / sides, k / (points.length - 1) * this.height / 1.6);
+        this.vertex(point, color, j / sides, v);
       }
     }
     for (let k = 0; k < points.length - 1; k++) {
@@ -135,6 +152,13 @@ export class PlantGeometry {
     geometry.setAttribute('bend', new Float32BufferAttribute(this.bends, 1));
     geometry.setIndex(this.indices);
     geometry.computeVertexNormals();
+    if(this.tubeSeams.length){
+      const normals=geometry.getAttribute('normal'), mean=new Vector3(), other=new Vector3();
+      for(const [a,b] of this.tubeSeams){
+        mean.fromBufferAttribute(normals,a).add(other.fromBufferAttribute(normals,b)).normalize();
+        normals.setXYZ(a,mean.x,mean.y,mean.z);normals.setXYZ(b,mean.x,mean.y,mean.z);
+      }
+    }
     geometry.computeBoundingBox();
     geometry.computeBoundingSphere();
     return geometry;

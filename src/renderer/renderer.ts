@@ -1,3 +1,4 @@
+import { separateCutoutShadows } from './shadow-overrides';
 import { ACESFilmicToneMapping, getConsoleFunction, PCFShadowMap, setConsoleFunction, SRGBColorSpace } from 'three';
 import { WebGPURenderer } from 'three/webgpu';
 import type { AdapterInfoEvidence, BackendEvidence } from '../tools/validation';
@@ -7,6 +8,7 @@ export interface RendererContext extends BackendEvidence {
   features:string[];
   limits:Record<string,number>;
   validateStartup:(work:()=>void|Promise<void>)=>Promise<void>;
+  waitForSubmission:()=>Promise<void>;
 }
 
 type ValidationDevice=Pick<GPUDevice,'pushErrorScope'|'popErrorScope'>&{
@@ -59,7 +61,7 @@ export async function validateGraphicsStartup(device:ValidationDevice|undefined,
 }
 
 /** Own the adapter and pass its exact device to Three: metadata cannot refer to a different GPU. */
-export async function createRenderer(canvas:HTMLCanvasElement,compatibility:boolean,errors:string[]):Promise<RendererContext> {
+export async function createRenderer(canvas:HTMLCanvasElement,compatibility:boolean,errors:string[],timeGPU=false):Promise<RendererContext> {
   let adapterInfo:AdapterInfoEvidence|null=null;
   let features:string[]=[];
   let limits:Record<string,number>={};
@@ -77,6 +79,7 @@ export async function createRenderer(canvas:HTMLCanvasElement,compatibility:bool
       if(typeof value==='number')limits[key]=value;
     }
     const supported=['float32-filterable','float32-blendable','shader-f16','texture-compression-bc','texture-compression-etc2','texture-compression-astc','rg11b10ufloat-renderable','bgra8unorm-storage','depth-clip-control'].filter(f=>adapter.features.has(f as GPUFeatureName)) as GPUFeatureName[];
+    if(timeGPU && adapter.features.has('timestamp-query'))supported.push('timestamp-query');
     device=await adapter.requestDevice({requiredFeatures:supported});
     features=Array.from(device.features).sort();
     limits={};
@@ -89,12 +92,13 @@ export async function createRenderer(canvas:HTMLCanvasElement,compatibility:bool
       document.dispatchEvent(new CustomEvent('biota:render-error',{detail:message}));
     });
   }
-  const renderer=new WebGPURenderer({canvas,alpha:false,antialias:true,samples:4,forceWebGL:compatibility,device,powerPreference:'high-performance'});
+  const renderer=new WebGPURenderer({canvas,trackTimestamp:timeGPU && features.includes('timestamp-query'),alpha:false,antialias:true,samples:4,forceWebGL:compatibility,device,powerPreference:'high-performance'});
+  const releaseShadowVariants=separateCutoutShadows(renderer);
   const releaseErrorCapture=captureThreeRenderErrors(message=>{
     errors.push(message);document.dispatchEvent(new CustomEvent('biota:render-error',{detail:message}));
   });
   const dispose=renderer.dispose.bind(renderer);
-  renderer.dispose=()=>{releaseErrorCapture();dispose();};
+  renderer.dispose=()=>{releaseShadowVariants();releaseErrorCapture();dispose();};
   renderer.onDeviceLost=info=>{errors.push(`Device lost: ${info.message}`);document.dispatchEvent(new CustomEvent('biota:device-lost',{detail:info.message}));};
   try{await renderer.init();}catch(error){releaseErrorCapture();throw error;}
   const backend=(renderer.backend as typeof renderer.backend & {isWebGPUBackend?:boolean}).isWebGPUBackend?'webgpu':'webgl';
@@ -108,5 +112,5 @@ export async function createRenderer(canvas:HTMLCanvasElement,compatibility:bool
   renderer.toneMapping=ACESFilmicToneMapping;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=PCFShadowMap;
   renderer.setPixelRatio(1);
-  return {renderer,backend,adapter:adapterInfo,features,limits,validateStartup:work=>validateGraphicsStartup(device,errors,work)};
+  return {renderer,backend,adapter:adapterInfo,features,limits,waitForSubmission:()=>device?.queue.onSubmittedWorkDone()??Promise.resolve(),validateStartup:work=>validateGraphicsStartup(device,errors,work)};
 }
