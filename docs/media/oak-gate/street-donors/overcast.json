@@ -1,0 +1,106 @@
+{
+  "source": {
+    "commit": "e33af2d786226ebb548f207f320180cdcde4dfaf",
+    "sourceDirty": false,
+    "fieldSHA256": "26424e7285e9ba982f52b2336cb6b45bcd52f529951528d848bf307142fdd9ef",
+    "fleet": [
+      {
+        "slot": 0,
+        "model": "city-04",
+        "panels": [
+          {
+            "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+            "variant": "close",
+            "triangles": 101060
+          },
+          {
+            "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+            "variant": "close",
+            "triangles": 8616
+          }
+        ]
+      },
+      {
+        "slot": 5,
+        "model": "city-04",
+        "panels": [
+          {
+            "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+            "variant": "standard",
+            "triangles": 4778
+          },
+          {
+            "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+            "variant": "standard",
+            "triangles": 262
+          }
+        ]
+      }
+    ],
+    "resources": [
+      "/assets/vehicles/city-sample/city-01.glb",
+      "/assets/vehicles/city-sample/city-02.glb",
+      "/assets/vehicles/city-sample/city-03.glb",
+      "/assets/vehicles/city-sample/city-04-close.glb",
+      "/assets/vehicles/city-sample/city-04.glb",
+      "/assets/vehicles/city-sample/city-09.glb",
+      "/assets/vehicles/city-sample/manifest.json"
+    ]
+  },
+  "worldTime": 42,
+  "weather": "overcast",
+  "wind": 0.9,
+  "field": {
+    "compressedSHA256": "777f05ef6cc58a4683f990a8caeec9dd327bc7639cb2a9cda213d4d5d83e6d97",
+    "decodedSHA256": "26424e7285e9ba982f52b2336cb6b45bcd52f529951528d848bf307142fdd9ef"
+  },
+  "bundle": [
+    {
+      "url": "http://127.0.0.1:5525/oak-street/assets/index-CghFj45T.js",
+      "sha256": "58c9a39314490f147678fb8516f08da88c837c096f35227a1ddb744bfd602647"
+    }
+  ],
+  "sourceManifestSHA256": "c52fb05642c1fd42a1693a6d35ace3e1d4ac2a89819762bfb0bdb72b1e1ccfee",
+  "objects": 753,
+  "geometries": 469,
+  "materials": 273,
+  "textures": 129,
+  "station": {
+    "wood": {
+      "name": "Coastal live oak: wood",
+      "object": 627,
+      "geometry": 442,
+      "materials": [
+        265
+      ]
+    },
+    "leaves": {
+      "name": "Coastal live oak: leaves",
+      "object": 628,
+      "geometry": 443,
+      "materials": [
+        264
+      ]
+    }
+  },
+  "excludedRoots": [
+    {
+      "root": "Residents of Palmetto Bay",
+      "meshes": 7
+    },
+    {
+      "root": "Coastal water and launch",
+      "meshes": 11
+    },
+    {
+      "root": "fishing-gulls",
+      "meshes": 24
+    },
+    {
+      "root": "Sloop on marina lines",
+      "meshes": 9
+    }
+  ],
+  "exportBytes": 477498496,
+  "contentSHA256": "962e6860d93873343b0b4ebc8320298fd7ebf61f390a99b96404b6c8da79e2c7"
+}

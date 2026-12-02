@@ -14,6 +14,22 @@ The filtered receiver meets the registered backlit bark thresholds on the frozen
 
 References use 4,096 samples per pixel for each of two independent seeds and eight bounces. Across the three regions the two reference means agree within 0.031%, with per-pixel disagreement below the registered 5% ceiling. The independently rendered 18% gray cards agree within 0.011%. Both renders retain every original registered wood pixel. The full-frame equivalence check verified all 43 EXR channels before adding a camera-only stop outside the wood and its guard. The upper photographs use the original full cameras at 1,024 samples per seed. The lower reference crop and numerical scores use the two 4,096-sample renders. Three-dimensional geometry and exposure are shared. [Filtered receiver rows](media/oak-gate/street-native/filtered-512-at-4096.csv) · [Field and original receiver rows](media/oak-gate/street-native/original-at-4096.csv) · [Independent reference receipts and image hashes](media/oak-gate/street-native/backlit-4096-seeds.json) · [Camera-stop calibration](media/oak-gate/street-native/aperture.json)
 
+## Front-lit street and overcast registration
+
+![Front-lit noon, original field, two screen-light controls and full-street Cycles](media/oak-gate/street-native/front-filtered-1024.jpg)
+
+The camera now looks at the opposite side of the same trunk. Front-lit mean bark luminance is 0.04095 in Cycles, compared with about 0.01389 in the backlit view. The filtered receiver recovers the front-lit mean. Its lower trunk still exceeds the spatial-error limit in the two-seed 1,024-spp comparison.
+
+| Front-lit bark | Pixels | Reference seed disagreement | Field bias / NMAE | Filtered 512² bias / NMAE |
+| --- | ---: | ---: | ---: | ---: |
+| Whole | 9,352 | 5.05% | −24.26% / 34.40% | +0.07% / 14.79% |
+| Upper | 5,068 | 4.77% | −21.56% / 32.24% | −0.19% / 14.10% |
+| Lower | 4,284 | 5.38% | −27.56% / 37.04% | +0.38% / 15.64% |
+
+All original pixels are visible wood in both paths. The two independent gray cards agree within 0.03%. The whole and lower reference regions exceed the registered 5% convergence limit. Keep the result provisional and retain the lower trunk in further measurements. The foliage remains visibly coarser and darker than the reference in this front-lit view. [Front-lit native rows](media/oak-gate/street-native/front-filtered-1024.csv) · [Full camera and gray reference receipts](media/oak-gate/street-native/front-1024-seeds.json)
+
+The overcast street export uses the same ordinary seven fleet files, 753 subjects, 469 source geometries and 273 material records. Its wind is 0.9, compared with 0.5 at noon. Five built-environment transforms also change. Its baked environment and registered woodland deformation must follow the overcast camera's own scene. [Overcast source, field and fleet receipt](media/oak-gate/street-donors/overcast.json)
+
 ## Initial full-frame comparison
 
 ![Original field, original receiver, filtered receiver and Cycles; native and enlarged](media/oak-gate/street-native/backlit-filtered-512.jpg)

@@ -18,7 +18,7 @@ def package_digest(directory):
         with file.open('rb') as stream: d=hashlib.file_digest(stream,'sha256').hexdigest()
         total.update((file.name+" "+d+"\n").encode())
     return total.hexdigest()
-d=json.loads((a.export/"donors.json").read_text()); source=d["provenance"]
+d=json.loads((a.export/"donors.json").read_text(encoding="utf-8-sig")); source=d["provenance"]
 compressed=(a.checkout/"public/assets/lighting/coastal-irradiance.bin.gz").read_bytes()
 field={"compressedSHA256":sha(compressed),"decodedSHA256":sha(gzip.decompress(compressed))}
 if source["fieldSHA256"] not in field.values() or not d["exact"] or source["sourceDirty"]:
@@ -31,7 +31,7 @@ if len(parts)!=2 or any(o["name"]!="Coastal live oak: "+part for part,o in parts
     raise ValueError("Expected the ordinary station wood and sprig donors")
 if d["warnings"]:raise ValueError(d["warnings"])
 report={"source":source, "worldTime":d["time"],"weather":d["weather"],"wind":d["wind"],"field":field,
-        "bundle":json.loads((a.export/"source-bundle.json").read_text()),"sourceManifestSHA256":sha((a.export/"donors.json").read_bytes()),
+        "bundle":json.loads((a.export/"source-bundle.json").read_text(encoding="utf-8-sig")),"sourceManifestSHA256":sha((a.export/"donors.json").read_bytes()),
         "objects":len(d["objects"]),"geometries":len(d["geometries"]),"materials":len(d["materials"]),"textures":len(d["textures"]),
         "station":{k:{"name":o["name"],"object":o["id"],"geometry":o["geometry"],"materials":o["materials"]} for k,o in parts.items()},
         "excludedRoots":[r for r in d["excluded"] if "meshes" in r],"exportBytes":sum(f.stat().st_size for f in a.export.iterdir() if f.is_file())}

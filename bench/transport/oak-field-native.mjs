@@ -106,7 +106,7 @@ for (const lighting of cases) {
           ? await json(path.join(out, "back", "leaves.json"))
           : [];
     const run = await page.evaluate(
-      async ({ lighting, leaf, mid, useReceiver, useAtlas, compareMips, diffuseSheet, matte, pairedShadows, clearAir, phaseReference, receiverOnly, liveSolar }) => {
+      async ({ lighting, leaf, mid, useReceiver, useAtlas, compareMips, diffuseSheet, matte, pairedShadows, clearAir, phaseReference, receiverOnly, liveSolar, solarDiagnostics }) => {
         const a = window.__BIOTA_TRANSPORT__,
           s = await window.__OAK_OPEN__(),
           d = window.__BIOTA__.getDiagnostics(false);
@@ -263,7 +263,12 @@ for (const lighting of cases) {
               throw Error("Non-finite " + name);
             await save(prefix + "-" + name + ".f32", r.data);
           };
-          if(pairedShadows)await snap("direct","direct");
+          if(pairedShadows || solarDiagnostics)await snap("direct","direct");
+          if(solarDiagnostics) {
+            await snap("reflections","environment-specular");
+            await snap("normals","normals");
+            await snap("roughness","roughness");
+          }
           await snap("indirect", "diffuse");
           await snap("beauty-opaque", "opaque");
           await snap("albedo", "albedo");
@@ -336,7 +341,7 @@ for (const lighting of cases) {
       },
       { lighting, leaf, mid, useReceiver: process.env.BIOTA_OAK_RECEIVER === "1", useAtlas:process.env.BIOTA_OAK_ATLAS==="1",
         compareMips:process.env.BIOTA_OAK_MIP_CONTROL === "1",matte:process.env.BIOTA_OAK_MATTE === "1",
-        phaseReference,liveSolar:process.env.BIOTA_OAK_LIVE_SUN==="1",receiverOnly:Boolean(phaseReference && studyAtlas && process.env.BIOTA_OAK_RECEIVER_ONLY==="1"),clearAir:Boolean(streetField && process.env.BIOTA_OAK_CLEAR_MATCH==="1"),
+        phaseReference,liveSolar:process.env.BIOTA_OAK_LIVE_SUN==="1",solarDiagnostics:process.env.BIOTA_OAK_SOLAR_DIAG==="1",receiverOnly:Boolean(phaseReference && studyAtlas && process.env.BIOTA_OAK_RECEIVER_ONLY==="1"),clearAir:Boolean(streetField && process.env.BIOTA_OAK_CLEAR_MATCH==="1"),
         pairedShadows:process.env.BIOTA_OAK_PAIRED_SHADOW === "1",
         diffuseSheet:process.env.BIOTA_OAK_SHEET === undefined ? null : process.env.BIOTA_OAK_SHEET === "1" },
     );

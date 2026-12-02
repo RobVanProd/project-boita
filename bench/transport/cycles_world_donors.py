@@ -1,7 +1,7 @@
 """Executed inside the existing Cycles reference script after its primary fixture import."""
 import copy, os,struct,collections,hashlib
 donor_root=Path(args.secondary_donors).resolve()
-donor_spec=json.loads((donor_root/"donors.json").read_text())
+donor_spec=json.loads((donor_root/"donors.json").read_text(encoding="utf-8-sig"))
 assert donor_spec['time']==spec['audit']['time'] and donor_spec['weather']==spec['lighting']['weather']
 if args.oak_street and (not donor_spec.get('exact') or donor_spec.get('wind')!=spec['audit']['wind']):
     raise ValueError('The street oak requires exact decoded donors and matching wind')
