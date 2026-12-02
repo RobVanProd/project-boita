@@ -1,0 +1,31 @@
+{
+  "bundle": "9fe24f126961805219da951809db719dd4bf96f03341ea28af104e58f1e7a8e9",
+  "timerToleranceMs": 0.2,
+  "runs": [
+    {
+      "frames": 2492,
+      "elapsedMs": 60084.6,
+      "fps": 41.474853789490155,
+      "p95Ms": 33.40000000000873,
+      "p99Ms": 33.5,
+      "maxMs": 66.69999999999709,
+      "over50Ms": 8,
+      "over50PlusTolerance": 1,
+      "over100Ms": 0,
+      "worstTenSeconds": [
+        42417.49999999999,
+        52434.49999999999,
+        308,
+        30.74772886093641,
+        32.52272727272727
+      ],
+      "windows": 2169,
+      "below30fps": 0,
+      "beyondTimerTolerance": 0,
+      "strictPass": false,
+      "passWithDeclaredTimerTolerance": true,
+      "recordingSha256": "475f1e526d5784dbdff868c1986819e14b7f4cc642e4c2275408952301b08046"
+    }
+  ],
+  "threeRunGate": "UNVERIFIED"
+}

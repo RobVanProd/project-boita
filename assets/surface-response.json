@@ -40,5 +40,33 @@
     "sourceWidth": 1024,
     "path": "public/assets/surface-response/sandy_gravel_02_1k.png",
     "sha256": "4f541ea0650a93b9d7f5668b6d85059572128fac5cfeff236ee14bb1a11c7ed3"
+  },
+  {
+    "asset": "aerial_grass_rock",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/aerial_grass_rock_1k.png",
+    "sha256": "bddfa197f9e31c2f441e0690e1ebaefbb816ccda4d41fbf8a93396f5c0bfe920"
+  },
+  {
+    "asset": "leafy_grass",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/leafy_grass_1k.png",
+    "sha256": "163f88349ca3132ec83c24b79ef7fb95054b3a129d82d1178658d5baaeedd5a5"
+  },
+  {
+    "asset": "coast_sand_rocks_02",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/coast_sand_rocks_02_1k.png",
+    "sha256": "5dbcd2fe0530ee730d7090c1249359e9ebc2fa17aa310d473f1018fd9e51fd06"
+  },
+  {
+    "asset": "coral_ground_02",
+    "width": 1024,
+    "sourceWidth": 1024,
+    "path": "public/assets/surface-response/coral_ground_02_1k.png",
+    "sha256": "657a036ed1e5f2865e70fe711820c5aaf03b760215940c28733fdaa71268c319"
   }
 ]

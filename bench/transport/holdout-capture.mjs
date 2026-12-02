@@ -14,6 +14,16 @@ await mkdir(dir,{recursive:true});
 const recipeText = await readFile(new URL('./holdout-poses.json',import.meta.url),'utf8');
 const hash = data => createHash('sha256').update(data).digest('hex');
 const config = JSON.parse(recipeText.replace(/^\uFEFF/,''));
+const selected=process.argv.slice(5);
+const standard=selected.filter(n=>/^still-V[0-7]-(noon|sunset|overcast|wet|dusk|night)$/.test(n))
+  .map(n=>{const [,preset,weather]=n.split('-');return {preset,weather};});
+if(selected.length){
+  const motionId = p => p.preset+'-'+p.weather;
+  const names=[...config.poses.map(p=>p.id),...config.motionWindows.map(motionId),...standard.map(p=>'still-'+motionId(p))];
+  if(selected.some(id=>!names.includes(id)))throw Error('Unknown registered view');
+  config.poses=config.poses.filter(p=>selected.includes(p.id));
+  config.motionWindows=config.motionWindows.filter(p=>selected.includes(motionId(p)));
+}
 const browser = await chromium.launch({channel:'chrome',headless:false,args:['--start-maximized']});
 try {
   const page = await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
@@ -24,11 +34,14 @@ try {
   url.search = new URLSearchParams({transportFixture:'1',preset:'V2',quality:config.profile,weather:'wet',time:String(config.seconds),freeze:'1',hideUI:'1'});
   await page.goto(url.href,{waitUntil:'domcontentloaded'});await page.bringToFront();
   await page.waitForFunction(()=>window.__BIOTA__?.ready||document.querySelector('#unsupported')?.hidden===false,null,{timeout:180000});
+  if(!await page.evaluate(()=>window.__BIOTA__?.ready)){
+    throw Error('Production initialization failed '+JSON.stringify({message:await page.locator('#unsupported-message').innerText(),errors}));
+  }
   const src = await page.locator('script[src]').first().getAttribute('src');
   const bundle = hash(await (await page.request.get(new URL(src,url).href)).body());
   if (bundle!==expectedBundle) throw Error('Unexpected production bundle '+bundle);
   await page.locator('#show-ui').evaluate(e=>e.style.visibility='hidden');
-  const receipt = {bundle,recipe:hash(recipeText),url:url.href,poses:{},motion:{}};
+  const receipt = {bundle,selected,recipe:hash(recipeText),url:url.href,poses:{},motion:{},standard:{}};
   const frames = n=>page.evaluate(async count=>{for(let i=0;i<count;i++)await new Promise(requestAnimationFrame)},n);
   async function setWeather(weather) {
     await page.evaluate(async w=>{
@@ -38,8 +51,22 @@ try {
     },weather);
     await frames(3);
   }
-  for(const weather of new Set([...config.poses,...config.motionWindows].map(p=>p.weather))) {
+  for(const weather of new Set([...config.poses,...config.motionWindows,...standard].map(p=>p.weather))) {
     await setWeather(weather);
+    for(const p of standard.filter(p=>p.weather===weather)){
+      await page.evaluate(p=>{window.__BIOTA__.setPreset(p);window.__BIOTA__.setTime(42);},p.preset);
+      await frames(64);
+      const d=await page.evaluate(()=>window.__BIOTA__.getDiagnostics(false));
+      if(d.backend!=='webgpu' || d.adapter.architecture!=='rdna-3' || d.errors.length || d.assetErrors.length ||
+        d.geometryErrors.length || d.quality!==config.profile || d.time!==42 || d.weather!==weather || d.preset!==p.preset ||
+        !d.assets.some(a=>a.id==='city-sample-city-04' && a.count>0) ||
+        [d.internalResolution,d.outputResolution].some(r=>r.width!==1920 || r.height!==1080))throw Error('Invalid standard capture');
+      const id=p.preset+'-'+p.weather,name=id+'.png';
+      const bytes=await page.screenshot({path:path.join(dir,name)});
+      receipt.standard[id]={sha256:hash(bytes),settleFrames:64,diagnostics:d};
+      await writeFile(path.join(dir,'holdouts.json'),JSON.stringify(receipt,null,2)+'\n');
+      console.log('Captured',id);
+    }
     for (const pose of config.poses.filter(p=>p.weather===weather)) {
       await page.evaluate(p=>window.__BIOTA__.setPreset(p.anchor??'V2'),pose);
       await frames(4);

@@ -9,7 +9,7 @@
 | Windshield optics | FAIL | The prototype recovers 85% centrally and 43% near the edges. Ordinary production uses static reflection. [Baseline](WINDSHIELD_NEAR_FIELD.md) |
 | Production inputs and stable donor selection | PASS at baseline | Decoded assets, field fingerprints, actual car detail and batch-independent donors were checked. [Receipts](STATION_LIGHTING.md) |
 | Build, tests and 48 views | PASS at baseline | Repeat on the complete candidate. [Native release](STREET_LIGHTING_RELEASE.md) |
-| Interactive pacing | UNVERIFIED | One full-route run and four station traversals exist. Three complete tours, rolling ten-second windows and final ordinary effects are required. |
+| Interactive pacing | UNVERIFIED | The starting 60.08 s tour had 2,169 complete rolling windows. Its slowest window averaged 30.75 fps. Strict p95 was 33.4 ms. Three full runs on the integrated release remain due. [Starting tour calculation](media/coastal-candidate/starting-tour-windows.json) |
 | Navigation-to-ready loading | UNVERIFIED | A validated first draw covers only part of navigation-to-ready time. Three cold/warm pairs and matched controls remain. |
 | Independent final review | UNVERIFIED | Submit the integrated slice once the engineering and provisional visual gates pass. |
 
@@ -36,3 +36,22 @@ The same 1,568 rays through the crown and lower back of the head found 109 cross
 ![Before and after, same native cabin image region](media/coastal-candidate/driver-scalp.jpg)
 
 Run the geometry survey against the installed scan with `node --import tsx bench/transport/driver-scalp.ts bench/results/scalp-clearance.json`. Vision and clearance checks apply to the visible scalp defect. The driver's wrist transition, arm shading and cabin lighting still need work.
+
+
+### Bank and shallow water
+
+The registered wet bank and service lot overlook show the oak dripline, sandy open ground and worn footpath at normal scene scale. A one-metre coverage field follows actual oak crown transforms. It places photographed leaf litter below the trees and a 15 m rock-and-grass survey across exposed ground. The linear diffuse bake reads the same two weights. In the experimental build 35,978 low runners follow that planting pattern. Their roots sit on the rendered terrain triangles. The wet bank still has broad gaps and visibly repeated tall grass. Root geometry, coverage and frame cost remain under review.
+
+![Wet bank, with the same camera, rain and roadside trees](media/coastal-candidate/wet-bank.jpg)
+
+![Workshop overlook with new ground surfaces](media/coastal-candidate/workshop-bank.jpg)
+
+Under the boat, the former seabed mixed brightened sand with darkened lawn turf. A 15 m littoral rock survey and 2 m carbonate survey now supply registered colour, surface normals and roughness. These are terrestrial scans used to represent submerged material. The water column still controls light transmission. The revised wake follows the launch's emission history with variable lateral spread and foam decay. The native before/after shows a more finely divided seabed. Repeating bright wave crests in the wake and the shape of the boat's shadow remain visible. [Coast Sand Rocks 02](https://polyhaven.com/a/coast_sand_rocks_02) · [Coral Ground 02](https://polyhaven.com/a/coral_ground_02)
+
+![Boat above the noon shoal](media/coastal-candidate/shoal-noon.jpg)
+
+![Same fixed oblique shoal view in overcast light](media/coastal-candidate/shoal-overcast.jpg)
+
+The comparison build used native high WebGPU, the installed fleet and the frozen camera recipe. The later land-light bake also incorporates average drowned-bed reflectance and water-column attenuation. It needs a repeat capture on the integrated build. The 6 s boat recording is a visual witness. Its encoded frame rate measures delivery of the clip. Use the full ordinary foreground tours for the interactive gate. [Native capture hashes](media/coastal-candidate/bank-and-shoal.json) · [Six-second native boat recording](media/coastal-candidate/working-launch.mp4) · [Lighting inputs](../public/assets/lighting/provenance.json)
+
+The night temporal fix and its registered moving-road comparisons are on main. An independent review of the integrated night road and the lamp material correction remain open. [Moving-road experiment](NIGHT_ROAD_MOTION.md)

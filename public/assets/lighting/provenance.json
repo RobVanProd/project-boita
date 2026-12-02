@@ -34,11 +34,30 @@
     ]
   },
   "inputs": {
+    "seabed": {
+      "model": "Area-mean sand, carbonate and littoral sources with depth-conditioned coverage and return of downwelling illumination",
+      "meanMobileBed": 0.5,
+      "meanLooseFraction": 0.39
+    },
+    "groundDeposits": {
+      "domain": {
+        "x": -272,
+        "z": -256,
+        "width": 384,
+        "height": 800,
+        "spacing": 1
+      },
+      "format": "RG8 row-major linear litter and open bank weights",
+      "sha256": "2db26bb5fa8bf11bb4357e4116d60ff31e24296d8c3f4849dff11e9b4dc96424"
+    },
     "geometrySha256": "75392b28884448cdb2a43ba853f34a698045f3d7dc36b50a3700d6c57ea0dfba",
     "materialSha256": "f174afd292c6121a7f17b87f240b630fd95cd92e05b94d5a9cd1efe032887d3e",
     "fileSha256": {
+      "public/assets/pbr/aerial_grass_rock_diff_1k.jpg": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d",
       "public/assets/pbr/asphalt_02_diff_1k.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
       "public/assets/pbr/brushed_concrete_diff_1k.jpg": "4054ed6eb65cd063356ffb4a88706b7d7b78c5435051c48bf0ee64290f04bc8c",
+      "public/assets/pbr/coast_sand_rocks_02_diff_1k.jpg": "78eae8ce6209f79417a15ba863fe828f983c22f7e63a9ee3ef504a0062a05ea9",
+      "public/assets/pbr/coral_ground_02_diff_1k.jpg": "83b51ff02b9b3b45a1eeb5676ab406b77e31c172e029e1e3e4280640fe197656",
       "public/assets/pbr/dry_decay_leaves_diff_1k.jpg": "0dfdb176dff08d921391852ac150da7ddc82920035914fd667b3cab456fdf7a0",
       "public/assets/pbr/dry_decay_leaves_nor_gl_1k.jpg": "836a3a8c6d885e16b42c8d270235481ebea166e024941e81931ee8a7b7485c83",
       "public/assets/pbr/dry_decay_leaves_rough_1k.jpg": "4eae17d47309d24bcfbd8861619fbea6853c7c8d947c6ffa933d6ba350f519e8",
@@ -47,6 +66,7 @@
       "public/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg": "08c26b3ea38718dfc3902d0889ac06e2ce0ae9cddb31d8988723eee1780a71c8",
       "public/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg": "bdc5a310b183fdb3dee4c2c8871b15f57f2fbbaf68253a73303d8320976b1826",
       "public/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg": "070f859c0c86dbb9d75d53cb885e07e9c3d8a0385fe82ab1c3083032aff7f31a",
+      "public/assets/pbr/leafy_grass_diff_1k.jpg": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a",
       "public/assets/pbr/sandy_gravel_02_balanced_diff_1k.jpg": "554c52f592ad33c54e50b9f111468838cdc21f80e5d0a95c54a8589d253847e0",
       "public/assets/pbr/sandy_gravel_02_nor_gl_1k.jpg": "36db1d118fb74885991ada4a3028f4fe346c65a8e3c75edea123c08856068e41",
       "public/assets/pbr/sandy_gravel_02_rough_1k.jpg": "a215a6cee823f170a5b2e51f8a30ff8ca49e00c72f73d9dbee1a9c0ec2d56ed1",
@@ -171,7 +191,7 @@
     "occupiedCells": 104159,
     "secondarySurfaces": 253661
   },
-  "bytes": 3850005,
+  "bytes": 3910881,
   "uncompressedBytes": 7335674,
-  "sha256": "cc6e1081cbf5a05404f314e82ce9d448775a1e08cd2a631c409ea3bbf554da82"
+  "sha256": "a4f431b8f6d292906fabdf5646fc82264030cac9119323a0d464251dc1f1d51d"
 }

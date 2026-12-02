@@ -208,7 +208,7 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
   foamMaterial.colorNode = mix(color('#a7cfc1'), color('#f1ecda'), cover.mul(.76).add(churn.mul(.24)));
   foamMaterial.opacityNode = attribute('foam', 'float').mul(wakeEdge)
     .mul(cover.mul(.76).add(churn.mul(.30)).add(.095)).clamp(0, .95);
-  const wakeSegments = 108, wakeColumns = 7;
+  const wakeSegments = 128, wakeColumns = 11;
   const wakeMeshes = [-1, 0, 1].map(side => {
     const mesh = new Mesh(ribbonGeometry(wakeSegments, wakeColumns), foamMaterial); mesh.name = `World-space wake ${side}`;
     mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.renderOrder = 2;
@@ -273,18 +273,23 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
         const history = boatPosition(t - age);
         const fx = Math.sin(history.heading), fz = Math.cos(history.heading);
         const opening = 1 - Math.exp(-age * 4);
-        const lateralWidth = .70 + opening * .50 + age * .085;
-        const shear = Math.sin(t * .91 - age * 1.6 + .72 * side) * Math.min(.26, age * .12);
-        const spread = side * lateralWidth + shear;
-        // The side sheets start against the forward chines. The prop wash
-        // starts at the outboard, broadening into the side foam aft of the hull.
-        const origin = side === 0 ? -3.10 : 1.44;
-        const centerX = history.x + fx * origin + fz * spread - age * .032 * w;
-        const centerZ = history.z + fz * origin - fx * spread + age * .013 * w;
-        const widthVariation = 1 + .13 * Math.sin(history.x * .42 + history.z * .19);
-        const halfWidth = (side === 0 ? .42 + opening * .88 + age * .095 : .08 + opening * .41 + age * .035) * widthVariation;
-        const density = (side === 0 ? 1.18 : .86) * Math.min(1, history.speed / 5.7)
-          * Math.exp(-age / (side === 0 ? 8.5 : 1.48));
+        const emitted=t-age;
+        const reach=1-Math.exp(-age*.78);
+        const mixing=Math.sin(emitted*1.27+1.6*Math.sin(emitted*.71))*.51
+          +Math.sin(emitted*2.63-.8*Math.cos(emitted*.31))*.31+Math.cos(emitted*.43)*.18;
+        const discharge=.83+.17*Math.sin(emitted*3.17+2.1*Math.sin(emitted*.79));
+        const lateralWidth=.70+opening*.37+age*(.22+.16*cruise);
+        const shear=mixing*reach*(.30+.14*age);
+        const spread=side*lateralWidth+shear;
+        const origin=side===0?-3.10:1.44;
+        const centerX=history.x+fx*origin+fz*spread-age*.032*w;
+        const centerZ=history.z+fz*origin-fx*spread+age*.013*w;
+        // Entrained propeller wash spreads and loses bubble coverage. Vortices
+        // shed from the chines move to either side along the vessel's history.
+        const halfWidth=side===0?.42+opening*(.72+.25*discharge)+Math.sqrt(age)*.54*(1+mixing*.42)
+          :.09+opening*.33+age*(.11+.046*mixing);
+        const density=(side===0?1.10:.79)*discharge*Math.min(1,history.speed/5.7)
+          *Math.exp(-age/(side===0?7.5:2.80));
         for (let e = 0; e < wakeColumns; e++) {
           const sign = e / (wakeColumns - 1) * 2 - 1;
           const x = centerX + fz * halfWidth * sign, z = centerZ - fx * halfWidth * sign;

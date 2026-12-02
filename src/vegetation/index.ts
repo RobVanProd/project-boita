@@ -1,4 +1,7 @@
-import { stationSurroundings } from './station-surroundings';
+import { bankGround } from '../world/bank-ground';
+import { bankRunners } from './bank-runners';
+import { bankDeposits } from '../world/woodland-footprint';
+import { runnerGeometry, stationSurroundings } from './station-surroundings';
 import {
   CanvasTexture, Color, DoubleSide, Group, InstancedMesh, Matrix4, Mesh,
   PerspectiveCamera, Quaternion, RepeatWrapping, SRGBColorSpace, Vector2, Vector3,
@@ -25,7 +28,7 @@ import { coastalWindPosition } from './wind';
 
 interface Placement { x: number; z: number; angle: number; scale: number }
 
-export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSystem {
+export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSystem & {deposits:Uint8Array} {
   const group = new Group(); group.name = 'Coastal vegetation';
   const random = seededRandom(layout.seed + 347);
   // Every plant observes the same current and previous wind state in a pass.
@@ -225,6 +228,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
   }
   install('Wax myrtle scrub', makeBroadleaf(999, 'scrub'), scrubPlacements, true);
 
+  const deposits=bankDeposits(layout,group);
   const bufferSize = new Vector2();
   const groundNormal = new Vector3(), root = new Vector3(), scale = new Vector3(), yaw = new Quaternion();
   function placeGroundCover(mesh: InstancedMesh, placements: Placement[], ground=layout.heightAt) {
@@ -272,6 +276,19 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
       placeGroundCover(mesh,placements,margin.ground);
       thinSubpixelGrass(mesh,placements.length,.009);
       group.add(mesh);meshes.push(mesh);
+    }
+  }
+  let bankCount=0;
+  if(photographicVerge && gradedTerrain.length) {
+    const support=bankGround(gradedTerrain,{left:-56,right:42,near:-163,far:163});
+    const cells=bankRunners(layout,deposits,support);
+    const runners=runnerGeometry();
+    for(const [cell,plants] of cells){
+      const mesh=new InstancedMesh(runners,photographicVerge.material,plants.length);
+      mesh.name='Bank grass runners '+cell;mesh.receiveShadow=true;
+      placeGroundCover(mesh,plants,support);
+      thinSubpixelGrass(mesh,plants.length,.014);
+      group.add(mesh);meshes.push(mesh);bankCount+=plants.length;
     }
   }
   function retainTallClump(plant:Placement) {
@@ -365,6 +382,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
     {id: 'biota-grass-v1', kind: 'vegetation', source: 'Original procedural geometry: src/vegetation/species.ts', license: 'Project-owned original', version: '1', seed: 193, count: grassCount},
     ...(photographicVerge ? [{id:'polyhaven-grass-medium-02', kind:'vegetation', source:'https://polyhaven.com/a/grass_medium_02',
       license:'CC0-1.0', version:'1k tuft reduction', seed:layout.seed + 8127, count:scannedTufts}] : []),
+    ...(bankCount ? [{id:'coastal-bank-runners',kind:'vegetation',source:'Original rooted colonies with Poly Haven Grass Medium 02 leaf maps',license:'Project-owned geometry, CC0-1.0 maps',version:'1',seed:layout.seed+71641,count:bankCount}] : []),
     ...(rooted ? [{id:'biota-rooted-verge',kind:'vegetation',source:'Original creeping turf; leaf maps from Poly Haven Grass Medium 02',
       license:'Project-owned geometry, CC0-1.0 maps',version:'1',seed:layout.seed+170531,count:rooted.userData.runners}] : []),
     ...(detailedTrees.asset ? [detailedTrees.asset] : []),
@@ -373,7 +391,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
   group.userData.statistics = {trees: treeCount, licensedTrees: detailedCount, shrubs: shrubCount, grassClumps: grassCount, grassCells: grassCellCount, grassCellSize: GRASS_CELL_SIZE,
     triangles: meshes.reduce((n, m) => n + (m.geometry.index?.count ?? 0) / 3 * m.count, 0)};
   return {
-    group, assets,
+    group, assets, deposits,
     update(environment: EnvironmentState) {
       previousClock.value = clock.value; previousWind.value = wind.value;
       clock.value = environment.time; wind.value = environment.wind;

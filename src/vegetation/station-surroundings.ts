@@ -7,7 +7,7 @@ import { grassCanGrow, vergeGrowth } from './grass';
 
 // A short runner with five alternate leaves from the existing Grass Medium 02 scan.
 // Its 22 triangles keep the intermediate band much cheaper than the folded near blades.
-function runnerGeometry() {
+export function runnerGeometry() {
   const positions:number[]=[],uv:number[]=[],bend:number[]=[],indices:number[]=[];
   const vertex=(x:number,y:number,z:number,u:number,v:number,wind:number)=>{
     positions.push(x,y,z);uv.push(u/1024,v/1024);bend.push(wind);return bend.length-1;

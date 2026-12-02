@@ -1,28 +1,31 @@
+import { WOODLAND } from './woodland-footprint';
 import { createSeabedLight } from '../water/seabed-light';
 import { DOWNWELLING_PATH_PER_DEPTH, DOWNWELLING_SURFACE_TRANSMITTANCE, WATER_EXTINCTION_PER_METRE } from '../water/optics';
 import { PATH_START_Z, PATH_END_Z, PATH_START_X, PATH_END_X } from './footpath';
 import { buildTerrainTiles } from './terrain-grid';
 import { stationCoverNode } from './station-groundcover';
 import { createVergeDeposit } from './verge-deposits';
-import { Color, Group, Mesh, IcosahedronGeometry, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
+import { DataTexture, LinearFilter, RGFormat, Color, Group, Mesh, IcosahedronGeometry, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
 import { MeshStandardNodeMaterial } from 'three/webgpu';
-import { color, exp, float, Fn, mix, mx_noise_float, normalMap, positionLocal, positionPrevious, positionWorld, smoothstep, texture, vec2, vec3, uniform } from 'three/tsl';
+import { exp, float, int, Fn, mix, mx_noise_float, normalMap, positionLocal, positionPrevious, positionWorld, smoothstep, texture, vec2, vec3, uniform } from 'three/tsl';
 import type { WorldLayout, WorldSystem } from '../core/types';
 import { seededRandom } from '../core/random';
 import { scanNormal } from './ground-materials';
-import { materialResponse, materialTexture } from '../materials/textures';
+import { landScanLayers } from '../materials/ground-scans';
 import { createHarbor } from './harbor';
 import { createOuterWaterfront } from './outer-waterfront';
 import { createCoastalHinterland } from './backcountry';
 import { staticInstancePreviousPosition } from '../renderer/instance-motion';
 
-export function createTerrain(layout: WorldLayout): WorldSystem {
+export function createTerrain(layout: WorldLayout): WorldSystem & { setPlantCover(weights:Uint8Array):void } {
   const group = new Group(); group.name = 'coastal-terrain';
   const wetness = uniform(0);
   const seabedLight=createSeabedLight();
-  const grass = materialTexture('grass_004','diff');
-  const soilPhoto = materialTexture('dry_mud_field_001','diff');
-  const sand = materialTexture('sandy_gravel_02_balanced','diff');
+  const pigments=landScanLayers(true), responses=landScanLayers(false);
+  const footprintBytes = new Uint8Array(WOODLAND.width*WOODLAND.height*2);
+  const footprint = new DataTexture(footprintBytes,WOODLAND.width,WOODLAND.height,RGFormat);
+  footprint.minFilter=footprint.magFilter=LinearFilter;
+  footprint.needsUpdate=true;
   const p = positionWorld;
   const shore = p.z.div(101).sin().mul(10).add(p.z.div(29).sin().mul(2.4)).add(15);
   const inland = shore.sub(p.x);
@@ -89,21 +92,39 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   const established=smoothstep(.28,.72,cover).mul(.74).add(.18).mul(colony.mul(.47).add(.53));
   const marginSoil=mix(backgroundSoil,established.oneMinus(),marginExtent.mul(station.g.oneMinus()));
   const soilFraction=mix(marginSoil,station.r.oneMinus(),station.g);
-  const grassColor=texture(grass,grassUV).rgb;
-  const soilColor=texture(soilPhoto,soilUV).rgb;
-  const sandColor=texture(sand,sandUV).rgb;
+  const grassColor=texture(pigments,grassUV).depth(int(0)).rgb;
+  const soilColor=texture(pigments,soilUV).depth(int(1)).rgb;
+  const sandColor=texture(pigments,sandUV).depth(int(2)).rgb;
   // Shell-bearing gravel is exposed where the path is repeatedly worn down.
   // It grades from drier compact earth to the sandy boardwalk approach.
   const mineralWear=trafficWear.mul(pathU.mul(.30).add(.22)).add(apronWear.mul(.22)).clamp();
-  const landColor=mix(grassColor,mix(soilColor,sandColor,mineralWear),soilFraction);
+  const coverUV=p.xz.sub(vec2(WOODLAND.x,WOODLAND.z)).div(vec2(WOODLAND.width,WOODLAND.height));
+  const deposits=texture(footprint,coverUV);
+  const litter=deposits.r, bank=deposits.g;
+  const bankUV = groundUV.div(15), leafyUV=groundUV.div(2);
+  const bankPigment = texture(pigments,bankUV).depth(int(3)).rgb;
+  const leafyPigment = texture(pigments,leafyUV).depth(int(4)).rgb;
+  const bankResponse = texture(responses,bankUV).depth(int(3));
+  const leafyResponse = texture(responses,leafyUV).depth(int(4));
+  const originalLand=mix(grassColor,mix(soilColor,sandColor,mineralWear),soilFraction);
+  const landColor=mix(mix(originalLand,bankPigment,bank),leafyPigment,litter);
   // Washed shell sand and darker marine growth occupy different parts of the submerged bank.
   const bedDepth = p.y.negate().max(0);
   const submerged = smoothstep(.06, 1.6, bedDepth);
   // Light reaches the shallow bank well beyond the exposed wash zone.
   // Sand windows cut through irregular patches of dark submerged vegetation.
-  const patches = macro.mul(.44).add(mx_noise_float(p.xz.mul(.18)).mul(.83)).add(clumps.mul(.26));
-  const meadow = smoothstep(-.12, .23, patches).mul(smoothstep(.5, 1.75, bedDepth));
-  const sandyBed = mix(sandColor.mul(color('#e4dbb7')).mul(vec3(1.53, 1.83, 1.77)), grassColor.mul(vec3(.33, .51, .42)), meadow);
+  // The 15 m littoral rock survey resolves cobbles, mineral sand and attached
+  // growth. A separate 2 m carbonate bed supplies the local broken substrate.
+  // Sheltered swales retain finer sand. Vary their extent along the bed slope.
+  const coastUV=groundUV.div(15),coralUV=groundUV.div(2);
+  const shelf=texture(pigments,coastUV).depth(int(5)).rgb;
+  const carbonate=texture(pigments,coralUV).depth(int(6)).rgb;
+  const coastResponse=texture(responses,coastUV).depth(int(5));
+  const coralResponse=texture(responses,coralUV).depth(int(6));
+  const mobileBed=smoothstep(-.42,.63,macro.mul(.48).add(mx_noise_float(p.xz.mul(.16)).mul(.68)).add(clumps.mul(.21)));
+  const rockFraction=smoothstep(.4,2.3,bedDepth).mul(mobileBed.mul(-.82).add(.92));
+  const looseFraction=smoothstep(-.48,.60,clumps.add(macro.mul(.31))).mul(.78);
+  const sandyBed=mix(mix(sandColor,carbonate,looseFraction),shelf,rockFraction);
   // Bottom illumination crosses the column before the refracted view ray
   // returns to the surface. The water material handles that return path.
   const downLight = exp(vec3(...WATER_EXTINCTION_PER_METRE).mul(bedDepth.mul(-DOWNWELLING_PATH_PER_DEPTH)))
@@ -116,14 +137,16 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   const tidalWet=float(1).sub(smoothstep(-.2,1.6,p.y));
   const damp=tidalWet.max(wetness.mul(float(.52).add(soilFraction.mul(.22))));
   const grainWetness=damp.mul(submerged.oneMinus());
-  const grassResponse=texture(materialResponse('grass_004'),grassUV);
-  const soilResponse=texture(materialResponse('dry_mud_field_001'),soilUV);
-  const sandResponse=texture(materialResponse('sandy_gravel_02'),sandUV);
+  const grassResponse=texture(responses,grassUV).depth(int(0));
+  const soilResponse=texture(responses,soilUV).depth(int(1));
+  const sandResponse=texture(responses,sandUV).depth(int(2));
   material.colorNode=mix(beach,landColor,biome).mul(macroVariation).mul(grainWetness.mul(-.37).add(1));
   const bladeMean=vec3(grassResponse.rg,grassResponse.a).mul(2).sub(1);
   const mineralNormal=mix(scanNormal(soilResponse),scanNormal(sandResponse),mineralWear);
-  const landNormal=mix(bladeMean.normalize(),mineralNormal,soilFraction);
-  const n=mix(scanNormal(sandResponse),landNormal,biome).normalize();
+  const originalNormal=mix(bladeMean.normalize(),mineralNormal,soilFraction);
+  const landNormal=mix(mix(originalNormal,scanNormal(bankResponse),bank),scanNormal(leafyResponse),litter);
+  const bedNormal=mix(mix(scanNormal(sandResponse),scanNormal(coralResponse),looseFraction),scanNormal(coastResponse),rockFraction);
+  const n=mix(mix(scanNormal(sandResponse),bedNormal,submerged),landNormal,biome).normalize();
   // Absorption darkens grass and soil without levelling the blade and grain
   // normals. A continuous film still softens the relief of the open shore.
   const reliefLoss=grainWetness.mul(mix(float(.19),float(.035),biome));
@@ -134,12 +157,14 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   const agreement=bladeMean.length().clamp(.08,1);
   const slopeVariance=agreement.oneMinus().div(agreement).mul(.72*.72);
   const turfRough=grassResponse.b.pow(4).add(slopeVariance).min(1).pow(.25);
-  const landRough=mix(turfRough,mix(soilResponse.b,sandResponse.b,mineralWear),soilFraction).sub(trafficWear.mul(.065));
+  const originalRough=mix(turfRough,mix(soilResponse.b,sandResponse.b,mineralWear),soilFraction).sub(trafficWear.mul(.065));
   // Keep the scanned slope distribution on porous ground. Damp packed soil
   // exposes more coherent microfacets than a mat of separate grass blades.
+  const landRough=mix(mix(originalRough,bankResponse.b,bank),leafyResponse.b,litter);
   const dampLandRough=landRough.mul(mix(float(.92),float(.76),soilFraction));
   const wetRough=mix(float(.26),dampLandRough,biome);
-  material.roughnessNode=mix(mix(sandResponse.b,landRough,biome),wetRough,grainWetness).clamp(.19,1);
+  const bedRough=mix(mix(sandResponse.b,coralResponse.b,looseFraction),coastResponse.b,rockFraction);
+  material.roughnessNode=mix(mix(mix(sandResponse.b,bedRough,submerged),landRough,biome),wetRough,grainWetness).clamp(.19,1);
 
   // Each tile keeps its own bounds, and fine samples survive where the grade changes.
   const makePatch = (width:number, depth:number, sx:number, sz:number, cx:number, cz:number, name:string) => {
@@ -181,11 +206,16 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   const hinterland=createCoastalHinterland(layout);
   const town=createOuterWaterfront(layout);
   group.add(hinterland.group,createHarbor(layout),town.group);
-  return { group, update:e=>{wetness.value=e.wetness;verge.wetness(e.wetness);seabedLight.update(e);town.update(e.weather);}, assets:[
+  return { group, setPlantCover(weights){footprintBytes.set(weights);footprint.needsUpdate=true;},
+    dispose(){footprint.dispose();pigments.dispose();responses.dispose();}, update:e=>{wetness.value=e.wetness;verge.wetness(e.wetness);seabedLight.update(e);town.update(e.weather);}, assets:[
     hinterland.asset,town.asset,
     {id:'north-inlet-harbor',kind:'harbor',source:'Original graded island, nine-span road bridge, working wharf and harbor buildings in src/world/harbor.ts',license:'Project original',version:'1',seed:layout.seed,count:1},
     {id:'coastal-terrain',kind:'terrain',source:'Original authored height field and grade masks',license:'Project original',version:'1',seed:layout.seed,dimensions:[970,30,1900]},
     {id:'terrain-grass-pbr',kind:'material',source:'https://ambientcg.com/view?id=Grass004',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
+    {id:'littoral-rock-bed',kind:'material',source:'https://polyhaven.com/a/coast_sand_rocks_02',license:'CC0-1.0',version:'15m survey, 1k',seed:0},
+    {id:'carbonate-bed',kind:'material',source:'https://polyhaven.com/a/coral_ground_02',license:'CC0-1.0',version:'2m survey, 1k',seed:0},
+    {id:'coastal-bank-ground',kind:'material',source:'https://polyhaven.com/a/aerial_grass_rock',license:'CC0-1.0',version:'15m survey, 1k',seed:0},
+    {id:'oak-litter-ground',kind:'material',source:'https://polyhaven.com/a/leafy_grass',license:'CC0-1.0',version:'2m survey, 1k',seed:0},
     {id:'dry-verge-leaf-litter',kind:'material',source:'https://polyhaven.com/a/dry_decay_leaves — Amal Kumar',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0,count:3},
     {id:'terrain-compact-soil-pbr',kind:'material',source:'https://polyhaven.com/a/dry_mud_field_001',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
     {id:'terrain-sand-pbr',kind:'material',source:'https://polyhaven.com/a/sandy_gravel_02; albedo corrected by scripts/balance_sand.py',license:'CC0-1.0',version:'1k-balanced-albedo',seed:0},

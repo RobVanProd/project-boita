@@ -5,7 +5,7 @@ import json
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ('asphalt_02', 'aerial_asphalt_01', 'brushed_concrete', 'grass_004', 'dry_mud_field_001', 'sandy_gravel_02')
+ASSETS = ('asphalt_02', 'aerial_asphalt_01', 'brushed_concrete', 'grass_004', 'dry_mud_field_001', 'sandy_gravel_02', 'aerial_grass_rock', 'leafy_grass', 'coast_sand_rocks_02', 'coral_ground_02')
 
 def pack():
     out = ROOT / 'public/assets/surface-response'

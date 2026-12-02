@@ -33,6 +33,7 @@ function loadMaterialTexture(url:string, srgb:boolean) {
   cache.set(url, tex);
   return tex;
 }
+export function trackTexturePreparation(work:Promise<void>) { pending.push(work); }
 export const awaitTextures = () => Promise.all(pending);
 export const textureFailures = () => [...failed];
 export const textureInventory = () => [...cache.entries()].map(([url, texture]) => {const image=texture.image as {width?:number,height?:number}|undefined;return {url, width: image?.width ?? null, height: image?.height ?? null, colorSpace: texture.colorSpace};});

@@ -463,5 +463,73 @@
         "colorSpace": "linear"
       }
     ]
+  },
+  {
+    "id": "coast_sand_rocks_02",
+    "source": "https://polyhaven.com/a/coast_sand_rocks_02",
+    "license": "CC0-1.0",
+    "licenseSource": "https://polyhaven.com/license",
+    "physicalWidthMetres": 15.0,
+    "resolution": 1024,
+    "files": [
+      {
+        "path": "public/assets/pbr/coast_sand_rocks_02_diff_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_rocks_02/coast_sand_rocks_02_diff_1k.jpg",
+        "sha256": "78eae8ce6209f79417a15ba863fe828f983c22f7e63a9ee3ef504a0062a05ea9",
+        "bytes": 839184,
+        "channel": "diff",
+        "colorSpace": "sRGB"
+      },
+      {
+        "path": "public/assets/pbr/coast_sand_rocks_02_nor_gl_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_rocks_02/coast_sand_rocks_02_nor_gl_1k.jpg",
+        "sha256": "52776374a8f64aaa8334a87ef8484048baa6f689428a9f8b812004871417ef3e",
+        "bytes": 1265458,
+        "channel": "nor_gl",
+        "colorSpace": "linear"
+      },
+      {
+        "path": "public/assets/pbr/coast_sand_rocks_02_rough_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_rocks_02/coast_sand_rocks_02_rough_1k.jpg",
+        "sha256": "02209fc6bb56673585fa29ab78f96651975317839292c31a96844ab7d90a413d",
+        "bytes": 627223,
+        "channel": "rough",
+        "colorSpace": "linear"
+      }
+    ]
+  },
+  {
+    "id": "coral_ground_02",
+    "source": "https://polyhaven.com/a/coral_ground_02",
+    "license": "CC0-1.0",
+    "licenseSource": "https://polyhaven.com/license",
+    "physicalWidthMetres": 2.0,
+    "resolution": 1024,
+    "files": [
+      {
+        "path": "public/assets/pbr/coral_ground_02_diff_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coral_ground_02/coral_ground_02_diff_1k.jpg",
+        "sha256": "83b51ff02b9b3b45a1eeb5676ab406b77e31c172e029e1e3e4280640fe197656",
+        "bytes": 743145,
+        "channel": "diff",
+        "colorSpace": "sRGB"
+      },
+      {
+        "path": "public/assets/pbr/coral_ground_02_nor_gl_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coral_ground_02/coral_ground_02_nor_gl_1k.jpg",
+        "sha256": "655ac54b1ff36adafffaba284715ea60c00ae8157f98778c4736d181881f1bf1",
+        "bytes": 1258975,
+        "channel": "nor_gl",
+        "colorSpace": "linear"
+      },
+      {
+        "path": "public/assets/pbr/coral_ground_02_rough_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coral_ground_02/coral_ground_02_rough_1k.jpg",
+        "sha256": "442c2e94fb3824ba0ba8d670efca99b05155db406596b4534de174beb76930fd",
+        "bytes": 570709,
+        "channel": "rough",
+        "colorSpace": "linear"
+      }
+    ]
   }
 ]
