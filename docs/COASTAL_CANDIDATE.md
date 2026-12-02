@@ -17,18 +17,18 @@
 
 | Area | Latest measurement | Status |
 | --- | --- | --- |
-| Windshield | Curved rays are the desktop default at `840110b`. All 5,701 eligible samples and 7,716 absences passed the 25-pose registration, including pane edges, off-screen traffic and blockers. The first close frame drained in 41.2 ms after preparation. [Optical controls](WINDSHIELD_RAY_VISIBILITY.md) | Registered optics PASS. Final integrated motion and cost UNVERIFIED. |
-| Oak | All nine isolated bark regions passed. Whole-tree normalized absolute errors were 13.2%, 11.6% and 11.1% under backlight, front light and overcast. The street comparison retains its surrounding geometry. Its offline reference and the moving crown coverage checks are in progress. [Registered lighting study](OAK_TRANSPORT_GATE.md) | Isolated bark PASS. Production street lighting and crown UNVERIFIED. |
+| Windshield | All 5,701 eligible samples and 7,716 absences passed the registered static and moving vehicle controls. On the articulated driver, 11 of 11 rays had seen exterior light through the moved arm. Refitting to the posed triangles on the first render closed all 11. [Whole-pane and articulated controls](WINDSHIELD_RAY_VISIBILITY.md) | Registered optics PASS. Final integrated motion and cost UNVERIFIED. |
+| Oak | All nine isolated bark regions passed. Against the independently checked leaf-emission matte, the primary image misses by 0.08–1.07 percentage points. After temporal processing, white foliage misses by 3.69–6.84 points. The full-street lighting reference is underway. [Lighting and crown study](OAK_TRANSPORT_GATE.md) | Isolated bark PASS. Resolved crown FAIL. Street lighting UNVERIFIED. |
 | Interactive performance | On the full release at `370ac61`, the slowest complete ten-second windows were 27.20, 28.75 and 27.10 fps across the first and two warmed tours. The respective p95 frame intervals were 33.5, 33.4 and 33.5 ms. [All three native runs](INTERACTIVE_PERFORMANCE.md#ordinary-tours-with-the-repaired-launch-and-articulated-driver) | FAIL |
 | Loading | On `ca68956`, three default V3 sunset cold/warm pairs reached interaction in median 39.65 s cold and 29.73 s warm. Each used the production fleet. One cached navigation took 35.95 s. [Six recordings and stage table](INTERACTIVE_PERFORMANCE.md#integrated-default-startup-on-the-coastal-street) | PASS on this build. |
 | Coast | The corrected surface wake has open water between foam rafts. The repaired deck covers the bow, sides and transom. All 6,380 footprint rays hit the dry shell. The minimum sampled clearance above the moving waves was 23.0 cm across six weather conditions. [Wake](#breaking-up-the-propeller-wash) · [Repaired boat and motion](#launch-cockpit-and-transom) | Hull coverage PASS. Wider shoreline and visual review open. |
 
 ## Current work
 
-1. Resolve the oak light and cutout discrepancies and the incorrect reflection of nearby objects on the real windshield. Keep all predeclared poses, rays and masks.
-2. Review the visible street, service lot, bank and coast from the ten reference categories and independent holdouts. The released V5 cabin shows a jagged skin patch through the driver's dark hair. Test whether the authored hair shell intersects the actual head by checking both surfaces along common rays. Fit the hair to the scanned scalp if crossings reproduce. Reject a change that leaves holes, covers facial features or moves the camera.
-3. Freeze the pacing method before new measurements. Use a 0.2 ms timestamp tolerance, conditional on recorded browser timer quantisation, with strict and tolerance-adjusted results both reported. Retain long frames, complete ten-second windows and every run. Loading times use navigation start and the first interactive-ready signal.
-4. Use the independent visual review to rank the next ordinary-scene changes. Keep the released wet materials, correct windshield Fresnel, fleet, launch preparation and static-probe membership as regression controls.
+1. Trace the registered production street in Cycles and compare bark in backlight, front light and overcast. Check each foliage processing step against the verified emission matte. Keep both polarities and all eight rectangles.
+2. Inspect the wet bank at standing height, the workshop from above and the ordinary street. Compare the actual ground between clumps, leaf attachment and transitions out to the sand. Test the apparent dark water strips at the shoal against the same world rays moved inward in the camera frame.
+3. Check close cabin lighting against resolved sun rays and across camera cuts. Confirm exterior daylight stays blocked by the posed driver. Keep far-camera illumination in the control set.
+4. Use the native draw traces for the slow tour section to test changes to submission. Retain every interval, the three full runs, all rolling windows, and the separate six cold/warm navigations on the integrated build.
 
 ### Land cover experiment
 
@@ -36,6 +36,12 @@ The workshop and bank holdouts show flat, open grass beyond the rooted strip, wi
 
 The independent night drive also exposed repeated bright horizontal marks under the hero rear bumper in motion. Preserve that recording and reproduce the effect in matched motion before editing the night lighting.
 
+
+### Wider bank at standing height
+
+The three frames use the same wet camera, projection, exposure, time and native render dimensions. The lower panels show the same pixels at their original scale. The horizontal layer trial breaks into pale flakes. Tracing the photographed blades onto folded shoots restored a continuous silhouette into the soil. The new clumps still recur at a similar size, and the open ground between them has little relief. Both alternate builds remain studies. The next controlled comparison changes the soil distribution where the pavement gives way to the unmanaged bank. [Frame and bundle fingerprints](media/coastal-candidate/bank-trials.json)
+
+![The earlier bank and two registered grass experiments, with native close crops](media/coastal-candidate/bank-trials.jpg)
 
 ### Grass-to-ground contact
 
