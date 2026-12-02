@@ -1,0 +1,2183 @@
+{
+  "shadowState": [
+    {
+      "bias": -0.00012,
+      "normalBias": 0.065,
+      "radius": 1,
+      "size": [
+        2048,
+        2048
+      ],
+      "span": [
+        86.07964482577597,
+        86.07964482577597
+      ],
+      "min": 1003,
+      "mag": 1003
+    },
+    {
+      "bias": -0.00024,
+      "normalBias": 0.065,
+      "radius": 1,
+      "size": [
+        2048,
+        2048
+      ],
+      "span": [
+        188.05696961330722,
+        188.05696961330722
+      ],
+      "min": 1003,
+      "mag": 1003
+    },
+    {
+      "bias": -0.00036,
+      "normalBias": 0.065,
+      "radius": 1,
+      "size": [
+        2048,
+        2048
+      ],
+      "span": [
+        519.1818538158373,
+        519.1818538158373
+      ],
+      "min": 1003,
+      "mag": 1003
+    }
+  ],
+  "cameras": {
+    "V5": {
+      "world": [
+        0.909396745010024,
+        -1.734723475976807e-18,
+        -0.4159297538830006,
+        0,
+        -0.018181907116808456,
+        0.9990440910708092,
+        -0.03975326842029991,
+        0,
+        0.41553216291734774,
+        0.04371388905714823,
+        0.9085274445412919,
+        0,
+        -34.697264843377006,
+        3.6965,
+        6.014348843065084,
+        1
+      ],
+      "projection": [
+        0.8829481371285883,
+        0,
+        0,
+        0,
+        0,
+        1.5696855771174902,
+        0,
+        0,
+        0,
+        0,
+        -1.000031250976593,
+        -1,
+        0,
+        0,
+        -0.07500234382324447,
+        0
+      ]
+    },
+    "V7": {
+      "world": [
+        -0.9965576695665035,
+        -1.734723475976807e-18,
+        0.08290241991751178,
+        0,
+        0.016593765628175605,
+        0.9797631811141102,
+        0.19947119059011129,
+        0,
+        -0.0812247386604391,
+        0.200160208166257,
+        -0.9763905124981418,
+        0,
+        -35.38127967138661,
+        3.9565,
+        4.064342762289184,
+        1
+      ],
+      "projection": [
+        1.6336186186926502,
+        0,
+        0,
+        0,
+        0,
+        2.9042108776758226,
+        0,
+        0,
+        0,
+        0,
+        -1.0000500025001249,
+        -1,
+        0,
+        0,
+        -0.120006000300015,
+        0
+      ]
+    }
+  },
+  "revision": "997733e16437999cc767c8f8f27647cb11315fe1",
+  "adapter": {
+    "vendor": "amd",
+    "architecture": "rdna-3",
+    "device": "",
+    "description": ""
+  },
+  "bundle": "7f991df4461030d9cee4c62b0ebd0e05a06d52bbedcabe2fdb6e50777b8e5564",
+  "results": {
+    "V5": {
+      "skin": {
+        "original": {
+          "pixels": 21082,
+          "meanDirect": 0.1491350012979633,
+          "meanSunFraction": 0.3985043838699294,
+          "adjacentPairs": 41079,
+          "largeJumpsPer1000": 119.91528518220989,
+          "p99Jump": 0.225300761638332,
+          "halfLightContourDisplacementPxP50P95P99": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            27.16615541441225,
+            148.97983044964755,
+            167.41173480431598
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.25203686672841547,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "filter-linear": {
+          "pixels": 21082,
+          "meanDirect": 0.1480336541041309,
+          "meanSunFraction": 0.3961382774094663,
+          "adjacentPairs": 41079,
+          "largeJumpsPer1000": 46.66617979989776,
+          "p99Jump": 0.07068831124502543,
+          "halfLightContourDisplacementPxP50P95P99": [
+            1.0,
+            5.830951894845301,
+            10.36941508862801
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            32.64965543462902,
+            163.95731151735808,
+            183.4305798894627
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.2563245625816322,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "reference": {
+          "pixels": 21082,
+          "meanDirect": 0.19898785501383265,
+          "meanSunFraction": 0.5407710201435049,
+          "adjacentPairs": 41079,
+          "largeJumpsPer1000": 369.33713089413084,
+          "p99Jump": 0.39430307320941516,
+          "halfLightContourDisplacementPxP50P95P99": [
+            6.082762530298219,
+            41.606471026558765,
+            60.0229892490443
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            2.8284271247461903,
+            12.36931687685298,
+            61.63066586404088
+          ]
+        },
+        "cabin-local": {
+          "pixels": 21082,
+          "meanDirect": 0.19559886286657852,
+          "meanSunFraction": 0.5259884313400951,
+          "adjacentPairs": 41079,
+          "largeJumpsPer1000": 219.0413593320188,
+          "p99Jump": 0.15006684856068103,
+          "halfLightContourDisplacementPxP50P95P99": [
+            7.810249675906654,
+            32.99393800197651,
+            50.21287757803714
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            6.0,
+            24.302145900108993,
+            39.84701873193243
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.2738374497718764,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "cabinRayReference": {
+          "exteriorVisibilityMinimum": 0.9,
+          "samples": 19,
+          "raysPerSample": 13,
+          "witnesses": [
+            {
+              "x": 879,
+              "y": 966,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7093533378196388,
+              "filter-linear": 0.6617631485002384,
+              "reference": 0.6365418030760606,
+              "cabin-local": 0.8315327458298335
+            },
+            {
+              "x": 880,
+              "y": 963,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.5353790939670185,
+              "filter-linear": 0.6517321782124279,
+              "reference": 0.8209718513883666,
+              "cabin-local": 0.829830686936941
+            },
+            {
+              "x": 881,
+              "y": 960,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.536046486273918,
+              "filter-linear": 0.6427452768484094,
+              "reference": 0.6733752595868903,
+              "cabin-local": 0.8387352684218653
+            },
+            {
+              "x": 881,
+              "y": 957,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.71033318299515,
+              "filter-linear": 0.6298847656369423,
+              "reference": 0.4189610709513728,
+              "cabin-local": 0.8304022822675579
+            },
+            {
+              "x": 882,
+              "y": 954,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.6523481263829973,
+              "filter-linear": 0.5905841275564179,
+              "reference": 0.28563030644303417,
+              "cabin-local": 0.8790082169226087
+            },
+            {
+              "x": 883,
+              "y": 952,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.6511693588806788,
+              "filter-linear": 0.6103577494185572,
+              "reference": 0.9951544132891758,
+              "cabin-local": 0.7542007397793946
+            },
+            {
+              "x": 884,
+              "y": 949,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.590546979403745,
+              "filter-linear": 0.6525015688695868,
+              "reference": 1.0,
+              "cabin-local": 0.9615742234546513
+            },
+            {
+              "x": 885,
+              "y": 946,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.5898292829481222,
+              "filter-linear": 0.6714417665230048,
+              "reference": 1.0,
+              "cabin-local": 0.9884069587527461
+            },
+            {
+              "x": 885,
+              "y": 943,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.58934591590991,
+              "filter-linear": 0.6780525534417062,
+              "reference": 1.0,
+              "cabin-local": 1.0
+            },
+            {
+              "x": 886,
+              "y": 940,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.706058571610109,
+              "filter-linear": 0.6969413772430147,
+              "reference": 1.0,
+              "cabin-local": 1.0
+            },
+            {
+              "x": 887,
+              "y": 937,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8235253709822749,
+              "filter-linear": 0.7185839360088292,
+              "reference": 1.0,
+              "cabin-local": 1.0
+            },
+            {
+              "x": 888,
+              "y": 934,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8238470586875379,
+              "filter-linear": 0.7410808362089323,
+              "reference": 1.0,
+              "cabin-local": 1.0
+            },
+            {
+              "x": 889,
+              "y": 931,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8234559247079477,
+              "filter-linear": 0.7527167800944199,
+              "reference": 1.0,
+              "cabin-local": 1.0
+            },
+            {
+              "x": 889,
+              "y": 929,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8235591151911612,
+              "filter-linear": 0.7511232888118675,
+              "reference": 1.0,
+              "cabin-local": 1.0
+            },
+            {
+              "x": 890,
+              "y": 926,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8237295007000911,
+              "filter-linear": 0.7605480191973435,
+              "reference": 1.0,
+              "cabin-local": 1.0
+            },
+            {
+              "x": 891,
+              "y": 923,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8233065672916631,
+              "filter-linear": 0.7698092576874765,
+              "reference": 1.0,
+              "cabin-local": 1.0
+            },
+            {
+              "x": 892,
+              "y": 920,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7645418142398297,
+              "filter-linear": 0.7726641707444122,
+              "reference": 1.0,
+              "cabin-local": 1.0
+            },
+            {
+              "x": 893,
+              "y": 917,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7644073227510034,
+              "filter-linear": 0.7641871690834572,
+              "reference": 1.0,
+              "cabin-local": 1.0
+            },
+            {
+              "x": 893,
+              "y": 914,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7647573445745071,
+              "filter-linear": 0.7441168891400715,
+              "reference": 1.0,
+              "cabin-local": 1.0
+            }
+          ],
+          "meanAbsoluteError": {
+            "original": 0.2891820865622472,
+            "filter-linear": 0.3020613231985729,
+            "reference": 0.1141771208034263,
+            "cabin-local": 0.057174151454442206
+          },
+          "mutuallyClearExterior": {
+            "points": 15,
+            "meanExteriorAcrossOriginalSelection": {
+              "original": 0.9806125690239469,
+              "filter-linear": 0.978014251988332,
+              "reference": 0.9617120019763683,
+              "cabin-local": 0.9949830967633112
+            },
+            "interiorOnlyMeanAbsoluteError": {
+              "original": 0.273216831281432,
+              "filter-linear": 0.27428273183194907,
+              "reference": 0.02736111416793571,
+              "cabin-local": 0.03694479149890866
+            }
+          }
+        }
+      },
+      "shirt": {
+        "original": {
+          "pixels": 111554,
+          "meanDirect": 0.011831576384457764,
+          "meanSunFraction": 0.2513932734199017,
+          "adjacentPairs": 221980,
+          "largeJumpsPer1000": 21.970447788089018,
+          "p99Jump": 0.11501352199536678,
+          "halfLightContourDisplacementPxP50P95P99": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            42.20189569201838,
+            73.70412313980076,
+            90.9661509845019
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.08439465801249409,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "filter-linear": {
+          "pixels": 111554,
+          "meanDirect": 0.011809543640217907,
+          "meanSunFraction": 0.2512795878686973,
+          "adjacentPairs": 221980,
+          "largeJumpsPer1000": 0.4910352283989548,
+          "p99Jump": 0.012767291164084467,
+          "halfLightContourDisplacementPxP50P95P99": [
+            4.242640687119285,
+            9.0,
+            10.46010789523204
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            45.31004303683677,
+            84.96933469192155,
+            105.28942464680577
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.08985599756540719,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "reference": {
+          "pixels": 111554,
+          "meanDirect": 0.014055306742358102,
+          "meanSunFraction": 0.27991663956369556,
+          "adjacentPairs": 221980,
+          "largeJumpsPer1000": 50.23425533831877,
+          "p99Jump": 0.09779472411648976,
+          "halfLightContourDisplacementPxP50P95P99": [
+            5.656854249492381,
+            117.21922887490385,
+            130.44294349540723
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            6.708203932499369,
+            39.21734310225516,
+            113.1639314547764
+          ]
+        },
+        "cabin-local": {
+          "pixels": 111554,
+          "meanDirect": 0.008633003656258511,
+          "meanSunFraction": 0.1849058605293423,
+          "adjacentPairs": 221980,
+          "largeJumpsPer1000": 24.123794936480763,
+          "p99Jump": 0.06166799728706972,
+          "halfLightContourDisplacementPxP50P95P99": [
+            28.635642126552707,
+            103.52001312927247,
+            260.1021255305827
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            17.029386365926403,
+            254.52631834996967,
+            315.4542974082368
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.18762670149445032,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "cabinRayReference": {
+          "exteriorVisibilityMinimum": 0.9,
+          "samples": 37,
+          "raysPerSample": 13,
+          "witnesses": [
+            {
+              "x": 709,
+              "y": 892,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.5888923394570229,
+              "filter-linear": 0.6383947653342938,
+              "reference": 1.0,
+              "cabin-local": 0.22787873886390078
+            },
+            {
+              "x": 712,
+              "y": 893,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7650248860993208,
+              "filter-linear": 0.6728542231030564,
+              "reference": 1.0,
+              "cabin-local": 0.2759873908091175
+            },
+            {
+              "x": 715,
+              "y": 894,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7650480252963979,
+              "filter-linear": 0.705094990950366,
+              "reference": 1.0,
+              "cabin-local": 0.3277596301358855
+            },
+            {
+              "x": 718,
+              "y": 895,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7645426902918525,
+              "filter-linear": 0.731793791399004,
+              "reference": 1.0,
+              "cabin-local": 0.3811435865449001
+            },
+            {
+              "x": 720,
+              "y": 896,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7646605774618817,
+              "filter-linear": 0.7519772724281601,
+              "reference": 1.0,
+              "cabin-local": 0.42007974894468963
+            },
+            {
+              "x": 723,
+              "y": 897,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7647649609605232,
+              "filter-linear": 0.7780305451360766,
+              "reference": 1.0,
+              "cabin-local": 0.4390299303153507
+            },
+            {
+              "x": 726,
+              "y": 897,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7645310812308087,
+              "filter-linear": 0.7924800863129121,
+              "reference": 1.0,
+              "cabin-local": 0.47576162823367063
+            },
+            {
+              "x": 729,
+              "y": 898,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7644486741217847,
+              "filter-linear": 0.8128303157520176,
+              "reference": 1.0,
+              "cabin-local": 0.492921856273784
+            },
+            {
+              "x": 732,
+              "y": 899,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7648385204064255,
+              "filter-linear": 0.8335203560986653,
+              "reference": 1.0,
+              "cabin-local": 0.5076439391559382
+            },
+            {
+              "x": 735,
+              "y": 900,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9414041175474512,
+              "filter-linear": 0.8482435160991563,
+              "reference": 1.0,
+              "cabin-local": 0.5012973652427192
+            },
+            {
+              "x": 738,
+              "y": 901,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9414410647851356,
+              "filter-linear": 0.8584738196015437,
+              "reference": 1.0,
+              "cabin-local": 0.46669323092914433
+            },
+            {
+              "x": 741,
+              "y": 902,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9411928015221466,
+              "filter-linear": 0.868501729763978,
+              "reference": 1.0,
+              "cabin-local": 0.40532494265009855
+            },
+            {
+              "x": 743,
+              "y": 903,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9413006886708024,
+              "filter-linear": 0.8781232466547595,
+              "reference": 1.0,
+              "cabin-local": 0.3292833473355054
+            },
+            {
+              "x": 746,
+              "y": 904,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.941163673703799,
+              "filter-linear": 0.8902249947744065,
+              "reference": 1.0,
+              "cabin-local": 0.23455142085407502
+            },
+            {
+              "x": 749,
+              "y": 904,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9413357784375598,
+              "filter-linear": 0.8977712724987106,
+              "reference": 1.0,
+              "cabin-local": 0.17593510742561957
+            },
+            {
+              "x": 752,
+              "y": 905,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.941492892032026,
+              "filter-linear": 0.912717715313108,
+              "reference": 1.0,
+              "cabin-local": 0.15158571847807512
+            },
+            {
+              "x": 755,
+              "y": 906,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9413077160785256,
+              "filter-linear": 0.9239520116397846,
+              "reference": 1.0,
+              "cabin-local": 0.164296170180348
+            },
+            {
+              "x": 758,
+              "y": 907,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9410537884323954,
+              "filter-linear": 0.9198667003593737,
+              "reference": 1.0,
+              "cabin-local": 0.21885705069434894
+            },
+            {
+              "x": 761,
+              "y": 908,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9412751842072228,
+              "filter-linear": 0.917192603199663,
+              "reference": 1.0,
+              "cabin-local": 0.23850869811292652
+            },
+            {
+              "x": 763,
+              "y": 909,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9411507611059864,
+              "filter-linear": 0.9154192803665177,
+              "reference": 1.0,
+              "cabin-local": 0.23690984660800157
+            },
+            {
+              "x": 766,
+              "y": 910,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9410585183876432,
+              "filter-linear": 0.9145207734199112,
+              "reference": 1.0,
+              "cabin-local": 0.22051690985858344
+            },
+            {
+              "x": 769,
+              "y": 910,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9412652443692009,
+              "filter-linear": 0.9122665501530218,
+              "reference": 1.0,
+              "cabin-local": 0.18545946847453915
+            },
+            {
+              "x": 772,
+              "y": 911,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9412476961863498,
+              "filter-linear": 0.9133917463410277,
+              "reference": 1.0,
+              "cabin-local": 0.16702639293562713
+            },
+            {
+              "x": 775,
+              "y": 912,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8236730232120255,
+              "filter-linear": 0.9108838143456384,
+              "reference": 1.0,
+              "cabin-local": 0.16176651725472554
+            },
+            {
+              "x": 778,
+              "y": 913,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9412564995118049,
+              "filter-linear": 0.9063869917587951,
+              "reference": 1.0,
+              "cabin-local": 0.16793301814220954
+            },
+            {
+              "x": 781,
+              "y": 914,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9414053622428429,
+              "filter-linear": 0.9004668504442912,
+              "reference": 1.0,
+              "cabin-local": 0.21237576359430252
+            },
+            {
+              "x": 783,
+              "y": 915,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9412537754841049,
+              "filter-linear": 0.8979883014470651,
+              "reference": 1.0,
+              "cabin-local": 0.25646187779075463
+            },
+            {
+              "x": 786,
+              "y": 916,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9408914701946556,
+              "filter-linear": 0.8933390708784917,
+              "reference": 1.0,
+              "cabin-local": 0.2934953588494913
+            },
+            {
+              "x": 789,
+              "y": 916,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9412352248961651,
+              "filter-linear": 0.8858324191624257,
+              "reference": 1.0,
+              "cabin-local": 0.30398357184776026
+            },
+            {
+              "x": 792,
+              "y": 917,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.9410753349281494,
+              "filter-linear": 0.8826749125143852,
+              "reference": 1.0,
+              "cabin-local": 0.34396260660998695
+            },
+            {
+              "x": 795,
+              "y": 918,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.941327147633927,
+              "filter-linear": 0.8800549352144817,
+              "reference": 1.0,
+              "cabin-local": 0.4068485716085178
+            },
+            {
+              "x": 798,
+              "y": 919,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8827072122323455,
+              "filter-linear": 0.8772874279943812,
+              "reference": 1.0,
+              "cabin-local": 0.4797036785213619
+            },
+            {
+              "x": 801,
+              "y": 920,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8824158711639281,
+              "filter-linear": 0.8745820455947755,
+              "reference": 1.0,
+              "cabin-local": 0.5474441896872226
+            },
+            {
+              "x": 804,
+              "y": 921,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8829143100379714,
+              "filter-linear": 0.8735781194186204,
+              "reference": 1.0,
+              "cabin-local": 0.5903183147070649
+            },
+            {
+              "x": 806,
+              "y": 922,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8828280124281659,
+              "filter-linear": 0.8751000584602503,
+              "reference": 1.0,
+              "cabin-local": 0.631398366665447
+            },
+            {
+              "x": 809,
+              "y": 923,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8826533861871542,
+              "filter-linear": 0.8749911565160455,
+              "reference": 1.0,
+              "cabin-local": 0.6722411808662478
+            },
+            {
+              "x": 812,
+              "y": 923,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.8821653912106847,
+              "filter-linear": 0.8700443236627439,
+              "reference": 1.0,
+              "cabin-local": 0.6549822604425761
+            }
+          ],
+          "meanAbsoluteError": {
+            "original": 0.11912854859037329,
+            "filter-linear": 0.14349046664562418,
+            "reference": 0.0,
+            "cabin-local": 0.6495306109285265
+          },
+          "mutuallyClearExterior": {
+            "points": 4,
+            "meanExteriorAcrossOriginalSelection": {
+              "original": 0.9801929298566213,
+              "filter-linear": 0.9785715939995225,
+              "reference": 1.0,
+              "cabin-local": 0.532372435817768
+            },
+            "interiorOnlyMeanAbsoluteError": {
+              "original": 0.14537167736892387,
+              "filter-linear": 0.14520433782504508,
+              "reference": 0.0,
+              "cabin-local": 0.35216308912968597
+            }
+          }
+        }
+      },
+      "cabin": {
+        "original": {
+          "pixels": 54111,
+          "meanDirect": 0.014893452129041312,
+          "meanSunFraction": 0.17185316084287,
+          "adjacentPairs": 106628,
+          "largeJumpsPer1000": 171.1745507746558,
+          "p99Jump": 0.17368870744200118,
+          "halfLightContourDisplacementPxP50P95P99": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            52.08646657242167,
+            137.05838172107534,
+            153.56690092012732
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.1787208076679978,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "filter-linear": {
+          "pixels": 54111,
+          "meanDirect": 0.015298993088092207,
+          "meanSunFraction": 0.1756244140854611,
+          "adjacentPairs": 106628,
+          "largeJumpsPer1000": 99.93622688224481,
+          "p99Jump": 0.09313843234955861,
+          "halfLightContourDisplacementPxP50P95P99": [
+            1.0,
+            5.5074250561954985,
+            118.93166893335166
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            77.28514039900696,
+            156.53513963953975,
+            162.11249088259626
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.17870464482188814,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "reference": {
+          "pixels": 54111,
+          "meanDirect": 0.024548898872929575,
+          "meanSunFraction": 0.2605546192015093,
+          "adjacentPairs": 106628,
+          "largeJumpsPer1000": 468.7793074989684,
+          "p99Jump": 0.5990619677300327,
+          "halfLightContourDisplacementPxP50P95P99": [
+            17.029386365926403,
+            88.06616548339058,
+            102.5889368783584
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            2.0,
+            12.083045973594572,
+            19.1049731745428
+          ]
+        },
+        "cabin-local": {
+          "pixels": 54111,
+          "meanDirect": 0.021567957575566923,
+          "meanSunFraction": 0.22784206804618157,
+          "adjacentPairs": 106628,
+          "largeJumpsPer1000": 195.22076752822898,
+          "p99Jump": 0.14253615064038838,
+          "halfLightContourDisplacementPxP50P95P99": [
+            19.924858845171276,
+            77.38862965578342,
+            105.01477042742083
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            6.324555320336759,
+            27.12928234519205,
+            34.438350715445125
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.24768860697383754,
+          "unshadowedControlMeanAbsDifference": 0.0
+        }
+      }
+    },
+    "V7": {
+      "skin": {
+        "original": {
+          "pixels": 15812,
+          "meanDirect": 0.12325082440821394,
+          "meanSunFraction": 0.423141346558024,
+          "adjacentPairs": 30818,
+          "largeJumpsPer1000": 70.73788045947174,
+          "p99Jump": 0.17167916630341482,
+          "halfLightContourDisplacementPxP50P95P99": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            85.66211426044023,
+            118.21907582668386,
+            124.53404301217019
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.17443626586634348,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "filter-linear": {
+          "pixels": 15812,
+          "meanDirect": 0.12080789352337859,
+          "meanSunFraction": 0.4156111486177001,
+          "adjacentPairs": 30818,
+          "largeJumpsPer1000": 5.516256733078071,
+          "p99Jump": 0.032470256925700464,
+          "halfLightContourDisplacementPxP50P95P99": [
+            2.8284271247461903,
+            13.527547277904578,
+            22.067664496415148
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            91.23595782365635,
+            117.36245229711089,
+            121.40156202615368
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.17552722203978413,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "reference": {
+          "pixels": 15812,
+          "meanDirect": 0.12785705460401658,
+          "meanSunFraction": 0.43327967694459657,
+          "adjacentPairs": 30818,
+          "largeJumpsPer1000": 148.48465182685445,
+          "p99Jump": 0.18097047440295738,
+          "halfLightContourDisplacementPxP50P95P99": [
+            9.219544457292887,
+            99.00101007524616,
+            103.5549318357542
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            9.0,
+            76.4427827001734,
+            85.41541890406005
+          ]
+        },
+        "cabin-local": {
+          "pixels": 15812,
+          "meanDirect": 0.12869279292777175,
+          "meanSunFraction": 0.44965319736898685,
+          "adjacentPairs": 30818,
+          "largeJumpsPer1000": 148.9064832240898,
+          "p99Jump": 0.12330654707003062,
+          "halfLightContourDisplacementPxP50P95P99": [
+            9.219544457292887,
+            90.00439950821558,
+            97.14161989621238
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            7.810249675906654,
+            55.04174739710567,
+            61.628502158964636
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.17682137282265115,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "cabinRayReference": {
+          "exteriorVisibilityMinimum": 0.9,
+          "samples": 10,
+          "raysPerSample": 13,
+          "witnesses": [
+            {
+              "x": 704,
+              "y": 832,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.7095486041829935,
+              "filter-linear": 0.6059182233527967,
+              "reference": 1.0,
+              "cabin-local": 0.920851032757697
+            },
+            {
+              "x": 707,
+              "y": 831,
+              "rays": 0,
+              "occluders": {
+                "Driver forearm and hand": 13
+              },
+              "original": 0.47939316456236203,
+              "filter-linear": 0.5631141535769546,
+              "reference": 0.9968833131577293,
+              "cabin-local": 0.9554661165897775
+            },
+            {
+              "x": 710,
+              "y": 830,
+              "rays": 0,
+              "occluders": {
+                "Driver forearm and hand": 13
+              },
+              "original": 0.48217254791227715,
+              "filter-linear": 0.5189746748697384,
+              "reference": 0.8797026790959356,
+              "cabin-local": 0.8621397860611022
+            },
+            {
+              "x": 713,
+              "y": 830,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.4820484295161372,
+              "filter-linear": 0.5192584825451002,
+              "reference": 0.8784152033875795,
+              "cabin-local": 0.8552188321177899
+            },
+            {
+              "x": 716,
+              "y": 829,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.4817797546087874,
+              "filter-linear": 0.5249670817822193,
+              "reference": 0.9001862284775526,
+              "cabin-local": 0.9089583054867488
+            },
+            {
+              "x": 718,
+              "y": 828,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.4816785145731037,
+              "filter-linear": 0.5255152031199971,
+              "reference": 0.9040888362444282,
+              "cabin-local": 0.9200748246372045
+            },
+            {
+              "x": 721,
+              "y": 827,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.4822528309561635,
+              "filter-linear": 0.5159590456981196,
+              "reference": 0.8689001140309751,
+              "cabin-local": 0.9357688428205501
+            },
+            {
+              "x": 724,
+              "y": 826,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.4830758403895334,
+              "filter-linear": 0.5057974384999645,
+              "reference": 0.82801547724235,
+              "cabin-local": 0.9945738873624713
+            },
+            {
+              "x": 727,
+              "y": 825,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.4829902846836792,
+              "filter-linear": 0.5061551859860298,
+              "reference": 0.8476458244068674,
+              "cabin-local": 1.0
+            },
+            {
+              "x": 730,
+              "y": 825,
+              "rays": 1,
+              "occluders": {},
+              "original": 0.48390222724164245,
+              "filter-linear": 0.4939156174318175,
+              "reference": 0.7917090152434846,
+              "cabin-local": 1.0
+            }
+          ],
+          "meanAbsoluteError": {
+            "original": 0.4874289226322599,
+            "filter-linear": 0.4884602550030648,
+            "reference": 0.2857625293220427,
+            "cabin-local": 0.2282160177468418
+          },
+          "mutuallyClearExterior": {
+            "points": 10,
+            "meanExteriorAcrossOriginalSelection": {
+              "original": 0.9872421263292498,
+              "filter-linear": 0.9875715792116339,
+              "reference": 1.0,
+              "cabin-local": 1.0
+            },
+            "interiorOnlyMeanAbsoluteError": {
+              "original": 0.4834640608835977,
+              "filter-linear": 0.484315017404677,
+              "reference": 0.2857625293220427,
+              "cabin-local": 0.2282160177468418
+            }
+          }
+        }
+      },
+      "shirt": {
+        "original": {
+          "pixels": 86385,
+          "meanDirect": 0.005310824781050662,
+          "meanSunFraction": 0.0843383208032467,
+          "adjacentPairs": 171513,
+          "largeJumpsPer1000": 8.943928448572413,
+          "p99Jump": 0.0012821889461659681,
+          "halfLightContourDisplacementPxP50P95P99": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            99.31767214348109,
+            157.374326344399,
+            167.75580558168048
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.2165954232961094,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "filter-linear": {
+          "pixels": 86385,
+          "meanDirect": 0.005557683853181539,
+          "meanSunFraction": 0.08799119067332553,
+          "adjacentPairs": 171513,
+          "largeJumpsPer1000": 0.5947071067499257,
+          "p99Jump": 0.011646966720053373,
+          "halfLightContourDisplacementPxP50P95P99": [
+            2.0,
+            8.54400374531753,
+            12.806873111125979
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            108.97375289941465,
+            168.8680859368189,
+            177.88888465787
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.21475578855599564,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "reference": {
+          "pixels": 86385,
+          "meanDirect": 0.015273911843767954,
+          "meanSunFraction": 0.2713455941750192,
+          "adjacentPairs": 171513,
+          "largeJumpsPer1000": 81.04341944925457,
+          "p99Jump": 0.09414284292045727,
+          "halfLightContourDisplacementPxP50P95P99": [
+            112.37882362794157,
+            320.0479573088224,
+            360.094553289384
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            16.217157508751608,
+            83.2946576918352,
+            105.26774645407978
+          ]
+        },
+        "cabin-local": {
+          "pixels": 86385,
+          "meanDirect": 0.013307066215886737,
+          "meanSunFraction": 0.23452418999538652,
+          "adjacentPairs": 171513,
+          "largeJumpsPer1000": 128.4683959816457,
+          "p99Jump": 0.09523195303163964,
+          "halfLightContourDisplacementPxP50P95P99": [
+            133.5440002396214,
+            367.1717575821582,
+            384.5284199540668
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            9.055385138137417,
+            46.647615158762406,
+            58.200678930004756
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.2652668477092597,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "cabinRayReference": {
+          "exteriorVisibilityMinimum": 0.9,
+          "samples": 0,
+          "raysPerSample": 13,
+          "witnesses": [],
+          "meanAbsoluteError": {
+            "original": null,
+            "filter-linear": null,
+            "reference": null,
+            "cabin-local": null
+          },
+          "mutuallyClearExterior": {
+            "points": 0,
+            "meanExteriorAcrossOriginalSelection": {
+              "original": null,
+              "filter-linear": null,
+              "reference": null,
+              "cabin-local": null
+            },
+            "interiorOnlyMeanAbsoluteError": {
+              "original": null,
+              "filter-linear": null,
+              "reference": null,
+              "cabin-local": null
+            }
+          }
+        }
+      },
+      "cabin": {
+        "original": {
+          "pixels": 45957,
+          "meanDirect": 0.008545256552660795,
+          "meanSunFraction": 0.226504892218213,
+          "adjacentPairs": 88880,
+          "largeJumpsPer1000": 44.02565256525653,
+          "p99Jump": 0.17645552952297575,
+          "halfLightContourDisplacementPxP50P95P99": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            85.99709253190036,
+            273.1466294686789,
+            360.8341514520765
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.08405685535280777,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "filter-linear": {
+          "pixels": 45957,
+          "meanDirect": 0.008403766530830647,
+          "meanSunFraction": 0.22312330059433766,
+          "adjacentPairs": 88880,
+          "largeJumpsPer1000": 23.492349234923495,
+          "p99Jump": 0.06969548981140475,
+          "halfLightContourDisplacementPxP50P95P99": [
+            2.23606797749979,
+            27.8450360693873,
+            47.72631333227293
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            123.60000928871042,
+            264.59546535313996,
+            277.97104049920574
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.08568464659570472,
+          "unshadowedControlMeanAbsDifference": 0.0
+        },
+        "reference": {
+          "pixels": 45957,
+          "meanDirect": 0.009545157639590759,
+          "meanSunFraction": 0.25874585660649113,
+          "adjacentPairs": 88880,
+          "largeJumpsPer1000": 46.64716471647164,
+          "p99Jump": 0.22133434710572414,
+          "halfLightContourDisplacementPxP50P95P99": [
+            5.0990195135927845,
+            78.60811084303825,
+            133.44174642724624
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            5.385164807134504,
+            78.72070882609987,
+            127.39872780367524
+          ]
+        },
+        "cabin-local": {
+          "pixels": 45957,
+          "meanDirect": 0.008277380238577334,
+          "meanSunFraction": 0.24616338989483344,
+          "adjacentPairs": 88880,
+          "largeJumpsPer1000": 33.955895589558956,
+          "p99Jump": 0.08395963876582001,
+          "halfLightContourDisplacementPxP50P95P99": [
+            8.0,
+            39.0,
+            134.18859513723285
+          ],
+          "quarterToThreeQuarterEdgeSeparationPxP50P95P99": [
+            7.0710678118654755,
+            24.220657840421612,
+            38.13854639271652
+          ],
+          "meanAbsDifferenceToResolutionControl": 0.06525648350662082,
+          "unshadowedControlMeanAbsDifference": 0.0
+        }
+      }
+    }
+  },
+  "inputs": {
+    "original": {
+      "bundle": "7f991df4461030d9cee4c62b0ebd0e05a06d52bbedcabe2fdb6e50777b8e5564",
+      "shadows": [
+        {
+          "bias": -0.00012,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            86.07964482577597,
+            86.07964482577597
+          ],
+          "min": 1003,
+          "mag": 1003
+        },
+        {
+          "bias": -0.00024,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            188.05696961330722,
+            188.05696961330722
+          ],
+          "min": 1003,
+          "mag": 1003
+        },
+        {
+          "bias": -0.00036,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            519.1818538158373,
+            519.1818538158373
+          ],
+          "min": 1003,
+          "mag": 1003
+        }
+      ],
+      "cabinShadow": null
+    },
+    "filter-linear": {
+      "bundle": "daeee4dc8b138a07f8810f41dfc33728b73db968804d80bf9ba26b6ddc3ec692",
+      "shadows": [
+        {
+          "bias": -0.00012,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            86.07964482577597,
+            86.07964482577597
+          ],
+          "min": 1006,
+          "mag": 1006
+        },
+        {
+          "bias": -0.00024,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            188.05696961330722,
+            188.05696961330722
+          ],
+          "min": 1003,
+          "mag": 1003
+        },
+        {
+          "bias": -0.00036,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            519.1818538158373,
+            519.1818538158373
+          ],
+          "min": 1003,
+          "mag": 1003
+        }
+      ],
+      "cabinShadow": null
+    },
+    "reference": {
+      "bundle": "c4bd1ecf33aa079010e467a4d6eb230df0edceb49c742c53cbaa7a8dbea0afcb",
+      "shadows": [
+        {
+          "bias": -0.00012,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            11.409038134404929,
+            11.409038134404929
+          ],
+          "min": 1006,
+          "mag": 1006
+        },
+        {
+          "bias": -0.00024,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            188.05696961330722,
+            188.05696961330722
+          ],
+          "min": 1003,
+          "mag": 1003
+        },
+        {
+          "bias": -0.00036,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            519.1818538158373,
+            519.1818538158373
+          ],
+          "min": 1003,
+          "mag": 1003
+        }
+      ],
+      "cabinShadow": null
+    },
+    "cabin-local": {
+      "bundle": "2e46b20979afe0a92abb6fc628083c8517913f83275502d418237f73f70aff1e",
+      "shadows": [
+        {
+          "bias": -0.00012,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            86.07964482577597,
+            86.07964482577597
+          ],
+          "min": 1003,
+          "mag": 1003
+        },
+        {
+          "bias": -0.00024,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            188.05696961330722,
+            188.05696961330722
+          ],
+          "min": 1003,
+          "mag": 1003
+        },
+        {
+          "bias": -0.00036,
+          "normalBias": 0.065,
+          "radius": 1,
+          "size": [
+            2048,
+            2048
+          ],
+          "span": [
+            519.1818538158373,
+            519.1818538158373
+          ],
+          "min": 1003,
+          "mag": 1003
+        }
+      ],
+      "cabinShadow": {
+        "texels": [
+          1024,
+          1024
+        ],
+        "span": 6,
+        "currentWeight": 1,
+        "normalBias": 0.006,
+        "depthBias": -2e-05,
+        "depthAllocated": true,
+        "receivers": [
+          3,
+          4,
+          4
+        ]
+      }
+    }
+  },
+  "timing": {
+    "V5": {
+      "original": {
+        "cpu": [
+          22.399999998509884,
+          21.900000005960464,
+          22.69999999552965,
+          22,
+          21.700000002980232,
+          21.700000002980232,
+          21.899999998509884,
+          22,
+          21.899999998509884,
+          22.5,
+          22,
+          21.69999999552965,
+          21.700000002980232,
+          22.100000001490116,
+          22.5,
+          22.5,
+          22.100000001490116,
+          22,
+          21.899999998509884,
+          21.899999998509884,
+          22,
+          22.299999997019768,
+          21.900000005960464,
+          21.799999997019768,
+          21.69999999552965,
+          21.799999997019768,
+          21.600000001490116,
+          23.200000002980232,
+          22.5,
+          22.400000005960464,
+          21.899999998509884,
+          21.799999997019768
+        ],
+        "gpuActive": [
+          15.925248,
+          15.990784000000001,
+          15.859712000000002,
+          16.121856,
+          15.794175999999998,
+          15.532032000000001,
+          15.597568,
+          15.663103999999999,
+          15.597567999999999,
+          15.663103999999999,
+          15.859712,
+          15.532032,
+          15.728640000000002,
+          15.532032,
+          15.72864,
+          16.318464000000006,
+          16.05632,
+          15.794176000000002,
+          15.728639999999999,
+          15.663104000000002,
+          15.597567999999999,
+          15.335424,
+          15.925247999999998,
+          15.597568,
+          15.597567999999999,
+          15.597567999999999,
+          15.466496,
+          15.794176,
+          16.252928000000008,
+          16.318464000000002,
+          15.925247999999998,
+          15.532032
+        ]
+      },
+      "filter-linear": {
+        "cpu": [
+          22.80000000447035,
+          21.5,
+          21.5,
+          20.399999998509884,
+          20,
+          20.200000002980232,
+          19.80000000447035,
+          20.100000001490116,
+          19.900000005960464,
+          20.100000001490116,
+          20.200000002980232,
+          19.900000005960464,
+          19.899999998509884,
+          19.899999998509884,
+          19.80000000447035,
+          19.899999998509884,
+          19.799999997019768,
+          20.5,
+          19.799999997019768,
+          19.80000000447035,
+          20.100000001490116,
+          19.899999998509884,
+          20,
+          20,
+          20.399999998509884,
+          20,
+          20.899999998509884,
+          19.700000002980232,
+          20,
+          20.299999997019768,
+          19.899999998509884,
+          19.899999998509884
+        ],
+        "gpuActive": [
+          15.794176,
+          15.663103999999999,
+          15.335424000000001,
+          15.138816,
+          14.680064,
+          14.811136,
+          14.417919999999999,
+          14.483455999999999,
+          14.548991999999998,
+          14.155775999999998,
+          14.286847999999999,
+          14.286847999999999,
+          14.286847999999999,
+          14.09024,
+          14.09024,
+          13.893632,
+          14.155776,
+          14.352384,
+          14.221312,
+          14.286847999999999,
+          14.024704,
+          14.286847999999999,
+          14.09024,
+          14.221312,
+          14.614527999999998,
+          14.286847999999999,
+          14.7456,
+          14.155776,
+          14.417919999999999,
+          14.352383999999999,
+          14.417919999999999,
+          13.959168
+        ]
+      },
+      "reference": {
+        "cpu": [
+          21.69999999552965,
+          20.899999998509884,
+          20.900000005960464,
+          21.100000001490116,
+          22.600000001490116,
+          23,
+          23.899999998509884,
+          21.899999998509884,
+          18.799999997019768,
+          19,
+          19.100000001490116,
+          20,
+          19.600000001490116,
+          21.600000001490116,
+          19.30000000447035,
+          20.100000001490116,
+          20.5,
+          20.899999998509884,
+          20.400000005960464,
+          21,
+          20.600000001490116,
+          20.700000002980232,
+          21.399999998509884,
+          21.80000000447035,
+          21.799999997019768,
+          21.799999997019768,
+          21.799999997019768,
+          22.200000002980232,
+          22.100000001490116,
+          22,
+          21.700000002980232,
+          22
+        ],
+        "gpuActive": [
+          15.204352,
+          14.942208,
+          14.876672,
+          14.942207999999999,
+          15.204352,
+          15.466496000000001,
+          16.646144000000003,
+          16.05632,
+          14.942207999999999,
+          13.893631999999998,
+          13.76256,
+          14.09024,
+          14.024703999999998,
+          14.7456,
+          14.155775999999998,
+          14.286847999999999,
+          14.155776,
+          14.548992,
+          14.483455999999997,
+          14.548992,
+          14.942207999999999,
+          14.417919999999999,
+          14.942207999999999,
+          15.335424,
+          15.400960000000001,
+          15.597568,
+          15.335423999999998,
+          15.72864,
+          15.925247999999998,
+          15.663104,
+          15.597568,
+          15.40096
+        ]
+      },
+      "cabin-local": {
+        "cpu": [
+          22.399999998509884,
+          22.700000002980232,
+          23.399999998509884,
+          23.099999994039536,
+          23.399999998509884,
+          24.599999994039536,
+          23.600000001490116,
+          22.899999998509884,
+          21.899999998509884,
+          22.100000001490116,
+          21.900000005960464,
+          23.100000001490116,
+          21.899999998509884,
+          21.899999998509884,
+          22.5,
+          22,
+          22,
+          22.100000001490116,
+          22.19999999552965,
+          22.100000001490116,
+          22.600000001490116,
+          22.100000001490116,
+          22,
+          22.19999999552965,
+          21.899999998509884,
+          24.400000005960464,
+          23.19999999552965,
+          23.799999997019768,
+          23.599999994039536,
+          24.299999997019768,
+          23.5,
+          23.5
+        ],
+        "gpuActive": [
+          15.925247999999998,
+          16.121856,
+          16.187392,
+          16.515072,
+          16.449536,
+          16.973824,
+          17.039360000000006,
+          16.646144,
+          16.056320000000003,
+          15.925247999999998,
+          15.794175999999998,
+          15.990784000000001,
+          15.990783999999998,
+          15.597567999999999,
+          15.925247999999998,
+          15.663103999999997,
+          15.728639999999999,
+          15.990783999999996,
+          15.794176,
+          15.663103999999999,
+          15.990784,
+          15.925247999999998,
+          15.794176,
+          15.532031999999997,
+          15.794175999999998,
+          16.318464000000002,
+          16.580608000000005,
+          16.842752000000004,
+          16.908288000000002,
+          16.973824,
+          16.973824,
+          16.973824000000008
+        ]
+      }
+    },
+    "V7": {
+      "original": {
+        "cpu": [
+          18.799999997019768,
+          19,
+          18.200000002980232,
+          15.800000004470348,
+          16.799999997019768,
+          17.30000000447035,
+          17.600000001490116,
+          17.400000005960464,
+          17.100000001490116,
+          16.5,
+          17.80000000447035,
+          18.100000001490116,
+          18,
+          19.899999998509884,
+          18.5,
+          18.19999999552965,
+          18.599999994039536,
+          18.200000002980232,
+          18.80000000447035,
+          19,
+          18.200000002980232,
+          18.600000001490116,
+          18.200000002980232,
+          17.900000005960464,
+          18.19999999552965,
+          18.099999994039536,
+          18,
+          18.299999997019768,
+          18.100000001490116,
+          18.100000001490116,
+          18.100000001490116,
+          18
+        ],
+        "gpuActive": [
+          12.058624000000002,
+          12.77952,
+          12.910592,
+          12.124160000000002,
+          12.124160000000002,
+          11.927551999999999,
+          11.599872,
+          11.862015999999999,
+          11.927552,
+          12.058624,
+          11.796479999999999,
+          11.862015999999999,
+          12.386304,
+          12.582912,
+          13.041664,
+          12.845056,
+          12.845056,
+          12.845056,
+          12.845056,
+          12.77952,
+          12.976128,
+          13.1072,
+          12.713984,
+          12.648448,
+          12.517376,
+          12.45184,
+          12.386304,
+          12.45184,
+          12.648448,
+          12.386304,
+          12.255232000000001,
+          12.77952
+        ]
+      },
+      "filter-linear": {
+        "cpu": [
+          16.600000001490116,
+          16.5,
+          16.600000001490116,
+          16.299999997019768,
+          16.299999997019768,
+          16.900000005960464,
+          16.5,
+          16.400000005960464,
+          16.200000002980232,
+          16.19999999552965,
+          16.5,
+          16.30000000447035,
+          16.299999997019768,
+          18.899999998509884,
+          16.200000002980232,
+          16.100000001490116,
+          16.400000005960464,
+          16.399999998509884,
+          16.399999998509884,
+          16.600000001490116,
+          16.19999999552965,
+          16.200000002980232,
+          16.400000005960464,
+          16.19999999552965,
+          16.69999999552965,
+          17.399999998509884,
+          17.19999999552965,
+          16.399999998509884,
+          16.200000002980232,
+          16.200000002980232,
+          16.200000002980232,
+          16.200000002980232
+        ],
+        "gpuActive": [
+          11.272192,
+          11.599872,
+          11.206656,
+          11.272192,
+          11.403264,
+          11.4688,
+          11.599872,
+          11.337728,
+          11.14112,
+          11.337728,
+          11.14112,
+          11.010048000000001,
+          11.337728,
+          11.534336,
+          11.599872,
+          11.730944,
+          11.206656,
+          11.206656,
+          11.206656,
+          11.337728,
+          11.337728,
+          11.206656,
+          11.075584000000001,
+          11.403264,
+          11.272192,
+          11.599872000000001,
+          11.534336000000001,
+          11.534336000000001,
+          11.206656,
+          11.272192,
+          11.534336,
+          11.14112
+        ]
+      },
+      "reference": {
+        "cpu": [
+          17.200000002980232,
+          16.600000001490116,
+          16.799999997019768,
+          16.80000000447035,
+          17.100000001490116,
+          16.900000005960464,
+          17.200000002980232,
+          17.700000002980232,
+          17.600000001490116,
+          17.69999999552965,
+          17.599999994039536,
+          18,
+          18.900000005960464,
+          15.700000002980232,
+          15.899999998509884,
+          16.19999999552965,
+          16,
+          15.899999998509884,
+          17,
+          16,
+          16.200000002980232,
+          15.899999998509884,
+          16.100000001490116,
+          15.899999998509884,
+          16.299999997019768,
+          17.30000000447035,
+          15.899999998509884,
+          16,
+          16.100000001490116,
+          16.100000001490116,
+          16.100000001490116,
+          16.200000002980232
+        ],
+        "gpuActive": [
+          11.599872000000001,
+          11.403264,
+          11.337728,
+          11.796479999999999,
+          11.4688,
+          11.862015999999999,
+          11.796480000000003,
+          11.730944000000001,
+          11.79648,
+          12.058624,
+          11.927552000000002,
+          11.862016000000002,
+          12.386304,
+          11.993088,
+          11.4688,
+          11.403264,
+          11.141120000000003,
+          11.075584000000001,
+          11.206656,
+          11.206656,
+          10.944512,
+          10.944512,
+          10.813440000000002,
+          10.944512,
+          10.944512,
+          11.14112,
+          11.075584,
+          10.878976,
+          10.747904,
+          10.747904,
+          11.141119999999999,
+          10.682368
+        ]
+      },
+      "cabin-local": {
+        "cpu": [
+          21.80000000447035,
+          21.19999999552965,
+          20.5,
+          21.299999997019768,
+          19.600000001490116,
+          20.399999998509884,
+          18.899999998509884,
+          19.600000001490116,
+          20.899999998509884,
+          19.600000001490116,
+          24,
+          23,
+          21.299999997019768,
+          22.600000001490116,
+          20.100000001490116,
+          20,
+          19.799999997019768,
+          18.400000005960464,
+          19.399999998509884,
+          20.399999998509884,
+          19.5,
+          18.399999998509884,
+          18.400000005960464,
+          19.200000002980232,
+          18.400000005960464,
+          17.899999998509884,
+          18.100000001490116,
+          18.30000000447035,
+          18.400000005960464,
+          18.700000002980232,
+          18.5,
+          18.5
+        ],
+        "gpuActive": [
+          14.811136,
+          15.138816,
+          15.007744,
+          14.876672,
+          14.417919999999999,
+          14.221312,
+          14.024703999999998,
+          13.828095999999999,
+          13.959168,
+          13.76256,
+          14.942207999999999,
+          15.466496,
+          15.597568,
+          15.532032000000001,
+          15.073279999999999,
+          14.548992,
+          14.614528,
+          13.959168,
+          13.697024,
+          13.697023999999999,
+          13.828095999999999,
+          13.762559999999999,
+          13.369344,
+          13.43488,
+          13.500416,
+          13.238272,
+          12.77952,
+          12.976128,
+          12.713984,
+          12.845056,
+          13.172736,
+          12.976128
+        ]
+      }
+    }
+  }
+}

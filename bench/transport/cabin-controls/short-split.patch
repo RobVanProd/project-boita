@@ -1,0 +1,41 @@
+--- a/src/renderer/shadow-camera.ts
++++ b/src/renderer/shadow-camera.ts
+@@ -1,7 +1,17 @@
+ import { RIGID_SHADOW_LAYER } from './vehicle-shadows';
+-import { Matrix4, PerspectiveCamera, type Camera, type CoordinateSystem, type DirectionalLight } from 'three';
+-import type { NodeBuilder, NodeFrame, WebGPURenderer } from 'three/webgpu';
++import { LinearFilter, Matrix4, PCFShadowMap, PerspectiveCamera, WebGPUCoordinateSystem, type Camera, type CoordinateSystem, type DepthTexture, type DirectionalLight } from 'three';
++import {PCFShadowFilter} from 'three/tsl';
++import type { Node, NodeBuilder, NodeFrame, WebGPURenderer } from 'three/webgpu';
+ import { CSMShadowNode, type CSMShadowNodeData } from 'three/addons/csm/CSMShadowNode.js';
++
++// r181's declared positional signature differs from its implementation, which
++// passes the existing depth texture and three other PCF inputs in one object.
++type PCFInputs = {depthTexture:DepthTexture; shadowCoord:Node; shadow:object; depthLayer:Node};
++const pcfAtShadowCoordinate = PCFShadowFilter as unknown as (inputs:PCFInputs)=>Node;
++function filteredNearCascade(inputs:PCFInputs) {
++  inputs.depthTexture.minFilter=inputs.depthTexture.magFilter=LinearFilter;
++  return pcfAtShadowCoordinate(inputs);
++}
+ 
+ type CSMInitContext = { camera: Camera; renderer: Pick<WebGPURenderer, 'coordinateSystem'> };
+ 
+@@ -54,6 +64,18 @@
+     this.synchronizeCamera();
+     initializeCSM.call(this, { camera: this.shadowCamera, renderer: builder.renderer });
+     for (const light of this.lights) light.shadow!.camera.layers.enable(RIGID_SHADOW_LAYER);
++    if (this.lights.length>1 && this.shadowCoordinateSystem===WebGPUCoordinateSystem && builder.renderer.shadowMap?.type===PCFShadowMap) {
++      // Interpolate depth comparisons within each texel. The existing 17 tap
++      // positions, map extents, depth offset and farther cascades are preserved.
++      Object.assign(this.lights[0].shadow!,{filterNode:filteredNearCascade});
++    }
++  }
++
++  // Offline close-shadow resolution control; the original second and last
++  // split and the 17 comparison positions remain unchanged.
++  _getBreaks() {
++    (CSMShadowNode.prototype as unknown as {_getBreaks:()=>void})._getBreaks.call(this);
++    this.breaks[0] = 8 / Math.min(this.shadowCamera.far,this.maxFar);
+   }
+ 
+   override updateFrustums(): void {
