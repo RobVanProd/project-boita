@@ -103,3 +103,7 @@ Forest and Kim Starr photographed this *Coccoloba uvifera* leaf at Lido Beach. B
 ## Propeller wake coverage
 
 Rijkswaterstaat, Data-ICT-Dienst, Beeldarchief Rijkswaterstaat supplied the photograph *Propeller-wake*. The photographer is uncredited. BIOTA crops the water surface, estimates bubble coverage from linearized luminance, blends the edges into a repeating scalar field and resamples to 512 × 256. The original and derivative are licensed CC BY 3.0 NL. The generator verifies the source JPEG. [Source photograph](https://commons.wikimedia.org/wiki/File:Propeller-wake.jpg) · [License](https://creativecommons.org/licenses/by/3.0/nl/) · [Rebuild script](../scripts/build-wake-coverage.py)
+
+## Driver arms and hands
+
+MakeHuman Community supplies the CC0 base mesh, rig weights and middle-aged male diffuse skin. BIOTA extracts the arm and hand topology, fits it around the pickup steering wheel and crops the original skin to the UVs used on the arm. The rebuild script pins the mesh revision and verifies the downloaded skin, rig and geometry hashes. [Core asset license](https://static.makehumancommunity.org/about/license.html) · [System skin pack](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) · [Rebuild script](../scripts/build-driver-grip.py)

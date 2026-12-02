@@ -478,6 +478,7 @@ export function createVehicles(layout: WorldLayout, fleet?: CityFleet, viewer?:V
       {id:'biota-original-sedan',kind:'vehicle',source:'Original wheel-arch-cut shell, layered paint, glass, interior and rotating wheel geometry in src/world/vehicles.ts',license:'Project original',version:'1',seed:layout.seed,dimensions:[2.37,1.55,4.83] as [number,number,number],count:heroCar.imported?4:5}]),
       {id:'traffic-low-beams',kind:'lighting',source:'Original unshadowed road-projecting spotlights and emissive lenses in src/world/vehicles.ts',license:'Project original',version:'3',seed:layout.seed,count:beams.length},
       {id:'lee-perry-smith-head',kind:'character',source:'Infinite, 3D Head Scan by Lee Perry-Smith via three.js r181',license:'CC-BY-3.0',version:'r181',seed:0,count:1},
+      ...(heroCar.imported?[{id:'makehuman-driver-grip',kind:'character',source:'MakeHuman community CC0 base mesh and system skin, fitted to the CarConcept rim',license:'CC0-1.0',version:'1',seed:0,count:2}]:[]),
       {id:'driver-mannequin',kind:'character-test',source:'Original fitted driver body, work shirt, cap and wheel-contact arm pose',license:'Project original',version:'1',seed:layout.seed,count:1},
       {id:'dashboard-plate-textures',kind:'texture',source:'Original procedural dashboard, plate and sidewall graphics in src/world/vehicles.ts',license:'Project original',version:'1',seed:0,count:9},
     ],

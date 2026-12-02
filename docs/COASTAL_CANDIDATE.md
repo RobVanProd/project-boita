@@ -94,3 +94,16 @@ The clean surface-integrated wake still produced a long, nearly white stripe ast
 ![Noon wash before and after, same boat, camera and simulation time](media/coastal-candidate/propeller-wash.jpg)
 
 In a 52,588-pixel strip astern at 1920 × 1080, pixels above 0.60 display-linear luminance fell from 74.4% to 31.8%. The registered clip shows openings in the wash as the launch turns. This measures the white stripe in this view. A physical foam fraction, the shoreline breakers and the heavy tour cost require separate checks. [Capture and region](media/coastal-candidate/propeller-wash.json) · [Six seconds in motion](media/coastal-candidate/propeller-wash.mp4) · [Image credit](ASSET_LICENSES.md#propeller-wake-coverage)
+
+### Driver contact with the steering wheel
+
+The sleeve, elbow, wrist and fingers now move on a continuous skin. Both hands follow the actual cross-section of the imported steering wheel as it turns. This includes the flattened portion of the wheel. Nine interpolated grip shapes allowed the fingers to pass over 12 mm into the rim between their fitted poses. The released fit samples the two rim meshes together and adjusts the pads as a hand changes its contact point.
+
+An independent triangle-distance check sampled both hands at 55 wheel angles spanning −2.8 to +2.8 radians. None of the 188,210 sampled digit vertices fell inside the rim. Each finger came within 3.38 mm or less at every sampled pose. Of 325,160 triangle centroids, 21 fell inside, to a maximum depth of 0.36 mm. Contact between samples and real-time cost require separate checks. [Summary](media/coastal-candidate/driver-grip.json) · [Per-pose results](media/coastal-candidate/driver-grip-poses.json.gz) · [Mesh and texture credits](ASSET_LICENSES.md#driver-arms-and-hands)
+
+Rebuild the fitted geometry and reproduce the measurement from the project root.
+
+```sh
+python scripts/build-driver-grip.py bench/results/driver-input src/world/driver-grip.json public/assets/driver/hand-albedo.jpg
+node --import tsx bench/transport/driver-rim-contact.ts bench/results/driver-input/grip-digits.json bench/results/driver-input/rim-poses.json 55
+```

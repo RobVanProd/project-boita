@@ -1,0 +1,15 @@
+{
+  "sample": "55 uniformly spaced wheel angles from -2.8 to +2.8 radians, both hands, fixed t=42. All five digits per hand. Independent BVH in neutral wheel coordinates.",
+  "inputMesh": "public/assets/vehicles/carconcept/CarConcept.gltf",
+  "angularPoses": 55,
+  "handPoses": 110,
+  "vertexSamples": 188210,
+  "insideVertices": 0,
+  "largestVertexDepthMm": 0,
+  "largestNearestDigitGapMm": 3.38,
+  "centroidSamples": 325160,
+  "insideCentroids": 21,
+  "largestCentroidDepthMm": 0.36029753639871265,
+  "geometrySha256": "7cab75846fcced1033df0263f912614289c34564d634fce2da2007a2d7b84444",
+  "skinSha256": "0ac280ab1c7adfa12dfe91bf9259a5138102b9f0f44e18768dc4d1a89625fbef"
+}
