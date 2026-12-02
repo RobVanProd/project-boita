@@ -11,20 +11,20 @@ type Point = [number, number];
 type Triangle = [number, number, number, number, number, number, number, number, number];
 
 /** Sample the actual triangulation, including the concrete joint recesses and the graded bank. */
-export function vergeSupportSampler(layout: WorldLayout, substrates: BufferGeometry[], width = .8) {
-  const minX = Math.min(layout.roadX(START), layout.roadX(END)) + WALK_EDGE - .8;
-  const maxX = Math.max(layout.roadX(START), layout.roadX(END)) + WALK_EDGE + width;
+export function vergeSupportSampler(layout: WorldLayout, substrates: BufferGeometry[], width = .8, fromZ = START, toZ = END) {
+  const minX = Math.min(layout.roadX(fromZ), layout.roadX(toZ)) + WALK_EDGE - .8;
+  const maxX = Math.max(layout.roadX(fromZ), layout.roadX(toZ)) + WALK_EDGE + width;
   const faces: Triangle[] = [];
   for (const g of substrates) {
     if (!g.boundingBox) g.computeBoundingBox();
     const b = g.boundingBox!;
-    if (b.max.x < minX || b.min.x > maxX || b.max.z < START || b.min.z > END) continue;
+    if (b.max.x < minX || b.min.x > maxX || b.max.z < fromZ || b.min.z > toZ) continue;
     const p = g.getAttribute('position'), index = g.index;
     const count = index?.count ?? p.count;
     for (let i = 0; i < count; i += 3) {
       const a = index ? index.getX(i) : i, b = index ? index.getX(i + 1) : i + 1, c = index ? index.getX(i + 2) : i + 2;
       const x = p.getX(a), z = p.getZ(a), bx = p.getX(b), bz = p.getZ(b), cx = p.getX(c), cz = p.getZ(c);
-      if (Math.max(x,bx,cx) < minX || Math.min(x,bx,cx) > maxX || Math.max(z,bz,cz) < START || Math.min(z,bz,cz) > END) continue;
+      if (Math.max(x,bx,cx) < minX || Math.min(x,bx,cx) > maxX || Math.max(z,bz,cz) < fromZ || Math.min(z,bz,cz) > toZ) continue;
       if (Math.abs((bx-x)*(cz-z)-(bz-z)*(cx-x)) < 1e-9) continue;
       faces.push([x,p.getY(a),z,bx,p.getY(b),bz,cx,p.getY(c),cz]);
     }

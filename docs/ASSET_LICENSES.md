@@ -48,6 +48,11 @@ The private derived assets have individual SHA-256 hashes in the local fleet man
 
 ## Detailed coastal trees
 
+The street canopy uses four derived sprays composed from Island Tree 02 leaf photographs by Rob Tuytel and Rico Cilliers. The original scan and the four-spray derivative are registered in the [foliage source record](../public/assets/vegetation/station-oak/source.json).
+
+The station tree has an original continuous scaffold and uses Charlotte Baglioni’s CC0 Jolcham Oak Bark 01 scan. BIOTA uses its 1024 × 2048 base color, tangent-space OpenGL normal and roughness maps. The photographed area covers 1 × 2 metres. The register includes the original download URLs and SHA-256 digests. [Poly Haven source](https://polyhaven.com/a/jolcham_oak_bark_01) · [Material register](../assets/materials.json)
+
+
 [Island Tree 02](https://polyhaven.com/a/island_tree_02) comes from Poly Haven under **CC0-1.0**. **Rob Tuytel** performed scanning and processing; **Rico Cilliers** performed cleanup and processing. Four placed instances share the derived mesh and maps. BIOTA reduces the authored source to 95,000 triangles, roots and orients it in metres, packs leaf opacity, preserves the branch texture transform, and adds its own wind and thin-leaf lighting.
 
 `public/assets/vegetation/island_tree_02/` contains the CC0 text, attribution, exact source and retained-file checksums, geometry audit and derived runtime files. `scripts/import-island-tree.py` and `scripts/export-island-tree.py` reproduce the derivation. The original full-resolution Blender source is not redistributed in the runtime folder. The derived asset's name includes `lod2`, but this does not imply runtime LOD selection or validated projected error.

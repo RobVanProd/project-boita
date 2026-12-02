@@ -396,6 +396,40 @@
     ]
   },
   {
+    "id": "jolcham_oak_bark_01",
+    "source": "https://polyhaven.com/a/jolcham_oak_bark_01",
+    "license": "CC0-1.0",
+    "licenseSource": "https://polyhaven.com/license",
+    "physicalWidthMetres": 1.0,
+    "resolution": 1024,
+    "files": [
+      {
+        "path": "public/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_diff_1k.jpg",
+        "sha256": "08c26b3ea38718dfc3902d0889ac06e2ce0ae9cddb31d8988723eee1780a71c8",
+        "bytes": 1936622,
+        "channel": "diff",
+        "colorSpace": "sRGB"
+      },
+      {
+        "path": "public/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_nor_gl_1k.jpg",
+        "sha256": "bdc5a310b183fdb3dee4c2c8871b15f57f2fbbaf68253a73303d8320976b1826",
+        "bytes": 2691523,
+        "channel": "nor_gl",
+        "colorSpace": "linear"
+      },
+      {
+        "path": "public/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_rough_1k.jpg",
+        "sha256": "070f859c0c86dbb9d75d53cb885e07e9c3d8a0385fe82ab1c3083032aff7f31a",
+        "bytes": 799081,
+        "channel": "rough",
+        "colorSpace": "linear"
+      }
+    ]
+  },
+  {
     "id": "dry_decay_leaves",
     "author": "Amal Kumar",
     "source": "https://polyhaven.com/a/dry_decay_leaves",

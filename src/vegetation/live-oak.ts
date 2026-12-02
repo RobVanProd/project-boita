@@ -1,4 +1,6 @@
 import { BufferGeometry, CatmullRomCurve3, Color, Float32BufferAttribute, Vector3 } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { stationScaffold } from './station-oak';
 import { seededRandom } from '../core/random';
 import { PlantGeometry } from './geometry';
 import type { PlantVariant } from './species';
@@ -39,7 +41,7 @@ function connectShoots(wood:PlantGeometry, root:Vector3, shoots:Shoot[], bark:Co
   if (shoots.length === 1) {
     const {base,direction} = shoots[0];
     const neck = base.clone().addScaledVector(direction, -Math.min(.12, root.distanceTo(base)*.28));
-    wood.tube([root,root.clone().lerp(neck,.56),neck,base], [.009,.007,.0055,.0045], bark, 4);
+    wood.tube([root,neck,base], [.009,.0055,.0045], bark, 4);
     return;
   }
   const min=shoots[0].base.clone(), max=min.clone(), mean=new Vector3();
@@ -71,78 +73,68 @@ export function makeLiveOak(seed: number, reduced: boolean, connectedCrown = fal
   const reach = height * [.58, .82, .72][habit];
   const sweep = rng() * Math.PI * 2, wood = new PlantGeometry(height, .97, connectedCrown), foliage = new PlantGeometry(height);
   const bark = new Color(['#756c56', '#665e4f', '#787161'][habit]);
-  function limb(points:Vector3[], radii:number[], sides:number, roughness=0) {
-    if(!connectedCrown || points.length<3){wood.tube(points,radii,bark,sides,roughness);return;}
-    const steps=(points.length-1)*4, smooth=new CatmullRomCurve3(points).getPoints(steps);
-    const thickness=smooth.map((_,i)=>{
-      const u=i/4, j=Math.floor(u);
-      return radii[j]+((radii[j+1]??radii[j])-radii[j])*(u-j);
-    });
-    wood.tube(smooth,thickness,bark,Math.max(sides,8),roughness*.7);
-  }
+  const scaffold=connectedCrown?stationScaffold(sweep,rng,height):null;
+  const masses: LeafMass[] = scaffold?.masses ?? [];
   const point = (from: Vector3, azimuth: number, distance: number, lift: number) =>
     from.clone().add(new Vector3(Math.cos(azimuth) * distance, lift, Math.sin(azimuth) * distance));
-  // The trunk terminates in a major fork. Lower scaffold limbs arise at
-  // different heights along the same curved stem and continue into the crown.
-  const base = new Vector3(0, -.20, 0);
-  const knee = point(base, sweep + .8, .18, height * .16);
-  const fork = point(knee, sweep, [.13, .39, .77][habit], height * [.23, .11, .16][habit]);
-  const girth = height * [.046, .062, .053][habit];
-  limb([base, knee, fork], [girth * 1.54, girth, girth * .83], 8, .13);
-  for (let i = 0; i < 5; i++) {
-    const a = sweep + (i + rng() * .55) * Math.PI * 2 / 5;
-    const buttress = point(base, a, girth * 1.30, .28);
-    wood.tube([knee.clone().lerp(base, .54), buttress, point(base, a, girth * (2.1 + rng() * .75), -.13)],
-      [girth * .51, girth * .38, .035], bark, 5, .09);
-  }
+  if(!scaffold){
+    const limb=(points:Vector3[],radii:number[],sides:number,roughness=0)=>wood.tube(points,radii,bark,sides,roughness);
+    // The trunk terminates in a major fork. Lower scaffold limbs arise at
+    // different heights along the same curved stem and continue into the crown.
+    const base = new Vector3(0, -.20, 0);
+    const knee = point(base, sweep + .8, .18, height * .16);
+    const fork = point(knee, sweep, [.13, .39, .77][habit], height * [.23, .11, .16][habit]);
+    const girth = height * [.046, .062, .053][habit];
+    limb([base, knee, fork], [girth * 1.54, girth, girth * .83], 8, .13);
+    for (let i = 0; i < 5; i++) {
+      const a = sweep + (i + rng() * .55) * Math.PI * 2 / 5;
+      const buttress = point(base, a, girth * 1.30, .28);
+      wood.tube([knee.clone().lerp(base, .54), buttress, point(base, a, girth * (2.1 + rng() * .75), -.13)],
+        [girth * .51, girth * .38, .035], bark, 5, .09);
+    }
 
-  const masses: LeafMass[] = [];
-  const limbs = [4, 6, 5][habit];
-  for (let i = 0; i < limbs; i++) {
-    const a = sweep + i * Math.PI * 2 / limbs + (rng() - .5) * .73;
-    const leader = i === 0 || (habit === 0 && i === 2);
-    const len = reach * (leader ? .52 : .83 + rng() * .39) * (1 + (habit === 2 ? .30 : .09) * Math.cos(a - sweep));
-    const takeoff = leader ? fork : knee.clone().lerp(fork, .05 + rng() * .93);
-    const elbow = point(takeoff, a - .26 + rng() * .52, len * .37, height * (leader ? .27 : .07 + rng() * .14));
-    const wrist = point(elbow, a + (rng() - .5) * .8, len * .39, height * (leader ? .18 : -.06 + rng() * .14));
-    const tip = point(wrist, a + (rng() - .5) * .66, len * .25, height * (.10 + rng() * .11));
-    const scaffold = new CatmullRomCurve3([takeoff, elbow, wrist, tip]);
-    limb(scaffold.getPoints(6), [girth * (leader ? .82 : .60), girth * .55, girth * .49,
-      girth * .39, girth * .31, girth * .21, .065], reduced ? 5 : 6, .09);
 
-    // Inner laterals retain a shaded lower tier between the outer sprays
-    // and the top of the leader. Their tips turn back towards neighbouring limbs.
-    const inward = a + (i % 2 ? -1 : 1) * (1.72 + rng() * .53);
-    const inside = point(elbow, inward, reach * (.13 + rng() * .15), height * (.13 + rng() * .08));
-    const spray = point(inside, inward + .36, reach * .14, height * .08);
-    limb([elbow, inside, spray], [girth * .24, girth * .12, .023], reduced ? 4 : 5);
-    masses.push({center: spray, radius: reach * .34, depth: reach * .29, heading: inward, length: 1.05});
+    const limbs = [4, 6, 5][habit];
+    for (let i = 0; i < limbs; i++) {
+      const a = sweep + i * Math.PI * 2 / limbs + (rng() - .5) * .73;
+      const leader = i === 0 || (habit === 0 && i === 2);
+      const len = reach * (leader ? .52 : .83 + rng() * .39) * (1 + (habit === 2 ? .30 : .09) * Math.cos(a - sweep));
+      const takeoff = leader ? fork : knee.clone().lerp(fork, .05 + rng() * .93);
+      const elbow = point(takeoff, a - .26 + rng() * .52, len * .37, height * (leader ? .27 : .07 + rng() * .14));
+      const wrist = point(elbow, a + (rng() - .5) * .8, len * .39, height * (leader ? .18 : -.06 + rng() * .14));
+      const tip = point(wrist, a + (rng() - .5) * .66, len * .25, height * (.10 + rng() * .11));
+      const scaffold = new CatmullRomCurve3([takeoff, elbow, wrist, tip]);
+      limb(scaffold.getPoints(6), [girth * (leader ? .82 : .60), girth * .55, girth * .49,
+        girth * .39, girth * .31, girth * .21, .065], reduced ? 5 : 6, .09);
 
-    for (let j = 0; j < 4; j++) {
-      const forkHeading = a + (j % 2 === 0 ? -1 : 1) * (.57 + rng() * .88);
-      const stem = j < 2 ? elbow.clone().lerp(wrist, .23 + rng() * .62) : wrist.clone().lerp(tip, .36 + rng() * .56);
-      const forkReach = reach * (.24 + rng() * .27);
-      const inner = point(stem, forkHeading, forkReach * .48, height * (.025 + rng() * .077));
-      const outer = point(inner, forkHeading + (rng() - .5) * .75, forkReach * .52, height * (.06 + rng() * .119));
-      if (reduced && j >= 2) wood.tube([stem, outer], [girth * .23, .021], bark, 4);
-      else {
-        let attached=stem;
-        if(connectedCrown){
-          // The lateral originates on the curved scaffold; its crown stays at
-          // the measured location even where the old chord missed the wood.
-          const nearby=scaffold.getPoints(36);
-          attached=nearby.reduce((best,p)=>p.distanceToSquared(stem)<best.distanceToSquared(stem)?p:best,nearby[0]);
+      // Inner laterals retain a shaded lower tier between the outer sprays
+      // and the top of the leader. Their tips turn back towards neighbouring limbs.
+      const inward = a + (i % 2 ? -1 : 1) * (1.72 + rng() * .53);
+      const inside = point(elbow, inward, reach * (.13 + rng() * .15), height * (.13 + rng() * .08));
+      const spray = point(inside, inward + .36, reach * .14, height * .08);
+      limb([elbow, inside, spray], [girth * .24, girth * .12, .023], reduced ? 4 : 5);
+      masses.push({center: spray, radius: reach * .34, depth: reach * .29, heading: inward, length: 1.05});
+
+      for (let j = 0; j < 4; j++) {
+        const forkHeading = a + (j % 2 === 0 ? -1 : 1) * (.57 + rng() * .88);
+        const stem = j < 2 ? elbow.clone().lerp(wrist, .23 + rng() * .62) : wrist.clone().lerp(tip, .36 + rng() * .56);
+        const forkReach = reach * (.24 + rng() * .27);
+        const inner = point(stem, forkHeading, forkReach * .48, height * (.025 + rng() * .077));
+        const outer = point(inner, forkHeading + (rng() - .5) * .75, forkReach * .52, height * (.06 + rng() * .119));
+        if (reduced && j >= 2) wood.tube([stem, outer], [girth * .23, .021], bark, 4);
+        else {
+          limb([stem, inner, outer], [girth * .23, girth * .12, .021], reduced ? 4 : 5, .08);
         }
-        limb([attached, inner, outer], [girth * .23, girth * .12, .021], reduced ? 4 : 5, .08);
-      }
-      const radius = reach * (.23 + rng() * .13);
-      masses.push({center: outer, radius, depth: radius * (.49 + rng() * .31), heading: forkHeading, length: 1.2 + rng() * .34});
-      if (j < 2) {
-        const innerTip = point(inner, forkHeading + 1.48, radius * .72, radius * .52);
-        if (!reduced) wood.tube([inner, innerTip], [.065, .016], bark, 4);
-        masses.push({center: innerTip, radius: radius * .83, depth: radius * .48, heading: forkHeading + 1.48, length: 1.21});
+        const radius = reach * (.23 + rng() * .13);
+        masses.push({center: outer, radius, depth: radius * (.49 + rng() * .31), heading: forkHeading, length: 1.2 + rng() * .34});
+        if (j < 2) {
+          const innerTip = point(inner, forkHeading + 1.48, radius * .72, radius * .52);
+          if (!reduced) wood.tube([inner, innerTip], [.065, .016], bark, 4);
+          masses.push({center: innerTip, radius: radius * .83, depth: radius * .48, heading: forkHeading + 1.48, length: 1.21});
+        }
       }
     }
+
   }
 
   const palette = ['#485c35', '#536b3c', '#5d7340', '#637747'].map(tone => new Color(tone));
@@ -190,5 +182,11 @@ export function makeLiveOak(seed: number, reduced: boolean, connectedCrown = fal
     face.lerp(guide, .62).normalize(); normals.setXYZ(i, face.x, face.y, face.z);
   }
   if(connectedCrown)attachCards(leaves,height);
-  return {bark: wood.build(), leaves, height};
+  const twigs=wood.build();
+  if(!scaffold)return {bark:twigs,leaves,height};
+  const barkGeometry=mergeGeometries([scaffold.geometry,twigs])!;
+  barkGeometry.userData.scaffoldVertices=scaffold.geometry.attributes.position.count;
+  barkGeometry.userData.scaffoldTriangles=scaffold.geometry.index!.count/3;
+  scaffold.geometry.dispose();twigs.dispose();
+  return {bark:barkGeometry,leaves,height};
 }

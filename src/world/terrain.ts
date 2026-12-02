@@ -78,7 +78,17 @@ export function createTerrain(layout: WorldLayout): WorldSystem {
   // Wear removes living cover and exposes packed earth. The same coverage controls
   // albedo, roughness and tangent normal, from the footpath centre to its ragged margin.
   const backgroundSoil=sparseAmount.oneMinus().mul(pathMargin.mul(.23).oneMinus()).mul(trafficWear.mul(.98).oneMinus()).oneMinus();
-  const soilFraction=mix(backgroundSoil,station.r.oneMinus(),station.g);
+  // Intermediate runners use the same establishment field on the sloped bank.
+  // Keep soil between colonies, and blend back into the original ten-metre patch.
+  const marginWidth=eastOffset.sub(6.21);
+  const marginExtent=smoothstep(-36,-33,p.z).mul(smoothstep(-10,-7,p.z).oneMinus())
+    .mul(smoothstep(.04,.24,marginWidth)).mul(smoothstep(3.6,4.6,marginWidth).oneMinus());
+  const colonySignal=p.z.mul(1.37).add(marginWidth.mul(2.3)).add(p.z.mul(.49).sin().mul(.8)).sin()
+    .mul(marginWidth.mul(3.5).sub(p.z.mul(.51)).cos());
+  const colony=smoothstep(-.48,.58,colonySignal);
+  const established=smoothstep(.28,.72,cover).mul(.74).add(.18).mul(colony.mul(.47).add(.53));
+  const marginSoil=mix(backgroundSoil,established.oneMinus(),marginExtent.mul(station.g.oneMinus()));
+  const soilFraction=mix(marginSoil,station.r.oneMinus(),station.g);
   const grassColor=texture(grass,grassUV).rgb;
   const soilColor=texture(soilPhoto,soilUV).rgb;
   const sandColor=texture(sand,sandUV).rgb;

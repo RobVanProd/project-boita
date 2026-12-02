@@ -1,15 +1,18 @@
+import { stationSurroundings } from './station-surroundings';
 import {
   CanvasTexture, Color, DoubleSide, Group, InstancedMesh, Matrix4, Mesh,
   PerspectiveCamera, Quaternion, RepeatWrapping, SRGBColorSpace, Vector2, Vector3,
 } from 'three';
 import { MeshStandardNodeMaterial } from 'three/webgpu';
-import { uniform } from 'three/tsl';
+import { renderGroup, uniform } from 'three/tsl';
 import type { AssetRecord, EnvironmentState, WorldLayout, WorldSystem } from '../core/types';
 import { buildStationTurf, ROOTED_VERGE, stationCover } from '../world/station-groundcover';
 import { VERGE_OAK } from '../world/layout';
 import { footpathDistance } from '../world/footpath';
 import { seededRandom, smoothstep } from '../core/random';
 import { makeBroadleaf, makeCabbagePalm, makeGrass, makePalm, makePalmetto, makeVergeRosette } from './species';
+import { stationFoliage } from './station-oak-foliage';
+import { materialTexture, stationOakSprigTexture } from '../materials/textures';
 import { makeLiveOak } from './live-oak';
 import type { PlantVariant } from './species';
 import { ThinLeafMaterial } from './material';
@@ -25,7 +28,9 @@ interface Placement { x: number; z: number; angle: number; scale: number }
 export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSystem {
   const group = new Group(); group.name = 'Coastal vegetation';
   const random = seededRandom(layout.seed + 347);
-  const clock = uniform(0), wind = uniform(1), previousClock = uniform(0), previousWind = uniform(1);
+  // Every plant observes the same current and previous wind state in a pass.
+  const clock = uniform(0).setGroup(renderGroup), wind = uniform(1).setGroup(renderGroup);
+  const previousClock = uniform(0).setGroup(renderGroup), previousWind = uniform(1).setGroup(renderGroup);
   const windPosition = (grass = false) => coastalWindPosition(clock, wind, previousClock, previousWind, grass);
 
   const barkMaterial = new MeshStandardNodeMaterial({ color: '#ffffff', roughness: .94, vertexColors: true });
@@ -65,14 +70,30 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
 
   const oakBarkMaterial = barkMaterial.clone(); oakBarkMaterial.map = createOakBarkTexture();
   oakBarkMaterial.positionNode = barkMaterial.positionNode;
+  const stationLeaves=new ThinLeafMaterial(leafParameters,.00023);
+  stationLeaves.positionNode=leafMaterial.positionNode;
+  if(typeof document!=='undefined'){
+    stationLeaves.map=stationOakSprigTexture();stationLeaves.alphaTest=LEAF_ALPHA_THRESHOLD;
+    stationLeaves.alphaToCoverage=true;
+  }
+  const stationBark=oakBarkMaterial.clone();
+  stationBark.positionNode=barkMaterial.positionNode;
+  if(typeof document!=='undefined'){
+    stationBark.map=materialTexture('jolcham_oak_bark_01','diff');
+    stationBark.normalMap=materialTexture('jolcham_oak_bark_01','nor_gl');
+    stationBark.roughnessMap=materialTexture('jolcham_oak_bark_01','rough');
+    stationBark.roughness=1;
+  }
   const meshes: InstancedMesh[] = [];
   let treeCount = 0, shrubCount = 0, grassCount = 0, grassCellCount = 0;
   const matrix = new Matrix4(), quaternion = new Quaternion(), up = new Vector3(0, 1, 0);
   function installBatch(name: string, variant: PlantVariant, placements: Placement[]) {
     if (!placements.length) return;
-    const bark = new InstancedMesh(variant.bark, name === 'Coastal live oak' ? oakBarkMaterial : barkMaterial, placements.length);
+    const oakSurface=variant.bark.userData.scaffoldTriangles ? stationBark : oakBarkMaterial;
+    const bark = new InstancedMesh(variant.bark, name === 'Coastal live oak' ? oakSurface : barkMaterial, placements.length);
     const foliageMaterial = (name === 'Saw palmetto' || name === 'Cabbage palm') ? fanMaterial : name.toLowerCase().includes('palm') ? palmMaterial : name === 'Sea grape' ? grapeMaterial : leafMaterial;
-    const leaves = new InstancedMesh(variant.leaves, foliageMaterial, placements.length);
+    const station=Boolean(variant.bark.userData.scaffoldTriangles);
+    const leaves = new InstancedMesh(station?stationFoliage(variant.leaves,variant.height):variant.leaves,station?stationLeaves:foliageMaterial,placements.length);
     bark.name = `${name}: wood`; leaves.name = `${name}: leaves`;
     for (const mesh of [bark, leaves]) {
       mesh.castShadow = true; mesh.receiveShadow = true;
@@ -206,12 +227,12 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
 
   const bufferSize = new Vector2();
   const groundNormal = new Vector3(), root = new Vector3(), scale = new Vector3(), yaw = new Quaternion();
-  function placeGroundCover(mesh: InstancedMesh, placements: Placement[]) {
+  function placeGroundCover(mesh: InstancedMesh, placements: Placement[], ground=layout.heightAt) {
     placements.forEach((p, i) => {
-      groundNormal.set(layout.heightAt(p.x - .2, p.z) - layout.heightAt(p.x + .2, p.z), .4,
-        layout.heightAt(p.x, p.z - .2) - layout.heightAt(p.x, p.z + .2)).normalize();
+      groundNormal.set(ground(p.x - .2, p.z) - ground(p.x + .2, p.z), .4,
+        ground(p.x, p.z - .2) - ground(p.x, p.z + .2)).normalize();
       quaternion.setFromUnitVectors(up, groundNormal).multiply(yaw.setFromAxisAngle(up, p.angle));
-      root.set(p.x, layout.heightAt(p.x, p.z), p.z); scale.setScalar(p.scale);
+      root.set(p.x, ground(p.x, p.z), p.z); scale.setScalar(p.scale);
       matrix.compose(root, quaternion, scale); mesh.setMatrixAt(i, matrix);
     });
     mesh.instanceMatrix.needsUpdate = true; mesh.computeBoundingSphere(); mesh.computeBoundingBox();
@@ -242,6 +263,16 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
     mesh.userData.assetId='polyhaven-grass-medium-02';
     mesh.name='Rooted roadside turf';mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);
     meshes.push(mesh);
+  }
+  if(rooted && photographicVerge) {
+    const margin=stationSurroundings(layout,gradedTerrain);
+    for(const [strip,placements] of margin.strips){
+      const mesh=new InstancedMesh(margin.geometry,photographicVerge.material,placements.length);
+      mesh.name='Station margin grass '+strip;mesh.receiveShadow=true;
+      placeGroundCover(mesh,placements,margin.ground);
+      thinSubpixelGrass(mesh,placements.length,.009);
+      group.add(mesh);meshes.push(mesh);
+    }
   }
   function retainTallClump(plant:Placement) {
     if(!rooted || plant.z<ROOTED_VERGE.start || plant.z>ROOTED_VERGE.end)return true;
@@ -323,6 +354,8 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
   const detailedCount = detailedTrees.asset?.count ?? 0; treeCount += detailedCount;
   const assets: AssetRecord[] = [
     {id: 'biota-palm-mesh-v1', kind: 'vegetation', source: 'Original pinnate crowns and curved pinna atlas: src/vegetation/palm-crowns.ts and textures.ts', license: 'Project-owned original', version: '2', seed: 500, count: palmPlacements.flat().length},
+    {id:'polyhaven-jolcham-oak-bark-01',kind:'material',source:'https://polyhaven.com/a/jolcham_oak_bark_01',
+      license:'CC0-1.0',version:'1k original diffuse, normal and roughness',seed:0,count:1},
     {id: 'biota-live-oak-v1', kind: 'vegetation', source: 'Original coastal live oak forms: src/vegetation/live-oak.ts', license: 'Project-owned original', version: '2', seed: 800, count: oakPlacements.flat().length},
     {id: 'biota-shrub-biome-v1', kind: 'vegetation', source: 'Original procedural mesh: src/vegetation/species.ts', license: 'Project-owned original', version: '1', seed: 900, count: shrubCount - palmettos.length},
     {id: 'biota-cabbage-palm', kind: 'vegetation', source: 'Original braced Sabal trunks, three costapalmate crowns: src/vegetation/species.ts and palm-crowns.ts', license: 'Project-owned original', version: '2', seed: 1373, count: nurseryPalms.length},
@@ -345,6 +378,6 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
       previousClock.value = clock.value; previousWind.value = wind.value;
       clock.value = environment.time; wind.value = environment.wind;
     },
-    dispose() { photographicVerge?.material.dispose(); for (const geometry of new Set(meshes.map(m => m.geometry))) geometry.dispose(); meshes.forEach(m => m.dispose()); oakBarkMaterial.map?.dispose(); oakBarkMaterial.dispose(); barkMaterial.map?.dispose(); oakTexture?.dispose(); grapeTexture?.dispose(); palmTexture?.dispose(); fanMaterial.dispose(); detailedTrees.textures.forEach(t => t.dispose()); detailedTrees.materials.forEach(m => m.dispose()); barkMaterial.dispose(); leafMaterial.dispose(); palmMaterial.dispose(); grapeMaterial.dispose(); grassMaterial.dispose(); },
+    dispose() { photographicVerge?.material.dispose(); for (const geometry of new Set(meshes.map(m => m.geometry))) geometry.dispose(); meshes.forEach(m => m.dispose()); stationLeaves.dispose(); stationBark.dispose(); oakBarkMaterial.map?.dispose(); oakBarkMaterial.dispose(); barkMaterial.map?.dispose(); oakTexture?.dispose(); grapeTexture?.dispose(); palmTexture?.dispose(); fanMaterial.dispose(); detailedTrees.textures.forEach(t => t.dispose()); detailedTrees.materials.forEach(m => m.dispose()); barkMaterial.dispose(); leafMaterial.dispose(); palmMaterial.dispose(); grapeMaterial.dispose(); grassMaterial.dispose(); },
   };
 }

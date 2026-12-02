@@ -121,16 +121,17 @@ export function createPennywort(layout: WorldLayout) {
       const centre = base.clone().addScaledVector(across, (joint % 2 ? 1 : -1) * .031);
       centre.y = .025 + random() * .044;
       plant.blade(base, centre, .0028, stemColor);
-      const radius = .025 + random() * .024;
+      const radius = (.012 + random() ** 1.3 * .024) * (.72 + joint * .09);
+      const aspect = .68 + random() * .39, fold = .12 + random() * .32;
       const face = new Color(['#70833f','#657b39','#536d37','#7a8847'][Math.floor(random() * 4)]);
       const axis = plant.vertex(centre, face.clone().multiplyScalar(.75));
       const rim: number[] = [];
       const tilt = random() * .65 - .28;
-      for (let k = 0; k < 9; k++) {
-        const t = -k * Math.PI * 2 / 9, r = radius * (.93 + random() * .17);
+      for (let k = 0; k < 14; k++) {
+        const t = -k * Math.PI * 2 / 14, r = radius * (.94 + random() * .08) * (k % 2 ? .87 : 1);
         const leaf = centre.clone().addScaledVector(along, Math.cos(t) * r)
-          .addScaledVector(across, Math.sin(t) * r * .87);
-        leaf.y += radius * (.12 + tilt * Math.cos(t) + (k % 2) * .12);
+          .addScaledVector(across, Math.sin(t) * r * aspect);
+        leaf.y += radius * (fold + tilt * Math.cos(t) + .12 * Math.sin(2*t) + (k % 2) * .06);
         rim.push(plant.vertex(leaf, face));
       }
       for (let k = 0; k < rim.length; k++) plant.indices.push(axis, rim[k], rim[(k + 1) % rim.length]);

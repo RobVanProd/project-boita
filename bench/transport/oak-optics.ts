@@ -1,3 +1,4 @@
+import {stationSprigGuides} from '../../src/vegetation/station-oak-foliage';
 import {enableLeafBackside} from './leaf-sky';
 import type {CoastalIrradiance} from '../../src/atmosphere/irradiance';
 import {BufferAttribute,BufferGeometry,Color,Float32BufferAttribute,InstancedMesh,Matrix4,MeshPhysicalMaterial,Scene,SRGBColorSpace,TextureLoader,Vector3} from 'three';
@@ -146,10 +147,11 @@ export async function prepareOakOptics(scene:Scene,mode:string){
     }
     const transform=new Matrix4();leaves.getMatrixAt(0,transform);
     // The mesh packs a normalized rest-height bend, including at the stem vertex.
-    const y=leaves.geometry.attributes.position, b=leaves.geometry.attributes.bend;
+    const guides=stationSprigGuides(leaves.geometry);
+    const y=guides.attributes.position, b=guides.attributes.bend;
     let sample=0;while(b.getX(sample)<=0||b.getX(sample)>=1)sample++;
     const height=y.getY(sample)/b.getX(sample);
-    const spray=scanOakSprays(leaves.geometry,transform,height);
+    const spray=scanOakSprays(guides,transform,height);
     const merged=mergeGeometries([bark.geometry,spray.wood]);
     if(!merged)throw Error('Could not combine registered oak shoots');
     leaves.geometry=spray.geometry;bark.geometry=merged;

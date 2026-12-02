@@ -1,3 +1,4 @@
+import { stationSurroundings } from '../src/vegetation/station-surroundings';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster } from 'three';
@@ -52,4 +53,20 @@ test('the turf mask fades outside the station, exposes the worn seam and follows
   assert.ok(sample(-21.68, .04).cover < .05 && sample(-21.68, .75).cover > .8);
   assert.ok(sample(-25.2, 1).shade > sample(-19, 1).shade + .3);
   assert.ok(sample(-19, 1).cover > sample(-25.2, 1).cover);
+});
+
+test('intermediate runners stay rooted outside continuous near cover at a lower triangle density', () => {
+  const terrain = buildTerrainTiles(layout, 520, 660, 400, 400, -8, 0);
+  const margin = stationSurroundings(layout,terrain);
+  const sites = [...margin.strips.values()].flat();
+  const trianglesPerRunner = margin.geometry.index!.count / 3;
+  assert.ok(sites.length > 500 && sites.length*trianglesPerRunner < 100000);
+  for(const site of sites){
+    assert.ok(stationCover(layout,site.x,site.z).extent < 1);
+    assert.ok(Number.isFinite(margin.ground(site.x,site.z)));
+    assert.ok(site.x-layout.roadX(site.z)>ROOTED_VERGE.sidewalk);
+  }
+  assert.ok(sites.some(p=>p.z<ROOTED_VERGE.start-3));
+  assert.ok(sites.some(p=>p.z>ROOTED_VERGE.end+3));
+  margin.geometry.dispose();terrain.forEach(g=>g.dispose());
 });

@@ -10,6 +10,12 @@ export interface GrassCell { x: number; z: number; placements: GrassPlacement[] 
 // These are planted margins, not a uniform density over the entire terrain.
 const TARGET_COUNTS = { meadow: 108000, dune: 14000 } as const;
 
+/** Metre-scale habitat field also sampled by the photographic terrain shader. */
+export function vergeGrowth(x:number,z:number) {
+  return .54 + .26 * Math.sin(x * .31 + Math.sin(z * .073)) * Math.cos(z * .19)
+    + .15 * Math.sin(x * .093 - z * .057);
+}
+
 /** Fine ground-cover masks. The tree reservation includes the entire verge. */
 export function grassCanGrow(layout: WorldLayout, x: number, z: number): boolean {
   const offset = x - layout.roadX(z), az = Math.abs(z);
@@ -72,8 +78,7 @@ export function scatterGrass(layout: WorldLayout, layer: 'meadow' | 'dune'): Gra
     }
     if (!grassCanGrow(layout, x, z)) continue;
     // Moisture/soil patches are several metres wide, independent of cell edges.
-    const patch = .54 + .26 * Math.sin(x * .31 + Math.sin(z * .073)) * Math.cos(z * .19)
-      + .15 * Math.sin(x * .093 - z * .057);
+    const patch = vergeGrowth(x,z);
     if (random() > patch + (layer === 'dune' ? -.06 : .12)) continue;
     const slopeX = (layout.heightAt(x + .2, z) - layout.heightAt(x - .2, z)) / .4;
     const slopeZ = (layout.heightAt(x, z + .2) - layout.heightAt(x, z - .2)) / .4;

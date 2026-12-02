@@ -1,0 +1,19 @@
+{
+  "source": "https://polyhaven.com/a/island_tree_02",
+  "license": "CC0-1.0",
+  "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+  ],
+  "derivation": "scripts/compose-station-oak.py",
+  "input": "public/assets/vegetation/island_tree_02/textures/island_tree_02_leaves_rgba_1k.png",
+  "inputSha256": "c91b5faccb1554fd83d05b81f528c67b9591d22438f8584e115ff6d965f61b68",
+  "output": "sprigs.png",
+  "outputSha256": "c8e8df2e3fd58cdb813e262143bfc324b2245ce91151c2f0993ee30fc83ff828",
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "sprigs": 4,
+  "bladesPerSprig": 198
+}

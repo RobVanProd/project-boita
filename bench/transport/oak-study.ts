@@ -71,7 +71,7 @@ type StudioApi = {
   field: CoastalIrradiance;
   pipeline: { screenLight: { aoIntensity: { value: number } } | null; resetHistory(): void };
 };
-export async function installOakStudy(api: StudioApi, windClock: (time: number) => void) {
+export async function installOakStudy(api: StudioApi, windClock: (time: number) => void, framingHeight?: number) {
   api.stopLoop();
   const { scene, camera, atmosphere, pipeline } = api;
   window.__BIOTA__.setTime(42);
@@ -97,7 +97,7 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
   matrix.premultiply(wood.matrixWorld);
   const root = new Vector3().setFromMatrixPosition(matrix);
   const bounds = new Box3().setFromObject(leaves, true).union(new Box3().setFromObject(wood, true));
-  const h = bounds.max.y - root.y;
+  const h = framingHeight ?? bounds.max.y - root.y;
   const stand = new Mesh(
     new PlaneGeometry(160, 160).rotateX(-Math.PI / 2).translate(root.x, root.y - 0.001, root.z),
     new MeshStandardMaterial({ color: new Color(0.18, 0.18, 0.18), roughness: 1 }),
@@ -113,6 +113,9 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
   const stock = new MeshStandardNodeMaterial({
     color: authored.color.clone(),
     map: authored.map,
+    normalMap: authored.normalMap,
+    normalScale: authored.normalScale.clone(),
+    roughnessMap: authored.roughnessMap,
     vertexColors: authored.vertexColors,
     roughness: authored.roughness,
     metalness: authored.metalness,

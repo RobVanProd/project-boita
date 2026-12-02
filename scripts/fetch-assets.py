@@ -7,7 +7,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'public/assets/pbr'
-ASSETS = {'aerial_grass_rock': 15.0, 'sandy_gravel_02': 2.5, 'asphalt_02': 3.0, 'leafy_grass': 2.0, 'sparse_grass': 2.0, 'brushed_concrete': 2.5, 'aerial_asphalt_01': 30.0, 'dry_mud_field_001': 3.0, 'wood_planks_grey': 1.5, 'gravel_floor_02': 2.0, 'dry_decay_leaves': 2.0}
+ASSETS = {'aerial_grass_rock': 15.0, 'sandy_gravel_02': 2.5, 'asphalt_02': 3.0, 'leafy_grass': 2.0, 'sparse_grass': 2.0, 'brushed_concrete': 2.5, 'aerial_asphalt_01': 30.0, 'dry_mud_field_001': 3.0, 'wood_planks_grey': 1.5, 'gravel_floor_02': 2.0, 'dry_decay_leaves': 2.0, 'jolcham_oak_bark_01': 1.0}
 CHANNELS = {'Diffuse': 'diff', 'nor_gl': 'nor_gl', 'Rough': 'rough'}
 
 def fetch(asset):
