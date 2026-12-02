@@ -36,10 +36,10 @@ def score(run):
     def passes(extra):
         return p95<=33.3+extra+ROUND_OFF_MS and p99<=50+extra+ROUND_OFF_MS and max(w[-1] for w in windows)<=1000/30+extra+ROUND_OFF_MS
     return windows, dict(frames=len(frames), elapsedMs=t[-1]-t[0], fps=1000*len(intervals)/(t[-1]-t[0]),
-        p95Ms=p95,p99Ms=p99,maxMs=max(intervals),over50Ms=sum(x>50 for x in intervals),
-        over50PlusTolerance=sum(x>50+TOLERANCE_MS for x in intervals),over100Ms=sum(x>100 for x in intervals),
+        p95Ms=p95,p99Ms=p99,maxMs=max(intervals),over50Ms=sum(x>50+ROUND_OFF_MS for x in intervals),
+        over50PlusTolerance=sum(x>50+TOLERANCE_MS+ROUND_OFF_MS for x in intervals),over100Ms=sum(x>100+ROUND_OFF_MS for x in intervals),
         worstTenSeconds=min(windows,key=lambda w:w[3]), windows=len(windows),
-        below30fps=sum(w[3]<30 for w in windows),beyondTimerTolerance=sum(w[-1]>1000/30+TOLERANCE_MS for w in windows),
+        below30fps=sum(w[3]<30 for w in windows),beyondTimerTolerance=sum(w[-1]>1000/30+TOLERANCE_MS+ROUND_OFF_MS for w in windows),
         strictPass=passes(0),passWithDeclaredTimerTolerance=passes(TOLERANCE_MS))
 
 if __name__=='__main__':

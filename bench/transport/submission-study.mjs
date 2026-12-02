@@ -7,10 +7,11 @@ import path from 'node:path';
 import {installSubmissionAudit} from './submission-instrument.mjs';
 
 const [base,out,mode='trace',presentation='headless',variant='ordinary']=process.argv.slice(2);
-if (!['ordinary','stills','prepare-launch','prepare-control','first-playable'].includes(variant)) throw Error('Unknown trial option');
+if (!['ordinary','stills','prepare-launch','prepare-control','first-playable','first-default'].includes(variant)) throw Error('Unknown trial option');
 if(!['trace','pace','still'].includes(mode)||!['foreground','headless'].includes(presentation)||!out) {
   throw Error('Usage: node bench/transport/submission-study.mjs URL OUTPUT trace|pace|still foreground|headless');
 }
+const firstUse = variant === 'first-playable' || variant === 'first-default';
 const url=new URL(base);
 if(!['localhost','127.0.0.1'].includes(url.hostname))throw Error('Native loopback preview required');
 url.searchParams.set('transportFixture','1');
@@ -31,9 +32,17 @@ try{
     return {frames,visibility:document.visibilityState,focus:document.hasFocus(),width:innerWidth,height:innerHeight,screen:[screen.width,screen.height],dpr:devicePixelRatio};
   });
   const idle=await cadence();
-  if (variant === 'first-playable') {
-    if (mode !== 'pace' || presentation !== 'foreground') throw Error('First playable requires an uninstrumented foreground run');
+  if (firstUse) {
+    if (mode === 'still' || presentation !== 'foreground') throw Error('First use requires a fresh foreground run');
     await page.addInitScript(() => {
+      window.__stationFocusChanges = [];
+      const record = event => {
+        if (Number.isFinite(window.__stationReadyAt)) {
+          window.__stationFocusChanges.push({event: event.type, time: performance.now()});
+        }
+      };
+      window.addEventListener('blur', record);
+      document.addEventListener('visibilitychange', record);
       const observer = new MutationObserver(() => {
         if (!window.__BIOTA__?.ready || !document.getElementById('loading')?.hidden) return;
         window.__BIOTA_TRANSPORT__.stopLoop();
@@ -45,10 +54,14 @@ try{
   }
   await page.goto(url.href,{waitUntil:'domcontentloaded'});await page.bringToFront();
   await page.waitForFunction(()=>window.__BIOTA__?.ready||document.querySelector('#unsupported')?.hidden===false,null,{timeout:180000});
-  const settings=await page.evaluate(r=>{
+  const settings=await page.evaluate(({r,defaultView})=>{
     const a=window.__BIOTA__,s=window.__BIOTA_TRANSPORT__;
     if(!s || !a.ready)throw Error('Native transport fixture unavailable');
-    s.stopLoop();s.camera.fov=r.fov;s.camera.near=r.near;s.camera.far=r.far;s.camera.updateProjectionMatrix();
+    s.stopLoop();
+    if (!defaultView) {
+      s.camera.fov=r.fov;s.camera.near=r.near;s.camera.far=r.far;s.camera.updateProjectionMatrix();
+    }
+    const firstCamera={world:s.camera.matrixWorld.toArray(),projection:s.camera.projectionMatrix.toArray()};
     let sample=0;const pipeline=s.pipeline,reset=pipeline.resetHistory,gi=pipeline.screenLight,update=gi.updateBefore;
     gi.updateBefore=function(frame){const f=Object.create(frame);f.frameId=sample;return update.call(this,f)};
     pipeline.temporal._jitterIndex=0;pipeline.resetHistory();
@@ -56,7 +69,8 @@ try{
     window.__submissionStep=i=>{
       const t=Math.max(0,(i-r.stationaryFrames+1)/(r.frames-r.stationaryFrames)),u=t*t*(3-2*t);
       const lerp=(a,b)=>a.map((v,j)=>v+(b[j]-v)*u);
-      const start=performance.now(),p=s.camera;p.position.fromArray(lerp(r.eyeStart,r.eyeEnd));p.lookAt(...lerp(r.targetStart,r.targetEnd));p.updateMatrixWorld(true);
+      const start=performance.now(),p=s.camera;
+      if (!defaultView) {p.position.fromArray(lerp(r.eyeStart,r.eyeEnd));p.lookAt(...lerp(r.targetStart,r.targetEnd));p.updateMatrixWorld(true);}
       pipeline.resetHistory=()=>{};try{a.setTime(r.startTime+i/r.fps)}finally{pipeline.resetHistory=reset}
       const updated=performance.now();pipeline.render();const end=performance.now();sample++;
       return {update:updated-start,submit:end-updated,start,end};
@@ -65,9 +79,9 @@ try{
     const d=a.getDiagnostics(false);
     const firstDraw=performance.getEntriesByName('biota-first-draw')[0];
     return {adapter:d.adapter,backend:d.backend,commit:d.commit,detail:s.fleetDetail?.(),viewport:[innerWidth,innerHeight],focus:document.hasFocus(),visibility:document.visibilityState,browser:navigator.userAgent,
-      firstPlayableReadyAt:window.__stationReadyAt??null,
+      firstCamera,firstPlayableReadyAt:window.__stationReadyAt??null,profile:d.quality,internalResolution:d.internalResolution,sourceDirty:d.sourceDirty,
       firstDraw:firstDraw?{startMs:firstDraw.startTime,ms:firstDraw.duration,...firstDraw.detail}:null};
-  },recipe);
+  },{r:recipe,defaultView:variant==='first-default'});
   if(settings.backend!=='webgpu'||/swiftshader|llvmpipe|software|warp/i.test(JSON.stringify(settings.adapter)))throw Error('Hardware WebGPU required');
   if (!settings.detail?.some(car=>car.panels.some(panel=>panel.variant==='close'))
       || !settings.detail?.some(car=>car.panels.some(panel=>panel.variant==='standard'))) {
@@ -90,7 +104,7 @@ try{
     finally {for(const o of culled)o.frustumCulled=true;}
     return {ms:performance.now()-start,parts:culled.length};
   },variant==='prepare-launch'):null;
-  if (variant === 'first-playable') {
+  if (firstUse) {
     if (!Number.isFinite(settings.firstPlayableReadyAt)) throw Error('Missed first interactive station state');
   } else {
     await page.evaluate(async()=>{for(let i=0;i<64;i++){await new Promise(requestAnimationFrame);window.__submissionStep(0)}});
@@ -101,7 +115,7 @@ try{
     await cdp.send('Tracing.start',{categories:'blink.user_timing,v8,devtools.timeline,disabled-by-default-v8.gc',transferMode:'ReturnAsStream'});
   }
   const report=await page.evaluate(async({r,mode,variant})=>{
-    const frames=[],witnesses=[],photos={},observerRows=[];
+    const frames=[],witnesses=[],photos={},observerRows=[],queueCompletions=[],pending=[];
     const observer=mode==='trace'?new PerformanceObserver(list=>{for(const e of list.getEntries())observerRows.push({type:e.entryType,start:e.startTime,ms:e.duration})}):null;
     observer?.observe({entryTypes:['longtask','long-animation-frame']});
     for(let run=0;run<(mode==='pace'?4:1);run++){
@@ -116,6 +130,12 @@ try{
         const wall=await new Promise(requestAnimationFrame);
         if(mode==='trace'){performance.mark('station-frame-'+i);window.__submissionAudit.begin(i);}
         const state=window.__submissionStep(i);
+        if(mode==='trace' && variant.startsWith('first-') && i<8){
+          const queuedAt=performance.now();
+          pending.push(window.__BIOTA_TRANSPORT__.renderer.backend.device.queue.onSubmittedWorkDone().then(()=>{
+            queueCompletions.push({frame:i,queuedAt,completedAt:performance.now()});
+          }));
+        }
         const counts=mode==='trace'?window.__submissionAudit.end():null;
         frames.push({run,frame:i,raf:wall,interval:prev===undefined?null:wall-prev,...state,...(counts?{counts}:{})});prev=wall;
         witnesses.push(window.__submissionState());
@@ -124,6 +144,7 @@ try{
     }
     await new Promise(requestAnimationFrame);
     observer?.disconnect();
+    await Promise.all(pending);
     if(variant==='stills'){
       for(const i of [0,44,83,119]){
         window.__BIOTA_TRANSPORT__.pipeline.resetHistory();
@@ -132,7 +153,8 @@ try{
         photos[i]=window.__BIOTA_TRANSPORT__.renderer.domElement.toDataURL('image/png').split(',')[1];
       }
     }
-    return {frames,witnesses,photos,long:observerRows,audit:window.__submissionAudit?.finish()};
+    return {frames,witnesses,photos,long:observerRows,queueCompletions,audit:window.__submissionAudit?.finish(),
+      focused:document.hasFocus(),visibility:document.visibilityState,focusChanges:window.__stationFocusChanges??[]};
   },{r:recipe,mode,variant});
   if(mode==='trace'){
     const completed=once(cdp,'Tracing.tracingComplete');await cdp.send('Tracing.end');const [{stream}]=await completed;
@@ -143,6 +165,11 @@ try{
     const byName=new Map(marks.map(m=>[m.name,m]));const first=byName.get('station-frame-0'),last=byName.get('station-frame-119');if(!first||!last)throw Error('Missing Chrome trace marks');
     const gc=events.filter(e=>e.pid===first.pid&&e.tid===first.tid&&e.ts>=first.ts&&e.ts<=last.ts+100000&&e.ph==='X'&&/MinorGC|MajorGC|V8\.GC_SCAVENGER|V8\.GC_MARK_COMPACTOR/.test(e.name));
     report.gc=gc.map(e=>({frame:marks.filter(m=>m.ts<=e.ts).at(-1)?.name,us:e.dur,name:e.name}));
+  }
+  if (firstUse && (!report.focused || report.visibility !== 'visible' ||
+      report.focusChanges.length || settings.profile !== 'high' || settings.internalResolution.width !== recipe.width ||
+      settings.internalResolution.height !== recipe.height || settings.sourceDirty !== false)) {
+    throw Error('The continuous station acceptance needs a focused clean native high-profile build');
   }
   const {photos,witnesses,...results}=report;
   for(const [frame,png] of Object.entries(photos))await writeFile(path.join(out,'frame-'+frame+'.png'),Buffer.from(png,'base64'));
