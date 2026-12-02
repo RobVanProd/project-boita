@@ -1,0 +1,56 @@
+{
+  "reported": "617e0a5beb6d04326610d6b8dca0768d4876d27981235a80c9b84eef03943c5b",
+  "public": "0f73cf3c29a3d9c4c7420e74937a1115e8c696bf7447bc22563180ffe01fae05",
+  "registered": "e1c725e8137cad83bb1f4df0324bc0b3df9591e9825011f2884da7d4018c3cf5",
+  "commit": "d9afba192a0030a0d75b220bf1dc8231ad740d0f",
+  "bundle": "8d82c61ccb2d86c0ce407bb31818551dacd427b8aee005fb818ed84089ce5a1b",
+  "crop": [
+    815,
+    495,
+    1325,
+    815
+  ],
+  "publicRequests": [
+    "/assets/vehicles/city-sample/city-01.glb",
+    "/assets/vehicles/city-sample/city-02.glb",
+    "/assets/vehicles/city-sample/city-03.glb",
+    "/assets/vehicles/city-sample/city-04-close.glb",
+    "/assets/vehicles/city-sample/city-04.glb",
+    "/assets/vehicles/city-sample/city-09.glb",
+    "/assets/vehicles/city-sample/manifest.json"
+  ],
+  "turn": {
+    "samples": 360,
+    "seconds": [
+      56.0167,
+      62.00020000000037
+    ],
+    "headingChangeDegrees": 76.66081766261001,
+    "medianMs": 16.69999999999709,
+    "p95Ms": 16.80000000000291,
+    "nativeMovieSha256": "7806fda63a4fffe93d7ee61114f55fd7d243b5e0b44b9b6e706b3e57447753d5",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "publishedMovieSha256": "a9b006fba5366d960168022d6a44eab93862b4a81851b517693168b172e1afb9"
+  },
+  "publicVersusfixture": {
+    "meanAbsoluteDisplayCode": 0.5931821895424837,
+    "peak": 194,
+    "fractionPixelsDifferent": 0.4320281862745098
+  },
+  "publicVersusselected": {
+    "meanAbsoluteDisplayCode": 0.506109068627451,
+    "peak": 196,
+    "fractionPixelsDifferent": 0.3686948529411765
+  },
+  "engineQuarter": {
+    "meanAbsoluteDisplayCode": 0.5659819483348895,
+    "peak": 154,
+    "fractionPixelsDifferent": 0.29516754850088184
+  },
+  "engine-quarterPng": "48d8c31c564379d2e1ad29932b1f61b45155f3e369c64b7ab944105af73de7d4",
+  "stern-quarterPng": "3f8668f754189ae838b59b1d72553c93f2a435a2ee9d9df62d440f23076f3c85",
+  "launchPng": "9320839b09b3029966871437742456b33be84436e06c0c3b800da920d8bf96fa"
+}

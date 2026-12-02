@@ -4,6 +4,14 @@ At noon the stern previously showed a rounded rubber block above a straight leg 
 
 The canvas rises 9.8 cm across the beam and sags between four transverse bows. The folded perimeter and two double-cloth sleeves follow the panel geometry. The separate underside and turned hem sit above the continuous metal rails. The two interior bows join the four console uprights, and the side running lights keep their existing positions. The material is shared with the other marine upholstery. A canvas T-top and its supporting frame can be seen in the manufacturer's 20-foot center-console brochure. [Canvas frame reference](https://marketingmaterials.gradywhite.com/electronic-media/brochures/?wpdf_download_file=L3Zhci93d3cvdmhvc3RzL2dyYWR5d2hpdGUuY29tL21hcmtldGluZ21hdGVyaWFscy93cC1jb250ZW50L3VwbG9hZHMvZG9jdW1lbnRzL2Jyb2NodXJlcy8xOTgwcy8xOTg5LnBkZg%3D%3D#page=6)
 
+## Reported view and production release
+
+![The reported V4 frame and the clean production launch at identical native crop coordinates](media/launch-equipment/reported-current.jpg)
+
+The left panel reproduces the original reported frame (PNG SHA-256 starts `617e0a5b`). The right panel comes from the public application at clean revision `d9afba1`, opened without the transport fixture. Both use the same seed, noon weather, simulation second 42, native High resolution and crop from (815, 495) to (1325, 815). The closed bow, far gunwale and motor well are visible alongside the finished outboard and canvas. The public application loaded the five City Sample road models, close detail for the pickup and the fleet manifest. The native diagnostics reported zero geometry, asset and rendering errors. [Build, input hashes and local configuration](media/launch-equipment/ordinary-release.json)
+
+The same clean bundle repeated the three registered launch camera transforms, including the close stern. The default 510 × 320 crop differed from the matching fixture capture by 0.59 of an 8-bit channel code on average, with a maximum difference of 194. The registered engine crop differed from the selected isolated geometry build by 0.57 codes on average. All seven rigid batches and their triangle counts matched. The clean moving recording contains 357 H.264 frames across 5.967 seconds. The 360 browser samples cover 76.66° of hull rotation, with 16.7 ms median and 16.8 ms p95 animation intervals. [Clean engine comparison](media/launch-equipment/clean-engine.jpg) · [Clean 1080p turn](media/launch-equipment/clean-turn.mp4) · [Per-frame boat, camera and time](media/launch-equipment/clean-turn-timestamps.json)
+
 ## Native comparison
 
 ![Before and after at the original V4 camera](media/launch-equipment/V4-noon.jpg)
@@ -31,4 +39,13 @@ node bench/transport/holdout-capture.mjs http://127.0.0.1:5597/sewn/ output/new 
 python bench/transport/score-launch-equipment.py output/old output/new output/published
 node --import tsx bench/transport/launch-coverage.ts . output/published/deck.json
 node --import tsx bench/transport/launch-freeboard.ts output/published/freeboard.json
+```
+
+
+For the production check, use the clean release at its actual asset root. Capture the public V4 with the public controls, run the registered camera and turn sequence against that same bundle, and compare the two with the archived reported frame.
+
+```powershell
+node bench/transport/launch-ordinary.mjs http://127.0.0.1:5598/ output/public RELEASE_JS_SHA RELEASE_GIT_SHA
+node bench/transport/holdout-capture.mjs http://127.0.0.1:5598/ output/integrated RELEASE_JS_SHA still-V4-noon launch stern-quarter engine-quarter V4-noon stern-turn
+python bench/transport/score-launch-integration.py output/reported output/new output/integrated output/public output/published
 ```
