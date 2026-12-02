@@ -6,6 +6,9 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from cycles_reference_images import generated_hashes, lighting_source, restore_generated, save_generated
+
 parser = argparse.ArgumentParser()
 parser.add_argument("fixture", type=Path)
 parser.add_argument("--samples", type=int, default=128)
@@ -59,18 +62,22 @@ parser.add_argument(
 )
 parser.add_argument('--secondary-donors', type=Path, help='Uncut, time- and weather-matched scene for secondary rays outside the physical camera fixture.')
 parser.add_argument('--oak-street-from',type=Path,help='Reload a verified Blender street cache without rebuilding the donor meshes')
+parser.add_argument('--oak-image-receipt',type=Path,help='Freeze generated sky and cloud pixels from the original registered lighting for a saved street world')
 parser.add_argument('--oak-street-cache',type=Path,help='Save a verified native Blender world for a lower-peak, restartable CPU reference')
+parser.add_argument('--oak-street-mask',type=Path,help='Compute high-sample convergence only on the original wood mask, with a three-pixel camera-only guard')
 parser.add_argument('--oak-street-seeds',type=int,nargs='+',choices=(17,83),default=(17,83),help='Run individual registered street seeds when the memory lane is shared')
 parser.add_argument('--oak-street-views',type=Path,nargs='+',help='Render matching fixture cameras with two independent seeds on one immutable street world')
 parser.add_argument('--oak-street', action='store_true', help='Use the released tree once with actual street secondary donors and remove the isolated gray ground.')
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
+if args.oak_street_mask and (not args.oak_street or not args.oak_street_views or len(args.oak_street_views)!=1):
+    raise ValueError("A restricted convergence run requires exactly one registered street camera")
 spec = json.loads((args.fixture / "scene.json").read_text(encoding="utf-8-sig"))
 if args.oak_street and (not args.secondary_donors or spec["audit"].get("specimen") != "released-station-oak"):
     raise ValueError("Street oak requires a released specimen and a registered secondary-donor package")
 args.output.mkdir(parents=True, exist_ok=True)
 if args.oak_street_from:
-    if not args.oak_street or not args.oak_street_views or args.oak_street_cache:
-        raise ValueError("The saved street world is only available for the registered camera pair")
+    if not args.oak_street or bool(args.oak_street_views)==bool(args.oak_lightmap) or args.oak_street_cache:
+        raise ValueError("Choose the registered street camera or surface bake when reopening a cached world")
     cache_dir=args.oak_street_from.resolve()
     archive=json.loads((cache_dir/'world.json').read_text())
     proof=archive['proof']
@@ -85,8 +92,28 @@ if args.oak_street_from:
     missing=[(im.name,bpy.path.abspath(im.filepath)) for im in bpy.data.images
         if im.source=='FILE' and im.filepath and not im.packed_file and not Path(bpy.path.abspath(im.filepath)).is_file()]
     if missing:raise ValueError("Cached street world lost required texture files: "+str(missing[:5]))
+    restored_images=restore_generated(cache_dir,lighting_source(args.fixture,args.public))
     bpy.context.preferences.edit.use_global_undo=False
-    script=Path(__file__).with_name('oak-render-street.py')
+    if args.oak_lightmap:
+        scene=bpy.context.scene;layer=scene.view_layers[0];sun=bpy.data.lights['Measured directional sun']
+        tree=scene.world.node_tree;bg=tree.nodes['Background'];light=spec['lighting']
+        scene.cycles.samples=args.samples;scene.cycles.seed=args.seed
+        scene.render.threads_mode='FIXED';scene.render.threads=args.threads
+        scene.cycles.debug_bvh_type='STATIC_BVH';scene.cycles.debug_use_compact_bvh=True
+        # A newly added Receiver layer must never become the bark pigment or normal-map UV.
+        # Match the explicit UV nodes used by the original fresh-import bake.
+        for material in bpy.data.materials:
+            if not material.use_nodes:continue
+            graph=material.node_tree
+            for coord in list(graph.nodes):
+                if coord.bl_idname!='ShaderNodeTexCoord' or not coord.outputs['UV'].is_linked:continue
+                mapped=graph.nodes.new('ShaderNodeUVMap');mapped.uv_map='UV'
+                for connection in list(coord.outputs['UV'].links):
+                    graph.links.new(mapped.outputs['UV'],connection.to_socket)
+        (args.output/'world-donors.json').write_text(json.dumps(proof,indent=2),encoding='utf8')
+        script=Path(__file__).with_name('oak-bake-atlas.py')
+    else:
+        script=Path(__file__).with_name('oak-render-street.py')
     exec(compile(script.read_text(encoding='utf8'),str(script),'exec'),globals())
     sys.exit(0)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -781,11 +808,18 @@ if args.foliage_coverage:
     bg.inputs["Strength"].default_value = 0
     scene.cycles.max_bounces = 0
     scene.cycles.transparent_max_bounces = 128
+if args.oak_image_receipt:
+    if not args.cloud_spatial or args.foliage_coverage or args.check_cloud:
+        raise ValueError('Capture the unaltered spatial production sky and cloud shader')
+    frozen=save_generated(args.oak_image_receipt,lighting_source(args.fixture,args.public))
+    print('Frozen reference images',[(r['name'],r['sha256']) for r in frozen['images']],flush=True)
+    sys.exit(0)
 if args.oak_street_cache:
     # Save the authored world once. Reloading in a fresh Blender process releases
     # the importer and its temporary arrays before the renderer allocates a BVH.
     if not args.oak_street:raise ValueError("Only the registered street world can be cached")
     cache_dir=args.oak_street_cache.resolve();cache_dir.mkdir(exist_ok=True,parents=True)
+    save_generated(cache_dir,lighting_source(args.fixture,args.public))
     bpy.ops.wm.save_as_mainfile(filepath=str(cache_dir/'world.blend'),compress=False)
     with (cache_dir/'world.blend').open('rb') as saved:blend_digest=hashlib.file_digest(saved,'sha256').hexdigest()
     (cache_dir/'world.json').write_text(json.dumps({'blendSHA256':blend_digest,'proof':proof,'fixture':str(args.fixture.resolve()),
@@ -794,6 +828,7 @@ if args.oak_street_cache:
     sys.exit(0)
 if args.oak_street_views:
     if not args.oak_street:raise ValueError("Street reference camera list requires the registered donor world")
+    restored_images=generated_hashes()
     script=Path(__file__).with_name("oak-render-street.py")
     exec(compile(script.read_text(encoding="utf8"),str(script),"exec"),globals())
     sys.exit(0)

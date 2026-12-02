@@ -1,0 +1,17 @@
+{
+  "camera": "back",
+  "size": 512,
+  "chartUVSHA256": "683bfd2053fe6a8dd017d428b8dd41e9774691aebe2dc04539b9980efb3ecf2c",
+  "pixels": 8447,
+  "medianTexelsPerPixelMajorMinor": [
+    0.3614242310866305,
+    0.21418098791957504
+  ],
+  "texelAreaPerPixelPercentiles": {
+    "p10": 0.014582084743390393,
+    "p50": 0.0864248995729659,
+    "p90": 0.20450088503545535
+  },
+  "fractionBelowOneTexelArea": 0.9981058363916183,
+  "fractionBelowOneMinorAxis": 1.0
+}

@@ -1,0 +1,56 @@
+{
+  "blender": "5.2.1 LTS",
+  "worldSHA256": "5364b6f37b12e15a9d9d9021660ccc662a380477882f8c8c646ab3cef5d2cadb",
+  "source": {
+    "lightSHA256": "6ce11b4a10122d1a25a60e2db82a06f6eb0af6d9e7734557de45f36511b4904c",
+    "skyTextureSHA256": "44165956f672a43214c3b92fc9a2ff5c17f9ce3c01fbf26ce94b343063f8ec63"
+  },
+  "stored": {
+    "Decoded production sky": {
+      "width": 1536,
+      "height": 768,
+      "meanLinearRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum": 0.0
+    },
+    "Measured cloud attenuation": {
+      "width": 33,
+      "height": 33,
+      "meanLinearRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum": 0.0
+    }
+  },
+  "restored": {
+    "Decoded production sky": {
+      "width": 1536,
+      "height": 768,
+      "meanLinearRGB": [
+        0.2790830405731589,
+        0.3225536667989081,
+        0.45698123886116293
+      ],
+      "maximum": 4.760000228881836
+    },
+    "Measured cloud attenuation": {
+      "width": 33,
+      "height": 33,
+      "meanLinearRGB": [
+        0.8364522983657865,
+        0.8364522983657865,
+        0.8364522983657865
+      ],
+      "maximum": 1.0
+    }
+  },
+  "restoredSHA256": {
+    "Decoded production sky": "3f67aaed803dcff58a6b50f64ca71249de50a580c8cbbcd6468f32c1f1237ab8",
+    "Measured cloud attenuation": "331fc61b80fd2d7fab00e021a73fad4d224a9e90b5257d4d7c8dbfca91c2d666"
+  }
+}

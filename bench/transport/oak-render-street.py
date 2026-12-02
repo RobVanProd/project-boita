@@ -26,15 +26,22 @@ for view in args.oak_street_views:
     if record['camera']['fov']!=spec['camera']['fov'] or record['camera']['projection']!=spec['camera']['projection']:
         raise ValueError("Registered camera projection differs")
     camera.matrix_world=Matrix((A@np.asarray(record['camera']['world']).reshape(4,4).T).tolist())
+    stop=None;aperture=None
+    if args.oak_street_mask:
+        from cycles_camera_aperture import camera_mask_stop
+        stop,aperture=camera_mask_stop(view.name,args.oak_street_mask,record["camera"])
+    prefix="wood" if stop else "full"
     provenance={
         'sourceManifestSHA256':proof['sourceManifestSHA256'],'sourceContentSHA256':proof['contentSHA256'],
         'geometrySHA256':hashlib.sha256((view/'geometry.bin').read_bytes()).hexdigest(),
         'view':view.name,'camera':record['camera'],'samples':args.samples,'bounces':args.bounces,
         'blender':bpy.app.version_string,'worldTime':spec['audit']['time'],'weather':light['weather'],
         'spatialCloud':args.cloud_spatial,'denoising':scene.cycles.use_denoising,
+        'generatedImageHashes':restored_images,
     }
+    if aperture:provenance["sampleAperture"]=aperture
     for seed in args.oak_street_seeds:
-        target=args.output/view.name/f'full-{args.samples}-{seed}'
+        target=args.output/view.name/f'{prefix}-{args.samples}-{seed}'
         target.mkdir(parents=True,exist_ok=True)
         prior=target/'render.json'
         if (target/'reference.exr').is_file() and prior.is_file():
@@ -50,6 +57,9 @@ for view in args.oak_street_views:
         (target/'render.json').write_text(json.dumps({**provenance,'seed':seed,
             'seconds':time.monotonic()-started},indent=2)+'\n')
         print("Completed street reference",view.name,seed,flush=True)
+    if stop:
+        mesh=stop.data;black=mesh.materials[0]
+        bpy.data.objects.remove(stop,do_unlink=True);bpy.data.meshes.remove(mesh);bpy.data.materials.remove(black)
     # Predeclared 18% virtual card in the lower-left calibration rectangle.
     # Only primary rays see the card; the streetscape still blocks and returns
     # all lighting. The beauty references above never include the card.
@@ -74,7 +84,7 @@ for view in args.oak_street_views:
     scene.render.border_min_x=16/320;scene.render.border_max_x=48/320
     scene.render.border_min_y=1-159/180;scene.render.border_max_y=1-143/180
     for seed in args.oak_street_seeds:
-        target=args.output/view.name/f'full-{args.samples}-{seed}'
+        target=args.output/view.name/f'{prefix}-{args.samples}-{seed}'
         gray_stamp={**provenance,'seed':seed,'cardOrigin':origin.tolist(),'cardHeight':.55}
         if (target/'gray.exr').is_file() and (target/'gray.json').is_file():
             gray_receipt=json.loads((target/'gray.json').read_text())

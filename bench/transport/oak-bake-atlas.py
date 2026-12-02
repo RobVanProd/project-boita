@@ -13,10 +13,13 @@ import hashlib
 primary_uv=np.empty(len(original.loops)*2,dtype=np.float32)
 original.uv_layers["UV"].data.foreach_get("uv",primary_uv)
 topology=hashlib.sha256(primary_uv.astype("<f4").tobytes()).hexdigest()
+dilation=3
 if args.oak_chart_from:
     chart=json.loads((args.oak_chart_from/"lightmap.json").read_text())
-    if chart.get("botanicalUvSHA256")!=topology or chart["size"]!=args.oak_lightmap:
+    scale=args.oak_lightmap//chart["size"]
+    if chart.get("botanicalUvSHA256")!=topology or scale<1 or scale*chart["size"]!=args.oak_lightmap:
         raise ValueError("Surface chart belongs to a different wood scaffold or resolution")
+    dilation=chart.get("dilationPixels",3)*scale
     uv=np.fromfile(args.oak_chart_from/"wood-uv.f32",dtype="<f4")
     if uv.size!=primary_uv.size or not np.isfinite(uv).all():
         raise ValueError("Invalid shared UV chart")
@@ -70,13 +73,13 @@ for name,mode,energy in [("sky","DIRECT",0),("bounce","INDIRECT",original_sun),(
         tree.links.remove(bg.inputs["Strength"].links[0])
         bg.inputs["Strength"].default_value=0
     bpy.ops.object.bake(type="DIFFUSE",pass_filter={mode},target="IMAGE_TEXTURES",uv_layer="Receiver",
-                        margin=3,margin_type="EXTEND",use_clear=True)
+                        margin=dilation,margin_type="EXTEND",use_clear=True)
     pix=np.empty(size*size*4,np.float32);target.pixels.foreach_get(pix)
     rgb=pix.reshape(size,size,4)[:,:,:3]
     if not np.isfinite(rgb).all() or rgb.mean()<=0:
         raise ValueError("Invalid "+name+" atlas")
     rgb.astype("<f2").tofile(args.output/("wood-"+name+".f16"))
-(args.output/"lightmap.json").write_text(json.dumps({"size":size,"loops":len(original.loops),"samples":args.samples,
+(args.output/"lightmap.json").write_text(json.dumps({"size":size,"dilationPixels":dilation,"loops":len(original.loops),"samples":args.samples,
     "botanicalUvSHA256":topology,"uvSHA256":hashlib.sha256(uv.astype("<f4").tobytes()).hexdigest(),
     "worldDonors":({k:v for k,v in json.loads((args.output/"world-donors.json").read_text()).items()
         if k in ("contentSHA256","sourceManifestSHA256","sourceBundle","provenance","existingOak")} if args.oak_street else None),

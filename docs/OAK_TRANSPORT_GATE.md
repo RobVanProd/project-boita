@@ -133,6 +133,24 @@ python bench/transport/oak-motion-score.py "$oak/motion" "$media/motion.json"
 
 To capture each native variant, build with `node bench/transport/oak-study-build.mjs . OUTPUT /oak-released/` and serve the result and the production assets on loopback. Use `oak-field-native.mjs LOCAL_STUDY_URL FIXTURE_DIRECTORY OUTPUT_DIRECTORY back front overcast quarter`. Put the matching measured `field.bin.gz` and `field.json` in the output's back and overcast folders and put the generated leaf registration, or an empty JSON array, in `back/leaves.json`. Set `BIOTA_OAK_SHEET=0` to reproduce the previous leaf lighting and `1` for the reciprocal sheet. `BIOTA_OAK_MIP_CONTROL=1` includes the old hardware mip chain alongside fitted mips. The separate `oak-study-capture.mjs LOCAL_STUDY_URL OUTPUT crown-motion back` runs accept `BIOTA_OAK_SPRIG_MIP=raw` and `fitted`. The three leaf crops and crown-motion comparison used independent runs, with the original leaf lighting held fixed across both motion captures.
 
+### Registered refinements for the backlit street
+
+The untouched resolved street view contains atmospheric scattering. The raw surface and screen-space composite inspection paths explicitly clear the scene's fog, and the independent Cycles camera sees clear air. Keep the original settled image. For the optical control, use the exact release bundle, record the eight active horizon colours and extinction, remove only the atmosphere and repeat the 64-frame resolve with its original jitter sequence and all 64 SSGI phases replayed. Compare the two resolved frames and compute the expected airlight at each measured wood position. Treat the position-pass calculation as an approximation at subpixel boundaries. Judge the surface transfer against the matched clear-air camera and retain the original production output as a separate optical check.
+
+The two restored whole-street 1,024-spp references give an average clear-air wood luminance of 0.01389. All 8,447 frozen backlit wood pixels remain visible. With identical jitter and SSGI sample sequences, native atmospheric scattering adds 0.00622 to mean luminance on the ordinary field; the predicted value from the recorded sectors and Cycles positions is 0.00624. The 512² receiver with screen replacement disabled adds 0.00607. This explains the difference between the ordinary settled and clear-air buffers on the registered trunk. [Measured and modeled airlight by region](media/oak-gate/street-native/backlit-air.csv)
+
+| Backlit street, settled in matching clear air | Whole wood bias | Whole wood NMAE | Upper bias / NMAE | Lower bias / NMAE |
+| --- | ---: | ---: | ---: | ---: |
+| Production probe field | −28.8% | 44.5% | −34.8% / 49.1% | −25.6% / 42.0% |
+| 512² surface receiver with ordinary SSGI | −8.4% | 22.5% | −12.4% / 25.2% | −6.3% / 21.0% |
+| 512² surface receiver with its redundant screen contribution removed | +0.3% | 20.8% | −5.0% / 22.4% | +3.1% / 19.9% |
+
+The independent seeds disagree by 0.16% in whole-wood mean and 0.24% on the gray card. Their per-pixel NMAE is 8.94% for the whole frozen wood region and 9.45% in the upper region, above the 5% reference convergence criterion. The estimates establish the direction of the bias; both the reference convergence and the receiver's 15% spatial-error criterion remain open. [Matched native and Cycles frames](media/oak-gate/street-native/backlit-1024.jpg) · [All registered rows and seeds](media/oak-gate/street-native/backlit-1024.csv) · [Scene, camera and lighting fingerprints](media/oak-gate/street-native/backlit-1024-seeds.json)
+
+For the 4,096-spp backlit confidence check, retain both full 1,024-spp beauty frames. Test a camera-only opaque stop outside the **original** frozen bark mask plus a three-pixel guard; other camera directions terminate early, and all street donors keep their lighting and shadow participation. Reject this acceleration if its matched 16-spp control differs from the full frame in any exported channel on any frozen pixel. The full and restricted 16-spp controls matched bit-for-bit in all 43 EXR channels at every one of the 8,447 original wood pixels. The guard retains 15,588 sensor pixels. The gray crop is always rendered with the stop removed. [Full-frame equivalence receipt](media/oak-gate/street-native/aperture.json)
+
+The measured 512² chart covers a median 0.086 texel per backlit display pixel. 99.81% of the 8,447 registered pixel footprints are smaller than one texel. A single atlas sample spans several screen pixels along both projected axes. Test the same surface chart at 2,048² and box-reduce it to 1,024² and 512². This brackets a median footprint of one texel per screen pixel. Preserve the original UV coordinates, quadruple the three-texel margin, retain the original 192 samples, seed and eight-bounce integrator, and keep all street donors. The independently baked 512² input remains a control. [Registered chart footprints](media/oak-gate/street-native/footprint-512.json) Reject an increase if spatial error fails to improve or it changes the accepted lighting context. The observed mean, absolute pixel error and existing per-region limits remain independent tests. The completed high-resolution bake has the exact normalized UV SHA and complete street content SHA of the registered inputs. The RGB9E5 packs occupy 26,539,409, 8,631,205 and 2,733,465 bytes at 2,048², 1,024² and 512² respectively. These are trial resources. [Channel fingerprints and storage](media/oak-gate/street-native/resolution-inputs.json)
+
 ### Reproduce the 512 street receiver
 
 Create an independent checkout of the desired release with its licensed vehicle library installed. Build the diagnostics from that checkout and record the served JavaScript SHA-256. The street export does not distribute the library or its mesh data. Source files for the following commands are in `bench/transport`; `$oak` and `$blender` use the values above.
@@ -150,9 +168,21 @@ The engine checks topology, weather, compressed map contents and the receiver UV
 ```powershell
 $env:BIOTA_OAK_ATLAS='1'
 $env:BIOTA_OAK_STREET_FIELD=$decodedFieldSHA
+$env:BIOTA_OAK_CLEAR_MATCH='1'
 node bench/transport/oak-field-native.mjs $streetReceiverStudy "$oak/fixtures" "$oak/street-native" back front
 & $blender -b -t 4 --python-exit-code 1 -P bench/transport/cycles_reference.py -- "$oak/fixtures/back" --output "$oak/street-reference" --samples 1024 --threads 4 --bounces 8 --cloud-spatial --cutout-aov --secondary-donors "$oak/street-donors/noon" --oak-street --oak-street-views "$oak/fixtures/back" "$oak/fixtures/front"
 python bench/transport/oak-street-score.py "$oak/street-reference" "$oak/street-native" "$media/registration" "$oak/street-errors.csv" --samples 1024
+```
+
+A native Blender cache of the 11.76-million-triangle street needs its generated lighting images serialized explicitly. The first backlit 1,024-spp attempt reloaded intact geometry and external textures, but its generated sky and spatial solar attenuation both returned zero at every texel. All 512 gray-card IDs were correct while the card and trunk had almost no incident light. This run was rejected before comparing renderer errors. The uncached UV-transfer bake evaluated both images in memory. The cache now stores the original 32-bit float values in compressed sidecars. When reloading it checks the source sky photo, registered lighting, image dimensions, color spaces and the post-upload pixel SHA-256. Restoring the saved lighting graph independently reproduced both fresh-import hashes. [Actual cached and restored sky and cloud data](media/oak-gate/street-native/lighting-cache.json)
+
+Use `oak-street-air.py` to compare the measured fog-on/off pairs with recorded horizon sectors and `oak-atlas-sheet.py --stage resolved-clear` for the matched four-panel output. Both refer to the full saved street and its registered frozen cameras. The wood-only reference option retains supersampling across the entire original scoring mask.
+
+For a saved world that predates the sidecars, regenerate them from its exact source lighting and public assets before using `--oak-street-from`. A direct render from the registered scene bypasses the cache. The outputs of standalone black-environment controls must stay in separate directories.
+
+```powershell
+& $blender -b -t 1 --python-exit-code 1 -P bench/transport/cycles_reference.py -- "$oak/fixtures/back" --public "$releaseCheckout/public" --output "$oak/cache-light-audit" --cloud-spatial --cutout-aov --oak-image-receipt "$oak/street-blend"
+& $blender -b -t 1 --python-exit-code 1 -P bench/transport/oak-light-reload.py -- "$oak/street-blend" "$oak/fixtures/back" "$releaseCheckout/public" "$media/street-native/lighting-cache.json"
 ```
 
 For the isolated 2,048-square readback, supply the same lightmap bake flags, omitting the street layout and secondary-donor arguments. Put the independently packed noon and overcast outputs in `atlas-transfer/back` and `atlas-transfer/overcast` below the study's serving root. Clear `BIOTA_OAK_STREET_FIELD` and use the ordinary registered `oak-field-native.mjs` cameras. The three views per lighting condition retain the original field, install the surface transfer with SSGI, and remove screen replacement only from that fully traced receiver. Compare both `--channel composite` and `--channel resolved` in `oak-gate-score.py`.

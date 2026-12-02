@@ -36,6 +36,18 @@ for (const lighting of cases) {
     const field = await readFile(path.join(volumeDir, "field.bin.gz")),
       receipt = await json(path.join(volumeDir, "field.json"));
     if (sha(field) !== receipt.bakeSha256) throw Error("Field digest mismatch");
+    const studyAtlas=process.env.BIOTA_OAK_ATLAS_DIR;
+    if(studyAtlas){
+      if(!streetField || process.env.BIOTA_OAK_ATLAS!=="1")throw Error("Local receiver override requires the registered street atlas");
+      const assets=new Set(["manifest.json","uv.f32.gz","sky.rgb9e5.gz","bounce.rgb9e5.gz","solar.rgb9e5.gz"]);
+      await page.route("**/street-atlas/**",async route=>{
+        const url=new URL(route.request().url());
+        const asset=path.posix.basename(url.pathname);
+        if(url.origin!==new URL(base).origin || !assets.has(asset))throw Error("Unexpected receiver resource "+url);
+        const body=await readFile(path.join(studyAtlas,asset));
+        await route.fulfill({body,contentType:asset==="manifest.json"?"application/json":"application/octet-stream"});
+      });
+    }
     if(streetField){
       page.on("response",response=>{
         if(new URL(response.url()).pathname!=="/assets/lighting/coastal-irradiance.bin.gz")return;
@@ -83,13 +95,18 @@ for (const lighting of cases) {
       bundle = sha(
         await (await page.request.get(new URL(code, u).href)).body(),
       );
+    const phasePath=process.env.BIOTA_OAK_PHASE_REFERENCE;
+    const phaseReference=phasePath?await json(phasePath):null;
+    if(phaseReference && (phaseReference.bundle!==bundle || phaseReference.field!==streetField ||
+        !phaseReference.settings.every(v=>v.clearAirPair && v.atmospherePhase.ssgiFrames===64)))
+      throw Error("Different release or incomplete original temporal registration");
     const mid = await json(path.join(frozen, lighting, "scene.json")),
       leaf =
         lighting === "back"
           ? await json(path.join(out, "back", "leaves.json"))
           : [];
     const run = await page.evaluate(
-      async ({ lighting, leaf, mid, useReceiver, useAtlas, compareMips, diffuseSheet, matte, pairedShadows }) => {
+      async ({ lighting, leaf, mid, useReceiver, useAtlas, compareMips, diffuseSheet, matte, pairedShadows, clearAir, phaseReference }) => {
         const a = window.__BIOTA_TRANSPORT__,
           s = await window.__OAK_OPEN__(),
           d = window.__BIOTA__.getDiagnostics(false);
@@ -182,7 +199,25 @@ for (const lighting of cases) {
               await save(prefix+"-coverage-resolved.f32",values);
             } finally {restore();}
           }
-          await clock(useReceiver || useAtlas ? 64 : 18);
+          const temporal=a.pipeline.temporal, gi=a.pipeline.screenLight;
+          const registeredPhase=phaseReference?.settings.find(old=>old.name===prefix);
+          if(phaseReference && (!registeredPhase || JSON.stringify(registeredPhase.camera)!==JSON.stringify(c.matrixWorld.toArray())))
+            throw Error("Different camera in temporal phase control");
+          if(registeredPhase)temporal._jitterIndex=registeredPhase.atmospherePhase.initialJitter;
+          const jitter=clearAir?temporal._jitterIndex:null, phases=[];
+          const originalGI=clearAir&&gi?gi.updateBefore:null;
+          if(originalGI)gi.updateBefore=function(frame){
+            let input=frame;
+            if(registeredPhase) {
+              const value=registeredPhase.atmospherePhase.ssgiPhase[phases.length];
+              if(value===undefined)throw Error("Extra SSGI phase in the receiver test");
+              input=Object.create(frame);input.frameId=value;
+            }
+            phases.push(input.frameId);
+            return originalGI.call(this,input);
+          };
+          try{await clock(useReceiver || useAtlas ? 64 : 18);}
+          finally{if(originalGI)gi.updateBefore=originalGI;}
           if (useReceiver || useAtlas) {
             const target=a.pipeline.temporal._resolveRenderTarget;
             if(target.width!==320 || target.height!==180 || target.texture.name!=="TRAANode.resolve")
@@ -191,6 +226,29 @@ for (const lighting of cases) {
             const linear=new Float32Array(new Float16Array(half.buffer,half.byteOffset,half.length));
             if(!linear.every(Number.isFinite))throw Error("Nonfinite temporal readback");
             await save(prefix+"-resolved.f32",linear);
+            if(clearAir) {
+              const fog=a.scene.fog, node=a.scene.fogNode;
+              if(!fog || !node)throw Error("The original street no longer has its registered atmosphere");
+              try{
+                let phase=0;
+                a.scene.fog=null;a.scene.fogNode=null;
+                temporal._jitterIndex=jitter;a.pipeline.resetHistory();
+                if(originalGI)gi.updateBefore=function(frame){
+                  if(phase>=phases.length)throw Error("Unexpected extra GI input for the clear-air pair");
+                  const fixed=Object.create(frame);fixed.frameId=phases[phase++];
+                  return originalGI.call(this,fixed);
+                };
+                await clock(64);
+                if(phase!==phases.length)throw Error("The sky-lit pair used different SSGI samples");
+                const pixels=await a.renderer.readRenderTargetPixelsAsync(target,0,0,320,180);
+                const clear=new Float32Array(new Float16Array(pixels.buffer,pixels.byteOffset,pixels.length));
+                if(!clear.every(Number.isFinite))throw Error("Nonfinite clear-air resolve");
+                await save(prefix+"-resolved-clear.f32",clear);
+              }finally{
+                if(originalGI)gi.updateBefore=originalGI;
+                a.scene.fog=fog;a.scene.fogNode=node;a.pipeline.resetHistory();
+              }
+            }
           }
           const snap = async (view, name) => {
             await a.captureLinear(view);
@@ -241,11 +299,17 @@ for (const lighting of cases) {
           }
           settings.push({
             name: prefix,
+            clearAirPair: clearAir,
+            atmospherePhase:clearAir?{initialJitter:jitter,ssgiFrames:phases.length,ssgiPhase:phases.map(f=>f%12)}:undefined,
+            atmosphere:clearAir ? {
+              extinction:a.atmosphere.skyTransport.extinction.value,
+              horizonRGB:a.atmosphere.skyTransport.horizon.map(sector=>sector.value.toArray()),
+            } : undefined,
             cascades:s.shadowReceipt(),
             fittedSprigMips: Boolean(s.leaves.material.map.mipmaps?.length),
             diffuseSheet: Boolean(s.leaves.material.diffuseSheet),
             surfaceTransfer: atlas ? {enabled:atlas.weight.value,screenReplacement:atlas.screenReplacement.value,
-              weather:atlas.manifest.weather,size:atlas.manifest.size,
+              weather:atlas.manifest.weather,size:atlas.manifest.size,sourceSize:atlas.manifest.sourceSize,mipLevel:atlas.manifest.mipLevel,
               sourceManifestSHA256:atlas.manifest.worldDonors?.sourceManifestSHA256 ?? null,uv:atlas.manifest.uvSHA256,channels:atlas.manifest.channels} : null,
             receiverTransfer: Boolean(control && v.name.startsWith("vertex")),
             camera: c.matrixWorld.toArray(),
@@ -266,6 +330,7 @@ for (const lighting of cases) {
       },
       { lighting, leaf, mid, useReceiver: process.env.BIOTA_OAK_RECEIVER === "1", useAtlas:process.env.BIOTA_OAK_ATLAS==="1",
         compareMips:process.env.BIOTA_OAK_MIP_CONTROL === "1",matte:process.env.BIOTA_OAK_MATTE === "1",
+        phaseReference,clearAir:Boolean(streetField && process.env.BIOTA_OAK_CLEAR_MATCH==="1"),
         pairedShadows:process.env.BIOTA_OAK_PAIRED_SHADOW === "1",
         diffuseSheet:process.env.BIOTA_OAK_SHEET === undefined ? null : process.env.BIOTA_OAK_SHEET === "1" },
     );

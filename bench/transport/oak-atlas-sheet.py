@@ -17,12 +17,14 @@ p.add_argument("destination", type=Path)
 p.add_argument("--lights",nargs="+",choices=("back","front","overcast"),default=["back","front","overcast"])
 p.add_argument("--samples",type=int,help="Reference samples per seed; defaults to each isolated fixture's converged count")
 p.add_argument("--native-only",action="store_true",help="Show the three native controls while the independent street reference converges")
-p.add_argument("--stage",choices=("composite","resolved"),default="composite")
+p.add_argument("--stage",choices=("composite","resolved","resolved-clear"),default="composite")
 a = p.parse_args()
 font = ImageFont.truetype("arial.ttf", 16)
 sheet = Image.new("RGB", ((3 if a.native_only else 4)*320, len(a.lights)*212+32), "#14171b")
 draw = ImageDraw.Draw(sheet)
 headers = ["Spatial probe field", "Surface transfer plus SSGI", "Surface transfer, receiver corrected", "Cycles reference"]
+if a.stage=="resolved-clear":
+    headers=["Probe field, clear air","Surface transfer plus SSGI","Transfer, receiver corrected","Cycles, same clear air"]
 for column, header in enumerate(headers[:3] if a.native_only else headers):
     draw.text((column*320+6, 7), header, fill="white", font=font)
 for row, light in enumerate(a.lights):
