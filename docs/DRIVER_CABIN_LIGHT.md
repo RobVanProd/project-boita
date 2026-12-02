@@ -2,23 +2,45 @@
 
 The camera sees repeated bands across the driver's forearm and sleeve in the existing noon cockpit. The reviewed frame uses the anatomically connected arm rig. We hold the camera, pose, geometry, material inputs, weather, simulation time 42, exposure and native 1920 × 1080 resolution fixed across controls.
 
+## Current release
+
+The close cabin now uses a 6.5 mm receiver normal offset and a depth bias of −0.000012. It measures nearby shadow depth, resolves contact within 18 cm and integrates 32 filtered directions across the sun for more distant foliage. The full contribution applies within five metres of the cab and blends into the ordinary three street cascades at seven metres.
+
+![The previous and current driver from the same native cockpit camera](media/cabin-light/filtered/V5-previous-current.jpg)
+
+![The previous and current driver through the same windshield](media/cabin-light/filtered/V7-previous-current.jpg)
+
+| Full-street source | Mean error against 13 rays | Mean error against 65 independent rays | p95 error against 65 rays |
+| --- | ---: | ---: | ---: |
+| Original wide street shadows | 0.173 | 0.162 | 0.504 |
+| Previous close shadows | 0.219 | 0.211 | 0.659 |
+| Filtered close shadows | 0.097 | 0.067 | 0.204 |
+
+All 418 registered points saw the same geometry, noon sun, wind and leaf opacity. Mean car-only error fell from 0.078 to 0.028, without a falsely fully shaded point in that grid. At the two original blocked hand points one is now fully shaded. The other still leaks through the subpixel silhouette in the light map. Seven grid samples still reported full sunlight where the car blocked it. In ordinary V5 photography the fraction of adjacent sleeve pixels with display changes over 8% fell from 2.11% to 1.15%. The independent aperture test measures direct solar visibility through opaque leaves and gaps. Absolute daylight calibration inside the vehicle requires a matched radiance reference. [Per-region physical errors](media/cabin-light/filtered/summary.json) · [Independent ray witnesses](media/cabin-light/filtered/solar-witnesses.csv.gz)
+
+The ordinary build reproduced the selected filter’s direct radiance at all 418 eligible held-out points and all 246 targeted points on skin and clothing. Of 848 raw samples, 16 differed between these two builds by over 0.000001 linear luminance. All 16 fell outside the preregistered material-interior or minimum-light thresholds; the largest absolute difference was 0.00718. After restoring the materials and casters, the complete V5 and V7 float buffers reproduced bit for bit. The two far-view buffers also matched their pre-change capture hashes. [Ordinary-build pixels and hashes](media/cabin-light/filtered/release.json) · [Display edge measurements](media/cabin-light/filtered/ordinary-edges.json)
+
+On the RX 7800 XT, median CPU submission / summed active GPU passes across 32 diagnostic draws were 21.70 / 15.99 ms at V5 and 18.30 / 13.34 ms at V7, compared to earlier 21.05 / 15.40 and 19.55 / 13.99 ms. A separate normal-build session returned 28.05 / 18.74 and 19.45 / 14.29 ms. These close-view timings vary between sessions. Sustained interactive cadence requires a paced run of the integrated source.
+
+A three-second V5 crop holds for one second and then shifts the camera sideways by up to 90 mm. All 90 eye matrices match across the two panels. The clip compares the wide street shadow against the selected experimental source along a frozen path. The 30 fps playback encodes deterministic simulation steps. Mean adjacent-pixel luminance change during the stationary opening was 0.536 display codes for the wide street control and 0.525 for the filtered source. [Matched motion MP4](media/cabin-light/filtered/cabin-replay.mp4) · [Path, frames and hashes](media/cabin-light/filtered/cabin-replay.json)
+
 ## Measured components
 
 ![Registered cockpit and its material, normal, direct, shadow and indirect controls](media/cabin-light/V5-cabin-controls.jpg)
 
-The stepped forearm remains in the direct-only and specular-free renders. Its albedo is constant. The GPU shading normals follow the smoothly interpolated posed normals within 0.02° at the registered V5 samples. Removing receiver shadowing reduces the summed direct-luminance changes across the nine fully registered forearm edges from 0.295 to 0.031. Removing car casters alone reduces this to 0.134. Removing specular leaves 0.273. The tree and car still cast physically relevant shadows in ordinary rendering. The V7 line crosses different surface orientations and has a smaller shadow contribution to its largest pixel changes. The cotton weave itself generates high-frequency variation in both views. [Exterior controls](media/cabin-light/V7-cabin-controls.jpg) Â· [Raw registered edge and material measurements](media/cabin-light/cabin-light.json)
+The stepped forearm remains in the direct-only and specular-free renders. Its albedo is constant. The GPU shading normals follow the smoothly interpolated posed normals within 0.02° at the registered V5 samples. Removing receiver shadowing reduces the summed direct-luminance changes across the nine fully registered forearm edges from 0.295 to 0.031. Removing car casters alone reduces this to 0.134. Removing specular leaves 0.273. The tree and car still cast physically relevant shadows in ordinary rendering. The V7 line crosses different surface orientations and has a smaller shadow contribution to its largest pixel changes. The cotton weave itself generates high-frequency variation in both views. [Exterior controls](media/cabin-light/V7-cabin-controls.jpg) · [Raw registered edge and material measurements](media/cabin-light/cabin-light.json)
 
 In V5 the tagged dashboard/gasket material pixels have median albedo luminance 0.0037, median indirect diffuse 0.0004 and median reflected environment 0.0042. Median opaque outgoing luminance is 0.0201. By comparison, the forearm has mean albedo 0.3127, mean direct 0.1258 and mean diffuse indirect 0.1128. The V7 crop sees a different mixture of dashboard surfaces, with median albedo 0.1175. The dark interior includes very dark substrates while skin receives substantial indirect light. Physical calibration of the cabin still needs a matched lighting reference. [Prior independent cabin-opening survey](CABIN_REFLECTIONS.md)
 
-## Close cabin shadows
+## Earlier close cabin shadows
 
 ![Same camera and sun. The right view uses a closer shadow projection for the driver and dashboard](media/cabin-light/V5-cabin-close.jpg)
 
-The full-quality WebGPU renderer now uses an additional close sun projection for the driver, head scan, cabin controls, seats and interior panels. The same occluders cast it as the street shadow, including the cabin roof, vegetation, and rigid components on the vehicle shadow layer. Its coverage is 11.35 m wide at the registered lens, with 2,048 texels per side, giving 5.54 mm per texel in the light’s projection plane. The original street projections remain available as the viewer moves away. The local contribution is full within five metres of the cab center and fades to zero at seven metres. [View through the windshield](media/cabin-light/V7-cabin-close.jpg)
+The first close-shadow release added a sun projection for the driver, head scan, cabin controls, seats and interior panels. The same occluders cast it as the street shadow, including the cabin roof, vegetation, and rigid components on the vehicle shadow layer. Its coverage is 11.35 m wide at the registered lens, with 2,048 texels per side, giving 5.54 mm per texel in the light’s projection plane. The original street projections remain available as the viewer moves away. The local contribution is full within five metres of the cab center and fades to zero at seven metres. [View through the windshield](media/cabin-light/V7-cabin-close.jpg)
 
 The matched street images show finer shadows crossing both the sleeve and forearm. The indirect-light field, exposure and glass response are common to both images. The near-field map allocates one single-sample 2,048 by 2,048 RGBA8 color attachment (16 MiB) and one depth24plus attachment. The implementation-dependent physical depth allocation was not measured.
 
-### Current production-rig check
+### Previous close-filter production check
 
 The full-street visual pair switches only the cabin shadow source. Both frames settle for 20 draws with the same time, camera, scene and display transform. A separate geometric control keeps the street visible and disables exterior shadow casters for its direct-light readbacks. It traces the frozen car's actual shadow-casting depth meshes, including the combined rigid casters and deformed arms, using 13 directions across the solar disk. All hardware fractions are normalized by the unshadowed direct radiance at the same pixel. The two-pixel material-ID margin and minimum unshadowed luminance of 0.004 apply equally to both sources. Two consecutive identical SHA-256 hashes on the entire 1920 by 1080 float buffer must follow a normal rendered frame for each measurement. [Native configuration and readback hashes](media/cabin-light/release-cabin.json) · [Per-pixel sun witnesses](media/cabin-light/release-cabin-witnesses.csv)
 
@@ -35,7 +57,7 @@ The geometric reference had clear sun at 244 of these 246 points. At the two rem
 
 The current opaque V5 dashboard/gasket region contained 103,278 pixels, with median albedo luminance 0.00370, direct radiance 0.00221, diffuse indirect radiance 0.000343, and reflected radiance 0.00405. The skin medians were 0.421, 0.118, 0.151 and 0.0181 respectively. Surface selection also matters: the V7 dashboard/gasket region had an albedo median of 0.118. These material and light terms explain why increasing cabin exposure would change much more than the dark dashboard. Their absolute calibration still needs a matched cabin-lighting reference.
 
-The immutable full-asset build was measured on the Radeon RX 7800 XT at native 1080p. Median CPU submission and active GPU pass sums across 32 diagnostic renders were 21.55 / 15.79 ms at V5 and 19.45 / 14.22 ms at V7. The raw samples accompany the configuration. These snapshot timings do not establish paced-route throughput.
+The earlier immutable full-asset build was measured on the Radeon RX 7800 XT at native 1080p. Median CPU submission and active GPU pass sums across 32 diagnostic renders were 21.55 / 15.79 ms at V5 and 19.45 / 14.22 ms at V7. The raw samples accompany the configuration. These snapshot timings do not establish paced-route throughput.
 
 ### Registered receiver-offset experiment
 
@@ -45,7 +67,7 @@ The additional grid retained 418 pixels. At offsets of 65, 16.25 and 6.5 mm, the
 
 At those two forearm misses the posed triangles' normals have solar-direction dot products of −0.081 and −0.304, while their interpolated normals give +0.370 and +0.038. The smooth material therefore accepts light from directions below the actual facets. A secondary receiver-depth offset also remains in the orthographic shadow comparison. A separately registered run holds the normal offset at 6.5 mm and tests depth bias values −0.00012, −0.000012, −0.0000024 and zero. It uses the same 418-point grid, original lines, two missed forearm points, full-street images and acceptance rule.
 
-The same run also registers a full-street test at the unchanged lines and 24-pixel grid. Thirteen directions per point traverse the current native scene’s exterior depth-casting meshes, using their actual world and instance transforms. The reference deforms each plant forward to the frozen wind phase, tests bilinear leaf alpha at the triangle hit and records the first opaque surface in each direction. Its unobstructed directions are intersected with the posed car’s unobstructed directions. Each measured source is normalized by the same pixel with receiver shadows disabled. The ideal leaf coverage uses its original image, while runtime shadow filtering can select another level of detail. The reported sun fraction treats occupied leaf texels as opaque, matching the source's shadow model. Measuring spectral transmission through real leaves requires separate reference data. The source records unsupported caster deformations and checks that rays rise above the highest actual scene caster before termination.
+The same run also registered a full-street test at the unchanged lines and 24-pixel grid. Thirteen directions per point traverse the current native scene’s exterior depth-casting meshes, using their actual world and instance transforms. The reference deforms each plant forward to the frozen wind phase, tests bilinear leaf alpha at the triangle hit and records the first opaque surface in each direction. Its unobstructed directions are intersected with the posed car’s unobstructed directions. Each measured source is normalized by the same pixel with receiver shadows disabled. The ideal leaf coverage uses its original image, while runtime shadow filtering can select another level of detail. The reported sun fraction treats occupied leaf texels as opaque, matching the source's shadow model. Measuring spectral transmission through real leaves requires separate reference data. The source records unsupported caster deformations and checks that rays rise above the highest actual scene caster before termination.
 
 ### Where the skin and sleeve shadows come from
 
@@ -83,7 +105,7 @@ For adjacent samples of the same surface within 6 mm of each other, a band edge 
 3. Zero the direct and indirect specular terms for the identified driver and dashboard surfaces. Check that the specular AOV actually goes to zero.
 4. Compare measured shading normals with interpolated and face normals from the independently ray-tested triangles. For the cabin brightness question, report measured substrate albedo and the light reaching it before proposing a material or lighting change.
 
-The original colors remain available through both the ordinary glass and the opaque diagnostic view. The side-by-side controls use a common scale for each direct-light comparison. [Capture program](../bench/transport/cabin-light-controls.mjs) Â· [Pixel analysis](../bench/transport/score-cabin-light.py)
+The original colors remain available through both the ordinary glass and the opaque diagnostic view. The side-by-side controls use a common scale for each direct-light comparison. [Capture program](../bench/transport/cabin-light-controls.mjs) · [Pixel analysis](../bench/transport/score-cabin-light.py)
 
 ## Sampling, shadow extent and sunlight through the cab
 
@@ -110,7 +132,7 @@ An earlier attempt to change an allocated depth texture's filter and re-upload i
 
 ### Reproduce
 
-Run the capture from the repository root against a local high-quality native build with its actual production assets and expected JavaScript SHA-256. The `components` run writes the individual native radiance and geometry buffers. The `frozen` run writes native sunlight controls, posed ray witnesses and timing samples. Keep one output directory per immutable build. To reproduce the two interventions, apply just the [comparison sampler patch](../bench/transport/cabin-controls/linear.patch) or the [short-split patch](../bench/transport/cabin-controls/short-split.patch) to separate baseline checkouts before building.
+The historical close-filter patches apply to the earlier source in commit `572ff61`. Run the capture from the repository root against a local high-quality native build with its actual production assets and expected JavaScript SHA-256. The `components` run writes the individual native radiance and geometry buffers. The `frozen` run writes native sunlight controls, posed ray witnesses and timing samples. Keep one output directory per immutable build. To reproduce the two interventions, apply just the [comparison sampler patch](../bench/transport/cabin-controls/linear.patch) or the [short-split patch](../bench/transport/cabin-controls/short-split.patch) to separate baseline checkouts before building.
 
 ```text
 node bench/transport/cabin-light-controls.mjs http://127.0.0.1:5550 output/base EXPECTED_BASE_SHA frozen
@@ -122,4 +144,17 @@ python bench/transport/score-cabin-release.py output/production output/report
 node bench/transport/cabin-light-controls.mjs http://127.0.0.1:5588 output/depth EXPECTED_PRODUCTION_SHA frozen --settled --range --cabin-bias --depth-bias --exterior-rays
 python bench/transport/score-cabin-bias.py output/depth output/report --depth-bias
 python bench/transport/score-cabin-exterior.py output/depth output/report
+```
+
+The default verifier accepts a compiled production bundle, the original experiment’s registered data, and a fresh output folder. It reads ordinary radiance before isolating the vehicle casters and removing receiver shadows. The separate parameter-sweep and replay harnesses expect the selected 32-direction shader built with the historical 65 mm base offset; the experiment applies the 0.1 factors at runtime. The ordinary production build already includes those factors.
+
+```text
+node bench/transport/cabin-light-controls.mjs http://127.0.0.1:5588/area/ output/area EXPECTED_CANDIDATE_SHA frozen --settled --range --cabin-bias --depth-bias --exterior-rays --disk-confidence --sweep
+python bench/transport/score-cabin-bias.py output/area output/area-score --depth-bias
+python bench/transport/score-cabin-exterior.py output/area output/area-score
+node bench/transport/verify-cabin-release.mjs http://127.0.0.1:5588/filtered/ EXPECTED_RELEASE_SHA output/area output/default
+python bench/transport/score-cabin-sweep.py output/area output/area-score
+python bench/transport/score-cabin-edges.py output/area-score/edges.json previous=output/depth/closeImage filtered=output/area/fineDepth
+python bench/transport/score-cabin-edges.py output/default/edges.json old=output/depth/closeImage release=output/default/default --registered output/area
+python bench/transport/score-cabin-promotion.py output/depth output/area output/default output/area-score output/published
 ```

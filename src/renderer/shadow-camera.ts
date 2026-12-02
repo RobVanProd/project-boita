@@ -73,7 +73,14 @@ export class CameraBoundCSMShadowNode extends CSMShadowNode {
     this.synchronizeCamera();
     initializeCSM.call(this, { camera: this.shadowCamera, renderer: builder.renderer });
     for (const light of this.lights) light.shadow!.camera.layers.enable(RIGID_SHADOW_LAYER);
-    if (this.closeFilter) Object.assign(this.lights[0].shadow!, { filterNode: this.closeFilter });
+    if (this.closeFilter) {
+      const shadow = this.lights[0].shadow!;
+      // This projection resolves millimetres on the cabin. The street offsets
+      // displaced leaf shadows and skipped measured near-hand occluders here.
+      shadow.normalBias *= 0.1;
+      shadow.bias *= 0.1;
+      Object.assign(shadow, { filterNode: this.closeFilter });
+    }
   }
 
   override updateFrustums(): void {

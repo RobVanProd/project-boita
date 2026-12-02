@@ -142,13 +142,20 @@ test('the close cabin projection leaves the street cascades intact and stops upd
   gaze.add(face);
   vehicle.add(skin, outside, seat, gaze);
   const streetSplits = [...csm.breaks], streetBounds = shadowBounds(csm);
-  const cabin = new CabinSunVisibility(vehicle, csm.light as DirectionalLight, camera);
+  const sun = csm.light as DirectionalLight;
+  sun.shadow.bias = -0.00012;
+  sun.shadow.normalBias = 0.065;
+  const cabin = new CabinSunVisibility(vehicle, sun, camera);
   csm.cabinSun = cabin;
   assert.equal(cabin.includes(skin), true);
   assert.equal(cabin.includes(outside), false);
   assert.equal(cabin.includes(seat), true);
   assert.equal(cabin.includes(face), true);
   cabin.node.setup(builder);
+  assert.equal(cabin.light.shadow!.normalBias, 0.065 * 0.1);
+  assert.equal(cabin.light.shadow!.bias, -0.00012 * 0.1);
+  assert.equal(sun.shadow.normalBias, 0.065);
+  assert.equal(sun.shadow.bias, -0.00012);
   assert.equal(cabin.node.lights.length, 1);
   assert.ok(cabin.light.shadow!.camera.layers.isEnabled(RIGID_SHADOW_LAYER));
   for (const [distance, weight] of [[2, 1], [6, 0.5], [12, 0], [3, 1]]) {

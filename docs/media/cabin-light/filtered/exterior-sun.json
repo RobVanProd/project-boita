@@ -1,0 +1,538 @@
+{
+  "independentDirections": 65,
+  "maxDistance": 256,
+  "highestCaster": 51.12742614746094,
+  "clearance": 141.36634813842338,
+  "margin": 2.7379655303248134,
+  "time": 42,
+  "wind": 0.5,
+  "sun": [
+    0.6162146452403875,
+    0.7419804117208311,
+    -0.26409199081730894
+  ],
+  "leafCoverage": "bilinear LOD0 alpha cutout",
+  "candidateInstances": 32,
+  "candidates": [
+    "outlying-shaded-openings",
+    "coastal-stucco-1",
+    "outlying-weathered-tin",
+    "turnaround-road-asphalt",
+    "original-concrete",
+    "cut-asphalt-edge",
+    "original-wood",
+    "original-metal",
+    "marina-window-glass",
+    "preservative-treated-wood",
+    "rigid-building-shadow",
+    "rigid-vehicle-shadow",
+    "SM_vehCar_vehicle02_No_Wheel_3",
+    "SM_All_Trans_vehCar_vehicle02_1",
+    "SM_All_Trans_vehCar_vehicle02_2",
+    "SM_All_Trans_vehCar_vehicle02_3",
+    "SM_All_Trans_vehCar_vehicle02_4",
+    "SM_All_Trans_vehCar_vehicle02_5",
+    "SM_All_Trans_vehCar_vehicle02_6",
+    "SM_All_Trans_vehCar_vehicle02_7",
+    "",
+    "Cabbage palm: leaves",
+    "Coastal live oak: wood",
+    "Coastal live oak: leaves"
+  ],
+  "unsupported": [],
+  "blockedDirectionsByFirstSurface": {
+    "Coastal live oak: wood": 233,
+    "Coastal live oak: leaves": 6697
+  },
+  "firstBlockerDistanceMeters": {
+    "Coastal live oak: wood": {
+      "samples": 233,
+      "min": 9.709772784418218,
+      "median": 10.460626868852943,
+      "p95": 10.577767586764383,
+      "max": 10.658098709874384
+    },
+    "Coastal live oak: leaves": {
+      "samples": 6697,
+      "min": 9.17977479838732,
+      "median": 9.884088664307734,
+      "p95": 10.40348016203029,
+      "max": 11.495560553785442
+    }
+  },
+  "angularConvergence": {
+    "fullStreet": {
+      "points": 418,
+      "meanAbsoluteOracleDifference": 0.06451969083548031,
+      "error13": 0.1734209760736896,
+      "error65": 0.16153886194514697,
+      "p95Error65": 0.5038500954088336
+    },
+    "fullClose": {
+      "points": 418,
+      "meanAbsoluteOracleDifference": 0.06451969083548031,
+      "error13": 0.15030941655954297,
+      "error65": 0.12769679068220413,
+      "p95Error65": 0.4486947566935812
+    },
+    "fineDepthFull": {
+      "points": 418,
+      "meanAbsoluteOracleDifference": 0.06451969083548031,
+      "error13": 0.09667347913094741,
+      "error65": 0.0665833825564581,
+      "p95Error65": 0.20427524299298516
+    }
+  },
+  "cohorts": {
+    "V5-skin-lines": {
+      "fullStreet": {
+        "points": 59,
+        "meanReference": 0.5814863102998696,
+        "meanRendered": 0.5789686782116067,
+        "meanAbsoluteError": 0.1834522603296895,
+        "blocked": 0,
+        "open": 2
+      },
+      "fullClose": {
+        "points": 59,
+        "meanReference": 0.5814863102998696,
+        "meanRendered": 0.5127412872741681,
+        "meanAbsoluteError": 0.12121610317478529,
+        "blocked": 0,
+        "open": 2
+      },
+      "fineNormalFull": {
+        "points": 59,
+        "meanReference": 0.5814863102998696,
+        "meanRendered": 0.5617986459907343,
+        "meanAbsoluteError": 0.0811131248230995,
+        "blocked": 0,
+        "open": 2
+      },
+      "fineDepthFull": {
+        "points": 59,
+        "meanReference": 0.5814863102998696,
+        "meanRendered": 0.5615314461690272,
+        "meanAbsoluteError": 0.08123257999778208,
+        "blocked": 0,
+        "open": 2
+      },
+      "smallDepthFull": {
+        "points": 59,
+        "meanReference": 0.5814863102998696,
+        "meanRendered": 0.5614566834017329,
+        "meanAbsoluteError": 0.0812433755276965,
+        "blocked": 0,
+        "open": 2
+      },
+      "zeroDepthFull": {
+        "points": 59,
+        "meanReference": 0.5814863102998696,
+        "meanRendered": 0.5614522559205464,
+        "meanAbsoluteError": 0.0812547516552491,
+        "blocked": 0,
+        "open": 2
+      }
+    },
+    "V5-shirt-lines": {
+      "fullStreet": {
+        "points": 102,
+        "meanReference": 0.3122171945701358,
+        "meanRendered": 0.5074732582488263,
+        "meanAbsoluteError": 0.1994639668376443,
+        "blocked": 11,
+        "open": 0
+      },
+      "fullClose": {
+        "points": 102,
+        "meanReference": 0.3122171945701358,
+        "meanRendered": 0.4847294208868348,
+        "meanAbsoluteError": 0.18282070575198558,
+        "blocked": 11,
+        "open": 0
+      },
+      "fineNormalFull": {
+        "points": 102,
+        "meanReference": 0.3122171945701358,
+        "meanRendered": 0.38812749172049094,
+        "meanAbsoluteError": 0.08280669529178332,
+        "blocked": 11,
+        "open": 0
+      },
+      "fineDepthFull": {
+        "points": 102,
+        "meanReference": 0.3122171945701358,
+        "meanRendered": 0.3882712446253367,
+        "meanAbsoluteError": 0.08304918697672506,
+        "blocked": 11,
+        "open": 0
+      },
+      "smallDepthFull": {
+        "points": 102,
+        "meanReference": 0.3122171945701358,
+        "meanRendered": 0.38831200470805954,
+        "meanAbsoluteError": 0.08309344156730519,
+        "blocked": 11,
+        "open": 0
+      },
+      "zeroDepthFull": {
+        "points": 102,
+        "meanReference": 0.3122171945701358,
+        "meanRendered": 0.38830778139994443,
+        "meanAbsoluteError": 0.08309308238751369,
+        "blocked": 11,
+        "open": 0
+      }
+    },
+    "V5-skin-grid": {
+      "fullStreet": {
+        "points": 39,
+        "meanReference": 0.5285996055226825,
+        "meanRendered": 0.5491439312667595,
+        "meanAbsoluteError": 0.2131719533181974,
+        "blocked": 2,
+        "open": 0
+      },
+      "fullClose": {
+        "points": 39,
+        "meanReference": 0.5285996055226825,
+        "meanRendered": 0.5313674987780482,
+        "meanAbsoluteError": 0.14679598862375512,
+        "blocked": 2,
+        "open": 0
+      },
+      "fineNormalFull": {
+        "points": 39,
+        "meanReference": 0.5285996055226825,
+        "meanRendered": 0.5756255984966134,
+        "meanAbsoluteError": 0.1092830411478015,
+        "blocked": 2,
+        "open": 0
+      },
+      "fineDepthFull": {
+        "points": 39,
+        "meanReference": 0.5285996055226825,
+        "meanRendered": 0.5513037274953029,
+        "meanAbsoluteError": 0.08463984083675423,
+        "blocked": 2,
+        "open": 0
+      },
+      "smallDepthFull": {
+        "points": 39,
+        "meanReference": 0.5285996055226825,
+        "meanRendered": 0.5512659936103194,
+        "meanAbsoluteError": 0.08464082537985153,
+        "blocked": 2,
+        "open": 0
+      },
+      "zeroDepthFull": {
+        "points": 39,
+        "meanReference": 0.5285996055226825,
+        "meanRendered": 0.5509439302551878,
+        "meanAbsoluteError": 0.08435740551531112,
+        "blocked": 2,
+        "open": 0
+      }
+    },
+    "all-both-grid": {
+      "fullStreet": {
+        "points": 418,
+        "meanReference": 0.2736474052263526,
+        "meanRendered": 0.3798375871847323,
+        "meanAbsoluteError": 0.1734209760736896,
+        "blocked": 89,
+        "open": 3
+      },
+      "fullClose": {
+        "points": 418,
+        "meanReference": 0.2736474052263526,
+        "meanRendered": 0.35412034927183256,
+        "meanAbsoluteError": 0.15030941655954297,
+        "blocked": 89,
+        "open": 3
+      },
+      "fineNormalFull": {
+        "points": 418,
+        "meanReference": 0.2736474052263526,
+        "meanRendered": 0.32590426980869647,
+        "meanAbsoluteError": 0.10060285493672075,
+        "blocked": 89,
+        "open": 3
+      },
+      "fineDepthFull": {
+        "points": 418,
+        "meanReference": 0.2736474052263526,
+        "meanRendered": 0.3217777042014853,
+        "meanAbsoluteError": 0.09667347913094741,
+        "blocked": 89,
+        "open": 3
+      },
+      "smallDepthFull": {
+        "points": 418,
+        "meanReference": 0.2736474052263526,
+        "meanRendered": 0.32074970487229915,
+        "meanAbsoluteError": 0.09565534581104759,
+        "blocked": 89,
+        "open": 3
+      },
+      "zeroDepthFull": {
+        "points": 418,
+        "meanReference": 0.2736474052263526,
+        "meanRendered": 0.32059237286080217,
+        "meanAbsoluteError": 0.09551165630020926,
+        "blocked": 89,
+        "open": 3
+      }
+    },
+    "V5-shirt-grid": {
+      "fullStreet": {
+        "points": 200,
+        "meanReference": 0.19461538461538463,
+        "meanRendered": 0.3511728587792929,
+        "meanAbsoluteError": 0.17727705525581158,
+        "blocked": 61,
+        "open": 1
+      },
+      "fullClose": {
+        "points": 200,
+        "meanReference": 0.19461538461538463,
+        "meanRendered": 0.30914634019363196,
+        "meanAbsoluteError": 0.15305225955487228,
+        "blocked": 61,
+        "open": 1
+      },
+      "fineNormalFull": {
+        "points": 200,
+        "meanReference": 0.19461538461538463,
+        "meanRendered": 0.25946468126780414,
+        "meanAbsoluteError": 0.09297379287114076,
+        "blocked": 61,
+        "open": 1
+      },
+      "fineDepthFull": {
+        "points": 200,
+        "meanReference": 0.19461538461538463,
+        "meanRendered": 0.25940503856391267,
+        "meanAbsoluteError": 0.09295200635031836,
+        "blocked": 61,
+        "open": 1
+      },
+      "smallDepthFull": {
+        "points": 200,
+        "meanReference": 0.19461538461538463,
+        "meanRendered": 0.25913984413350394,
+        "meanAbsoluteError": 0.0926844637183867,
+        "blocked": 61,
+        "open": 1
+      },
+      "zeroDepthFull": {
+        "points": 200,
+        "meanReference": 0.19461538461538463,
+        "meanRendered": 0.25903984764542665,
+        "meanAbsoluteError": 0.09258494670915866,
+        "blocked": 61,
+        "open": 1
+      }
+    },
+    "V7-skin-lines": {
+      "fullStreet": {
+        "points": 14,
+        "meanReference": 0.434065934065934,
+        "meanRendered": 0.66443870524871,
+        "meanAbsoluteError": 0.2542866483472833,
+        "blocked": 2,
+        "open": 0
+      },
+      "fullClose": {
+        "points": 14,
+        "meanReference": 0.434065934065934,
+        "meanRendered": 0.7103639363063567,
+        "meanAbsoluteError": 0.2825883482783447,
+        "blocked": 2,
+        "open": 0
+      },
+      "fineNormalFull": {
+        "points": 14,
+        "meanReference": 0.434065934065934,
+        "meanRendered": 0.6098432891540458,
+        "meanAbsoluteError": 0.1845602839815066,
+        "blocked": 2,
+        "open": 0
+      },
+      "fineDepthFull": {
+        "points": 14,
+        "meanReference": 0.434065934065934,
+        "meanRendered": 0.6093822311638796,
+        "meanAbsoluteError": 0.1844884823898289,
+        "blocked": 2,
+        "open": 0
+      },
+      "smallDepthFull": {
+        "points": 14,
+        "meanReference": 0.434065934065934,
+        "meanRendered": 0.5874258830129951,
+        "meanAbsoluteError": 0.19999005086170535,
+        "blocked": 2,
+        "open": 0
+      },
+      "zeroDepthFull": {
+        "points": 14,
+        "meanReference": 0.434065934065934,
+        "meanRendered": 0.586337254248107,
+        "meanAbsoluteError": 0.19890829555450826,
+        "blocked": 2,
+        "open": 0
+      }
+    },
+    "V7-shirt-lines": {
+      "fullStreet": {
+        "points": 71,
+        "meanReference": 0.3932827735644639,
+        "meanRendered": 0.4320909204396368,
+        "meanAbsoluteError": 0.09178509256956638,
+        "blocked": 0,
+        "open": 0
+      },
+      "fullClose": {
+        "points": 71,
+        "meanReference": 0.3932827735644639,
+        "meanRendered": 0.3849025180989002,
+        "meanAbsoluteError": 0.09672593222008055,
+        "blocked": 0,
+        "open": 0
+      },
+      "fineNormalFull": {
+        "points": 71,
+        "meanReference": 0.3932827735644639,
+        "meanRendered": 0.44784531765651814,
+        "meanAbsoluteError": 0.0901471830710496,
+        "blocked": 0,
+        "open": 0
+      },
+      "fineDepthFull": {
+        "points": 71,
+        "meanReference": 0.3932827735644639,
+        "meanRendered": 0.4467443522925137,
+        "meanAbsoluteError": 0.08995806130284038,
+        "blocked": 0,
+        "open": 0
+      },
+      "smallDepthFull": {
+        "points": 71,
+        "meanReference": 0.3932827735644639,
+        "meanRendered": 0.44667476675833445,
+        "meanAbsoluteError": 0.08997302264341286,
+        "blocked": 0,
+        "open": 0
+      },
+      "zeroDepthFull": {
+        "points": 71,
+        "meanReference": 0.3932827735644639,
+        "meanRendered": 0.44664835786274654,
+        "meanAbsoluteError": 0.08996407092066654,
+        "blocked": 0,
+        "open": 0
+      }
+    },
+    "V7-skin-grid": {
+      "fullStreet": {
+        "points": 30,
+        "meanReference": 0.4538461538461539,
+        "meanRendered": 0.594893421391136,
+        "meanAbsoluteError": 0.17707227259661407,
+        "blocked": 4,
+        "open": 2
+      },
+      "fullClose": {
+        "points": 30,
+        "meanReference": 0.4538461538461539,
+        "meanRendered": 0.5512901422606923,
+        "meanAbsoluteError": 0.13766242688956493,
+        "blocked": 4,
+        "open": 2
+      },
+      "fineNormalFull": {
+        "points": 30,
+        "meanReference": 0.4538461538461539,
+        "meanRendered": 0.5080368998518006,
+        "meanAbsoluteError": 0.1292891636252686,
+        "blocked": 4,
+        "open": 2
+      },
+      "fineDepthFull": {
+        "points": 30,
+        "meanReference": 0.4538461538461539,
+        "meanRendered": 0.4896727627262407,
+        "meanAbsoluteError": 0.11180019529847778,
+        "blocked": 4,
+        "open": 2
+      },
+      "smallDepthFull": {
+        "points": 30,
+        "meanReference": 0.4538461538461539,
+        "meanRendered": 0.4790173014956102,
+        "meanAbsoluteError": 0.10116605714500763,
+        "blocked": 4,
+        "open": 2
+      },
+      "zeroDepthFull": {
+        "points": 30,
+        "meanReference": 0.4538461538461539,
+        "meanRendered": 0.4789998607775443,
+        "meanAbsoluteError": 0.10119636637340142,
+        "blocked": 4,
+        "open": 2
+      }
+    },
+    "V7-shirt-grid": {
+      "fullStreet": {
+        "points": 149,
+        "meanReference": 0.2767165720185854,
+        "meanRendered": 0.3306988169545089,
+        "meanAbsoluteError": 0.15710525228410618,
+        "blocked": 22,
+        "open": 0
+      },
+      "fullClose": {
+        "points": 149,
+        "meanReference": 0.2767165720185854,
+        "meanRendered": 0.3283959814545969,
+        "meanAbsoluteError": 0.150093743945645,
+        "blocked": 22,
+        "open": 0
+      },
+      "fineNormalFull": {
+        "points": 149,
+        "meanReference": 0.2767165720185854,
+        "meanRendered": 0.31305062543323714,
+        "meanAbsoluteError": 0.10279544480401881,
+        "blocked": 22,
+        "open": 0
+      },
+      "fineDepthFull": {
+        "points": 149,
+        "meanReference": 0.2767165720185854,
+        "meanRendered": 0.31161774757942484,
+        "meanAbsoluteError": 0.10177284130929265,
+        "blocked": 22,
+        "open": 0
+      },
+      "smallDepthFull": {
+        "points": 149,
+        "meanReference": 0.2767165720185854,
+        "meanRendered": 0.3112450672097282,
+        "meanAbsoluteError": 0.1014165630951417,
+        "blocked": 22,
+        "open": 0
+      },
+      "zeroDepthFull": {
+        "points": 149,
+        "meanReference": 0.2767165720185854,
+        "meanRendered": 0.311025726331888,
+        "meanAbsoluteError": 0.1012151220493729,
+        "blocked": 22,
+        "open": 0
+      }
+    }
+  }
+}

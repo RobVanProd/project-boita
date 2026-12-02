@@ -1,0 +1,386 @@
+{
+  "previousBundle": "0e6233be673242b3b2d9aea46364a692cec9f97a78c4e33e9c7d7f6bbe43c474",
+  "registeredBundle": "ba26c05a28c319c67b2d31e3b2d6e05bd36c1a4a3208743ac79dc84b991e8962",
+  "defaultBundle": "7640cbdfb4df4585e19b42322234040b69cf5bd4c204215b98c2cb29375f3801",
+  "adapter": {
+    "vendor": "amd",
+    "architecture": "rdna-3",
+    "device": "",
+    "description": ""
+  },
+  "views": {
+    "V5": {
+      "registeredPoints": 457,
+      "maximumDefaultRadianceDifference": 0.0026540855407714854,
+      "differencesAboveOneMillionth": [
+        {
+          "x": 746,
+          "y": 630,
+          "delta": 0.0007944223403930665,
+          "eligible": false,
+          "cohort": "grid"
+        },
+        {
+          "x": 938,
+          "y": 750,
+          "delta": 0.0026540855407714854,
+          "eligible": false,
+          "cohort": "grid"
+        }
+      ],
+      "ordinaryRestoredMaximumDifference": 0.0,
+      "ordinaryRestoredIdenticalField": true,
+      "timingMs": {
+        "previousCpu": 21.049999997019768,
+        "previousActiveGpu": 15.40096,
+        "defaultCpu": 21.700000002980232,
+        "defaultActiveGpu": 15.990784
+      }
+    },
+    "V7": {
+      "registeredPoints": 391,
+      "maximumDefaultRadianceDifference": 0.0071807434082031205,
+      "differencesAboveOneMillionth": [
+        {
+          "x": 805,
+          "y": 803,
+          "delta": 0.000100245666503906,
+          "eligible": false,
+          "cohort": "lines"
+        },
+        {
+          "x": 808,
+          "y": 802,
+          "delta": 4.916915893554675e-05,
+          "eligible": false,
+          "cohort": "lines"
+        },
+        {
+          "x": 811,
+          "y": 801,
+          "delta": 9.084663391113312e-05,
+          "eligible": false,
+          "cohort": "lines"
+        },
+        {
+          "x": 813,
+          "y": 801,
+          "delta": 0.00012476577758789098,
+          "eligible": false,
+          "cohort": "lines"
+        },
+        {
+          "x": 816,
+          "y": 800,
+          "delta": 0.00026560134887695236,
+          "eligible": false,
+          "cohort": "lines"
+        },
+        {
+          "x": 992,
+          "y": 786,
+          "delta": 0.0011841697692871102,
+          "eligible": false,
+          "cohort": "grid"
+        },
+        {
+          "x": 1016,
+          "y": 786,
+          "delta": 0.0010073776245117187,
+          "eligible": false,
+          "cohort": "grid"
+        },
+        {
+          "x": 1040,
+          "y": 786,
+          "delta": 0.0010455245971679687,
+          "eligible": false,
+          "cohort": "grid"
+        },
+        {
+          "x": 1064,
+          "y": 786,
+          "delta": 0.0006570571899414063,
+          "eligible": false,
+          "cohort": "grid"
+        },
+        {
+          "x": 1016,
+          "y": 810,
+          "delta": 0.0008728073120117183,
+          "eligible": false,
+          "cohort": "grid"
+        },
+        {
+          "x": 1040,
+          "y": 810,
+          "delta": 0.00012858047485351598,
+          "eligible": false,
+          "cohort": "grid"
+        },
+        {
+          "x": 824,
+          "y": 834,
+          "delta": 0.0071807434082031205,
+          "eligible": false,
+          "cohort": "grid"
+        },
+        {
+          "x": 920,
+          "y": 834,
+          "delta": 0.00034099025726318385,
+          "eligible": false,
+          "cohort": "grid"
+        },
+        {
+          "x": 752,
+          "y": 858,
+          "delta": 0.0008580993652343768,
+          "eligible": false,
+          "cohort": "grid"
+        }
+      ],
+      "ordinaryRestoredMaximumDifference": 0.0,
+      "ordinaryRestoredIdenticalField": true,
+      "timingMs": {
+        "previousCpu": 19.549999997019768,
+        "previousActiveGpu": 13.991935999999999,
+        "defaultCpu": 18.299999997019768,
+        "defaultActiveGpu": 13.336576
+      }
+    }
+  },
+  "solarAngularRadiusDegrees": 0.266,
+  "nearDistanceMetres": [
+    5,
+    7
+  ],
+  "firstBlockerDistanceMeters": {
+    "Coastal live oak: wood": {
+      "samples": 233,
+      "min": 9.709772784418218,
+      "median": 10.460626868852943,
+      "p95": 10.577767586764383,
+      "max": 10.658098709874384
+    },
+    "Coastal live oak: leaves": {
+      "samples": 6697,
+      "min": 9.17977479838732,
+      "median": 9.884088664307734,
+      "p95": 10.40348016203029,
+      "max": 11.495560553785442
+    }
+  },
+  "measurement": {
+    "all": {
+      "points": 418,
+      "sources": {
+        "street": {
+          "error13": 0.1734209760736896,
+          "error65": 0.16153886194514697,
+          "p95Error65": 0.5038500954088336
+        },
+        "previous": {
+          "error13": 0.21945135996256257,
+          "error65": 0.21100775069940408,
+          "p95Error65": 0.6585889153125472
+        },
+        "selectedCandidate": {
+          "error13": 0.09667347913094741,
+          "error65": 0.0665833825564581,
+          "p95Error65": 0.20427524299298516
+        },
+        "filtered": {
+          "error13": 0.09667347913094741,
+          "error65": 0.0665833825564581,
+          "p95Error65": 0.20427524299298516
+        }
+      }
+    },
+    "V5-skin": {
+      "points": 39,
+      "sources": {
+        "street": {
+          "error13": 0.2131719533181974,
+          "error65": 0.2195391253579902,
+          "p95Error65": 0.5358585189220185
+        },
+        "previous": {
+          "error13": 0.25687753707058486,
+          "error65": 0.2505443407313669,
+          "p95Error65": 0.5283577165913812
+        },
+        "selectedCandidate": {
+          "error13": 0.08463984083675423,
+          "error65": 0.0486292640584907,
+          "p95Error65": 0.11796200701796962
+        },
+        "filtered": {
+          "error13": 0.08463984083675423,
+          "error65": 0.0486292640584907,
+          "p95Error65": 0.11796200701796962
+        }
+      }
+    },
+    "V5-shirt": {
+      "points": 200,
+      "sources": {
+        "street": {
+          "error13": 0.17727705525581158,
+          "error65": 0.16635955169482447,
+          "p95Error65": 0.5411631115842379
+        },
+        "previous": {
+          "error13": 0.18389505792202734,
+          "error65": 0.17380727287571537,
+          "p95Error65": 0.8095248824859514
+        },
+        "selectedCandidate": {
+          "error13": 0.09295200635031836,
+          "error65": 0.06800719967262142,
+          "p95Error65": 0.224093584254596
+        },
+        "filtered": {
+          "error13": 0.09295200635031836,
+          "error65": 0.06800719967262142,
+          "p95Error65": 0.224093584254596
+        }
+      }
+    },
+    "V7-skin": {
+      "points": 30,
+      "sources": {
+        "street": {
+          "error13": 0.17707227259661407,
+          "error65": 0.1829576010488189,
+          "p95Error65": 0.4797080189873931
+        },
+        "previous": {
+          "error13": 0.20321315633242215,
+          "error65": 0.20008545662151161,
+          "p95Error65": 0.4238461538461538
+        },
+        "selectedCandidate": {
+          "error13": 0.11180019529847778,
+          "error65": 0.07196633961278881,
+          "p95Error65": 0.12238003642012509
+        },
+        "filtered": {
+          "error13": 0.11180019529847778,
+          "error65": 0.07196633961278881,
+          "p95Error65": 0.12238003642012509
+        }
+      }
+    },
+    "V7-shirt": {
+      "points": 149,
+      "sources": {
+        "street": {
+          "error13": 0.15710525228410618,
+          "error65": 0.13557436264215003,
+          "p95Error65": 0.3613791140494286
+        },
+        "previous": {
+          "error13": 0.2606512633840283,
+          "error65": 0.2527918941613367,
+          "p95Error65": 0.66015043978509
+        },
+        "selectedCandidate": {
+          "error13": 0.10177284130929265,
+          "error65": 0.06828780192892886,
+          "p95Error65": 0.16711928849070157
+        },
+        "filtered": {
+          "error13": 0.10177284130929265,
+          "error65": 0.06828780192892886,
+          "p95Error65": 0.16711928849070157
+        }
+      }
+    }
+  },
+  "matchedAllRawPointsWithinOneMillionth": false,
+  "carOnly": {
+    "V5-skin-lines": {
+      "points": 59,
+      "previousMAE": 0.0,
+      "filteredMAE": 0.0,
+      "falseFullyBlocked": 0,
+      "falseFullyOpen": 0
+    },
+    "V5-shirt-lines": {
+      "points": 102,
+      "previousMAE": 0.0,
+      "filteredMAE": 0.0,
+      "falseFullyBlocked": 0,
+      "falseFullyOpen": 0
+    },
+    "V5-skin-grid": {
+      "points": 39,
+      "previousMAE": 0.03160714321961618,
+      "filteredMAE": 0.0,
+      "falseFullyBlocked": 0,
+      "falseFullyOpen": 0
+    },
+    "all-grid": {
+      "points": 418,
+      "previousMAE": 0.07806834592519285,
+      "filteredMAE": 0.027771186356871442,
+      "falseFullyBlocked": 0,
+      "falseFullyOpen": 7
+    },
+    "V5-shirt-grid": {
+      "points": 200,
+      "previousMAE": 0.09905174116774897,
+      "filteredMAE": 0.038536666592453084,
+      "falseFullyBlocked": 0,
+      "falseFullyOpen": 5
+    },
+    "V7-skin-lines": {
+      "points": 14,
+      "previousMAE": 0.14285714285714285,
+      "filteredMAE": 0.11115066036836008,
+      "falseFullyBlocked": 0,
+      "falseFullyOpen": 1
+    },
+    "V7-shirt-lines": {
+      "points": 71,
+      "previousMAE": 0.0,
+      "filteredMAE": 0.0,
+      "falseFullyBlocked": 0,
+      "falseFullyOpen": 0
+    },
+    "V7-skin-grid": {
+      "points": 30,
+      "previousMAE": 0.09804936748174642,
+      "filteredMAE": 0.06803546881364683,
+      "falseFullyBlocked": 0,
+      "falseFullyOpen": 1
+    },
+    "V7-shirt-grid": {
+      "points": 149,
+      "previousMAE": 0.058040676195727475,
+      "filteredMAE": 0.012482943048806979,
+      "falseFullyBlocked": 0,
+      "falseFullyOpen": 1
+    }
+  },
+  "originalBlockedHandPoints": {
+    "710,830": {
+      "reference": 0.0,
+      "previous": 1.0,
+      "filtered": 0.0
+    },
+    "741,821": {
+      "reference": 0.0,
+      "previous": 1.0,
+      "filtered": 1.0
+    }
+  },
+  "checks": {
+    "farFieldsEqual": true,
+    "fullStreet": true,
+    "isolatedGrid": true,
+    "allLocalRegions": true,
+    "blockedHandRecovery": true
+  }
+}

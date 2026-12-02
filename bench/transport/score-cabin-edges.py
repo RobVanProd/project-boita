@@ -10,6 +10,11 @@ from scipy.ndimage import binary_erosion
 
 parser = argparse.ArgumentParser()
 parser.add_argument("output", type=Path)
+parser.add_argument(
+    "--registered",
+    type=Path,
+    help="Read matching crop and material IDs from this registered directory instead",
+)
 parser.add_argument("inputs", nargs="+", metavar="LABEL=DIRECTORY/IMAGE_SUFFIX")
 args = parser.parse_args()
 cases = {}
@@ -17,19 +22,21 @@ for spec in args.inputs:
     label, path = spec.split("=", 1)
     src = Path(path).parent
     tag = Path(path).name
-    cap = json.loads((src / "capture.json").read_text())
+    registration = args.registered or src
+    cap = json.loads((registration / "capture.json").read_text())
     views = {}
     for name, (x, y, w, h) in cap["crops"].items():
+        image = src / (f"{name}.png" if tag == "default" else f"{name}-{tag}.png")
         img = (
-            np.asarray(
-                Image.open(src / f"{name}-{tag}.png").convert("RGB"), dtype=np.float32
-            )[y : y + h, x : x + w]
+            np.asarray(Image.open(image).convert("RGB"), dtype=np.float32)[
+                y : y + h, x : x + w
+            ]
             / 255.0
         )
         # Local display-encoded edges are a perceptual screen diagnostic, not radiance.
         yimg = img @ np.array([0.2126, 0.7152, 0.0722])
         ids = np.frombuffer(
-            gzip.decompress((src / f"{name}-id-albedo.f32.gz").read_bytes()),
+            gzip.decompress((registration / f"{name}-id-albedo.f32.gz").read_bytes()),
             dtype="<f4",
         ).reshape(h, w, 3)
         groups = {}

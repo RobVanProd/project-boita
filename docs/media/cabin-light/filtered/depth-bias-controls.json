@@ -1,0 +1,674 @@
+{
+  "bundle": "ba26c05a28c319c67b2d31e3b2d6e05bd36c1a4a3208743ac79dc84b991e8962",
+  "sunReference": {
+    "directions": 13,
+    "radiusDegrees": 0.266,
+    "geometry": "current posed production depth casters",
+    "opaqueMeshes": 28,
+    "excludedCutouts": []
+  },
+  "stability": [
+    {
+      "label": "V5 original direct",
+      "frame": 2,
+      "digest": "1d88d371333381266ac538f4e3a6eaaf519a7614300140546a4669b8d403283e"
+    },
+    {
+      "label": "V5 no-receiver-shadow direct",
+      "frame": 2,
+      "digest": "1bb2af70d267db11c66bca0f6efaba248eef2b050cd7019301d26632b2b7efb4"
+    },
+    {
+      "label": "V5 no-cabin-casters direct",
+      "frame": 2,
+      "digest": "3d4bf032f70fed78bcea608a99d8da7c0dde9060f0cc86fd964f7f1e712e4c40"
+    },
+    {
+      "label": "V5 id albedo",
+      "frame": 2,
+      "digest": "9344fb7cebd84c4b0327fae3e6c39d1e693123a52a516174ebdff5b068e442d6"
+    },
+    {
+      "label": "V7 original direct",
+      "frame": 2,
+      "digest": "7f455c20ad3c8d78e56b5a3e9dc3805699b5f077e243ab1c0f80cd1128fc2b68"
+    },
+    {
+      "label": "V7 no-receiver-shadow direct",
+      "frame": 2,
+      "digest": "82677aace9b57b3e3ed4692a9df8c4bbbce2f2ae57a56ff45eb9c86e067fa5a1"
+    },
+    {
+      "label": "V7 no-cabin-casters direct",
+      "frame": 2,
+      "digest": "c53f0e3de2998523913b64b266c2900244ae549c5433bceff45a0ddecbabab0b"
+    },
+    {
+      "label": "V7 id albedo",
+      "frame": 2,
+      "digest": "b19b118b22a8b96cab3d6ba502126384053606e15cfaee2617499cb504d18467"
+    },
+    {
+      "label": "V1 range close",
+      "frame": 2,
+      "digest": "75e03800fe48ff649e52d896bdaf78a7a0bd788c3cad073a5afadab0668e8f47"
+    },
+    {
+      "label": "V1 range street",
+      "frame": 2,
+      "digest": "75e03800fe48ff649e52d896bdaf78a7a0bd788c3cad073a5afadab0668e8f47"
+    },
+    {
+      "label": "V5 range close",
+      "frame": 2,
+      "digest": "1d88d371333381266ac538f4e3a6eaaf519a7614300140546a4669b8d403283e"
+    },
+    {
+      "label": "V5 range street",
+      "frame": 2,
+      "digest": "3202706bf8b3f2b187124fb29d75dcfcb3973d6abcf617d56b3633af946d4f5c"
+    },
+    {
+      "label": "V5 cabinOnlyStreet",
+      "frame": 2,
+      "digest": "01291c41f2c8284059316da2f63ea74a7bbb471022ee0ea394e682be2e316a51"
+    },
+    {
+      "label": "V5 cabinOnlyClose",
+      "frame": 2,
+      "digest": "5b6f712a9aeff37605d48377ac7554f7da12580a775a14c220eaf4eca23ed827"
+    },
+    {
+      "label": "V5 fineNormal",
+      "frame": 2,
+      "digest": "5aa34805556faa0f83f05ca904207fb7e09fde98533092adcb66261a38d9a2f0"
+    },
+    {
+      "label": "V5 fineDepth",
+      "frame": 2,
+      "digest": "0cf5596e0f3fd433d83b4bfd8acde7f6f8ceaa2c87071bfbfef534cba387daae"
+    },
+    {
+      "label": "V5 smallDepth",
+      "frame": 2,
+      "digest": "a5e759da10ebd10a9846d4adb105ec0a3187be0b31fcf983c651bfe221749d72"
+    },
+    {
+      "label": "V5 zeroDepth",
+      "frame": 2,
+      "digest": "2680953fa39425daf440af8978804dcfce4dfafda4dbb0be92affa9319327cd7"
+    },
+    {
+      "label": "V5 unshadowed",
+      "frame": 2,
+      "digest": "1bb2af70d267db11c66bca0f6efaba248eef2b050cd7019301d26632b2b7efb4"
+    },
+    {
+      "label": "V5 id",
+      "frame": 2,
+      "digest": "9344fb7cebd84c4b0327fae3e6c39d1e693123a52a516174ebdff5b068e442d6"
+    },
+    {
+      "label": "V5 released normals",
+      "frame": 2,
+      "digest": "b43a56a8189144951291e302c0c8cfff7c21ba50ce198f852934f6c88f79ca1f"
+    },
+    {
+      "label": "V5 normal albedo",
+      "frame": 2,
+      "digest": "396f91c83d95667d52eeb2572ee183db6f16b406c5252ae53405d9e5a6beb8fc"
+    },
+    {
+      "label": "V5 normal indirect",
+      "frame": 2,
+      "digest": "0fe9e1e5f8ffe391f28a7b21b4b1e5e5f4daf1040a88b71fed18b9124bf4e63c"
+    },
+    {
+      "label": "V5 normal reflections",
+      "frame": 2,
+      "digest": "c63f72644095355c3f577d921bbc39f90533f7fd721b95d955d5fc41626ccde4"
+    },
+    {
+      "label": "V5 fineNormalFull",
+      "frame": 3,
+      "digest": "5fc322743dad3cb9ddd08c63480eb44cf4ed9e895d6cad3a225c1641b98844ba"
+    },
+    {
+      "label": "V5 fineDepthFull",
+      "frame": 2,
+      "digest": "d3eb872e38aebc81c4f40270082ff94d7457bc35ad61984a048dd5f4e97b3d02"
+    },
+    {
+      "label": "V5 smallDepthFull",
+      "frame": 4,
+      "digest": "6b77632d32e47f2696034581814d72146da49b43c36726481b2d5f6175f6c654"
+    },
+    {
+      "label": "V5 zeroDepthFull",
+      "frame": 2,
+      "digest": "0b978db4cc60642fe933e6b2090cdbd5c63035f44e458567808f911c54269c49"
+    },
+    {
+      "label": "V7 range close",
+      "frame": 2,
+      "digest": "7f455c20ad3c8d78e56b5a3e9dc3805699b5f077e243ab1c0f80cd1128fc2b68"
+    },
+    {
+      "label": "V7 range street",
+      "frame": 2,
+      "digest": "2ca1d20126ab969ecd0dcac91e1d63323c0d93adf050279e01027f79ffc749d8"
+    },
+    {
+      "label": "V7 cabinOnlyStreet",
+      "frame": 2,
+      "digest": "b9eb1b99981c8286d072fc154e076e83085de914a2f6dce9e2229dda0cf04966"
+    },
+    {
+      "label": "V7 cabinOnlyClose",
+      "frame": 2,
+      "digest": "9e9b0722db4564a9a781efe741b6682c8e43067dbf0ff1603a162e97b41c182d"
+    },
+    {
+      "label": "V7 fineNormal",
+      "frame": 3,
+      "digest": "d2323bbe30e97d9c70c68ddf56e8cf0e6a804ea5bb9425b6199c67b6ae973c8d"
+    },
+    {
+      "label": "V7 fineDepth",
+      "frame": 2,
+      "digest": "ba043f9dadc694afe58d2c8abadcc248edab7b7cfb01cacff8811a5cbfa39957"
+    },
+    {
+      "label": "V7 smallDepth",
+      "frame": 2,
+      "digest": "88d44c38f486c01c70a72a550e1dc631ead82ac23a190ed6a437d110ab49ba8f"
+    },
+    {
+      "label": "V7 zeroDepth",
+      "frame": 2,
+      "digest": "ec0b1a3bf2bb78e3aa33d743a4e2ac748dc22369ef4982b3d959cc396e8b42e6"
+    },
+    {
+      "label": "V7 unshadowed",
+      "frame": 2,
+      "digest": "82677aace9b57b3e3ed4692a9df8c4bbbce2f2ae57a56ff45eb9c86e067fa5a1"
+    },
+    {
+      "label": "V7 id",
+      "frame": 2,
+      "digest": "b19b118b22a8b96cab3d6ba502126384053606e15cfaee2617499cb504d18467"
+    },
+    {
+      "label": "V7 released normals",
+      "frame": 2,
+      "digest": "fa10a1bd3f13feafde96ef83c15caeeb14c01bd00f6e93b693b6b8408db0cf71"
+    },
+    {
+      "label": "V7 normal albedo",
+      "frame": 2,
+      "digest": "d43d3134d769a74e62dba149d6646aa4b246ffa5e6fe0eecdc37af58e59b7844"
+    },
+    {
+      "label": "V7 normal indirect",
+      "frame": 2,
+      "digest": "257048a291cb4204ad98ee05f56c854a9a6cbb60396d2aed1bad01bad89ed239"
+    },
+    {
+      "label": "V7 normal reflections",
+      "frame": 2,
+      "digest": "ddb64a8673c528b04fc419b8a14e6c1b302425aa31e3d346aa71f2477c4b1b94"
+    },
+    {
+      "label": "V7 fineNormalFull",
+      "frame": 2,
+      "digest": "75fc901eeaf79a92d91015b40905192732afcadbee7fc73b4e99c008bf94a38f"
+    },
+    {
+      "label": "V7 fineDepthFull",
+      "frame": 2,
+      "digest": "d60d6c767a37fa8998699c096472ef1d8b25b6bf33da9be89184c9da5ae83543"
+    },
+    {
+      "label": "V7 smallDepthFull",
+      "frame": 2,
+      "digest": "17c8d5a9550bae9c99ed753e56698a62a5295003aed9ace597f031a4638bba8a"
+    },
+    {
+      "label": "V7 zeroDepthFull",
+      "frame": 2,
+      "digest": "e923ac86cbce427236f8204e38dd04c97d8986b0dc639748250fabfdba7351e5"
+    },
+    {
+      "label": "V2 range close",
+      "frame": 2,
+      "digest": "4b467f0e0d8c376422a2a8d22646c4da8ca4f68e903a07cd1086b8dcb467514b"
+    },
+    {
+      "label": "V2 range street",
+      "frame": 2,
+      "digest": "4b467f0e0d8c376422a2a8d22646c4da8ca4f68e903a07cd1086b8dcb467514b"
+    }
+  ],
+  "cohorts": {
+    "V5-skin-lines": {
+      "cabinOnlyClose": {
+        "points": 59,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 59,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "fineNormal": {
+        "points": 59,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 59,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "fineDepth": {
+        "points": 59,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 59,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "smallDepth": {
+        "points": 59,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 59,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "zeroDepth": {
+        "points": 59,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 59,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      }
+    },
+    "V5-shirt-lines": {
+      "cabinOnlyClose": {
+        "points": 102,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 102,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "fineNormal": {
+        "points": 102,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 102,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "fineDepth": {
+        "points": 102,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 102,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "smallDepth": {
+        "points": 102,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 102,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "zeroDepth": {
+        "points": 102,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 102,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      }
+    },
+    "V5-skin-grid": {
+      "cabinOnlyClose": {
+        "points": 39,
+        "meanAbsoluteError": 0.026965763470210995,
+        "blockedByRays": 2,
+        "openByRays": 37,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      },
+      "fineNormal": {
+        "points": 39,
+        "meanAbsoluteError": 0.02564102564102564,
+        "blockedByRays": 2,
+        "openByRays": 37,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      },
+      "fineDepth": {
+        "points": 39,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 2,
+        "openByRays": 37,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "smallDepth": {
+        "points": 39,
+        "meanAbsoluteError": 0.00011184571569424818,
+        "blockedByRays": 2,
+        "openByRays": 37,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "zeroDepth": {
+        "points": 39,
+        "meanAbsoluteError": 0.00011184571569424818,
+        "blockedByRays": 2,
+        "openByRays": 37,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      }
+    },
+    "all-both-grid": {
+      "cabinOnlyClose": {
+        "points": 418,
+        "meanAbsoluteError": 0.07807870016455748,
+        "blockedByRays": 40,
+        "openByRays": 376,
+        "falseOpen": 30,
+        "falseBlocked": 0
+      },
+      "fineNormal": {
+        "points": 418,
+        "meanAbsoluteError": 0.04029558397746108,
+        "blockedByRays": 40,
+        "openByRays": 376,
+        "falseOpen": 14,
+        "falseBlocked": 0
+      },
+      "fineDepth": {
+        "points": 418,
+        "meanAbsoluteError": 0.027771186356871442,
+        "blockedByRays": 40,
+        "openByRays": 376,
+        "falseOpen": 7,
+        "falseBlocked": 0
+      },
+      "smallDepth": {
+        "points": 418,
+        "meanAbsoluteError": 0.0268186888375843,
+        "blockedByRays": 40,
+        "openByRays": 376,
+        "falseOpen": 6,
+        "falseBlocked": 0
+      },
+      "zeroDepth": {
+        "points": 418,
+        "meanAbsoluteError": 0.027127426695132847,
+        "blockedByRays": 40,
+        "openByRays": 376,
+        "falseOpen": 6,
+        "falseBlocked": 0
+      }
+    },
+    "V5-shirt-grid": {
+      "cabinOnlyClose": {
+        "points": 200,
+        "meanAbsoluteError": 0.09862262280303634,
+        "blockedByRays": 21,
+        "openByRays": 178,
+        "falseOpen": 19,
+        "falseBlocked": 0
+      },
+      "fineNormal": {
+        "points": 200,
+        "meanAbsoluteError": 0.05371714579770739,
+        "blockedByRays": 21,
+        "openByRays": 178,
+        "falseOpen": 9,
+        "falseBlocked": 0
+      },
+      "fineDepth": {
+        "points": 200,
+        "meanAbsoluteError": 0.038536666592453084,
+        "blockedByRays": 21,
+        "openByRays": 178,
+        "falseOpen": 5,
+        "falseBlocked": 0
+      },
+      "smallDepth": {
+        "points": 200,
+        "meanAbsoluteError": 0.03890036519817834,
+        "blockedByRays": 21,
+        "openByRays": 178,
+        "falseOpen": 5,
+        "falseBlocked": 0
+      },
+      "zeroDepth": {
+        "points": 200,
+        "meanAbsoluteError": 0.03890036519817834,
+        "blockedByRays": 21,
+        "openByRays": 178,
+        "falseOpen": 5,
+        "falseBlocked": 0
+      }
+    },
+    "V7-skin-lines": {
+      "cabinOnlyClose": {
+        "points": 14,
+        "meanAbsoluteError": 0.14285714285714285,
+        "blockedByRays": 2,
+        "openByRays": 12,
+        "falseOpen": 2,
+        "falseBlocked": 0
+      },
+      "fineNormal": {
+        "points": 14,
+        "meanAbsoluteError": 0.10013400459016428,
+        "blockedByRays": 2,
+        "openByRays": 12,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      },
+      "fineDepth": {
+        "points": 14,
+        "meanAbsoluteError": 0.11115066036836008,
+        "blockedByRays": 2,
+        "openByRays": 12,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      },
+      "smallDepth": {
+        "points": 14,
+        "meanAbsoluteError": 0.14877073346677436,
+        "blockedByRays": 2,
+        "openByRays": 12,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      },
+      "zeroDepth": {
+        "points": 14,
+        "meanAbsoluteError": 0.14877073346677436,
+        "blockedByRays": 2,
+        "openByRays": 12,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      }
+    },
+    "V7-forearm-twoMisses": {
+      "cabinOnlyClose": {
+        "points": 2,
+        "meanAbsoluteError": 1.0,
+        "blockedByRays": 2,
+        "openByRays": 0,
+        "falseOpen": 2,
+        "falseBlocked": 0
+      },
+      "fineNormal": {
+        "points": 2,
+        "meanAbsoluteError": 0.5,
+        "blockedByRays": 2,
+        "openByRays": 0,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      },
+      "fineDepth": {
+        "points": 2,
+        "meanAbsoluteError": 0.5,
+        "blockedByRays": 2,
+        "openByRays": 0,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      },
+      "smallDepth": {
+        "points": 2,
+        "meanAbsoluteError": 0.5,
+        "blockedByRays": 2,
+        "openByRays": 0,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      },
+      "zeroDepth": {
+        "points": 2,
+        "meanAbsoluteError": 0.5,
+        "blockedByRays": 2,
+        "openByRays": 0,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      }
+    },
+    "V7-shirt-lines": {
+      "cabinOnlyClose": {
+        "points": 71,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 71,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "fineNormal": {
+        "points": 71,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 71,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "fineDepth": {
+        "points": 71,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 71,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "smallDepth": {
+        "points": 71,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 71,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "zeroDepth": {
+        "points": 71,
+        "meanAbsoluteError": 0.0,
+        "blockedByRays": 0,
+        "openByRays": 71,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      }
+    },
+    "V7-skin-grid": {
+      "cabinOnlyClose": {
+        "points": 30,
+        "meanAbsoluteError": 0.09804936748174642,
+        "blockedByRays": 3,
+        "openByRays": 27,
+        "falseOpen": 2,
+        "falseBlocked": 0
+      },
+      "fineNormal": {
+        "points": 30,
+        "meanAbsoluteError": 0.09804936748174642,
+        "blockedByRays": 3,
+        "openByRays": 27,
+        "falseOpen": 2,
+        "falseBlocked": 0
+      },
+      "fineDepth": {
+        "points": 30,
+        "meanAbsoluteError": 0.06803546881364683,
+        "blockedByRays": 3,
+        "openByRays": 27,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      },
+      "smallDepth": {
+        "points": 30,
+        "meanAbsoluteError": 0.05247356013832697,
+        "blockedByRays": 3,
+        "openByRays": 27,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      },
+      "zeroDepth": {
+        "points": 30,
+        "meanAbsoluteError": 0.05247356013832697,
+        "blockedByRays": 3,
+        "openByRays": 27,
+        "falseOpen": 0,
+        "falseBlocked": 0
+      }
+    },
+    "V7-shirt-grid": {
+      "cabinOnlyClose": {
+        "points": 149,
+        "meanAbsoluteError": 0.059860579250920365,
+        "blockedByRays": 14,
+        "openByRays": 134,
+        "falseOpen": 8,
+        "falseBlocked": 0
+      },
+      "fineNormal": {
+        "points": 149,
+        "meanAbsoluteError": 0.014487543077750752,
+        "blockedByRays": 14,
+        "openByRays": 134,
+        "falseOpen": 2,
+        "falseBlocked": 0
+      },
+      "fineDepth": {
+        "points": 149,
+        "meanAbsoluteError": 0.012482943048806979,
+        "blockedByRays": 14,
+        "openByRays": 134,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      },
+      "smallDepth": {
+        "points": 149,
+        "meanAbsoluteError": 0.012426645016192516,
+        "blockedByRays": 14,
+        "openByRays": 134,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      },
+      "zeroDepth": {
+        "points": 149,
+        "meanAbsoluteError": 0.013292768670254869,
+        "blockedByRays": 14,
+        "openByRays": 134,
+        "falseOpen": 1,
+        "falseBlocked": 0
+      }
+    }
+  }
+}

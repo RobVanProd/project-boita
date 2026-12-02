@@ -124,7 +124,7 @@ for y, (view, box) in enumerate(
 ):
     for x, (tag, title) in enumerate(
         [
-            ("closeImage", "Current close projection"),
+            ("closeImage", "Same filter with 65 mm normal offset"),
             ("fineDepth", "6.5 mm normal and one-tenth depth bias"),
         ]
     ):
