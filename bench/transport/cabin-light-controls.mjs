@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { build } from 'esbuild';
+import { installCabinDepthCapture } from './cabin-depth-source.mjs';
 import { traceCabinExterior } from './cabin-exterior-rays.mjs';
 import { installGPUTimestamps } from './world-timestamps.mjs';
 
@@ -455,6 +456,14 @@ try {
     path.join(out, 'capture.json'),
     JSON.stringify({ bundle, source: url.href, info, crops }, null, 2),
   );
+  if (process.argv.includes('--depth-source')) {
+    await page.exposeFunction('__receiveCabinDepth', async (key,meta,encoded) => {
+      if(!/^(V5|V7)-(street|cab)$/.test(key)) throw Error('Unknown registered close depth view');
+      if(encoded) await writeFile(path.join(out,key+'-map.f32.gz'),Buffer.from(encoded,'base64'));
+      await writeFile(path.join(out,key+'-map.json'),JSON.stringify(meta));
+    });
+    await page.evaluate(installCabinDepthCapture);
+  }
   await page.evaluate((strict) => {
     const controls = window.__cabinControls;
     controls.stability = [];
@@ -641,6 +650,7 @@ try {
           state = { weight: cabin.weight.value, updates: cabin.light.shadow.autoUpdate };
         const standard = await window.__cabinControls.read('direct', preset + ' range close');
         const near = preset === 'V5' || preset === 'V7';
+        if(near) await window.__cabinControls.snapshotDepth?.(preset+'-street');
         const closeImage = near ? await beauty() : null;
         try {
           cabin.update = function (camera) {
@@ -687,6 +697,7 @@ try {
             await measure('cabinOnlyStreet');
             cabin.update = sourceUpdate;
             await measure('cabinOnlyClose');
+            await controls.snapshotDepth?.(preset+'-cab');
             if (biasStudy) {
               const shade = cabin.light.shadow, normalBias = shade.normalBias, depthBias = shade.bias;
               try {
@@ -705,6 +716,13 @@ try {
             controls.override('id');
             const ids = await measure('id', 'albedo');
             restore();
+            if (controls.snapshotDepth) {
+              const normals = await controls.read('normals',preset+' released normals');
+              directSamples.forEach(sample => {
+                const i=4*(normals.width*sample.y+sample.x);
+                sample.worldShadingNormal = Array.from(normals.data.subarray(i,i+3));
+              });
+            }
             const [left, top, w, h] = crops[preset],
               pixels = [[], [], []];
             for (let y = top; y < top + h; y++)
