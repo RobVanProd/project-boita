@@ -2,6 +2,7 @@
 import { chromium } from "playwright";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 import path from "node:path";
 const [base, frozen, out, ...requested] = process.argv.slice(2);
 const cases = requested.length ? requested : ["back", "front", "overcast"];
@@ -27,20 +28,22 @@ for (const lighting of cases) {
       deviceScaleFactor: 1,
     });
     const errs = [],
-      sources = [];
+      sources = [], fieldReads=[];
     page.on("pageerror", (e) => errs.push(e.message));
     page.on("console", (m) => {
-      if (m.type() === "error") errs.push(m.text());
+      if (m.type() === "error") errs.push(m.text()+" "+m.location().url);
     });
     const field = await readFile(path.join(volumeDir, "field.bin.gz")),
       receipt = await json(path.join(volumeDir, "field.json"));
     if (sha(field) !== receipt.bakeSha256) throw Error("Field digest mismatch");
     if(streetField){
-      page.on("response",async response=>{
+      page.on("response",response=>{
         if(new URL(response.url()).pathname!=="/assets/lighting/coastal-irradiance.bin.gz")return;
-        const decoded=await response.body();
-        if(sha(decoded)!==streetField)errs.push("Street field readback differs");
-        sources.push(response.url());
+        fieldReads.push(response.body().then(decoded=>{
+          const fieldData=decoded[0]===31 && decoded[1]===139 ? gunzipSync(decoded) : decoded;
+          if(sha(fieldData)!==streetField)throw Error("Street field readback differs");
+          sources.push(response.url());
+        }).catch(error=>errs.push(error.message)));
       });
     }else await page.route(
       "**/assets/lighting/coastal-irradiance.bin.gz",
@@ -117,6 +120,11 @@ for (const lighting of cases) {
         const hashes = {};
         const hash = async (name, data) => {
           const bytes = data instanceof Blob ? await data.arrayBuffer() : data;
+          if(name==="scene.json"){
+            const registered=JSON.parse(new TextDecoder().decode(bytes));
+            if(JSON.stringify(registered.lighting)!==JSON.stringify(mid.lighting))
+              throw Error("Registered sky, sun or display exposure differs from the independent reference");
+          }
           hashes[name] = Array.from(
             new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
           )
@@ -237,7 +245,8 @@ for (const lighting of cases) {
             fittedSprigMips: Boolean(s.leaves.material.map.mipmaps?.length),
             diffuseSheet: Boolean(s.leaves.material.diffuseSheet),
             surfaceTransfer: atlas ? {enabled:atlas.weight.value,screenReplacement:atlas.screenReplacement.value,
-              weather:atlas.manifest.weather,size:atlas.manifest.size,uv:atlas.manifest.uvSHA256,channels:atlas.manifest.channels} : null,
+              weather:atlas.manifest.weather,size:atlas.manifest.size,
+              sourceManifestSHA256:atlas.manifest.worldDonors?.sourceManifestSHA256 ?? null,uv:atlas.manifest.uvSHA256,channels:atlas.manifest.channels} : null,
             receiverTransfer: Boolean(control && v.name.startsWith("vertex")),
             camera: c.matrixWorld.toArray(),
             projection: c.projectionMatrix.toArray(),
@@ -260,9 +269,10 @@ for (const lighting of cases) {
         pairedShadows:process.env.BIOTA_OAK_PAIRED_SHADOW === "1",
         diffuseSheet:process.env.BIOTA_OAK_SHEET === undefined ? null : process.env.BIOTA_OAK_SHEET === "1" },
     );
+    await Promise.all(fieldReads);
     if (
       errs.length ||
-      sources.length !== 1 ||
+      (streetField ? new Set(sources).size !== 1 : sources.length !== 1) ||
       run.hashes["geometry.bin"] !== receipt.geometrySha256
     )
       throw Error(

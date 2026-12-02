@@ -8,10 +8,10 @@ const linearTemporal = process.env.BIOTA_OAK_LINEAR_TAA === '1';
 let amendedTemporal = false;
 const stockVisibility = process.env.BIOTA_OAK_STOCK_VISIBILITY === '1';
 let amendedVisibility = false;
-if (!['/oak-study/', '/oak-scaffold/', '/oak-released/', '/oak-street/'].includes(base)) throw Error('Unknown oak review path');
+if (!['/oak-study/', '/oak-scaffold/', '/oak-released/', '/oak-street/', '/oak-field-street/'].includes(base)) throw Error('Unknown oak review path');
 // The published first specimen gives the same 14.113426842226772 m above-root
 // extent for all three native cameras. Keep that lens and eye after remodeling.
-const lockedHeight = base === '/oak-released/' ? ', 14.113426842226772, true' : base === '/oak-scaffold/' ? ', 14.113426842226772' : '';
+const lockedHeight = ['/oak-released/','/oak-field-street/'].includes(base) ? ', 14.113426842226772, true' : base === '/oak-scaffold/' ? ', 14.113426842226772' : '';
 const marker = 'Object.assign(window,{__BIOTA_TRANSPORT__:';
 await build({
   root,

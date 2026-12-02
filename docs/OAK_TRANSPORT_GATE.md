@@ -92,6 +92,12 @@ A clean checkout of e33af2d supplied the registered 42-second noon street, inclu
 
 The Cycles importer removed the study’s neutral ground and matched both existing station meshes before excluding the duplicate wood and leaf geometry from the street donor package. Its transforms and four texture images agree exactly, and every wind-deformed vertex agrees within 1.91 µm. The imported additional donors account for 11,760,184 triangle instances. The first full 2,048-square street bake exhausted available commit memory during Cycles allocation and produced no valid transfer. [Street geometry registration](media/oak-gate/street-donors/noon-registration.json)
 
+The ordinary street now has a native backlit/front-lit readback using that 512-square transfer and the original Fab fleet. All 8,447 backlit and 9,352 front-lit frozen bark pixels remain visible. In the backlit frame, post-SSGI mean wood luminance rises from 0.00929 on the release field to 0.01360 on the surface receiver. The front-lit settled value rises from 0.03394 to 0.04384. These figures measure how much the receiver changes the street. The independently converged street luminance remains the acceptance target. [Native street comparison](media/oak-gate/street-native/noon.jpg) · [Unscaled readbacks](media/oak-gate/street-native/readback.json)
+
+### Registered street reference
+
+Retain the same backlit and front-lit noon projections, time 42 and historical bark regions. Report all frozen pixels and the count that both independent Cycles object-ID buffers and the native wood-visibility control identify as wood through the street. Any intervening geometry remains visible in the beauty images. Score resolved wood separately on the shared subset; always report the frozen full-mask score too. For the gray normalization, place a horizontal 18% diffuse virtual card 0.55 m below the eye, covering the predeclared lower-left pixel box (16–47, 143–158). Render this crop separately. The card sees the production street's lighting and occluders; only primary rays can see it, and it is absent from every scored beauty capture. Reject a gray crop with any non-card primary hit or a change to the source camera, wind, geometry or weather across the paired experiment.
+
 ## Reproduction
 
 The source geometry for this checkpoint is the released specimen captured with the [released oak procedure](RELEASED_OAK_LIGHT.md). Use copies of its three exported `scene.json` files, `geometry.bin` files and four decoded textures. Keep the original frozen intervention archive. The approximately 15 MB of tracked evidence includes registered masks, native-resolution video and linear error tables. Local EXR and GPU float archives are under `bench/results/oak-gate`.
@@ -118,3 +124,27 @@ python bench/transport/oak-motion-score.py "$oak/motion" "$media/motion.json"
 ```
 
 To capture each native variant, build with `node bench/transport/oak-study-build.mjs . OUTPUT /oak-released/` and serve the result and the production assets on loopback. Use `oak-field-native.mjs LOCAL_STUDY_URL FIXTURE_DIRECTORY OUTPUT_DIRECTORY back front overcast quarter`. Put the matching measured `field.bin.gz` and `field.json` in the output's back and overcast folders and put the generated leaf registration, or an empty JSON array, in `back/leaves.json`. Set `BIOTA_OAK_SHEET=0` to reproduce the previous leaf lighting and `1` for the reciprocal sheet. `BIOTA_OAK_MIP_CONTROL=1` includes the old hardware mip chain alongside fitted mips. The separate `oak-study-capture.mjs LOCAL_STUDY_URL OUTPUT crown-motion back` runs accept `BIOTA_OAK_SPRIG_MIP=raw` and `fitted`. The three leaf crops and crown-motion comparison used independent runs, with the original leaf lighting held fixed across both motion captures.
+
+### Reproduce the 512 street receiver
+
+Create an independent checkout of the desired release with its licensed vehicle library installed. Build the diagnostics from that checkout and record the served JavaScript SHA-256. The street export does not distribute the library or its mesh data. Source files for the following commands are in `bench/transport`; `$oak` and `$blender` use the values above.
+
+```powershell
+$env:BIOTA_DONOR_EXACT='1'
+node bench/transport/export-surround.mjs $releaseStudy "$oak/street-donors/noon" noon $bundleSHA
+python bench/transport/oak-street-receipt.py "$oak/street-donors/noon" $releaseCheckout "$oak/street-noon.json"
+& $blender -b -t 4 --python-exit-code 1 -P bench/transport/cycles_reference.py -- "$oak/fixtures/back" --output "$oak/street-512/back" --seed 17 --samples 192 --threads 4 --bounces 8 --cloud-spatial --cutout-aov --secondary-donors "$oak/street-donors/noon" --oak-street --oak-lightmap 512
+python bench/transport/oak-pack-lightmap.py "$oak/street-512/back" "$oak/fixtures/back" "$oak/site/street-atlas/back"
+```
+
+The engine checks topology, weather, compressed map contents and the receiver UV set as it loads. The matched street mode additionally checks the release revision and the deployed light field. A separate directory must be used for each archived field, native capture and weather. Preparing the 512-square noon transfer succeeded on the full 11.76-million-triangle street. Its three maps and corner UVs occupy 1,115,281 bytes including the manifest. The source uses original photographic albedo and normal maps throughout. [512-square transfer inputs and channel hashes](media/oak-gate/street-donors/noon-512.json)
+
+```powershell
+$env:BIOTA_OAK_ATLAS='1'
+$env:BIOTA_OAK_STREET_FIELD=$decodedFieldSHA
+node bench/transport/oak-field-native.mjs $streetReceiverStudy "$oak/fixtures" "$oak/street-native" back front
+& $blender -b -t 4 --python-exit-code 1 -P bench/transport/cycles_reference.py -- "$oak/fixtures/back" --output "$oak/street-reference" --samples 1024 --threads 4 --bounces 8 --cloud-spatial --cutout-aov --secondary-donors "$oak/street-donors/noon" --oak-street --oak-street-views "$oak/fixtures/back" "$oak/fixtures/front"
+python bench/transport/oak-street-score.py "$oak/street-reference" "$oak/street-native" "$media/registration" "$oak/street-errors.csv" --samples 1024
+```
+
+For the isolated 2,048-square readback, supply the same lightmap bake flags, omitting the street layout and secondary-donor arguments. Put the independently packed noon and overcast outputs in `atlas-transfer/back` and `atlas-transfer/overcast` below the study's serving root. Clear `BIOTA_OAK_STREET_FIELD` and use the ordinary registered `oak-field-native.mjs` cameras. The three views per lighting condition retain the original field, install the surface transfer with SSGI, and remove screen replacement only from that fully traced receiver. Compare both `--channel composite` and `--channel resolved` in `oak-gate-score.py`.

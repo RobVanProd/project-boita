@@ -180,8 +180,24 @@ for k,rec in enumerate(donor_spec['objects']):
     if k%100==0:print('Secondary objects processed',k,'/',len(donor_spec['objects']),'faces',total_faces,flush=True)
 proof={'secondaryOnly':not args.oak_street,'fullWorldDonor':True,'sourceBundle':json.loads((donor_root/'source-bundle.json').read_text()),'primaryObjects':len(primary_objects),'nativeSourceObjects':len(spec['objects']),'uniqueSourceGeometries':len(spec['geometries']),'secondaryTriangleInstances':total_faces,'nativeMaterials':len(spec['materials']),'nativeTextures':len(spec['textures']),'reusedPrimaryImagesByHash':reused_images,'excluded':spec['excluded'],'warnings':spec['warnings'],'sourceTime':spec['time'],'weather':spec['weather']}
 if args.oak_street and set(oak_excluded)!=oak_parts:raise ValueError('A released oak donor was not identified')
+if args.oak_street:
+    package_hash=hashlib.sha256()
+    for source_file in sorted(donor_root.iterdir(),key=lambda f:f.name):
+        if source_file.is_file() and source_file.name!="content-digest.json":
+            package_hash.update((source_file.name+" "+digest(source_file).hex()+"\n").encode())
+    proof['contentSHA256']=package_hash.hexdigest()
 proof.update(wind=wind_strength,existingOak=oak_excluded,sourceManifestSHA256=digest(donor_root/"donors.json").hex(),
              provenance=donor_spec.get('provenance'),primaryStreetVisibility=bool(args.oak_street))
 (args.output/'world-donors.json').write_text(json.dumps(proof,indent=2))
 spec,args.fixture,cache,baked_image=base_spec,base_dir,base_cache,base_baked
 print('Full-world secondary donor ready',total_faces,flush=True)
+
+# Free the imported NumPy geometry tables and held atlas-export arrays before
+# Cycles allocates the full street acceleration structure.
+if args.oak_street:
+    import gc
+    for name in ("geo_cache","mat_cache","identical","loaded","linked"):
+        globals().get(name,{}).clear()
+    for name in ("pos","idx","loops","uvl","tri","normals","base","tan","mindex","mesh","matrices","tm","col","flat"):
+        globals().pop(name,None)
+    gc.collect()

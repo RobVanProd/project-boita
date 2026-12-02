@@ -1,0 +1,66 @@
+"""Test the published bark rectangles in the measured street while reporting foreground occluders."""
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from exr import read_exr,layer_rgb
+
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument("reference",type=Path)
+p.add_argument("native",type=Path)
+p.add_argument("masks",type=Path)
+p.add_argument("output",type=Path)
+p.add_argument("--lights",nargs="+",choices=("back","front","overcast"),default=["back","front"])
+p.add_argument("--samples",type=int,default=1024)
+a=p.parse_args();rows=[]
+luma=np.array([.2126,.7152,.0722])
+def raw(folder,stem):
+    return np.fromfile(folder/(stem+'.f32'),'<f4').reshape(180,320,4)[...,:3]
+for light in a.lights:
+    ref=a.reference/light; native=a.native/light
+    receipt=json.loads((native/'native.json').read_text())
+    if not receipt['ordinaryStreet']:raise ValueError('An isolated fixture cannot supply the street comparison')
+    refs=[];ids=[];grays=[]
+    for seed in (17,83):
+        d=ref/f'full-{a.samples}-{seed}'
+        proof=json.loads((d/'render.json').read_text())
+        if proof['geometrySHA256']!=receipt['hashes']['geometry.bin']:raise ValueError('Wind geometry differs')
+        for setting in receipt['settings']:
+            np.testing.assert_allclose(setting['camera'],proof['camera']['world'],rtol=0,atol=1e-9)
+            if setting['surfaceTransfer']['sourceManifestSHA256']!=proof['sourceManifestSHA256']:raise ValueError('Street scene donors differ')
+            if setting['surfaceTransfer']['channels'] and setting['surfaceTransfer']['size']!=512:
+                raise ValueError('Expected the registered medium-resolution transfer')
+        exr=read_exr(d/'reference.exr');refs.append(layer_rgb(exr,'Combined')@luma)
+        ids.append(exr['transport.Object Index.X']==1)
+        gray=read_exr(d/'gray.exr')
+        gid=gray['transport.Object Index.X']
+        if gid.shape!=(16,32) or not np.all(gid==31000):
+            raise ValueError('Gray crop occluded or resized: '+str((gid.shape,np.unique(gid))))
+        grays.append(float((layer_rgb(gray,'Combined')@luma).mean()))
+    target=np.mean(refs,axis=0)
+    original=np.asarray(Image.open(a.masks/(light+'-bark.png')))>0
+    visible=(raw(native,'mid-albedo')!=raw(native,'mid-without-wood')).any(-1)&ids[0]&ids[1]
+    for mode in ('mid','atlas','atlas-complete'):
+        for stage in ('opaque','composite','resolved'):
+            observed=raw(native,mode+'-'+stage)@luma
+            for region,rect in [('wood',original),('wood-upper',original&(np.arange(180)[:,None]<90)),
+                                ('wood-lower',original&(np.arange(180)[:,None]>=90))]:
+                for name,mask in [('frozen',rect),('visibleWood',rect&visible)]:
+                    if not mask.any():raise ValueError('No measured pixels for '+light+' '+region)
+                    illum=max(target[mask].mean(),.01*np.mean(grays))
+                    diff=(observed-target)[mask]/illum
+                    rows.append(dict(light=light,region=region,mask=name,view=mode,stage=stage,pixels=int(mask.sum()),
+                        originalPixels=int(rect.sum()),streetWoodPixels=int((rect&visible).sum()),grayY=np.mean(grays),
+                        refY=target[mask].mean(),nativeY=observed[mask].mean(),bias=diff.mean(),nmae=np.abs(diff).mean(),
+                        graySeedRelative=abs(grays[0]-grays[1])/np.mean(grays),
+                        seedBias=abs((refs[0]-refs[1])[mask].mean())/illum,
+                        seedNMAE=abs(refs[0]-refs[1])[mask].mean()/illum))
+a.output.parent.mkdir(parents=True,exist_ok=True)
+with a.output.open('w',newline='') as f:
+    out=csv.DictWriter(f,fieldnames=rows[0]);out.writeheader();out.writerows(rows)
+for r in rows:
+    if r['mask']=='visibleWood' and r['stage']=='resolved' and r['region']=='wood':
+        print(r['light'],r['view'],r['pixels'],round(100*r['bias'],2),round(100*r['nmae'],2))

@@ -64,8 +64,13 @@ try {
     const diagnostics=window.__BIOTA__.getDiagnostics(false);
     const fieldResponse=exact ? await fetch('/assets/lighting/coastal-irradiance.bin.gz') : null;
     if(fieldResponse && !fieldResponse.ok)throw Error('Missing release field');
-    const fieldSHA256=fieldResponse ? Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await fieldResponse.arrayBuffer())),
-      b=>b.toString(16).padStart(2,'0')).join('') : null;
+    let fieldSHA256=null;
+    if(fieldResponse){
+      const field=await fieldResponse.arrayBuffer(),sig=new Uint8Array(field,0,2);
+      const payload=sig[0]===31 && sig[1]===139 ?
+        await new Response(new Blob([field]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : field;
+      fieldSHA256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',payload)),b=>b.toString(16).padStart(2,'0')).join('');
+    }
     const provenance={commit:diagnostics.commit,sourceDirty:diagnostics.sourceDirty,fieldSHA256,
       fleet:api.fleetDetail?.() ?? [],resources:performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname)
         .filter(p=>p.startsWith('/assets/vehicles/city-sample/')).sort()};

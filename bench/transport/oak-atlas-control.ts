@@ -5,7 +5,7 @@ import { attribute, BRDF_GGX, cameraViewMatrix, diffuseColor, mix, normalWorld, 
 import { setScreenDiffuseReplacement } from '../../src/renderer/transport-channels';
 import type { Atmosphere } from '../../src/atmosphere/environment';
 
-/** Isolated fixture only. The incident fields describe the exact time/weather/donor geometry in its manifest. */
+/** Registered readback control. Incident fields describe the exact time, weather and donor geometry in the manifest. */
 export async function oakAtlasControl(wood:InstancedMesh, material:MeshStandardNodeMaterial, atmosphere:Atmosphere, expectedGeometry:string, street=false) {
   const base=(street?'/street-atlas/':'/atlas-transfer/')+(atmosphere.state.weather==='overcast'?'overcast':'back')+'/';
   const manifestResponse=await fetch(base+'manifest.json');
@@ -15,8 +15,10 @@ export async function oakAtlasControl(wood:InstancedMesh, material:MeshStandardN
   if(street){
     const source=meta.worldDonors.provenance;
     const fieldResponse=await fetch('/assets/lighting/coastal-irradiance.bin.gz');
-    const field=await fieldResponse.arrayBuffer();
-    const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',field)),b=>b.toString(16).padStart(2,'0')).join('');
+    const field=await fieldResponse.arrayBuffer(), sig=new Uint8Array(field,0,2);
+    const payload=sig[0]===31 && sig[1]===139
+      ? await new Response(new Blob([field]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : field;
+    const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',payload)),b=>b.toString(16).padStart(2,'0')).join('');
     if(!fieldResponse.ok || source.fieldSHA256!==actual || source.commit!==window.__BIOTA__.getDiagnostics().commit)
       throw Error('Street illumination comes from a different release or field');
   }

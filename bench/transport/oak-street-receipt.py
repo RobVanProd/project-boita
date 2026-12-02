@@ -11,6 +11,13 @@ p.add_argument("checkout",type=Path)
 p.add_argument("output",type=Path)
 a=p.parse_args()
 def sha(data): return hashlib.sha256(data).hexdigest()
+def package_digest(directory):
+    total=hashlib.sha256()
+    for file in sorted(directory.iterdir(),key=lambda f:f.name):
+        if not file.is_file() or file.name=="content-digest.json":continue
+        with file.open('rb') as stream: d=hashlib.file_digest(stream,'sha256').hexdigest()
+        total.update((file.name+" "+d+"\n").encode())
+    return total.hexdigest()
 d=json.loads((a.export/"donors.json").read_text()); source=d["provenance"]
 compressed=(a.checkout/"public/assets/lighting/coastal-irradiance.bin.gz").read_bytes()
 field={"compressedSHA256":sha(compressed),"decodedSHA256":sha(gzip.decompress(compressed))}
@@ -28,5 +35,6 @@ report={"source":source, "worldTime":d["time"],"weather":d["weather"],"wind":d["
         "objects":len(d["objects"]),"geometries":len(d["geometries"]),"materials":len(d["materials"]),"textures":len(d["textures"]),
         "station":{k:{"name":o["name"],"object":o["id"],"geometry":o["geometry"],"materials":o["materials"]} for k,o in parts.items()},
         "excludedRoots":[r for r in d["excluded"] if "meshes" in r],"exportBytes":sum(f.stat().st_size for f in a.export.iterdir() if f.is_file())}
+report['contentSHA256']=package_digest(a.export)
 a.output.parent.mkdir(parents=True,exist_ok=True)
 a.output.write_text(json.dumps(report,indent=2)+"\n",encoding="utf8")

@@ -1,0 +1,141 @@
+{
+  "size": 512,
+  "loops": 93336,
+  "samples": 192,
+  "botanicalUvSHA256": "3d05d02d79cb398d78c6e73f2991c69346c1d178db9faae5cc251956d37dd6e0",
+  "uvSHA256": "683bfd2053fe6a8dd017d428b8dd41e9774691aebe2dc04539b9980efb3ecf2c",
+  "worldDonors": {
+    "sourceBundle": [
+      {
+        "url": "http://127.0.0.1:5523/oak-street/assets/index-CghFj45T.js",
+        "sha256": "58c9a39314490f147678fb8516f08da88c837c096f35227a1ddb744bfd602647"
+      }
+    ],
+    "existingOak": {
+      "Coastal live oak: wood": {
+        "triangles": 31112,
+        "maxVertexErrorMetres": 1.907165312786674e-06,
+        "instance": [
+          -1.1976947784423828,
+          0.0,
+          -0.35948580503463745,
+          0.0,
+          0.0,
+          1.2288000583648682,
+          0.0,
+          0.0,
+          0.4058956503868103,
+          0.0,
+          -1.3523179292678833,
+          0.0,
+          -25.611980438232422,
+          2.6341335773468018,
+          -26.200000762939453,
+          1.0
+        ]
+      },
+      "Coastal live oak: leaves": {
+        "triangles": 10720,
+        "maxVertexErrorMetres": 1.906915116478558e-06,
+        "instance": [
+          -1.1976947784423828,
+          0.0,
+          -0.35948580503463745,
+          0.0,
+          0.0,
+          1.2288000583648682,
+          0.0,
+          0.0,
+          0.4058956503868103,
+          0.0,
+          -1.3523179292678833,
+          0.0,
+          -25.611980438232422,
+          2.6341335773468018,
+          -26.200000762939453,
+          1.0
+        ]
+      }
+    },
+    "sourceManifestSHA256": "422be7f398f5f4fd00a6623060834ebde168250f9f2fa53314088de4f5401aaa",
+    "provenance": {
+      "commit": "e33af2d786226ebb548f207f320180cdcde4dfaf",
+      "sourceDirty": false,
+      "fieldSHA256": "26424e7285e9ba982f52b2336cb6b45bcd52f529951528d848bf307142fdd9ef",
+      "fleet": [
+        {
+          "slot": 0,
+          "model": "city-04",
+          "panels": [
+            {
+              "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+              "variant": "close",
+              "triangles": 101060
+            },
+            {
+              "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+              "variant": "close",
+              "triangles": 8616
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "model": "city-04",
+          "panels": [
+            {
+              "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+              "variant": "standard",
+              "triangles": 4778
+            },
+            {
+              "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+              "variant": "standard",
+              "triangles": 262
+            }
+          ]
+        }
+      ],
+      "resources": [
+        "/assets/vehicles/city-sample/city-01.glb",
+        "/assets/vehicles/city-sample/city-02.glb",
+        "/assets/vehicles/city-sample/city-03.glb",
+        "/assets/vehicles/city-sample/city-04-close.glb",
+        "/assets/vehicles/city-sample/city-04.glb",
+        "/assets/vehicles/city-sample/city-09.glb",
+        "/assets/vehicles/city-sample/manifest.json"
+      ]
+    }
+  },
+  "seed": 17,
+  "weather": "noon",
+  "targets": [
+    "diffuse-direct without sun",
+    "diffuse-indirect with sun",
+    "diffuse-direct without world"
+  ],
+  "vertexColorExcludedByBakePass": true,
+  "geometrySHA256": "06c5342b1d3b976fe525a9cf611fd982e71bc01df4d4283e9e0ab4a8a3f8d71b",
+  "channels": {
+    "sky": {
+      "compressedBytes": 279966,
+      "maxRelativeChannelError": 0.0019550342130987292,
+      "sha256": "7c70aa73e59248cb8cae853e09ecc8ecfdc260d354ee0aeac070ed1ef2b34ddf",
+      "rawSHA256": "a461cd0350c5c11a8b75fbd898357cd50f698b374138bb801f1d4321c9e836fa"
+    },
+    "bounce": {
+      "compressedBytes": 277413,
+      "maxRelativeChannelError": 0.0019550342130987292,
+      "sha256": "80873f7bfe4b97c37551b62068dd3a55eeb30c12760cd690a91f7a298a849189",
+      "rawSHA256": "5d8b98e86ffe0deea9918d464a358598587c87de053700ea0ff7df73039219ba"
+    },
+    "solar": {
+      "compressedBytes": 197700,
+      "maxRelativeChannelError": 0.0019550342130987292,
+      "sha256": "d24539e9a52e0fc9bf146631bdc2187dbcc0b49863c1cb6ca4c2c62680dd3230",
+      "rawSHA256": "018cfe75f4ae252ebd8b3d822423d495471d6dc710c91d5f41a96e956d13f052"
+    }
+  },
+  "sourceSize": 512,
+  "mipLevel": 0
+}

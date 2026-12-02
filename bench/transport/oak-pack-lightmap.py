@@ -7,12 +7,19 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument("source",type=Path)
 p.add_argument("fixture",type=Path)
 p.add_argument("out",type=Path)
+p.add_argument("--mip-level",type=int,choices=(0,1,2,3),default=0,help="Box-filter the linear source radiance before RGB9E5 quantization")
 a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 meta=json.loads((a.source/'lightmap.json').read_text())
 meta['geometrySHA256']=hashlib.sha256((a.fixture/'geometry.bin').read_bytes()).hexdigest()
 meta['channels']={}
+source_size=meta['size']
+meta.update(sourceSize=source_size,size=source_size//(2**a.mip_level),mipLevel=a.mip_level)
 for k in ('sky','bounce','solar'):
-    x=np.fromfile(a.source/f'wood-{k}.f16','<f2').astype('f4').reshape(-1,3)
+    x=np.fromfile(a.source/f'wood-{k}.f16','<f2').reshape(source_size,source_size,3).astype('f4')
+    for _ in range(a.mip_level):
+        h=x.shape[0]//2
+        x=x.reshape(h,2,h,2,3).mean(axis=(1,3))
+    x=x.reshape(-1,3)
     if not np.isfinite(x).all() or x.min()<0 or x.max()>65408:raise ValueError(k)
     top=x.max(-1)
     exponent=np.floor(np.log2(np.maximum(top,2**-24))).astype(int)+16

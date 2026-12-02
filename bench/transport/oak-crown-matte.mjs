@@ -8,7 +8,10 @@ const [base,fixtures,out,...modes]=process.argv.slice(2);
 if(!out || !['127.0.0.1','localhost'].includes(new URL(base).hostname) ||
    !modes.length || modes.some(m=>!['raw','fitted','footprint'].includes(m)))
   throw Error('Use LOCAL_OAK_PAGE FROZEN_FIXTURES OUTPUT raw fitted footprint');
-const lights=['back','front','quarter','overcast'];
+const registered=['back','front','quarter','overcast'];
+const lights=process.env.BIOTA_OAK_MATTE_CASES?.split(',') ?? registered;
+if(!lights.length || lights.some(l=>!registered.includes(l)) || new Set(lights).size!==lights.length)
+  throw Error('Select distinct registered crown directions');
 const poses={};
 for(const key of lights) {
   const fixture=path.join(fixtures,key);

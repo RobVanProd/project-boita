@@ -1,0 +1,98 @@
+[
+  {
+    "light": "back",
+    "view": "mid",
+    "stage": "composite",
+    "frozenPixels": 8447,
+    "visibleWoodPixels": 8447,
+    "nativeY": 0.009289369747314525
+  },
+  {
+    "light": "back",
+    "view": "mid",
+    "stage": "resolved",
+    "frozenPixels": 8447,
+    "visibleWoodPixels": 8447,
+    "nativeY": 0.016125512312442802
+  },
+  {
+    "light": "back",
+    "view": "atlas",
+    "stage": "composite",
+    "frozenPixels": 8447,
+    "visibleWoodPixels": 8447,
+    "nativeY": 0.012334588051589126
+  },
+  {
+    "light": "back",
+    "view": "atlas",
+    "stage": "resolved",
+    "frozenPixels": 8447,
+    "visibleWoodPixels": 8447,
+    "nativeY": 0.018850192171550435
+  },
+  {
+    "light": "back",
+    "view": "atlas-complete",
+    "stage": "composite",
+    "frozenPixels": 8447,
+    "visibleWoodPixels": 8447,
+    "nativeY": 0.013596146884388764
+  },
+  {
+    "light": "back",
+    "view": "atlas-complete",
+    "stage": "resolved",
+    "frozenPixels": 8447,
+    "visibleWoodPixels": 8447,
+    "nativeY": 0.020037400060305726
+  },
+  {
+    "light": "front",
+    "view": "mid",
+    "stage": "composite",
+    "frozenPixels": 9352,
+    "visibleWoodPixels": 9352,
+    "nativeY": 0.03073673118611355
+  },
+  {
+    "light": "front",
+    "view": "mid",
+    "stage": "resolved",
+    "frozenPixels": 9352,
+    "visibleWoodPixels": 9352,
+    "nativeY": 0.03393831077458208
+  },
+  {
+    "light": "front",
+    "view": "atlas",
+    "stage": "composite",
+    "frozenPixels": 9352,
+    "visibleWoodPixels": 9352,
+    "nativeY": 0.03879215601492743
+  },
+  {
+    "light": "front",
+    "view": "atlas",
+    "stage": "resolved",
+    "frozenPixels": 9352,
+    "visibleWoodPixels": 9352,
+    "nativeY": 0.0415362246333482
+  },
+  {
+    "light": "front",
+    "view": "atlas-complete",
+    "stage": "composite",
+    "frozenPixels": 9352,
+    "visibleWoodPixels": 9352,
+    "nativeY": 0.04105748358861797
+  },
+  {
+    "light": "front",
+    "view": "atlas-complete",
+    "stage": "resolved",
+    "frozenPixels": 9352,
+    "visibleWoodPixels": 9352,
+    "nativeY": 0.04383807234335802
+  }
+]

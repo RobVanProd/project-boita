@@ -1,5 +1,10 @@
 """Bake UV-independent surface irradiance onto an additional wood UV chart.
 Executed inside the already imported, illuminated Cycles fixture."""
+# An irradiance bake reads material closures and visibility. The registered
+# photographic comparison's many camera AOVs have no consumer in a UV bake.
+for prop in layer.bl_rna.properties:
+    if prop.identifier.startswith("use_pass_") and prop.identifier!="use_pass_combined" and prop.type=="BOOLEAN" and not prop.is_readonly:
+        setattr(layer,prop.identifier,False)
 receiver = bpy.data.objects["Coastal live oak: wood"]
 original = receiver.data
 # The original bark UV corners and loop order identify the same botanical
@@ -74,6 +79,6 @@ for name,mode,energy in [("sky","DIRECT",0),("bounce","INDIRECT",original_sun),(
 (args.output/"lightmap.json").write_text(json.dumps({"size":size,"loops":len(original.loops),"samples":args.samples,
     "botanicalUvSHA256":topology,"uvSHA256":hashlib.sha256(uv.astype("<f4").tobytes()).hexdigest(),
     "worldDonors":({k:v for k,v in json.loads((args.output/"world-donors.json").read_text()).items()
-        if k in ("sourceManifestSHA256","sourceBundle","provenance","existingOak")} if args.oak_street else None),
+        if k in ("contentSHA256","sourceManifestSHA256","sourceBundle","provenance","existingOak")} if args.oak_street else None),
     "seed":args.seed,"weather":spec["lighting"]["weather"],"targets":["diffuse-direct without sun","diffuse-indirect with sun","diffuse-direct without world"],
     "vertexColorExcludedByBakePass":True},indent=2)+"\n",encoding="utf8")
