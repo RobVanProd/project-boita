@@ -1,0 +1,306 @@
+{
+  "17": {
+    "render": {
+      "sourceManifestSHA256": "422be7f398f5f4fd00a6623060834ebde168250f9f2fa53314088de4f5401aaa",
+      "sourceContentSHA256": "24205ab0f990490f880250f5e8635fcebcc44ea4222680548c368212809630f0",
+      "geometrySHA256": "06c5342b1d3b976fe525a9cf611fd982e71bc01df4d4283e9e0ab4a8a3f8d71b",
+      "view": "back",
+      "camera": {
+        "world": [
+          0.39391929857916774,
+          1.3877787807814457e-17,
+          0.9191450300180579,
+          0,
+          -0.08620447358923271,
+          0.9955922219353048,
+          0.03694477439538545,
+          0,
+          -0.9150936427164709,
+          -0.093787673080862,
+          0.39218298973563037,
+          0,
+          -34.562857873836194,
+          6.233057422114629,
+          -22.36391043339498,
+          1
+        ],
+        "projection": [
+          1.5454560484432254,
+          0,
+          0,
+          0,
+          0,
+          2.7474774194546225,
+          0,
+          0,
+          0,
+          0,
+          -1.0001428775539363,
+          -1,
+          0,
+          0,
+          -0.050007143877696815,
+          0
+        ],
+        "fov": 40,
+        "aspect": 1.7777777777777777,
+        "width": 320,
+        "height": 180
+      },
+      "samples": 4096,
+      "bounces": 8,
+      "blender": "5.2.1 LTS",
+      "worldTime": 42,
+      "weather": "noon",
+      "spatialCloud": true,
+      "denoising": false,
+      "generatedImageHashes": {
+        "Decoded production sky": "3f67aaed803dcff58a6b50f64ca71249de50a580c8cbbcd6468f32c1f1237ab8",
+        "Measured cloud attenuation": "331fc61b80fd2d7fab00e021a73fad4d224a9e90b5257d4d7c8dbfca91c2d666"
+      },
+      "sampleAperture": {
+        "view": "back",
+        "maskSHA256": "332cbfa04aec40ad41e4965fb155dd9fcd83f239ad79e6395135c89e523abb47",
+        "pixels": 8447,
+        "retainedWithGuard": 15588,
+        "guardPixels": 3,
+        "outsideRectangles": 377
+      },
+      "seed": 17,
+      "seconds": 196.77395840000827
+    },
+    "gray": {
+      "sourceManifestSHA256": "422be7f398f5f4fd00a6623060834ebde168250f9f2fa53314088de4f5401aaa",
+      "sourceContentSHA256": "24205ab0f990490f880250f5e8635fcebcc44ea4222680548c368212809630f0",
+      "geometrySHA256": "06c5342b1d3b976fe525a9cf611fd982e71bc01df4d4283e9e0ab4a8a3f8d71b",
+      "view": "back",
+      "camera": {
+        "world": [
+          0.39391929857916774,
+          1.3877787807814457e-17,
+          0.9191450300180579,
+          0,
+          -0.08620447358923271,
+          0.9955922219353048,
+          0.03694477439538545,
+          0,
+          -0.9150936427164709,
+          -0.093787673080862,
+          0.39218298973563037,
+          0,
+          -34.562857873836194,
+          6.233057422114629,
+          -22.36391043339498,
+          1
+        ],
+        "projection": [
+          1.5454560484432254,
+          0,
+          0,
+          0,
+          0,
+          2.7474774194546225,
+          0,
+          0,
+          0,
+          0,
+          -1.0001428775539363,
+          -1,
+          0,
+          0,
+          -0.050007143877696815,
+          0
+        ],
+        "fov": 40,
+        "aspect": 1.7777777777777777,
+        "width": 320,
+        "height": 180
+      },
+      "samples": 4096,
+      "bounces": 8,
+      "blender": "5.2.1 LTS",
+      "worldTime": 42,
+      "weather": "noon",
+      "spatialCloud": true,
+      "denoising": false,
+      "generatedImageHashes": {
+        "Decoded production sky": "3f67aaed803dcff58a6b50f64ca71249de50a580c8cbbcd6468f32c1f1237ab8",
+        "Measured cloud attenuation": "331fc61b80fd2d7fab00e021a73fad4d224a9e90b5257d4d7c8dbfca91c2d666"
+      },
+      "sampleAperture": {
+        "view": "back",
+        "maskSHA256": "332cbfa04aec40ad41e4965fb155dd9fcd83f239ad79e6395135c89e523abb47",
+        "pixels": 8447,
+        "retainedWithGuard": 15588,
+        "guardPixels": 3,
+        "outsideRectangles": 377
+      },
+      "seed": 17,
+      "cardOrigin": [
+        -34.562857873836194,
+        6.233057422114629,
+        -22.36391043339498
+      ],
+      "cardHeight": 0.55
+    },
+    "linearImages": {
+      "reference.exr": "cfa784b13c0efcfbdc1aee3142484a70b1090dec53be221be4b0fe8d8f9c0217",
+      "gray.exr": "e8bfe6e1a44f3df22aca94b673cbfdddac35beb5dc5598723d6bcb7e4ebde205"
+    },
+    "wallSeconds": 218.649,
+    "peakPrivateGiB": 7.313,
+    "minimumSystemCommitHeadroomGiB": 2.434
+  },
+  "83": {
+    "render": {
+      "sourceManifestSHA256": "422be7f398f5f4fd00a6623060834ebde168250f9f2fa53314088de4f5401aaa",
+      "sourceContentSHA256": "24205ab0f990490f880250f5e8635fcebcc44ea4222680548c368212809630f0",
+      "geometrySHA256": "06c5342b1d3b976fe525a9cf611fd982e71bc01df4d4283e9e0ab4a8a3f8d71b",
+      "view": "back",
+      "camera": {
+        "world": [
+          0.39391929857916774,
+          1.3877787807814457e-17,
+          0.9191450300180579,
+          0,
+          -0.08620447358923271,
+          0.9955922219353048,
+          0.03694477439538545,
+          0,
+          -0.9150936427164709,
+          -0.093787673080862,
+          0.39218298973563037,
+          0,
+          -34.562857873836194,
+          6.233057422114629,
+          -22.36391043339498,
+          1
+        ],
+        "projection": [
+          1.5454560484432254,
+          0,
+          0,
+          0,
+          0,
+          2.7474774194546225,
+          0,
+          0,
+          0,
+          0,
+          -1.0001428775539363,
+          -1,
+          0,
+          0,
+          -0.050007143877696815,
+          0
+        ],
+        "fov": 40,
+        "aspect": 1.7777777777777777,
+        "width": 320,
+        "height": 180
+      },
+      "samples": 4096,
+      "bounces": 8,
+      "blender": "5.2.1 LTS",
+      "worldTime": 42,
+      "weather": "noon",
+      "spatialCloud": true,
+      "denoising": false,
+      "generatedImageHashes": {
+        "Decoded production sky": "3f67aaed803dcff58a6b50f64ca71249de50a580c8cbbcd6468f32c1f1237ab8",
+        "Measured cloud attenuation": "331fc61b80fd2d7fab00e021a73fad4d224a9e90b5257d4d7c8dbfca91c2d666"
+      },
+      "sampleAperture": {
+        "view": "back",
+        "maskSHA256": "332cbfa04aec40ad41e4965fb155dd9fcd83f239ad79e6395135c89e523abb47",
+        "pixels": 8447,
+        "retainedWithGuard": 15588,
+        "guardPixels": 3,
+        "outsideRectangles": 377
+      },
+      "seed": 83,
+      "seconds": 188.9103732999938
+    },
+    "gray": {
+      "sourceManifestSHA256": "422be7f398f5f4fd00a6623060834ebde168250f9f2fa53314088de4f5401aaa",
+      "sourceContentSHA256": "24205ab0f990490f880250f5e8635fcebcc44ea4222680548c368212809630f0",
+      "geometrySHA256": "06c5342b1d3b976fe525a9cf611fd982e71bc01df4d4283e9e0ab4a8a3f8d71b",
+      "view": "back",
+      "camera": {
+        "world": [
+          0.39391929857916774,
+          1.3877787807814457e-17,
+          0.9191450300180579,
+          0,
+          -0.08620447358923271,
+          0.9955922219353048,
+          0.03694477439538545,
+          0,
+          -0.9150936427164709,
+          -0.093787673080862,
+          0.39218298973563037,
+          0,
+          -34.562857873836194,
+          6.233057422114629,
+          -22.36391043339498,
+          1
+        ],
+        "projection": [
+          1.5454560484432254,
+          0,
+          0,
+          0,
+          0,
+          2.7474774194546225,
+          0,
+          0,
+          0,
+          0,
+          -1.0001428775539363,
+          -1,
+          0,
+          0,
+          -0.050007143877696815,
+          0
+        ],
+        "fov": 40,
+        "aspect": 1.7777777777777777,
+        "width": 320,
+        "height": 180
+      },
+      "samples": 4096,
+      "bounces": 8,
+      "blender": "5.2.1 LTS",
+      "worldTime": 42,
+      "weather": "noon",
+      "spatialCloud": true,
+      "denoising": false,
+      "generatedImageHashes": {
+        "Decoded production sky": "3f67aaed803dcff58a6b50f64ca71249de50a580c8cbbcd6468f32c1f1237ab8",
+        "Measured cloud attenuation": "331fc61b80fd2d7fab00e021a73fad4d224a9e90b5257d4d7c8dbfca91c2d666"
+      },
+      "sampleAperture": {
+        "view": "back",
+        "maskSHA256": "332cbfa04aec40ad41e4965fb155dd9fcd83f239ad79e6395135c89e523abb47",
+        "pixels": 8447,
+        "retainedWithGuard": 15588,
+        "guardPixels": 3,
+        "outsideRectangles": 377
+      },
+      "seed": 83,
+      "cardOrigin": [
+        -34.562857873836194,
+        6.233057422114629,
+        -22.36391043339498
+      ],
+      "cardHeight": 0.55
+    },
+    "linearImages": {
+      "reference.exr": "eac33c7baab6d000a75180cc3833ae6406c294fcc21f6e0af51b5de3db8b1695",
+      "gray.exr": "f5bbf42bb3b752e38cee6f65807cfb58bc3a0cf9081108335a693dc376a59cc2"
+    },
+    "wallSeconds": 210.88,
+    "peakPrivateGiB": 7.304,
+    "minimumSystemCommitHeadroomGiB": 3.665
+  }
+}

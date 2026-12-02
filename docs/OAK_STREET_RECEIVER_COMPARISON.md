@@ -1,5 +1,21 @@
 # Backlit street oak receiver comparison
 
+## Converged backlit street result
+
+The filtered receiver meets the registered backlit bark thresholds on the frozen e33af2d street. Its upper, lower and whole regions each come within 2.2% of mean reference luminance, and all three have normalized mean absolute error below 14.4%. The original probe field gives 41.9–49.0% error in the same regions. This result establishes a single stationary backlit test. Front light, overcast, moving solar shadows and delivery through the ordinary renderer remain open.
+
+![Fixed native street, registered bark and two independent 4,096-sample references](media/oak-gate/street-native/backlit-filtered-4096.jpg)
+
+| Backlit bark | Pixels | Reference seed disagreement | Field bias / NMAE | Original 512² bias / NMAE | Filtered 512² bias / NMAE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Whole | 8,447 | 4.56% | −28.79% / 44.35% | +0.27% / 20.29% | −0.76% / 14.25% |
+| Upper | 3,144 | 4.88% | −34.82% / 48.96% | −5.06% / 21.70% | −2.16% / 14.39% |
+| Lower | 5,303 | 4.40% | −25.56% / 41.89% | +3.12% / 19.53% | −0.01% / 14.18% |
+
+References use 4,096 samples per pixel for each of two independent seeds and eight bounces. Across the three regions the two reference means agree within 0.031%, with per-pixel disagreement below the registered 5% ceiling. The independently rendered 18% gray cards agree within 0.011%. Both renders retain every original registered wood pixel. The full-frame equivalence check verified all 43 EXR channels before adding a camera-only stop outside the wood and its guard. The upper photographs use the original full cameras at 1,024 samples per seed. The lower reference crop and numerical scores use the two 4,096-sample renders. Three-dimensional geometry and exposure are shared. [Filtered receiver rows](media/oak-gate/street-native/filtered-512-at-4096.csv) · [Field and original receiver rows](media/oak-gate/street-native/original-at-4096.csv) · [Independent reference receipts and image hashes](media/oak-gate/street-native/backlit-4096-seeds.json) · [Camera-stop calibration](media/oak-gate/street-native/aperture.json)
+
+## Initial full-frame comparison
+
 ![Original field, original receiver, filtered receiver and Cycles; native and enlarged](media/oak-gate/street-native/backlit-filtered-512.jpg)
 
 The same noon camera sees the complete registered street and its original bark texture and normal map in all three WebGPU views. The fourth column shows an independent Cycles camera. The rectangle in the upper row identifies the exact pixels enlarged 2× below. The trees and ground outside the registered trunk and limbs also appear in the pictures, but the numerical assessment only covers the 8,447 bark pixels. The canopy in the runtime pictures still differs visibly from the reference.
@@ -37,6 +53,16 @@ Copy-Item "$oak/street-air-native/back/field.bin.gz","$oak/street-air-native/bac
 node bench/transport/oak-field-native.mjs $url "$oak/fixtures" $dest back
 python bench/transport/oak-street-score.py "$oak/street-reference" $dest docs/media/oak-gate/registration "$media/filtered-512-at-1024.csv" --lights back --samples 1024 --atlas-size 512
 python bench/transport/oak-street-receiver-sheet.py "$oak/street-air-native/back" "$dest/back" "$oak/street-reference/back" "$oak/fixtures/back/scene.json" docs/media/oak-gate/registration/back-bark.png "$media/backlit-filtered-512.jpg"
+```
+
+For the confidence table, render the same two seeds through the calibrated aperture. The gray camera automatically removes the stop. The score command verifies that the exported images, camera, geometry, and all original mask pixels match their receipts.
+
+```powershell
+foreach ($seed in 17,83) {
+  & $blender -b -t 4 --python-exit-code 1 -P bench/transport/cycles_reference.py -- "$oak/fixtures/back" --output "$oak/street-reference" --samples 4096 --threads 4 --bounces 8 --cloud-spatial --cutout-aov --secondary-donors "$oak/street-donors/noon" --oak-street --oak-street-from "$oak/street-blend" --oak-street-views "$oak/fixtures/back" --oak-street-seeds $seed --oak-street-mask docs/media/oak-gate/registration/back-bark.png
+}
+python bench/transport/oak-street-score.py "$oak/street-reference" $dest docs/media/oak-gate/registration "$media/filtered-512-at-4096.csv" --lights back --samples 4096 --atlas-size 512 --aperture-proof "$media/aperture.json"
+python bench/transport/oak-street-receiver-sheet.py "$oak/street-air-native/back" "$dest/back" "$oak/street-reference/back" "$oak/fixtures/back/scene.json" docs/media/oak-gate/registration/back-bark.png "$media/backlit-filtered-4096.jpg" --precision "$media/aperture.json"
 ```
 
 The `BIOTA_OAK_LIVE_SUN=1` diagnostic, when built into the study page, preserves the ordinary cascaded direct solar calculation while applying the candidate's sky and diffuse bounce. The harness rejects that option on a bundle lacking the corresponding material input. This is a separately registered test of whether static direct transport can be removed from the candidate.

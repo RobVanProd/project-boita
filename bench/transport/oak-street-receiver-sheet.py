@@ -1,5 +1,6 @@
 """Show the exact street field, two wood receivers and the independent whole-camera reference."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -26,6 +27,7 @@ p.add_argument("reference", type=Path, help="Whole-camera Cycles street-referenc
 p.add_argument("fixture", type=Path, help="Original backlit camera scene.json")
 p.add_argument("mask", type=Path, help="Frozen wood mask")
 p.add_argument("output", type=Path)
+p.add_argument("--precision", type=Path, help="Verified wood-only aperture for the independent 4,096-spp crop and error")
 args = p.parse_args()
 
 baseline = load_json(args.baseline / "native.json")
@@ -40,7 +42,9 @@ if not new["clearAirPair"] or not base["clearAirPair"]:
 for key in ("camera", "projection", "atmospherePhase"):
     if new[key] != base[key]:
         raise ValueError("Mismatched receiver registration or sampling in " + key)
+mask = np.asarray(Image.open(args.mask)) > 0
 seeds = []
+confidence_seeds = []
 for seed in (17, 83):
     folder = args.reference / f"full-1024-{seed}"
     proof = load_json(folder / "render.json")
@@ -50,6 +54,19 @@ for seed in (17, 83):
     if proof["sourceManifestSHA256"] != new["surfaceTransfer"]["sourceManifestSHA256"]:
         raise ValueError("Mismatched street surroundings")
     seeds.append(layer_rgb(read_exr(folder / "reference.exr"), "Combined"))
+    if args.precision:
+        calibration = load_json(args.precision)
+        directory = args.reference / f"wood-4096-{seed}"
+        measured = load_json(directory / "render.json")
+        if (not calibration["identical"] or calibration["aperture"] != measured["sampleAperture"]
+                or calibration["aperture"]["maskSHA256"] != hashlib.sha256(args.mask.read_bytes()).hexdigest()
+                or measured["sourceContentSHA256"] != proof["sourceContentSHA256"]
+                or measured["camera"] != proof["camera"] or measured["seed"] != seed):
+            raise ValueError("High-sample camera differs from the original full-frame registration")
+        channels = read_exr(directory / "reference.exr")
+        if not np.all(channels["transport.Object Index.X"][mask] == 1):
+            raise ValueError("Some precision pixels do not see bark")
+        confidence_seeds.append(layer_rgb(channels, "Combined"))
 reference = np.mean(seeds, axis=0)
 images = [native_image(args.baseline, "mid"), native_image(args.baseline, "atlas-complete"),
           native_image(args.receiver, "atlas-complete"), reference]
@@ -57,8 +74,9 @@ size = new["surfaceTransfer"]["size"]
 headers = ["Production lighting field", "Original 512-square receiver",
            f"Filtered {size}-square receiver", "Cycles · 2 × 1,024 samples"]
 luma = np.array([.2126, .7152, .0722])
-mask = np.asarray(Image.open(args.mask)) > 0
-target = (reference @ luma)[mask]
+scores = confidence_seeds or seeds
+precise = np.mean(scores, axis=0)
+target = (precise @ luma)[mask]
 exposure = load_json(args.fixture)["lighting"]["displayExposure"]
 font = ImageFont.truetype("arial.ttf", 16)
 small = ImageFont.truetype("arial.ttf", 14)
@@ -73,14 +91,22 @@ for col, (rgb, title) in enumerate(zip(images, headers)):
     sheet.paste(image, (x, 31))
     draw.rectangle((x + crop[0], 31 + crop[1], x + crop[2] - 1, 31 + crop[3] - 1), outline="#e5c987")
     # Nearest neighbor preserves the measured pixels without adding synthetic sharpness.
+    if args.precision:
+        pixels = np.asarray(image).copy()
+        if col == 3:
+            pixels[mask] = (255 * display(precise[mask], exposure) + .5).astype(np.uint8)
+        pixels[~mask] = (70, 73, 78)
+        image = Image.fromarray(pixels)
     sheet.paste(image.crop(crop).resize((304, 164), Image.Resampling.NEAREST), (x + 8, 221))
     if col < 3:
         delta = ((rgb @ luma)[mask] - target) / target.mean()
         caption = f"Wood bias {delta.mean():+.1%}   ·   NMAE {abs(delta).mean():.1%}"
     else:
-        noise = abs((seeds[0] @ luma)[mask] - (seeds[1] @ luma)[mask]).mean() / target.mean()
+        noise = abs((scores[0] @ luma)[mask] - (scores[1] @ luma)[mask]).mean() / target.mean()
         caption = f"Reference seed disagreement {noise:.1%}"
     draw.text((x + 7, 392), caption, fill="#f0f0ec", font=small)
-draw.text((7, 418), f"Fixed 320 × 180 camera, matching clear air and exposure. Lower row shows a 2× crop. NMAE is mean absolute luminance error divided by mean reference wood luminance ({mask.sum():,} pixels).", fill="#bec3c9", font=small)
+note = (f"Lower row shows a 2x crop of registered bark at the same exposure. Errors use all {mask.sum():,} pixels and both 4,096-spp references. Gray marks excluded scenery."
+        if args.precision else f"Fixed 320 x 180 camera, matching clear air and exposure. Lower row shows a 2x crop. NMAE divides mean absolute luminance error by mean reference wood luminance ({mask.sum():,} pixels).")
+draw.text((7, 418), note, fill="#bec3c9", font=small)
 args.output.parent.mkdir(parents=True, exist_ok=True)
 sheet.save(args.output, quality=95, subsampling=0)
