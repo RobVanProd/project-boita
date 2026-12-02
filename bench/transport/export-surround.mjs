@@ -54,13 +54,21 @@ try {
   await writeFile(path.join(output, 'source-bundle.json'), JSON.stringify(modules, null, 2));
   if (expectedSHA && !modules.some((m) => m.sha256 === expectedSHA))
     throw Error('Unexpected frozen diagnostic SHA');
-  await page.evaluate(async (weather) => {
+  await page.evaluate(async ({weather, exact}) => {
     const api = window.__BIOTA_TRANSPORT__;
     api.stopLoop();
     window.__BIOTA__.setTime(42);
     if (api.atmosphere.state.weather !== weather) throw Error('Unmatched weather');
     api.scene.updateMatrixWorld(true);
     const { bakeFixtureMaterials } = window.__BIOTA_FIXTURE_TOOLS__;
+    const diagnostics=window.__BIOTA__.getDiagnostics(false);
+    const fieldResponse=exact ? await fetch('/assets/lighting/coastal-irradiance.bin.gz') : null;
+    if(fieldResponse && !fieldResponse.ok)throw Error('Missing release field');
+    const fieldSHA256=fieldResponse ? Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await fieldResponse.arrayBuffer())),
+      b=>b.toString(16).padStart(2,'0')).join('') : null;
+    const provenance={commit:diagnostics.commit,sourceDirty:diagnostics.sourceDirty,fieldSHA256,
+      fleet:api.fleetDetail?.() ?? [],resources:performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname)
+        .filter(p=>p.startsWith('/assets/vehicles/city-sample/')).sort()};
     const bins = [],
       materials = [],
       textures = [],
@@ -104,6 +112,7 @@ try {
       if (uniqueT.has(t)) return uniqueT.get(t);
       const im = t.image;
       if (!im?.width) {
+        if (exact) throw Error('Required world-donor texture was not decoded: '+(t.source?.data?.src || t.name || t.uuid));
         warnings.push(['unreadable texture', t.name]);
         return null;
       }
@@ -349,6 +358,8 @@ try {
           id,
           root: root.name,
           name: o.name,
+          stationPart: o.geometry.userData.scaffoldTriangles ? 'wood' :
+            o.geometry.userData.stationSprigs ? 'leaves' : undefined,
           geometry: await geometry(o.geometry),
           materials: materialIds,
           world: o.matrixWorld.toArray(),
@@ -374,7 +385,7 @@ try {
       'donors.json',
       new Blob([
         JSON.stringify(
-          { time: 42, weather, objects, geometries, materials, textures, excluded, warnings },
+          { time: 42, wind: api.atmosphere.state.wind, weather, exact, provenance, objects, geometries, materials, textures, excluded, warnings },
           null,
           1,
         ),
@@ -389,7 +400,7 @@ try {
         materials.length +
         ' physical materials',
     );
-  }, weather);
+  }, {weather,exact:process.env.BIOTA_DONOR_EXACT === '1'});
 } finally {
   await browser.close();
 }

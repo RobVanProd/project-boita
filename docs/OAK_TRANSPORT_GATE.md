@@ -46,10 +46,10 @@ The three predefined outer-crown sectors contain resolved tissue at atlas texels
 | Leaf | Shared pixels | Previous bias / NMAE | Reciprocal sheet bias / NMAE | Paired Cycles seed disagreement |
 | --- | ---: | ---: | ---: | ---: |
 | 1 | 12,612 | −51.7 / 51.7% | −1.4 / 7.0% | 4.9% |
-| 2 | 34,487 | −61.7 / 61.7% | −7.0 / 33.4% | 6.0% |
+| 2 | 34,487 | −61.7 / 61.7% | −7.0 / 33.2% | 2.9% |
 | 3 | 18,775 | −26.2 / 26.2% | −12.6 / 12.6% | 2.6% |
 
-The station oak now receives the same energy-conserving Lambertian transmission used in Cycles: the reflected pigment term reserves energy, the tissue absorbs the remaining RGB signal, and only incident light from the opposite hemisphere contributes to transmission. Direct light uses the existing shadow. Diffuse sky and bounce use the opposite-facing spatial visibility and return. The two-sided transport uses the existing 230 μm tissue model and its estimated absorption coefficients. A close-up of leaf 2 still shows distinctly shaped shadows in Cycles, while the realtime leaf is relatively smooth. The 6% independent-seed disagreement there exceeds the 5% convergence target for bark diagnostics. [Registered leaf comparison](media/oak-gate/leaf-interiors/resolved-leaves.jpg) · [Full linear measurements and masks](media/oak-gate/leaf-interiors/leaves.csv)
+The station oak now receives the same reciprocal Lambertian transmission used in Cycles: the reflected pigment term reserves energy, the tissue absorbs the remaining RGB signal, and only incident light from the opposite hemisphere contributes to transmission. Direct light uses the existing shadow. Diffuse sky and bounce use the opposite-facing spatial visibility and return. The two-sided transport uses the existing 230 μm tissue model and its estimated absorption coefficients. A close-up of leaf 2 still shows distinctly shaped shadows in Cycles, while the realtime leaf is relatively smooth. Increasing leaf 2 from 256 to 1,024 samples per seed reduces paired-seed disagreement from 6.0% to 2.9% on the same 34,487 pixels. The spatial shadow error persists. [Registered leaf comparison](media/oak-gate/leaf-converged/resolved-leaves.jpg) · [Full linear measurements and masks](media/oak-gate/leaf-converged/leaves.csv)
 
 ## Motion and surface controls
 
@@ -60,6 +60,37 @@ Opaque bark pixels behind transparent atlas texels exposed an error in the origi
 ### Preregistered shadow follow-up
 
 Test whether centimeter-scale leaf shadows disappear through coarse cascade sampling or receiver bias. Preserve the same leaves, camera, diffuse sheet, light, exposure and masks. First bound the nearest cascade to the physical ten-metre study segment using a fixed logarithmic split, then derive receiver normal bias from a half projected shadow texel and depth bias from one quarter texel along the light direction. Keep the farthest caster range and all three maps. Measure bark and resolved-leaf absolute error and look for false shadowing on exposed wood and neutral ground. Reject the experiment for production if it increases acne, drops far shadow detail or worsens a held-out bark condition. These shadow trials do not alter the release until separately reviewed on the ordinary route.
+
+The paired near-cascade trial reduced the direct solar error on leaf 2 from 34.2% to 22.8% of the full reference luminance, and reduced its composite NMAE from 33.2% to 23.9%. The change raised leaf 3's composite error from 12.6% to 18.9% and worsened overcast bark. The published shadow settings remain appropriate for these controls. [Solar-only comparison](media/oak-gate/shadow-controls/solar-leaves.jpg) · [Measured changes](media/oak-gate/shadow-controls/shadows.csv)
+
+### Crown coverage through temporal antialiasing
+
+Measure the actual 72-frame settled white foliage matte, repeat with opposite polarity, and compare each to the fixed antialiased Cycles coverage. Freeze time, wind, camera, crop rectangles and the 32 frames averaged from the native primary and pre-AA buffers. Reject a filter that exceeds two percentage points, loses silhouette agreement or introduces motion noise. A separate footprint control estimates the fraction of the bilinear base-level atlas above the authored threshold before applying a surface-anchored stochastic cutout. It misses by 7.86–11.92 points and loses silhouette overlap in all eight rectangles. [Rejected footprint control](media/oak-gate/matte/footprint-resolved.csv)
+
+Both polarities of the fitted photographic filter land within 0.84–1.72 percentage points before temporal antialiasing. The settled white-on-black matte misses by 4.44–7.31 points and the opposite polarity misses by 2.72–5.65 points. The measurements retain the original luminance weighting and depth-history rejection. A registered filter control disables only the luminance-dependent sample weights in the pinned Three.js resolve; its measurements must be evaluated separately. [White primary](media/oak-gate/matte/forward-fitted-scene.csv) · [White settled](media/oak-gate/matte/forward-fitted-resolved.csv) · [Reverse settled](media/oak-gate/matte/inverse-fitted-resolved.csv)
+
+### Surface-resolved bark light
+
+The per-corner field blurs some shadows across broad scaffold triangles. Test sky-only diffuse irradiance, daylight bounce and direct sunlight on a second UV chart of the same posed wood, with authored bark maps on their original UVs. Use the same sky, sun, neutral-ground surroundings and exposure as the converged reference. Keep the native view-dependent GGX evaluation and reserve the existing mask and gray normalization for all nine tests. The 2,048-square control used 192 samples per texel. It approximates the broad rough specular return using the same local irradiance and Three.js's multiple-scattering response. [Lighting-component controls](media/oak-gate/surface-controls.csv) · [Backlit projection](media/oak-gate/surface-projection/back.csv)
+
+The opaque native output reproduces the offline prediction to within 0.03 percentage point on the whole-tree masks. Adding ordinary screen-space GI moves backlit bark from −2.8% mean bias and 12.2% NMAE to −11.9% and 16.2%. These maps already include static occlusion and return. The paired control sets both subtraction and replacement to zero on this fully traced receiver. The wood retains its measured outgoing energy as an SSGI donor to its neighbors.
+
+| Fixed fixture | Backlit bias / NMAE | Front-lit bias / NMAE | Overcast bias / NMAE |
+| --- | ---: | ---: | ---: |
+| Directional field, full wood | −34.3 / 40.2% | −17.8 / 27.9% | −24.9 / 34.2% |
+| Surface transfer with ordinary SSGI | −11.9 / 16.2% | −5.2 / 12.5% | −8.7 / 12.8% |
+| Receiver-corrected post-SSGI | −2.8 / 12.2% | +0.5 / 11.2% | −0.1 / 10.3% |
+| Receiver-corrected native temporal resolve | −1.4 / 13.2% | −0.5 / 11.6% | −0.1 / 11.1% |
+
+All nine bark regions in the neutral-ground control pass both numerical bounds. Backlit upper wood has the highest settled NMAE at 13.9%. The crown remains heavier and the projected ground shadow differs visibly. The separate street lighting and coverage gates stay open. [Matched images](media/oak-gate/surface-native/wood.jpg) · [Uncorrected SSGI](media/oak-gate/surface-native/atlas-composite/bark.csv) · [Receiver-corrected composite](media/oak-gate/surface-native/atlas-complete-composite/bark.csv) · [Actual temporal resolve](media/oak-gate/surface-native/atlas-complete-resolved/bark.csv)
+
+The three packed RGB9E5 irradiance maps and UVs occupy approximately 21 MB compressed for the noon control. Test 1,024, 512 and 256-square box-filtered versions on the same nine regions. Accept only a representation that meets the same two bounds. The offline 1,024- and 512-square reductions both passed all nine masks, with maximum NMAE 11.31% and 11.62%. Lower Monte Carlo noise contributes to their improved projection. At 256, two masks failed and the highest NMAE was 16.62%. The smallest passing candidate for a native check is 512. Dynamic sun, wind, moving occluders and compression cost require separate street validation. [Backlit 512](media/oak-gate/surface-resolution/mip-2-back.csv) · [Front-lit 512](media/oak-gate/surface-resolution/mip-2-front.csv) · [Overcast 512](media/oak-gate/surface-resolution/mip-2-overcast.csv)
+
+### Ordinary street donors
+
+A clean checkout of e33af2d supplied the registered 42-second noon street, including all seven Fab fleet resources. The decoded source field begins 26424e72 and corresponds to release gzip 777f05ef. The export has 753 donor objects, 469 shared geometries, 273 physical materials and 129 decoded texture records. It includes the released wooded bank, workshop, terrain and vehicles. Residents, gulls, open water and vessels are recorded exclusions. The sky uses the separately registered native sky and sunlight. [Street manifest and excluded roots](media/oak-gate/street-donors/noon.json)
+
+The Cycles importer removed the study’s neutral ground and matched both existing station meshes before excluding the duplicate wood and leaf geometry from the street donor package. Its transforms and four texture images agree exactly, and every wind-deformed vertex agrees within 1.91 µm. The imported additional donors account for 11,760,184 triangle instances. The first full 2,048-square street bake exhausted available commit memory during Cycles allocation and produced no valid transfer. [Street geometry registration](media/oak-gate/street-donors/noon-registration.json)
 
 ## Reproduction
 

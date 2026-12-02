@@ -7,6 +7,16 @@ export const baseAlbedo = property('vec3','BiotaBaseAlbedo');
 export const diffuseResponse = property('vec3','BiotaDiffuseResponse');
 export const diffuseIncidentReturn = property('vec3','BiotaDiffuseReturn');
 export const localDiffuse = property('vec3','BiotaIndirectDiffuse');
+const replaceableDiffuse = property('vec3','BiotaReplaceableIndirect');
+const receiverWeights = new WeakMap<MeshStandardNodeMaterial, Node>();
+
+/** Applies only to the two receiver terms in SSGI. The material still contributes
+ * its full outgoing radiance to other surfaces and to the lighting diagnostics. */
+export function setScreenDiffuseReplacement(material:MeshStandardNodeMaterial, weight:Node) {
+  receiverWeights.set(material,weight);
+  material.needsUpdate=true;
+}
+
 export const directLight = property('vec3','BiotaDirect');
 export const reflectedEnvironment = property('vec3','BiotaReflections');
 export const pbrCoverage = property('float','BiotaPbrCoverage');
@@ -67,6 +77,9 @@ export function installTransportChannels(renderer:WebGPURenderer) {
           reflectedEnvironment.addAssign(model.sheenSpecularIndirect);
         }
         localDiffuse.assign(r.indirectDiffuse.mul(diffuseWeight).mul(baseScale).mul(sheenScale));
+        const screenWeight=receiverWeights.get(material);
+        if(screenWeight)diffuseResponse.mulAssign(screenWeight);
+        replaceableDiffuse.assign(screenWeight ? localDiffuse.mul(screenWeight) : localDiffuse);
         diffuseIncidentReturn.assign(r.directDiffuse.add(r.indirectDiffuse).mul(diffuseWeight).mul(baseScale).mul(sheenScale));
       };
       return model;
@@ -79,5 +92,5 @@ export function installTransportChannels(renderer:WebGPURenderer) {
 /** Alpha weights outgoing diffuse energy at each screen donor. This discards sky
  * and mirror returns and keeps the existing four RGBA16F attachments within 32 B/px. */
 export function transportAttachment(beauty:Node) {
-  return vec4(localDiffuse,luminance(diffuseIncidentReturn).div(luminance(beauty.rgb).max(.00001)).clamp());
+  return vec4(replaceableDiffuse,luminance(diffuseIncidentReturn).div(luminance(beauty.rgb).max(.00001)).clamp());
 }

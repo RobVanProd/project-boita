@@ -1,0 +1,325 @@
+{
+  "settings": [
+    {
+      "name": "mid",
+      "cascades": [
+        {
+          "normalBias": 0.065,
+          "depthBias": -0.00012,
+          "worldTexel": 0.04385597254033246,
+          "depthRange": 699.5
+        },
+        {
+          "normalBias": 0.065,
+          "depthBias": -0.00024,
+          "worldTexel": 0.09661684614878983,
+          "depthRange": 699.5
+        },
+        {
+          "normalBias": 0.065,
+          "depthBias": -0.00036,
+          "worldTexel": 0.2952937867665079,
+          "depthRange": 699.5
+        }
+      ],
+      "fittedSprigMips": true,
+      "diffuseSheet": true,
+      "surfaceTransfer": {
+        "enabled": 0,
+        "screenReplacement": 1,
+        "weather": "overcast",
+        "size": 2048,
+        "uv": "f8b8308d9bc6f974f15cfa61041707a725b37287523b78de3f695b56cb7ea846",
+        "channels": {
+          "sky": {
+            "compressedBytes": 8634815,
+            "maxRelativeChannelError": 0.0019550342130987292,
+            "sha256": "4ba954403696bd0999552a548d7942ea1a110b2bb555cd05feac77529085a33f",
+            "rawSHA256": "e50b3330e4159e15621e5eab28a3ae00df13d6f144d073d2ed36653eb9927ee7"
+          },
+          "bounce": {
+            "compressedBytes": 8635784,
+            "maxRelativeChannelError": 0.0019550342130987292,
+            "sha256": "cec2180efc6684fc0f945e11bfc2788ba22c6dbb52e7e6919a4c50fac6084572",
+            "rawSHA256": "fe90a62b09e38418437b4075349fe50a18bc3f616cc53597dc0d7e3b7cc023b0"
+          },
+          "solar": {
+            "compressedBytes": 3607040,
+            "maxRelativeChannelError": 0.0019550342130987292,
+            "sha256": "1112c8d42cc24ce8c08d7bad3210f1e8c1177866eb11aeea7dbc02259288a5ef",
+            "rawSHA256": "6ec618b6f8b86a05c6e2ec5b3caea2fac75190758cca595616cdca966f0ea639"
+          }
+        }
+      },
+      "receiverTransfer": false,
+      "camera": [
+        0.39391929857916774,
+        2.7755575615628914e-17,
+        0.9191450300180579,
+        0,
+        -0.08620447358923271,
+        0.9955922219353047,
+        0.03694477439538544,
+        0,
+        -0.9150936427164709,
+        -0.09378767308086201,
+        0.39218298973563037,
+        0,
+        -34.562857873836194,
+        6.233057422114629,
+        -22.36391043339498,
+        1
+      ],
+      "projection": [
+        1.5454560484432254,
+        0,
+        0,
+        0,
+        0,
+        2.7474774194546225,
+        0,
+        0,
+        0,
+        0,
+        -1.0001428775539363,
+        -1,
+        0,
+        0,
+        -0.050007143877696815,
+        0
+      ],
+      "scale": [
+        2.3580031461847044,
+        2.5353947521045397,
+        2.9124214482406905
+      ]
+    },
+    {
+      "name": "atlas",
+      "cascades": [
+        {
+          "normalBias": 0.065,
+          "depthBias": -0.00012,
+          "worldTexel": 0.04385597254033246,
+          "depthRange": 699.5
+        },
+        {
+          "normalBias": 0.065,
+          "depthBias": -0.00024,
+          "worldTexel": 0.09661684614878983,
+          "depthRange": 699.5
+        },
+        {
+          "normalBias": 0.065,
+          "depthBias": -0.00036,
+          "worldTexel": 0.2952937867665079,
+          "depthRange": 699.5
+        }
+      ],
+      "fittedSprigMips": true,
+      "diffuseSheet": true,
+      "surfaceTransfer": {
+        "enabled": 1,
+        "screenReplacement": 1,
+        "weather": "overcast",
+        "size": 2048,
+        "uv": "f8b8308d9bc6f974f15cfa61041707a725b37287523b78de3f695b56cb7ea846",
+        "channels": {
+          "sky": {
+            "compressedBytes": 8634815,
+            "maxRelativeChannelError": 0.0019550342130987292,
+            "sha256": "4ba954403696bd0999552a548d7942ea1a110b2bb555cd05feac77529085a33f",
+            "rawSHA256": "e50b3330e4159e15621e5eab28a3ae00df13d6f144d073d2ed36653eb9927ee7"
+          },
+          "bounce": {
+            "compressedBytes": 8635784,
+            "maxRelativeChannelError": 0.0019550342130987292,
+            "sha256": "cec2180efc6684fc0f945e11bfc2788ba22c6dbb52e7e6919a4c50fac6084572",
+            "rawSHA256": "fe90a62b09e38418437b4075349fe50a18bc3f616cc53597dc0d7e3b7cc023b0"
+          },
+          "solar": {
+            "compressedBytes": 3607040,
+            "maxRelativeChannelError": 0.0019550342130987292,
+            "sha256": "1112c8d42cc24ce8c08d7bad3210f1e8c1177866eb11aeea7dbc02259288a5ef",
+            "rawSHA256": "6ec618b6f8b86a05c6e2ec5b3caea2fac75190758cca595616cdca966f0ea639"
+          }
+        }
+      },
+      "receiverTransfer": false,
+      "camera": [
+        0.39391929857916774,
+        2.7755575615628914e-17,
+        0.9191450300180579,
+        0,
+        -0.08620447358923271,
+        0.9955922219353047,
+        0.03694477439538544,
+        0,
+        -0.9150936427164709,
+        -0.09378767308086201,
+        0.39218298973563037,
+        0,
+        -34.562857873836194,
+        6.233057422114629,
+        -22.36391043339498,
+        1
+      ],
+      "projection": [
+        1.5454560484432254,
+        0,
+        0,
+        0,
+        0,
+        2.7474774194546225,
+        0,
+        0,
+        0,
+        0,
+        -1.0001428775539363,
+        -1,
+        0,
+        0,
+        -0.050007143877696815,
+        0
+      ],
+      "scale": [
+        2.3580031461847044,
+        2.5353947521045397,
+        2.9124214482406905
+      ]
+    },
+    {
+      "name": "atlas-complete",
+      "cascades": [
+        {
+          "normalBias": 0.065,
+          "depthBias": -0.00012,
+          "worldTexel": 0.04385597254033246,
+          "depthRange": 699.5
+        },
+        {
+          "normalBias": 0.065,
+          "depthBias": -0.00024,
+          "worldTexel": 0.09661684614878983,
+          "depthRange": 699.5
+        },
+        {
+          "normalBias": 0.065,
+          "depthBias": -0.00036,
+          "worldTexel": 0.2952937867665079,
+          "depthRange": 699.5
+        }
+      ],
+      "fittedSprigMips": true,
+      "diffuseSheet": true,
+      "surfaceTransfer": {
+        "enabled": 1,
+        "screenReplacement": 0,
+        "weather": "overcast",
+        "size": 2048,
+        "uv": "f8b8308d9bc6f974f15cfa61041707a725b37287523b78de3f695b56cb7ea846",
+        "channels": {
+          "sky": {
+            "compressedBytes": 8634815,
+            "maxRelativeChannelError": 0.0019550342130987292,
+            "sha256": "4ba954403696bd0999552a548d7942ea1a110b2bb555cd05feac77529085a33f",
+            "rawSHA256": "e50b3330e4159e15621e5eab28a3ae00df13d6f144d073d2ed36653eb9927ee7"
+          },
+          "bounce": {
+            "compressedBytes": 8635784,
+            "maxRelativeChannelError": 0.0019550342130987292,
+            "sha256": "cec2180efc6684fc0f945e11bfc2788ba22c6dbb52e7e6919a4c50fac6084572",
+            "rawSHA256": "fe90a62b09e38418437b4075349fe50a18bc3f616cc53597dc0d7e3b7cc023b0"
+          },
+          "solar": {
+            "compressedBytes": 3607040,
+            "maxRelativeChannelError": 0.0019550342130987292,
+            "sha256": "1112c8d42cc24ce8c08d7bad3210f1e8c1177866eb11aeea7dbc02259288a5ef",
+            "rawSHA256": "6ec618b6f8b86a05c6e2ec5b3caea2fac75190758cca595616cdca966f0ea639"
+          }
+        }
+      },
+      "receiverTransfer": false,
+      "camera": [
+        0.39391929857916774,
+        2.7755575615628914e-17,
+        0.9191450300180579,
+        0,
+        -0.08620447358923271,
+        0.9955922219353047,
+        0.03694477439538544,
+        0,
+        -0.9150936427164709,
+        -0.09378767308086201,
+        0.39218298973563037,
+        0,
+        -34.562857873836194,
+        6.233057422114629,
+        -22.36391043339498,
+        1
+      ],
+      "projection": [
+        1.5454560484432254,
+        0,
+        0,
+        0,
+        0,
+        2.7474774194546225,
+        0,
+        0,
+        0,
+        0,
+        -1.0001428775539363,
+        -1,
+        0,
+        0,
+        -0.050007143877696815,
+        0
+      ],
+      "scale": [
+        2.3580031461847044,
+        2.5353947521045397,
+        2.9124214482406905
+      ]
+    }
+  ],
+  "cascades": [
+    {
+      "normalBias": 0.065,
+      "depthBias": -0.00012,
+      "worldTexel": 0.04385597254033246,
+      "depthRange": 699.5
+    },
+    {
+      "normalBias": 0.065,
+      "depthBias": -0.00024,
+      "worldTexel": 0.09661684614878983,
+      "depthRange": 699.5
+    },
+    {
+      "normalBias": 0.065,
+      "depthBias": -0.00036,
+      "worldTexel": 0.2952937867665079,
+      "depthRange": 699.5
+    }
+  ],
+  "hashes": {
+    "texture-0.png": "e0ba2afcf145f388eda09b6496979070d84bf04a944aefcff8566075731ecc86",
+    "texture-1.png": "b41efc96dd6d6ca07232a526e4b4d2fba5c4605095d54a037817433c1b136a05",
+    "texture-2.png": "ebba18b30705af6c0e331249bf1cb49e9484c50d8d1a8cf5c8cf3dee1ccc197c",
+    "texture-3.png": "3565608a958e9f835a5b4fc462fd0734fd8b41e2c2d2e85ae116ec8ab75fe6de",
+    "geometry.bin": "6b8e7c9e29457f2f51d45e6555e4cd665d5034a3952713c919e310663cd15f88",
+    "scene.json": "1c5d290d739f99ee6a2c99aa93ab2a0e857993ebb78a20b3fc7df7d9d2fadee3"
+  },
+  "adapter": {
+    "vendor": "amd",
+    "architecture": "rdna-3",
+    "device": "",
+    "description": ""
+  },
+  "backend": "webgpu",
+  "source": "8611a869de561cbff8dd84b84962fe88dd1bd0dc",
+  "bundle": "adb3d554d276450eeeac0d0c05edec44ef7ac3473eceb5d54e2428bf94578499",
+  "field": "fe320357d0a35a40ea574e42d032e0b6dae956a194256e97be2b460dfc79b779",
+  "ordinaryStreet": false
+}

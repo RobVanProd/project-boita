@@ -1,6 +1,7 @@
 import { Float32BufferAttribute, type InstancedMesh } from 'three';
 import type { MeshStandardNodeMaterial, Node, NodeBuilder } from 'three/webgpu';
-import { attribute, diffuseColor, mix, uniform } from 'three/tsl';
+import type PhysicalLightingModel from 'three/src/nodes/functions/PhysicalLightingModel.js';
+import { attribute, diffuseColor, mix, specularF90, uniform, vec3 } from 'three/tsl';
 
 /** Camera-independent per-corner diffuse-return research control on the original indexed wood. */
 export async function oakReceiverControl(wood:InstancedMesh, material:MeshStandardNodeMaterial, weather:string) {
@@ -19,18 +20,24 @@ export async function oakReceiverControl(wood:InstancedMesh, material:MeshStanda
     }
     geometry.setAttribute('oak_'+channel,new Float32BufferAttribute(vertices,3));
   }
-  const weight=uniform(0), bounce=uniform(1), prior=material.setupLightingModel;
+  const weight=uniform(0), bounce=uniform(1), localSpecular=uniform(0), prior=material.setupLightingModel;
   material.setupLightingModel=function(){
-    const model=prior.call(this), indirect=model.indirect;
+    const model=prior.call(this) as PhysicalLightingModel, indirect=model.indirect;
     model.indirect=function(builder:NodeBuilder){
       indirect.call(this,builder);
-      const context=builder.getContext() as {reflectedLight:{indirectDiffuse:Node}};
+      const context=builder.getContext() as {reflectedLight:{indirectDiffuse:Node;indirectSpecular:Node}};
       const diffuse=context.reflectedLight.indirectDiffuse;
-      const surface=attribute('oak_sky','vec3').add(attribute('oak_bounce','vec3').mul(bounce)).mul(diffuseColor.rgb);
-      diffuse.assign(mix(diffuse,surface,weight));
+      const incident=attribute('oak_sky','vec3').add(attribute('oak_bounce','vec3').mul(bounce));
+      diffuse.assign(mix(diffuse,incident.mul(diffuseColor.rgb),weight));
+      // At the measured 0.9–1.0 bark roughness the PMREM radiance and cosine
+      // irradiance lobes both approach a broad normal-oriented hemisphere.
+      const single=vec3(0).toVar(),multiple=vec3(0).toVar();
+      model.computeMultiscattering(single,multiple,specularF90);
+      const spec=context.reflectedLight.indirectSpecular;
+      spec.assign(mix(spec,incident.mul(single.add(multiple)),localSpecular));
     };
     return model;
   };
   material.needsUpdate=true;
-  return {weight,bounce};
+  return {weight,bounce,localSpecular};
 }

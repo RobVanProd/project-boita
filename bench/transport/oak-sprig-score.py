@@ -49,6 +49,8 @@ parser.add_argument("registration", type=Path)
 parser.add_argument("references", type=Path)
 parser.add_argument("output", type=Path)
 parser.add_argument("native", nargs="+", type=Path)
+parser.add_argument("--samples",nargs=3,type=int,metavar=("FIRST","SECOND","THIRD"),default=[256,256,256])
+parser.add_argument("--frozen-masks",type=Path,help="Require the mask originally registered on the two 256-spp seeds")
 args = parser.parse_args()
 args.output.mkdir(parents=True, exist_ok=True)
 sources = {f.name: f for f in args.native}
@@ -63,10 +65,12 @@ for i,title in enumerate([*sources.keys(),"Cycles, two seeds","Registered tissue
     pen.text((i*320+6,7),title,font=font)
 for index,sprig in enumerate(json.loads(args.registration.read_text())):
     name = sprig["name"]
-    refs = [read_exr(args.references / name / f"full-256-{seed}/reference.exr") for seed in (17, 83)]
+    registered = [read_exr(args.references / name / f"full-256-{seed}/reference.exr") for seed in (17, 83)]
+    samples=args.samples[index]
+    refs = registered if samples==256 else [read_exr(args.references/name/f"full-{samples}-{seed}/reference.exr") for seed in (17,83)]
     triangle = np.array(sprig["triangles"][0])
     mask = np.ones((180, 320), dtype=bool)
-    for ref in refs:
+    for ref in registered:
         mask &= ref["transport.Material Index.X"] == 2
         mask &= on_triangle(layer_rgb(ref, "Position"), triangle)
 
@@ -77,6 +81,10 @@ for index,sprig in enumerate(json.loads(args.registration.read_text())):
         camera_registration(folder, sprig)
         mask &= np.abs(native_buffer(folder, "albedo") - native_buffer(folder, "selected")).max(-1) < .002
     mask = interior_at_center(mask)
+    if args.frozen_masks is not None:
+        frozen=np.asarray(Image.open(args.frozen_masks/(name+'-mask.png')))>0
+        if not np.array_equal(mask,frozen):
+            raise ValueError('The new capture changed the registered opaque interior of '+name)
     Image.fromarray(np.uint8(mask)*255).save(args.output / (name+"-mask.png"))
     ref_rgb = [layer_rgb(ref, "Combined")[mask] for ref in refs]
     target = np.mean(ref_rgb, axis=0)
@@ -89,7 +97,7 @@ for index,sprig in enumerate(json.loads(args.registration.read_text())):
     for column,img in enumerate(images):
         scene.paste(Image.fromarray(np.uint8(255*np.clip(display(img,.92),0,1)+.5)),(320*column,y+19))
     for variant, folder in sources.items():
-        row = dict(leaf=name, variant=variant, pixels=int(mask.sum()), texel=sprig["texel"],
+        row = dict(leaf=name, variant=variant, samplesPerSeed=samples, pixels=int(mask.sum()), texel=sprig["texel"],
                    seedNMAE=None, nativeY=None, cyclesY=None, bias=None, nmae=None,
                    nativeLinearRGB=None, cyclesLinearRGB=None)
         if mask.any():

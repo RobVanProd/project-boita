@@ -10,6 +10,9 @@ if (!out || !["127.0.0.1", "localhost"].includes(new URL(base).hostname))
   throw Error(
     "Usage: oak-field-native.mjs LOCAL_OAK_STUDY FROZEN_CASES FIELD_OUTPUT",
   );
+const streetField=process.env.BIOTA_OAK_STREET_FIELD;
+if(streetField && !/^[a-f0-9]{64}$/.test(streetField))
+  throw Error('The ordinary street requires the SHA-256 of the deployed field');
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const json = async (file) =>
   JSON.parse((await readFile(file, "utf8")).replace(/^\uFEFF/, ""));
@@ -32,7 +35,14 @@ for (const lighting of cases) {
     const field = await readFile(path.join(volumeDir, "field.bin.gz")),
       receipt = await json(path.join(volumeDir, "field.json"));
     if (sha(field) !== receipt.bakeSha256) throw Error("Field digest mismatch");
-    await page.route(
+    if(streetField){
+      page.on("response",async response=>{
+        if(new URL(response.url()).pathname!=="/assets/lighting/coastal-irradiance.bin.gz")return;
+        const decoded=await response.body();
+        if(sha(decoded)!==streetField)errs.push("Street field readback differs");
+        sources.push(response.url());
+      });
+    }else await page.route(
       "**/assets/lighting/coastal-irradiance.bin.gz",
       async (route) => {
         sources.push(route.request().url());
@@ -54,8 +64,10 @@ for (const lighting of cases) {
       time: "42",
       freeze: "1",
       hideUI: "1",
+      ...(streetField ? {oakStreet:"1"} : {}),
       ...(process.env.BIOTA_OAK_SHEET !== undefined ? {oakSheet:process.env.BIOTA_OAK_SHEET} : {}),
       ...(process.env.BIOTA_OAK_SHADOW ? {oakShadow:process.env.BIOTA_OAK_SHADOW} : {}),
+      ...(process.env.BIOTA_OAK_FOOTPRINT === "1" ? {oakFootprint:"1"} : {}),
     });
     await page.goto(u.href, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => window.__BIOTA__?.ready ||
@@ -74,7 +86,7 @@ for (const lighting of cases) {
           ? await json(path.join(out, "back", "leaves.json"))
           : [];
     const run = await page.evaluate(
-      async ({ lighting, leaf, mid, useReceiver, compareMips, diffuseSheet }) => {
+      async ({ lighting, leaf, mid, useReceiver, useAtlas, compareMips, diffuseSheet, matte, pairedShadows }) => {
         const a = window.__BIOTA_TRANSPORT__,
           s = await window.__OAK_OPEN__(),
           d = window.__BIOTA__.getDiagnostics(false);
@@ -120,12 +132,24 @@ for (const lighting of cases) {
         if (original.lengthSq() < 0.0001)
           throw Error("Cannot access applied field energy");
         const control=useReceiver ? await s.receiverControl() : null;
-        const views=[{name:"mid",camera:mid.camera},...leaf];
+        const atlas=useAtlas ? await s.atlasControl(hashes['geometry.bin']) : null;
+        const views=[{name:"mid",camera:mid.camera},...(matte||useAtlas ? [] : leaf)];
         if(compareMips) views.unshift({name:"base-mip",camera:mid.camera});
-        if(control) views.push({name:"vertex",camera:mid.camera});
-        for (const v of views) {
+        if(control) views.push({name:"vertex",camera:mid.camera},{name:"vertex-local-specular",camera:mid.camera});
+        if(atlas) views.push({name:"atlas",camera:mid.camera},{name:"atlas-complete",camera:mid.camera});
+        const captures=pairedShadows?views.flatMap(view=>[{...view,shadow:false},{...view,shadow:true}]):views;
+        for (const v of captures) {
+          const prefix=v.name+(v.shadow?"-near":"");
+          if(pairedShadows) s.setNearShadow(v.shadow);
+          if(atlas){
+            atlas.weight.value=v.name.startsWith("atlas")?1:0;
+            atlas.screenReplacement.value=v.name==="atlas-complete"?0:1;
+          }
           if(compareMips && (v.name==="mid" || v.name==="base-mip"))s.setSprigMipMode(v.name==="mid");
-          if(control)control.weight.value=v.name==="vertex"?1:0;
+          if(control){
+            control.weight.value=v.name.startsWith("vertex")?1:0;
+            control.localSpecular.value=v.name==="vertex-local-specular"?1:0;
+          }
           const c = a.camera;
           c.matrixWorld.fromArray(v.camera.world);
           c.matrixWorld.decompose(c.position, c.quaternion, c.scale);
@@ -139,23 +163,35 @@ for (const lighting of cases) {
           )
             throw Error("Projection mismatch");
           a.pipeline.resetHistory();
-          await clock(useReceiver ? 64 : 18);
-          if (useReceiver) {
+          if(matte) {
+            const restore=s.beginFoliageMatte();
+            try {
+              await clock(72);
+              const target=a.pipeline.temporal._resolveRenderTarget;
+              const half=await a.renderer.readRenderTargetPixelsAsync(target,0,0,320,180);
+              const values=new Float32Array(new Float16Array(half.buffer,half.byteOffset,half.length));
+              if(!values.every(Number.isFinite))throw Error("Nonfinite foliage matte");
+              await save(prefix+"-coverage-resolved.f32",values);
+            } finally {restore();}
+          }
+          await clock(useReceiver || useAtlas ? 64 : 18);
+          if (useReceiver || useAtlas) {
             const target=a.pipeline.temporal._resolveRenderTarget;
             if(target.width!==320 || target.height!==180 || target.texture.name!=="TRAANode.resolve")
                 throw Error("Unexpected native temporal target");
             const half=await a.renderer.readRenderTargetPixelsAsync(target,0,0,320,180);
             const linear=new Float32Array(new Float16Array(half.buffer,half.byteOffset,half.length));
             if(!linear.every(Number.isFinite))throw Error("Nonfinite temporal readback");
-            await save(v.name+"-resolved.f32",linear);
+            await save(prefix+"-resolved.f32",linear);
           }
           const snap = async (view, name) => {
             await a.captureLinear(view);
             const r = await a.captureLinear(view);
             if (!r.data.every(Number.isFinite))
               throw Error("Non-finite " + name);
-            await save(v.name + "-" + name + ".f32", r.data);
+            await save(prefix + "-" + name + ".f32", r.data);
           };
+          if(pairedShadows)await snap("direct","direct");
           await snap("indirect", "diffuse");
           await snap("beauty-opaque", "opaque");
           await snap("albedo", "albedo");
@@ -164,15 +200,17 @@ for (const lighting of cases) {
             await snap("normals","normals");await snap("roughness","roughness");
           }
           await save(
-            v.name + "-composite.f32",
+            prefix + "-composite.f32",
             (await a.captureCompositeLinear()).data,
           );
           scale.set(0, 0, 0);
           if(control)control.bounce.value=0;
+          if(atlas)atlas.bounce.value=0;
           await snap("indirect", "sky");
           scale.copy(original);
           if(control)control.bounce.value=1;
-          if (v.name === "mid" || v.name === "vertex" || v.name === "base-mip") {
+          if(atlas)atlas.bounce.value=1;
+          if (v.name === "mid" || v.name.startsWith("atlas") || v.name.startsWith("vertex") || v.name === "base-mip") {
             s.wood.visible = false;
             await snap("albedo", "without-wood");
             s.wood.visible = true;
@@ -194,10 +232,13 @@ for (const lighting of cases) {
             }
           }
           settings.push({
-            name: v.name,
+            name: prefix,
+            cascades:s.shadowReceipt(),
             fittedSprigMips: Boolean(s.leaves.material.map.mipmaps?.length),
             diffuseSheet: Boolean(s.leaves.material.diffuseSheet),
-            receiverTransfer: Boolean(control && v.name === "vertex"),
+            surfaceTransfer: atlas ? {enabled:atlas.weight.value,screenReplacement:atlas.screenReplacement.value,
+              weather:atlas.manifest.weather,size:atlas.manifest.size,uv:atlas.manifest.uvSHA256,channels:atlas.manifest.channels} : null,
+            receiverTransfer: Boolean(control && v.name.startsWith("vertex")),
             camera: c.matrixWorld.toArray(),
             projection: c.projectionMatrix.toArray(),
             scale: original.toArray(),
@@ -214,8 +255,9 @@ for (const lighting of cases) {
           source: d.commit,
         };
       },
-      { lighting, leaf, mid, useReceiver: process.env.BIOTA_OAK_RECEIVER === "1",
-        compareMips:process.env.BIOTA_OAK_MIP_CONTROL === "1",
+      { lighting, leaf, mid, useReceiver: process.env.BIOTA_OAK_RECEIVER === "1", useAtlas:process.env.BIOTA_OAK_ATLAS==="1",
+        compareMips:process.env.BIOTA_OAK_MIP_CONTROL === "1",matte:process.env.BIOTA_OAK_MATTE === "1",
+        pairedShadows:process.env.BIOTA_OAK_PAIRED_SHADOW === "1",
         diffuseSheet:process.env.BIOTA_OAK_SHEET === undefined ? null : process.env.BIOTA_OAK_SHEET === "1" },
     );
     if (
@@ -235,7 +277,7 @@ for (const lighting of cases) {
       if (run.hashes[n] !== h) throw Error("Material bytes differ " + n);
     await writeFile(
       path.join(dir, "native.json"),
-      JSON.stringify({ ...run, bundle, field: receipt.bakeSha256 }, null, 2) +
+      JSON.stringify({ ...run, bundle, field: streetField || receipt.bakeSha256, ordinaryStreet:Boolean(streetField) }, null, 2) +
         "\n",
     );
     console.log(

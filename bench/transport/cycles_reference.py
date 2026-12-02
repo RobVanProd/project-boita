@@ -9,6 +9,7 @@ from mathutils import Matrix, Vector
 parser = argparse.ArgumentParser()
 parser.add_argument("fixture", type=Path)
 parser.add_argument("--samples", type=int, default=128)
+parser.add_argument("--oak-chart-from",type=Path,help="Use an existing surface-chart directory for the same indexed scaffold across weather and wind poses")
 parser.add_argument("--oak-lightmap", type=int, default=0, help="Bake camera-independent wood sky and bounce maps at this square resolution")
 parser.add_argument("--cutout-aov", action="store_true", help="Prevent transparent texels from contributing to additive material AOVs")
 parser.add_argument("--oak-transfer", action="store_true", help="Measure diffuse sky and bounced incident radiance at every wood corner, independent of camera")
@@ -57,8 +58,11 @@ parser.add_argument(
     help="Override the exported probe intensity only for a separately labelled experiment.",
 )
 parser.add_argument('--secondary-donors', type=Path, help='Uncut, time- and weather-matched scene for secondary rays outside the physical camera fixture.')
+parser.add_argument('--oak-street', action='store_true', help='Use the released tree once with actual street secondary donors and remove the isolated gray ground.')
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
 spec = json.loads((args.fixture / "scene.json").read_text(encoding="utf-8-sig"))
+if args.oak_street and (not args.secondary_donors or spec["audit"].get("specimen") != "released-station-oak"):
+    raise ValueError("Street oak requires a released specimen and a registered secondary-donor package")
 args.output.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene

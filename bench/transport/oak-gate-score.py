@@ -19,6 +19,8 @@ p.add_argument("--samples", type=int, default=256)
 p.add_argument("--converged", action="store_true", help="2048 spp in backlight and overcast, 1024 front-lit")
 p.add_argument("--register", action="store_true")
 p.add_argument("--prefix", default="mid")
+p.add_argument("--lights",nargs="+",choices=("back","front","overcast"),default=["back","front","overcast"])
+p.add_argument("--channel", choices=("composite","opaque","resolved"), default="composite")
 a = p.parse_args()
 a.registration.mkdir(parents=True, exist_ok=True)
 a.output.mkdir(parents=True, exist_ok=True)
@@ -36,7 +38,7 @@ def maskfile(name, value):
     if not np.array_equal(actual,value): raise ValueError("Registration changed: " + str(path))
     return actual
 rows = []
-for light in ["back","front","overcast"]:
+for light in a.lights:
     f = a.frozen / light
     o = a.original / light
     c = a.candidate / light
@@ -56,7 +58,7 @@ for light in ["back","front","overcast"]:
     target = [layer_rgb(r,"Combined") @ Y for r in prev] if samples == 64 else [
         exr_y(ref / f"full-{samples}-{seed}/reference.exr") for seed in (17,83)]
     expected = np.mean(target,axis=0)
-    native = raw(c,a.prefix+"-composite") @ Y
+    native = raw(c,a.prefix+"-"+a.channel) @ Y
     for region,mask in [("wood",bark),("wood-upper",bark & (np.arange(180)[:,None]<90)),
                         ("wood-lower",bark & (np.arange(180)[:,None]>=90))]:
         if not mask.any(): raise ValueError("Empty bark region "+region)

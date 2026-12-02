@@ -44,6 +44,7 @@ try {
       preset: 'V2',
       hideUI: '1',
       ...(process.env.BIOTA_OAK_SHEET !== undefined ? {oakSheet:process.env.BIOTA_OAK_SHEET} : {}),
+      ...(process.env.BIOTA_OAK_FOOTPRINT === "1" ? {oakFootprint:"1"} : {}),
       weather,
     });
     await page.exposeFunction('oakSave', async (name, encoded, first) => {

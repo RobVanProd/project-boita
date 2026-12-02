@@ -4,7 +4,11 @@ import { build } from 'vite';
 const root = path.resolve(process.argv[2] ?? '.'),
   out = path.resolve(process.argv[3] ?? 'dist/oak-study');
 const base = process.argv[4] ?? '/oak-study/';
-if (!['/oak-study/', '/oak-scaffold/', '/oak-released/'].includes(base)) throw Error('Unknown oak review path');
+const linearTemporal = process.env.BIOTA_OAK_LINEAR_TAA === '1';
+let amendedTemporal = false;
+const stockVisibility = process.env.BIOTA_OAK_STOCK_VISIBILITY === '1';
+let amendedVisibility = false;
+if (!['/oak-study/', '/oak-scaffold/', '/oak-released/', '/oak-street/'].includes(base)) throw Error('Unknown oak review path');
 // The published first specimen gives the same 14.113426842226772 m above-root
 // extent for all three native cameras. Keep that lens and eye after remodeling.
 const lockedHeight = base === '/oak-released/' ? ', 14.113426842226772, true' : base === '/oak-scaffold/' ? ', 14.113426842226772' : '';
@@ -19,10 +23,26 @@ await build({
       name: 'oak-study',
       enforce: 'pre',
       transform(src, id) {
+        if(stockVisibility && id.replaceAll('\\','/').endsWith('/src/renderer/pipeline.ts')) {
+          const hook='validateTemporalVisibility(temporal,this.camera);';
+          if(src.split(hook).length!==2)throw Error('Temporal visibility hook moved');
+          amendedVisibility=true;
+          return src.replace(hook,'');
+        }
+        if(linearTemporal && id.replaceAll('\\','/').endsWith('/three/examples/jsm/tsl/display/TRAANode.js')) {
+          const lines=[
+            'currentWeight.mulAssign( float( 1.0 ).div( luminanceCurrent.add( 1 ) ) );',
+            'historyWeight.mulAssign( float( 1.0 ).div( luminanceHistory.add( 1 ) ) );',
+          ];
+          if(!lines.every(line=>src.split(line).length===2))throw Error('Pinned luminance-weight control moved');
+          amendedTemporal=true;
+          return lines.reduce((code,line)=>code.replace(line,''),src);
+        }
         if (!id.endsWith('/src/main.ts')) return;
         if (src.split(marker).length !== 2) throw Error('Native transport hook moved');
         return (
           "import {installOakStudy} from '/bench/transport/oak-study.ts';\n" +
+          "import {bakeFixtureMaterials} from '/bench/transport/bake.ts';window.__BIOTA_FIXTURE_TOOLS__={bakeFixtureMaterials};\n" +
           (base==='/oak-scaffold/' ? "import {stationSprigGuides} from '/src/vegetation/station-oak-foliage.ts';window.__OAK_GUIDES__=stationSprigGuides;\n" : "") +
           src.replace(
             marker,
@@ -32,6 +52,7 @@ await build({
           )
         );
       },
+      generateBundle(){if(linearTemporal&&!amendedTemporal)throw Error('Temporal control did not reach the actual renderer');},
     },
   ],
 });
@@ -42,3 +63,5 @@ await writeFile(
   path.join(out, 'inspect.html'),
   html.replace('</head>', '<script type="module" src="./oak-viewer.mjs"></script></head>'),
 );
+
+if(stockVisibility && !amendedVisibility)throw Error('Missing stock visibility control');

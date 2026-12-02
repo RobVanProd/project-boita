@@ -1,5 +1,6 @@
 import { ThinLeafMaterial } from '../../src/vegetation/material';
 import { oakReceiverControl } from './oak-receiver-control';
+import { oakAtlasControl } from './oak-atlas-control';
 import {
   Box3,
   Color,
@@ -12,9 +13,12 @@ import {
   PerspectiveCamera,
   PlaneGeometry,
   Scene,
+  TextureLoader,
   Vector3,
 } from 'three';
-import { MeshStandardNodeMaterial } from 'three/webgpu';
+import { MeshBasicNodeMaterial, MeshStandardNodeMaterial } from 'three/webgpu';
+import { dFdx, dFdy, float, mix, positionLocal, smoothstep, texture, uv, vec4 } from 'three/tsl';
+import getAlphaHashThreshold from 'three/src/nodes/functions/material/getAlphaHashThreshold.js';
 import { exportFixture } from './export';
 import { prepareLitScan } from './oak-optics';
 import { VERGE_OAK } from '../../src/world/layout';
@@ -76,7 +80,9 @@ type StudioApi = {
 export async function installOakStudy(api: StudioApi, windClock: (time: number) => void, framingHeight?: number, released = false) {
   api.stopLoop();
   const { scene, camera, atmosphere, pipeline } = api;
-  const shadowStudy = new URLSearchParams(location.search).get('oakShadow');
+  let shadowStudy = new URLSearchParams(location.search).get('oakShadow');
+  const releasedCascades=atmosphere.csm.lights.map(light=>({normalBias:light.shadow!.normalBias,bias:light.shadow!.bias}));
+  const releasedMode=atmosphere.csm.mode;
   const shadowReceipt = () => atmosphere.csm.lights.map(light => {
     const sh = light.shadow;
     if (!sh) throw Error('Missing cascade');
@@ -84,7 +90,8 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
       worldTexel: (sh.camera.right-sh.camera.left)/sh.mapSize.width,
       depthRange: sh.camera.far-sh.camera.near };
   });
-  if(shadowStudy !== null) {
+  const updateShadowStudy=() => {
+    if(shadowStudy === null)return;
     if(shadowStudy !== 'near-texel' || atmosphere.csm.lights.length !== 3) throw Error('Unrecognised cascade study');
     atmosphere.csm.mode='logarithmic';
     atmosphere.csm.updateFrustums();
@@ -93,6 +100,12 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
       shadow.normalBias=.5*r.worldTexel;
       shadow.bias=-.25*r.worldTexel/r.depthRange;
     });
+  };
+  function setNearShadow(enabled:boolean) {
+    shadowStudy=enabled?'near-texel':null;
+    if(enabled){updateShadowStudy();return;}
+    atmosphere.csm.mode=releasedMode;atmosphere.csm.updateFrustums();
+    atmosphere.csm.lights.forEach((light,i)=>Object.assign(light.shadow!,releasedCascades[i]));
   }
   window.__BIOTA__.setTime(42);
   windClock(42);
@@ -103,7 +116,7 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
     const wood = scene.getObjectByName('Coastal vegetation')?.children.find(
       o => o instanceof InstancedMesh && o.name === 'Coastal live oak: wood' && o.geometry.userData.scaffoldTriangles);
     const spray = wood?.parent?.children.find(o => o instanceof InstancedMesh && o.name === 'Coastal live oak: leaves' &&
-      o.count === 1 && Math.abs(o.instanceMatrix.array[14] - VERGE_OAK.z) < .001);
+      o.geometry.userData.stationSprigs && o.count === 1 && Math.abs(o.instanceMatrix.array[14] - VERGE_OAK.z) < .001);
     if (!(spray instanceof InstancedMesh) || !spray.material.map?.image?.width) throw Error('Missing released oak sprigs');
     leaves = spray;
   } else leaves = await prepareLitScan(scene, api.field);
@@ -118,6 +131,7 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
     (o) =>
       o instanceof InstancedMesh &&
       o.name === 'Coastal live oak: wood' &&
+      (!released || o.geometry.userData.scaffoldTriangles) &&
       o.count === 1 &&
       Math.abs(o.instanceMatrix.array[14] - VERGE_OAK.z) < 0.001,
   );
@@ -132,8 +146,37 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
     spray.needsUpdate = true;
     api.pipeline.resetHistory();
   }
-  for (const o of scene.children) if (o instanceof Group && o !== group) o.visible = false;
-  for (const o of group.children) if (o !== wood && o !== leaves) o.visible = false;
+  let footprintNode: ThinLeafMaterial['alphaTestNode']=null;
+  async function setSprigFilter(mode:'raw'|'fitted'|'footprint') {
+    const mat=leaves.material;
+    if(!(mat instanceof ThinLeafMaterial) || !spray) throw Error('Expected registered photographic sprigs');
+    setSprigMipMode(mode!=='raw');
+    if(mode!=='footprint' || footprintNode){
+      mat.alphaTestNode=mode==='footprint'?footprintNode:null;
+      mat.needsUpdate=true;
+      return;
+    }
+    const pic=await new TextureLoader().loadAsync('/trial-sprig-coverage.png');
+    const baseImage = spray.image as HTMLImageElement;
+    if(pic.image.width!==baseImage.width || pic.image.height!==baseImage.height)
+      throw Error('Footprint map does not match the released atlas');
+    pic.wrapS=spray.wrapS;pic.wrapT=spray.wrapT;pic.anisotropy=spray.anisotropy;
+    const st=uv().mul(baseImage.width),u=dFdx(st),v=dFdy(st);
+    const major=u.length().max(v.length()).max(.00001);
+    const minor=u.x.mul(v.y).sub(u.y.mul(v.x)).abs().div(major);
+    const footprint=minor.max(major.div(spray.anisotropy));
+    const base=texture(spray).a.greaterThan(mat.alphaTest).select(float(1),float(0));
+    const probability=mix(base,texture(pic).r,smoothstep(1,4,footprint));
+    const present=probability.greaterThan(getAlphaHashThreshold(positionLocal));
+    mat.alphaTestNode=footprintNode=present.select(float(-1),float(2));
+    mat.needsUpdate=true;
+  }
+  if(new URLSearchParams(location.search).get('oakFootprint')==='1')await setSprigFilter('footprint');
+  const street = new URLSearchParams(location.search).get('oakStreet')==='1';
+  if (!street) {
+    for (const o of scene.children) if (o instanceof Group && o !== group) o.visible = false;
+    for (const o of group.children) if (o !== wood && o !== leaves) o.visible = false;
+  }
   const matrix = new Matrix4();
   wood.getMatrixAt(0, matrix);
   matrix.premultiply(wood.matrixWorld);
@@ -146,9 +189,11 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
   );
   stand.name = stand.material.name = 'Oak study | 18 percent diffuse ground';
   stand.receiveShadow = true;
-  scene.add(stand);
-  scene.fog = null;
-  Reflect.set(scene, 'fogNode', null);
+  if(!street) {
+    scene.add(stand);
+    scene.fog = null;
+    Reflect.set(scene, 'fogNode', null);
+  }
   const authored = wood.material;
   if (!(authored instanceof MeshStandardNodeMaterial))
     throw Error('Unexpected native bark material');
@@ -196,6 +241,7 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
     camera.clearViewOffset();
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld(true);
+    updateShadowStudy();
     return {
       eye: eye.toArray(),
       target: target.toArray(),
@@ -209,6 +255,31 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
     pipeline.screenLight.aoIntensity.value = enabled ? 1 : 0;
     pipeline.resetHistory();
   }
+  function beginFoliageMatte(invert=false) {
+    if (!(leaves.material instanceof ThinLeafMaterial)) throw Error('Expected photographed oak material');
+    const leafSource=leaves.material, woodSource=wood.material, groundSource=stand.material;
+    const skyVisible=atmosphere.sky.visible, originalBackground=scene.background;
+    const white=new MeshBasicNodeMaterial({map:leafSource.map,side:leafSource.side,
+      alphaTest:leafSource.alphaTest,alphaToCoverage:leafSource.alphaToCoverage});
+    white.alphaTestNode=leafSource.alphaTestNode;
+    white.positionNode=leafSource.positionNode;
+    const leafValue=invert?0:1, blockValue=1-leafValue;
+    white.outputNode=vec4(leafValue,leafValue,leafValue,1);
+    const blocker=new MeshBasicNodeMaterial({side:authored.side});
+    blocker.positionNode=authored.positionNode;
+    blocker.outputNode=vec4(blockValue,blockValue,blockValue,1);
+    const groundBlack=new MeshBasicNodeMaterial({color:0});
+    groundBlack.outputNode=vec4(blockValue,blockValue,blockValue,1);
+    leaves.material=white;wood.material=blocker;stand.material=groundBlack as unknown as MeshStandardMaterial;
+    atmosphere.sky.visible=false;scene.background=new Color(blockValue,blockValue,blockValue);
+    pipeline.resetHistory();
+    return () => {
+      leaves.material=leafSource;wood.material=woodSource;stand.material=groundSource;
+      atmosphere.sky.visible=skyVisible;scene.background=originalBackground;
+      white.dispose();blocker.dispose();groundBlack.dispose();
+      pipeline.resetHistory();
+    };
+  }
   return {
     wood,
     leaves,
@@ -219,8 +290,12 @@ export async function installOakStudy(api: StudioApi, windClock: (time: number) 
     setCamera,
     setAO,
     setSprigMipMode,
+    setSprigFilter,
     shadowReceipt,
+    setNearShadow,
+    beginFoliageMatte,
     receiverControl: () => oakReceiverControl(wood,authored,atmosphere.state.weather),
+    atlasControl: (geometry:string) => oakAtlasControl(wood,authored,atmosphere,geometry,street),
     async export(save: Parameters<typeof exportFixture>[4]) {
       const fixture = new Group(),
         w = frozenMesh(wood, atmosphere.state.wind, 42),
