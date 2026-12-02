@@ -420,6 +420,7 @@ try {
             currentWeight: a.atmosphere.csm.cabinSun.weight.value,
             normalBias: a.atmosphere.csm.cabinSun.light.shadow.normalBias,
             depthBias: a.atmosphere.csm.cabinSun.light.shadow.bias,
+            depthRange: [a.atmosphere.csm.cabinSun.light.shadow.camera.near,a.atmosphere.csm.cabinSun.light.shadow.camera.far],
             depthAllocated: !!a.atmosphere.csm.cabinSun.light.shadow.map?.depthTexture,
             gpuAttachments: ['texture', 'depthTexture'].map((key) => {
               const attachment = a.atmosphere.csm.cabinSun.light.shadow.map?.[key];
@@ -597,13 +598,15 @@ try {
     }
   }
   if (process.argv.includes('--range')) {
-    const range = await page.evaluate(async ({ crops, biasStudy }) => {
+    const range = await page.evaluate(async ({ crops, biasStudy, depthStudy }) => {
       const { a, poses, restore } = window.__cabinControls,
         cabin = a.atmosphere.csm.cabinSun;
       if (!cabin) throw Error('Missing ordinary close-cabin source');
       const result = {},
         sourceUpdate = cabin.update;
-      const normalOffsetFactors = [['quarterBias', 0.25], ['tenthBias', 0.1]];
+      const offsets = depthStudy
+        ? [['fineNormal', .1, 1], ['fineDepth', .1, .1], ['smallDepth', .1, .02], ['zeroDepth', .1, 0]]
+        : [['quarterBias', .25, 1], ['tenthBias', .1, 1]];
       const difference = (a, b) => {
         let peak = 0,
           sum = 0,
@@ -677,14 +680,16 @@ try {
             cabin.update = sourceUpdate;
             await measure('cabinOnlyClose');
             if (biasStudy) {
-              const original = cabin.light.shadow.normalBias;
+              const shade = cabin.light.shadow, normalBias = shade.normalBias, depthBias = shade.bias;
               try {
-                for (const [name, factor] of normalOffsetFactors) {
-                  cabin.light.shadow.normalBias = original * factor;
+                for (const [name, normal, depth] of offsets) {
+                  shade.normalBias = normalBias * normal;
+                  shade.bias = depthBias * depth;
                   await measure(name);
                 }
               } finally {
-                cabin.light.shadow.normalBias = original;
+                shade.normalBias = normalBias;
+                shade.bias = depthBias;
               }
             }
             controls.override('no-receiver-shadow');
@@ -720,16 +725,17 @@ try {
               });
             }
             if (biasStudy) {
-              const shade = cabin.light.shadow,
-                original = shade.normalBias;
+              const shade = cabin.light.shadow, normalBias = shade.normalBias, depthBias = shade.bias;
               try {
-                for (const [name, factor] of normalOffsetFactors) {
-                  shade.normalBias = original * factor;
+                for (const [name, normal, depth] of offsets) {
+                  shade.normalBias = normalBias * normal;
+                  shade.bias = depthBias * depth;
                   await controls.read('direct', preset + ' street ' + name);
                   biasImages[name] = await beauty();
                 }
               } finally {
-                shade.normalBias = original;
+                shade.normalBias = normalBias;
+                shade.bias = depthBias;
               }
             }
           }
@@ -752,9 +758,9 @@ try {
         }
       }
       return result;
-    }, { crops, biasStudy: process.argv.includes('--cabin-bias') });
+    }, { crops, biasStudy: process.argv.includes('--cabin-bias'), depthStudy: process.argv.includes('--depth-bias') });
     for (const [preset, row] of Object.entries(range))
-      for (const key of ['closeImage', 'streetImage', 'quarterBias', 'tenthBias']) {
+      for (const key of ['closeImage', 'streetImage', 'quarterBias', 'tenthBias','fineNormal','fineDepth','smallDepth','zeroDepth']) {
         if (row[key])
           await writeFile(path.join(out, `${preset}-${key}.png`), Buffer.from(row[key], 'base64'));
         delete row[key];

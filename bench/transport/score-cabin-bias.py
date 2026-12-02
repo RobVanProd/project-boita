@@ -10,11 +10,17 @@ import numpy as np
 parser = argparse.ArgumentParser()
 parser.add_argument("native", type=Path)
 parser.add_argument("dest", type=Path)
+parser.add_argument("--depth-bias", action="store_true")
 args = parser.parse_args()
 args.dest.mkdir(exist_ok=True, parents=True)
 cap = json.loads((args.native / "capture.json").read_text())
 ranges = json.loads((args.native / "range.json").read_text())
-inputs = ("cabinOnlyClose", "quarterBias", "tenthBias")
+inputs = (
+    ("cabinOnlyClose", "fineNormal", "fineDepth", "smallDepth", "zeroDepth")
+    if args.depth_bias
+    else ("cabinOnlyClose", "quarterBias", "tenthBias")
+)
+study = "depth-bias" if args.depth_bias else "bias"
 target_pixels = {(710, 830), (741, 821)}
 collected = defaultdict(list)
 rows = []
@@ -55,7 +61,7 @@ for (view, group, cohort, mode), observations in collected.items():
         "falseOpen": int(np.sum((actual < 0.05) & (seen > 0.95))),
         "falseBlocked": int(np.sum((actual > 0.95) & (seen < 0.05))),
     }
-with (args.dest / "bias-witnesses.csv").open("w", newline="") as f:
+with (args.dest / f"{study}-witnesses.csv").open("w", newline="") as f:
     writer = csv.writer(f)
     writer.writerow(
         [
@@ -70,7 +76,7 @@ with (args.dest / "bias-witnesses.csv").open("w", newline="") as f:
         ]
     )
     writer.writerows(rows)
-(args.dest / "bias-controls.json").write_text(json.dumps(report, indent=2) + "\n")
+(args.dest / f"{study}-controls.json").write_text(json.dumps(report, indent=2) + "\n")
 for key, result in report["cohorts"].items():
     print(
         key,
