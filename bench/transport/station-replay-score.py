@@ -48,7 +48,7 @@ def summarize(folder):
     for i in range(3):
         rows=[s for s in samples if s['run']==i and s['intervalMs'] is not None]
         traversal.append({'run':i,'warmup':rows[0].get('warmup','previous protocol'),'intervalMs':stats([s['intervalMs'] for s in rows]),'framesPerSecond':round(1000/mean(s['intervalMs'] for s in rows),2)})
-    return c, {'traversals':traversal,'gpuSpanMs':stats([s['gpuSpanMs'] for s in gpu]),'gpuGapMs':stats([s['gpuSpanMs']-s['passMs'] for s in gpu]),'warmFrameIntervalMs':stats([s['intervalMs'] for s in samples if s['intervalMs'] is not None]),'cpuUpdateMs':stats([s['cpuUpdateMs'] for s in samples]),'cpuSubmitMs':stats([s['cpuSubmitMs'] for s in samples]),'gpuPassSumMs':stats([s['passMs'] for s in gpu]),'gpuPassMeanMs':dict(sorted(stages.items(),key=lambda t:-t[1])),'cpuStageMeanMs':dict(sorted(stageCPU.items(),key=lambda t:-t[1])),'sampledCpu':cpu_samples(folder),'bundle':c['bundle']}
+    return c, {'traversals':traversal,'gpuSpanMs':stats([s['gpuSpanMs'] for s in gpu]),'gpuGapMs':stats([s['gpuSpanMs']-s['passMs'] for s in gpu]),'pooledFrameIntervalMs':stats([s['intervalMs'] for s in samples if s['intervalMs'] is not None]),'cpuUpdateMs':stats([s['cpuUpdateMs'] for s in samples]),'cpuSubmitMs':stats([s['cpuSubmitMs'] for s in samples]),'gpuPassSumMs':stats([s['passMs'] for s in gpu]),'gpuPassMeanMs':dict(sorted(stages.items(),key=lambda t:-t[1])),'cpuStageMeanMs':dict(sorted(stageCPU.items(),key=lambda t:-t[1])),'sampledCpu':cpu_samples(folder),'bundle':c['bundle']}
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for arg in ('before','after','output'):parser.add_argument(arg,type=Path)
@@ -64,9 +64,9 @@ def main():
     audit={'recipeSHA256':a['recipeSHA256'],'matchedFrames':len(a['states']),'witnessVehicles':a['settings']['vehicles'],'settings':b['settings'],'before':baseline,'after':candidate}
     (args.output/'replay-summary.json').write_text(json.dumps(audit,indent=2)+'\n',encoding='utf8')
     with (args.output/'frame-times.csv').open('w',newline='') as f:
-        writer=csv.writer(f);writer.writerow(['build','run','frame','time','intervalMs','cpuUpdateMs','cpuSubmitMs'])
+        writer=csv.writer(f);writer.writerow(['build','run','frame','time','intervalMs','cpuUpdateMs','cpuSubmitMs','warmup'])
         for name,d in [('before',args.before),('after',args.after)]:
-            for row in read(d/'pace.json')['states']:writer.writerow([name,row['run'],row['frame'],row['t'],row['intervalMs'],row['cpuUpdateMs'],row['cpuSubmitMs']])
+            for row in read(d/'pace.json')['states']:writer.writerow([name,row['run'],row['frame'],row['t'],row['intervalMs'],row['cpuUpdateMs'],row['cpuSubmitMs'],row.get('warmup','previous protocol')])
     with (args.output/'gpu-times.csv').open('w',newline='') as f:
         writer=csv.writer(f);writer.writerow(['build','frame','passCount','passMs','gpuSpanMs'])
         for name,d in [('before',args.before),('after',args.after)]:

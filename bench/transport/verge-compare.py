@@ -24,6 +24,7 @@ def main():
     for name in ('before', 'after', 'output'):
         parser.add_argument(name, type=Path)
     parser.add_argument('--wet-overcast', type=Path)
+    parser.add_argument('--surroundings',action='store_true')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     try:
@@ -31,7 +32,7 @@ def main():
     except OSError:
         font = ImageFont.load_default(size=24)
     report = {}
-    for view in ('standing', 'close'):
+    for view in ('standing','elevated' if args.surroundings else 'close'):
         panel = Image.new('RGB', (1536, 2 * (432 + 40)), '#191d1e')
         draw = ImageDraw.Draw(panel)
         for row, sky in enumerate(('noon', 'overcast')):
@@ -42,13 +43,16 @@ def main():
             assert not first['errors'] and not last['errors']
             for key in ('pose', 'world', 'projection', 'adapter'):
                 assert a[key] == b[key], (sky, view, key)
-            assert not a['ground'] and b['ground']['rootedNodes'] > 0
+            if args.surroundings:
+                assert a['ground']==b['ground'] and not a['margin'] and b['margin']
+            else:
+                assert not a['ground'] and b['ground']['rootedNodes'] > 0
             report[f'{sky}-{view}'] = {
                 'before': median_ms(a), 'after': median_ms(b),
                 'beforeSha256': first['sha256'], 'afterSha256': last['sha256'],
-                'pose': a['pose'], 'adapter': a['adapter'],
+                'pose': a['pose'], 'adapter': a['adapter'], 'margin': b.get('margin',[]),
             }
-            for col, (folder, label) in enumerate(((args.before,'Prior street'), (args.after,'Rooted verge'))):
+            for col, (folder, label) in enumerate(((args.before,'Prior street'), (args.after,'Extended verge' if args.surroundings else 'Rooted verge'))):
                 x, y = col * 768, row * 472
                 photo = Image.open(folder / sky / (view + '.png')).convert('RGB')
                 assert photo.size == (1280,720)

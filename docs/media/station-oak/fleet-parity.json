@@ -1,0 +1,540 @@
+[
+  {
+    "mode": "ordinary",
+    "assets": [
+      {
+        "name": "/assets/vehicles/city-sample/city-01.glb",
+        "status": 200,
+        "bytes": 11352832,
+        "sha256": "106c076a85dd0cf8dca08339d931236cf9e094d7fddb3617337429444fbd0bb1"
+      },
+      {
+        "name": "/assets/vehicles/city-sample/city-02.glb",
+        "status": 200,
+        "bytes": 9559884,
+        "sha256": "27d802f15b488ea85e8a55ce8a02b6b0ab643cbf2238fc2a1f0285f31540a67d"
+      },
+      {
+        "name": "/assets/vehicles/city-sample/city-03.glb",
+        "status": 200,
+        "bytes": 9568000,
+        "sha256": "bd073f69fc9efaa00bc5727dd48b512d97a6cac2c888c2f7fecb03f6a0685467"
+      },
+      {
+        "name": "/assets/vehicles/city-sample/city-04-close.glb",
+        "status": 200,
+        "bytes": 4583480,
+        "sha256": "4bf01034173da6927263f08c7f083f4dce7c9da754f8cbc518aeb929643bfc0a"
+      },
+      {
+        "name": "/assets/vehicles/city-sample/city-04.glb",
+        "status": 200,
+        "bytes": 9877284,
+        "sha256": "982cfdb6bf78a2bf72f8eba5a5eb3cf1ecd3f1e7da60199029be1b89bb3700bf"
+      },
+      {
+        "name": "/assets/vehicles/city-sample/city-09.glb",
+        "status": 200,
+        "bytes": 9816580,
+        "sha256": "4d74222ab478b2a10340ddfe66a314e247e6de360e6ecaf0dedf09b2f985d7e2"
+      },
+      {
+        "name": "/assets/vehicles/city-sample/manifest.json",
+        "status": 200,
+        "bytes": 15553,
+        "sha256": "9844ca60962b5f3a056ec2b2e55b863788a7e3fcec122d41ed99fc43e7665e1f"
+      }
+    ],
+    "cases": [
+      {
+        "preset": "V2",
+        "detail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "close",
+                "triangles": 101060
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "close",
+                "triangles": 8616
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "commit": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f"
+      },
+      {
+        "preset": "V1",
+        "detail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "commit": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f"
+      },
+      {
+        "preset": "V4",
+        "detail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "commit": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f"
+      },
+      {
+        "preset": "V7",
+        "detail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "close",
+                "triangles": 101060
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "close",
+                "triangles": 8616
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "commit": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f"
+      },
+      {
+        "preset": "V2",
+        "detail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "close",
+                "triangles": 101060
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "close",
+                "triangles": 8616
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "commit": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f"
+      }
+    ]
+  },
+  {
+    "mode": "fixture",
+    "assets": [
+      {
+        "name": "/assets/vehicles/city-sample/city-01.glb",
+        "status": 200,
+        "bytes": 11352832,
+        "sha256": "106c076a85dd0cf8dca08339d931236cf9e094d7fddb3617337429444fbd0bb1"
+      },
+      {
+        "name": "/assets/vehicles/city-sample/city-02.glb",
+        "status": 200,
+        "bytes": 9559884,
+        "sha256": "27d802f15b488ea85e8a55ce8a02b6b0ab643cbf2238fc2a1f0285f31540a67d"
+      },
+      {
+        "name": "/assets/vehicles/city-sample/city-03.glb",
+        "status": 200,
+        "bytes": 9568000,
+        "sha256": "bd073f69fc9efaa00bc5727dd48b512d97a6cac2c888c2f7fecb03f6a0685467"
+      },
+      {
+        "name": "/assets/vehicles/city-sample/city-04-close.glb",
+        "status": 200,
+        "bytes": 4583480,
+        "sha256": "4bf01034173da6927263f08c7f083f4dce7c9da754f8cbc518aeb929643bfc0a"
+      },
+      {
+        "name": "/assets/vehicles/city-sample/city-04.glb",
+        "status": 200,
+        "bytes": 9877284,
+        "sha256": "982cfdb6bf78a2bf72f8eba5a5eb3cf1ecd3f1e7da60199029be1b89bb3700bf"
+      },
+      {
+        "name": "/assets/vehicles/city-sample/city-09.glb",
+        "status": 200,
+        "bytes": 9816580,
+        "sha256": "4d74222ab478b2a10340ddfe66a314e247e6de360e6ecaf0dedf09b2f985d7e2"
+      },
+      {
+        "name": "/assets/vehicles/city-sample/manifest.json",
+        "status": 200,
+        "bytes": 15553,
+        "sha256": "9844ca60962b5f3a056ec2b2e55b863788a7e3fcec122d41ed99fc43e7665e1f"
+      }
+    ],
+    "cases": [
+      {
+        "preset": "V2",
+        "detail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "close",
+                "triangles": 101060
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "close",
+                "triangles": 8616
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "commit": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f"
+      },
+      {
+        "preset": "V1",
+        "detail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "commit": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f"
+      },
+      {
+        "preset": "V4",
+        "detail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "commit": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f"
+      },
+      {
+        "preset": "V7",
+        "detail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "close",
+                "triangles": 101060
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "close",
+                "triangles": 8616
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "commit": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f"
+      },
+      {
+        "preset": "V2",
+        "detail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "close",
+                "triangles": 101060
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "close",
+                "triangles": 8616
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "commit": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f"
+      }
+    ]
+  }
+]

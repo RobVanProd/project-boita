@@ -1,5 +1,7 @@
 # Ten-metre street acceptance
 
+This archived replay omitted the original near pickup panels because its inspection flag also disabled close geometry. The updated benchmark records the production panel selection on every frame. The full-minute tour in this report used ordinary asset loading. [Corrected station study](STATION_OAK.md)
+
 The station is the existing stretch of sidewalk, road and verge beside the yellow pickup. An eye-height camera sees the plants against the soil and the pavement in the same frame. The comparisons use the full street, including passing traffic. Private reference screenshots remain in the local review archive.
 
 ## Compare the released build

@@ -1,0 +1,254 @@
+{
+  "noon-standing": {
+    "before": {
+      "samples": 96,
+      "medianPassSumMs": 7.406,
+      "blockMediansMs": [
+        7.406,
+        7.406,
+        7.34
+      ]
+    },
+    "after": {
+      "samples": 96,
+      "medianPassSumMs": 7.569,
+      "blockMediansMs": [
+        7.602,
+        7.537,
+        7.537
+      ]
+    },
+    "beforeSha256": "f91b0cb1d3c639527aaa1e3f95f3b9b9b5038e7974b2d5d296dbede2f53aec00",
+    "afterSha256": "7f5cf5a347d62b631248afa80db8b86e814f5d1013dfc5b0d0457c268d259d63",
+    "pose": {
+      "eye": [
+        -31.2,
+        4.42,
+        -30.8
+      ],
+      "target": [
+        -27.7,
+        2.87,
+        -21.4
+      ],
+      "fov": 46
+    },
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "margin": [
+      {
+        "strip": "Station margin grass 1",
+        "instances": 355,
+        "trianglesPerRunner": 22
+      },
+      {
+        "strip": "Station margin grass 2",
+        "instances": 502,
+        "trianglesPerRunner": 22
+      },
+      {
+        "strip": "Station margin grass 3",
+        "instances": 266,
+        "trianglesPerRunner": 22
+      },
+      {
+        "strip": "Station margin grass 0",
+        "instances": 527,
+        "trianglesPerRunner": 22
+      }
+    ]
+  },
+  "overcast-standing": {
+    "before": {
+      "samples": 96,
+      "medianPassSumMs": 7.93,
+      "blockMediansMs": [
+        7.93,
+        7.93,
+        7.93
+      ]
+    },
+    "after": {
+      "samples": 96,
+      "medianPassSumMs": 7.995,
+      "blockMediansMs": [
+        7.995,
+        8.061,
+        7.995
+      ]
+    },
+    "beforeSha256": "f91b0cb1d3c639527aaa1e3f95f3b9b9b5038e7974b2d5d296dbede2f53aec00",
+    "afterSha256": "7f5cf5a347d62b631248afa80db8b86e814f5d1013dfc5b0d0457c268d259d63",
+    "pose": {
+      "eye": [
+        -31.2,
+        4.42,
+        -30.8
+      ],
+      "target": [
+        -27.7,
+        2.87,
+        -21.4
+      ],
+      "fov": 46
+    },
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "margin": [
+      {
+        "strip": "Station margin grass 1",
+        "instances": 355,
+        "trianglesPerRunner": 22
+      },
+      {
+        "strip": "Station margin grass 2",
+        "instances": 502,
+        "trianglesPerRunner": 22
+      },
+      {
+        "strip": "Station margin grass 3",
+        "instances": 266,
+        "trianglesPerRunner": 22
+      },
+      {
+        "strip": "Station margin grass 0",
+        "instances": 527,
+        "trianglesPerRunner": 22
+      }
+    ]
+  },
+  "noon-elevated": {
+    "before": {
+      "samples": 96,
+      "medianPassSumMs": 7.537,
+      "blockMediansMs": [
+        7.537,
+        7.537,
+        7.602
+      ]
+    },
+    "after": {
+      "samples": 96,
+      "medianPassSumMs": 7.668,
+      "blockMediansMs": [
+        7.7,
+        7.668,
+        7.668
+      ]
+    },
+    "beforeSha256": "f91b0cb1d3c639527aaa1e3f95f3b9b9b5038e7974b2d5d296dbede2f53aec00",
+    "afterSha256": "7f5cf5a347d62b631248afa80db8b86e814f5d1013dfc5b0d0457c268d259d63",
+    "pose": {
+      "eye": [
+        -34.2,
+        9.55,
+        -36.3
+      ],
+      "target": [
+        -27.3,
+        2.63,
+        -20
+      ],
+      "fov": 48
+    },
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "margin": [
+      {
+        "strip": "Station margin grass 1",
+        "instances": 355,
+        "trianglesPerRunner": 22
+      },
+      {
+        "strip": "Station margin grass 2",
+        "instances": 502,
+        "trianglesPerRunner": 22
+      },
+      {
+        "strip": "Station margin grass 3",
+        "instances": 266,
+        "trianglesPerRunner": 22
+      },
+      {
+        "strip": "Station margin grass 0",
+        "instances": 527,
+        "trianglesPerRunner": 22
+      }
+    ]
+  },
+  "overcast-elevated": {
+    "before": {
+      "samples": 96,
+      "medianPassSumMs": 7.93,
+      "blockMediansMs": [
+        7.864,
+        7.93,
+        7.93
+      ]
+    },
+    "after": {
+      "samples": 96,
+      "medianPassSumMs": 7.995,
+      "blockMediansMs": [
+        7.995,
+        7.93,
+        8.061
+      ]
+    },
+    "beforeSha256": "f91b0cb1d3c639527aaa1e3f95f3b9b9b5038e7974b2d5d296dbede2f53aec00",
+    "afterSha256": "7f5cf5a347d62b631248afa80db8b86e814f5d1013dfc5b0d0457c268d259d63",
+    "pose": {
+      "eye": [
+        -34.2,
+        9.55,
+        -36.3
+      ],
+      "target": [
+        -27.3,
+        2.63,
+        -20
+      ],
+      "fov": 48
+    },
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "margin": [
+      {
+        "strip": "Station margin grass 1",
+        "instances": 355,
+        "trianglesPerRunner": 22
+      },
+      {
+        "strip": "Station margin grass 2",
+        "instances": 502,
+        "trianglesPerRunner": 22
+      },
+      {
+        "strip": "Station margin grass 3",
+        "instances": 266,
+        "trianglesPerRunner": 22
+      },
+      {
+        "strip": "Station margin grass 0",
+        "instances": 527,
+        "trianglesPerRunner": 22
+      }
+    ]
+  }
+}

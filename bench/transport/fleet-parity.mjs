@@ -21,7 +21,7 @@ try{
     await page.goto(url.href,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>window.__BIOTA__?.ready,null,{timeout:180000});
     const cases=[];
-    for(const preset of ['V2','V5','V7','V2']){
+    for(const preset of ['V2','V1','V4','V7','V2']){
       const row=await page.evaluate(async preset=>{
         const app=window.__BIOTA__;app.setPreset(preset);app.setTime(42);
         for(let i=0;i<4;i++)await new Promise(requestAnimationFrame);
@@ -39,6 +39,8 @@ try{
   if(close){
     const variants=new Set(runs[0].cases.flatMap(c=>c.detail.flatMap(v=>v.panels.map(p=>p.variant))));
     assert.deepEqual([...variants].sort(),['close','standard']);
+    const lead=runs[0].cases.map(c=>c.detail.find(v=>v.slot===0)?.panels[0].variant);
+    assert.ok(lead.includes('standard') && lead[0]==='close' && lead.at(-1)==='close','Lead pickup must switch detail on the distant cut and restore it on return');
   }
   await mkdir(out,{recursive:true});await writeFile(path.join(out,'fleet-parity.json'),JSON.stringify(runs,null,2)+'\n');
   console.log('Matched ordinary and fixture mode',runs[0].assets.length,'assets,',runs[0].cases.length,'camera cuts.');

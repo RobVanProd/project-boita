@@ -5,9 +5,12 @@ import {createHash} from 'node:crypto';
 import {installGPUTimestamps} from './world-timestamps.mjs';
 
 const [base,out,...arguments_]=process.argv.slice(2);
-const weathers=arguments_.filter(argument=>argument!=='--startup-v7');
+const weathers=arguments_.filter(argument=>!argument.startsWith('--'));
 if(!out||!['localhost','127.0.0.1'].includes(new URL(base).hostname))throw Error('Expected a local street URL and output directory');
-const cameras={
+const cameras=arguments_.includes('--surroundings')?{
+  standing:{eye:[-31.20,4.42,-30.8],target:[-27.7,2.87,-21.4],fov:46},
+  elevated:{eye:[-34.2,9.55,-36.3],target:[-27.3,2.63,-20.0],fov:48},
+}:{
   standing:{eye:[-30.65,4.414,-18.3],target:[-29.35,3.10,-24.9],fov:47},
   close:{eye:[-30.18,3.415,-21.77],target:[-29.08,2.79,-22.85],fov:43},
 };
@@ -41,7 +44,7 @@ try{
    },{pose,weather});
    await frames(64);
    await page.screenshot({path:path.join(dir,view+'.png'),style:'#show-ui {visibility:hidden!important}'});
-   const detail=await page.evaluate(()=>{const api=window.__BIOTA_TRANSPORT__;const m=api.scene.getObjectByName('Rooted roadside turf');return {calls:api.renderer.info.render.drawCalls,triangles:api.renderer.info.render.triangles,ground:m?.geometry.userData??null};});
+   const detail=await page.evaluate(()=>{const api=window.__BIOTA_TRANSPORT__;const m=api.scene.getObjectByName('Rooted roadside turf');return {calls:api.renderer.info.render.drawCalls,triangles:api.renderer.info.render.triangles,ground:m?.geometry.userData??null,margin:api.scene.getObjectsByProperty('isInstancedMesh',true).filter(o=>o.name.startsWith('Station margin grass')).map(o=>({strip:o.name,instances:o.instanceMatrix.count,trianglesPerRunner:o.geometry.index.count/3}))};});
    const blocks=[];
    for(let i=0;i<3;i++){await page.evaluate(()=>window.__worldTimes.arm());await frames(30);blocks.push(await page.evaluate(()=>window.__worldTimes.collect(12)));}
    records[view]={pose,...projection,...detail,blocks};
