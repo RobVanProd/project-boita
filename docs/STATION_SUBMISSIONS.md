@@ -1,5 +1,7 @@
 # Native station submissions and browser cadence
 
+The subsequent [production launch readiness study](LAUNCH_READINESS.md) includes the matched startup control and foreground first-traversal measurements for the released oak and complete vehicle fleet.
+
 The corrected station fixture drew the production pickup panels at the near camera. The first pickup used 101,060 paint triangles and 8,616 chrome triangles. The second pickup retained its 4,778- and 262-triangle surfaces. The ordinary paced runs and the instrumented run have matching camera, vehicle and detail signatures at every frame. [Conditions and geometry inventories](media/submission/conditions.json)
 
 ## What the API calls show

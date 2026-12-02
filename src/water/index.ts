@@ -99,7 +99,7 @@ function ribbonGeometry(segments: number, columns = 2): BufferGeometry {
   return geometry;
 }
 
-export function createWater(layout: WorldLayout): WorldSystem {
+export function createWater(layout: WorldLayout): WorldSystem & { launch: Group } {
   const group = new Group(); group.name = 'Coastal water and launch';
   const clock = uniform(0), wind = uniform(1), previousClock = uniform(0), previousWind = uniform(1);
   const amplitudeScale = wind.clamp(0, 2).mul(.65).add(.35);
@@ -327,7 +327,7 @@ export function createWater(layout: WorldLayout): WorldSystem {
   ];
   group.userData.boatName = boat.name;
   group.userData.water = {model: `${WAVE_COMPONENTS.length} irregular analytic gravity waves + ${MICRO_WAVES.length} filtered normal-only micro-waves`, refraction: 'depth-valid LOD0 framebuffer refraction with one extinction model', scattering: 'homogeneous single-scattering approximation from shared shadowed direct/environment irradiance', wake: 'analytic world-space trail with age spread, wind drift, decay', gpuFFT: false, screenSpaceReflection: true};
-  return {group, assets, update, dispose() {
+  return {group, launch: boat, assets, update, dispose() {
     group.traverse(o => { if (o instanceof Mesh) { o.geometry.dispose(); const list = Array.isArray(o.material) ? o.material : [o.material]; list.forEach(m => m.dispose()); } });
   }};
 }

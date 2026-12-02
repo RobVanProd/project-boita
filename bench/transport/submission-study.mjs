@@ -51,7 +51,9 @@ try{
     };
     window.__submissionState=()=>({eye:s.camera.matrixWorld.toArray(),vehicles:vehicles.map(o=>[o.position.toArray(),o.quaternion.toArray()]),detail:s.fleetDetail?.()});
     const d=a.getDiagnostics(false);
-    return {adapter:d.adapter,backend:d.backend,commit:d.commit,detail:s.fleetDetail?.(),viewport:[innerWidth,innerHeight],focus:document.hasFocus(),visibility:document.visibilityState,browser:navigator.userAgent};
+    const firstDraw=performance.getEntriesByName('biota-first-draw')[0];
+    return {adapter:d.adapter,backend:d.backend,commit:d.commit,detail:s.fleetDetail?.(),viewport:[innerWidth,innerHeight],focus:document.hasFocus(),visibility:document.visibilityState,browser:navigator.userAgent,
+      firstDraw:firstDraw?{startMs:firstDraw.startTime,ms:firstDraw.duration,...firstDraw.detail}:null};
   },recipe);
   if(settings.backend!=='webgpu'||/swiftshader|llvmpipe|software|warp/i.test(JSON.stringify(settings.adapter)))throw Error('Hardware WebGPU required');
   if (!settings.detail?.some(car=>car.panels.some(panel=>panel.variant==='close'))

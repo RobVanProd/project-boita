@@ -1,3 +1,4 @@
+import type { WindshieldReflections } from '../atmosphere/windshield-reflections';
 import type { TrafficReflections } from '../atmosphere/traffic-reflections';
 import { Mesh, type Object3D, type RenderTarget, Vector2, type Matrix4, type PerspectiveCamera, type Scene } from 'three';
 import { PostProcessing, type WebGPURenderer } from 'three/webgpu';
@@ -28,14 +29,18 @@ export class ImagePipeline {
   private inspector?:TransportInspection;
   private readonly releaseChannels:()=>void;
   transportView:TransportView|null=null;
-  readTransport(view:TransportView){this.trafficReflections?.prepare(this.camera);this.skyLens?.copy(this.camera.projectionMatrix);return this.inspection().read(view);}
+  private prepareReflections(){
+    this.trafficReflections?.prepare(this.camera);
+    this.windshieldReflections?.prepare(this.camera);
+  }
+  readTransport(view:TransportView){this.prepareReflections();this.skyLens?.copy(this.camera.projectionMatrix);return this.inspection().read(view);}
   private compositeReader?:PostProcessing;
   /** Read the production SSGI composition before bloom, display transfer or temporal
    * resolve. The private fixture runs a fixed camera; bypass atmospheric attenuation
    * to match its surface-radiance Cycles AOV. Average the live stochastic estimator. */
   async readComposite(){
     if(!this.litTarget)return this.readTransport('beauty-linear');
-    this.trafficReflections?.prepare(this.camera);
+    this.prepareReflections();
     this.skyLens?.copy(this.camera.projectionMatrix);
     const fog=this.scene.fog,fogNode=this.scene.fogNode;
     const reader=this.compositeReader??=new PostProcessing(this.renderer,this.litTarget);
@@ -71,7 +76,7 @@ export class ImagePipeline {
     }finally{if(gi&&originalUpdate)gi.updateBefore=originalUpdate;this.scene.fog=fog;this.scene.fogNode=fogNode;}
   }
   private inspection(){return this.inspector??=new TransportInspection(this.renderer,this.scene,this.camera,this.field);}
-  constructor(private renderer:WebGPURenderer,private scene:Scene,private camera:PerspectiveCamera,public quality:RenderQuality='high',public diagnostic=false,private skyLens?:Matrix4,private field?:CoastalIrradiance,private screenGI:'on'|'off'|'legacy'='on',private trafficReflections?:TrafficReflections) {
+  constructor(private renderer:WebGPURenderer,private scene:Scene,private camera:PerspectiveCamera,public quality:RenderQuality='high',public diagnostic=false,private skyLens?:Matrix4,private field?:CoastalIrradiance,private screenGI:'on'|'off'|'legacy'='on',private trafficReflections?:TrafficReflections,private windshieldReflections?:WindshieldReflections) {
     this.releaseChannels=installTransportChannels(renderer);
     this.post=new PostProcessing(renderer);this.configure();
   }
@@ -142,7 +147,7 @@ export class ImagePipeline {
     }
   }
   render(){
-    this.trafficReflections?.prepare(this.camera);
+    this.prepareReflections();
     this.skyLens?.copy(this.camera.projectionMatrix);
     if(this.transportView){this.inspection().display(this.transportView);return;}
     if(this.litTarget){
@@ -190,6 +195,6 @@ export class ImagePipeline {
     if(quality===this.quality)return;
     this.clearPasses();this.quality=quality;this.post=new PostProcessing(this.renderer);this.configure();
   }
-  dispose(){this.trafficReflections?.dispose();this.releaseChannels();this.inspector?.dispose();this.clearPasses();}
+  dispose(){this.windshieldReflections?.dispose();this.trafficReflections?.dispose();this.releaseChannels();this.inspector?.dispose();this.clearPasses();}
   private clearPasses(){this.screenLight=null;this.compositeReader?.dispose();this.compositeReader=undefined;this.donorTarget=null;for(const item of this.disposables)item.dispose();this.disposables=[];this.litTarget=null;this.temporal=null;this.post.dispose();}
 }

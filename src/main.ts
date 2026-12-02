@@ -2,12 +2,14 @@ import { TrafficReflections } from './atmosphere/traffic-reflections';
 import { isTransportView, TRANSPORT_VIEWS } from './renderer/transport-inspection';
 import { loadCoastalIrradiance } from './atmosphere/irradiance';
 import { reviewCameraPose } from './core/review-camera';
+import { WindshieldReflections } from './atmosphere/windshield-reflections';
 import { RoadsideReflections } from './atmosphere/roadside-reflections';
 import './style.css';
-import { PerspectiveCamera, REVISION, Scene, Vector2, Vector3 } from 'three';
+import { Mesh, PerspectiveCamera, REVISION, Scene, Vector2, Vector3 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createRenderer, type RendererContext } from './renderer/renderer';
 import { ImagePipeline, type RenderQuality } from './renderer/pipeline';
+import { renderWithLaunch } from './renderer/launch-readiness';
 import { getRenderProfile, selectInitialRenderProfile } from './renderer/render-profile';
 import { createMooredSloop } from './water/moored-sloop';
 import { createSeabirds } from './atmosphere/seabirds';
@@ -293,6 +295,7 @@ async function start(){
   atmosphere=new Atmosphere(scene,context.renderer,camera,getRenderProfile(quality),reflections,field,query.get('atmosphere')==='legacy');
   progress('Loading surface detail and skylight…',75);await awaitTextures();
   // Freeze the requested cloud phase before capturing the reflection sky.
+  let firstDrawStart=0, launchMeshes=0;
   await context.validateStartup(async()=>{
     atmosphere.update(time,0);await atmosphere.setWeather(weather);atmosphere.setWetnessImmediate();
     systems.forEach(s=>s.update(atmosphere.state));
@@ -301,7 +304,10 @@ async function start(){
     progress('Compiling light, shadows and water…',88);await yieldFrame();
     const trafficReflections=context.backend==='webgpu'&&query.get('roadReflections')!=='off'
       ?new TrafficReflections(context.renderer,scene,settlement.group,vehicles.group,atmosphere,quality==='mobile'?.25:.5,query.get('roadReflections')==='refresh'):undefined;
-    pipeline=new ImagePipeline(context.renderer,scene,camera,quality,diagnostic,atmosphere.skyProjection.value,field,query.get('screenGI')==='legacy'?'legacy':query.get('screenGI')==='off'?'off':'on',trafficReflections);
+    const heroPane=vehicles.group.getObjectByName('BodyWindshield');
+    const windshieldReflections=context.backend==='webgpu' && heroPane instanceof Mesh && query.get('windshieldReflections')==='near'
+      ? new WindshieldReflections(context.renderer,scene,heroPane,vehicles.group,[terrain.group,settlement.group,plants.group],atmosphere) : undefined;
+    pipeline=new ImagePipeline(context.renderer,scene,camera,quality,diagnostic,atmosphere.skyProjection.value,field,query.get('screenGI')==='legacy'?'legacy':query.get('screenGI')==='off'?'off':'on',trafficReflections,windshieldReflections);
     // Compile during the first real pass. Precompiling the default framebuffer
     // caches single-output materials for the later normal/velocity attachments.
     const selector=$<HTMLSelectElement>('transport-view');
@@ -309,14 +315,17 @@ async function start(){
     const requested=query.get('buffer');
     if(isTransportView(requested)){pipeline.transportView=requested;selector.value=requested;}
     selector.onchange=()=>{pipeline.transportView=isTransportView(selector.value)?selector.value:null;pipeline.resetHistory();};
-    wireControls();updateCamera(0);pipeline.render();
+    wireControls();updateCamera(0);
+    firstDrawStart=performance.now();
+    launchMeshes=renderWithLaunch(water.launch,()=>pipeline.render(),()=>pipeline.resetHistory());
     if(query.get('transportFixture')==='1' && ['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
       Object.assign(window,{__BIOTA_TRANSPORT__:{scene,renderer:context.renderer,camera,controls,atmosphere,pipeline,
         captureCompositeLinear:()=>pipeline.readComposite(),
         captureLinear:(view:unknown)=>{if(!isTransportView(view))throw Error('Unknown lighting view');return pipeline.readTransport(view);},
-        field, trafficReflections, reflections, fleetDetail:vehicles.inspectFleetDetail, stopLoop:()=>context.renderer.setAnimationLoop(null), setWeather:(w:Weather)=>setWeather(w,true)}});
+        field, trafficReflections, windshieldReflections, reflections, fleetDetail:vehicles.inspectFleetDetail, stopLoop:()=>context.renderer.setAnimationLoop(null), setWeather:(w:Weather)=>setWeather(w,true)}});
     }
   });
+  performance.measure('biota-first-draw',{start:firstDrawStart,detail:{launchMeshes}});
   if(preset==='V6' && quality==='high' && context.backend==='webgpu'){
     progress('Preparing the coastal tour…',96);await yieldFrame();
     await prepareTour();pipeline.render();

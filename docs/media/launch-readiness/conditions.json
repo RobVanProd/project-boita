@@ -1,0 +1,310 @@
+{
+  "recipe": "2a82e245907006b9b8ebb350e1f58861f424419df1869d2275440feddfbd0d26",
+  "settings": {
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "backend": "webgpu",
+    "commit": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f",
+    "detail": [
+      {
+        "slot": 0,
+        "model": "city-04",
+        "panels": [
+          {
+            "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+            "variant": "close",
+            "triangles": 101060
+          },
+          {
+            "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+            "variant": "close",
+            "triangles": 8616
+          }
+        ]
+      },
+      {
+        "slot": 5,
+        "model": "city-04",
+        "panels": [
+          {
+            "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+            "variant": "standard",
+            "triangles": 4778
+          },
+          {
+            "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+            "variant": "standard",
+            "triangles": 262
+          }
+        ]
+      }
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "focus": true,
+    "visibility": "visible",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  "runs": {
+    "baseline": {
+      "bundle": "49198dba47b8ad3d7890ae12d77513948fc2898e3034f7e954f15a70b49c2443",
+      "baseRevision": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f",
+      "startupDraw": null,
+      "extraDraw": null,
+      "emptyPageMedianMs": 16.699999999999818,
+      "traversals": [
+        {
+          "fps": 27.36,
+          "p95Ms": 49.8,
+          "p99Ms": 166.8,
+          "maxMs": 283.5
+        },
+        {
+          "fps": 32.31,
+          "p95Ms": 33.4,
+          "p99Ms": 33.5,
+          "maxMs": 33.5
+        },
+        {
+          "fps": 32.9,
+          "p95Ms": 33.4,
+          "p99Ms": 33.4,
+          "maxMs": 33.5
+        },
+        {
+          "fps": 32.31,
+          "p95Ms": 33.4,
+          "p99Ms": 33.5,
+          "maxMs": 33.5
+        }
+      ]
+    },
+    "control": {
+      "bundle": "49198dba47b8ad3d7890ae12d77513948fc2898e3034f7e954f15a70b49c2443",
+      "baseRevision": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f",
+      "startupDraw": null,
+      "extraDraw": {
+        "ms": 2903.60000000149,
+        "parts": 0
+      },
+      "emptyPageMedianMs": 16.700000000000017,
+      "traversals": [
+        {
+          "fps": 26.84,
+          "p95Ms": 50,
+          "p99Ms": 216.6,
+          "maxMs": 283.4
+        },
+        {
+          "fps": 31.59,
+          "p95Ms": 33.4,
+          "p99Ms": 50.1,
+          "maxMs": 50.1
+        },
+        {
+          "fps": 31.87,
+          "p95Ms": 33.4,
+          "p99Ms": 49.9,
+          "maxMs": 50.1
+        },
+        {
+          "fps": 31.31,
+          "p95Ms": 33.5,
+          "p99Ms": 50.1,
+          "maxMs": 50.2
+        }
+      ]
+    },
+    "trial": {
+      "bundle": "49198dba47b8ad3d7890ae12d77513948fc2898e3034f7e954f15a70b49c2443",
+      "baseRevision": "f6f7f6e3b4cfbb87aca8d803d5c6fed264256c1f",
+      "startupDraw": null,
+      "extraDraw": {
+        "ms": 3616.39999999851,
+        "parts": 9
+      },
+      "emptyPageMedianMs": 16.699999999999932,
+      "traversals": [
+        {
+          "fps": 28.45,
+          "p95Ms": 50.1,
+          "p99Ms": 50.1,
+          "maxMs": 50.1
+        },
+        {
+          "fps": 29.14,
+          "p95Ms": 50.1,
+          "p99Ms": 66.7,
+          "maxMs": 66.8
+        },
+        {
+          "fps": 31.59,
+          "p95Ms": 33.4,
+          "p99Ms": 50,
+          "maxMs": 50
+        },
+        {
+          "fps": 31.87,
+          "p95Ms": 33.5,
+          "p99Ms": 50.1,
+          "maxMs": 50.1
+        }
+      ]
+    },
+    "prepared": {
+      "bundle": "7397c03f2ec5d0b669a7295e0a5e0fdd439297a0e35403d46caaedf063864646",
+      "baseRevision": "92fc313a309e361ef1747e1eee9b3d72711b7857",
+      "startupDraw": {
+        "startMs": 5472.89999999851,
+        "ms": 33853.19999999553,
+        "launchMeshes": 9
+      },
+      "extraDraw": null,
+      "emptyPageMedianMs": 16.699999999999932,
+      "traversals": [
+        {
+          "fps": 28.0,
+          "p95Ms": 50.1,
+          "p99Ms": 50.2,
+          "maxMs": 50.2
+        },
+        {
+          "fps": 31.18,
+          "p95Ms": 33.4,
+          "p99Ms": 33.4,
+          "maxMs": 50
+        },
+        {
+          "fps": 30.51,
+          "p95Ms": 50.1,
+          "p99Ms": 50.1,
+          "maxMs": 50.2
+        },
+        {
+          "fps": 30.91,
+          "p95Ms": 33.4,
+          "p99Ms": 33.5,
+          "maxMs": 33.5
+        }
+      ]
+    },
+    "startup-control": {
+      "bundle": "7de86935ee0550499b20b49c0a77c99889fc5e06b50f2f133f8a1ff1db524935",
+      "baseRevision": "92fc313a309e361ef1747e1eee9b3d72711b7857",
+      "startupDraw": {
+        "startMs": 5252.20000000298,
+        "ms": 36405,
+        "launchMeshes": 0
+      },
+      "extraDraw": null,
+      "emptyPageMedianMs": 16.699999999999932,
+      "traversals": [
+        {
+          "fps": 27.15,
+          "p95Ms": 49.9,
+          "p99Ms": 183.4,
+          "maxMs": 283.3
+        },
+        {
+          "fps": 32.31,
+          "p95Ms": 33.4,
+          "p99Ms": 33.5,
+          "maxMs": 33.5
+        },
+        {
+          "fps": 32.16,
+          "p95Ms": 33.4,
+          "p99Ms": 33.4,
+          "maxMs": 33.5
+        },
+        {
+          "fps": 31.18,
+          "p95Ms": 50,
+          "p99Ms": 50.1,
+          "maxMs": 50.1
+        }
+      ]
+    },
+    "prepared-repeat": {
+      "bundle": "7397c03f2ec5d0b669a7295e0a5e0fdd439297a0e35403d46caaedf063864646",
+      "baseRevision": "92fc313a309e361ef1747e1eee9b3d72711b7857",
+      "startupDraw": {
+        "startMs": 5097.89999999851,
+        "ms": 39886.30000000447,
+        "launchMeshes": 9
+      },
+      "extraDraw": null,
+      "emptyPageMedianMs": 16.699999999999932,
+      "traversals": [
+        {
+          "fps": 30.25,
+          "p95Ms": 33.4,
+          "p99Ms": 50.1,
+          "maxMs": 50.1
+        },
+        {
+          "fps": 30.25,
+          "p95Ms": 33.5,
+          "p99Ms": 50.1,
+          "maxMs": 50.1
+        },
+        {
+          "fps": 29.87,
+          "p95Ms": 33.5,
+          "p99Ms": 50.1,
+          "maxMs": 50.1
+        },
+        {
+          "fps": 30.25,
+          "p95Ms": 49.9,
+          "p99Ms": 50.1,
+          "maxMs": 50.1
+        }
+      ]
+    },
+    "startup-control-repeat": {
+      "bundle": "7de86935ee0550499b20b49c0a77c99889fc5e06b50f2f133f8a1ff1db524935",
+      "baseRevision": "92fc313a309e361ef1747e1eee9b3d72711b7857",
+      "startupDraw": {
+        "startMs": 5111.60000000149,
+        "ms": 32945.89999999851,
+        "launchMeshes": 0
+      },
+      "extraDraw": null,
+      "emptyPageMedianMs": 16.699999999999932,
+      "traversals": [
+        {
+          "fps": 27.15,
+          "p95Ms": 50.1,
+          "p99Ms": 183.2,
+          "maxMs": 299.9
+        },
+        {
+          "fps": 32.16,
+          "p95Ms": 33.4,
+          "p99Ms": 33.5,
+          "maxMs": 50.1
+        },
+        {
+          "fps": 31.73,
+          "p95Ms": 33.4,
+          "p99Ms": 49.9,
+          "maxMs": 50
+        },
+        {
+          "fps": 31.04,
+          "p95Ms": 33.5,
+          "p99Ms": 50,
+          "maxMs": 50
+        }
+      ]
+    }
+  },
+  "cameraFleetDetailWitnessesSha256": "a7777677a1c1c47409b84392c93fcbcf247cab73b4578f70dc80634379b0e43a"
+}
