@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "baseline": "997733e",
+  "seed": 20261201,
+  "weather": "noon",
+  "simulationTime": 42,
+  "nativeViewport": [1920, 1080],
+  "material": "BodyWindshield",
+  "bandGrid": [41, 25],
+  "edgeBand": "outer 20 percent of either axis of the full projected pane bounds",
+  "rasterSample": "pixel centers on a stratified grid across the projected pane. Skip out-of-frame pixels, misses of the actual pane and samples directly occluded before the pane. Deduplicate repeated pixel coordinates. Record accepted counts and pixel coordinates per pose.",
+  "distanceMetres": 14,
+  "primarySelfOffsetMetres": 0.006,
+  "detectionLinearRgbDifference": 0.012,
+  "reference": "Unjittered CPU triangle rays from each actual visible curved-pane intersection, interpolated normal and current transforms. Test production opaque donors, hero self, static surroundings and the controlled blocker. Respect alpha-tested openings. Direct ray witness uses the independent CPU intersector, without GPU hit output.",
+  "cameraFormula": "direction = normalize(horizontalNormal + transverse * side + worldUp * rise); eye = paneCenter - reflect(direction,areaNormal) * distance + transverse * cameraTravel; target = paneCenter",
+  "donorFormula": "root = paneCenter + direction * 4.0 + transverse * donorOffset; root.y = originalRoadHeight + lift; vehicle heading = transverse",
+  "cameraRigs": [
+    {"id":"central","side":0.27,"rise":0.32,"distance":3.7,"fov":34,"lift":1.45},
+    {"id":"left","side":-0.40,"rise":0.39,"distance":3.6,"fov":35,"lift":1.65},
+    {"id":"right","side":0.65,"rise":0.24,"distance":4.0,"fov":34,"lift":1.20}
+  ],
+  "donors": ["city-04","city-02"],
+  "pairs": [
+    {"rig":"central","donor":"city-04","cameraTravel":0,"donorOffset":-2.25,"blocker":false},
+    {"rig":"central","donor":"city-04","cameraTravel":0,"donorOffset":0,"blocker":false},
+    {"rig":"central","donor":"city-04","cameraTravel":0,"donorOffset":2.25,"blocker":false},
+    {"rig":"central","donor":"city-04","cameraTravel":0,"donorOffset":0,"blocker":true},
+    {"rig":"left","donor":"city-02","cameraTravel":-0.50,"donorOffset":-1.75,"blocker":false},
+    {"rig":"left","donor":"city-02","cameraTravel":0,"donorOffset":0,"blocker":false},
+    {"rig":"left","donor":"city-02","cameraTravel":0.50,"donorOffset":1.75,"blocker":false},
+    {"rig":"left","donor":"city-02","cameraTravel":0,"donorOffset":0,"blocker":true},
+    {"rig":"right","donor":"city-04","cameraTravel":-0.65,"donorOffset":-1.75,"blocker":false},
+    {"rig":"right","donor":"city-04","cameraTravel":0,"donorOffset":0,"blocker":false},
+    {"rig":"right","donor":"city-04","cameraTravel":0.65,"donorOffset":1.75,"blocker":false},
+    {"rig":"right","donor":"city-04","cameraTravel":0,"donorOffset":0,"blocker":true}
+  ],
+  "incidenceControls": {"anglesDegrees":[8,45,70],"distance":3.4,"fov":44,"donor":"city-02","places":[-1.1,1.1],"placement":"eye is paneCenter plus distance times areaNormal*cos(theta) plus transverse*sin(theta). Centre the donor bounds four metres from the pane on that eye's area-normal mirror ray; displace horizontally along the perpendicular to that ray. These are suspended optical-control poses, separate from normal road placement."},
+  "blocker": {"dimensions":[2.8,2.5,0.14],"distance":1.8,"heading":"forward probe direction"},
+  "firstRenderSweep": {"rig":"central","donor":"city-04","donorOffsets":[-2.25,-1.50,-0.75,0,0.75,1.50,2.25],"cameraTravel":[-0.30,-0.20,-0.10,0,0.10,0.20,0.30]},
+  "acceptance": {"minimumRecallInEachBand":0.95,"maximumFalsePositiveRateInEachBand":0.02,"maximumFalseDiscoveryRateInEachBand":0.02,"report":"Report confusion matrices for every pose and each band; gate aggregate and per moving-donor rig where positives and negatives exist. Require at least one entire donor bounding box outside the main frustum, and demonstrate suppression on blocked rays. Score the first render of every changed transform independently of the displayed temporal resolve. Preserve the shipping glass BRDF and document active cost."}
+}

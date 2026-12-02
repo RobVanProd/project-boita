@@ -1,0 +1,26 @@
+{
+  "baseline": "997733e16437999cc767c8f8f27647cb11315fe1",
+  "baselineBundle": "9fe24f126961805219da951809db719dd4bf96f03341ea28af104e58f1e7a8e9",
+  "seed": 20261201,
+  "seconds": 42,
+  "internal": [1920,1080],
+  "output": [1920,1080],
+  "profile": "high",
+  "fieldUnits": "metres, Y up; vertical fov in degrees; local offsets use the CarConcept hero group",
+  "settleFrames": 48,
+  "poses": [
+    {"id":"bank","weather":"wet","eye":[-25.3,4.45,-7.2],"target":[-19.1,2.68,-17.5],"fov":52,"near":0.16,"far":2400},
+    {"id":"oak","weather":"overcast","eye":[-36.2,4.32,-16.7],"target":[-25.6,8.8,-26.2],"fov":52,"near":0.18,"far":2400},
+    {"id":"workshop","weather":"noon","eye":[-66,24,7],"target":[-44,2.8,-28],"fov":57,"near":0.22,"far":2400},
+    {"id":"coast","weather":"sunset","eye":[6,4.05,35],"target":[45,1.35,56],"fov":54,"near":0.18,"far":3000},
+    {"id":"launch","weather":"noon","eye":[105,2.65,145],"target":[121,1.35,132],"fov":45,"near":0.18,"far":3000},
+    {"id":"shoal","weather":"overcast","eye":[106,12,113],"target":[120,0.1,130],"fov":56,"near":0.2,"far":2400},
+    {"id":"pane","weather":"sunset","anchor":"V7","eyeCameraOffset":[1.15,0.12,0.9],"targetCameraOffset":[0.12,0,0],"fov":45,"near":0.12,"far":2400},
+    {"id":"cabin","weather":"night","anchor":"V5","eyeCameraOffset":[0.14,0.035,0.04],"targetCameraOffset":[0.75,-0.03,0],"fov":66,"near":0.075,"far":2400}
+  ],
+  "motionWindows": [
+    {"preset":"V2","weather":"noon","fromSeconds":42,"durationSeconds":6},
+    {"preset":"V4","weather":"noon","fromSeconds":42,"durationSeconds":6},
+    {"preset":"V0","weather":"night","fromSeconds":42,"durationSeconds":6}
+  ]
+}
