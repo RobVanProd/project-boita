@@ -1,0 +1,12 @@
+{
+  "projectedBladePlacements": 265320,
+  "shoots": 1340,
+  "streetTriangles": 10720,
+  "bladeSpanCentimetres": {
+    "min": 3.3434525939137427,
+    "p05": 5.639114920707086,
+    "median": 8.88035402678898,
+    "p95": 13.650920008062203,
+    "max": 19.340795045105942
+  }
+}

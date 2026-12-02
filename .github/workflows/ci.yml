@@ -26,6 +26,7 @@ jobs:
       - run: npm run build
       - run: npm run build:lab
       - run: npm run build:lab -- --oak-optics
+      - run: node bench/transport/oak-study-build.mjs . dist/oak-scaffold /oak-scaffold/
       - uses: actions/upload-artifact@v4
         with:
           name: biota-static-build
