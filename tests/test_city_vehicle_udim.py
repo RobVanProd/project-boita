@@ -20,7 +20,7 @@ class VehicleAtlasTest(unittest.TestCase):
             for tile in (1001,1002,1011,1012):
                 for kind in KINDS:
                     rgb=np.stack((x*8,y*7,np.full_like(x,(tile-1000)*10)),axis=-1).astype("uint8")
-                    rgba=np.dstack((rgb,np.zeros_like(x,"uint8")))
+                    rgba=np.dstack((rgb,np.where(y<12,0,x*9).astype("uint8")))
                     Image.fromarray(rgba).save(folder/f"source_{kind}.{tile}.png")
             doc={"accessors":[],"bufferViews":[]}
             binary=bytearray()
@@ -62,7 +62,7 @@ class VehicleAtlasTest(unittest.TestCase):
                 atlas=np.asarray(Image.open(BytesIO(binary[start:start+view["byteLength"]])))
                 for cell,(left,top) in offsets.items():
                     tile=1001+cell[0]-10*cell[1]
-                    expected=np.asarray(Image.open(folder/f"source_{k}.{tile}.png").convert("RGB")).copy()
+                    expected=np.asarray(Image.open(folder/f"source_{k}.{tile}.png").convert("RGBA" if k=="Emissive" else "RGB")).copy()
                     if k=="N":expected[:,:,1]=255-expected[:,:,1]
                     np.testing.assert_array_equal(atlas[top:top+24,left:left+24],expected)
                     np.testing.assert_array_equal(atlas[top-pad,left+9],expected[0,9])

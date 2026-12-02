@@ -214,10 +214,18 @@ def adapt_primitive(doc, binary, prim, offsets, dims, inner):
 
 def append_texture(doc, binary, kind, blocks, offsets, dims, inner, pad, flip_green):
     # Each block is resized in isolation. Its boundary pixels fill its mip gutters.
-    atlas = Image.new("RGB", dims, DEFAULTS[kind])
+    packed_lights = kind == 'Emissive'
+    atlas = Image.new('RGBA' if packed_lights else 'RGB', dims, (0,0,0,0) if packed_lights else DEFAULTS[kind])
     for tile, filename in blocks.items():
         with Image.open(filename) as original:
-            part = original.convert("RGB").resize((inner,inner), Image.Resampling.LANCZOS)
+            if packed_lights:
+                # These are four independent masks. RGBA resampling premultiplies RGB by the
+                # unrelated running-light channel and erases headlamps where it is zero.
+                rgb = original.convert('RGB').split()
+                running = original.getchannel('A') if 'A' in original.getbands() else Image.new('L', original.size, 0)
+                part = Image.merge('RGBA', [band.resize((inner,inner), Image.Resampling.LANCZOS) for band in (*rgb,running)])
+            else:
+                part = original.convert("RGB").resize((inner,inner), Image.Resampling.LANCZOS)
         if kind == "N" and flip_green:
             r,g,b = part.split()
             part = Image.merge("RGB",(r,ImageOps.invert(g),b))

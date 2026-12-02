@@ -1,0 +1,147 @@
+[
+  {
+    "model": "city-01",
+    "before": "106c076a85dd0cf8dca08339d931236cf9e094d7fddb3617337429444fbd0bb1",
+    "after": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457",
+    "bytes": 11382196,
+    "identicalNonEmissionBufferViews": 301,
+    "accessors": 298,
+    "materials": [
+      {
+        "material": "MI_vehVan_vehicle01_3_m_veh_light",
+        "color": {
+          "runningAlpha": true,
+          "headColor": [
+            1,
+            0.75,
+            0.4000000059604645
+          ],
+          "rearColor": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "unchangedRGBValues": 17978112,
+    "alphaNonzero": 60727,
+    "alphaTexels": 5992704
+  },
+  {
+    "model": "city-02",
+    "before": "27d802f15b488ea85e8a55ce8a02b6b0ab643cbf2238fc2a1f0285f31540a67d",
+    "after": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a",
+    "bytes": 9570328,
+    "identicalNonEmissionBufferViews": 289,
+    "accessors": 286,
+    "materials": [
+      {
+        "material": "MI_vehCar_vehicle02_18_m_veh_light",
+        "color": {
+          "runningAlpha": true,
+          "headColor": [
+            1,
+            0.75,
+            0.4000000059604645
+          ],
+          "rearColor": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "unchangedRGBValues": 12484800,
+    "alphaNonzero": 16182,
+    "alphaTexels": 4161600
+  },
+  {
+    "model": "city-03",
+    "before": "bd073f69fc9efaa00bc5727dd48b512d97a6cac2c888c2f7fecb03f6a0685467",
+    "after": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a",
+    "bytes": 9592760,
+    "identicalNonEmissionBufferViews": 235,
+    "accessors": 232,
+    "materials": [
+      {
+        "material": "MI_vehCar_vehicle03_15_m_veh_light",
+        "color": {
+          "runningAlpha": true,
+          "headColor": [
+            1,
+            0.75,
+            0.4000000059604645
+          ],
+          "rearColor": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "unchangedRGBValues": 12484800,
+    "alphaNonzero": 25957,
+    "alphaTexels": 4161600
+  },
+  {
+    "model": "city-04",
+    "before": "982cfdb6bf78a2bf72f8eba5a5eb3cf1ecd3f1e7da60199029be1b89bb3700bf",
+    "after": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364",
+    "bytes": 9899788,
+    "identicalNonEmissionBufferViews": 253,
+    "accessors": 250,
+    "materials": [
+      {
+        "material": "MI_vehTruck_vehicle04_15_m_veh_light",
+        "color": {
+          "runningAlpha": true,
+          "headColor": [
+            1,
+            0.75,
+            0.4000000059604645
+          ],
+          "rearColor": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "unchangedRGBValues": 14981760,
+    "alphaNonzero": 42834,
+    "alphaTexels": 4993920
+  },
+  {
+    "model": "city-09",
+    "before": "4d74222ab478b2a10340ddfe66a314e247e6de360e6ecaf0dedf09b2f985d7e2",
+    "after": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420",
+    "bytes": 9856588,
+    "identicalNonEmissionBufferViews": 230,
+    "accessors": 226,
+    "materials": [
+      {
+        "material": "MI_vehVan_vehicle09_10_m_veh_light",
+        "color": {
+          "runningAlpha": true,
+          "headColor": [
+            1,
+            0.75,
+            0.4000000059604645
+          ],
+          "rearColor": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "unchangedRGBValues": 12484800,
+    "alphaNonzero": 42901,
+    "alphaTexels": 4161600
+  }
+]

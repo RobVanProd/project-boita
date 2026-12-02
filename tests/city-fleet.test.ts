@@ -1,7 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BufferGeometry, Float32BufferAttribute, BoxGeometry, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3 } from 'three';
+import { BufferGeometry, Float32BufferAttribute, BoxGeometry, Group, Mesh, MeshStandardMaterial, Quaternion, Texture, Vector3 } from 'three';
 import { CityFleet, loadCityFleet, repairCityTangents, type CityFleetManifest } from '../src/world/city-fleet';
+
+import { prepareCityLampGeometry } from '../src/world/city-lamps';
+
+test('City traffic registers front and rear emitters independently on shared transformed lamp geometry', () => {
+  const material = new MeshStandardMaterial({emissiveMap: new Texture()});
+  material.name = 'test_m_veh_bulb';
+  const root = new Group();
+  const geometry = new BoxGeometry(.2, .2, .2);
+  const front = new Mesh(geometry, material), rear = new Mesh(geometry, material);
+  front.position.z = 2;
+  rear.position.z = -2;
+  root.add(front, rear);
+  assert.equal(prepareCityLampGeometry(root), false);
+  for (const [mesh, side] of [[front, 1], [rear, 0]] as const) {
+    const attribute = mesh.geometry.getAttribute('cityLampFront');
+    assert.ok(attribute.array instanceof Float32Array);
+    assert.ok(Array.from(attribute.array).every(v => v === side));
+  }
+  material.userData.biotaLampMask = {runningAlpha: true};
+  assert.equal(prepareCityLampGeometry(root), true);
+});
 
 test('City Sample traffic turns and rolls each wheel in its authored local axes without moving the parked clone', () => {
   const wheel = new Group();

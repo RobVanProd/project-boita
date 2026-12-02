@@ -116,6 +116,10 @@ def make_material(slot, maps, paint):
             "clearcoatRoughnessFactor": (scalars.get("Min Roughness", .06) + scalars.get("Max Roughness", .14)) * .5}}
     if assigned("Emissive Tex", "Emissive"):
         material.update(emissiveTexture={"index": maps["Emissive"]}, emissiveFactor=[.12, .12, .12])
+        if family.endswith(('_veh_light', '_veh_bulb')):
+            material['extras']['biotaLampMask'] = {'runningAlpha': True,
+                'headColor': color('Color Headlight LE', default=(1,.75,.4)),
+                'rearColor': color('Color Red LE', default=(1,0,0))}
     return material
 
 

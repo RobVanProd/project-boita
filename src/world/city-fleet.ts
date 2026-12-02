@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import type { AssetRecord } from '../core/types';
 import { certifyVehicleMaps } from '../renderer/vehicle-map-coverage';
+import { createCityLampState, hasCityLampMask, prepareCityLampGeometry } from './city-lamps';
 
 type Triple = [number, number, number];
 interface Wheel {
@@ -27,7 +28,7 @@ interface Model {
 export interface CityFleetManifest { version: number; vehicles: Model[] }
 export const CITY_FLEET_ROOT = '/assets/vehicles/city-sample/';
 
-interface PreparedModel { model: Model; scene: Group }
+interface PreparedModel { model: Model; scene: Group; hasRunningMask?: boolean }
 
 /** Project registrations onto the two original plate surfaces in vehicle-local metres. */
 function applyRegistration(group: Group, texture: Texture) {
@@ -110,6 +111,7 @@ export async function loadCityFleet(
     const hex = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
     if (hex !== model.sha256.toLowerCase()) throw Error('City Sample Vehicles checksum failed for ' + model.file);
     const {scene, parser} = await loader.parseAsync(bytes, '');
+    const hasRunningMask=prepareCityLampGeometry(scene);
     await certifyVehicleMaps(scene, parser);
     scene.traverse(object => {
       if (object instanceof Mesh) {
@@ -131,7 +133,7 @@ export async function loadCityFleet(
         throw Error('Incomplete wheel binding on ' + model.id + ' / ' + wheel.name);
       }
     }
-    return {model, scene};
+    return {model, scene, hasRunningMask};
   }));
   return new CityFleet(models,closePickup);
 }
@@ -142,6 +144,11 @@ export class CityFleet {
   private readonly detailInstances: { group: Group; close: boolean; parts: {mesh:Mesh; far:BufferGeometry; near:BufferGeometry}[] }[] = [];
   private readonly detailPosition = new Vector3();
   constructor(private readonly models: PreparedModel[], private readonly closePickup?: ReadonlyMap<string,BufferGeometry>) {}
+
+  /** The reflection index must be ready for both sides of the first ordinary LOD switch. */
+  detailGeometry() {
+    return new Set(this.detailInstances.flatMap(item=>item.parts.flatMap(p=>[p.far,p.near])));
+  }
 
   updateDetail(eye:Vector3) {
     for(const item of this.detailInstances) {
@@ -169,7 +176,7 @@ export class CityFleet {
 
   /** Vehicle identity and registration slot stay independent when new fleet models arrive. */
   instantiate(slot: number, registration?: Texture, modelId?:string) {
-    const {model, scene} = this.models.find(prepared=>prepared.model.id===modelId) ?? this.models[slot % this.models.length];
+    const {model, scene, hasRunningMask} = this.models.find(prepared=>prepared.model.id===modelId) ?? this.models[slot % this.models.length];
     const group = new Group();
     group.name = 'City Sample Vehicles · ' + model.id;
     group.userData.sourceAsset = model.sourceAsset;
@@ -196,8 +203,10 @@ export class CityFleet {
     // car's authored finish and vary the other cars without tinting glass or chrome.
     const finishes = [0xb68d4e, 0x42667e, 0x954532, 0xbab6a4, 0x668278, 0x555b62, 0xa58d73, null, 0x9faeaa, 0xcbbaa7];
     const finish = model.fixedLivery ? null : finishes[slot % finishes.length];
+    const lights=createCityLampState();
     function instanceMaterial(material: MeshStandardMaterial) {
       if (!(material instanceof MeshStandardMaterial)) return material;
+      if (hasCityLampMask(material)) return lights.material(material);
       if (finish !== null && material.userData.cityVehiclePaint) {
         let paint = localPaint.get(material);
         if (!paint) {
@@ -207,7 +216,7 @@ export class CityFleet {
         }
         return paint;
       }
-      if (!/glass.*red|tail.*light|brake.*light/i.test(material.name)) return material;
+      if (hasRunningMask || !/glass.*red|tail.*light|brake.*light/i.test(material.name)) return material;
       let local = tailLamps.get(material);
       if (!local) {
         local = material.clone();
@@ -233,7 +242,8 @@ export class CityFleet {
       wheelbase: model.wheelbase,
       dimensions: model.dimensions,
       beamMount: [0, model.dimensions[1] * .44, model.dimensions[2] * .46] as Triple,
-      setBrakeIntensity(value: number) {
+      setBrakeIntensity(value: number, running = 0, headlamps = false) {
+        lights.update(headlamps,running,Math.max(0,value-running));
         for (const lamp of tailLamps.values()) lamp.emissiveIntensity = value;
       },
       advanceWheels(distance: number, curvature: number) {

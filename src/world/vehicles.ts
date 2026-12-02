@@ -23,7 +23,7 @@ export interface VehicleSystem extends WorldSystem {
   getCabinPose(time: number): { position: Vector3; target: Vector3 };
   getChasePose(time: number): { position: Vector3; target: Vector3; fov: number };
 }
-interface Car { gaze?:Group; updateDriverArms?:(time:number)=>void; group: Group; wheels: Group[]; brake?: MeshStandardMaterial; steering: Group | null; advanceWheels?: (distance:number, curvature:number)=>void; setBrakeIntensity?: (intensity:number)=>void; imported?: ImportedVehicle; wheelRadius?:number; wheelbase?:number; dimensions?:readonly number[]; beamMount?:[number,number,number]; }
+interface Car { gaze?:Group; updateDriverArms?:(time:number)=>void; group: Group; wheels: Group[]; brake?: MeshStandardMaterial; steering: Group | null; advanceWheels?: (distance:number, curvature:number)=>void; setBrakeIntensity?: (intensity:number,running:number,headlamps:boolean)=>void; imported?: ImportedVehicle; wheelRadius?:number; wheelbase?:number; dimensions?:readonly number[]; beamMount?:[number,number,number]; }
 const AXLE_DISTANCE = 2.86;
 const TIRE_RADIUS = .344;
 
@@ -406,14 +406,14 @@ export function createVehicles(layout: WorldLayout, fleet?: CityFleet, viewer?:V
   let nightLights=false;
   const heroPhase=route.phaseAt(6,-1)-42*CRUISE_SPEED;
   const getHeroPose=(time:number)=>route.sample(time,7.3,heroPhase);
-  const setCar=(car:Car,p:ReturnType<typeof route.sample>,runningLight:number)=>{
+  const setCar=(car:Car,p:ReturnType<typeof route.sample>,runningLight:number,headlamps:boolean)=>{
     // d(speed)/dt for the braking section of the turnaround, from the route's
     // smoothstep speed profile. This is deterministic when the clock is scrubbed.
     const u=Math.max(0,Math.min(1,(Math.abs(p.position.z)-125)/23));
     const decel=7.3*.62*6*u*(1-u)/23*p.speed*Math.sign(p.position.z)*Math.cos(p.heading);
     const brakeIntensity=runningLight+smoothstep(.10,.65,decel)*1.5;
     if(car.brake)car.brake.emissiveIntensity=brakeIntensity;
-    car.setBrakeIntensity?.(brakeIntensity);
+    car.setBrakeIntensity?.(brakeIntensity,runningLight,headlamps);
     car.group.position.copy(p.position);car.group.rotation.y=p.heading;
     const steeringAngle=Math.atan((car.imported?.wheelbase??car.wheelbase??AXLE_DISTANCE)*p.curvature);
     if(car.advanceWheels){
@@ -439,7 +439,7 @@ export function createVehicles(layout: WorldLayout, fleet?: CityFleet, viewer?:V
     }
     const runningLight=night?1.65:env.weather==='sunset'||env.weather==='wet'?.25:.09;
     const heroPose=getHeroPose(env.time);
-    setCar(heroCar,heroPose,runningLight);
+    setCar(heroCar,heroPose,runningLight,night);
     heroContact.position.copy(heroPose.position);heroContact.position.y+=.012;
     heroContact.rotation.y=heroPose.heading;
     heroCar.updateDriverArms?.(env.time);
@@ -449,7 +449,7 @@ export function createVehicles(layout: WorldLayout, fleet?: CityFleet, viewer?:V
       heroCar.gaze.rotation.y=Math.atan(heroPose.curvature*6)*.65+.15*glance+.017*Math.sin(.7*t);
       heroCar.gaze.rotation.x=.013*Math.sin(t*.64)-.016*glance;
     }
-    for(const {car,sample} of traffic)setCar(car,sample(env.time),runningLight);
+    for(const {car,sample} of traffic)setCar(car,sample(env.time),runningLight,night);
     if(viewer)fleet?.updateDetail(viewer);
     if(night)aimLowBeams();
   };
