@@ -16,6 +16,9 @@ export function workshopRoofTexture(channel:'pigment'|'normal'|'response'): Text
   const ext=channel==='normal'?'png':'jpg';
   return loadMaterialTexture('/assets/workshop/roof/'+channel+'.'+ext,channel==='pigment');
 }
+export function serviceYardPaintTexture(): Texture {
+  return loadMaterialTexture('/assets/site-surfaces/service-yard-paint.png',false);
+}
 export function serviceYardTexture(channel:'albedo'|'response'): Texture {
   const albedo=channel==='albedo';
   return loadMaterialTexture(`/assets/site-surfaces/service-yard-${channel}.${albedo?'jpg':'png'}`,albedo);

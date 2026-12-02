@@ -191,11 +191,7 @@ export function createSettlement(layout: WorldLayout,contactShadows=true): World
     gravelRibbon(pairs);
   }
   for (let z = -49; z < -11; z += 2.75) {
-    box(raw, [5.15, .006, .085], [-64.8, 2.699, z], white);
     box(raw, [.24, .13, 1.72], [-67, 2.76, z + 1.36], concrete, .04);
-  }
-  for (let z = -3; z < 8; z += 2.75) {
-    box(raw, [5.1, .006, .085], [-64.7, 2.699, z], white);
   }
   addForecourtWear(raw,layout,gravel);
   const crack = (x: number, z: number, count: number, yaw: number, w = .018) => {

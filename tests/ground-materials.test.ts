@@ -6,6 +6,7 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { Group, MeshStandardMaterial } from 'three';
 import response from '../assets/surface-response.json';
 import yard from '../assets/service-yard.json';
+import paint from '../assets/service-yard-paint.json';
 import { PNG } from 'pngjs';
 import { loadYardBounce } from '../scripts/yard-bounce';
 import { mapTimberMembers } from '../src/world/timber-material';
@@ -111,4 +112,30 @@ test('the probe baker samples distinct measured pavement and gravel pigment unde
   assert.ok(gravel[0]>bay[0]*1.5 && gravel[0]-gravel[2]<.09,'The exposed driveway aggregate has the measured low chroma');
   assert.ok(shell[0]-shell[2]>gravel[0]-gravel[2]+.06,'The protected wheel stop retains a warmer shell pocket');
   assert.deepEqual(yardAt(-45.99,-26.45),bay,'The sample footprint is one square metre');
+});
+
+test('all 18 parking dividers follow the ground and integrate the same worn pigment for bounce',async()=>{
+  const bytes=await readFile(new URL('public/assets/site-surfaces/service-yard-paint.png',root));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),paint.maskSha256);
+  const im=PNG.sync.read(bytes),[x0,z0,x1,z1]=paint.boundsXZ;
+  assert.deepEqual([im.width,im.height],paint.dimensions);
+  const dx=(x1-x0)/im.width,dz=(z1-z0)/im.height;
+  const sums=new Array<number>(paint.centersZ.length).fill(0);
+  for(let y=0;y<im.height;y++){
+    const z=z1-(y+.5)*dz;
+    const i=paint.centersZ.findIndex(c=>Math.abs(c-z)<.07);
+    for(let x=0;x<im.width;x++){
+      const v=im.data[(y*im.width+x)*4]/255;
+      if(!v)continue;
+      assert.ok(i>=0,'Pigment escaped a registered dividing line');
+      const cx=x0+(x+.5)*dx;
+      assert.ok(cx>=-67.39 && cx<=-62.13,'Pigment escaped a bay end');
+      sums[i]+=v*dx*dz;
+    }
+  }
+  assert.equal(sums.length,18);
+  for(const area of sums)assert.ok(area>.15 && area<.445);
+  const total=sums.reduce((a,b)=>a+b,0);
+  const bake=Object.values(paint.areaPerSquareMetre).reduce((a,b)=>a+b,0);
+  assert.ok(Math.abs(total-bake)<.00002);
 });

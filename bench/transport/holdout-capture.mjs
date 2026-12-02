@@ -14,6 +14,23 @@ await mkdir(dir,{recursive:true});
 const recipeText = await readFile(new URL('./holdout-poses.json',import.meta.url),'utf8');
 const hash = data => createHash('sha256').update(data).digest('hex');
 const config = JSON.parse(recipeText.replace(/^\uFEFF/,''));
+// Additional diagnostic cameras keep the owner's frozen holdouts and their
+// receipt intact. A different camera list gets a distinct reproducible hash.
+const extension=process.env.BIOTA_ADDITIONAL_POSES;
+let recipeHash=hash(recipeText);
+if(extension){
+  const extraText=await readFile(extension,'utf8');
+  const extra=JSON.parse(extraText.replace(/^\uFEFF/,''));
+  const ids=new Set(config.poses.map(p=>p.id));
+  for(const pose of extra){
+    if(!pose.id || ids.has(pose.id) || ![pose.eye,pose.target].every(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)) ||
+      !['noon','sunset','overcast','wet','dusk','night'].includes(pose.weather) ||
+      !(pose.fov>0 && pose.fov<179 && pose.near>0 && pose.far>pose.near))throw Error('Invalid additional holdout camera '+pose.id);
+    ids.add(pose.id);
+  }
+  config.poses.push(...extra);
+  recipeHash=hash(JSON.stringify([hash(recipeText),hash(extraText)]));
+}
 const selected=process.argv.slice(5);
 const standard=selected.filter(n=>/^still-V[0-7]-(noon|sunset|overcast|wet|dusk|night)$/.test(n))
   .map(n=>{const [,preset,weather]=n.split('-');return {preset,weather};});
@@ -41,7 +58,7 @@ try {
   const bundle = hash(await (await page.request.get(new URL(src,url).href)).body());
   if (bundle!==expectedBundle) throw Error('Unexpected production bundle '+bundle);
   await page.locator('#show-ui').evaluate(e=>e.style.visibility='hidden');
-  const receipt = {bundle,selected,recipe:hash(recipeText),url:url.href,poses:{},motion:{},standard:{}};
+  const receipt = {bundle,selected,recipe:recipeHash,url:url.href,poses:{},motion:{},standard:{}};
   const frames = n=>page.evaluate(async count=>{for(let i=0;i<count;i++)await new Promise(requestAnimationFrame)},n);
   async function setWeather(weather) {
     await page.evaluate(async w=>{

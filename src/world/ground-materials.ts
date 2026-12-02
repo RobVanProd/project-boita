@@ -1,7 +1,8 @@
-import { DoubleSide } from 'three';
+import strip from '../../assets/service-yard-paint.json';
+import { Color, DoubleSide } from 'three';
 import { MeshStandardNodeMaterial, type Node } from 'three/webgpu';
 import { attribute, float, mix, mx_noise_float, normalMap, positionWorld, texture, uv, vec2, vec3 } from 'three/tsl';
-import { materialResponse, materialTexture, serviceYardTexture } from '../materials/textures';
+import { materialResponse, materialTexture, serviceYardPaintTexture, serviceYardTexture } from '../materials/textures';
 
 // The packed response stores the original OpenGL normal XY and perceptual
 // roughness as linear data. Reconstruct Z before filtering the tangent lobes.
@@ -41,7 +42,19 @@ export function asphaltFinish(use:'lane'|'turn'|'repair'|'yard'|'cut',wetness:No
   mat.colorNode=dryColor.mul(film.mul(-.44).add(1));
   mat.roughnessNode=mix(dryRough,float(.185),film).clamp(.16,.99);
   const n=scanNormal(fine).xy.mul(mineral.mul(-.40).add(.75)).add(scanNormal(broad).xy.mul(mineral.mul(.44).add(.26))).mul(polishing.mul(-.25).add(1)).mul(film.mul(-.38).add(1));
-  mat.normalNode=normalMap(vec3(n,1).normalize().mul(.5).add(.5));
+  let relief=n;
+  if(yard) {
+    // Paint follows the same pavement surface. The pinned mask records broken
+    // pigment on raised aggregate and burial below wheel-stop shell deposits.
+    const [x0,z0,x1,z1]=strip.boundsXZ;
+    const st=positionWorld.xz.sub(vec2(x0,z0)).div(vec2(x1-x0,z1-z0)).clamp();
+    const cover=texture(serviceYardPaintTexture(),st).r;
+    const pigment=new Color('#'+strip.binderSRGB),paint=vec3(pigment.r,pigment.g,pigment.b);
+    mat.colorNode=mix(mat.colorNode,paint.mul(wetness.mul(-.24).add(1)),cover);
+    mat.roughnessNode=mix(mat.roughnessNode,mix(float(.88),float(.29),wetness),cover);
+    relief=n.mul(cover.mul(-.17).add(1));
+  }
+  mat.normalNode=normalMap(vec3(relief,1).normalize().mul(.5).add(.5));
   mat.name=({lane:'travel-worn-road-asphalt',turn:'turnaround-road-asphalt',yard:'service-yard-aerial-asphalt',repair:'road-aggregate-repairs',cut:'cut-asphalt-edge'})[use];
   return mat;
 }
