@@ -1,7 +1,8 @@
-import { Color, DirectionalLight, Group, HemisphereLight, InstancedMesh, Material, Mesh, MeshLambertMaterial, Scene, Sphere, Texture, Vector3 } from 'three';
+import { Color, DirectionalLight, Group, HemisphereLight, InstancedMesh, Material, Mesh, MeshLambertMaterial, Scene, Texture, Vector3 } from 'three';
 import { MeshBasicNodeMaterial, MeshLambertNodeMaterial, MeshPhysicalNodeMaterial, MeshStandardNodeMaterial, PMREMGenerator, type Node, type NodeBuilder, type WebGPURenderer } from 'three/webgpu';
 import { Fn, float, mix, materialRoughness, normalViewGeometry, roughness, pmremTexture, positionWorld, smoothstep, texture, uniform, vec3 } from 'three/tsl';
 import { setCabinGlazing } from '../world/cabin-glazing';
+import { roadsideDonors } from './reflection-donors';
 
 type Surface=Material & {color?:Color;map?:Texture;alphaMap?:Texture;vertexColors?:boolean;colorNode?:Node|null};
 const centre=new Vector3(-36.8,4.05,-15);
@@ -37,57 +38,49 @@ export class RoadsideReflections {
     const masks=new Map<Material,MeshBasicNodeMaterial>();
     this.capture.background=new Color(0,0,0);
     this.silhouettes.background=new Color(0,0,0);
-    const bounds=new Sphere();
-    for(const root of scenery){
-      root.updateMatrixWorld(true);
-      root.traverse(o=>{
-        if(!(o instanceof Mesh)||Array.isArray(o.material)||o.userData.grassCell)return;
-        const m=o.material as Surface;
-        if(m.transparent || o.name.includes('grass') || o.name.includes('rosettes'))return;
-        const instanced=o instanceof InstancedMesh;
-        if(instanced){if(!o.boundingSphere)o.computeBoundingSphere();bounds.copy(o.boundingSphere!);}
-        else{if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();bounds.copy(o.geometry.boundingSphere!);}
-        bounds.applyMatrix4(o.matrixWorld);
-        if(bounds.distanceToPoint(centre)>105)return;
-        let surface=surfaces.get(m);
-        if(!surface){
-          const ground=o.name.includes('terrain-and-seabed') || o.name.includes('extension') || o.name.includes('headland');
-          const options={color:ground&&legacy?0x716e4f:(m.color??0xffffff),map:m.map??null,alphaMap:m.alphaMap??null,
-            vertexColors:m.vertexColors??false,alphaTest:m.alphaTest,side:m.side};
-          if(!legacy && m.colorNode){
-            // The roadway stores wear masks in COLOR_0 and samples its aggregate
-            // in its colorNode. Evaluate that same graph from the probe position.
-            const physicalColor=new MeshLambertNodeMaterial(options);
-            physicalColor.colorNode=m.colorNode;
-            surface=physicalColor;
-          }else surface=new MeshLambertMaterial(options);
-          surfaces.set(m,surface);
-        }
-        // Geometry and planting matrices are immutable; capture only their static silhouettes.
-        const shell=instanced ? new InstancedMesh(o.geometry,surface,0) : new Mesh(o.geometry,surface);
-        if(shell instanceof InstancedMesh && instanced){
-          shell.instanceMatrix=o.instanceMatrix;shell.instanceColor=o.instanceColor;shell.count=o.count;
-          shell.boundingSphere=o.boundingSphere;
-        }
-        shell.matrixAutoUpdate=false;shell.matrix.copy(o.matrixWorld);this.capture.add(shell);
-        if(!legacy){
-          let mask=masks.get(m);
-          if(!mask){
-            mask=new MeshBasicNodeMaterial({color:0xffffff,side:m.side,alphaTest:m.alphaTest});
-            if(m.alphaTest>0){
-              const diffuseAlpha=m.map?texture(m.map).a:float(1);
-              mask.opacityNode=m.alphaMap?diffuseAlpha.mul(texture(m.alphaMap).g):diffuseAlpha;
-            }
-            masks.set(m,mask);
+    for (const o of roadsideDonors(scenery,centre,105)) {
+      const m=o.material as Surface;
+      const instanced=o instanceof InstancedMesh;
+      let surface=surfaces.get(m);
+      if(!surface){
+        const ground=o.name.includes('terrain-and-seabed') || o.name.includes('extension') || o.name.includes('headland');
+        const options={color:ground&&legacy?0x716e4f:(m.color??0xffffff),map:m.map??null,alphaMap:m.alphaMap??null,
+          vertexColors:m.vertexColors??false,alphaTest:m.alphaTest,side:m.side};
+        if(!legacy && m.colorNode){
+          // The roadway stores wear masks in COLOR_0 and samples its aggregate
+          // in its colorNode. Evaluate that same graph from the probe position.
+          const physicalColor=new MeshLambertNodeMaterial(options);
+          physicalColor.colorNode=m.colorNode;
+          surface=physicalColor;
+        }else surface=new MeshLambertMaterial(options);
+        surfaces.set(m,surface);
+      }
+      // Geometry and planting matrices are immutable; capture only their static silhouettes.
+      const shell=instanced ? new InstancedMesh(o.geometry,surface,0) : new Mesh(o.geometry,surface);
+      if(shell instanceof InstancedMesh && instanced){
+        shell.instanceMatrix=o.instanceMatrix;shell.instanceColor=o.instanceColor;shell.count=o.count;
+        shell.boundingSphere=o.boundingSphere;
+      }
+      shell.name=o.name;
+      shell.matrixAutoUpdate=false;shell.matrix.copy(o.matrixWorld);this.capture.add(shell);
+      if(!legacy){
+        let mask=masks.get(m);
+        if(!mask){
+          mask=new MeshBasicNodeMaterial({color:0xffffff,side:m.side,alphaTest:m.alphaTest});
+          if(m.alphaTest>0){
+            const diffuseAlpha=m.map?texture(m.map).a:float(1);
+            mask.opacityNode=m.alphaMap?diffuseAlpha.mul(texture(m.alphaMap).g):diffuseAlpha;
           }
-          // Share the immutable instance and geometry buffers with the lit shell.
-          const silhouette=instanced?new InstancedMesh(o.geometry,mask,0):new Mesh(o.geometry,mask);
-          if(silhouette instanceof InstancedMesh&&instanced){
-            silhouette.instanceMatrix=o.instanceMatrix;silhouette.count=o.count;silhouette.boundingSphere=o.boundingSphere;
-          }
-          silhouette.matrixAutoUpdate=false;silhouette.matrix.copy(o.matrixWorld);this.silhouettes.add(silhouette);
+          masks.set(m,mask);
         }
-      });
+        // Share the immutable instance and geometry buffers with the lit shell.
+        const silhouette=instanced?new InstancedMesh(o.geometry,mask,0):new Mesh(o.geometry,mask);
+        if(silhouette instanceof InstancedMesh&&instanced){
+          silhouette.instanceMatrix=o.instanceMatrix;silhouette.count=o.count;silhouette.boundingSphere=o.boundingSphere;
+        }
+        silhouette.name=o.name;
+        silhouette.matrixAutoUpdate=false;silhouette.matrix.copy(o.matrixWorld);this.silhouettes.add(silhouette);
+      }
     }
     this.capture.add(this.key,this.key.target,this.fill);
     const edges=positionWorld.sub(uniform(roomMin)).min(uniform(roomMax).sub(positionWorld));
