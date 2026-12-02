@@ -32,6 +32,16 @@ const bundle = await hashBundle(),
   required = ['night', 'noon', 'sunset', 'dusk', 'overcast', 'wet'].flatMap((w) =>
     Array.from({ length: 8 }, (_, i) => ({ preset: 'V' + i, weather: w })),
   );
+const requiredAssets = (process.env.BIOTA_REQUIRED_ASSETS ?? '').split(',').filter(Boolean);
+async function hashRequiredAssets() {
+  const hashes = {};
+  for (const asset of requiredAssets) {
+    const response = await fetch(new URL(asset, base));
+    if (!response.ok) throw Error('Missing release asset ' + asset + ' (' + response.status + ')');
+    hashes[asset] = createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex');
+  }
+  return hashes;
+}
 if (expectedBundle !== bundle.sha256 && !bundle.path.endsWith(expectedBundle)) {
   throw Error('Wrong preview bundle ' + bundle.path + ' (' + bundle.sha256 + ')');
 }
@@ -41,6 +51,7 @@ const summary = {
   bundle,
   requested: required.length,
   assetResponses: {},
+  assetSha256: await hashRequiredAssets(),
   records: [],
 };
 const save = () => writeFile(path.join(dir, 'matrix.json'), JSON.stringify(summary, null, 2));
@@ -54,7 +65,6 @@ try {
     });
     const p = await ctx.newPage(),
       errors = [];
-    const requiredAssets=(process.env.BIOTA_REQUIRED_ASSETS??'').split(',').filter(Boolean);
     const responses=new Set();
     p.on('pageerror', (e) => errors.push(e.message));
     p.on('console', (m) => {
@@ -165,6 +175,7 @@ try {
   }
   const end = await hashBundle();
   if (end.sha256 !== bundle.sha256) throw Error('Preview changed during matrix');
+  if (JSON.stringify(await hashRequiredAssets()) !== JSON.stringify(summary.assetSha256)) throw Error('Required assets changed during matrix');
   summary.status = 'CAPTURED';
   summary.completed = new Date().toISOString();
 } catch (error) {
