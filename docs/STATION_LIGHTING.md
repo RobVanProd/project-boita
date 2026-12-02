@@ -1,14 +1,16 @@
 # Station lighting and reflection validation
 
+The integrated release passed all 48 native camera and weather checks. The street comparison, focused station timings and 35â€“55 second tour measurement are available in the [release evidence](STREET_LIGHTING_RELEASE.md).
+
 The rebuilt roadside oak, verge, wet-soil response and windshield Fresnel calculation are the visual baseline for this pass. The experiments below isolate what the lighting bake sees, what the glass reflects and when previously unseen meshes reach the GPU.
 
 ## Production lighting inputs
 
-The baker collects the textures requested while constructing the static scene, decodes them before measuring the materials and rejects missing images. Its provenance includes file digests, geometry inputs, material data and the measured oak atlas coverage. The oak contributes 31,112 wood triangles and 10,720 spray triangles. The cutout atlas passes 16.84% of texels at the material’s alpha-test threshold of 0.28. The field still represents foliage with a statistical coverage and mean colour. [Production bake provenance](../public/assets/lighting/provenance.json)
+The baker collects the textures requested while constructing the static scene, decodes them before measuring the materials and rejects missing images. Its provenance includes file digests, geometry inputs, material data and the measured oak atlas coverage. The oak contributes 31,112 wood triangles and 10,720 spray triangles. The cutout atlas passes 16.84% of texels at the materialâ€™s alpha-test threshold of 0.28. The field still represents foliage with a statistical coverage and mean colour. [Production bake provenance](../public/assets/lighting/provenance.json)
 
 ### Released oak against Cycles
 
-Across common bark pixels, BIOTA's linear luminance was 45.9% lower in backlit noon, 30.2% lower in front-lit noon and 34.8% lower under overcast skies. The applied sky contribution reached 55–66% of Cycles and the diffuse bounce reached 48–51%. Bark albedo agreed within 1.6%. The production field and these matched, isolated fields are separate bakes. The isolated controls retain the full tree, identical ground, camera and sky. Runtime and Cycles also differ in leaf coverage. [Registered views, component images and source data](RELEASED_OAK_LIGHT.md)
+Across common bark pixels, BIOTA's linear luminance was 45.9% lower in backlit noon, 30.2% lower in front-lit noon and 34.8% lower under overcast skies. The applied sky contribution reached 55â€“66% of Cycles and the diffuse bounce reached 48â€“51%. Bark albedo agreed within 1.6%. The production field and these matched, isolated fields are separate bakes. The isolated controls retain the full tree, identical ground, camera and sky. Runtime and Cycles also differ in leaf coverage. [Registered views, component images and source data](RELEASED_OAK_LIGHT.md)
 
 ![Released roadside oak in BIOTA and Blender Cycles under three registered lights](media/released-oak/released-oak-comparison.jpg)
 
@@ -23,11 +25,11 @@ The controlled study keeps the oak, private fleet, baked lighting, wind uniforms
 | Physical placements submitted | 5,029 | 4,967 | 3,843 | 3,843 |
 | Capture draws per scene | 170 | 143 | 129 | 129 |
 
-With the old selection, cell width changed 3,910 radiance texels and 2,754 coverage texels in the 336 × 256 filtered texture. With placement-based selection both widths produced byte-identical radiance and coverage, as well as identical placement digests. The yellow marks show every changed radiance texel, including differences too small to see in a normally displayed probe. [Native readback and inventory](media/reflection-cells/probes.json)
+With the old selection, cell width changed 3,910 radiance texels and 2,754 coverage texels in the 336 Ã— 256 filtered texture. With placement-based selection both widths produced byte-identical radiance and coverage, as well as identical placement digests. The yellow marks show every changed radiance texel, including differences too small to see in a normally displayed probe. [Native readback and inventory](media/reflection-cells/probes.json)
 
 ![Two cell widths compared using batch bounds and physical placement bounds](media/reflection-cells/reflection-probes.jpg)
 
-Across four converged street frames at 1920 × 1080, six pixels differed by more than two 8-bit channel levels. Only one differed by more than eight. The stationary probe textures were byte-identical. Other passes, including camera and shadow draws, can still change draw order when tree groups change. [Registered street frames](media/reflection-cells/station-cell-width.jpg) · [Image differences and timing](media/reflection-cells/cell-trials.json)
+Across four converged street frames at 1920 Ã— 1080, six pixels differed by more than two 8-bit channel levels. Only one differed by more than eight. The stationary probe textures were byte-identical. Other passes, including camera and shadow draws, can still change draw order when tree groups change. [Registered street frames](media/reflection-cells/station-cell-width.jpg) Â· [Image differences and timing](media/reflection-cells/cell-trials.json)
 
 | Warm wet station on the RX 7800 XT | 128 m tree cells | 256 m tree cells |
 | --- | ---: | ---: |
@@ -58,7 +60,7 @@ The scorer expects the four probe directories `old-128`, `old-256`, `stable-128`
 
 ## Nearby windshield content
 
-The opt-in hero windshield captures nearby moving vehicles using their current transforms and opaque scene depth. The corrected angular glass response remains in production. At a displacement of +2.25 m, the entire test pickup was outside the main frustum. Its reflection registered on 47 of 74 independently traced pickup rays. With the pickup centred, an opaque blocker reduced detected samples from 87 to four. Across three pickup poses, the outer bands registered 62 of 144 true hits. The additional 256² capture took a median 3.15 ms CPU submission and 0.98 ms active GPU in the 1280 × 720 test. The prototype stays opt-in while the edges underrepresent the reflected object. [Fixed-camera comparison, first-frame sweep and diagnostics](WINDSHIELD_NEAR_FIELD.md)
+The opt-in hero windshield captures nearby moving vehicles using their current transforms and opaque scene depth. The corrected angular glass response remains in production. At a displacement of +2.25 m, the entire test pickup was outside the main frustum. Its reflection registered on 47 of 74 independently traced pickup rays. With the pickup centred, an opaque blocker reduced detected samples from 87 to four. Across three pickup poses, the outer bands registered 62 of 144 true hits. The additional 256Â² capture took a median 3.15 ms CPU submission and 0.98 ms active GPU in the 1280 Ã— 720 test. The prototype stays opt-in while the edges underrepresent the reflected object. [Fixed-camera comparison, first-frame sweep and diagnostics](WINDSHIELD_NEAR_FIELD.md)
 
 ![Static and near-field windshield reflections at three pickup offsets and behind a blocker](media/station/windshield-near.jpg)
 

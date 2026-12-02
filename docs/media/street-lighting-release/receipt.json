@@ -1,0 +1,301 @@
+{
+  "source": "de902c005480287fb02a686bb0422692728bdd24",
+  "bundle": {
+    "path": "/assets/index-Be8hLgZP.js",
+    "sha256": "9fe24f126961805219da951809db719dd4bf96f03341ea28af104e58f1e7a8e9"
+  },
+  "adapter": {
+    "vendor": "amd",
+    "architecture": "rdna-3",
+    "device": "",
+    "description": ""
+  },
+  "assetsByWeather": {
+    "night": [
+      "/assets/lighting/coastal-irradiance.bin.gz",
+      "/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg",
+      "/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg",
+      "/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg",
+      "/assets/vegetation/station-oak/sprigs.png",
+      "/assets/vehicles/city-sample/city-01.glb",
+      "/assets/vehicles/city-sample/city-02.glb",
+      "/assets/vehicles/city-sample/city-03.glb",
+      "/assets/vehicles/city-sample/city-04-close.glb",
+      "/assets/vehicles/city-sample/city-04.glb",
+      "/assets/vehicles/city-sample/city-09.glb",
+      "/assets/vehicles/city-sample/manifest.json"
+    ],
+    "noon": [
+      "/assets/lighting/coastal-irradiance.bin.gz",
+      "/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg",
+      "/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg",
+      "/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg",
+      "/assets/vegetation/station-oak/sprigs.png",
+      "/assets/vehicles/city-sample/city-01.glb",
+      "/assets/vehicles/city-sample/city-02.glb",
+      "/assets/vehicles/city-sample/city-03.glb",
+      "/assets/vehicles/city-sample/city-04-close.glb",
+      "/assets/vehicles/city-sample/city-04.glb",
+      "/assets/vehicles/city-sample/city-09.glb",
+      "/assets/vehicles/city-sample/manifest.json"
+    ],
+    "sunset": [
+      "/assets/lighting/coastal-irradiance.bin.gz",
+      "/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg",
+      "/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg",
+      "/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg",
+      "/assets/vegetation/station-oak/sprigs.png",
+      "/assets/vehicles/city-sample/city-01.glb",
+      "/assets/vehicles/city-sample/city-02.glb",
+      "/assets/vehicles/city-sample/city-03.glb",
+      "/assets/vehicles/city-sample/city-04-close.glb",
+      "/assets/vehicles/city-sample/city-04.glb",
+      "/assets/vehicles/city-sample/city-09.glb",
+      "/assets/vehicles/city-sample/manifest.json"
+    ],
+    "dusk": [
+      "/assets/lighting/coastal-irradiance.bin.gz",
+      "/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg",
+      "/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg",
+      "/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg",
+      "/assets/vegetation/station-oak/sprigs.png",
+      "/assets/vehicles/city-sample/city-01.glb",
+      "/assets/vehicles/city-sample/city-02.glb",
+      "/assets/vehicles/city-sample/city-03.glb",
+      "/assets/vehicles/city-sample/city-04-close.glb",
+      "/assets/vehicles/city-sample/city-04.glb",
+      "/assets/vehicles/city-sample/city-09.glb",
+      "/assets/vehicles/city-sample/manifest.json"
+    ],
+    "overcast": [
+      "/assets/lighting/coastal-irradiance.bin.gz",
+      "/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg",
+      "/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg",
+      "/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg",
+      "/assets/vegetation/station-oak/sprigs.png",
+      "/assets/vehicles/city-sample/city-01.glb",
+      "/assets/vehicles/city-sample/city-02.glb",
+      "/assets/vehicles/city-sample/city-03.glb",
+      "/assets/vehicles/city-sample/city-04-close.glb",
+      "/assets/vehicles/city-sample/city-04.glb",
+      "/assets/vehicles/city-sample/city-09.glb",
+      "/assets/vehicles/city-sample/manifest.json"
+    ],
+    "wet": [
+      "/assets/lighting/coastal-irradiance.bin.gz",
+      "/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg",
+      "/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg",
+      "/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg",
+      "/assets/vegetation/station-oak/sprigs.png",
+      "/assets/vehicles/city-sample/city-01.glb",
+      "/assets/vehicles/city-sample/city-02.glb",
+      "/assets/vehicles/city-sample/city-03.glb",
+      "/assets/vehicles/city-sample/city-04-close.glb",
+      "/assets/vehicles/city-sample/city-04.glb",
+      "/assets/vehicles/city-sample/city-09.glb",
+      "/assets/vehicles/city-sample/manifest.json"
+    ]
+  },
+  "servedAssetSha256": {
+    "/assets/lighting/coastal-irradiance.bin.gz": "8c88377c960ce75f6009dfaaeea9698b9a5b291d379fc4c34edc76f518a48ac3",
+    "/assets/vegetation/station-oak/sprigs.png": "c8e8df2e3fd58cdb813e262143bfc324b2245ce91151c2f0993ee30fc83ff828",
+    "/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg": "bdc5a310b183fdb3dee4c2c8871b15f57f2fbbaf68253a73303d8320976b1826",
+    "/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg": "08c26b3ea38718dfc3902d0889ac06e2ce0ae9cddb31d8988723eee1780a71c8",
+    "/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg": "070f859c0c86dbb9d75d53cb885e07e9c3d8a0385fe82ab1c3083032aff7f31a",
+    "/assets/vehicles/city-sample/manifest.json": "9844ca60962b5f3a056ec2b2e55b863788a7e3fcec122d41ed99fc43e7665e1f",
+    "/assets/vehicles/city-sample/city-01.glb": "106c076a85dd0cf8dca08339d931236cf9e094d7fddb3617337429444fbd0bb1",
+    "/assets/vehicles/city-sample/city-02.glb": "27d802f15b488ea85e8a55ce8a02b6b0ab643cbf2238fc2a1f0285f31540a67d",
+    "/assets/vehicles/city-sample/city-03.glb": "bd073f69fc9efaa00bc5727dd48b512d97a6cac2c888c2f7fecb03f6a0685467",
+    "/assets/vehicles/city-sample/city-04.glb": "982cfdb6bf78a2bf72f8eba5a5eb3cf1ecd3f1e7da60199029be1b89bb3700bf",
+    "/assets/vehicles/city-sample/city-04-close.glb": "4bf01034173da6927263f08c7f083f4dce7c9da754f8cbc518aeb929643bfc0a",
+    "/assets/vehicles/city-sample/city-09.glb": "4d74222ab478b2a10340ddfe66a314e247e6de360e6ecaf0dedf09b2f985d7e2"
+  },
+  "focus": true,
+  "firstDraw": {
+    "startMs": 4855.39999999851,
+    "ms": 29314.39999999851,
+    "launchMeshes": 9
+  },
+  "stationFirst": {
+    "frames": 119,
+    "elapsedMs": 3483.4,
+    "fps": 34.16,
+    "p95Ms": 33.4,
+    "p99Ms": 33.5,
+    "maxMs": 33.5
+  },
+  "stationWarm": [
+    {
+      "frames": 119,
+      "elapsedMs": 3483.4,
+      "fps": 34.16,
+      "p95Ms": 33.4,
+      "p99Ms": 33.5,
+      "maxMs": 33.6
+    },
+    {
+      "frames": 119,
+      "elapsedMs": 3416.7,
+      "fps": 34.83,
+      "p95Ms": 33.4,
+      "p99Ms": 33.5,
+      "maxMs": 33.5
+    },
+    {
+      "frames": 119,
+      "elapsedMs": 3433.3,
+      "fps": 34.66,
+      "p95Ms": 33.4,
+      "p99Ms": 33.5,
+      "maxMs": 50
+    }
+  ],
+  "tour": {
+    "frames": 2492,
+    "elapsedMs": 60084.6,
+    "fps": 41.47,
+    "p95Ms": 33.4,
+    "p99Ms": 33.5,
+    "maxMs": 66.7
+  },
+  "tour35To55s": {
+    "frames": 629,
+    "elapsedMs": 20017.1,
+    "fps": 31.42,
+    "p95Ms": 33.4,
+    "p99Ms": 50,
+    "maxMs": 50.2
+  },
+  "completed": "2026-12-02T16:37:12.303Z",
+  "promotion": {
+    "street": "http://127.0.0.1:5185",
+    "archive": "http://127.0.0.1:5241",
+    "runtimeSha256": "9fe24f126961805219da951809db719dd4bf96f03341ea28af104e58f1e7a8e9",
+    "assets": {
+      "/assets/lighting/coastal-irradiance.bin.gz": "8c88377c960ce75f6009dfaaeea9698b9a5b291d379fc4c34edc76f518a48ac3",
+      "/assets/lighting/provenance.json": "870071ae91445adf99ffa1c39dbb2865126edbab1e56e0bfce1c293f1f9ec7bb",
+      "/assets/vegetation/station-oak/sprigs.png": "c8e8df2e3fd58cdb813e262143bfc324b2245ce91151c2f0993ee30fc83ff828",
+      "/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg": "bdc5a310b183fdb3dee4c2c8871b15f57f2fbbaf68253a73303d8320976b1826",
+      "/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg": "08c26b3ea38718dfc3902d0889ac06e2ce0ae9cddb31d8988723eee1780a71c8",
+      "/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg": "070f859c0c86dbb9d75d53cb885e07e9c3d8a0385fe82ab1c3083032aff7f31a",
+      "/assets/vehicles/city-sample/manifest.json": "9844ca60962b5f3a056ec2b2e55b863788a7e3fcec122d41ed99fc43e7665e1f",
+      "/assets/vehicles/city-sample/city-01.glb": "106c076a85dd0cf8dca08339d931236cf9e094d7fddb3617337429444fbd0bb1",
+      "/assets/vehicles/city-sample/city-02.glb": "27d802f15b488ea85e8a55ce8a02b6b0ab643cbf2238fc2a1f0285f31540a67d",
+      "/assets/vehicles/city-sample/city-03.glb": "bd073f69fc9efaa00bc5727dd48b512d97a6cac2c888c2f7fecb03f6a0685467",
+      "/assets/vehicles/city-sample/city-04.glb": "982cfdb6bf78a2bf72f8eba5a5eb3cf1ecd3f1e7da60199029be1b89bb3700bf",
+      "/assets/vehicles/city-sample/city-04-close.glb": "4bf01034173da6927263f08c7f083f4dce7c9da754f8cbc518aeb929643bfc0a",
+      "/assets/vehicles/city-sample/city-09.glb": "4d74222ab478b2a10340ddfe66a314e247e6de360e6ecaf0dedf09b2f985d7e2"
+    },
+    "archiveFileCount": 203,
+    "archivedEntryPoints": [
+      {
+        "entry": "/lab/",
+        "archival": "http://127.0.0.1:5241/lab/?freeze=1&transportFixture=1&quality=high&hideUI=1&time=42&preset=V2&weather=noon#archive",
+        "scripts": [
+          "/lab/assets/index-CTbs6VHt.js"
+        ]
+      },
+      {
+        "entry": "/lab-feffe39a/",
+        "archival": "http://127.0.0.1:5241/lab-feffe39a/?freeze=1&transportFixture=1&quality=high&hideUI=1&time=42&preset=V2&weather=noon#archive",
+        "scripts": [
+          "/lab-feffe39a/assets/index-K7GYb1tE.js"
+        ]
+      },
+      {
+        "entry": "/lab-leaf-control/",
+        "archival": "http://127.0.0.1:5241/lab-leaf-control/?freeze=1&transportFixture=1&quality=high&hideUI=1&time=42&preset=V2&weather=noon#archive",
+        "scripts": [
+          "/lab-leaf-control/assets/index-DLagXQyL.js"
+        ]
+      },
+      {
+        "entry": "/lab-leaf-transport/",
+        "archival": "http://127.0.0.1:5241/lab-leaf-transport/?freeze=1&transportFixture=1&quality=high&hideUI=1&time=42&preset=V2&weather=noon#archive",
+        "scripts": [
+          "/lab-leaf-transport/assets/index-BEqqq5sl.js"
+        ]
+      },
+      {
+        "entry": "/lab-oak/",
+        "archival": "http://127.0.0.1:5241/lab-oak/?freeze=1&transportFixture=1&quality=high&hideUI=1&time=42&preset=V2&weather=noon#archive",
+        "scripts": [
+          "/lab-oak/assets/index-d0jpXw6Y.js"
+        ]
+      },
+      {
+        "entry": "/lab-oak-base/",
+        "archival": "http://127.0.0.1:5241/lab-oak-base/?freeze=1&transportFixture=1&quality=high&hideUI=1&time=42&preset=V2&weather=noon#archive",
+        "scripts": [
+          "/lab-oak-base/assets/index-9BJSt4Dv.js"
+        ]
+      },
+      {
+        "entry": "/lab-oak-optics/",
+        "archival": "http://127.0.0.1:5241/lab-oak-optics/?freeze=1&transportFixture=1&quality=high&hideUI=1&time=42&preset=V2&weather=noon#archive",
+        "scripts": [
+          "/lab-oak-optics/assets/index-DYQT7ssh.js"
+        ]
+      },
+      {
+        "entry": "/lab-vehicle-optics/",
+        "archival": "http://127.0.0.1:5241/lab-vehicle-optics/?freeze=1#archive",
+        "scripts": [
+          "/lab-vehicle-optics/assets/index-D-h8ojeR.js"
+        ]
+      },
+      {
+        "entry": "/lab-vehicle-optics-corrected/",
+        "archival": "http://127.0.0.1:5241/lab-vehicle-optics-corrected/?freeze=1#archive",
+        "scripts": [
+          "/lab-vehicle-optics-corrected/assets/index-HBD6aRjf.js"
+        ]
+      },
+      {
+        "entry": "/oak-scaffold/",
+        "archival": "http://127.0.0.1:5241/oak-scaffold/?freeze=1#archive",
+        "scripts": [
+          "/oak-scaffold/assets/index-DyvW1yVH.js"
+        ]
+      },
+      {
+        "entry": "/oak-scaffold/inspect.html",
+        "archival": "http://127.0.0.1:5241/oak-scaffold/inspect.html?freeze=1#archive",
+        "scripts": [
+          "/oak-scaffold/assets/index-DyvW1yVH.js",
+          "/oak-scaffold/oak-viewer.mjs"
+        ]
+      },
+      {
+        "entry": "/oak-study/",
+        "archival": "http://127.0.0.1:5241/oak-study/?freeze=1#archive",
+        "scripts": [
+          "/oak-study/assets/index-BFjs35_o.js"
+        ]
+      },
+      {
+        "entry": "/oak-study/inspect.html",
+        "archival": "http://127.0.0.1:5241/oak-study/inspect.html?freeze=1#archive",
+        "scripts": [
+          "/oak-study/assets/index-BFjs35_o.js",
+          "/oak-study/oak-viewer.mjs"
+        ]
+      }
+    ],
+    "storedAssetSha256": {
+      "/assets/lighting/coastal-irradiance.bin.gz": "cc6e1081cbf5a05404f314e82ce9d448775a1e08cd2a631c409ea3bbf554da82",
+      "/assets/lighting/provenance.json": "870071ae91445adf99ffa1c39dbb2865126edbab1e56e0bfce1c293f1f9ec7bb",
+      "/assets/vegetation/station-oak/sprigs.png": "c8e8df2e3fd58cdb813e262143bfc324b2245ce91151c2f0993ee30fc83ff828",
+      "/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg": "bdc5a310b183fdb3dee4c2c8871b15f57f2fbbaf68253a73303d8320976b1826",
+      "/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg": "08c26b3ea38718dfc3902d0889ac06e2ce0ae9cddb31d8988723eee1780a71c8",
+      "/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg": "070f859c0c86dbb9d75d53cb885e07e9c3d8a0385fe82ab1c3083032aff7f31a",
+      "/assets/vehicles/city-sample/manifest.json": "9844ca60962b5f3a056ec2b2e55b863788a7e3fcec122d41ed99fc43e7665e1f",
+      "/assets/vehicles/city-sample/city-01.glb": "106c076a85dd0cf8dca08339d931236cf9e094d7fddb3617337429444fbd0bb1",
+      "/assets/vehicles/city-sample/city-02.glb": "27d802f15b488ea85e8a55ce8a02b6b0ab643cbf2238fc2a1f0285f31540a67d",
+      "/assets/vehicles/city-sample/city-03.glb": "bd073f69fc9efaa00bc5727dd48b512d97a6cac2c888c2f7fecb03f6a0685467",
+      "/assets/vehicles/city-sample/city-04.glb": "982cfdb6bf78a2bf72f8eba5a5eb3cf1ecd3f1e7da60199029be1b89bb3700bf",
+      "/assets/vehicles/city-sample/city-04-close.glb": "4bf01034173da6927263f08c7f083f4dce7c9da754f8cbc518aeb929643bfc0a",
+      "/assets/vehicles/city-sample/city-09.glb": "4d74222ab478b2a10340ddfe66a314e247e6de360e6ecaf0dedf09b2f985d7e2"
+    }
+  }
+}

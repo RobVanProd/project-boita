@@ -104,4 +104,9 @@ receipt={'source':station['settings']['commit'],'bundle':matrix['bundle'],'adapt
          'assetsByWeather':assets,'servedAssetSha256':served_assets,'focus':station['settings']['focus'],'firstDraw':station['settings']['firstDraw'],
          'stationFirst':station_stats[0],'stationWarm':station_stats[1:],'tour':stats([r['intervalMs'] for r in rows]),
          'tour35To55s':stats(heavy),'completed':matrix['completed']}
+if (args.run/'promotion.json').exists():
+    promotion=read(args.run/'promotion.json')
+    if promotion['runtimeSha256']!=digest or any(promotion['assets'].get(url)!=value for url,value in served_assets.items()):
+        raise ValueError('Promoted runtime differs from the capture')
+    receipt['promotion']=promotion
 (args.out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
