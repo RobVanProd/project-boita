@@ -85,6 +85,6 @@ for light in ["back", "front", "overcast"]:
             assert (
                 meta["samples"] == args.samples
                 and meta["seed"] == seed
-                and meta["triangles"] == 767070
+                and meta["triangles"] == sum(json.loads((source / "scene.json").read_text())["audit"]["triangles"])
             )
             print(light, mode, seed, meta["seconds"], flush=True)

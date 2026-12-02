@@ -42,6 +42,8 @@ The blade mask requires agreement in both Cycles seeds on material ID and distan
 
 Use the original oak study from revision `471faf2` for both the native preview and the frozen fixture directory. Its [capture instructions](https://github.com/RobVanProd/project-boita/blob/471faf2/docs/OAK_VALIDATION.md#reproduction) generate the geometry, reference frames and identical camera recipes. Keep that preview running. Run the following from the updated repository, substituting the path to the regenerated frozen fixtures. Python needs NumPy and Pillow. The reference runner accepts a Blender executable on PATH or an explicit `--blender` argument.
 
+The old street-field control uses SHA-256 `a4f5a5b225b5b3cb72ffda8186b3be6b3f4a058c7a15489d7ed94d7ac1872514`. Serve `public/assets` from the same 471faf2 checkout as its study JS when regenerating the first column. The isolated-field runner checks and serves its own weather-specific field. The [released street oak study](RELEASED_OAK_LIGHT.md) uses the rebuilt wood and production spray atlas.
+
 ```powershell
 $frozen = 'bench/results/transport/oak-validation'
 $study = 'bench/results/transport/oak-context'

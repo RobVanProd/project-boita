@@ -148,6 +148,11 @@ try {
             s.wood.visible = false;
             await snap("albedo", "without-wood");
             s.wood.visible = true;
+            if (mid.audit.specimen === "released-station-oak") {
+              s.leaves.visible = false;
+              try { await snap("albedo", "without-leaves"); }
+              finally { s.leaves.visible = true; }
+            }
           } else {
             // Keep the selected indexed blade, all wood and neutral ground. All sky and bounce data above were
             // captured on the complete specimen. This pass only identifies its visible coverage for scoring.

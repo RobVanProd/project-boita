@@ -2,6 +2,7 @@
 
 import argparse, csv, json
 from pathlib import Path
+from urllib.parse import urlparse
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from exr import read_exr, layer_rgb
@@ -68,7 +69,7 @@ def bladeInterior(pos, verts):
 
 bark = film(
     [
-        "Former field",
+        "Street field",
         "Tree-only field",
         "Cycles",
         "Applied sky ×5",
@@ -77,6 +78,7 @@ bark = film(
         "Cycles bounce ×5",
     ]
 )
+pair = film(["BIOTA WebGPU", "Blender Cycles"])
 leaves = film(
     [
         "WebGPU",
@@ -97,6 +99,25 @@ for i, light in enumerate(("back", "front", "overcast")):
         and native["field"] == field["bakeSha256"]
     )
     meta[light] = {"input": field, "native": native}
+    scene = get(f / "scene.json")
+    if scene["audit"].get("specimen") == "released-station-oak":
+        assert native["bundle"] == info["bundle"]
+        meta[light]["fixture"] = {
+            "triangles": scene["audit"]["triangles"],
+            "materials": scene["materials"],
+            "textures": [{**t, "source": urlparse(t["source"]).path} for t in scene["textures"]],
+            "lighting": scene["lighting"],
+            "exposure": info["exposure"],
+            "time": info["clock"],
+            "wind": info["wind"],
+        }
+        meta[light]["cycles"] = []
+        for pass_name, folder in (("full", f), ("sky", s)):
+            for seed in (17, 83):
+                source = folder / (f"cycles-{seed}" if pass_name == "full" else f"mid-sky-{seed}")
+                receipt = get(source / "render.json")
+                meta[light]["cycles"].append({"lighting": pass_name, **{k: receipt[k] for k in (
+                    "samples", "seed", "bounces", "cpuThreads", "seconds", "blender", "resolution", "triangles", "colorSpace")}})
     studies = [{"name": "mid"}] + (get(s / "leaves.json") if light == "back" else [])
     for j, v in enumerate(studies):
         name = v["name"]
@@ -154,6 +175,8 @@ for i, light in enumerate(("back", "front", "overcast")):
                 for off in [-1, 1]:
                     inside &= ids[0] == np.roll(ids[0], off, axis=axis)
             assert inside.sum() > 5000
+            line(pair, i, {"back": "Backlit noon", "front": "Front-lit noon", "overcast": "Overcast"}[light],
+                 [r("composite"), fullR], info["exposure"])
             line(
                 bark,
                 i,
@@ -201,50 +224,70 @@ for i, light in enumerate(("back", "front", "overcast")):
                 [r("composite"), fullR, mask, color, referenceColor],
                 info["exposure"],
             )
-        av = lambda image: float(np.mean(image[inside] @ y))
-        record = {
-            "light": light,
-            "specimen": name,
-            "pixels": int(inside.sum()),
-            "nativeOpaqueY": av(r("opaque")),
-            "nativeScreenDeltaY": av(r("composite") - r("opaque")),
-            "nativeCompositeY": av(r("composite")),
-            "cyclesCompositeY": av(fullR),
-            "nativeAlbedoY": av(color),
-            "cyclesAlbedoY": av(referenceColor),
-            "nativeSkyY": av(nativeSky),
-            "cyclesSkyY": av(skyR),
-            "nativeBounceY": av(nativeBounce),
-            "cyclesBounceY": av(bounceR),
-            "cyclesHalfSeedDeltaY": abs(
-                av(layer_rgb(full[0], "Combined")) - av(layer_rgb(full[1], "Combined"))
-            )
-            / 2,
-            "formerNativeCompositeY": av(previous) if mid else None,
-        }
-        record["compositeErrorPercent"] = 100 * (
-            record["nativeCompositeY"] / record["cyclesCompositeY"] - 1
-        )
-        print(
-            light,
-            name,
-            int(inside.sum()),
-            *[
-                round(record[k], 5)
-                for k in (
-                    "nativeCompositeY",
-                    "cyclesCompositeY",
-                    "nativeSkyY",
-                    "cyclesSkyY",
-                    "nativeBounceY",
-                    "cyclesBounceY",
-                    "compositeErrorPercent",
+        masks = [(name, inside)]
+        if mid and (s / "mid-without-leaves.f32").is_file():
+            native_mask = (r("without-leaves") != color).any(-1)
+            seed_masks = [index == 2 for index in ids]
+            visible = native_mask & seed_masks[0] & seed_masks[1]
+            meta[light]["projectedSprays"] = {
+                "imagePixels": int(native_mask.size),
+                "nativePixels": int(native_mask.sum()),
+                "cyclesMaterialPixelsBySeed": [int(mask.sum()) for mask in seed_masks],
+                "jointPixels": int(visible.sum()),
+            }
+            interior = np.zeros_like(visible)
+            interior[1:-1, 1:-1] = (visible[1:-1, 1:-1] & visible[:-2,1:-1] &
+                visible[2:,1:-1] & visible[1:-1,:-2] & visible[1:-1,2:])
+            if interior.any():
+                masks.append(("spray-interiors", interior))
+        for surface, inside in masks:
+            av = lambda image: float(np.mean(image[inside] @ y))
+            record = {
+                "light": light,
+                "specimen": surface,
+                "pixels": int(inside.sum()),
+                "nativeOpaqueY": av(r("opaque")),
+                "nativeScreenDeltaY": av(r("composite") - r("opaque")),
+                "nativeCompositeY": av(r("composite")),
+                "cyclesCompositeY": av(fullR),
+                "nativeAlbedoY": av(color),
+                "cyclesAlbedoY": av(referenceColor),
+                "nativeSkyY": av(nativeSky),
+                "cyclesSkyY": av(skyR),
+                "nativeBounceY": av(nativeBounce),
+                "cyclesBounceY": av(bounceR),
+                "cyclesHalfSeedDeltaY": abs(
+                    av(layer_rgb(full[0], "Combined")) - av(layer_rgb(full[1], "Combined"))
                 )
-            ],
-        )
-        rows.append(record)
+                / 2,
+                "formerNativeCompositeY": av(previous) if surface == "mid" else None,
+            }
+            record["compositeErrorPercent"] = 100 * (
+                record["nativeCompositeY"] / record["cyclesCompositeY"] - 1
+            )
+            print(
+                light,
+                surface,
+                int(inside.sum()),
+                *[
+                    round(record[k], 5)
+                    for k in (
+                        "nativeCompositeY",
+                        "cyclesCompositeY",
+                        "nativeSkyY",
+                        "cyclesSkyY",
+                        "nativeBounceY",
+                        "cyclesBounceY",
+                        "compositeErrorPercent",
+                    )
+                ],
+            )
+            rows.append(record)
 bark.save(a.media / "matched-oak-light.jpg", quality=92, subsampling=0)
-leaves.save(a.media / "resolved-oak-leaves.jpg", quality=93, subsampling=0)
+if any(row["specimen"].startswith("leaf-") for row in rows):
+    leaves.save(a.media / "resolved-oak-leaves.jpg", quality=93, subsampling=0)
+else:
+    pair.save(a.media / "released-oak-comparison.jpg", quality=94, subsampling=0)
 with (a.media / "matched-oak.csv").open("w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=rows[0])
     w.writeheader()

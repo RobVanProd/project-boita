@@ -14,7 +14,7 @@
       0.561409771719643,
       0.5592804933174902
     ],
-    "legacy": "BIR1 full-domain visibility and bounce block retained verbatim."
+    "legacy": "BIR1 layout for full-domain visibility and bounce, recalculated for the current static scene."
   },
   "domain": {
     "origin": [
@@ -31,6 +31,94 @@
       47,
       13,
       87
+    ]
+  },
+  "inputs": {
+    "geometrySha256": "e2d0bdc37cabb78effabdc4a031b9c6435c1253ebf402317f22652c6de99bf51",
+    "materialSha256": "0f545d6dc37caa720912c69a8aaa253f221a5a68541bacf28a800f1379c62694",
+    "fileSha256": {
+      "public/assets/pbr/asphalt_02_diff_1k.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+      "public/assets/pbr/brushed_concrete_diff_1k.jpg": "4054ed6eb65cd063356ffb4a88706b7d7b78c5435051c48bf0ee64290f04bc8c",
+      "public/assets/pbr/dry_decay_leaves_diff_1k.jpg": "0dfdb176dff08d921391852ac150da7ddc82920035914fd667b3cab456fdf7a0",
+      "public/assets/pbr/dry_decay_leaves_nor_gl_1k.jpg": "836a3a8c6d885e16b42c8d270235481ebea166e024941e81931ee8a7b7485c83",
+      "public/assets/pbr/dry_decay_leaves_rough_1k.jpg": "4eae17d47309d24bcfbd8861619fbea6853c7c8d947c6ffa933d6ba350f519e8",
+      "public/assets/pbr/dry_mud_field_001_diff_1k.jpg": "fa527aa4eb6151c7dab4f0a7b31722d0aa180f728af694594439d106e76f6c6d",
+      "public/assets/pbr/grass_004_diff_1k.jpg": "9e1c60da44b34a9738b1256ba827541f097dc583521b1d281e61b5f4b4217bc5",
+      "public/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg": "08c26b3ea38718dfc3902d0889ac06e2ce0ae9cddb31d8988723eee1780a71c8",
+      "public/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg": "bdc5a310b183fdb3dee4c2c8871b15f57f2fbbaf68253a73303d8320976b1826",
+      "public/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg": "070f859c0c86dbb9d75d53cb885e07e9c3d8a0385fe82ab1c3083032aff7f31a",
+      "public/assets/pbr/sandy_gravel_02_balanced_diff_1k.jpg": "554c52f592ad33c54e50b9f111468838cdc21f80e5d0a95c54a8589d253847e0",
+      "public/assets/pbr/sandy_gravel_02_nor_gl_1k.jpg": "36db1d118fb74885991ada4a3028f4fe346c65a8e3c75edea123c08856068e41",
+      "public/assets/pbr/sandy_gravel_02_rough_1k.jpg": "a215a6cee823f170a5b2e51f8a30ff8ca49e00c72f73d9dbee1a9c0ec2d56ed1",
+      "public/assets/pbr/wood_planks_grey_diff_1k.jpg": "d758be23e8fe7bfbd73bc4ab257cfd59406e1835f6557c12a67cd4fdb15de0d8",
+      "public/assets/pbr/wood_planks_grey_nor_gl_1k.jpg": "5e570e57d688b016b217b9e8e0592f9a8b3364406e22bf6cd775da990452bdb6",
+      "public/assets/pbr/wood_planks_grey_rough_1k.jpg": "ef640502cec94bd2b6500e252891a778a7a721be16b5536d4efc9fe4d99b12aa",
+      "public/assets/site-surfaces/service-yard-albedo.jpg": "2d91e140a8743a299d546c5a14c4428e0fdf9b226534dd8ebafb297226b28a0e",
+      "public/assets/site-surfaces/service-yard-edge-diff.jpg": "fdfd6b118651f90e5f9b10c183f8e8d317e277e6995bcf8bdab279a184cac56c",
+      "public/assets/site-surfaces/service-yard-edge-nor_gl.jpg": "47a87fc15addb8ba6bc14fd0e3e1be7969760f4597c4c382f77fa05a46ec5dd2",
+      "public/assets/site-surfaces/service-yard-edge-rough.jpg": "65427023ddfe0e3f9fe97da76285157644387e90c51b2219999f1de63b07cf98",
+      "public/assets/site-surfaces/service-yard-response.png": "4a838ded50d48e6ea8a0bcdad11fcc1d02c25811e38fc3c20ceb7fd59a4f9180",
+      "public/assets/surface-response/aerial_asphalt_01_2k.png": "bf2dfeb78a997d6997b992fb44f935e866d034a121b4c5b85f72d5e336017b89",
+      "public/assets/surface-response/asphalt_02_1k.png": "a96bb6ad3ad0de5f0b1a0c182839af6bbd715811614c3f2d3083cbfb656199d4",
+      "public/assets/surface-response/brushed_concrete_1k.png": "1150e590f9b37b6afbde1b64bfbcda5de99ababdd014c18a258ec7787d3a4e2a",
+      "public/assets/vegetation/island_tree_02/textures/island_tree_02_arm_1k.jpg": "ada61dd4fad023e699b6314b8b76590017b301719bf74ffc9e20b95893ed62b6",
+      "public/assets/vegetation/island_tree_02/textures/island_tree_02_branches_arm_1k.jpg": "9e3f82263247ce4f619692cea4c4f6fe9936ff465a86623481849062642c7d05",
+      "public/assets/vegetation/island_tree_02/textures/island_tree_02_branches_diff_1k.jpg": "bee5ec22196e9e31ad0c95a5a9b4636571cc0124d5bb27a92f1e307d289cc60d",
+      "public/assets/vegetation/island_tree_02/textures/island_tree_02_branches_nor_gl_1k.jpg": "2d67393ba76a0f49cf965fa0c99d8c16268e71e87b1203d35539bfdb971a514e",
+      "public/assets/vegetation/island_tree_02/textures/island_tree_02_diff_1k.jpg": "8fc20397ab5d514c119d7a025868414d78e436138d3867a4b7ba12334a72ec3a",
+      "public/assets/vegetation/island_tree_02/textures/island_tree_02_leaves_arm_1k.jpg": "90da3a072dbcb052715b1313b9dbc69a4aa8a09a31a4b3868411a2bb51d72037",
+      "public/assets/vegetation/island_tree_02/textures/island_tree_02_leaves_nor_gl_1k.jpg": "07ba461c0c95da4e49a42981766bdb6191d4c3c4d815796c082266dcc3cecdb8",
+      "public/assets/vegetation/island_tree_02/textures/island_tree_02_leaves_rgba_1k.png": "c91b5faccb1554fd83d05b81f528c67b9591d22438f8584e115ff6d965f61b68",
+      "public/assets/vegetation/island_tree_02/textures/island_tree_02_nor_gl_1k.jpg": "1580d5a42d02f4ede51bfb03972ab0aef3d8acafbd3692276879171007bb70ec",
+      "public/assets/vegetation/station-oak/sprigs.png": "c8e8df2e3fd58cdb813e262143bfc324b2245ce91151c2f0993ee30fc83ff828"
+    },
+    "stationOak": [
+      {
+        "name": "Coastal live oak: wood",
+        "material": "",
+        "source": "public/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg",
+        "base": [
+          0.10234532302404424,
+          0.07830480517718282,
+          0.04395121928866719
+        ],
+        "cutoff": 0,
+        "mean": {
+          "color": [
+            0.10234532302404424,
+            0.07830480517718282,
+            0.04395121928866719
+          ],
+          "alpha": 1
+        },
+        "diffuse": 1,
+        "instances": 1,
+        "triangles": 31112,
+        "geometrySha256": "e401a0ffd6a2992b2e9e2e8146eca3404878807c3b8fc7bb44d49ec84418d287"
+      },
+      {
+        "name": "Coastal live oak: leaves",
+        "material": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "source": "public/assets/vegetation/station-oak/sprigs.png",
+        "base": [
+          0.10514382382437158,
+          0.11581904003877479,
+          0.016171828701863268
+        ],
+        "cutoff": 0.28,
+        "mean": {
+          "color": [
+            0.10514382382437158,
+            0.11581904003877479,
+            0.016171828701863268
+          ],
+          "alpha": 0.1684418889622019
+        },
+        "diffuse": 1,
+        "instances": 1,
+        "triangles": 10720,
+        "geometrySha256": "56d6bd08ea5c9e2774b00ca0b6891d0c1a9f9e63f1fc38108728bfc0968cedaa"
+      }
     ]
   },
   "worldSeed": 20261201,
@@ -78,12 +166,12 @@
   "source": "Actual static service yard, marina, terrain height field, trees and shrubs with covered leaf area, authored RGB and photographic mean albedo. Moving objects are receivers. Grass below voxel scale is represented by its ground reflectance.",
   "units": "Dimensionless first-diffuse-hit transfer; runtime sky E and direct normal E match the scene lighting.",
   "stats": {
-    "triangles": 1857666,
-    "surfaceSamples": 5795659,
-    "occupiedCells": 103813,
-    "secondarySurfaces": 252967
+    "triangles": 1897979,
+    "surfaceSamples": 5852601,
+    "occupiedCells": 104159,
+    "secondarySurfaces": 253661
   },
-  "bytes": 3849109,
+  "bytes": 3850005,
   "uncompressedBytes": 7335674,
-  "sha256": "a4f5a5b225b5b3cb72ffda8186b3be6b3f4a058c7a15489d7ed94d7ac1872514"
+  "sha256": "cc6e1081cbf5a05404f314e82ce9d448775a1e08cd2a631c409ea3bbf554da82"
 }

@@ -13,6 +13,7 @@ parser.add_argument(
 parser.add_argument("--threads", type=int, default=4)
 parser.add_argument("--samples", type=int, default=64)
 parser.add_argument("--prepare-only", action="store_true")
+parser.add_argument("--no-blade-cameras", action="store_true", help="Measure registered bark views; folded photo sprays are not individual blades")
 args = parser.parse_args()
 
 
@@ -35,7 +36,9 @@ for lighting in ["back", "front", "overcast"]:
     out = args.output / lighting
     out.mkdir(exist_ok=True, parents=True)
     work.append((src, out, "mid", spec["camera"], True))
-    if lighting != "back":
+    if lighting == "back" and args.no_blade_cameras:
+        store(out / "leaves.json", [])
+    if lighting != "back" or args.no_blade_cameras:
         continue
     mesh = spec["meshes"][1]
     a = mesh["attributes"]["position"]

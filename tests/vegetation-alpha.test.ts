@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCanvas } from '@napi-rs/canvas';
-import { DataTexture } from 'three';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { createCanvas, loadImage } from '@napi-rs/canvas';
+import { DataTexture, Texture } from 'three';
 import { PNG } from 'pngjs';
 import { readTextureMean } from '../scripts/irradiance-texture-mean';
 import { buildLeafMipChain, dilateLeafRgb, downsampleLeafMip } from '../src/vegetation/alpha-mips';
@@ -120,4 +122,21 @@ test('the irradiance bake samples the same source texels in either equivalent PN
     assert.deepEqual(readTextureMean(a, .28), readTextureMean(b, .28));
   }
   a.dispose(); b.dispose();
+});
+
+test('released station oak field uses the decoded photographic cutout at the native material threshold', async () => {
+  const provenance = JSON.parse(readFileSync('public/assets/lighting/provenance.json','utf8'));
+  const leaf = provenance.inputs.stationOak.find((r: {name:string}) => r.name === 'Coastal live oak: leaves');
+  assert.equal(leaf.source, 'public/assets/vegetation/station-oak/sprigs.png');
+  assert.equal(leaf.cutoff, LEAF_ALPHA_THRESHOLD);
+  const bytes = readFileSync(leaf.source);
+  assert.equal(provenance.inputs.fileSha256[leaf.source], createHash('sha256').update(bytes).digest('hex'));
+  const source = await loadImage(bytes);
+  const ctx = createCanvas(source.width, source.height).getContext('2d');
+  ctx.drawImage(source, 0, 0);
+  const tex = new DataTexture(Uint8Array.from(ctx.getImageData(0, 0, source.width, source.height).data), source.width, source.height);
+  assert.deepEqual(readTextureMean(tex, LEAF_ALPHA_THRESHOLD), leaf.mean);
+  assert.ok(leaf.mean.alpha > .1 && leaf.mean.alpha < .3);
+  assert.throws(() => readTextureMean(new Texture(), LEAF_ALPHA_THRESHOLD), /Missing decoded irradiance map/);
+  tex.dispose();
 });

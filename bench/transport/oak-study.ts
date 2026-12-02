@@ -71,14 +71,22 @@ type StudioApi = {
   field: CoastalIrradiance;
   pipeline: { screenLight: { aoIntensity: { value: number } } | null; resetHistory(): void };
 };
-export async function installOakStudy(api: StudioApi, windClock: (time: number) => void, framingHeight?: number) {
+export async function installOakStudy(api: StudioApi, windClock: (time: number) => void, framingHeight?: number, released = false) {
   api.stopLoop();
   const { scene, camera, atmosphere, pipeline } = api;
   window.__BIOTA__.setTime(42);
   windClock(42);
   windClock(42);
   scene.updateMatrixWorld(true);
-  const leaves = await prepareLitScan(scene, api.field);
+  let leaves: InstancedMesh;
+  if (released) {
+    const wood = scene.getObjectByName('Coastal vegetation')?.children.find(
+      o => o instanceof InstancedMesh && o.name === 'Coastal live oak: wood' && o.geometry.userData.scaffoldTriangles);
+    const spray = wood?.parent?.children.find(o => o instanceof InstancedMesh && o.name === 'Coastal live oak: leaves' &&
+      o.count === 1 && Math.abs(o.instanceMatrix.array[14] - VERGE_OAK.z) < .001);
+    if (!(spray instanceof InstancedMesh) || !spray.material.map?.image?.width) throw Error('Missing released oak sprigs');
+    leaves = spray;
+  } else leaves = await prepareLitScan(scene, api.field);
   const group = leaves.parent;
   if (!group) throw Error('Oak is detached');
   const found = group.children.find(

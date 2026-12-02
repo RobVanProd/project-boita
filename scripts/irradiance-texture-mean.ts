@@ -10,9 +10,10 @@ export function readTextureMean(map: Texture, cutoff: number): TextureMean {
     width: number; height: number; data?: Uint8Array;
     getContext?: (name: '2d') => CanvasRenderingContext2D | null;
   };
+  if (!image?.width || !image.height) throw Error('Missing decoded irradiance map '+(map.userData.bakeSource??map.name));
   const {width, height} = image;
   const pixels = ArrayBuffer.isView(image.data) ? image.data : image.getContext?.('2d')?.getImageData(0, 0, width, height).data;
-  if (!pixels) return {color: [1, 1, 1], alpha: 1};
+  if (!pixels || pixels.length !== width * height * 4) throw Error('Missing RGBA pixels for irradiance map '+(map.userData.bakeSource??map.name));
 
   // Retain the original UV origin of the sparse sample grid. A procedural atlas
   // can encode its source flip in the upload bytes; glTF uses the other UV origin.

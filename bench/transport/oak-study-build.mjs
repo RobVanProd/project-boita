@@ -4,10 +4,10 @@ import { build } from 'vite';
 const root = path.resolve(process.argv[2] ?? '.'),
   out = path.resolve(process.argv[3] ?? 'dist/oak-study');
 const base = process.argv[4] ?? '/oak-study/';
-if (!['/oak-study/', '/oak-scaffold/'].includes(base)) throw Error('Unknown oak review path');
+if (!['/oak-study/', '/oak-scaffold/', '/oak-released/'].includes(base)) throw Error('Unknown oak review path');
 // The published first specimen gives the same 14.113426842226772 m above-root
 // extent for all three native cameras. Keep that lens and eye after remodeling.
-const lockedHeight = base === '/oak-scaffold/' ? ', 14.113426842226772' : '';
+const lockedHeight = base === '/oak-released/' ? ', 14.113426842226772, true' : base === '/oak-scaffold/' ? ', 14.113426842226772' : '';
 const marker = 'Object.assign(window,{__BIOTA_TRANSPORT__:';
 await build({
   root,

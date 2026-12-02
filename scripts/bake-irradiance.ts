@@ -1,7 +1,7 @@
 /** Rebuild the local static diffuse-transfer texture from the authored world.
  * Run with node --import tsx scripts/bake-irradiance.ts. CPU only. */
 import {createCanvas,loadImage,ImageData} from '@napi-rs/canvas';
-import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -24,36 +24,62 @@ import serviceYard from '../assets/service-yard.json';
 const out=process.argv[2]??'public/assets/lighting';
 Object.defineProperty(globalThis,'document',{value:{createElement:()=>createCanvas(8,8)},configurable:true});
 Object.defineProperty(globalThis,'ImageData',{value:ImageData,configurable:true});
-async function decoded(file:string,size:number) {
-  const im=await loadImage(file),c=createCanvas(Math.min(size,im.width),Math.min(size,im.height)),ctx=c.getContext('2d');
-  ctx.drawImage(im,0,0,c.width,c.height);return new DataTexture(new Uint8Array(ctx.getImageData(0,0,c.width,c.height).data),c.width,c.height);
+const images=new Map<string,{texture:Texture;listeners:((tex:Texture)=>void)[];ready:boolean}>();
+const fileHashes=new Map<string,string>();
+const sha=(data:NodeJS.ArrayBufferView|string)=>createHash('sha256').update(data).digest('hex');
+async function decoded(file:string,limit=Infinity) {
+  const data=await readFile(file), im=await loadImage(data);
+  if(!(im.width>0 && im.height>0))throw Error('Empty bake image '+file);
+  const c=createCanvas(Math.min(limit,im.width),Math.min(limit,im.height)),ctx=c.getContext('2d');
+  ctx.drawImage(im,0,0,c.width,c.height);
+  const t=new DataTexture(new Uint8Array(ctx.getImageData(0,0,c.width,c.height).data),c.width,c.height);
+  t.userData.bakeSource=file.replaceAll('\\','/');
+  fileHashes.set(t.userData.bakeSource,sha(data));
+  return t;
 }
-const pbr=new Map<string,Texture>();
-for(const name of await readdir('public/assets/pbr'))if(/_diff_.*\.jpg/.test(name)){
-  pbr.set('/assets/pbr/'+name,await decoded('public/assets/pbr/'+name,96));
+function requestImage(url:string,onLoad?: (tex:Texture)=>void) {
+  let image=images.get(url);
+  if(!image){
+    const texture=new Texture();
+    texture.userData.bakeSource='public'+url;
+    image={texture,listeners:[],ready:false};
+    images.set(url,image);
+  }
+  if(onLoad){
+    const texture=image.texture;
+    if(image.ready)queueMicrotask(()=>onLoad(texture));
+    else image.listeners.push(onLoad);
+  }
+  return image.texture;
 }
-TextureLoader.prototype.load=function(url,onLoad){
-  const tex=pbr.get(url)??new Texture();queueMicrotask(()=>onLoad?.(tex));return tex;
-};
+TextureLoader.prototype.load=function(url,onLoad){return requestImage(url,onLoad);};
 const dir='public/assets/vegetation/island_tree_02';
 const tree=await prepareTreeAsset({basePath:dir+'/',gltf:await readFile(dir+'/island_tree_02_lod2.gltf','utf8'),
   async loadBuffer(s){return Uint8Array.from(await readFile(path.join(dir,s))).buffer;},
   async loadTexture(s){return decoded(path.join(dir,s),256);}});
 if(tree.state!=='ready')throw Error(tree.error);
-const texCache=new Map<Texture,TextureMean>();
-function textureMean(map:Texture|null,cutoff:number):TextureMean {
-  if(!map?.image)return {color:[1,1,1],alpha:1};
-  const prior=texCache.get(map);if(prior)return prior;
-  const sample=readTextureMean(map,cutoff);
-  texCache.set(map,sample);return sample;
+const roots=[createSettlement(layout).group,createVegetation(layout).group,createCoastalHinterland(layout).group,createHarbor(layout)];
+const terrainScans=['grass_004_diff_1k.jpg','dry_mud_field_001_diff_1k.jpg','sandy_gravel_02_balanced_diff_1k.jpg','asphalt_02_diff_1k.jpg','brushed_concrete_diff_1k.jpg'];
+for(const scan of terrainScans)requestImage('/assets/pbr/'+scan);
+for(const [url,entry] of images){
+  if(!url.startsWith('/assets/'))throw Error('Unresolved bake image '+url);
+  // Preserve the cutout before thresholding. Opaque JPEGs only supply low-frequency albedo.
+  const source=await decoded('public'+url,url.endsWith('.jpg')?96:Infinity);
+  entry.texture.image=source.image;entry.ready=true;
+  for(const onLoad of entry.listeners.splice(0))onLoad(entry.texture);
 }
-const meanPbr=(file:string)=>{
-  const texture=pbr.get('/assets/pbr/'+file);
-  if(!texture)throw Error('Missing diffuse scan '+file);
-  return textureMean(texture,0).color;
-};
+const texCache=new Map<Texture,Map<number,TextureMean>>();
+function textureMean(map:Texture|null,cutoff:number):TextureMean {
+  if(!map)return {color:[1,1,1],alpha:1};
+  let means=texCache.get(map);
+  if(!means){means=new Map();texCache.set(map,means);}
+  const prior=means.get(cutoff);if(prior)return prior;
+  const sample=readTextureMean(map,cutoff);
+  means.set(cutoff,sample);return sample;
+}
+const meanPbr=(file:string)=>textureMean(images.get('/assets/pbr/'+file)!.texture,0).color;
 const turf=meanPbr('grass_004_diff_1k.jpg'),soil=meanPbr('dry_mud_field_001_diff_1k.jpg');
-const sandy=textureMean(pbr.get('/assets/pbr/sandy_gravel_02_balanced_diff_1k.jpg')!,0).color;
+const sandy=meanPbr('sandy_gravel_02_balanced_diff_1k.jpg');
 const road=meanPbr('asphalt_02_diff_1k.jpg');
 const yardAt=await loadYardBounce(),walk=meanPbr('brushed_concrete_diff_1k.jpg');
 // These shader materials bind the scans inside colorNode. Their material.color is
@@ -77,6 +103,9 @@ const grid=new IrradianceVoxelGrid(sunRays,(x,z)=>{
   return {height:layout.heightAt(x,z),color};
 });
 const matrix=new Matrix4(),inst=new Matrix4(),v=new Vector3();
+type SurfaceInput = {name:string;material:string;source:string|null;base:Triple;cutoff:number;mean:TextureMean;diffuse:number};
+type OakInput = SurfaceInput & {instances:number;triangles:number;geometrySha256:string};
+const provenance={geometry:createHash('sha256'),materials:createHash('sha256'),stationOak:[] as OakInput[]};
 function voxelize(root:Object3D){
   root.updateMatrixWorld(true);
   root.traverse(o=>{
@@ -90,11 +119,19 @@ function voxelize(root:Object3D){
     const g=o.geometry,pos=g.getAttribute('position'),vertex=m.vertexColors&&!nodeAlbedo[m.name]?g.getAttribute('color'):null,ix=g.index;
     g.computeBoundingSphere();const sphere=g.boundingSphere!;
     const count=o instanceof InstancedMesh?o.count:1;
+    const geometry=createHash('sha256');
+    for(const attribute of [pos,ix,vertex,g.getAttribute('uv')])if(attribute){
+      const a=attribute.array;
+      geometry.update(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));
+    }
+    const info:SurfaceInput={name:o.name,material:m.name,source:m.map?.userData.bakeSource??null,base:color,cutoff:m.alphaTest,mean:tex,diffuse};
+    let included=0;
     for(let i=0;i<count;i++){
       matrix.copy(o.matrixWorld);
       if(o instanceof InstancedMesh){o.getMatrixAt(i,inst);matrix.multiply(inst);}
       v.copy(sphere.center).applyMatrix4(matrix);const r=sphere.radius*matrix.getMaxScaleOnAxis();
       if(v.x+r< -162||v.x-r>75||v.z+r< -236||v.z-r>248)continue;
+      geometry.update(new Uint8Array(Float64Array.from(matrix.elements).buffer));included++;
       const coordinates:Float32Array=new Float32Array(pos.count*3);
       for(let j=0;j<pos.count;j++){
         v.fromBufferAttribute(pos,j).applyMatrix4(matrix);coordinates[j*3]=v.x;coordinates[j*3+1]=v.y;coordinates[j*3+2]=v.z;
@@ -111,16 +148,27 @@ function voxelize(root:Object3D){
         grid.triangle(xyz(i0),xyz(i1),xyz(i2),scaled,tex.alpha,yardSampler);
       }
     }
+    if(included){
+      const digest=geometry.digest('hex');
+      provenance.geometry.update(digest);provenance.materials.update(JSON.stringify(info));
+      if(g.userData.scaffoldTriangles||info.source?.endsWith('/station-oak/sprigs.png')){
+        provenance.stationOak.push({...info,instances:included,triangles:(ix?.count??pos.count)/3,geometrySha256:digest});
+      }
+    }
   });
 }
-for(const root of [createSettlement(layout).group,createVegetation(layout).group,createCoastalHinterland(layout).group,createHarbor(layout)]){
+for(const root of roots){
   console.log('Voxelizing',root.name);voxelize(root);
 }
+const spray=provenance.stationOak.find(r=>r.source?.endsWith('/station-oak/sprigs.png'));
+if(!spray||!(spray.mean.alpha>0 && spray.mean.alpha<1))throw Error('Released station oak is missing its measured spray cutout');
+console.log('Station oak',provenance.stationOak);
 console.log(grid.stats);
 const bytes=grid.bake(z=>{if(z%10===0)console.log('Probe slice',z+1,'/',PROBE_COUNT[2]);});
 const gz=gzipSync(bytes,{level:9});
 await mkdir(out,{recursive:true});await writeFile(out+'/coastal-irradiance.bin.gz',gz);
-await writeFile(out+'/provenance.json',JSON.stringify({version:2,skyVisibility:{model:"Cosine-weighted escape conditional on the PMREM horizon, using the same primary rays and signed-axis interpolation as the diffuse bounce.",horizonFade:[-.18,-.012],openAxes:SKY_SUPPORT_WEIGHT,legacy:"BIR1 full-domain visibility and bounce block retained verbatim."},domain:{origin:PROBE_ORIGIN,spacing:PROBE_SPACING,count:PROBE_COUNT},
+await writeFile(out+'/provenance.json',JSON.stringify({version:2,skyVisibility:{model:"Cosine-weighted escape conditional on the PMREM horizon, using the same primary rays and signed-axis interpolation as the diffuse bounce.",horizonFade:[-.18,-.012],openAxes:SKY_SUPPORT_WEIGHT,legacy:"BIR1 layout for full-domain visibility and bounce, recalculated for the current static scene."},domain:{origin:PROBE_ORIGIN,spacing:PROBE_SPACING,count:PROBE_COUNT},
+  inputs:{geometrySha256:provenance.geometry.digest('hex'),materialSha256:provenance.materials.digest('hex'),fileSha256:Object.fromEntries([...fileHashes].sort()),stationOak:provenance.stationOak},
   worldSeed:layout.seed,raysPerProbe:64,secondarySkyRays:12,voxelMetres:1.25,traceMetres:60,sunDirections:sunRays,
   yardReflectance:{albedo:serviceYard.albedo.sha256,response:serviceYard.response.sha256,areaAverageMetres:1},
   source:'Actual static service yard, marina, terrain height field, trees and shrubs with covered leaf area, authored RGB and photographic mean albedo. Moving objects are receivers. Grass below voxel scale is represented by its ground reflectance.',

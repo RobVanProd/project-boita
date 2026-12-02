@@ -5,10 +5,10 @@ import path from 'node:path';
 const [base, out, kind, ...requested] = process.argv.slice(2);
 if (
   !out ||
-  !['data', 'motion', 'orbit'].includes(kind) ||
+  !['data', 'lighting', 'motion', 'orbit'].includes(kind) ||
   !['localhost', '127.0.0.1'].includes(new URL(base).hostname)
 )
-  throw Error('Use OAK_STUDY_URL OUTPUT data|motion|orbit [back front overcast]');
+  throw Error('Use OAK_STUDY_URL OUTPUT data|lighting|motion|orbit [back front overcast]');
 const cases = requested.length
   ? requested
   : kind === 'orbit'
@@ -19,6 +19,7 @@ if (
   (kind === 'orbit' && cases.some((c) => c !== 'back'))
 )
   throw Error('Unknown light or orbit path');
+const quantitative = kind === 'data' || kind === 'lighting';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {
   for (const lighting of cases) {
@@ -26,7 +27,7 @@ try {
       dir = path.resolve(out, lighting);
     await mkdir(dir, { recursive: true });
     const page = await browser.newPage({
-      viewport: kind === 'data' ? { width: 320, height: 180 } : { width: 1920, height: 1080 },
+      viewport: quantitative ? { width: 320, height: 180 } : { width: 1920, height: 1080 },
       deviceScaleFactor: 1,
     });
     const errors = [];
@@ -59,7 +60,7 @@ try {
       .update(await (await page.request.get(new URL(js, url).href)).body())
       .digest('hex');
     const info = await page.evaluate(
-      async ({ lighting, kind }) => {
+      async ({ lighting, kind, quantitative }) => {
         const api = window.__BIOTA_TRANSPORT__,
           s = await window.__OAK_OPEN__();
         const save = async (name, source) => {
@@ -95,14 +96,24 @@ try {
         const nativeWidth = api.renderer.domElement.width,
           nativeHeight = api.renderer.domElement.height;
         if (
-          nativeWidth !== (kind === 'data' ? 320 : 1920) ||
-          nativeHeight !== (kind === 'data' ? 180 : 1080)
+          nativeWidth !== (quantitative ? 320 : 1920) ||
+          nativeHeight !== (quantitative ? 180 : 1080)
         )
           throw Error('Unexpected drawing buffer ' + nativeWidth + 'x' + nativeHeight);
         const paths = {};
         s.setCamera(lighting, 'mid');
         s.materials('authored');
-        if (kind === 'data') {
+        if (kind === 'lighting') {
+          paths.mid = s.setCamera(lighting, 'mid');
+          await s.export(save);
+          api.pipeline.resetHistory();
+          await settle(18);
+          await snapshot('albedo', 'authored-albedo');
+          await save('authored-ao-on.f32', (await api.captureCompositeLinear()).data);
+          s.wood.visible = false;
+          try { await snapshot('albedo', 'without-wood'); }
+          finally { s.wood.visible = true; }
+        } else if (kind === 'data') {
           await s.export(save);
           for (const scale of ['close', 'mid', 'crown']) {
             paths[scale] = s.setCamera(lighting, scale);
@@ -293,27 +304,31 @@ try {
           root: s.root,
           bounds: s.bounds,
           paths,
-          blades: window.__OAK_STUDY__.blades,
+          blades: window.__OAK_STUDY__?.blades ?? null,
           backend: window.__BIOTA__.getDiagnostics().backend,
           exposure: api.renderer.toneMappingExposure,
         };
       },
-      { kind, lighting },
+      { kind, lighting, quantitative },
     );
     if (errors.length) throw Error(errors.join('\n').slice(0, 1800));
     info.bundle = bundle;
     info.source = url.href;
-    if (kind === 'data') {
+    if (quantitative) {
       const sceneFile = path.join(dir, 'scene.json'),
         pkg = JSON.parse(await readFile(sceneFile, 'utf8'));
       pkg.audit.bounds = info.bounds;
+      if (info.blades === null && url.pathname === '/oak-released/') {
+        pkg.audit.specimen = 'released-station-oak';
+        if (!pkg.textures.some(t => t.source?.endsWith('/station-oak/sprigs.png'))) throw Error('Expected production spray atlas');
+      }
       pkg.audit.selected = pkg.meshes.map((mesh, i) => ({
         name: mesh.name,
         triangles: pkg.audit.triangles[i],
       }));
       await writeFile(sceneFile, JSON.stringify(pkg));
     }
-    await writeFile(path.join(dir, kind + '.json'), JSON.stringify(info, null, 2));
+    await writeFile(path.join(dir, (quantitative ? 'data' : kind) + '.json'), JSON.stringify(info, null, 2));
     await page.close();
     console.log(kind, lighting, info.blades, bundle);
   }
