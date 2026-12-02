@@ -17,7 +17,8 @@
   "sources": [
     "aerial_asphalt_01",
     "sandy_gravel_02",
-    "gravel_floor_02"
+    "gravel_floor_02",
+    "asphalt_02"
   ],
   "license": "CC0-1.0",
   "boundsXZ": [
@@ -29,10 +30,10 @@
   "pixelsPerMetre": 20,
   "albedo": {
     "path": "public/assets/site-surfaces/service-yard-albedo.jpg",
-    "sha256": "2d91e140a8743a299d546c5a14c4428e0fdf9b226534dd8ebafb297226b28a0e"
+    "sha256": "07f8e0d48bfcce3a82d68e852d3721ec5bc6b3c6d9297fd36f2477bdb6e9343d"
   },
   "response": {
     "path": "public/assets/site-surfaces/service-yard-response.png",
-    "sha256": "4a838ded50d48e6ea8a0bcdad11fcc1d02c25811e38fc3c20ceb7fd59a4f9180"
+    "sha256": "49e7ab6304c7778ca41f36a8b1ede7ed401a5e9d93f8279bb10898891e9d0984"
   }
 }

@@ -76,3 +76,13 @@ The water shader now evaluates foam coverage from the launch's emission history.
 ![Hidden and zero-opacity wake controls above the two rendered wakes](media/coastal-candidate/wake-surface.jpg)
 
 The source capture uses bundle `5c695007` from `976ff3a`. The experimental surface build uses `dbaeec7e` with the same starting scene and private fleet. Both ran at 1920 × 1080 on the RX 7800 XT. The surface still settled for 64 callbacks. The three ribbon controls share a fixed 32-phase sequence. The buffer calculation compares only those three matched controls. [Full hashes and per-channel errors](media/coastal-candidate/wake-buffers.json) · [Capture](../bench/transport/wake-buffers.mjs) · [Scoring and crops](../bench/transport/score-wake-buffers.py)
+
+### Workshop apron and woodland
+
+The overlook previously showed almost uninterrupted asphalt between the workshop and the road. Three local repairs now expose a second aggregate mix. The approach paths and service stalls determine the tire polish and oil absorption on the same pavement. An empty galvanized bunk trailer sits on its tires and jack in the turning apron. Its frame, axle, bunks and winch post cast shadows through the ordinary scene renderer.
+
+The surrounding live oaks use the photographed twig sprays already visible on the station specimen. The sea grapes have alternating, folded leaves joined to woody shoots. The photo supplies the outline and pigmentation of one leaf. Its repetition remains visible in some crowns. The first woodland experiment brought the static field bake to 7,356,363 triangles. Tapering the fine woodland twigs to three faces brought it to 3,915,686 while retaining the specimen's full scaffold. These are bake input counts. The road and workshop still need native frame-time measurements with the revised foliage.
+
+![Registered workshop camera, with an enlarged apron crop on the lower row](media/coastal-candidate/workshop-canopy.jpg)
+
+Both panels use the same native High WebGPU camera, weather and time. The right panel shows the full-twig experiment. The published compact woodland representation and small adjustment to the upstream asphalt repair require a repeat image. The release bake includes the measured sea-grape cutout and the registered yard pigment. [Image fingerprints and bake census](media/coastal-candidate/workshop-canopy.json) · [Field provenance](../public/assets/lighting/provenance.json) · [Sea-grape source and derivative](../assets/sea-grape.json)

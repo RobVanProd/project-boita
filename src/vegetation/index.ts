@@ -15,7 +15,7 @@ import { footpathDistance } from '../world/footpath';
 import { seededRandom, smoothstep } from '../core/random';
 import { makeBroadleaf, makeCabbagePalm, makeGrass, makePalm, makePalmetto, makeVergeRosette } from './species';
 import { stationFoliage } from './station-oak-foliage';
-import { materialTexture, stationOakSprigTexture } from '../materials/textures';
+import { materialTexture, seaGrapeTexture, stationOakSprigTexture } from '../materials/textures';
 import { makeLiveOak } from './live-oak';
 import type { PlantVariant } from './species';
 import { ThinLeafMaterial } from './material';
@@ -46,7 +46,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
   const grapeMaterial = new ThinLeafMaterial(leafParameters, .00042, 'sea-grape'); grapeMaterial.positionNode = windPosition();
   const grassMaterial = new ThinLeafMaterial({ ...leafParameters, roughness: .95 }, .00016, 'grass');
   grassMaterial.positionNode = windPosition(true);
-  const oakTexture = createLeafClusterTexture(51017), grapeTexture = createLeafClusterTexture(51018, true);
+  const oakTexture = createLeafClusterTexture(51017), grapeTexture = typeof document==='undefined'?null:seaGrapeTexture();
   const palmTexture = createPalmFrondTexture();
   for (const [material, texture] of [[leafMaterial, oakTexture], [grapeMaterial, grapeTexture], [palmMaterial, palmTexture]] as const) {
     if (texture) { material.map = texture; material.alphaTest = LEAF_ALPHA_THRESHOLD; material.alphaToCoverage = true; }
@@ -97,7 +97,9 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
     const bark = new InstancedMesh(variant.bark, name === 'Coastal live oak' ? oakSurface : barkMaterial, placements.length);
     const foliageMaterial = (name === 'Saw palmetto' || name === 'Cabbage palm') ? fanMaterial : name.toLowerCase().includes('palm') ? palmMaterial : name === 'Sea grape' ? grapeMaterial : leafMaterial;
     const station=Boolean(variant.bark.userData.scaffoldTriangles);
-    const leaves = new InstancedMesh(station?stationFoliage(variant.leaves,variant.height):variant.leaves,station?stationLeaves:foliageMaterial,placements.length);
+    const oak = name === 'Coastal live oak';
+    const foliage = oak ? stationFoliage(variant.leaves, variant.height, !station) : variant.leaves;
+    const leaves = new InstancedMesh(foliage, oak ? stationLeaves : foliageMaterial, placements.length);
     bark.name = `${name}: wood`; leaves.name = `${name}: leaves`;
     for (const mesh of [bark, leaves]) {
       mesh.castShadow = true; mesh.receiveShadow = true;
@@ -201,7 +203,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
   }
   oakPlacements.forEach((p, i) => {
     const roadside = p.filter(tree => tree.z === VERGE_OAK.z);
-    install('Coastal live oak', makeBroadleaf(800 + i, 'oak', i === 2), p.filter(tree => tree.z !== VERGE_OAK.z));
+    install('Coastal live oak', makeLiveOak(800 + i, i === 2, false, true), p.filter(tree => tree.z !== VERGE_OAK.z));
     if(roadside.length) install('Coastal live oak', makeLiveOak(800+i,false,true), roadside);
   });
   const grapePlacements: Placement[][] = [[], []];
@@ -375,6 +377,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
     {id:'polyhaven-jolcham-oak-bark-01',kind:'material',source:'https://polyhaven.com/a/jolcham_oak_bark_01',
       license:'CC0-1.0',version:'1k original diffuse, normal and roughness',seed:0,count:1},
     {id: 'biota-live-oak-v1', kind: 'vegetation', source: 'Original coastal live oak forms: src/vegetation/live-oak.ts', license: 'Project-owned original', version: '2', seed: 800, count: oakPlacements.flat().length},
+    {id:'starr-sea-grape-leaf',kind:'vegetation',source:'Forest & Kim Starr, Lido Beach 2003. Cropped leaf from https://commons.wikimedia.org/wiki/File:Starr_031108-0019_Coccoloba_uvifera.jpg',license:'CC BY 3.0, https://creativecommons.org/licenses/by/3.0/',version:'1',seed:900,count:grapePlacements.flat().length},
     {id: 'biota-shrub-biome-v1', kind: 'vegetation', source: 'Original procedural mesh: src/vegetation/species.ts', license: 'Project-owned original', version: '1', seed: 900, count: shrubCount - palmettos.length},
     {id: 'biota-cabbage-palm', kind: 'vegetation', source: 'Original braced Sabal trunks, three costapalmate crowns: src/vegetation/species.ts and palm-crowns.ts', license: 'Project-owned original', version: '2', seed: 1373, count: nurseryPalms.length},
     {id: 'biota-saw-palmetto', kind: 'vegetation', source: 'Original pleated fan mesh: src/vegetation/species.ts', license: 'Project-owned original', version: '1', seed: 1121, count: palmettos.length},

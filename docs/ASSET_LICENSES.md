@@ -95,3 +95,7 @@ The original specification PDF embedded seven 1920 × 1080 frames. The owner sup
 ## Shoreline field recording
 
 “Oceanwavescrushing” by Luftrum was recorded at Kalundborg Fjord. The [distributed Ogg source](https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg) is licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Source SHA-256 is `2a56648817264b6caa30426baa2245a03041b1febe9faa7b9235d7cc539aa9ca`. The runtime excerpt selects seconds 9 through 113, crossfades its final four seconds into seconds 5 through 9 for a continuous loop and encodes stereo AAC at 112 kb/s. The distributed file at `public/assets/audio/kalundborg-surf.m4a` has SHA-256 `408665ea1dca12444926fba0d6c0442999d1d812851c711bbec3b2dec560454c`. The app loads it when sound is enabled.
+
+## Sea-grape foliage
+
+Forest and Kim Starr photographed this *Coccoloba uvifera* leaf at Lido Beach. BIOTA traces its outline, removes the background, resamples the image and registers the petiole on an original folded leaf mesh. The source and derivative use CC BY 3.0. [Original photograph](https://commons.wikimedia.org/wiki/File:Starr_031108-0019_Coccoloba_uvifera.jpg) · [License](https://creativecommons.org/licenses/by/3.0/) · [Source and derivative hashes](../assets/sea-grape.json)

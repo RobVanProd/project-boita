@@ -9,6 +9,7 @@ import { timberFinish, mapTimberMembers } from './timber-material';
 import { materialTexture } from '../materials/textures';
 import { forecourtFilletEdge, FORECOURT_CORNER_RADIUS, FORECOURT_MAX_Z, FORECOURT_MIN_Z } from './pavement';
 
+import { addYardTrailer } from './yard-trailer';
 import { addRepairShelter, addServiceBay } from './workshop';
 import { configurePracticalLight } from './practical-light';
 import { addRoadsideWalk } from './sidewalk';
@@ -482,6 +483,7 @@ export function createSettlement(layout: WorldLayout,contactShadows=true): World
     const x=-50+i*.82,z=-46;box(raw,[.65,.5,.55],[x,2.97,z],wood,.025);
     for(const dz of[-.18,.18])box(raw,[.69,.055,.06],[x,3.25,z+dz],darkWood);
   }
+  addYardTrailer(raw,{metal,rubber,wood,trim,darkWood});
   // Picnic tables have real leg structure and seats, on the marina side of the road.
   for(const [x,z]of[[-11,34],[-12,82]]){
     const p=new Group();p.position.set(x,layout.heightAt(x,z),z);p.rotation.y=.3;raw.add(p);

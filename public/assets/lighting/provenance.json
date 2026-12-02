@@ -48,10 +48,10 @@
         "spacing": 1
       },
       "format": "RG8 row-major linear litter and open bank weights",
-      "sha256": "2db26bb5fa8bf11bb4357e4116d60ff31e24296d8c3f4849dff11e9b4dc96424"
+      "sha256": "3e3a2197cd9bb76cc3b4b2d4d9b6212f3673c163eb421956f2ea6e9aaedd2a42"
     },
-    "geometrySha256": "75392b28884448cdb2a43ba853f34a698045f3d7dc36b50a3700d6c57ea0dfba",
-    "materialSha256": "f174afd292c6121a7f17b87f240b630fd95cd92e05b94d5a9cd1efe032887d3e",
+    "geometrySha256": "49908ffc5c6d213d6e2a0cd3091d11e3b854bf7abe2746354ff9823241ab7959",
+    "materialSha256": "87c7056386d15aa6cc4731306dd332496726e3ab316c21f16c11b3349a533d0b",
     "fileSha256": {
       "public/assets/pbr/aerial_grass_rock_diff_1k.jpg": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d",
       "public/assets/pbr/asphalt_02_diff_1k.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
@@ -73,11 +73,11 @@
       "public/assets/pbr/wood_planks_grey_diff_1k.jpg": "d758be23e8fe7bfbd73bc4ab257cfd59406e1835f6557c12a67cd4fdb15de0d8",
       "public/assets/pbr/wood_planks_grey_nor_gl_1k.jpg": "5e570e57d688b016b217b9e8e0592f9a8b3364406e22bf6cd775da990452bdb6",
       "public/assets/pbr/wood_planks_grey_rough_1k.jpg": "ef640502cec94bd2b6500e252891a778a7a721be16b5536d4efc9fe4d99b12aa",
-      "public/assets/site-surfaces/service-yard-albedo.jpg": "2d91e140a8743a299d546c5a14c4428e0fdf9b226534dd8ebafb297226b28a0e",
+      "public/assets/site-surfaces/service-yard-albedo.jpg": "07f8e0d48bfcce3a82d68e852d3721ec5bc6b3c6d9297fd36f2477bdb6e9343d",
       "public/assets/site-surfaces/service-yard-edge-diff.jpg": "fdfd6b118651f90e5f9b10c183f8e8d317e277e6995bcf8bdab279a184cac56c",
       "public/assets/site-surfaces/service-yard-edge-nor_gl.jpg": "47a87fc15addb8ba6bc14fd0e3e1be7969760f4597c4c382f77fa05a46ec5dd2",
       "public/assets/site-surfaces/service-yard-edge-rough.jpg": "65427023ddfe0e3f9fe97da76285157644387e90c51b2219999f1de63b07cf98",
-      "public/assets/site-surfaces/service-yard-response.png": "4a838ded50d48e6ea8a0bcdad11fcc1d02c25811e38fc3c20ceb7fd59a4f9180",
+      "public/assets/site-surfaces/service-yard-response.png": "49e7ab6304c7778ca41f36a8b1ede7ed401a5e9d93f8279bb10898891e9d0984",
       "public/assets/surface-response/aerial_asphalt_01_2k.png": "bf2dfeb78a997d6997b992fb44f935e866d034a121b4c5b85f72d5e336017b89",
       "public/assets/surface-response/asphalt_02_1k.png": "a96bb6ad3ad0de5f0b1a0c182839af6bbd715811614c3f2d3083cbfb656199d4",
       "public/assets/surface-response/brushed_concrete_1k.png": "1150e590f9b37b6afbde1b64bfbcda5de99ababdd014c18a258ec7787d3a4e2a",
@@ -90,6 +90,7 @@
       "public/assets/vegetation/island_tree_02/textures/island_tree_02_leaves_nor_gl_1k.jpg": "07ba461c0c95da4e49a42981766bdb6191d4c3c4d815796c082266dcc3cecdb8",
       "public/assets/vegetation/island_tree_02/textures/island_tree_02_leaves_rgba_1k.png": "c91b5faccb1554fd83d05b81f528c67b9591d22438f8584e115ff6d965f61b68",
       "public/assets/vegetation/island_tree_02/textures/island_tree_02_nor_gl_1k.jpg": "1580d5a42d02f4ede51bfb03972ab0aef3d8acafbd3692276879171007bb70ec",
+      "public/assets/vegetation/sea-grape/leaf.png": "50175e261b247fb95e21b430fa7f543614b5ef9a6bf44737d46888560e110d57",
       "public/assets/vegetation/station-oak/sprigs.png": "c8e8df2e3fd58cdb813e262143bfc324b2245ce91151c2f0993ee30fc83ff828"
     },
     "stationOak": [
@@ -179,19 +180,19 @@
     ]
   ],
   "yardReflectance": {
-    "albedo": "2d91e140a8743a299d546c5a14c4428e0fdf9b226534dd8ebafb297226b28a0e",
-    "response": "4a838ded50d48e6ea8a0bcdad11fcc1d02c25811e38fc3c20ceb7fd59a4f9180",
+    "albedo": "07f8e0d48bfcce3a82d68e852d3721ec5bc6b3c6d9297fd36f2477bdb6e9343d",
+    "response": "49e7ab6304c7778ca41f36a8b1ede7ed401a5e9d93f8279bb10898891e9d0984",
     "areaAverageMetres": 1
   },
   "source": "Actual static service yard, marina, terrain height field, trees and shrubs with covered leaf area, authored RGB and photographic mean albedo. Moving objects are receivers. Grass below voxel scale is represented by its ground reflectance.",
   "units": "Dimensionless first-diffuse-hit transfer; runtime sky E and direct normal E match the scene lighting.",
   "stats": {
-    "triangles": 1897979,
-    "surfaceSamples": 5852601,
-    "occupiedCells": 104159,
-    "secondarySurfaces": 253661
+    "triangles": 3915686,
+    "surfaceSamples": 10733701,
+    "occupiedCells": 109863,
+    "secondarySurfaces": 263070
   },
-  "bytes": 3910881,
+  "bytes": 3922512,
   "uncompressedBytes": 7335674,
-  "sha256": "a4f431b8f6d292906fabdf5646fc82264030cac9119323a0d464251dc1f1d51d"
+  "sha256": "777f05ef6cc58a4683f990a8caeec9dd327bc7639cb2a9cda213d4d5d83e6d97"
 }

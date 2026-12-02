@@ -19,6 +19,9 @@ export function serviceYardTexture(channel:'albedo'|'response'): Texture {
 export function yardEdgeTexture(channel:'diff'|'nor_gl'|'rough'): Texture {
   return loadMaterialTexture(`/assets/site-surfaces/service-yard-edge-${channel}.jpg`,channel==='diff');
 }
+export function seaGrapeTexture():Texture {
+  return loadMaterialTexture('/assets/vegetation/sea-grape/leaf.png',true);
+}
 export function stationOakSprigTexture():Texture {
   const texture = loadMaterialTexture('/assets/vegetation/station-oak/sprigs.png',true);
   if (!sprigMipPromise && typeof window !== 'undefined') {

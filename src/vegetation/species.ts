@@ -1,3 +1,4 @@
+import { seaGrapeFoliage } from './sea-grape';
 import { Color, Vector3 } from 'three';
 import { PlantGeometry } from './geometry';
 import { seededRandom } from '../core/random';
@@ -108,10 +109,14 @@ export function makeBroadleaf(seed: number, species: 'oak' | 'grape' | 'scrub', 
     }
   }
   clusters.push({ position: new Vector3(.2, height, -.1), radius: crownWidth * .38 });
+  if(species==='grape'){
+    const foliage=seaGrapeFoliage(clusters,bark,height,random);
+    return {bark:bark.build(),leaves:foliage,height};
+  }
   // Each alpha-tested cluster contains dozens of physically small leaves; layering
   // these supplies leaf area without inflating individual leaf geometry to metre size.
-  const leafCount = species === 'grape' ? 420 : 230;
-  const palette = species === 'grape' ? ['#58794c', '#688051', '#476c43', '#77864e'] : ['#647342', '#788350', '#5b6f48'];
+  const leafCount = 230;
+  const palette = ['#647342', '#788350', '#5b6f48'];
   const envelopeNormals: Vector3[] = [];
   for (let i = 0; i < leafCount; i++) {
     const cluster = clusters[i % clusters.length];
@@ -121,7 +126,7 @@ export function makeBroadleaf(seed: number, species: 'oak' | 'grape' | 'scrub', 
     const spread = Math.sqrt(1 - v * v);
     const p = cluster.position.clone().add(new Vector3(Math.cos(theta) * spread * r, v * r * .72, Math.sin(theta) * spread * r));
     const dir = random() * Math.PI * 2;
-    const size = species === 'grape' ? .95 + random() * .34 : .54 + random() * .26;
+    const size = .54 + random() * .26;
     const twigShade = .83 + .15 * Math.min(1, Math.hypot(p.x, p.z) / crownWidth) + random() * .13;
     const color = new Color(palette[i % palette.length]).multiplyScalar(twigShade);
     // Each card stands for a volume of small leaves. Relight it partly from

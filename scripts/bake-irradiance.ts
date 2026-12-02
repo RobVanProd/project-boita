@@ -170,7 +170,7 @@ function voxelize(root:Object3D){
     if(included){
       const digest=geometry.digest('hex');
       provenance.geometry.update(digest);provenance.materials.update(JSON.stringify(info));
-      if(g.userData.scaffoldTriangles||info.source?.endsWith('/station-oak/sprigs.png')){
+      if(g.userData.scaffoldTriangles||g.userData.stationSprigs){
         provenance.stationOak.push({...info,instances:included,triangles:(ix?.count??pos.count)/3,geometrySha256:digest});
       }
     }

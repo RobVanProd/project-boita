@@ -123,13 +123,52 @@ def bake():
     f=mineral[:,:,None]
     linear=lambda c: np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
     albedo=linear(a)*(1-.13*tires[:,:,None])*(1-f)+(linear(g)*shell[:,:,None]+linear(gray)*(1-shell[:,:,None]))*f
+    normal=ra[:,:,:2]*(1-f)+(rg[:,:,:2]*shell[:,:,None]+gray_normal*(1-shell[:,:,None]))*f
+    rough=((np.maximum(.1,ra[:,:,2]-.09*tires)**4)*(1-mineral)+((rg[:,:,2]**4)*shell+(gray_rough**4)*(1-shell))*mineral)**.25
+
+    # Paving was patched along three failures in the turning aisle. Each
+    # repair ends inside intact asphalt. The old binder breaks through at the
+    # edge, then the new mix supplies its own aggregate, roughness and slopes.
+    patch = np.zeros_like(mineral)
+    for path,width in [
+        ([(-60.4,-41.8),(-60.7,-39.9),(-60.2,-37.6),(-60.8,-36.7)], .72),
+        ([(-46.8,-9.4),(-48.8,-10.3),(-50.3,-11.7),(-51.0,-13.7),(-52.1,-14.9)], .66),
+        ([(-46.5,.8),(-48.8,.35),(-51.4,-.62),(-53.2,-1.00)], .52)
+    ]:
+        center=route_distance(x,z,path)
+        width_field=width*(.41+1.04*noise(x,z,1.71,21))
+        edge=center-width_field+(noise(x,z,.51,52)-.5)*.39+(grain-.5)*.22
+        patch=np.maximum(patch,(1-smooth(-.09,.10,edge))*(1-.30*mineral))
+    fresh=scan(ASSETS/'pbr/asphalt_02_diff_1k.jpg',x,z,3.0,-1.4,.85)
+    patch_response=scan(ASSETS/'surface-response/asphalt_02_1k.png',x,z,3.0,-1.4,.85)
+    albedo=albedo*(1-patch[:,:,None])+linear(fresh)*patch[:,:,None]*(.67+.22*weather[:,:,None])
+    normal=normal*(1-patch[:,:,None])+patch_response[:,:,:2]*patch[:,:,None]
+    rough=(rough**4*(1-patch)+(patch_response[:,:,2]-.08-.09*tires).clip(.34,.95)**4*patch)**.25
+    mineral*=1-patch
+
+    # Oil under parked engines and beside the outboard service bench seeps
+    # into the real aggregate. The transparent perimeter has no other surface.
+    oil=np.zeros_like(rough)
+    rng=np.random.default_rng(173)
+    def spot(px,pz,rx,rz,strength):
+        radius=np.hypot((x-px)/rx,(z-pz)/rz)
+        return strength*(1-smooth(.06,1,radius+.15*(grain-.5)))
+    for slot in [-47.6,-42.1,-33.8,-22.8,-17.4,1.1,6.6]:
+        oil=np.maximum(oil,spot(-64.3,slot,2.28,1.05,.16))
+        for _ in range(10):
+            radius=.06+.42*rng.random()**2
+            oil=np.maximum(oil,spot(-62.9+(rng.random()-.5)*1.1,slot+(rng.random()-.5)*.87,
+                                    1.3*radius,radius,.24+.54*rng.random()))
+    for _ in range(18):
+        oil=np.maximum(oil,spot(-46.8+(rng.random()-.5)*2.2,-26.6+(rng.random()-.5)*2.8,
+                                .12+rng.random()*.58,.12+rng.random()*.35,.19+.45*rng.random()))
+    albedo*=1-oil[:,:,None]*np.array([.54,.62,.69],dtype=np.float32)
+    rough=(rough**4*(1-oil)+.36**4*oil)**.25
     srgb=np.where(albedo<=.0031308,albedo*12.92,1.055*albedo**(1/2.4)-.055)
     out=ASSETS/'site-surfaces'
     out.mkdir(exist_ok=True)
     pixels=lambda image: np.clip(np.rint(image*255),0,255).astype('uint8')
     Image.fromarray(pixels(srgb)).save(out/'service-yard-albedo.jpg',quality=93,subsampling=0)
-    normal=ra[:,:,:2]*(1-f)+(rg[:,:,:2]*shell[:,:,None]+gray_normal*(1-shell[:,:,None]))*f
-    rough=((np.maximum(.1,ra[:,:,2]-.09*tires)**4)*(1-mineral)+((rg[:,:,2]**4)*shell+(gray_rough**4)*(1-shell))*mineral)**.25
     packed=np.dstack((normal,rough,.5+.5*mineral))
     Image.fromarray(pixels(packed)).save(out/'service-yard-response.png',optimize=True)
     def record(name):
@@ -147,7 +186,7 @@ def bake():
             image=image.convert('L')
         image.save(out/name,quality=91,subsampling=0)
         edge_maps[channel]=record(name)
-    manifest={'edge':edge_maps,'generator':'scripts/bake_service_yard.py','sources':['aerial_asphalt_01','sandy_gravel_02','gravel_floor_02'],
+    manifest={'edge':edge_maps,'generator':'scripts/bake_service_yard.py','sources':['aerial_asphalt_01','sandy_gravel_02','gravel_floor_02','asphalt_02'],
               'license':'CC0-1.0','boundsXZ':[-73,-59,-33,15],'pixelsPerMetre':DENSITY,
               'albedo':record('service-yard-albedo.jpg'),'response':record('service-yard-response.png')}
     (ROOT/'assets/service-yard.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8')

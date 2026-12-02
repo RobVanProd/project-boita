@@ -1,0 +1,30 @@
+{
+  "captures": [
+    {
+      "bundle": "1b0800890d2f5efda3e97ee6c30b964ba0175f03a6ea22aa88b3242f41078ef9",
+      "cameraRecipe": "2413ccf78694bad752c331e2b6d97a4fca94dcd8dd89ba07811b5842b15fcc5f",
+      "image": "workshop.png",
+      "sha256": "1c045b6fc65841ebecf6090764e73590100bcc2d2a5f0704572dc283b16f2a46"
+    },
+    {
+      "bundle": "9c182b15e2d887056abb9300904e2ec8ac9d5bd70f2e824c19e2ed07d015d431",
+      "cameraRecipe": "2413ccf78694bad752c331e2b6d97a4fca94dcd8dd89ba07811b5842b15fcc5f",
+      "image": "workshop.png",
+      "sha256": "3f5ab9635ea1c22dd4103ff46dc148e52ec275ff698a9b851396d805d71ee250"
+    }
+  ],
+  "lowerCrop": [
+    638,
+    675,
+    1612,
+    1004
+  ],
+  "bakeTriangles": {
+    "prior": 2822891,
+    "allWoodlandTwigs": 7356363,
+    "compactWoodlandTwigs": 3915686
+  },
+  "fieldSha256": "777f05ef6cc58a4683f990a8caeec9dd327bc7639cb2a9cda213d4d5d83e6d97",
+  "registeredCamera": "workshop",
+  "stage": "After image uses full woodland twig experiment. Compact production geometry and shortened western paving repair require a repeat image."
+}

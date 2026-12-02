@@ -1,0 +1,11 @@
+{
+  "asset": "Coccoloba uvifera leaf",
+  "author": "Forest and Kim Starr",
+  "source": "https://commons.wikimedia.org/wiki/File:Starr_031108-0019_Coccoloba_uvifera.jpg",
+  "license": "CC BY 3.0",
+  "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
+  "sourceSha256": "f67bdb5b9ed493e7e68b675ac22436832d5e6bdca0de59250a6619838f1dda05",
+  "changes": "Traced the outline, cropped the background, resampled and registered the petiole to the BIOTA leaf mesh. Source daylight pigmentation is an appearance approximation.",
+  "output": "public/assets/vegetation/sea-grape/leaf.png",
+  "sha256": "50175e261b247fb95e21b430fa7f543614b5ef9a6bf44737d46888560e110d57"
+}

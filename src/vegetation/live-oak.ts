@@ -66,8 +66,31 @@ function connectShoots(wood:PlantGeometry, root:Vector3, shoots:Shoot[], bark:Co
   }
 }
 
+/** Outside the specimen crown a terminal twig is only millimetres wide.
+ * Share one short leader per group and taper its last four millimetres into
+ * each photographed stem. Three faces keep the twig visible from every side. */
+function connectWoodlandShoots(wood:PlantGeometry, root:Vector3, shoots:Shoot[], bark:Color) {
+  if (!shoots.length) return;
+  const centroid = new Vector3();
+  for (const shoot of shoots) centroid.add(shoot.base);
+  const joint = root.clone().lerp(centroid.divideScalar(shoots.length), .6);
+  if (joint.distanceToSquared(root) > .00001)
+    wood.tube([root,joint],[.012+.001*shoots.length,.011],bark,4);
+  for (const {base} of shoots) {
+    const axis = base.clone().sub(joint).normalize();
+    const side = new Vector3().crossVectors(axis, Math.abs(axis.y)<.9 ? new Vector3(0,1,0) : new Vector3(1,0,0)).normalize();
+    const tip = wood.vertex(base,bark,.5,1);
+    const ring:number[]=[];
+    for(let k=0;k<3;k++) {
+      const offset=side.clone().applyAxisAngle(axis, k*Math.PI*2/3);
+      ring.push(wood.vertex(joint.clone().addScaledVector(offset,.008),bark,k/3,0));
+    }
+    for(let k=0;k<3;k++) wood.indices.push(ring[k],ring[(k+1)%3],tip);
+  }
+}
+
 /** Open-grown, forked woodland and wind-swept forms of the same coastal live oak. */
-export function makeLiveOak(seed: number, reduced: boolean, connectedCrown = false): PlantVariant {
+export function makeLiveOak(seed: number, reduced: boolean, connectedCrown = false, woodlandSprays = false): PlantVariant {
   const rng = seededRandom(seed), habit = seed % 3;
   const height = [8.7, 7.3, 8.1][habit] * (.95 + rng() * .12);
   const reach = height * [.58, .82, .72][habit];
@@ -140,7 +163,7 @@ export function makeLiveOak(seed: number, reduced: boolean, connectedCrown = fal
   const palette = ['#485c35', '#536b3c', '#5d7340', '#637747'].map(tone => new Color(tone));
   const count = reduced ? 400 : 670;
   const guides: Vector3[] = [];
-  const shoots=connectedCrown?masses.map(()=>[] as Shoot[]):null;
+  const shoots=connectedCrown||woodlandSprays?masses.map(()=>[] as Shoot[]):null;
   for (let i = 0; i < count; i++) {
     const m = masses[i % masses.length], a = rng() * Math.PI * 2, v = rng() * 2 - 1, r = Math.cbrt(rng());
     const horizontal = Math.sqrt(1 - v * v), along = Math.cos(a) * horizontal, across = Math.sin(a) * horizontal;
@@ -174,14 +197,17 @@ export function makeLiveOak(seed: number, reduced: boolean, connectedCrown = fal
       shoots[i%masses.length].push({base,direction});
     }
   }
-  if(shoots)for(let i=0;i<masses.length;i++)connectShoots(wood,masses[i].center,shoots[i],bark);
+  if (shoots) {
+    const connect = connectedCrown ? connectShoots : connectWoodlandShoots;
+    for (let i=0;i<masses.length;i++) connect(wood,masses[i].center,shoots[i],bark);
+  }
   const leaves = foliage.build(), normals = leaves.getAttribute('normal'), face = new Vector3(), guide = new Vector3();
   for (let i = 0; i < normals.count; i++) {
     face.fromBufferAttribute(normals, i); guide.copy(guides[Math.floor(i / 4)]);
     if (guide.dot(face) < 0) guide.negate();
     face.lerp(guide, .62).normalize(); normals.setXYZ(i, face.x, face.y, face.z);
   }
-  if(connectedCrown)attachCards(leaves,height);
+  if(connectedCrown||woodlandSprays)attachCards(leaves,height);
   const twigs=wood.build();
   if(!scaffold)return {bark:twigs,leaves,height};
   const barkGeometry=mergeGeometries([scaffold.geometry,twigs])!;

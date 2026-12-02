@@ -6,7 +6,7 @@ export const stationSprigGuides = (geometry: BufferGeometry) => originals.get(ge
 
 /** Two folded, divergent shoots share each woody terminal. Each atlas tile
  * contains photographed blades 21–39 pixels long in a 512-pixel spray. */
-export function stationFoliage(guides: BufferGeometry, height: number) {
+export function stationFoliage(guides: BufferGeometry, height: number, woodland = false) {
   const rng = seededRandom(801671),
     source = guides.attributes.position,
     color = guides.attributes.color;
@@ -16,6 +16,7 @@ export function stationFoliage(guides: BufferGeometry, height: number) {
     uvs: number[] = [],
     bends: number[] = [],
     indices: number[] = [];
+  const columns = woodland ? 2 : 3;
   for (let i = 0; i < count; i++) {
     const get = (j: number) => new Vector3().fromBufferAttribute(source, 4 * i + j);
     const right = get(1).sub(get(0)),
@@ -40,8 +41,8 @@ export function stationFoliage(guides: BufferGeometry, height: number) {
       const tile = (i + wing + Math.floor(rng() * 3)) % 4,
         first = positions.length / 3;
       for (let y = 0; y < 3; y++)
-        for (let x = 0; x < 3; x++) {
-          const u = x * 0.5,
+        for (let x = 0; x < columns; x++) {
+          const u = x / (columns - 1),
             v = y * 0.5;
           const p = root
             .clone()
@@ -54,9 +55,9 @@ export function stationFoliage(guides: BufferGeometry, height: number) {
           uvs.push(((tile % 2) + u) / 2, (1 - Math.floor(tile / 2) + v) / 2);
         }
       for (let y = 0; y < 2; y++)
-        for (let x = 0; x < 2; x++) {
-          const a = first + y * 3 + x;
-          indices.push(a, a + 1, a + 3, a + 1, a + 4, a + 3);
+        for (let x = 0; x < columns - 1; x++) {
+          const a = first + y * columns + x;
+          indices.push(a, a + 1, a + columns, a + 1, a + columns + 1, a + columns);
         }
     }
   }
@@ -72,6 +73,7 @@ export function stationFoliage(guides: BufferGeometry, height: number) {
   geom.computeVertexNormals();
   geom.computeBoundingBox();
   geom.computeBoundingSphere();
+  geom.userData.stationSprigs = !woodland;
   originals.set(geom, guides);
   geom.addEventListener('dispose', () => guides.dispose());
   return geom;
