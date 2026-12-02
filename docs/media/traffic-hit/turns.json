@@ -1,0 +1,66 @@
+[
+  {
+    "time": 10.3,
+    "side": 0,
+    "steering": 3.0657224056571017,
+    "vertices": 2225,
+    "maxDistanceM": 0,
+    "maxBindPoseOffsetM": 0.19277448471121533
+  },
+  {
+    "time": 10.3,
+    "side": 1,
+    "steering": 3.0657224056571017,
+    "vertices": 2225,
+    "maxDistanceM": 0,
+    "maxBindPoseOffsetM": 0.21775209417522243
+  },
+  {
+    "time": 42,
+    "side": 0,
+    "steering": -0.0009732079075938689,
+    "vertices": 2225,
+    "maxDistanceM": 0,
+    "maxBindPoseOffsetM": 0.001439597646812833
+  },
+  {
+    "time": 42,
+    "side": 1,
+    "steering": -0.0009732079075938689,
+    "vertices": 2225,
+    "maxDistanceM": 0,
+    "maxBindPoseOffsetM": 0.0010968690031276068
+  },
+  {
+    "time": 46.3,
+    "side": 0,
+    "steering": 0.003609824030284466,
+    "vertices": 2225,
+    "maxDistanceM": 0,
+    "maxBindPoseOffsetM": 0.0007744612091118622
+  },
+  {
+    "time": 46.3,
+    "side": 1,
+    "steering": 0.003609824030284466,
+    "vertices": 2225,
+    "maxDistanceM": 0,
+    "maxBindPoseOffsetM": 0.0007744602318143554
+  },
+  {
+    "time": 68.05,
+    "side": 0,
+    "steering": 3.0607903563406955,
+    "vertices": 2225,
+    "maxDistanceM": 0,
+    "maxBindPoseOffsetM": 0.19201808459575723
+  },
+  {
+    "time": 68.05,
+    "side": 1,
+    "steering": 3.0607903563406955,
+    "vertices": 2225,
+    "maxDistanceM": 0,
+    "maxBindPoseOffsetM": 0.21684139259710955
+  }
+]

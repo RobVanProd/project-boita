@@ -12,6 +12,7 @@ import {
   PerspectiveCamera,
   RenderTarget,
   Scene,
+  SkinnedMesh,
   Vector2,
   Vector3,
 } from 'three';
@@ -36,6 +37,7 @@ import {
   vec4,
 } from 'three/tsl';
 import type { Atmosphere } from './environment';
+import { createTrafficReflectionDonor } from './traffic-reflection-donor';
 
 type StandardReceiver = (MeshStandardNodeMaterial | MeshStandardMaterial) & {
   setupLightingModel?: MeshStandardNodeMaterial['setupLightingModel'];
@@ -148,7 +150,9 @@ export class TrafficReflections {
       t.generateMipmaps = true;
       t.minFilter = LinearMipMapLinearFilter;
     }
-    this.mrt = mrt({ output, trafficHit: vec4(positionWorld, 1) });
+    // r181 WebGPU clears every secondary MRT to (0,0,0,1). Store empty-space
+    // fraction in alpha so filtering the attachment preserves true hit coverage.
+    this.mrt = mrt({ output, trafficHit: vec4(positionWorld, 0) });
     this.mrt.name = 'Reflected vehicles';
     const project = (w: Node) => {
       const p = this.mirrorVP.mul(vec4(w, 1));
@@ -161,8 +165,10 @@ export class TrafficReflections {
         const mirrorRay = reflect(eyeRay, normalWorld).toVar();
         If(this.enable.greaterThan(0), () => {
           const base = project(positionWorld).toVar();
-          const directHit = texture(this.target.textures[1], base).level(float(0)).toVar();
-          const neighborhood = texture(this.target.textures[1], base).level(float(3)).toVar();
+          const directSample = texture(this.target.textures[1], base).level(float(0)).toVar();
+          const nearbySample = texture(this.target.textures[1], base).level(float(3)).toVar();
+          const directHit = vec4(directSample.xyz, directSample.a.oneMinus());
+          const neighborhood = vec4(nearbySample.xyz, nearbySample.a.oneMinus());
           const hit = mix(neighborhood, directHit, directHit.a).toVar();
           const distance = hit.xyz.div(hit.a.max(0.0001)).sub(positionWorld).length().toVar();
           const point = positionWorld.add(mirrorRay.mul(distance));
@@ -238,16 +244,15 @@ export class TrafficReflections {
         (o.layers.mask & 1) === 0
       )
         return;
-      const shell = new Mesh(o.geometry, o.material);
-      shell.name = o.name;
-      shell.matrixAutoUpdate = false;
+      const shell = createTrafficReflectionDonor(o);
       const parents: Group[] = [];
       for (let p = o.parent; p && p !== this.cars; p = p.parent) parents.push(p as Group);
       this.names.add(o.material.name);
       added.push(o);
       const owner = parents.at(-1);
       let bundle: BundleGroup | undefined;
-      if (owner && root === this.cars && !o.material.transmission && !o.material.transmissionNode) {
+      if (owner && root === this.cars && !(o instanceof SkinnedMesh) && !o.morphTargetInfluences?.length &&
+          !o.material.transmission && !o.material.transmissionNode) {
         bundle = this.bundleOwners.get(owner);
         if (!bundle) {
           bundle = new BundleGroup();
@@ -309,8 +314,7 @@ export class TrafficReflections {
         !this.names.has(o.userData.sourceMaterial ?? o.material.name)
       )
         return;
-      const m = new Mesh(o.geometry, o.material);
-      m.matrixAutoUpdate = false;
+      const m = createTrafficReflectionDonor(o);
       m.matrix.copy(o.matrixWorld);
       this.subsetMeshes.push(m);
       this.donors.add(m);

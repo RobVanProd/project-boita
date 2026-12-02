@@ -1,0 +1,38 @@
+{
+  "control": "3231828941e8e5ae7bb0e8f2042ae5d8295fe03d22f14a60b0f83c1c586d4f9f",
+  "candidate": "f6e0647043d5db9d163ede48c50db215770f42fe279f1a12fdec5717071a00de",
+  "arms": [
+    {
+      "arm": 0,
+      "poses": 10,
+      "verticesPerPose": 17,
+      "maxPositionErrorM": 0,
+      "maxOffsetFromBindPoseM": 0.0016316561044928315
+    },
+    {
+      "arm": 1,
+      "poses": 10,
+      "verticesPerPose": 17,
+      "maxPositionErrorM": 0,
+      "maxOffsetFromBindPoseM": 0.0016318269700947691
+    }
+  ],
+  "poses": [
+    {
+      "pose": "driver-isolated",
+      "coverageBefore": 506,
+      "coverageAfter": 507,
+      "silhouetteChangedPixels": 5,
+      "sharedHitShiftAbove2cm": 4,
+      "maximumSharedShiftM": 0.03125
+    },
+    {
+      "pose": "driver-whole",
+      "coverageBefore": 213621,
+      "coverageAfter": 213621,
+      "silhouetteChangedPixels": 0,
+      "sharedHitShiftAbove2cm": 0,
+      "maximumSharedShiftM": 0.0
+    }
+  ]
+}

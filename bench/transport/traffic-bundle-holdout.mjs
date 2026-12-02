@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const [origin, folder, expected] = process.argv.slice(2);
+const [origin, folder, expected, mode = 'traffic'] = process.argv.slice(2);
+if (!['traffic', 'driver'].includes(mode)) throw Error('Use traffic or driver mode');
 const url = new URL(origin);
 if (!['localhost', '127.0.0.1'].includes(url.hostname) || !folder || !/^[a-f0-9]{64}$/.test(expected)) {
   throw Error('Supply local release, output and expected module SHA-256');
@@ -52,7 +53,8 @@ try {
       d.backend !== 'webgpu' ||
       d.adapter.architecture !== 'rdna-3' ||
       d.internalResolution.width !== 1920 ||
-      d.internalResolution.height !== 1080 || d.quality !== 'high'
+      d.internalResolution.height !== 1080 ||
+      d.quality !== 'high'
     )
       throw Error('Native fleet unavailable');
     await t.stopLoop();
@@ -131,24 +133,71 @@ try {
         beauty: window.__mirrorImage,
       };
     };
+    window.__driverMirror = (isolated) => {
+      const source = [...mirror.actual.keys()].find((mesh) => mesh.isSkinnedMesh);
+      if (!source) throw Error('Released skinned driver missing');
+      const time = 46.3;
+      clock(time);
+      fleet.updateMatrixWorld(true);
+      const center = source.position.clone().set(0, 0, 0),
+        vertex = source.position.clone();
+      const count = source.geometry.attributes.position.count;
+      for (let i = 0; i < 64; i++)
+        center.add(
+          source
+            .getVertexPosition(Math.floor((i * (count - 1)) / 63), vertex)
+            .applyMatrix4(source.matrixWorld),
+        );
+      center.multiplyScalar(1 / 64);
+      t.camera.position.set(center.x + 3, center.y + 1.1, center.z + 3);
+      t.camera.lookAt(center.x, 2 * mirror.roadHeight - center.y, center.z);
+      t.camera.updateMatrixWorld(true);
+      clock(time);
+      mirror.setDonorSubset(isolated ? source : null);
+      t.pipeline.render();
+      window.__mirrorImage = r.domElement.toDataURL().split(',')[1];
+      return {
+        time,
+        eye: t.camera.matrixWorld.toArray(),
+        projection: t.camera.projectionMatrix.toArray(),
+        center: center.toArray(),
+        isolated,
+      };
+    };
     window.__mirrorSkinWitness = () => {
       const rows = [];
       for (const [source, entry] of mirror.actual) {
         if (!source.isSkinnedMesh) continue;
         const donor = entry.shell;
         const count = source.geometry.attributes.position.count;
-        let maxDistanceM = 0;
+        let maxDistanceM = 0,
+          maxBindPoseOffsetM = 0;
         const points = [];
         if (donor.isSkinnedMesh && donor.visible) {
           for (let i = 0; i < Math.min(17, count); i++) {
-            const vertex = Math.floor(i * (count - 1) / Math.min(16, Math.max(1, count - 1)));
-            const a = source.getVertexPosition(vertex, source.position.clone()).applyMatrix4(source.matrixWorld);
+            const vertex = Math.floor((i * (count - 1)) / Math.min(16, Math.max(1, count - 1)));
+            const local = source.getVertexPosition(vertex, source.position.clone());
+            const rest = source.position
+              .clone()
+              .fromBufferAttribute(source.geometry.attributes.position, vertex);
+            maxBindPoseOffsetM = Math.max(maxBindPoseOffsetM, local.distanceTo(rest));
+            const a = local.applyMatrix4(source.matrixWorld);
             const b = donor.getVertexPosition(vertex, donor.position.clone()).applyMatrix4(donor.matrixWorld);
-            maxDistanceM = Math.max(maxDistanceM, a.distanceTo(b)); points.push(b.toArray());
+            maxDistanceM = Math.max(maxDistanceM, a.distanceTo(b));
+            points.push(b.toArray());
           }
         }
-        rows.push({name:source.name, donorType:donor.type, drawn:donor.visible, sharedSkeleton:donor.skeleton===source.skeleton,
-          sameGeometry:donor.geometry===source.geometry, bundled:!!entry.bundle, maxDistanceM, points});
+        rows.push({
+          name: source.name,
+          donorType: donor.type,
+          drawn: donor.visible,
+          sharedSkeleton: donor.skeleton === source.skeleton,
+          sameGeometry: donor.geometry === source.geometry,
+          bundled: !!entry.bundle,
+          maxDistanceM,
+          maxBindPoseOffsetM,
+          points,
+        });
       }
       return rows;
     };
@@ -160,8 +209,10 @@ try {
       bundleCount: mirror.bundleOwners?.size ?? 0,
     };
   }, recipe);
-  const records = [], skinSamples = [];
-  async function shot(label, state) {
+  const records = [],
+    skinSamples = [];
+  const driverRecords = [];
+  async function shot(label, state, target = records) {
     const { width, height, radiance, hit, beauty } = await page.evaluate(() => window.__mirrorRead());
     for (const [suffix, data] of [
       ['radiance.rgba16f.gz', radiance],
@@ -170,13 +221,13 @@ try {
     ]) {
       await writeFile(path.join(folder, label + '.' + suffix), Buffer.from(data, 'base64'));
     }
-    records.push({ label, width, height, state });
-    skinSamples.push({label, rows:await page.evaluate(()=>window.__mirrorSkinWitness())});
+    target.push({ label, width, height, state });
+    skinSamples.push({ label, rows: await page.evaluate(() => window.__mirrorSkinWitness()) });
   }
   for (let i = 0; i < recipe.frames; i++) {
     const sample = await page.evaluate(async (i) => {
       await new Promise(requestAnimationFrame);
-      return window.__mirrorStep(i, undefined, false, [0,44,66,83,119].includes(i));
+      return window.__mirrorStep(i, undefined, false, [0, 44, 66, 83, 119].includes(i));
     }, i);
     if ([0, 44, 66, 83, 119].includes(i)) await shot('transit-' + i, sample);
   }
@@ -193,10 +244,16 @@ try {
     );
     await shot('pickup-' + i, sample);
   }
+  if (mode === 'driver') {
+    for (const isolated of [true, false]) {
+      const state = await page.evaluate((isolated) => window.__driverMirror(isolated), isolated);
+      await shot(isolated ? 'driver-isolated' : 'driver-whole', state, driverRecords);
+    }
+  }
   if (errors.length) throw Error(errors.join('\n'));
   await writeFile(
     path.join(folder, 'manifest.json'),
-    JSON.stringify({ moduleSha, info, records, skinSamples }, null, 2) + '\n',
+    JSON.stringify({ moduleSha, info, records, skinSamples, driverRecords }, null, 2) + '\n',
   );
 } finally {
   await browser.close();

@@ -19,7 +19,9 @@ def manifest(folder):
 a, b = manifest(args.control), manifest(args.candidate)
 assert a["info"]["adapter"] == b["info"]["adapter"]
 assert a["info"]["assets"] == b["info"]["assets"] and a["info"]["assets"]
-assert a["info"]["bundleCount"] == 0 and b["info"]["bundleCount"] > 0
+if not args.inverse_empty_candidate:
+    assert a["info"]["bundleCount"] == 0
+assert b["info"]["bundleCount"] > 0
 assert len(a["records"]) == len(b["records"]) == 10
 rows = []
 for ar, br in zip(a["records"], b["records"]):
