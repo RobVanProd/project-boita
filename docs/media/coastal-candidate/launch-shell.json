@@ -1,0 +1,114 @@
+{
+  "old": {
+    "bundle": "abc139b7e4b92ea2d1f3ef13a540836863104af91edf02db53a97af5023deaa3",
+    "still": "617e0a5beb6d04326610d6b8dca0768d4876d27981235a80c9b84eef03943c5b",
+    "weather": "noon",
+    "time": 42,
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "quality": "high",
+    "dimensions": {
+      "width": 1920,
+      "height": 1080
+    },
+    "recipe": "2413ccf78694bad752c331e2b6d97a4fca94dcd8dd89ba07811b5842b15fcc5f"
+  },
+  "new": {
+    "bundle": "c7b434f1aea40ee5f4b6756417e662292e0ee59c75e1551145e594fd47df2b96",
+    "still": "51874a74057a07f7434e27edc075affa29a939900478acd0060060eea3e01a21",
+    "weather": "noon",
+    "time": 42,
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "quality": "high",
+    "dimensions": {
+      "width": 1920,
+      "height": 1080
+    },
+    "recipe": "2413ccf78694bad752c331e2b6d97a4fca94dcd8dd89ba07811b5842b15fcc5f"
+  },
+  "crop": [
+    815,
+    495,
+    1325,
+    815
+  ],
+  "before": {
+    "registration": "116 transverse sections at 5 cm spacing, 55 interior samples each. Vertical ray from y=3.5 m. First opaque shell or deck hit must be above y=0.20 m in local boat coordinates.",
+    "counts": {
+      "bow": {
+        "rays": 1210,
+        "open": 709
+      },
+      "port": {
+        "rays": 522,
+        "open": 192
+      },
+      "starboard": {
+        "rays": 522,
+        "open": 192
+      },
+      "transom": {
+        "rays": 385,
+        "open": 308
+      },
+      "cockpit": {
+        "rays": 3741,
+        "open": 28
+      }
+    }
+  },
+  "after": {
+    "registration": "116 transverse sections at 5 cm spacing, 55 interior samples each. Vertical ray from y=3.5 m. First opaque shell or deck hit must be above y=0.20 m in local boat coordinates.",
+    "counts": {
+      "bow": {
+        "rays": 1210,
+        "open": 0
+      },
+      "port": {
+        "rays": 522,
+        "open": 0
+      },
+      "starboard": {
+        "rays": 522,
+        "open": 0
+      },
+      "transom": {
+        "rays": 385,
+        "open": 0
+      },
+      "cockpit": {
+        "rays": 3741,
+        "open": 0
+      }
+    }
+  },
+  "additionalViews": {
+    "launch": "09c76f5261a412784ba6fddf190d053148b379a7cc3f418fee67feded14f1718",
+    "shoal": "eb24726df7e8f08120e32acdc8e526d8771270188bb8dc0ca131e81ff6b62fd6"
+  },
+  "motion": {
+    "mimeType": "video/webm;codecs=vp9",
+    "durationMs": 6016.400000001493,
+    "simulationEnd": 48.03350000000015,
+    "output": {
+      "width": 1920,
+      "height": 1080
+    },
+    "hardware": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "sha256": "77d134417fcdc2cb7741befd313cf7dc953a16ab1c39ebced1ae403653eb58ed"
+  }
+}

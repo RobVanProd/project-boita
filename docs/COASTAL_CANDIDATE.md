@@ -111,3 +111,11 @@ node --import tsx bench/transport/driver-rim-contact.ts bench/results/driver-inp
 ![Previous and current driver hands at the wheel, photographed from the same V5 cabin camera](media/coastal-candidate/driver-grip.jpg)
 
 These native V5 noon crops show the previous segmented arms and the fitted skin in the ordinary High render. The bend at the wrist and the gaps between individual fingers are visible at the same angle. Broad shadow bands across the sleeve and forearm remain under investigation. Both captures used the installed fleet, 64 settling frames and the same frozen time. Intervening scene changes also affect the image. [Native image hashes and camera settings](media/coastal-candidate/driver-grip-captures.json)
+
+### Launch cockpit and transom
+
+The earlier wake video shows water through the tip of the bow, inside the opposite rail and between the stern floor and outboard. Two rectangular deck pieces left parts of the hull uncovered. The production launch now has a moulded cockpit liner that joins the outer hull along its full outline. The raised casting deck meets the bow, and a closed motor well carries the transom brackets. The join uses the same cross-sections on both sides.
+
+![Native noon V4 camera, same simulation time, earlier and closed hull](media/coastal-candidate/launch-shell.jpg)
+
+In a 6,380-ray survey across the footprint, 1,429 earlier sightlines passed through or below the expected dry surface. All 6,380 hit the repaired boat above the registered height. A separate regression checks that every edge of the combined painted shell and moulded liner joins two opposing triangle edges, with outward winding and no degenerate faces. The registered camera, oblique launch view, overhead shoal view and real-time turn used native High on the RX 7800 XT. [Corrected six-second turn](media/coastal-candidate/launch-shell.mp4) · [Capture fingerprints and region counts](media/coastal-candidate/launch-shell.json) · [Survey script](../bench/transport/launch-coverage.ts) · [Geometry regression](../tests/launch-shell.test.ts)

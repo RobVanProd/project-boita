@@ -1,8 +1,9 @@
 import {
-  BoxGeometry, BufferGeometry, Color, CylinderGeometry, DoubleSide, Float32BufferAttribute,
+  BoxGeometry, Color, CylinderGeometry, DoubleSide,
   Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PointLight, SphereGeometry, TorusGeometry, Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { launchLines,launchShell } from './launch-shell';
 import { batchStatic } from '../world/geometry';
 
 /** An original six-metre centre-console working launch, bow +Z. */
@@ -15,26 +16,9 @@ export function createLaunch(): Group {
   const fabric = new MeshStandardMaterial({color: '#a5a896', roughness: .95});
   const glass = new MeshPhysicalMaterial({color: '#b5d1c9', roughness: .12, metalness: 0, transparent: true, opacity: .42, side: DoubleSide});
 
-  const zs = [-2.8, -2.1, -.7, .7, 1.8, 2.55, 3.0];
-  const widths = [1.05, 1.14, 1.17, 1.08, .78, .36, .015];
-  const topYs = [.62, .67, .70, .75, .83, .95, 1.04];
-  const keelYs = [-.42, -.5, -.57, -.52, -.34, .15, .91];
-  const positions: number[] = [], indices: number[] = [];
-  for (let i = 0; i < zs.length; i++) {
-    const w = widths[i], z = zs[i], y = topYs[i], bottom = keelYs[i];
-    // Chines keep an actual V hull, including a raised fine bow rather than a box.
-    positions.push(-w, y, z, -w * .91, .0 + Math.max(0, bottom), z, 0, bottom, z, w * .91, .0 + Math.max(0, bottom), z, w, y, z);
-  }
-  for (let i = 0; i < zs.length - 1; i++) for (let k = 0; k < 4; k++) {
-    const a = i * 5 + k, b = a + 5;
-    indices.push(a, b, a + 1, a + 1, b, b + 1);
-  }
-  indices.push(0, 1, 4, 1, 3, 4, 1, 2, 3);
-  // The longitudinal loft is enumerated stern-to-bow; face normals point outward.
-  for (let i = 0; i < indices.length; i += 3) [indices[i + 1], indices[i + 2]] = [indices[i + 2], indices[i + 1]];
-  const hullGeometry = new BufferGeometry(); hullGeometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
-  hullGeometry.setIndex(indices); hullGeometry.computeVertexNormals();
-  const hull = new Mesh(hullGeometry, hullPaint); boat.add(hull);
+  const {exterior,interior}=launchShell();
+  boat.add(new Mesh(exterior,hullPaint),new Mesh(interior,white));
+  const {z:zs,halfBeam:widths,sheer:topYs}=launchLines;
 
   function box(name: string, size: [number, number, number], position: [number, number, number], material: MeshStandardMaterial = white, radius = .04) {
     const mesh = new Mesh(new RoundedBoxGeometry(...size, 2, radius), material); mesh.name = name; mesh.position.set(...position);
@@ -44,9 +28,7 @@ export function createLaunch(): Group {
     const length = a.distanceTo(b); const mesh = new Mesh(new CylinderGeometry(radius, radius, length, 7), material);
     mesh.position.copy(a).lerp(b, .5); mesh.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), b.clone().sub(a).normalize()); boat.add(mesh); return mesh;
   }
-  box('Recessed sole', [1.94, .12, 3.7], [0, .30, -.65], white);
-  box('Bow casting deck', [1.28, .15, 1.25], [0, .64, 1.42], white);
-  box('Bow upholstered cushion', [1.04, .12, .62], [0, .80, 1.46], fabric, .06);
+  box('Bow upholstered cushion', [1.04, .12, .62], [0, .775, 1.46], fabric, .06);
   for (const side of [-1, 1]) {
     for (let i = 0; i < zs.length - 1; i++) {
       tube(new Vector3(widths[i] * side, topYs[i], zs[i]), new Vector3(widths[i + 1] * side, topYs[i + 1], zs[i + 1]), .065, white);
@@ -60,7 +42,7 @@ export function createLaunch(): Group {
     tube(new Vector3(side * 1.04, 1.1, .65), new Vector3(side * .73, 1.14, 1.5), .021, metal);
     tube(new Vector3(side * .73, 1.14, 1.5), new Vector3(side * .15, 1.33, 2.55), .021, metal);
   }
-  box('Centre console base', [.78, .88, .60], [0, .85, .05], white);
+  box('Centre console base', [.78, .93, .60], [0, .825, .05], white);
   const consoleTop = box('Sloped instrument console', [.77, .16, .58], [0, 1.30, -.03], white); consoleTop.rotation.x = -.16;
   const windshield = new Mesh(new BoxGeometry(.86, .59, .035), glass); windshield.position.set(0, 1.58, .28); windshield.rotation.x = -.13; boat.add(windshield);
   for (const x of [-.44, .44]) tube(new Vector3(x, 1.28, .26), new Vector3(x, 1.89, .36), .019, metal);
@@ -79,6 +61,11 @@ export function createLaunch(): Group {
   }
   box('Canvas T-top', [1.64, .08, 1.64], [0, 2.40, -.05], fabric, .05);
   tube(new Vector3(.55, 2.44, .2), new Vector3(.64, 3.07, .29), .009, metal);
+  // Twin clamp brackets bear against the closed transom and carry the motor.
+  for(const x of [-.16,.16]){
+    box('Outboard transom clamp', [.060,.21,.11], [x,.51,-2.80], metal,.012);
+    tube(new Vector3(x,.54,-2.82),new Vector3(x,.34,-3.01),.032,metal);
+  }
   box('Outboard engine cowling', [.57, .67, .52], [0, .42, -3.04], rubber, .14);
   box('Outboard drive leg', [.14, .66, .18], [0, -.20, -3.03], metal, .03);
   const prop = new Mesh(new TorusGeometry(.12, .026, 5, 9), metal); prop.position.set(0, -.48, -3.17); boat.add(prop);
