@@ -46,7 +46,7 @@ export function traceCabinExterior() {
     sources = new Map(),
     found = new Map(),
     alphaImages = new Map();
-  const unsupported = new Set();
+  const unsupported = new Set(), distances = new Map();
   const car = a.scene.getObjectByName('CarConcept-unbranded-licensed-hero'),
     excluded = new Set();
   car.traverse((o) => excluded.add(o));
@@ -188,6 +188,8 @@ export function traceCabinExterior() {
         if (hit) {
           const tag = sources.get(hit.object).name;
           found.set(tag, (found.get(tag) ?? 0) + 1);
+          if (!distances.has(tag)) distances.set(tag, []);
+          distances.get(tag).push(hit.distance);
         } else visible |= 1 << k;
       }
       captured.push({
@@ -214,6 +216,11 @@ export function traceCabinExterior() {
     candidates: [...new Set([...sources.values()].map((o) => o.name))],
     unsupported: [...unsupported],
     blockedDirectionsByFirstSurface: Object.fromEntries(found),
+    firstBlockerDistanceMeters: Object.fromEntries([...distances].map(([name, values]) => {
+      values.sort((a,b) => a-b);
+      return [name,{samples:values.length,min:values[0],median:values[Math.floor(values.length/2)],
+        p95:values[Math.floor(values.length*.95)],max:values.at(-1)}];
+    })),
     views: counts,
   };
 }

@@ -1,0 +1,62 @@
+--- a/src/renderer/cabin-sun.ts
++++ b/src/renderer/cabin-sun.ts
+@@ -8,7 +8,7 @@
+   Vector3,
+   type DepthTexture,
+ } from 'three';
+-import { PCFShadowFilter, uniform } from 'three/tsl';
++import { float, ivec2, renderGroup, textureLoad, uniform, vec2 } from 'three/tsl';
+ import type { Node } from 'three/webgpu';
+ import { CameraBoundCSMShadowNode } from './shadow-camera';
+
+@@ -18,11 +18,45 @@
+   shadow: object;
+   depthLayer: Node;
+ };
+-const comparisonKernel = PCFShadowFilter as unknown as (inputs: ComparisonInputs) => Node;
+-// r181 passes these four comparison inputs together although its declaration is positional.
+-function filteredCabinDepth(inputs: ComparisonInputs) {
+-  inputs.depthTexture.minFilter = inputs.depthTexture.magFilter = LinearFilter;
+-  return comparisonKernel(inputs);
++/** Warp depth comparison to the posed receiver plane at each sampled texel.
++ * A broad bias otherwise exchanges missing blockers for dark stripes on sloping skin. */
++function filteredCabinDepth({ depthTexture, shadowCoord, shadow }: ComparisonInputs) {
++  depthTexture.minFilter = depthTexture.magFilter = LinearFilter;
++  const {x,y} = (shadow as {mapSize:{x:number,y:number}}).mapSize;
++  const mapSize = vec2(x,y);
++  const uv = shadowCoord.xy.mul(mapSize).sub(.5).toVar();
++  const uvX = uv.dFdx().toVar(), uvY = uv.dFdy().toVar();
++  const zX = shadowCoord.z.dFdx(), zY = shadowCoord.z.dFdy();
++  const det = uvX.x.mul(uvY.y).sub(uvX.y.mul(uvY.x)).toVar();
++  const slope = vec2(zX.mul(uvY.y).sub(zY.mul(uvX.y)),
++    zY.mul(uvX.x).sub(zX.mul(uvY.x))).div(det.abs().max(1e-8)).mul(det.sign()).toVar();
++  const camera = (shadow as {camera: {right:number,left:number,far:number,near:number}}).camera;
++  const width = uniform(1).setGroup(renderGroup).onRenderUpdate(() => camera.right - camera.left);
++  const range = camera.far - camera.near;
++  const gapAt = (at:Node) => {
++    const cell = at.add(.5).floor().toVar();
++    const address = ivec2(cell.clamp(vec2(0), mapSize.sub(1)));
++    const depth = textureLoad(depthTexture, address).r;
++    const surface = shadowCoord.z.add(cell.sub(uv).dot(slope).clamp(-.0002,.0002));
++    return surface.sub(depth).mul(range);
++  };
++  const centerGap = gapAt(uv).toVar();
++  let length:Node=float(0), count:Node=float(0);
++  for (const [x,y] of [[0,0],[-2,0],[2,0],[0,-2],[0,2],[-4,-4],[-4,4],[4,-4],[4,4]]) {
++    const g = (x || y ? gapAt(uv.add(vec2(x,y))) : centerGap).toVar();
++    const hit = g.greaterThan(.001).toFloat();
++    length=length.add(g.clamp(0,20).mul(hit));count=count.add(hit);
++  }
++  const distance = centerGap.greaterThan(.001).and(centerGap.lessThan(.18))
++    .select(centerGap,length.div(count.max(1))).toVar();
++  const sourceRadius = distance.mul(Math.tan(.266 * Math.PI / 180)).mul(mapSize.x).div(width).min(12).toVar();
++  let clear:Node=centerGap.lessThanEqual(0).toFloat();
++  for (let i=0;i<12;i++){
++    const angle=i*2.39996323, unit=Math.sqrt((i+.5)/12);
++    const offset=vec2(Math.cos(angle)*unit,Math.sin(angle)*unit).mul(sourceRadius);
++    clear=clear.add(gapAt(uv.add(offset)).lessThanEqual(0).toFloat());
++  }
++  return clear.div(13);
+ }
+
+ /** Driver materials retain the street shadow outside close viewing distance. */
