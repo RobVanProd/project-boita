@@ -106,7 +106,7 @@ for (const lighting of cases) {
           ? await json(path.join(out, "back", "leaves.json"))
           : [];
     const run = await page.evaluate(
-      async ({ lighting, leaf, mid, useReceiver, useAtlas, compareMips, diffuseSheet, matte, pairedShadows, clearAir, phaseReference }) => {
+      async ({ lighting, leaf, mid, useReceiver, useAtlas, compareMips, diffuseSheet, matte, pairedShadows, clearAir, phaseReference, receiverOnly, liveSolar }) => {
         const a = window.__BIOTA_TRANSPORT__,
           s = await window.__OAK_OPEN__(),
           d = window.__BIOTA__.getDiagnostics(false);
@@ -158,11 +158,17 @@ for (const lighting of cases) {
           throw Error("Cannot access applied field energy");
         const control=useReceiver ? await s.receiverControl() : null;
         const atlas=useAtlas ? await s.atlasControl(hashes['geometry.bin']) : null;
+        if(liveSolar){
+          if(!atlas?.solarTransfer)throw Error("This build does not expose independent direct sunlight");
+          atlas.solarTransfer.value=0;
+        }
         const views=[{name:"mid",camera:mid.camera},...(matte||useAtlas ? [] : leaf)];
         if(compareMips) views.unshift({name:"base-mip",camera:mid.camera});
         if(control) views.push({name:"vertex",camera:mid.camera},{name:"vertex-local-specular",camera:mid.camera});
         if(atlas) views.push({name:"atlas",camera:mid.camera},{name:"atlas-complete",camera:mid.camera});
-        const captures=pairedShadows?views.flatMap(view=>[{...view,shadow:false},{...view,shadow:true}]):views;
+        const selected=receiverOnly?views.filter(v=>v.name==="atlas-complete"):views;
+        if(!selected.length)throw Error("No registered receiver selected");
+        const captures=pairedShadows?selected.flatMap(view=>[{...view,shadow:false},{...view,shadow:true}]):selected;
         for (const v of captures) {
           const prefix=v.name+(v.shadow?"-near":"");
           if(pairedShadows) s.setNearShadow(v.shadow);
@@ -308,7 +314,7 @@ for (const lighting of cases) {
             cascades:s.shadowReceipt(),
             fittedSprigMips: Boolean(s.leaves.material.map.mipmaps?.length),
             diffuseSheet: Boolean(s.leaves.material.diffuseSheet),
-            surfaceTransfer: atlas ? {enabled:atlas.weight.value,screenReplacement:atlas.screenReplacement.value,
+            surfaceTransfer: atlas ? {enabled:atlas.weight.value,solarTransfer:atlas.solarTransfer?.value??1,screenReplacement:atlas.screenReplacement.value,
               weather:atlas.manifest.weather,size:atlas.manifest.size,sourceSize:atlas.manifest.sourceSize,mipLevel:atlas.manifest.mipLevel,
               sourceManifestSHA256:atlas.manifest.worldDonors?.sourceManifestSHA256 ?? null,uv:atlas.manifest.uvSHA256,channels:atlas.manifest.channels} : null,
             receiverTransfer: Boolean(control && v.name.startsWith("vertex")),
@@ -330,7 +336,7 @@ for (const lighting of cases) {
       },
       { lighting, leaf, mid, useReceiver: process.env.BIOTA_OAK_RECEIVER === "1", useAtlas:process.env.BIOTA_OAK_ATLAS==="1",
         compareMips:process.env.BIOTA_OAK_MIP_CONTROL === "1",matte:process.env.BIOTA_OAK_MATTE === "1",
-        phaseReference,clearAir:Boolean(streetField && process.env.BIOTA_OAK_CLEAR_MATCH==="1"),
+        phaseReference,liveSolar:process.env.BIOTA_OAK_LIVE_SUN==="1",receiverOnly:Boolean(phaseReference && studyAtlas && process.env.BIOTA_OAK_RECEIVER_ONLY==="1"),clearAir:Boolean(streetField && process.env.BIOTA_OAK_CLEAR_MATCH==="1"),
         pairedShadows:process.env.BIOTA_OAK_PAIRED_SHADOW === "1",
         diffuseSheet:process.env.BIOTA_OAK_SHEET === undefined ? null : process.env.BIOTA_OAK_SHEET === "1" },
     );

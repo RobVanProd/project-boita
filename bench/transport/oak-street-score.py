@@ -69,11 +69,14 @@ for light in a.lights:
         grays.append(float((layer_rgb(gray,'Combined')@luma).mean()))
     target=np.mean(refs,axis=0)
     original=np.asarray(Image.open(a.masks/(light+'-bark.png')))>0
-    visible=(raw(native,'mid-albedo')!=raw(native,'mid-without-wood')).any(-1)&ids[0]&ids[1]
+    modes=[settings["name"] for settings in receipt["settings"]]
+    if not modes or set(modes)-{'mid','atlas','atlas-complete'}:raise ValueError('Unexpected wood material controls')
+    geometry_mode='mid' if 'mid' in modes else modes[0]
+    visible=(raw(native,geometry_mode+'-albedo')!=raw(native,geometry_mode+'-without-wood')).any(-1)&ids[0]&ids[1]
     clear_air=all(x.get('clearAirPair') for x in receipt['settings'])
     stages=['opaque','composite','resolved']
     if clear_air:stages.append('resolved-clear')
-    for mode in ('mid','atlas','atlas-complete'):
+    for mode in modes:
         for stage in stages:
             observed=raw(native,mode+'-'+stage)@luma
             for region,rect in [('wood',original),('wood-upper',original&(np.arange(180)[:,None]<90)),

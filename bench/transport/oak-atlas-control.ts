@@ -51,6 +51,9 @@ export async function oakAtlasControl(wood:InstancedMesh, material:MeshStandardN
     return texture(tex,coords).rgb;
   }));
   const [sky,bounceMap,solar]=nodes,weight=uniform(0),bounce=uniform(1);
+  // Independently retain the ordinary animated cascaded solar term while
+  // testing the camera-independent sky and bounce receiver.
+  const solarTransfer=uniform(1);
   const screenReplacement=uniform(1);
   setScreenDiffuseReplacement(material,screenReplacement);
   const sun=uniform(atmosphere.state.sunDirection.clone().normalize());
@@ -65,13 +68,13 @@ export async function oakAtlasControl(wood:InstancedMesh, material:MeshStandardN
       model.computeMultiscattering(single,multiple,specularF90);
       const incoming=atmosphere.skyTransport.sunNode.mul(normalWorld.dot(sun).max(0));
       const brdf=BRDF_GGX({lightDirection:cameraViewMatrix.transformDirection(sun),f0:specularColor,f90:specularF90,roughness});
-      r.directDiffuse.assign(mix(r.directDiffuse,solar.mul(diffuseColor.rgb),weight));
-      r.directSpecular.assign(mix(r.directSpecular,solar.mul(Math.PI).min(incoming).mul(brdf),weight));
+      r.directDiffuse.assign(mix(r.directDiffuse,solar.mul(diffuseColor.rgb),weight.mul(solarTransfer)));
+      r.directSpecular.assign(mix(r.directSpecular,solar.mul(Math.PI).min(incoming).mul(brdf),weight.mul(solarTransfer)));
       r.indirectDiffuse.assign(mix(r.indirectDiffuse,incident.mul(diffuseColor.rgb),weight));
       r.indirectSpecular.assign(mix(r.indirectSpecular,incident.mul(single.add(multiple)),weight));
     };
     return model;
   };
   material.needsUpdate=true;
-  return {weight,bounce,screenReplacement,manifest:meta};
+  return {weight,bounce,solarTransfer,screenReplacement,manifest:meta};
 }
