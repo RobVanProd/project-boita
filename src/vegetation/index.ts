@@ -28,7 +28,7 @@ import { coastalWindPosition } from './wind';
 
 interface Placement { x: number; z: number; angle: number; scale: number }
 
-export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSystem & {deposits:Uint8Array} {
+export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSystem & {deposits:Uint8Array; groundCells:InstancedMesh[]} {
   const group = new Group(); group.name = 'Coastal vegetation';
   const random = seededRandom(layout.seed + 347);
   // Every plant observes the same current and previous wind state in a pass.
@@ -245,7 +245,9 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
     mesh.instanceMatrix.needsUpdate = true; mesh.computeBoundingSphere(); mesh.computeBoundingBox();
     mesh.boundingSphere!.radius += .22; mesh.boundingBox!.expandByScalar(.22);
   }
+  const groundCells: InstancedMesh[] = [];
   function thinSubpixelGrass(mesh: InstancedMesh, authoredCount: number, bladeWidth: number) {
+    groundCells.push(mesh);
     const boundsCenter = mesh.boundingBox!.getCenter(new Vector3());
     const halfExtent = mesh.boundingBox!.getSize(new Vector3()).multiplyScalar(.5);
     mesh.onBeforeRender = (renderer, _scene, camera) => {
@@ -402,7 +404,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
   group.userData.statistics = {trees: treeCount, licensedTrees: detailedCount, shrubs: shrubCount, grassClumps: grassCount, grassCells: grassCellCount, grassCellSize: GRASS_CELL_SIZE,
     triangles: meshes.reduce((n, m) => n + (m.geometry.index?.count ?? 0) / 3 * m.count, 0)};
   return {
-    group, assets, deposits,
+    group, assets, deposits, groundCells,
     update(environment: EnvironmentState) {
       previousClock.value = clock.value; previousWind.value = wind.value;
       clock.value = environment.time; wind.value = environment.wind;

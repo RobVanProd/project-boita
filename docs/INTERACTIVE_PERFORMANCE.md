@@ -153,3 +153,25 @@ Repeat with the second build in `bench/results/motion/fixed`. The scorer checks 
 ```powershell
 python bench/transport/steady-velocity-score.py bench/results/motion/score.json bench/results/motion/control/steady-velocity.json bench/results/motion/fixed/steady-velocity.json --chart bench/results/motion/comparison.png
 ```
+
+
+### Shared vegetation draws on the corrected street
+
+The grouped WebGPU draw path shares vertex bindings and transforms across compatible, opaque ground cells. Each source cell uses its individual wind-expanded frustum bounds and original distance-dependent blade count. Each visible cell still issues a native draw. The fitted tree, casting turf and other shadow casters retain their original draws. The scene exporter splits the shared buffer into its original named cells, and scene inspection sees all authored transforms between draws.
+
+Across 240 registered frames on the b85f13d artwork, all **17,115** native source-cell draws matched by identity, instance count and index or vertex range. All **191,633** shadow draws matched by source, arguments and order in each of the three cascades. The hash of every matrix range matched for all 162,646 plants in 83 cells. The real-asset test additionally compared underlying materials, geometry, per-cell boxes and world positions of sampled vertices on the first, middle and last placements in each cell. [Native membership comparison](media/interactive-performance/b85f13d/ground/ground-calls.json) · [Real-asset regression](../tests/verge-scan.test.ts)
+
+| Measured on the registered wet segment | Per-cell submission | Shared submission |
+| --- | ---: | ---: |
+| Native main-pass vegetation draws/frame | 149.4 | 149.4 |
+| Main-pass vegetation object callbacks/frame | 149.4 | 85.1 |
+| Main-pass vegetation uniform writes/frame | 604.7 | 347.5 |
+| Vegetation CPU inside those callbacks | 5.1 ms | 3.0 ms |
+| Median timed GPU execution | 16.91 ms | 16.78 ms |
+| Median first-to-last timed GPU span | 33.55 ms | 33.23 ms |
+| Shader modules constructed during readiness | 862 | 812 |
+| Render pipelines constructed during readiness | 771 | 722 |
+
+All 491,520 normal and transport samples matched. One sample in the velocity attachment changed geometric motion by 0.0165 px. Four pixels across six 1080p witnesses changed by more than two 8-bit channel levels. The largest channel difference was 8. Both stationary views reproduced the corrected projection results. The startup counts cover the instrumented navigations. Full navigation-to-ready and ordinary-route pacing remain separate acceptance measurements. [Corrected control trace](media/interactive-performance/b85f13d/ground/fixed-trace.json.gz) · [Grouped trace](media/interactive-performance/b85f13d/ground/fixed-ground-trace.json.gz) · [Stationary results](media/interactive-performance/b85f13d/ground/three-way.json)
+
+A separate sixteen-frame diagnostic compared bytes at each native uniform-buffer write after the grouped trace finished. For render-group buffers it found 8,768 writes with the same destination, length and bytes as the immediately preceding write to the same GPU allocation. Those writes averaged 548 per frame and 48 bytes each. Object groups also repeated 448 writes. The CPU profiler sampled uniform dispatch and updates among the leading functions. These counts establish a candidate for a separate optimization experiment. [Per-group writes and type visits](media/interactive-performance/b85f13d/ground/uniform-writes.json) · [Control CPU samples](media/interactive-performance/b85f13d/ground/fixed-cpu-profile.json.gz) · [Grouped CPU samples](media/interactive-performance/b85f13d/ground/fixed-ground-cpu-profile.json.gz)

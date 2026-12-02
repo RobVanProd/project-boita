@@ -1,3 +1,4 @@
+import { shareGroundDraws } from './renderer/shared-ground-draws';
 import { CabinSunVisibility } from './renderer/cabin-sun';
 import { batchSettlementCasters } from './renderer/vehicle-shadows';
 import { retainInstanceMatrixUploads } from './renderer/instance-matrix-uploads';
@@ -313,6 +314,11 @@ async function start(){
     const windshieldMode=query.get('windshieldReflections')??(quality==='mobile'?'off':'rays');
     const windshieldReflections=context.backend==='webgpu' && heroPane instanceof Mesh && ['near','rays'].includes(windshieldMode)
       ? new WindshieldReflections(context.renderer,scene,heroPane,vehicles.group,[terrain.group,settlement.group,plants.group],atmosphere,windshieldMode==='rays') : undefined;
+    if (context.backend === 'webgpu') {
+      const releaseGroundDraws = shareGroundDraws(context.renderer, plants.group, plants.groundCells);
+      const disposeVegetation = plants.dispose;
+      plants.dispose = () => { releaseGroundDraws(); disposeVegetation?.(); };
+    }
     batchSettlementCasters(settlement.group);
     if (context.backend === 'webgpu') retainInstanceMatrixUploads(context.renderer, plants.group);
     pipeline=new ImagePipeline(context.renderer,scene,camera,quality,diagnostic,atmosphere.skyProjection.value,field,query.get('screenGI')==='legacy'?'legacy':query.get('screenGI')==='off'?'off':'on',trafficReflections,windshieldReflections);

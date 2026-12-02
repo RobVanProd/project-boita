@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
-import { DataTexture, Group, InstancedMesh, Mesh, Raycaster, Vector3 } from 'three';
+import type { WebGPURenderer } from 'three/webgpu';
+import { shareGroundDraws } from '../src/renderer/shared-ground-draws';
+import { Box3, Matrix4, DataTexture, Group, InstancedMesh, Mesh, Raycaster, Vector3 } from 'three';
 import { prepareVergeAsset } from '../src/vegetation/verge-scan';
 import { createVegetation } from '../src/vegetation';
 import { layout } from '../src/world/layout';
@@ -68,5 +70,49 @@ test('licensed verge uses checked source specimens, textures and bounded instanc
     assert.equal(rooted.material, scans[0].material, 'the instanced wind, leaf transmission and registered scan maps are shared');
     assert.ok(rooted.castShadow && rooted.receiveShadow);
     assert.equal(vegetation.assets.find(a => a.id === 'biota-rooted-verge')?.count, rooted.geometry.userData.runners);
+    const originals = new Map(vegetation.groundCells.map(cell => [cell.name, cell]));
+    const release = shareGroundDraws({backend: {draw() {}}} as unknown as WebGPURenderer,
+      vegetation.group, vegetation.groundCells);
+    try {
+      const recorded = new Set<string>();
+      for (const mesh of vegetation.group.children) {
+        if (!(mesh instanceof InstancedMesh)) continue;
+        const cells: {name: string; start: number; count: number}[] = mesh.userData.groundSourceCells ??
+          (originals.has(mesh.name) ? [{name: mesh.name, start: 0, count: mesh.count}] : []);
+        for (const {name, start, count} of cells) {
+          const source = originals.get(name)!;
+          assert.ok(source && !recorded.has(name));
+          recorded.add(name);
+          assert.equal(mesh.geometry, source.geometry);
+          assert.equal(mesh.material, source.material);
+          assert.equal(count, source.count);
+          const matrices = (mesh.instanceMatrix.array as Float32Array).subarray(start * 16, (start + count) * 16);
+          assert.deepEqual(matrices, source.instanceMatrix.array.subarray(0, count * 16));
+          // Compare the aggregate donor bounds and resolved world positions at origin,
+          // middle and end of the material's actual position buffer. This also checks
+          // the first-instance offset used when exporting a cell from a shared mesh.
+          const originalBounds = new Box3(), packedBounds = new Box3(), scratch = new Box3();
+          const sourceMatrix = new Matrix4(), packedMatrix = new Matrix4();
+          mesh.geometry.computeBoundingBox();
+          const geometryBounds = mesh.geometry.boundingBox!;
+          const vertices = mesh.geometry.getAttribute('position');
+          for (let i = 0; i < count; i++) {
+            source.getMatrixAt(i, sourceMatrix);
+            mesh.getMatrixAt(start + i, packedMatrix);
+            originalBounds.union(scratch.copy(geometryBounds).applyMatrix4(sourceMatrix));
+            packedBounds.union(scratch.copy(geometryBounds).applyMatrix4(packedMatrix));
+            if (i === 0 || i === Math.floor(count / 2) || i === count - 1) {
+              for (const j of [0, Math.floor(vertices.count / 2), vertices.count - 1]) {
+                const local = new Vector3().fromBufferAttribute(vertices, j);
+                assert.deepEqual(local.clone().applyMatrix4(sourceMatrix), local.applyMatrix4(packedMatrix));
+              }
+            }
+          }
+          assert.ok(packedBounds.equals(originalBounds), name);
+        }
+      }
+      assert.deepEqual(recorded, new Set(originals.keys()));
+    } finally { release(); }
+
   } finally { vegetation.dispose?.(); tiles.forEach(tile => tile.dispose()); }
 });

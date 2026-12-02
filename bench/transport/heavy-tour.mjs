@@ -174,6 +174,11 @@ try {
   if (mode !== 'steady') {
     await runReplay(p, info, errors);
   }
+  if (mode === 'trace' && process.env.BIOTA_UNIFORM_PROFILE === '1') {
+    const { inspectUniformWrites } = await import('./inspect-uniform-writes.mjs');
+    await p.evaluate(({fov, near, far}) => {window.__heavyOptics = {fov, near, far};}, info);
+    await save('uniform-writes.json', {bundle: expected, ...await inspectUniformWrites(p)});
+  }
 } finally {
   await browser.close();
 }

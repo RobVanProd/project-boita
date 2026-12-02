@@ -44,7 +44,21 @@ try{
    },{pose,weather});
    await frames(64);
    await page.screenshot({path:path.join(dir,view+'.png'),style:'#show-ui {visibility:hidden!important}'});
-   const detail=await page.evaluate(()=>{const api=window.__BIOTA_TRANSPORT__;const m=api.scene.getObjectByName('Rooted roadside turf');return {calls:api.renderer.info.render.drawCalls,triangles:api.renderer.info.render.triangles,ground:m?.geometry.userData??null,margin:api.scene.getObjectsByProperty('isInstancedMesh',true).filter(o=>o.name.startsWith('Station margin grass')).map(o=>({strip:o.name,instances:o.instanceMatrix.count,trianglesPerRunner:o.geometry.index.count/3}))};});
+   const detail = await page.evaluate(() => {
+     const api = window.__BIOTA_TRANSPORT__;
+     const rooted = api.scene.getObjectByName('Rooted roadside turf');
+     const margin = [];
+     for (const mesh of api.scene.getObjectsByProperty('isInstancedMesh', true)) {
+       const cells = mesh.userData.groundSourceCells ?? [{name: mesh.name, count: mesh.instanceMatrix.count}];
+       for (const cell of cells) {
+         if (cell.name.startsWith('Station margin grass')) {
+           margin.push({strip: cell.name, instances: cell.count, trianglesPerRunner: mesh.geometry.index.count / 3});
+         }
+       }
+     }
+     return {calls: api.renderer.info.render.drawCalls, triangles: api.renderer.info.render.triangles,
+       ground: rooted?.geometry.userData ?? null, margin};
+   });
    const blocks=[];
    for(let i=0;i<3;i++){await page.evaluate(()=>window.__worldTimes.arm());await frames(30);blocks.push(await page.evaluate(()=>window.__worldTimes.collect(12)));}
    records[view]={pose,...projection,...detail,blocks};

@@ -334,26 +334,35 @@ try {
         root.name === 'Coastal vegetation' ||
         /built environment|traffic and parked vehicles/i.test(root.name);
       const list = [];
-      root.traverseVisible((o) => {
-        if (o.isMesh) list.push(o);
+      root.traverseVisible((object) => {
+        if (!object.isMesh) return;
+        // Expose the individual authored cell and its matrix range even when
+        // the live renderer shares a vertex binding between several cells.
+        const cells = object.userData.groundSourceCells;
+        if (cells) {
+          for (const cell of cells) list.push({object, cell});
+        } else {
+          list.push({object});
+        }
       });
       if (!selected) {
         excluded.push({ root: root.name, meshes: list.length });
         continue;
       }
       let index = 0;
-      for (const o of list) {
+      for (const {object: o, cell} of list) {
+        const name = cell?.name ?? o.name;
         if (
           !o.geometry.attributes.position ||
-          /shadow.caster|shadow.proxy|contact.occlusion|underbody.contact/i.test(o.name)
+          /shadow.caster|shadow.proxy|contact.occlusion|underbody.contact/i.test(name)
         )
           continue;
         if (o.isSkinnedMesh) {
-          warnings.push(['skinned mesh retained at source bind pose', root.name, o.name]);
+          warnings.push(['skinned mesh retained at source bind pose', root.name, name]);
         }
         const ms = Array.isArray(o.material) ? o.material : [o.material];
         if (ms.every((m) => !m.visible || m.isMeshBasicMaterial)) {
-          excluded.push({ root: root.name, mesh: o.name, reason: 'invisible or unlit decal/proxy' });
+          excluded.push({ root: root.name, mesh: name, reason: 'invisible or unlit decal/proxy' });
           continue;
         }
         const materialIds = [];
@@ -362,7 +371,7 @@ try {
         const rec = {
           id,
           root: root.name,
-          name: o.name,
+          name,
           stationPart: o.geometry.userData.scaffoldTriangles ? 'wood' :
             o.geometry.userData.stationSprigs ? 'leaves' : undefined,
           geometry: await geometry(o.geometry),
@@ -373,11 +382,12 @@ try {
           spatial: [],
         };
         if (o.isInstancedMesh) {
-          const n = o.count;
+          const n = cell?.count ?? o.count;
+          const start = cell?.start ?? 0;
           if (!n) continue;
-          rec.instances = await array('instances-' + id, o.instanceMatrix.array.slice(0, n * 16));
+          rec.instances = await array('instances-' + id, o.instanceMatrix.array.slice(start * 16, (start + n) * 16));
           if (o.instanceColor)
-            rec.tints = await array('instance-tints-' + id, vec(o.instanceColor, 3).subarray(0, n * 3));
+            rec.tints = await array('instance-tints-' + id, vec(o.instanceColor, 3).subarray(start * 3, (start + n) * 3));
         }
         for (const [j, m] of ms.entries())
           if (m.colorNode) rec.spatial.push(...(await spatial(o, m, materialIds[j], j, id)));
