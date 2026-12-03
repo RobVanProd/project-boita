@@ -1,5 +1,6 @@
 """Score the physical direct-sky experiment with its independently registered native receivers."""
 import argparse
+import gzip
 import json
 from pathlib import Path
 
@@ -25,6 +26,10 @@ def main(args):
     luma=np.array([.2126,.7152,.0722])
     setup=read(args.fit)
     output=[]
+    rgb_targets={}
+    if args.rgb:
+        for case in json.loads(gzip.decompress(args.rgb.read_bytes()))['results']:
+            rgb_targets[(case['view'],case['time'],case['weather'])]=np.asarray([p['ref'] for p in case['points']])
     by_state={}
     for spec in setup["metrics"]:
         label=f"{spec['view']}-{spec['time']}-{spec['weather']}"
@@ -36,6 +41,9 @@ def main(args):
         row=dict(label=label,bundle=native['bundle'],commit=native['commit'],
                  expectedVsNative=compare(skin,spec['predicted']),pathVsNative=compare(skin,spec['target']),
                  receiverCount=len(skin),minChannel=float(values(native,'unitSky').min()))
+        rgb=rgb_targets.get((spec['view'],spec['time'],spec['weather']))
+        if rgb is not None:
+            row['pathVsNativeRGB']=[compare(values(native,'unitSky')[:,k],rgb[:,k]) for k in range(3)]
         state=(spec['time'],spec['weather'])
         grips=native["grips"]
         if state in by_state and grips!=by_state[state]:raise ValueError(f"Grip changes between cameras: {state}")
@@ -43,7 +51,7 @@ def main(args):
         if args.stock and (args.stock/path.name).exists():
             stock=read(args.stock/path.name)
             if stock['trialAttributes']!=[0] or native['grips']!=stock['grips'] or native['subject']!=stock['subject']:raise ValueError(f"Grip or skin changed {label}")
-            if (stock['camera'],stock['lens'],stock['resources'],stock['bundle'])!=(native['camera'],native['lens'],native['resources'],native['bundle']):
+            if (stock['camera'],stock['lens'],sorted(stock['resources']),stock['bundle'])!=(native['camera'],native['lens'],sorted(native['resources']),native['bundle']):
                 raise ValueError(f"Unmatched ordinary state {label}")
             stable={}
             for channel in ['albedo','normals','direct','reflections','unitDirect']:
@@ -66,5 +74,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['fit','trial','output']:p.add_argument(name,type=Path)
     p.add_argument('--stock',type=Path)
+    p.add_argument('--rgb',type=Path)
     main(p.parse_args())
+
 

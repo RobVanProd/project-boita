@@ -1,6 +1,6 @@
 # Native driver daylight at the station
 
-A bounded native WebGPU experiment tested the [whole-head daylight transfer](CABIN_WHOLE_HEAD.md) at 1920 × 1080 on the RX 7800 XT High profile. It rendered the actual photographic skin and two steering hands, followed by the registered white unit-diffuse receiver to isolate incoming light. These first two cases share the station pose, sky, street field and seven fleet detail files with the registered Cycles experiment.
+A bounded native WebGPU experiment tested the [whole-head daylight transfer](CABIN_WHOLE_HEAD.md) at 1920 × 1080 on the RX 7800 XT High profile. It rendered the actual photographic skin and two steering hands, followed by the registered white unit-diffuse receiver to isolate incoming light. The two station noon cases share the pose, sky, street field and seven fleet detail files with the registered Cycles experiment.
 
 | Station noon | V5 side | V7 front |
 | --- | ---: | ---: |
@@ -13,7 +13,7 @@ A bounded native WebGPU experiment tested the [whole-head daylight transfer](CAB
 
 The Cycles direct-sky comparison also uses its sun-off direct bake, which permits direct contributions from emissive geometry. The runtime direct-sky calculation contains only the exterior sky.
 
-The shader leaves the original skin albedo, normal map, material roughness, IOR, specular intensity and vertex color intact. Direct skin, reflection and G-buffer samples were recorded before substituting the white receiver. World-space hashes for both deformed steering hands agree across cameras. Each hand contains 2,225 vertices and three bones. Against the earlier station baseline, the skin albedo matched exactly in both views. That baseline predates the accepted collar and gauge changes. Exact same-bundle visual controls are a separate check.
+The shader leaves the original skin albedo, normal map, material roughness, IOR, specular intensity and vertex color intact. Direct skin, reflection and G-buffer samples were recorded before substituting the white receiver. World-space hashes for both deformed steering hands agree across cameras. Each hand contains 2,225 vertices and three bones. Against the earlier station baseline, the skin albedo matched exactly in both views. That baseline predates the accepted collar and gauge changes. An exact same-bundle comparison is included below.
 
 ## Why total diffuse still misses
 
@@ -30,3 +30,23 @@ The test had one draw for the original head with **one extra uint32x4 vertex att
 
 The [native receipt](media/cabin-street/whole-head-native-noon.json.gz) contains all 36 original receiver pixels, material and posed hand fingerprints, linear AOV returns, source and bundle checksums and both reference seeds. The isolated native test source was `1686b7c196458d96219b5d37ac713ce6c2c7002f`, with bundle SHA-256 `d4c77a8e5b93776b9a14ffdcfe183bb1218da0b9e4422962f3088ed46de3bcc8`. An explicit fixture switch enabled the trial.
 
+
+## All twelve registered native cases
+
+The shader ran at the original station and return poses, using the same two regional lighting banks for both cameras at each time and weather. Every run verified the exact held skin and camera transforms, projection, active fleet detail, geometry files, frozen time, HDR input and output resolution before capture. The table gives normalized absolute scene-linear luminance error against the independently traced aperture and street paths.
+
+| Sky | V5 station | V7 station | V5 return | V7 return |
+| --- | ---: | ---: | ---: | ---: |
+| Noon | 7.85% | 5.20% | 9.64% | 5.76% |
+| Overcast | 7.94% | 2.47% | 6.51% | 4.86% |
+| Sunset | 8.02% | 4.24% | 9.72% | 5.32% |
+
+Largest absolute error was **9.72%**, and the largest signed bias was **+4.38%**. The readbacks matched the binary16 CPU projection within **0.048%** normalized absolute luminance error. Channel maxima against full traced paths were **11.64% red**, **9.69% green** and **7.70% blue**. The red-channel maximum occurred in V5 at return sunset. The 10% acceptance threshold was registered for luminance.
+
+A separate ordinary launch of the same immutable bundle rendered both station noon controls with original street-field shading. Across all 36 recorded skin samples, albedo, world normals, direct light, specular reflections and unit direct light matched the trial exactly. Both posed hand vertex hashes matched across shader modes and cameras. For white-receiver indirect-minus-sky, the largest per-channel difference between modes was 0.00049 scene-linear units after half-float AOV subtraction. Mean actual-skin opaque beauty Y decreased from 0.08732 to 0.05067 in the V5 sample and from 0.11755 to 0.09027 in V7.
+
+The overview shows visibly more shade on the back of the driver's neck in V5. Through the V7 windshield the difference is smaller. The broad blue pane reflection remains prominent there. The low, angular shading boundary on the back of the neck appears in both versions. Each lower strip is a 1:1 native crop with the same coordinates on both sides.
+
+![Same-bundle cabin daylight comparison with station views and full-resolution face crops](media/cabin-street/whole-head-daylight.jpg)
+
+The [complete native measurements](media/cabin-street/whole-head-native.json.gz) retain every recorded sample, both ordinary controls, camera matrices, source hashes and skin/hand metadata. These six discrete lighting states establish an isolated direct-sky result. The emitter-only source measurement, separate excess bounce, continuous route coverage and runtime cost remain open.
