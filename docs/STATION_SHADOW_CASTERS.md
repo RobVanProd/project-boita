@@ -21,6 +21,21 @@ The CPU replay used the production traffic spline and cabin visibility method wi
 
 The f701906 registered traversal and the 30d509d settled-draw trial both reported these four names in this order after pose zero. The earlier tracer saw a second shadow scene with light ID 7216 for the final three. The frozen f701906 default view recorded zero new shadow pipeline requests after pose zero. Three.js assigns a material ID to the pipeline label. Two rows share a label, so their exact descriptor and individual native shader identity still need a current draw witness. Native compilation may begin several poses after the application request. The ordinary 100 ms interval remains unattributed. [Earlier registered route](media/interactive-performance/f701906/first-use/registered-trace.json.gz) · [Earlier settled trial](media/interactive-performance/f701906/first-use/candidate-trace.json.gz) · [Earlier default camera](media/interactive-performance/f701906/first-use/default-trace.json.gz)
 
+## Result on the production d1c0706 build
+
+All four predictions matched native draw calls. Chrome 158 used the AMD RDNA 3 WebGPU adapter at 1920 × 1080 High. The 120 camera, fleet and detail witnesses matched the original first traversal. The close light's recorded weight matched the CPU replay at all three tabulated poses from 113 onward. [Full registered traversal](media/coastal-d1c0706/station-casters/trace-foreground.json.gz)
+
+| First pose | First caster and physical map | Full descriptor SHA-256 prefix | Encoded draws in 120 poses | Same mesh in the ordinary settled draw |
+| ---: | --- | --- | ---: | --- |
+| 1 | Sea grape leaves, street cascade 0 | `91d57f9e69ff` | 119 | Street cascades 1 and 2 |
+| 113 | Rooted roadside turf, cabin | `dff2585a90c7` | 7 | Street cascades 0, 1 and 2 |
+| 113 | Live oak leaves, cabin | `939d96984b98` | 7 | Street cascades 0, 1 and 2 |
+| 113 | Live oak wood, cabin | `0ade546c50c8` | 7 | Street cascades 0, 1 and 2 |
+
+There were 357 startup shadow pipeline requests with 339 distinct descriptors. Each of the four later draws used a previously unseen vertex WGSL hash. On every listed settled counterpart, fragment WGSL, resource layout, entry-point options and fixed-function state matched exactly. The vertex source hash differed in all eleven comparisons. Equality of camera and target object references identified the light as 7452 for the street draw and 7464 for the cabin draws. The turf and oak foliage programs shared a material label and had distinct vertex shaders. [Component hashes and native draw evidence](media/coastal-d1c0706/station-casters/caster-findings.json.gz) · [Full startup and replay descriptor inventory](media/coastal-d1c0706/station-casters/caster-programs.json.gz)
+
+The diagnostic stored WGSL hashes. Comparing the actual instructions and names requires a bounded source capture. The receipt establishes which mesh/pass pairs need that test and rules out direct reuse of any identical startup descriptor. The original 100 ms frame and 30 s startup goal still require uninstrumented verification after any candidate.
+
 ## Registered native test
 
 Run the following commands from the checkout. The final command requires the private fleet installed in the pinned clean d1c0706 preview, hardware Chrome and an exclusive foreground GPU slot. It creates a diagnostic capture and no acceptance timing.
