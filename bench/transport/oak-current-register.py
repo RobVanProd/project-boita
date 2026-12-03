@@ -5,10 +5,11 @@ from PIL import Image
 options=argparse.ArgumentParser(description='Compare two frozen tree exports at their registered cameras')
 for arg in ('historical','frozen','masks','output'):options.add_argument(arg,type=Path)
 options.add_argument('--field-sha256',required=True)
+options.add_argument('--views',nargs='+',choices=['front','back','overcast'],default=['front','back'])
 args=options.parse_args();old,new,masks=args.historical,args.frozen,args.masks
 report={}
 h=lambda x:hashlib.sha256(x.read_bytes()).hexdigest()
-for l in ['front','back']:
+for l in args.views:
  a=json.loads((old/l/'scene.json').read_text());b=json.loads((new/l/'scene.json').read_text())
  f=lambda x:np.fromfile(new/l/(x+'.f32'),'<f4').reshape(180,320,4)
  visible=(f('authored-albedo')[:,:,:3]!=f('without-wood')[:,:,:3]).any(-1)

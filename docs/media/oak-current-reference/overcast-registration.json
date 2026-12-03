@@ -1,0 +1,75 @@
+{
+  "overcast": {
+    "matchesHistoricalLighting": true,
+    "matchesHistoricalCamera": true,
+    "camera": {
+      "world": [
+        0.39391929857916774,
+        1.3877787807814457e-17,
+        0.9191450300180579,
+        0,
+        -0.08620447358923271,
+        0.9955922219353048,
+        0.03694477439538545,
+        0,
+        -0.9150936427164709,
+        -0.093787673080862,
+        0.39218298973563037,
+        0,
+        -34.562857873836194,
+        6.233057422114629,
+        -22.36391043339498,
+        1
+      ],
+      "projection": [
+        1.5454560484432254,
+        0,
+        0,
+        0,
+        0,
+        2.7474774194546225,
+        0,
+        0,
+        0,
+        0,
+        -1.0001428775539363,
+        -1,
+        0,
+        0,
+        -0.050007143877696815,
+        0
+      ],
+      "fov": 40,
+      "aspect": 1.7777777777777777,
+      "width": 320,
+      "height": 180
+    },
+    "nativeWoodVisibleFrozen": 8440,
+    "nativeWoodVisibleLower": 5317,
+    "totalFrozen": 8440,
+    "fieldSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+    "maskSHA256": "6d2206b04c73d2eb90f7bf08474fcb899793a0727e3966c424c45294d22493af",
+    "files": {
+      "geometry.bin": {
+        "currentSHA256": "6b8e7c9e29457f2f51d45e6555e4cd665d5034a3952713c919e310663cd15f88",
+        "sameAsHistorical": true
+      },
+      "texture-0.png": {
+        "currentSHA256": "e0ba2afcf145f388eda09b6496979070d84bf04a944aefcff8566075731ecc86",
+        "sameAsHistorical": true
+      },
+      "texture-1.png": {
+        "currentSHA256": "b41efc96dd6d6ca07232a526e4b4d2fba5c4605095d54a037817433c1b136a05",
+        "sameAsHistorical": true
+      },
+      "texture-2.png": {
+        "currentSHA256": "ebba18b30705af6c0e331249bf1cb49e9484c50d8d1a8cf5c8cf3dee1ccc197c",
+        "sameAsHistorical": true
+      },
+      "texture-3.png": {
+        "currentSHA256": "3565608a958e9f835a5b4fc462fd0734fd8b41e2c2d2e85ae116ec8ab75fe6de",
+        "sameAsHistorical": true
+      }
+    }
+  }
+}

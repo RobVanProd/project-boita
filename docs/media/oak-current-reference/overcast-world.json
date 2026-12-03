@@ -1,0 +1,38 @@
+{
+  "world": "c5236ba5c3fef26c70fd7751f4382745ed0ed73a61e7f5a3f8b27c231fe642a2",
+  "source": {
+    "lightSHA256": "5bcf6a8226672276a2828b33d7006234fc3bd8ed9e2783fff873674d918e56fb",
+    "skyTextureSHA256": "e9659cb5aae88f51f3368c5a535cfc961adee33d9adf6239ea55a993dd8203da"
+  },
+  "donorManifest": "47ace5610c073859da54c19840ac68dda1666918211325948f758590620d4751",
+  "images": {
+    "Decoded production sky": {
+      "shape": [
+        1179648,
+        3
+      ],
+      "min": 0.0,
+      "max": 3.554821491241455,
+      "meanRGB": [
+        0.30749699757088583,
+        0.334685643293933,
+        0.39420155748309144
+      ],
+      "sha256": "80973f74d9af5076a3c8dda4cf4498c032e9334270419430df4fc7ffa52ab8c3"
+    },
+    "Measured cloud attenuation": {
+      "shape": [
+        1089,
+        3
+      ],
+      "min": 0.6124401688575745,
+      "max": 1.0,
+      "meanRGB": [
+        0.6335341063960087,
+        0.6335341063960087,
+        0.6335341063960087
+      ],
+      "sha256": "696c739a3c896eb3c9547e2d938382da29b8bfb0153da60652d43d3442764b1b"
+    }
+  }
+}

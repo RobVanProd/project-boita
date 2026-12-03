@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from exr import read_exr,layer_rgb
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('run',type=Path);p.add_argument('--historical',type=Path);p.add_argument('--view',choices=['front','back'],default='front');args=p.parse_args();root=args.run;view=args.view
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('run',type=Path);p.add_argument('--historical',type=Path);p.add_argument('--view',choices=['front','back','overcast'],default='front');args=p.parse_args();root=args.run;view=args.view
 mask=np.asarray(Image.open(f'docs/media/oak-gate/registration/{view}-bark.png'))>0
 proof=json.loads((root/f'{view}-aperture.json').read_text())
 donors=json.loads((root/'donor-receipt.json').read_text())

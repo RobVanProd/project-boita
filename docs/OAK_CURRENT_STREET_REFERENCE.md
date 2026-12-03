@@ -87,6 +87,20 @@ The camera moved to the opposite side of the same oak. The noon street, tree, ba
 
 The split receiver retained the backlit result while improving the front-lit lower bark. All six noon regions now meet the limits in two opposing fixed cameras. The conventional receiver also passed the three backlit regions. The repeated ordinary field produced exactly equal masked luminances for albedo, opaque, composite and settled clear. These measurements still describe one oak and a frozen sun, sampling footprint and wind pose. [Native module, phase controls and regional metrics](media/oak-current-reference/split-back.json) · [Paired per-pixel luminance](media/oak-current-reference/split-back-bark.csv.gz)
 
+## Overcast reference on the same street revision
+
+The registered overcast experiment uses a separate posed street export from `ed73a17`. The wind displaces trunk vertices by 5.15 cm median and 10.79 cm maximum from the noon pose. The overcast sky uses a different HDR image and rotation, with solar irradiance 0.45 and sky radiance 0.83. The street’s 24 affected rasterized material-response buffers and five changed world transforms are included in the independent overcast donor. The full private fleet, three close pickup panels, four oak maps and decoded irradiance-field hash were verified for the export. [Registered tree and camera](media/oak-current-reference/overcast-registration.json) · [Donor package](media/oak-current-reference/overcast-donor.json) · [Changed weather inputs](media/oak-current-reference/overcast-donor-difference.json) · [Served sky and field](media/oak-current-reference/overcast-http.json)
+
+The saved Cycles world contains the weather-specific decoded sky and cloud attenuation. Their float payloads were verified after writing. All 43 channels at the 8,440 registered wood pixels matched between the full and stopped camera at 16 spp. Both high-sample references then used four CPU threads, 4,096 samples, eight bounces and independent seeds 17 and 83. [World lighting identity](media/oak-current-reference/overcast-world.json) · [Aperture equivalence](media/oak-current-reference/overcast-aperture.json) · [Independent seeds, exposure control and EXR hashes](media/oak-current-reference/overcast-reference-4096.json)
+
+| Overcast region | Pixels | Mean reference luminance | Relative seed-mean difference | Normalized absolute difference between seeds |
+| --- | ---: | ---: | ---: | ---: |
+| Whole | 8,440 | 0.019160 | 0.096% | 3.907% |
+| Upper | 3,123 | 0.016039 | 0.081% | 4.309% |
+| Lower | 5,317 | 0.020994 | 0.103% | 3.727% |
+
+The weather-specific reference passes the 1% seed-mean and 5% normalized per-pixel agreement checks in every region. The overcast native receiver must use coefficients traced from this overcast world.
+
 ### Reproducing the array study
 
 The exact receiver edit is archived as a unified diff against `ed73a17`. Apply it to a separate copy of the release’s original oak study shader. Set `BIOTA_OAK_RECEIVER_OVERLAY` to the absolute path of that patched shader and run the build from the clean release checkout. The ordinary entry is independent of the study. With the local licensed assets staged, this reproduced the tested study module SHA-256 `f3b22cfa27a4a70c91db57be21d2cf877f29ea4f7827d2b5904f300b47f11e62`. [Archived study shader patch](media/oak-current-reference/array-receiver.patch)
@@ -98,6 +112,8 @@ Push-Location $clean
 node "$tools/bench/transport/oak-study-build.mjs" $clean "$servingRoot/oak-field-street" /oak-field-street/
 Pop-Location
 ```
+
+For overcast, export the full street with `BIOTA_DONOR_EXACT=1` and `export-surround.mjs ... overcast`. Run the same donor-receipt command as below and capture the registered oak using `oak-study-capture.mjs LOCAL_STUDY_URL RUN/frozen lighting overcast`. Run `oak-current-register.py` with `--views overcast`, then `python bench/transport/oak-current-specimen.py RUN` to prepare the traced fixture in `RUN/registered/overcast`. Use that fixture for the world, aperture, reference and chart. Its indexed wood chart can use the noon UVs through `--oak-chart-from`. The camera integration, generated sky/cloud light and coefficients are weather-specific. Pass `--view overcast` to the convergence and native score tools.
 
 For back light, repeat the full-camera aperture control with the registered back camera and its wood mask. Render seeds 17 and 83 at 4,096 spp from the saved noon world. Pass `--view back` to `oak-current-reference-summary.py` and the comparison scorer and select `back` in the native harness. The same noon coefficient package serves both views.
 

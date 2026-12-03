@@ -1,0 +1,23 @@
+{
+  "release": {
+    "moduleSHA256": "35883e95ecdeeff7a8d41550db0157b7892143935daa2ee2a6d615270a6f7bb7",
+    "skySHA256": "e9659cb5aae88f51f3368c5a535cfc961adee33d9adf6239ea55a993dd8203da",
+    "skyBytes": 673507,
+    "fieldSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+    "sky": "/assets/sky/kloofendal_overcast_puresky.png"
+  },
+  "clean": {
+    "moduleSHA256": "ceba80f915232e3be022c1b4eaebe071dd2423a3eeb9d48b154c00342dffcfee",
+    "skySHA256": "e9659cb5aae88f51f3368c5a535cfc961adee33d9adf6239ea55a993dd8203da",
+    "skyBytes": 673507,
+    "fieldSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+    "sky": "/assets/sky/kloofendal_overcast_puresky.png"
+  },
+  "array": {
+    "moduleSHA256": "f3b22cfa27a4a70c91db57be21d2cf877f29ea4f7827d2b5904f300b47f11e62",
+    "skySHA256": "e9659cb5aae88f51f3368c5a535cfc961adee33d9adf6239ea55a993dd8203da",
+    "skyBytes": 673507,
+    "fieldSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+    "sky": "/assets/sky/kloofendal_overcast_puresky.png"
+  }
+}
