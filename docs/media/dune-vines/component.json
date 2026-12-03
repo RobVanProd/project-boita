@@ -1,0 +1,29 @@
+{
+  "state": {
+    "backend": "webgpu",
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "grassClumps": 601
+  },
+  "frames": [
+    {
+      "time": 42,
+      "sha256": "30214a07fbb3aa53b67837c6a53badcf86f33b5473643a395851b0b86699c2de"
+    },
+    {
+      "time": 42.72,
+      "sha256": "abc4c9ed6d85c94d9c336d210a98f72685ca05bd6d300789e0b86fcb1d098a47"
+    }
+  ],
+  "width": 1280,
+  "height": 720,
+  "motion": {
+    "pixelsChangedOverThree": 70495,
+    "unchangedSkyStrip": true,
+    "scope": "Same fixed component camera and light, two production wind phases. Material/terrain area only."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "seed": 20261201,
+  "rootNodes": 1815,
+  "oneMetreCellsWithNodes": 386,
+  "mostNodesInOneMetreCell": 19,
+  "bladesProjectedSquareMetresBeforeOverlap": 10.043737422967904,
+  "addedDrawCells": 10,
+  "vineTriangles": 77652,
+  "vineVertexCount": 68280,
+  "authoredDuneGrassClumps": 14000,
+  "clumpsRemovedByVinesBeforeOtherRuntimeFilters": 1064,
+  "originalTrianglesPerClump": 30,
+  "netDuneTrianglesBeforeDistanceThinning": 45732
+}

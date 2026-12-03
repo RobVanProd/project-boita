@@ -1,0 +1,123 @@
+{
+  "crop": [
+    380,
+    545,
+    1020,
+    820
+  ],
+  "views": {
+    "vine-access-wet": {
+      "priorSha256": "bc1249b558b129a0d80c703912f0c37fbbf47c87cede0250c256d36a056734db",
+      "registeredCamera": [
+        -0.512278301208204,
+        0,
+        0.8588195049666935,
+        0,
+        0.23175235528005111,
+        0.9629024004986099,
+        0.13823824700915358,
+        0,
+        -0.8269593629274569,
+        0.26984989737632803,
+        -0.49327400595672954,
+        0,
+        7.300000000000002,
+        2.9199999999999995,
+        37.8,
+        1
+      ],
+      "registeredProjection": [
+        1.2633956853211215,
+        0,
+        0,
+        0,
+        0,
+        2.246036773904216,
+        0,
+        0,
+        0,
+        0,
+        -1.0000500025001249,
+        -1,
+        0,
+        0,
+        -0.120006000300015,
+        0
+      ],
+      "variants": {
+        "Rooted vines": {
+          "source": "b0ffe42d209b92a5ceeeaac0727e9a27179d5dff",
+          "bundle": "ca0323bd223c0f15bab1296ff97c4e2a08e7997f32006de266b1667dd45eda8d",
+          "frameSha256": "9dac14d3bb107731dc11d14e97abba84e79ad144a2ef0e0b6c42f56564355045",
+          "pixelsWithAnyChannelChangeOver4": 248827,
+          "meanAbsoluteDisplayChange": 2.8334992283950617,
+          "upperQuarterP99AbsoluteDisplayChange": 1.0
+        }
+      }
+    },
+    "V2-wet": {
+      "priorSha256": "73c7ff7a9d707ac518bafa1f02194bd7a98841debfa4b945d7d310152e3d5acb",
+      "registeredCamera": null,
+      "registeredProjection": null,
+      "variants": {
+        "Rooted vines": {
+          "source": "b0ffe42d209b92a5ceeeaac0727e9a27179d5dff",
+          "bundle": "ca0323bd223c0f15bab1296ff97c4e2a08e7997f32006de266b1667dd45eda8d",
+          "frameSha256": "94ff0bd2643a01202189360db9147694a54d2e564abd67167e512c4b1a0db1db",
+          "pixelsWithAnyChannelChangeOver4": 6318,
+          "meanAbsoluteDisplayChange": 0.18403854809670783,
+          "upperQuarterP99AbsoluteDisplayChange": 2.0
+        }
+      }
+    },
+    "coast": {
+      "priorSha256": "aaf52f7c55a457fd1766a3380ebedb5f55947b0f5e0a1d8d57e1b064c94b6bef",
+      "registeredCamera": [
+        -0.4740998230350171,
+        0,
+        0.8804710999221753,
+        0,
+        0.05357029425155888,
+        0.9981473629777619,
+        0.028845543058531688,
+        0,
+        -0.8788399065654487,
+        0.06084276276222348,
+        -0.4732214881506258,
+        0,
+        5.999999999999986,
+        4.050000000000006,
+        34.99999999999999,
+        1
+      ],
+      "registeredProjection": [
+        1.1039684093466473,
+        0,
+        0,
+        0,
+        0,
+        1.9626105055051508,
+        0,
+        0,
+        0,
+        0,
+        -1.0000600036002159,
+        -1,
+        0,
+        0,
+        -0.18001080064803887,
+        0
+      ],
+      "variants": {
+        "Rooted vines": {
+          "source": "b0ffe42d209b92a5ceeeaac0727e9a27179d5dff",
+          "bundle": "ca0323bd223c0f15bab1296ff97c4e2a08e7997f32006de266b1667dd45eda8d",
+          "frameSha256": "185d1d5f1e7547513437efbc8101f4e696e880816949db9c1d0239a0ce71c4c9",
+          "pixelsWithAnyChannelChangeOver4": 70382,
+          "meanAbsoluteDisplayChange": 0.5162715406378601,
+          "upperQuarterP99AbsoluteDisplayChange": 0.0
+        }
+      }
+    }
+  }
+}

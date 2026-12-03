@@ -1,0 +1,9 @@
+{
+  "start": "2026-12-03T19:38:14.816Z",
+  "samples": 2,
+  "thresholdBytes": 1073741824,
+  "minimumFree": 7257067520,
+  "aborted": false,
+  "initialFree": 7266430976,
+  "end": "2026-12-03T19:38:19.080Z"
+}
