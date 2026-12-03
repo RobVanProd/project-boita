@@ -26,6 +26,9 @@ export function serviceYardTexture(channel:'albedo'|'response'): Texture {
 export function yardEdgeTexture(channel:'diff'|'nor_gl'|'rough'): Texture {
   return loadMaterialTexture(`/assets/site-surfaces/service-yard-edge-${channel}.jpg`,channel==='diff');
 }
+export function skipperSkinTexture():Texture {
+  return loadMaterialTexture('/assets/driver/skipper-skin.webp',true);
+}
 export function driverArmTexture():Texture {
   return loadMaterialTexture('/assets/driver/hand-albedo.jpg',true);
 }

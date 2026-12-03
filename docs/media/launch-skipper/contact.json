@@ -1,0 +1,76 @@
+{
+  "left": {
+    "digits": [
+      {
+        "closestVertex": 1987,
+        "minimumMm": 0.7238061669542403,
+        "vertices": 309,
+        "penetratingVertices": 0
+      },
+      {
+        "closestVertex": 206,
+        "minimumMm": 0.7253385190575616,
+        "vertices": 359,
+        "penetratingVertices": 0
+      },
+      {
+        "closestVertex": 452,
+        "minimumMm": 0.808009498151337,
+        "vertices": 353,
+        "penetratingVertices": 0
+      },
+      {
+        "closestVertex": 712,
+        "minimumMm": 0.8435736015652435,
+        "vertices": 349,
+        "penetratingVertices": 0
+      },
+      {
+        "closestVertex": 785,
+        "minimumMm": 0.8202711780397195,
+        "vertices": 341,
+        "penetratingVertices": 0
+      }
+    ],
+    "triangleCentroids": 2956,
+    "minimumCentroidMm": 0.05507211904355061,
+    "penetratingCentroids": 0
+  },
+  "right": {
+    "digits": [
+      {
+        "closestVertex": 1989,
+        "minimumMm": 0.7237580017601489,
+        "vertices": 309,
+        "penetratingVertices": 0
+      },
+      {
+        "closestVertex": 250,
+        "minimumMm": 0.7240539744999773,
+        "vertices": 359,
+        "penetratingVertices": 0
+      },
+      {
+        "closestVertex": 452,
+        "minimumMm": 0.804714186756136,
+        "vertices": 353,
+        "penetratingVertices": 0
+      },
+      {
+        "closestVertex": 712,
+        "minimumMm": 0.7735796523228722,
+        "vertices": 349,
+        "penetratingVertices": 0
+      },
+      {
+        "closestVertex": 809,
+        "minimumMm": 0.7248954573634304,
+        "vertices": 341,
+        "penetratingVertices": 0
+      }
+    ],
+    "triangleCentroids": 2956,
+    "minimumCentroidMm": 0.056095262457658834,
+    "penetratingCentroids": 0
+  }
+}

@@ -52,8 +52,8 @@ function gripTrack(profile:ReturnType<typeof steeringRimProfile>,contact:Vector3
   }};
 }
 
-function armSkin(parent:Group, upper:Bone, forearm:Bone, hand:Bone, shoulder:Vector3,
-  elbow:Vector3, wrist:Vector3, centre:Vector3, orientation:Quaternion, side:number, skin:MeshStandardMaterial, pivot:Group, rest:Quaternion, wheelContact:Vector3, profile:ReturnType<typeof steeringRimProfile>,releaseMaterial:()=>void) {
+/** Bind-pose skin shared by the car and launch. All points are in the seated operator's frame. */
+export function anatomicalArm(shoulder:Vector3,elbow:Vector3,wrist:Vector3,centre:Vector3,orientation:Quaternion,side:number) {
   const axis = wrist.clone().sub(elbow), normal = axis.clone().normalize();
   const across = new Vector3(.06,1,.19).applyQuaternion(orientation);
   across.addScaledVector(normal,-normal.dot(across)).normalize();
@@ -103,6 +103,12 @@ function armSkin(parent:Group, upper:Bone, forearm:Bone, hand:Bone, shoulder:Vec
   }
   const baseNormals=smoothNormals(positions);
   g.setAttribute('normal',new Float32BufferAttribute(baseNormals,3));
+  return {geometry:g,positions,indices};
+}
+
+function armSkin(parent:Group, upper:Bone, forearm:Bone, hand:Bone, shoulder:Vector3,
+  elbow:Vector3, wrist:Vector3, centre:Vector3, orientation:Quaternion, side:number, skin:MeshStandardMaterial, pivot:Group, rest:Quaternion, wheelContact:Vector3, profile:ReturnType<typeof steeringRimProfile>,releaseMaterial:()=>void) {
+  const {geometry:g,positions,indices}=anatomicalArm(shoulder,elbow,wrist,centre,orientation,side);
   const mesh=new SkinnedMesh(g,skin);
   mesh.name='Driver forearm and hand';mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;
   parent.add(mesh);parent.updateWorldMatrix(true,true);

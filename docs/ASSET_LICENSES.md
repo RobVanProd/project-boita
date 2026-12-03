@@ -108,7 +108,7 @@ Rijkswaterstaat, Data-ICT-Dienst, Beeldarchief Rijkswaterstaat supplied the phot
 
 ## Driver arms and hands
 
-MakeHuman Community supplies the CC0 base mesh, rig weights and middle-aged male diffuse skin. BIOTA extracts the arm and hand topology, fits it around the pickup steering wheel and crops the original skin to the UVs used on the arm. The rebuild script pins the mesh revision and verifies the downloaded skin, rig and geometry hashes. [Core asset license](https://static.makehumancommunity.org/about/license.html) · [System skin pack](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) · [Rebuild script](../scripts/build-driver-grip.py)
+MakeHuman Community supplies the CC0 base mesh, rig weights and middle-aged male diffuse skin. BIOTA extracts the arm and hand topology, fits it around the pickup wheel and the smaller launch helm, and crops the original skin to the UVs used on the arm. The skipper shares the attributed Lee Perry-Smith head above. Its lossless scalp texture adds a short haircut in the scan’s UV coordinates and retains the decoded face colour outside that mask. [Scalp texture recipe](../scripts/build-skipper-skin.py) BIOTA authored the skipper’s clothes, flotation vest, work shoes and canvas cap. The rebuild script pins the mesh revision and verifies the downloaded skin, rig and geometry hashes. [Core asset license](https://static.makehumancommunity.org/about/license.html) · [System skin pack](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) · [Rebuild script](../scripts/build-driver-grip.py)
 
 ## Soil and litter on the coastal bank
 

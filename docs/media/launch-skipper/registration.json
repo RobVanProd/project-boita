@@ -1,0 +1,133 @@
+{
+  "baselineBundle": "a264be85230e6233b7860f873c51ca0d617ff9102e31ae885b3dd4d022df8dfe",
+  "candidateBundle": "0a2e41d824a526017a5b69595f091d1c1800d6961e23eab878c3cdd6224cf160",
+  "poses": {
+    "stern-quarter": {
+      "before": "fe6d96d562aceee5602ef4fd548cbb37d666c355a74b1f43d7fe62ef65ba2a3e",
+      "after": "77eb8bddf68df87e7fd89d7f8144944aa1dc6848ddb244d228e0ee4ba312bd2f",
+      "crop": [
+        730,
+        305,
+        1120,
+        625
+      ],
+      "submissions": {
+        "before": {
+          "drawCalls": 966,
+          "renderPassCalls": 21,
+          "triangles": 19655782
+        },
+        "after": {
+          "drawCalls": 990,
+          "renderPassCalls": 21,
+          "triangles": 19886942
+        }
+      }
+    },
+    "operator-quarter": {
+      "before": "8f295e1c62952666e550abf84029927e62ee9ba85577d68c22388af137fabb28",
+      "after": "561aaef2cad255db3276bb6d9d75ac572ffe448c1dbfcda845817ff3563044bc",
+      "crop": [
+        580,
+        90,
+        1300,
+        730
+      ],
+      "submissions": {
+        "before": {
+          "drawCalls": 877,
+          "renderPassCalls": 21,
+          "triangles": 19493456
+        },
+        "after": {
+          "drawCalls": 901,
+          "renderPassCalls": 21,
+          "triangles": 19724616
+        }
+      }
+    },
+    "operator-helm": {
+      "before": "7f6d0a558b4eb56922208d2561e547e1d7dd35f9c7fcf769681d6d5fa519c362",
+      "after": "2fa0fdaf7637999445622cd3890d250a9807af3de9e817696c4466f89933e101",
+      "crop": [
+        580,
+        90,
+        1300,
+        730
+      ],
+      "submissions": {
+        "before": {
+          "drawCalls": 103,
+          "renderPassCalls": 21,
+          "triangles": 593006
+        },
+        "after": {
+          "drawCalls": 126,
+          "renderPassCalls": 21,
+          "triangles": 818582
+        }
+      }
+    },
+    "operator-quarter-overcast": {
+      "before": "55e7e3f7d189a756f485539a26240788e15df93ca8ff5aed0f5e8bae6a2a7c26",
+      "after": "2b68281d7f340cb3519c146651213c7270eddca691dfe0b8588b442dccd4185b",
+      "crop": [
+        580,
+        90,
+        1300,
+        730
+      ],
+      "submissions": {
+        "before": {
+          "drawCalls": 1078,
+          "renderPassCalls": 21,
+          "triangles": 20569189
+        },
+        "after": {
+          "drawCalls": 1102,
+          "renderPassCalls": 21,
+          "triangles": 20800349
+        }
+      }
+    }
+  },
+  "turn": {
+    "before": {
+      "sha256": "20988317ae235fe87ca425f6a0935ac3ec4a0060c6b47f58123c8b7165bc44ca",
+      "samples": 360,
+      "simulatedSeconds": [
+        56.016600000000004,
+        62.00010000000036
+      ],
+      "degrees": 76.66078958627577,
+      "callbackMs": {
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+      }
+    },
+    "after": {
+      "sha256": "abc1d6fc9631d587d64296ee25e6eb7ab1b957db43c91cd1f7852e90842d7b5d",
+      "samples": 336,
+      "simulatedSeconds": [
+        56.01829999999999,
+        62.01680000000005
+      ],
+      "degrees": 76.81016089365765,
+      "callbackMs": {
+        "p50": 18.1,
+        "p95": 18.3,
+        "p99": 18.5
+      }
+    }
+  },
+  "playableRecording": {
+    "sha256": "04e3425fb7992aad1c4bad4d27e3674246290b0f7c1a43a2f46bc53674bd5a60",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "encodedFrames": 275,
+    "durationSeconds": 5.963
+  }
+}

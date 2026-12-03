@@ -315,7 +315,7 @@ export function createWater(layout: WorldLayout, gradedTiles?: BufferGeometry[])
 
   const assets: AssetRecord[] = [
     {id: 'biota-coastal-waves-v1', kind: 'water', source: 'Original analytic wave/absorption shader: src/water/index.ts; shared spectrum src/water/waves.ts', license: 'Project-owned original', version: '1', seed: layout.seed},
-    {id: 'biota-launch-skipper', kind: 'character', source: 'Original seated operator mesh: src/water/skipper.ts', license: 'Project-owned original', version: '1', seed: 0, count: 1},
+    {id: 'biota-launch-skipper', kind: 'character', source: 'BIOTA workwear, Infinite-Realities Lee Perry-Smith scan and MakeHuman Community arms; see docs/ASSET_LICENSES.md', license: 'Project original, CC BY 3.0 and CC0 respectively', version: '2', seed: 0, count: 1},
     {id: 'biota-working-launch-v1', kind: 'boat', source: 'Original shell, outboard and canvas in src/water/boat.ts and launch-equipment.ts', license: 'Project-owned original', version: '2', seed: 0, dimensions: boat.userData.dimensions, count: 1},
     {id:'rws-propeller-wake',kind:'material',source:'Rijkswaterstaat, Data-ICT-Dienst, Beeldarchief Rijkswaterstaat. https://commons.wikimedia.org/wiki/File:Propeller-wake.jpg',license:'CC BY 3.0 NL',version:'linearized monochrome coverage, 512x256',seed:0},
     {id: 'biota-world-wake-v1', kind: 'water', source: 'Original surface-integrated wake from the emission history: src/water/wake-footprint.ts', license: 'Project-owned original', version: '2', seed: 0},
