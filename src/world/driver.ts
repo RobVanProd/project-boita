@@ -31,7 +31,7 @@ export function dressDriver(driver:Group,skin:MeshStandardMaterial) {
     mesh.position.set(position[0],position[1],position[2]);mesh.scale.set(scale[0],scale[1],scale[2]);
     mesh.castShadow=mesh.receiveShadow=true;parent.add(mesh);return mesh;
   }
-  const scanned=scannedDriverHead();
+  const scanned=scannedDriverHead('crewneck');
   if(scanned){
     addBeardShadow(scanned);scanned.castShadow=scanned.receiveShadow=true;head.add(scanned);
     const lenses=new MeshStandardMaterial({color:0x302a20,roughness:.24,metalness:.04,
@@ -56,6 +56,7 @@ export function dressDriver(driver:Group,skin:MeshStandardMaterial) {
     }
     rod(head,new Vector3(-.010,.013,.101),new Vector3(.010,.013,.101),.0017,frames);
   }else{
+  addDriverNeck(driver,skin);
   const skull=new SphereGeometry(1,40,32),vp=skull.getAttribute('position');
   for(let i=0;i<vp.count;i++){
     const x=vp.getX(i),y=vp.getY(i),z=vp.getZ(i),jaw=Math.max(0,Math.min(1,(-y-.08)/.80));
@@ -84,7 +85,7 @@ export function dressDriver(driver:Group,skin:MeshStandardMaterial) {
 }
 
 /** The base widens towards the clavicles. Paired muscle planes track up behind the jaw. */
-export function addDriverNeck(driver:Group,skin:MeshStandardMaterial){
+function addDriverNeck(driver:Group,skin:MeshStandardMaterial){
   fabricMesh(driver,garmentSurface(28,56,(v,a)=>{
     const y=.891+.112*v,cs=Math.cos(a),sn=Math.sin(a);
     const base=(1-v)**3,underJaw=v*v;

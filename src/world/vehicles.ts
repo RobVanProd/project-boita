@@ -7,7 +7,7 @@ import { createSupplyTruck } from './supply-truck';
 import type { CityFleet } from './city-fleet';
 import { addCityOccupant } from './city-occupant';
 import { createWorkPickup } from './work-pickup';
-import { dressDriver, addDriverNeck } from './driver';
+import { dressDriver } from './driver';
 import { addWorkShirt } from './work-shirt';
 import { fitDriverArms } from './driver-arms';
 import { createTrafficRoute, CRUISE_SPEED, streetTraffic } from './traffic-route';
@@ -91,7 +91,6 @@ function createConceptCar(): Car | null {
   const head=dressDriver(driver,resin);
   const neck=head.position.clone();driver.remove(head);head.position.set(0,0,0);
   const gaze=batchStatic(head);gaze.position.copy(neck);gaze.name='driver-gaze';gaze.userData.assetId='lee-perry-smith-head';group.add(gaze);
-  addDriverNeck(driver,resin);
   for(const side of[-1,1]){
     rod(driver,new Vector3(side*.105,.495,.51),new Vector3(side*.16,.37,.94),.087,fabric,.073,18);
     rod(driver,new Vector3(side*.16,.37,.94),new Vector3(side*.12,.18,1.25),.067,fabric,.043,18);
