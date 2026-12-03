@@ -159,6 +159,11 @@ async function readCoverage(time: number) {
 
 const firstCoverage = await readCoverage(42), frozenCoverage = await readCoverage(42);
 const movingCoverage = await readCoverage(43.6), soughtCoverage = await readCoverage(42);
+// The launch wake is out of reach here. The actual two-source composition must
+// reproduce the breaker by itself even when both node graphs are compiled.
+foamMaterial.colorNode = vec4(sourceWaterMaterial.surfaceFoamCoverage(), 0, 0, 1);
+foamMaterial.needsUpdate = true;
+const mixedCoverage = await readCoverage(42);
 const mostChange = (reference: number[], sample: number[]) =>
   Math.max(...reference.map((value,i)=>Math.abs(value-sample[i])));
 const shorelineFoam = {
@@ -168,6 +173,7 @@ const shorelineFoam = {
   frozenAbsoluteChange: mostChange(firstCoverage,frozenCoverage),
   movingAbsoluteChange: mostChange(firstCoverage,movingCoverage),
   soughtAbsoluteChange: mostChange(firstCoverage,soughtCoverage),
+  mixedAbsoluteChange: mostChange(firstCoverage,mixedCoverage),
 };
 const sourceHashesAfter = await hashSources();
 const changedSources = sourcePaths.filter(filename => sourceHashes[filename] !== sourceHashesAfter[filename]);
@@ -176,6 +182,7 @@ const expectedWaterYRange = [Math.min(...expectedWaterY), Math.max(...expectedWa
 const passed = errors.length === 0 && changedSources.length === 0
   && waterFrozen.maxAbs <= tolerance && shorelineFoam.frozenAbsoluteChange <= tolerance
   && shorelineFoam.soughtAbsoluteChange <= tolerance && shorelineFoam.movingAbsoluteChange > .02
+  && shorelineFoam.mixedAbsoluteChange <= tolerance
   && shorelineFoam.coveredPixels > 0 && shorelineFoam.maximumCoverage <= 1
   && waterMoving.maxAbs > tolerance && waterMoving.yMin >= expectedWaterYRange[0] - tolerance
   && waterMoving.yMax <= expectedWaterYRange[1] + tolerance

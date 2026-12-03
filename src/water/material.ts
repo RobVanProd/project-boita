@@ -111,9 +111,11 @@ export class CoastalWaterMaterial extends MeshPhysicalNodeMaterial {
   foamCoverageNode: Node = float(0);
   shoreFoamCoverageNode: Node = float(0);
   constructor(parameters: MeshPhysicalNodeMaterialParameters) { super(parameters); }
-  override setupLightingModel() {
+  surfaceFoamCoverage() {
     // Both sources occupy the same wave surface. Shore foam fills the fraction left by the wake.
-    const coverage = this.foamCoverageNode.add(this.foamCoverageNode.oneMinus().mul(this.shoreFoamCoverageNode));
-    return new CoastalWaterLightingModel(this.volumePathNode, this.columnDepthNode, coverage);
+    return this.foamCoverageNode.add(this.foamCoverageNode.oneMinus().mul(this.shoreFoamCoverageNode));
+  }
+  override setupLightingModel() {
+    return new CoastalWaterLightingModel(this.volumePathNode, this.columnDepthNode, this.surfaceFoamCoverage());
   }
 }
