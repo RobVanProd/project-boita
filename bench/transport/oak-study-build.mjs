@@ -1,9 +1,12 @@
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 import { copyFile, readFile, writeFile } from 'node:fs/promises';
 import { build } from 'vite';
 const root = path.resolve(process.argv[2] ?? '.'),
   out = path.resolve(process.argv[3] ?? 'dist/oak-study');
 const base = process.argv[4] ?? '/oak-study/';
+const receiverOverlay=process.env.BIOTA_OAK_RECEIVER_OVERLAY;
+if(receiverOverlay && base!=='/oak-field-street/')throw Error('Receiver overlay requires the street study entry');
 const linearTemporal = process.env.BIOTA_OAK_LINEAR_TAA === '1';
 let amendedTemporal = false;
 const stockVisibility = process.env.BIOTA_OAK_STOCK_VISIBILITY === '1';
@@ -30,6 +33,8 @@ await build({
       enforce: 'pre',
       transform(src, id) {
         const sourcePath = id.replaceAll('\\', '/');
+        if(receiverOverlay && sourcePath.endsWith('/bench/transport/oak-atlas-control.ts'))
+          return readFileSync(receiverOverlay,'utf8');
         if (motionControl && sourcePath.endsWith('/src/renderer/pipeline.ts')) {
           const hook = 'validateTemporalVisibility(temporal,this.camera);';
           if (src.split(hook).length !== 2) throw Error('Missing previous-motion attachment site');

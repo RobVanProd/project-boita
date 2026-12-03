@@ -11,7 +11,8 @@ from PIL import Image, ImageDraw, ImageFont
 from exr import layer_rgb, read_exr
 
 
-def compare_front(run, mask_file, output, include_split):
+def compare_front(run, mask_file, output, include_split, native_directory):
+    native_directory = native_directory or run
     output.mkdir(parents=True, exist_ok=True)
     luminance = np.array([.2126, .7152, .0722])
     reference = np.mean([
@@ -23,11 +24,11 @@ def compare_front(run, mask_file, output, include_split):
     regions = {'whole': mask, 'upper': mask & (rows < 90), 'lower': mask & (rows >= 90)}
     reference_report = json.loads((run / 'front-reference-4096.json').read_text())
     def read(tag, mode, stage):
-        base = run / f'native-{tag}' / 'front'
+        base = native_directory / f'native-{tag}' / 'front'
         data = np.fromfile(base / f'{mode}-{stage}.f32', '<f4').reshape(180, 320, 4)
         return data[:, :, :3] @ luminance
     def receipt(tag):
-        return json.loads((run / f'native-{tag}/front/native.json').read_text())
+        return json.loads((native_directory / f'native-{tag}/front/native.json').read_text())
     def score(image):
         scores = {}
         for name, selected in regions.items():
@@ -47,7 +48,7 @@ def compare_front(run, mask_file, output, include_split):
     variants = {'field': ('baseline', 'mid'), 'uniform512': ('baseline', 'atlas-complete')}
     if include_split:
         mixed = receipt('split')
-        for key in ('source', 'field', 'hashes'):
+        for key in ('source', 'bundle', 'field', 'hashes'):
             assert baseline[key] == mixed[key], key
         for a,b in zip(baseline['settings'],mixed['settings'],strict=True):
             for key in ('name','camera','projection','atmospherePhase','footprintPhases'):
@@ -68,6 +69,28 @@ def compare_front(run, mask_file, output, include_split):
             values = read(tag,mode,stage)
             report['stages'][key][stage] = score(values)
             columns[key + '/' + stage] = values
+    # The masked high-spp camera cannot describe surrounding IDs. The full
+    # registered 16-spp control supplies the true geometric boundary instead.
+    from scipy.ndimage import distance_transform_edt
+    full_ids = read_exr(run / 'reference/front/full-16-17/reference.exr')['transport.Object Index.X']
+    visible = read('baseline','atlas-complete','albedo') != read('baseline','atlas-complete','without-wood')
+    woody = (full_ids == 1) & visible
+    assert np.all(woody[mask])
+    distance = distance_transform_edt(np.pad(woody,6,mode='edge'))[6:-6,6:-6]
+    lower = regions['lower']
+    splits = {'within2px': distance <= 2, 'moreThan2to5px': (distance > 2) & (distance <= 5), 'beyond5px': distance > 5}
+    report['lowerPixelGroups'] = {}
+    for key in variants:
+        if key == 'field': continue
+        scores = {}
+        for group,within in splits.items():
+            selected = lower & within
+            data = {}
+            for stage in ['opaque','opaque-footprint-mean','resolved-clear']:
+                loss = abs(columns[key+'/'+stage] - reference)[selected]
+                data[stage] = float(100 * loss.sum() / (lower.sum() * reference[lower].mean()))
+            scores[group] = {'pixels': int(selected.sum()), 'contributionToRegionNMAEPoints': data}
+        report['lowerPixelGroups'][key] = scores
     csv_buffer = io.StringIO(newline='')
     writer = csv.writer(csv_buffer)
     writer.writerow(['x','y',*columns])
@@ -98,5 +121,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('run', 'mask', 'output'): parser.add_argument(arg,type=Path)
     parser.add_argument('--split',action='store_true')
+    parser.add_argument('--native-directory', type=Path)
     args = parser.parse_args()
-    compare_front(args.run,args.mask,args.output,args.split)
+    compare_front(args.run,args.mask,args.output,args.split,args.native_directory)

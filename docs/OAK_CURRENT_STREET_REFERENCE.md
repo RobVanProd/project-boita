@@ -39,7 +39,7 @@ The 2,048 × 2,048 irradiance bake used 192 Cycles samples per texel and the sam
 | Conventional | 3,145,728 | 2,372,839 | 2,733,160 |
 | Split sunlight | 2,883,584 | 1,673,429 | 2,035,720 |
 
-At high-resolution texel centers, all 370,760 fully unlit source texels reconstructed exactly black. R16F rounded 91,190 faint positive values to zero. The largest lost luminance was 0.0000000298, and together they account for 0.00000147% of source solar energy. One positive scalar texel used the source sun chromaticity because the coarse map rounded to black; its luminance was 0.0000000596. These are coefficient checks. The table below measures the conventional receiver on the registered front view. The split encoding still needs native validation. [Packing, hashes and errors](media/oak-current-reference/packed-receipt.json)
+At high-resolution texel centers, all 370,760 fully unlit source texels reconstructed exactly black. R16F rounded 91,190 faint positive values to zero. The largest lost luminance was 0.0000000298, and together they account for 0.00000147% of source solar energy. One positive scalar texel used the source sun chromaticity because the coarse map rounded to black; its luminance was 0.0000000596. These are coefficient checks. The table below measures the conventional receiver on the registered front view. The split study below validates its static front capture. [Packing, hashes and errors](media/oak-current-reference/packed-receipt.json)
 
 ## Native front-lit bark
 
@@ -55,7 +55,37 @@ The three panels show scene-linear luminance with the same sRGB display conversi
 
 The lower-trunk mean recovered, but its error exceeded the preregistered 15% limit by 0.57 percentage points. Before temporal reconstruction, the centered opaque sample had 14.75% normalized absolute error. Averaging the opaque samples at all 64 native jitter phases using equal weights raised that to 15.36%. The final clear-air resolve reached 15.57%. The footprint itself therefore crosses the acceptance threshold. Its average uses the renderer's sampling sequence and a uniform filter. It does not reproduce exposure-weighted history, neighborhood clipping or the independent Cycles sample positions. No production receiver change follows from this one front-lit camera.
 
-The first mixed-resolution binding attempted to use seventeen sampled textures in one fragment stage. The logical WebGPU device permits sixteen. That attempt produced no score. A revised array layout requires its own validated measurement.
+The first mixed-resolution binding attempted to use seventeen sampled textures in one fragment stage. The logical WebGPU device permits sixteen. That attempt produced no score. The array layout below fits the same logical limit.
+
+## Split sunlight on the same front-lit trunk
+
+![Current field, uniform receiver, split sunlight and current Cycles reference](media/oak-current-reference/split-front.png)
+
+The two receiver variants ran from one WebGPU module on the RX 7800 XT. They used the same coefficients described above, with finer spatial detail in the split variant’s direct sunlight. The study packs the three co-sized RGB9E5 maps into one 2D-array texture and keeps the higher-resolution scalar sunlight in a second texture. Every source word is preserved when the three layers are stacked. Shadow interpolation remains bilinear and brightness gains remain fixed. Both pages completed on the normal logical device. In the repeated field control, albedo, opaque, composite and settled clear luminance matched exactly on all 9,352 wood pixels. [Control identities and all stage scores](media/oak-current-reference/split-front.json) · [Registered pixel luminances](media/oak-current-reference/split-front-bark.csv.gz)
+
+| Region | Ordinary field error | Uniform 512² error | Split sunlight error | Split mean bias |
+| --- | ---: | ---: | ---: | ---: |
+| Whole | 31.91% | 14.22% | 12.50% | −1.42% |
+| Upper | 29.08% | 13.16% | 11.84% | −2.26% |
+| Lower | 35.52% | 15.57% | 13.35% | −0.35% |
+
+The mixed-resolution receiver passes the 15% absolute-error and 10% mean-bias limits in all three regions of this registered front view. Its lower-trunk error was 12.22% for the centered opaque sample and 12.98% for the equal-weight 64-phase footprint before the final 13.35% resolve. The conventional receiver’s increase from 14.75% to 15.57% includes 0.59 percentage points on the 2,585 pixels more than five pixels inside the wood boundary. The 437 pixels within two pixels of that boundary contributed 0.02 points. The per-pixel improvement extends into the trunk.
+
+This comparison covers one stationary front-lit noon view at 42 s. The current backlit oak needs both independent 4,096-spp seeds and an equivalent full-camera aperture control using the saved street. Overcast needs a separately matched street/sky export, bake, converged references and native controls. Baked solar energy is tied to the measured sun direction and frozen wind geometry. Before use in the street, test the changing sun and moving-tree shadow registration, a neighboring camera and a warmed, matched native driving orbit with CPU frame intervals, GPU elapsed span and pass timings. The study adds four light lookups across two texture bindings; its 25.5% reduction in delivered bytes from the conventional package does not measure frame cost.
+
+### Reproducing the array study
+
+The exact receiver edit is archived as a unified diff against `ed73a17`. Apply it to a separate copy of the release’s original oak study shader. Set `BIOTA_OAK_RECEIVER_OVERLAY` to the absolute path of that patched shader and run the build from the clean release checkout. The ordinary entry is independent of the study. With the local licensed assets staged, this reproduced the tested study module SHA-256 `f3b22cfa27a4a70c91db57be21d2cf877f29ea4f7827d2b5904f300b47f11e62`. [Archived study shader patch](media/oak-current-reference/array-receiver.patch)
+
+```powershell
+git -C $overlay apply "$tools/docs/media/oak-current-reference/array-receiver.patch"
+$env:BIOTA_OAK_RECEIVER_OVERLAY="$overlay/bench/transport/oak-atlas-control.ts"
+Push-Location $clean
+node "$tools/bench/transport/oak-study-build.mjs" $clean "$servingRoot/oak-field-street" /oak-field-street/
+Pop-Location
+```
+
+For both runs use the native capture settings below, including the registered field, full current donors and application detail configuration. Set `BIOTA_OAK_ATLAS_DIR` to the unpacked uniform package on the first run and the unpacked split package on the second. Point `BIOTA_OAK_PHASE_REFERENCE` on the second run to the first run’s `front/native.json`; both must use the exact same build. Supply each output’s registered `back/field.json` and `back/field.bin.gz` before capture. With two output directories `PAIR/native-baseline` and `PAIR/native-split`, run `python bench/transport/oak-current-native-result.py RUN FRONT_BARK_MASK REPORT --native-directory PAIR --split`.
 
 ## Reproduction
 
