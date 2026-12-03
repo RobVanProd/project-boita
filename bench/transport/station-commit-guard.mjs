@@ -6,6 +6,7 @@ import {createInterface} from 'node:readline';
 import {writeFileSync} from 'node:fs';
 
 const output=process.env.BIOTA_COMMIT_RECEIPT;
+const recordSamples=process.env.BIOTA_HOLDOUT_STARTUP_TRACE==='1';
 if(!output || process.platform!=='win32')throw Error('Set BIOTA_COMMIT_RECEIPT to a writable file on Windows');
 const original=chromium.launch;
 chromium.launch=async function(...args){
@@ -13,6 +14,7 @@ chromium.launch=async function(...args){
     {windowsHide:true,stdio:['ignore','pipe','pipe']});
   const lines=createInterface({input:monitor.stdout});
   const receipt={start:new Date().toISOString(),samples:0,thresholdBytes:2**30,minimumFree:null,aborted:false};
+  if(recordSamples)receipt.timeline=[];
   let browser,resolveFirst,rejectFirst,lastSample=Date.now(),finished=false;
   const first=new Promise((resolve,reject)=>{resolveFirst=resolve;rejectFirst=reject;});
   const abort=reason=>{
@@ -30,9 +32,10 @@ chromium.launch=async function(...args){
   lines.on('line',text=>{
     const row=/^"[^"]+","([\d.]+)","([\d.]+)"$/.exec(text.trim());
     if(!row)return;
-    const free=Number(row[1])-Number(row[2]);
-    if(!Number.isSafeInteger(free)||free<0){abort('Invalid Windows commit sample');return;}
+    const limit=Number(row[1]), committed=Number(row[2]), free=limit-committed;
+    if(!Number.isSafeInteger(limit)||!Number.isSafeInteger(committed)||committed<0||free<0){abort('Invalid Windows commit sample');return;}
     lastSample=Date.now();
+    receipt.timeline?.push({observedAtMs:lastSample,limitBytes:limit,committedBytes:committed});
     if(!receipt.samples){
       receipt.initialFree=free;
       console.log('System commit headroom before launch',(free/2**30).toFixed(2),'GiB');

@@ -1,5 +1,6 @@
 /** Capture registered cameras and real-time motion through the release's ordinary pipeline. */
 import { captureLaunchTurn, launchRegistration } from './launch-turn.mjs';
+import { traceHoldoutStartup } from './holdout-startup-trace.mjs';
 import {chromium} from 'playwright';
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -32,6 +33,9 @@ if(extension){
   config.poses.push(...extra);
   recipeHash=hash(JSON.stringify([hash(recipeText),hash(extraText)]));
 }
+const startupWeather=process.env.BIOTA_HOLDOUT_START_WEATHER ?? 'wet';
+if (!['noon','sunset','overcast','wet','dusk','night'].includes(startupWeather)) throw Error('Invalid holdout startup weather');
+if (process.env.BIOTA_HOLDOUT_START_WEATHER) recipeHash=hash(JSON.stringify([recipeHash,startupWeather]));
 const selected=process.argv.slice(5);
 const standard=selected.filter(n=>/^still-V[0-7]-(noon|sunset|overcast|wet|dusk|night)$/.test(n))
   .map(n=>{const [,preset,weather]=n.split('-');return {preset,weather};});
@@ -45,11 +49,12 @@ if(selected.length){
 const browser = await chromium.launch({channel:'chrome',headless:false,args:['--start-maximized']});
 try {
   const page = await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
+  if(process.env.BIOTA_HOLDOUT_STARTUP_TRACE==='1')await traceHoldoutStartup(page,path.join(dir,'startup.ndjson'));
   const errors = [];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',e=>{if (e.type()==='error' && !e.text().includes('favicon.ico')) errors.push(e.text());});
   page.on('response',r=>{if (r.status()>=400 && !r.url().endsWith('favicon.ico')) errors.push(r.status()+' '+r.url());});
-  url.search = new URLSearchParams({transportFixture:'1',preset:'V2',quality:config.profile,weather:'wet',time:String(config.seconds),freeze:'1',hideUI:'1'});
+  url.search = new URLSearchParams({transportFixture:'1',preset:'V2',quality:config.profile,weather:startupWeather,time:String(config.seconds),freeze:'1',hideUI:'1'});
   await page.goto(url.href,{waitUntil:'domcontentloaded'});await page.bringToFront();
   await page.waitForFunction(()=>window.__BIOTA__?.ready||document.querySelector('#unsupported')?.hidden===false,null,{timeout:180000});
   if(!await page.evaluate(()=>window.__BIOTA__?.ready)){

@@ -1,0 +1,322 @@
+{
+  "crop": [
+    380,
+    545,
+    1020,
+    820
+  ],
+  "views": {
+    "vine-access-wet": {
+      "earlierBundle": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+      "priorSha256": "bc1249b558b129a0d80c703912f0c37fbbf47c87cede0250c256d36a056734db",
+      "registeredCamera": [
+        -0.512278301208204,
+        0,
+        0.8588195049666935,
+        0,
+        0.23175235528005111,
+        0.9629024004986099,
+        0.13823824700915358,
+        0,
+        -0.8269593629274569,
+        0.26984989737632803,
+        -0.49327400595672954,
+        0,
+        7.300000000000002,
+        2.9199999999999995,
+        37.8,
+        1
+      ],
+      "registeredProjection": [
+        1.2633956853211215,
+        0,
+        0,
+        0,
+        0,
+        2.246036773904216,
+        0,
+        0,
+        0,
+        0,
+        -1.0000500025001249,
+        -1,
+        0,
+        0,
+        -0.120006000300015,
+        0
+      ],
+      "variants": {
+        "First vine study": {
+          "source": "b0ffe42d209b92a5ceeeaac0727e9a27179d5dff",
+          "bundle": "ca0323bd223c0f15bab1296ff97c4e2a08e7997f32006de266b1667dd45eda8d",
+          "frameSha256": "9dac14d3bb107731dc11d14e97abba84e79ad144a2ef0e0b6c42f56564355045",
+          "drawCalls": {
+            "earlier": 758,
+            "candidate": 760
+          },
+          "triangles": {
+            "earlier": 17807056,
+            "candidate": 17804962
+          },
+          "pixelsWithAnyChannelChangeOver4": 248827,
+          "meanAbsoluteDisplayChange": 2.8334992283950617,
+          "upperQuarterP99AbsoluteDisplayChange": 1.0
+        },
+        "Refined, with rebaked lighting": {
+          "source": "c7eb996cc44d6a7a6137666541fb8d720e2af7de",
+          "bundle": "ded832bc81c654aeeb3169b9d77bb1c289e706bc9f48f68d7367a7c3a8e69223",
+          "frameSha256": "59d5cd28535bf8dbb5bd1fa6bb2b5594c5b281cf7e9d5d4aafc327f88a7fcc5a",
+          "drawCalls": {
+            "earlier": 758,
+            "candidate": 760
+          },
+          "triangles": {
+            "earlier": 17807056,
+            "candidate": 17804962
+          },
+          "pixelsWithAnyChannelChangeOver4": 877051,
+          "meanAbsoluteDisplayChange": 9.243803208590535,
+          "upperQuarterP99AbsoluteDisplayChange": 3.0
+        }
+      }
+    },
+    "V2-wet": {
+      "earlierBundle": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+      "priorSha256": "73c7ff7a9d707ac518bafa1f02194bd7a98841debfa4b945d7d310152e3d5acb",
+      "registeredCamera": null,
+      "registeredProjection": null,
+      "variants": {
+        "First vine study": {
+          "source": "b0ffe42d209b92a5ceeeaac0727e9a27179d5dff",
+          "bundle": "ca0323bd223c0f15bab1296ff97c4e2a08e7997f32006de266b1667dd45eda8d",
+          "frameSha256": "94ff0bd2643a01202189360db9147694a54d2e564abd67167e512c4b1a0db1db",
+          "drawCalls": {
+            "earlier": 1508,
+            "candidate": 1513
+          },
+          "triangles": {
+            "earlier": 27119055,
+            "candidate": 27140417
+          },
+          "pixelsWithAnyChannelChangeOver4": 6318,
+          "meanAbsoluteDisplayChange": 0.18403854809670783,
+          "upperQuarterP99AbsoluteDisplayChange": 2.0
+        },
+        "Refined, with rebaked lighting": {
+          "source": "c7eb996cc44d6a7a6137666541fb8d720e2af7de",
+          "bundle": "ded832bc81c654aeeb3169b9d77bb1c289e706bc9f48f68d7367a7c3a8e69223",
+          "frameSha256": "a67979da352af46a4a583b79d8ee4770e81733af8f368ddce402e43b99b37d7b",
+          "drawCalls": {
+            "earlier": 1508,
+            "candidate": 1513
+          },
+          "triangles": {
+            "earlier": 27119055,
+            "candidate": 27140387
+          },
+          "pixelsWithAnyChannelChangeOver4": 280603,
+          "meanAbsoluteDisplayChange": 2.126488554526749,
+          "upperQuarterP99AbsoluteDisplayChange": 43.0
+        }
+      }
+    },
+    "coast": {
+      "earlierBundle": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+      "priorSha256": "aaf52f7c55a457fd1766a3380ebedb5f55947b0f5e0a1d8d57e1b064c94b6bef",
+      "registeredCamera": [
+        -0.4740998230350171,
+        0,
+        0.8804710999221753,
+        0,
+        0.05357029425155888,
+        0.9981473629777619,
+        0.028845543058531688,
+        0,
+        -0.8788399065654487,
+        0.06084276276222348,
+        -0.4732214881506258,
+        0,
+        5.999999999999986,
+        4.050000000000006,
+        34.99999999999999,
+        1
+      ],
+      "registeredProjection": [
+        1.1039684093466473,
+        0,
+        0,
+        0,
+        0,
+        1.9626105055051508,
+        0,
+        0,
+        0,
+        0,
+        -1.0000600036002159,
+        -1,
+        0,
+        0,
+        -0.18001080064803887,
+        0
+      ],
+      "variants": {
+        "First vine study": {
+          "source": "b0ffe42d209b92a5ceeeaac0727e9a27179d5dff",
+          "bundle": "ca0323bd223c0f15bab1296ff97c4e2a08e7997f32006de266b1667dd45eda8d",
+          "frameSha256": "185d1d5f1e7547513437efbc8101f4e696e880816949db9c1d0239a0ce71c4c9",
+          "drawCalls": {
+            "earlier": 863,
+            "candidate": 865
+          },
+          "triangles": {
+            "earlier": 18571870,
+            "candidate": 18569776
+          },
+          "pixelsWithAnyChannelChangeOver4": 70382,
+          "meanAbsoluteDisplayChange": 0.5162715406378601,
+          "upperQuarterP99AbsoluteDisplayChange": 0.0
+        }
+      }
+    },
+    "vine-patch-noon": {
+      "earlierBundle": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+      "priorSha256": "6c781ddb181da86eb9a4042a60e4393fb69585166b1fda1e1b4195ff6f2dd31f",
+      "registeredCamera": [
+        -0.5888580186806596,
+        -2.7755575615628914e-17,
+        0.8082364962283549,
+        0,
+        0.2340268480371313,
+        0.9571621521954875,
+        0.17050527499848173,
+        0,
+        -0.7736133842128722,
+        0.28955243809110365,
+        -0.5636326084979506,
+        0,
+        9.500000000000004,
+        2.34,
+        38.55,
+        1
+      ],
+      "registeredProjection": [
+        1.3251669557758612,
+        0,
+        0,
+        0,
+        0,
+        2.3558523658237527,
+        0,
+        0,
+        0,
+        0,
+        -1.0000500025001249,
+        -1,
+        0,
+        0,
+        -0.120006000300015,
+        0
+      ],
+      "variants": {
+        "Refined, with rebaked lighting": {
+          "source": "c7eb996cc44d6a7a6137666541fb8d720e2af7de",
+          "bundle": "ded832bc81c654aeeb3169b9d77bb1c289e706bc9f48f68d7367a7c3a8e69223",
+          "frameSha256": "0ab40b6a46815fc0de2182992696cb1fef1bf9b718d4151d7bb4ef7fb69f667d",
+          "drawCalls": {
+            "earlier": 607,
+            "candidate": 609
+          },
+          "triangles": {
+            "earlier": 17482644,
+            "candidate": 17480550
+          },
+          "pixelsWithAnyChannelChangeOver4": 699807,
+          "meanAbsoluteDisplayChange": 15.518973443930042,
+          "upperQuarterP99AbsoluteDisplayChange": 28.0
+        }
+      }
+    },
+    "vine-dune-overhead": {
+      "earlierBundle": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+      "priorSha256": "94e53da1df9bd98cc108d8b4a2c41e6b11223977ec70a03fcacab0fe903fa84c",
+      "registeredCamera": [
+        -0.2940858488375233,
+        0,
+        0.9557790087219502,
+        0,
+        0.831274047416341,
+        0.4935197804050675,
+        0.2557766299742588,
+        0,
+        -0.47169584650022994,
+        0.8697345723546548,
+        -0.14513718353853244,
+        0,
+        -1.0000000000000018,
+        25,
+        37,
+        1
+      ],
+      "registeredProjection": [
+        1.2633956853211215,
+        0,
+        0,
+        0,
+        0,
+        2.246036773904216,
+        0,
+        0,
+        0,
+        0,
+        -1.0000916750702147,
+        -1,
+        0,
+        0,
+        -0.22002016851544723,
+        0
+      ],
+      "variants": {
+        "Refined, with rebaked lighting": {
+          "source": "c7eb996cc44d6a7a6137666541fb8d720e2af7de",
+          "bundle": "ded832bc81c654aeeb3169b9d77bb1c289e706bc9f48f68d7367a7c3a8e69223",
+          "frameSha256": "768ccc3d51fc62214d521d1ab8a86f8e1f03cbc2f4275935222ada9b82434797",
+          "drawCalls": {
+            "earlier": 859,
+            "candidate": 862
+          },
+          "triangles": {
+            "earlier": 20233641,
+            "candidate": 20241659
+          },
+          "pixelsWithAnyChannelChangeOver4": 222773,
+          "meanAbsoluteDisplayChange": 2.2296752829218107,
+          "upperQuarterP99AbsoluteDisplayChange": 13.0
+        }
+      }
+    },
+    "V1-noon": {
+      "earlierBundle": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+      "priorSha256": "1b5fc5d6a3885aa83e42adaf6fd1668cd250c1baeb71cbe9819c7e771d4c2760",
+      "registeredCamera": null,
+      "registeredProjection": null,
+      "variants": {
+        "Refined, with rebaked lighting": {
+          "source": "c7eb996cc44d6a7a6137666541fb8d720e2af7de",
+          "bundle": "ded832bc81c654aeeb3169b9d77bb1c289e706bc9f48f68d7367a7c3a8e69223",
+          "frameSha256": "01d6cedf5cdf3378bc18b3ddca2e0de1640315a58b90bbb3fc4a8bb3284260fb",
+          "drawCalls": {
+            "earlier": 1460,
+            "candidate": 1465
+          },
+          "triangles": {
+            "earlier": 24375808,
+            "candidate": 24414198
+          },
+          "pixelsWithAnyChannelChangeOver4": 364825,
+          "meanAbsoluteDisplayChange": 2.23071791409465,
+          "upperQuarterP99AbsoluteDisplayChange": 23.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{"phase":"loading","label":"Preparing the coast…","percent":"","observedAtMs":1796327652114.2,"receivedAtMs":1796327652115}
+{"phase":"loading","label":"Connecting to the graphics adapter…","percent":"8%","observedAtMs":1796327652313.4,"receivedAtMs":1796327652314}
+{"phase":"loading","label":"Shaping the terrain and coastline…","percent":"20%","observedAtMs":1796327652748.7,"receivedAtMs":1796327652748}
+{"phase":"loading","label":"Building the marina and coastal road…","percent":"35%","observedAtMs":1796327653300.7998,"receivedAtMs":1796327653303}
+{"phase":"loading","label":"Growing the coastal canopy…","percent":"50%","observedAtMs":1796327654905.4,"receivedAtMs":1796327654906}
+{"phase":"loading","label":"Setting the sea in motion…","percent":"64%","observedAtMs":1796327659348.2,"receivedAtMs":1796327659348}
+{"phase":"loading","label":"Loading surface detail and skylight…","percent":"75%","observedAtMs":1796327659566.5,"receivedAtMs":1796327659566}
+{"phase":"loading","label":"Compiling light, shadows and water…","percent":"88%","observedAtMs":1796327660401.7998,"receivedAtMs":1796327660401}
+{"phase":"loading","label":"Welcome to Tidewater Reach.","percent":"100%","observedAtMs":1796327701888.7,"receivedAtMs":1796327701888}
+{"phase":"ready","label":"Welcome to Tidewater Reach.","percent":"100%","observedAtMs":1796327701902.2,"receivedAtMs":1796327701902}

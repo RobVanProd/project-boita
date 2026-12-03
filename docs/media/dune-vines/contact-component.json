@@ -1,0 +1,65 @@
+{
+  "state": {
+    "backend": "webgpu",
+    "adapter": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "grassClumps": 601
+  },
+  "frames": [
+    {
+      "name": "sky-control",
+      "time": 42,
+      "light": "sky",
+      "enabled": false,
+      "sha256": "861ab3155a3b7a9b5306ddbfd6588325bc81740ed7a32e301d4fe6949ecf696e"
+    },
+    {
+      "name": "sky-contact",
+      "time": 42,
+      "light": "sky",
+      "enabled": true,
+      "sha256": "41f9b3270f560f1137e9cedc9cf55769e3f6ef1f6c9eeb7a24c7384cb62b42db"
+    },
+    {
+      "name": "sun-control",
+      "time": 42,
+      "light": "sun",
+      "enabled": false,
+      "sha256": "4c310361903fb21d15c2a0d9b919b884e2a791eb3231650dd4994ab47fea801f"
+    },
+    {
+      "name": "sun-contact",
+      "time": 42,
+      "light": "sun",
+      "enabled": true,
+      "sha256": "4c310361903fb21d15c2a0d9b919b884e2a791eb3231650dd4994ab47fea801f"
+    }
+  ],
+  "survey": "/bench/results/dune-vines-native/rebaked-comparisons/contact.json",
+  "width": 1280,
+  "height": 720,
+  "geometry": {
+    "sampledAreaM2": 33,
+    "areaSkyBlockedAtLeast10PercentM2": 1.568,
+    "areaSkyBlockedAtLeast25PercentM2": 0.335,
+    "highestSkyOcclusion": 1,
+    "areaBlockedAtSunCentreM2": 0.458
+  },
+  "rayGridSha256": "6a0faaa18ef9473a8c63fd82faf1208aff846969e1989d7fd0c6b9433523790b",
+  "display": {
+    "skyChangedPixels": 74892,
+    "skyChangedOver4": 3340,
+    "skyLargestChange": 27,
+    "directSunChangedPixels": 0,
+    "crop": [
+      396,
+      444,
+      841,
+      720
+    ]
+  }
+}

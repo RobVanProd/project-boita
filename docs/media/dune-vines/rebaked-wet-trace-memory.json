@@ -1,0 +1,346 @@
+{
+  "start": "2026-12-03T19:54:09.450Z",
+  "samples": 67,
+  "thresholdBytes": 1073741824,
+  "minimumFree": 2371211264,
+  "aborted": false,
+  "timeline": [
+    {
+      "observedAtMs": 1796327651778,
+      "limitBytes": 36774752256,
+      "committedBytes": 27477086208
+    },
+    {
+      "observedAtMs": 1796327652781,
+      "limitBytes": 36774752256,
+      "committedBytes": 27497377792
+    },
+    {
+      "observedAtMs": 1796327653781,
+      "limitBytes": 36774752256,
+      "committedBytes": 28263112704
+    },
+    {
+      "observedAtMs": 1796327654793,
+      "limitBytes": 36774752256,
+      "committedBytes": 28778143744
+    },
+    {
+      "observedAtMs": 1796327655804,
+      "limitBytes": 36774752256,
+      "committedBytes": 29572014080
+    },
+    {
+      "observedAtMs": 1796327656804,
+      "limitBytes": 36774752256,
+      "committedBytes": 29759664128
+    },
+    {
+      "observedAtMs": 1796327657811,
+      "limitBytes": 36774752256,
+      "committedBytes": 29782892544
+    },
+    {
+      "observedAtMs": 1796327658815,
+      "limitBytes": 36774752256,
+      "committedBytes": 29778743296
+    },
+    {
+      "observedAtMs": 1796327659825,
+      "limitBytes": 36774752256,
+      "committedBytes": 29812682752
+    },
+    {
+      "observedAtMs": 1796327660838,
+      "limitBytes": 36774752256,
+      "committedBytes": 29901848576
+    },
+    {
+      "observedAtMs": 1796327661841,
+      "limitBytes": 36774752256,
+      "committedBytes": 30176542720
+    },
+    {
+      "observedAtMs": 1796327662852,
+      "limitBytes": 36774752256,
+      "committedBytes": 30459064320
+    },
+    {
+      "observedAtMs": 1796327663862,
+      "limitBytes": 36774752256,
+      "committedBytes": 30526992384
+    },
+    {
+      "observedAtMs": 1796327664876,
+      "limitBytes": 36774752256,
+      "committedBytes": 30733824000
+    },
+    {
+      "observedAtMs": 1796327665878,
+      "limitBytes": 36774752256,
+      "committedBytes": 31162826752
+    },
+    {
+      "observedAtMs": 1796327666881,
+      "limitBytes": 36774752256,
+      "committedBytes": 31685033984
+    },
+    {
+      "observedAtMs": 1796327667889,
+      "limitBytes": 36774752256,
+      "committedBytes": 32218906624
+    },
+    {
+      "observedAtMs": 1796327668903,
+      "limitBytes": 36774752256,
+      "committedBytes": 32269840384
+    },
+    {
+      "observedAtMs": 1796327669905,
+      "limitBytes": 36774752256,
+      "committedBytes": 32291991552
+    },
+    {
+      "observedAtMs": 1796327670908,
+      "limitBytes": 36774752256,
+      "committedBytes": 32277303296
+    },
+    {
+      "observedAtMs": 1796327671921,
+      "limitBytes": 36774752256,
+      "committedBytes": 32372514816
+    },
+    {
+      "observedAtMs": 1796327672934,
+      "limitBytes": 36774752256,
+      "committedBytes": 32645259264
+    },
+    {
+      "observedAtMs": 1796327673938,
+      "limitBytes": 36774752256,
+      "committedBytes": 32670875648
+    },
+    {
+      "observedAtMs": 1796327674949,
+      "limitBytes": 36774752256,
+      "committedBytes": 32685375488
+    },
+    {
+      "observedAtMs": 1796327675964,
+      "limitBytes": 36774752256,
+      "committedBytes": 32779698176
+    },
+    {
+      "observedAtMs": 1796327676966,
+      "limitBytes": 36774752256,
+      "committedBytes": 32799932416
+    },
+    {
+      "observedAtMs": 1796327677973,
+      "limitBytes": 36774752256,
+      "committedBytes": 32898904064
+    },
+    {
+      "observedAtMs": 1796327678985,
+      "limitBytes": 36774752256,
+      "committedBytes": 32934707200
+    },
+    {
+      "observedAtMs": 1796327679998,
+      "limitBytes": 36774752256,
+      "committedBytes": 32984920064
+    },
+    {
+      "observedAtMs": 1796327680999,
+      "limitBytes": 36774752256,
+      "committedBytes": 33077039104
+    },
+    {
+      "observedAtMs": 1796327682004,
+      "limitBytes": 36774752256,
+      "committedBytes": 33053794304
+    },
+    {
+      "observedAtMs": 1796327683018,
+      "limitBytes": 36774752256,
+      "committedBytes": 33098399744
+    },
+    {
+      "observedAtMs": 1796327684018,
+      "limitBytes": 36774752256,
+      "committedBytes": 33117925376
+    },
+    {
+      "observedAtMs": 1796327685028,
+      "limitBytes": 36774752256,
+      "committedBytes": 33210515456
+    },
+    {
+      "observedAtMs": 1796327686039,
+      "limitBytes": 36774752256,
+      "committedBytes": 33180581888
+    },
+    {
+      "observedAtMs": 1796327687043,
+      "limitBytes": 36774752256,
+      "committedBytes": 33198112768
+    },
+    {
+      "observedAtMs": 1796327688058,
+      "limitBytes": 36774752256,
+      "committedBytes": 33258926080
+    },
+    {
+      "observedAtMs": 1796327689064,
+      "limitBytes": 36774752256,
+      "committedBytes": 33308889088
+    },
+    {
+      "observedAtMs": 1796327690077,
+      "limitBytes": 36774752256,
+      "committedBytes": 33381134336
+    },
+    {
+      "observedAtMs": 1796327691078,
+      "limitBytes": 36774752256,
+      "committedBytes": 33421651968
+    },
+    {
+      "observedAtMs": 1796327692079,
+      "limitBytes": 36774752256,
+      "committedBytes": 33404694528
+    },
+    {
+      "observedAtMs": 1796327693091,
+      "limitBytes": 36774752256,
+      "committedBytes": 33481097216
+    },
+    {
+      "observedAtMs": 1796327694097,
+      "limitBytes": 36774752256,
+      "committedBytes": 33492008960
+    },
+    {
+      "observedAtMs": 1796327695109,
+      "limitBytes": 36774752256,
+      "committedBytes": 33514737664
+    },
+    {
+      "observedAtMs": 1796327696109,
+      "limitBytes": 36774752256,
+      "committedBytes": 33577820160
+    },
+    {
+      "observedAtMs": 1796327697111,
+      "limitBytes": 36774752256,
+      "committedBytes": 33627029504
+    },
+    {
+      "observedAtMs": 1796327698118,
+      "limitBytes": 36774752256,
+      "committedBytes": 33699614720
+    },
+    {
+      "observedAtMs": 1796327699124,
+      "limitBytes": 36774752256,
+      "committedBytes": 33757478912
+    },
+    {
+      "observedAtMs": 1796327700135,
+      "limitBytes": 36774752256,
+      "committedBytes": 33839517696
+    },
+    {
+      "observedAtMs": 1796327701138,
+      "limitBytes": 36774752256,
+      "committedBytes": 33836204032
+    },
+    {
+      "observedAtMs": 1796327702153,
+      "limitBytes": 36774752256,
+      "committedBytes": 33976958976
+    },
+    {
+      "observedAtMs": 1796327703168,
+      "limitBytes": 36774752256,
+      "committedBytes": 34023776256
+    },
+    {
+      "observedAtMs": 1796327704168,
+      "limitBytes": 36774752256,
+      "committedBytes": 34110308352
+    },
+    {
+      "observedAtMs": 1796327705184,
+      "limitBytes": 36774752256,
+      "committedBytes": 34151456768
+    },
+    {
+      "observedAtMs": 1796327706199,
+      "limitBytes": 36774752256,
+      "committedBytes": 34153156608
+    },
+    {
+      "observedAtMs": 1796327707203,
+      "limitBytes": 36774752256,
+      "committedBytes": 34187911168
+    },
+    {
+      "observedAtMs": 1796327708215,
+      "limitBytes": 36774752256,
+      "committedBytes": 34200801280
+    },
+    {
+      "observedAtMs": 1796327709228,
+      "limitBytes": 36774752256,
+      "committedBytes": 34228330496
+    },
+    {
+      "observedAtMs": 1796327710243,
+      "limitBytes": 36774752256,
+      "committedBytes": 34226397184
+    },
+    {
+      "observedAtMs": 1796327711254,
+      "limitBytes": 36774752256,
+      "committedBytes": 34231087104
+    },
+    {
+      "observedAtMs": 1796327712256,
+      "limitBytes": 36774752256,
+      "committedBytes": 34289278976
+    },
+    {
+      "observedAtMs": 1796327713269,
+      "limitBytes": 36774752256,
+      "committedBytes": 34289270784
+    },
+    {
+      "observedAtMs": 1796327714275,
+      "limitBytes": 36774752256,
+      "committedBytes": 34305830912
+    },
+    {
+      "observedAtMs": 1796327715284,
+      "limitBytes": 36774752256,
+      "committedBytes": 34348322816
+    },
+    {
+      "observedAtMs": 1796327716285,
+      "limitBytes": 36774752256,
+      "committedBytes": 34355113984
+    },
+    {
+      "observedAtMs": 1796327717289,
+      "limitBytes": 36774752256,
+      "committedBytes": 34354421760
+    },
+    {
+      "observedAtMs": 1796327718300,
+      "limitBytes": 36774752256,
+      "committedBytes": 34403540992
+    }
+  ],
+  "initialFree": 9297666048,
+  "end": "2026-12-03T19:55:19.227Z"
+}

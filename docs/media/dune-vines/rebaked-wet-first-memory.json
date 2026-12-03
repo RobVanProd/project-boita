@@ -1,0 +1,10 @@
+{
+  "start": "2026-12-03T19:50:26.804Z",
+  "samples": 40,
+  "thresholdBytes": 1073741824,
+  "minimumFree": 1034821632,
+  "aborted": true,
+  "initialFree": 8868982784,
+  "reason": "Below 1 GiB; closing this capture browser",
+  "end": "2026-12-03T19:51:08.529Z"
+}

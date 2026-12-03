@@ -25,7 +25,25 @@ The root test uses the current tessellated terrain and checks stem clearance, pr
 
 The new production-format BIR2 field includes the actual 77,652 vine triangles and the authored pigment checksum. It changes 69,813 of 7,335,674 decoded bytes. Terrain deposit weights, scanned input files, rooted bank, station oak, tidal-stone inputs and the probe domain match the previous bake. The full candidate built as `c7eb996` with entry SHA-256 `ded832bc81c654aeeb3169b9d77bb1c289e706bc9f48f68d7367a7c3a8e69223`. Its served BIR2 bytes matched the rebake. [Bake and geometry fingerprints](media/dune-vines/lighting.json) · [Bake memory receipt](media/dune-vines/rebake-memory.json)
 
-The refined shoreline stays in the candidate checkout pending ordinary wet and daylight checks with its rebaked field. On the first vine build the capture guard closed the browser when entering the next weather. On the refined build with the earlier field, the guard closed before startup readiness. Both events are retained. The original field was held fixed for the matched comparison above. The scene's visual and performance gates remain open. [First vine capture guard](media/dune-vines/vines-memory.json) · [Refined full capture guard](media/dune-vines/refined-wet-memory.json)
+The full build with its rebaked field completed five registered 1080p views on the RX 7800 XT across separate noon and wet launches. The comparison checks the registered camera and exposure for each custom view and the production fleet and its detail choices for all five. The independent still review saw a more credible sandy opening and bending grass with a clear dock entrance. In the native crops, some stems still look suspended and the regular leaf spacing makes dotted branches visible from above. The ordinary V1 noon and V2 wet views had no conspicuous visual regression in that review. They are broader controls with measurable image variation. [Matched frames and submitted geometry](media/dune-vines/rebaked-pairs.json) · [Noon receipts](media/dune-vines/rebaked-noon-holdouts.json.gz) · [Wet receipts](media/dune-vines/rebaked-wet-trace-holdouts.json.gz)
+
+![Earlier release, first vine study and rebaked refinement from the registered wet dock camera, with native crops below](media/dune-vines/rebaked-wet.jpg)
+
+![Earlier release and rebaked refinement from standing, dock-overhead and coast-overhead noon views](media/dune-vines/rebaked-noon.jpg)
+
+## Foreground route and loading
+
+The candidate completed the first controllable V6 wet tour at the same 1080p High configuration. Across 60.12 seconds it delivered 2,534 intervals. All 2,198 rolling ten-second windows met 30 fps. The slowest averaged **30.80 fps**, the p95 was **33.4 ms** with the declared 0.2 ms timer allowance, the p99 was **33.5 ms**, and the maximum was **83.4 ms**. The guard closed the browser during the next traversal when available system commit dipped below 1 GiB. Both warmed traversals remain unverified. The candidate stays isolated pending that performance check. [First traversal and raw intervals](media/dune-vines/first-tour.json.gz) · [Pacing and every rolling window](media/dune-vines/first-tour-summary.json) · [Window data](media/dune-vines/first-tour-windows.csv.gz) · [Host timeline](media/dune-vines/first-tour-memory.json.gz)
+
+The first rebaked wet attempt also hit the guard during readiness. The successful retry retained a minimum of 2.21 GiB of system commit. The loading observer recorded 49.79 seconds between the first loading message and the ready signal, with 41.49 seconds under the compilation message. The message spans windshield preparation and the first and settled scene draws, so the observation brackets those stages together. It is one navigation and the loading medians remain open. [First wet interruption](media/dune-vines/rebaked-wet-first-memory.json) · [Successful wet memory](media/dune-vines/rebaked-wet-trace-memory.json) · [Loading states](media/dune-vines/rebaked-wet-startup.ndjson)
+
+## Light between the leaves and sand
+
+The contact survey traces the exact authored vine triangles within 0.50 m of each terrain sample with 64 cosine-weighted sky rays. Across the registered 33 m² foreground, leaves and stems block at least 10% of the geometrically available sky at 1.568 m² and at least 25% at 0.335 m². The hard centre ray of the noon sun is blocked across 0.458 m². The geometry-only test measures where a transport effect belongs. Leaf transmission and the physical radiance of the sky and solar disc still need a production treatment.
+
+The isolated WebGPU contact comparison uses that visibility to attenuate terrain's indirect lighting. The sky-only frame changed 3,340 display pixels by more than four code levels. The direct-sun-only pair matched byte for byte. The right panel shows eight times the sky-only display difference. The test holds the plant geometry and wind phase fixed and uses simplified lighting. Its contact term is outside the ordinary build. [Contact ray grid](media/dune-vines/contact-rays.json.gz) · [Frame hashes and GPU receipt](media/dune-vines/contact-component.json)
+
+![Baseline sky-only contact, terrain visibility applied, and an amplified image difference under the vine](media/dune-vines/contact-component.jpg)
 
 ## Reproduction
 
@@ -38,9 +56,11 @@ node --import tsx scripts/bake-irradiance.ts
 npm run build
 ```
 
-For a matching 1080p run, serve each clean build and select one weather per fresh guarded Chrome process. Use `bench/transport/dune-vines-poses.json` as `BIOTA_ADDITIONAL_POSES`. For the wet arm use `vine-access-wet still-V2-wet`. For a separate noon arm set `BIOTA_HOLDOUT_START_WEATHER=noon` and request `vine-patch-noon vine-dune-overhead still-V1-noon`. Supply a distinct `BIOTA_COMMIT_RECEIPT` for each process. To reproduce the smaller clip, run the asset-capture entry on a Vite development preview.
+For a matching 1080p run, serve each clean build and select one weather per fresh guarded Chrome process. Use `bench/transport/dune-vines-poses.json` as `BIOTA_ADDITIONAL_POSES`. For the wet arm use `vine-access-wet still-V2-wet`. For a separate noon arm set `BIOTA_HOLDOUT_START_WEATHER=noon` and request `vine-patch-noon vine-dune-overhead still-V1-noon`. Supply a distinct `BIOTA_COMMIT_RECEIPT` for each process. In the current harness, enable `BIOTA_HOLDOUT_STARTUP_TRACE=1` to retain the loading progress and raw commit samples. Apply the additional validation patch on the rebaked candidate before running the asset-contact check. [Validation patch](media/dune-vines/rebaked-validation.patch.gz)
 
 ```powershell
 node --import ./bench/transport/station-commit-guard.mjs bench/transport/holdout-capture.mjs $origin $results $bundle vine-access-wet still-V2-wet
 node --import ./bench/transport/station-commit-guard.mjs bench/transport/dune-vine-asset-capture.mjs $devOrigin $assetResults
+node --import tsx bench/transport/dune-contact.ts $noonReceipt $surveyFile
+node --import ./bench/transport/station-commit-guard.mjs bench/transport/dune-vine-asset-capture.mjs $devOrigin $contactResults $localSurveyUrl
 ```
