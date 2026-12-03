@@ -1,0 +1,502 @@
+{
+  "scope": "wire handling only; API timing unavailable",
+  "offsetDisagreementMs": 0.11699996948242188,
+  "gpuProcessIds": [
+    25068
+  ],
+  "firstBeauty": {
+    "spanMs": 25968.6,
+    "classes": {
+      "dawnDecoder": {
+        "slices": 473,
+        "elapsedSumMs": 25403.359,
+        "elapsedUnionMs": 25403.359,
+        "threadCpuLowerMs": 25005.439,
+        "threadCpuUpperMs": 25005.443
+      }
+    },
+    "explicitShadowLabel": {
+      "slices": 0,
+      "elapsedSumMs": 0.0,
+      "elapsedUnionMs": 0.0
+    },
+    "pipelineLabels": [],
+    "largestNames": [
+      {
+        "name": "Scheduler::RunTask",
+        "slices": 392,
+        "elapsedSumMs": 25563.4,
+        "elapsedUnionMs": 25563.4,
+        "threadCpuLowerMs": 25115.916,
+        "threadCpuUpperMs": 25115.931
+      },
+      {
+        "name": "GpuChannel::ExecuteDeferredRequest",
+        "slices": 244,
+        "elapsedSumMs": 25481.682,
+        "elapsedUnionMs": 25481.682
+      },
+      {
+        "name": "CommandBuffer::Flush",
+        "slices": 203,
+        "elapsedSumMs": 25475.656,
+        "elapsedUnionMs": 25475.656,
+        "threadCpuLowerMs": 25062.349,
+        "threadCpuUpperMs": 25062.361
+      },
+      {
+        "name": "CommandBufferStub::OnAsyncFlush",
+        "slices": 203,
+        "elapsedSumMs": 25475.361,
+        "elapsedUnionMs": 25475.361,
+        "threadCpuLowerMs": 25062.262,
+        "threadCpuUpperMs": 25062.272
+      },
+      {
+        "name": "CommandBufferService:PutChanged",
+        "slices": 203,
+        "elapsedSumMs": 25474.417,
+        "elapsedUnionMs": 25474.417,
+        "threadCpuLowerMs": 25061.71,
+        "threadCpuUpperMs": 25061.718
+      },
+      {
+        "name": "WebGPU",
+        "slices": 133,
+        "elapsedSumMs": 25426.675,
+        "elapsedUnionMs": 25426.675,
+        "threadCpuLowerMs": 25018.363,
+        "threadCpuUpperMs": 25018.375
+      },
+      {
+        "name": "DawnCommands",
+        "slices": 473,
+        "elapsedSumMs": 25403.982,
+        "elapsedUnionMs": 25403.982,
+        "threadCpuLowerMs": 25005.552,
+        "threadCpuUpperMs": 25005.557
+      },
+      {
+        "name": "WebGPUDecoderImpl::HandleDawnCommands",
+        "slices": 473,
+        "elapsedSumMs": 25403.359,
+        "elapsedUnionMs": 25403.359,
+        "threadCpuLowerMs": 25005.439,
+        "threadCpuUpperMs": 25005.443
+      },
+      {
+        "name": "DXGISwapChainImageBacking::Present",
+        "slices": 140,
+        "elapsedSumMs": 54.922,
+        "elapsedUnionMs": 54.922,
+        "threadCpuLowerMs": 26.12,
+        "threadCpuUpperMs": 26.12
+      },
+      {
+        "name": "WinVSyncProvider::GetVSyncIntervalIfAvailable",
+        "slices": 1558,
+        "elapsedSumMs": 50.652,
+        "elapsedUnionMs": 50.652
+      },
+      {
+        "name": "RendererMainThread",
+        "slices": 71,
+        "elapsedSumMs": 49.856,
+        "elapsedUnionMs": 49.856,
+        "threadCpuLowerMs": 44.613,
+        "threadCpuUpperMs": 44.613
+      },
+      {
+        "name": "RasterDecoderImpl::DoWritePixelsINTERNAL",
+        "slices": 48,
+        "elapsedSumMs": 43.154,
+        "elapsedUnionMs": 43.154,
+        "threadCpuLowerMs": 40.19,
+        "threadCpuUpperMs": 40.19
+      },
+      {
+        "name": "DawnServiceSerializer::Flush",
+        "slices": 549,
+        "elapsedSumMs": 6.619,
+        "elapsedUnionMs": 6.619,
+        "threadCpuLowerMs": 4.762,
+        "threadCpuUpperMs": 4.762
+      },
+      {
+        "name": "GraphiteSharedContext::ForceSubmit",
+        "slices": 17,
+        "elapsedSumMs": 5.992,
+        "elapsedUnionMs": 5.992,
+        "threadCpuLowerMs": 2.593,
+        "threadCpuUpperMs": 2.593
+      },
+      {
+        "name": "DawnSharedContext::FlushD3D11Commands",
+        "slices": 17,
+        "elapsedSumMs": 4.625,
+        "elapsedUnionMs": 4.625,
+        "threadCpuLowerMs": 1.258,
+        "threadCpuUpperMs": 1.258
+      },
+      {
+        "name": "SharedImageStub::OnCreateSharedImage",
+        "slices": 15,
+        "elapsedSumMs": 2.683,
+        "elapsedUnionMs": 2.683,
+        "threadCpuLowerMs": 2.656,
+        "threadCpuUpperMs": 2.656
+      },
+      {
+        "name": "DCompPresenter::Present",
+        "slices": 140,
+        "elapsedSumMs": 2.412,
+        "elapsedUnionMs": 2.412,
+        "threadCpuLowerMs": 2.171,
+        "threadCpuUpperMs": 2.171
+      },
+      {
+        "name": "WebGPUDecoderImpl::PerformPollingWork",
+        "slices": 481,
+        "elapsedSumMs": 1.933,
+        "elapsedUnionMs": 1.933
+      },
+      {
+        "name": "DawnCachingInterface::CacheHit",
+        "slices": 928,
+        "elapsedSumMs": 1.71,
+        "elapsedUnionMs": 1.71
+      },
+      {
+        "name": "GpuChannelMessageFilter::FlushDeferredRequests",
+        "slices": 114,
+        "elapsedSumMs": 1.565,
+        "elapsedUnionMs": 1.565
+      },
+      {
+        "name": "DCompPresenter::CheckPendingFrames",
+        "slices": 835,
+        "elapsedSumMs": 1.552,
+        "elapsedUnionMs": 1.552
+      },
+      {
+        "name": "DCLayerTree::CommitAndClearPendingOverlays",
+        "slices": 140,
+        "elapsedSumMs": 1.354,
+        "elapsedUnionMs": 1.354,
+        "threadCpuLowerMs": 1.289,
+        "threadCpuUpperMs": 1.289
+      },
+      {
+        "name": "Scheduler::ScheduleTask",
+        "slices": 344,
+        "elapsedSumMs": 1.23,
+        "elapsedUnionMs": 1.23
+      },
+      {
+        "name": "SharedImageStub::OnDestroySharedImage",
+        "slices": 22,
+        "elapsedSumMs": 0.805,
+        "elapsedUnionMs": 0.805,
+        "threadCpuLowerMs": 0.797,
+        "threadCpuUpperMs": 0.795
+      },
+      {
+        "name": "CommandBufferStub::OnDestroyTransferBuffer",
+        "slices": 2,
+        "elapsedSumMs": 0.585,
+        "elapsedUnionMs": 0.585,
+        "threadCpuLowerMs": 0.584,
+        "threadCpuUpperMs": 0.584
+      },
+      {
+        "name": "DawnReturnCommands",
+        "slices": 406,
+        "elapsedSumMs": 0.475,
+        "elapsedUnionMs": 0.475
+      },
+      {
+        "name": "CommandBufferStub::PerformWork",
+        "slices": 9,
+        "elapsedSumMs": 0.462,
+        "elapsedUnionMs": 0.462,
+        "threadCpuLowerMs": 0.339,
+        "threadCpuUpperMs": 0.339
+      },
+      {
+        "name": "Scheduler::FinishTask",
+        "slices": 281,
+        "elapsedSumMs": 0.315,
+        "elapsedUnionMs": 0.315
+      },
+      {
+        "name": "CommandBuffer::FlushComplete",
+        "slices": 154,
+        "elapsedSumMs": 0.192,
+        "elapsedUnionMs": 0.192
+      },
+      {
+        "name": "CommandBufferStub::OnRegisterTransferBuffer",
+        "slices": 7,
+        "elapsedSumMs": 0.116,
+        "elapsedUnionMs": 0.116,
+        "threadCpuLowerMs": 0.113,
+        "threadCpuUpperMs": 0.113
+      }
+    ]
+  },
+  "afterFence": {
+    "spanMs": 16968.299999969484,
+    "classes": {
+      "dawnDecoder": {
+        "slices": 343,
+        "elapsedSumMs": 16854.215,
+        "elapsedUnionMs": 16854.215,
+        "threadCpuLowerMs": 16588.588,
+        "threadCpuUpperMs": 16589.147
+      }
+    },
+    "explicitShadowLabel": {
+      "slices": 0,
+      "elapsedSumMs": 0.0,
+      "elapsedUnionMs": 0.0
+    },
+    "pipelineLabels": [],
+    "largestNames": [
+      {
+        "name": "Scheduler::RunTask",
+        "slices": 277,
+        "elapsedSumMs": 16963.97,
+        "elapsedUnionMs": 16963.97,
+        "threadCpuLowerMs": 16667.277,
+        "threadCpuUpperMs": 16672.234
+      },
+      {
+        "name": "GpuChannel::ExecuteDeferredRequest",
+        "slices": 181,
+        "elapsedSumMs": 16916.824,
+        "elapsedUnionMs": 16916.824
+      },
+      {
+        "name": "CommandBuffer::Flush",
+        "slices": 153,
+        "elapsedSumMs": 16912.247,
+        "elapsedUnionMs": 16912.247,
+        "threadCpuLowerMs": 16634.975,
+        "threadCpuUpperMs": 16639.924
+      },
+      {
+        "name": "CommandBufferStub::OnAsyncFlush",
+        "slices": 153,
+        "elapsedSumMs": 16912.02,
+        "elapsedUnionMs": 16912.02,
+        "threadCpuLowerMs": 16634.907,
+        "threadCpuUpperMs": 16639.853
+      },
+      {
+        "name": "CommandBufferService:PutChanged",
+        "slices": 153,
+        "elapsedSumMs": 16911.315,
+        "elapsedUnionMs": 16911.315,
+        "threadCpuLowerMs": 16634.507,
+        "threadCpuUpperMs": 16639.45
+      },
+      {
+        "name": "WebGPU",
+        "slices": 101,
+        "elapsedSumMs": 16871.719,
+        "elapsedUnionMs": 16871.719,
+        "threadCpuLowerMs": 16598.006,
+        "threadCpuUpperMs": 16602.957
+      },
+      {
+        "name": "DawnCommands",
+        "slices": 343,
+        "elapsedSumMs": 16854.655,
+        "elapsedUnionMs": 16854.655,
+        "threadCpuLowerMs": 16588.654,
+        "threadCpuUpperMs": 16589.215
+      },
+      {
+        "name": "WebGPUDecoderImpl::HandleDawnCommands",
+        "slices": 343,
+        "elapsedSumMs": 16854.215,
+        "elapsedUnionMs": 16854.215,
+        "threadCpuLowerMs": 16588.588,
+        "threadCpuUpperMs": 16589.147
+      },
+      {
+        "name": "RendererMainThread",
+        "slices": 53,
+        "elapsedSumMs": 41.325,
+        "elapsedUnionMs": 41.325,
+        "threadCpuLowerMs": 37.584,
+        "threadCpuUpperMs": 37.584
+      },
+      {
+        "name": "RasterDecoderImpl::DoWritePixelsINTERNAL",
+        "slices": 44,
+        "elapsedSumMs": 38.244,
+        "elapsedUnionMs": 38.244,
+        "threadCpuLowerMs": 35.567,
+        "threadCpuUpperMs": 35.567
+      },
+      {
+        "name": "WinVSyncProvider::GetVSyncIntervalIfAvailable",
+        "slices": 1018,
+        "elapsedSumMs": 32.178,
+        "elapsedUnionMs": 32.178
+      },
+      {
+        "name": "DXGISwapChainImageBacking::Present",
+        "slices": 88,
+        "elapsedSumMs": 31.184,
+        "elapsedUnionMs": 31.184,
+        "threadCpuLowerMs": 15.154,
+        "threadCpuUpperMs": 15.154
+      },
+      {
+        "name": "GraphiteSharedContext::ForceSubmit",
+        "slices": 10,
+        "elapsedSumMs": 3.509,
+        "elapsedUnionMs": 3.509,
+        "threadCpuLowerMs": 1.508,
+        "threadCpuUpperMs": 1.508
+      },
+      {
+        "name": "DawnServiceSerializer::Flush",
+        "slices": 277,
+        "elapsedSumMs": 3.404,
+        "elapsedUnionMs": 3.404,
+        "threadCpuLowerMs": 2.28,
+        "threadCpuUpperMs": 2.28
+      },
+      {
+        "name": "DawnSharedContext::FlushD3D11Commands",
+        "slices": 10,
+        "elapsedSumMs": 2.702,
+        "elapsedUnionMs": 2.702,
+        "threadCpuLowerMs": 0.721,
+        "threadCpuUpperMs": 0.721
+      },
+      {
+        "name": "SharedImageStub::OnCreateSharedImage",
+        "slices": 12,
+        "elapsedSumMs": 2.072,
+        "elapsedUnionMs": 2.072,
+        "threadCpuLowerMs": 2.052,
+        "threadCpuUpperMs": 2.052
+      },
+      {
+        "name": "DCompPresenter::Present",
+        "slices": 88,
+        "elapsedSumMs": 1.456,
+        "elapsedUnionMs": 1.456,
+        "threadCpuLowerMs": 1.322,
+        "threadCpuUpperMs": 1.322
+      },
+      {
+        "name": "WebGPUDecoderImpl::PerformPollingWork",
+        "slices": 347,
+        "elapsedSumMs": 1.269,
+        "elapsedUnionMs": 1.269
+      },
+      {
+        "name": "DCompPresenter::CheckPendingFrames",
+        "slices": 545,
+        "elapsedSumMs": 0.955,
+        "elapsedUnionMs": 0.955
+      },
+      {
+        "name": "DCLayerTree::CommitAndClearPendingOverlays",
+        "slices": 88,
+        "elapsedSumMs": 0.821,
+        "elapsedUnionMs": 0.821,
+        "threadCpuLowerMs": 0.783,
+        "threadCpuUpperMs": 0.783
+      },
+      {
+        "name": "CommandBufferStub::OnDestroyTransferBuffer",
+        "slices": 2,
+        "elapsedSumMs": 0.585,
+        "elapsedUnionMs": 0.585,
+        "threadCpuLowerMs": 0.584,
+        "threadCpuUpperMs": 0.584
+      },
+      {
+        "name": "Scheduler::ScheduleTask",
+        "slices": 121,
+        "elapsedSumMs": 0.555,
+        "elapsedUnionMs": 0.555
+      },
+      {
+        "name": "DawnCachingInterface::CacheHit",
+        "slices": 218,
+        "elapsedSumMs": 0.53,
+        "elapsedUnionMs": 0.53
+      },
+      {
+        "name": "SharedImageStub::OnDestroySharedImage",
+        "slices": 13,
+        "elapsedSumMs": 0.505,
+        "elapsedUnionMs": 0.505,
+        "threadCpuLowerMs": 0.501,
+        "threadCpuUpperMs": 0.499
+      },
+      {
+        "name": "CommandBufferStub::PerformWork",
+        "slices": 5,
+        "elapsedSumMs": 0.261,
+        "elapsedUnionMs": 0.261,
+        "threadCpuLowerMs": 0.154,
+        "threadCpuUpperMs": 0.154
+      },
+      {
+        "name": "DawnReturnCommands",
+        "slices": 208,
+        "elapsedSumMs": 0.254,
+        "elapsedUnionMs": 0.254
+      },
+      {
+        "name": "GpuChannelMessageFilter::FlushDeferredRequests",
+        "slices": 9,
+        "elapsedSumMs": 0.253,
+        "elapsedUnionMs": 0.253,
+        "threadCpuLowerMs": 0.077,
+        "threadCpuUpperMs": 0.077
+      },
+      {
+        "name": "Scheduler::FinishTask",
+        "slices": 197,
+        "elapsedSumMs": 0.219,
+        "elapsedUnionMs": 0.219
+      },
+      {
+        "name": "CommandBuffer::FlushComplete",
+        "slices": 123,
+        "elapsedSumMs": 0.156,
+        "elapsedUnionMs": 0.156
+      },
+      {
+        "name": "CommandBufferStub::OnRegisterTransferBuffer",
+        "slices": 7,
+        "elapsedSumMs": 0.116,
+        "elapsedUnionMs": 0.116,
+        "threadCpuLowerMs": 0.113,
+        "threadCpuUpperMs": 0.113
+      }
+    ]
+  },
+  "shadowVertexSourceCalls": 266,
+  "distinctExactShadowVertexSources": 266,
+  "shadowStagePairCalls": 282,
+  "distinctExactShadowStagePairs": 267,
+  "psoHistograms": {
+    "before": {
+      "histograms": []
+    },
+    "after": {
+      "histograms": []
+    }
+  },
+  "limits": "Native trace event durations are elapsed intervals in the GPU service process. They can include blocking. Nested or cross-thread events overlap. Shadow label sums apply only to explicit pipeline labels. Source equalities exclude specialization and pipeline state. Whole-navigation histograms are a secondary control."
+}

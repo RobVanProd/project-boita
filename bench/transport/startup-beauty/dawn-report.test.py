@@ -38,6 +38,14 @@ class NativeTiming(unittest.TestCase):
         self.assertEqual(data["firstBeauty"]["explicitShadowLabel"]["elapsedUnionMs"],26)
         self.assertNotIn("transferRelated",data["firstBeauty"]["classes"])
 
+    def test_clipped_thread_cpu_is_bounded_separately_from_elapsed(self):
+        for ev in self.events:
+            if ev.get("ph")=="X" and ev["name"]=="DeviceBase::APICreateRenderPipeline":
+                ev["tdur"]=ev["dur"]-1000
+        group=analyzer.analyze(self.rec,self.events)["afterFence"]["classes"]["nativeRenderPipeline"]
+        self.assertEqual(group["threadCpuLowerMs"],10)
+        self.assertEqual(group["threadCpuUpperMs"],11)
+
     def test_unregistered_anchors_and_missing_capture(self):
         events=deepcopy(self.events)
         events[2]["ts"]+=3500

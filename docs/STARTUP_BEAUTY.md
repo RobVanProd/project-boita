@@ -43,3 +43,15 @@ CarConcept's 456,075-byte occlusion JPEG has one sampler and 19 material referen
 | Wait for the beauty fence callback | 18.238 s | 17.863 s |
 
 The eleven unknown-format allocations in each trace were excluded from the byte estimate. A logical texture footprint expresses the declared format, extent, sample count and mip sizes. Physical driver residency was not measured. The private candidate is `c404f3f6a1aff8b5b08f2261014c89b9c6cc7b92`. The compared distributions shared the same 193 non-entry files. [Candidate timestamps](media/startup-beauty/c404f3f/README.md) · [Recorder, reproducible commands and clock boundaries](../bench/transport/startup-beauty/README.md)
+## Native GPU-service thread during the first validated frame
+
+A follow-up on integrated release `fe99c38` used native Chrome tracing to identify which process consumed the first-beauty interval. The AMD RDNA 3 foreground page used High 1920 × 1080, V3 sunset, ten City vehicles and the same readiness validation. The delivered entry digest was `dfb120551b737992de814dcbd4fe0a7aa7fa25b4709055a5392c780326506856`. The cold, uninstrumented warm and Dawn-traced warm openings accepted input at 47.795, 37.314 and 36.853 s. An unrelated CPU worker ran from approximately 11:11:50 to 11:12:05 ET, overlapping the end of the fill and the start of the plain warm launch. The later instrumented page opened after 11:12:37 ET. Each condition has one sample.
+
+| Window on the instrumented launch | Window elapsed | Dawn wire-handler elapsed union | Handler thread CPU |
+| --- | ---: | ---: | ---: |
+| First beauty through the validation-fence completion | 25.969 s | 25.403 s across 473 slices | 25.005 s |
+| Fence request through completion | 16.968 s | 16.854 s across 343 slices | 16.589 s |
+
+These intervals come from the GPU process's `WebGPUDecoderImpl::HandleDawnCommands` event. The handler's slices did not overlap. Chrome provided elapsed and thread-clock duration for every slice. Clipping the thread clock conservatively at the interval boundaries bounds post-fence CPU use at 16.5886–16.5891 s. Two independently observed renderer mark offsets differed by 0.117 ms. CPU time in the GPU-service thread therefore accounts for much of this wait. Driver code, pipeline creation and transfers can all run within the handler. This trace did not expose its native pipeline or shader child events, so their relative costs remain unmeasured.
+
+All 266 shadow-labeled vertex module submissions supplied distinct WGSL source strings. Of 282 calls pairing shadow vertex and fragment labels, 267 pairs had distinct exact source text. These counts preserve lexical differences, including possible generated names or comments. The study did not compare complete pipeline descriptors or compiled shader binaries. They do not justify interning variants based on labels or code length. [Timing report](media/startup-beauty/fe99c38-wire/native-report.json) · [Compact native events and original digest](media/startup-beauty/fe99c38-wire/manifest.json) · [Native trace replay](../bench/transport/startup-beauty/README.md)

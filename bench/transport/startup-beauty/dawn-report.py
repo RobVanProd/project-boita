@@ -48,10 +48,13 @@ def slices(events, gpu):
             stack = stacks[ev["pid"], ev["tid"]]
             if stack:
                 begin = stack.pop()
-                yield {**begin, "dur": ev["ts"] - begin["ts"]}
+                out={**begin, "dur": ev["ts"] - begin["ts"]}
+                if "tts" in begin and "tts" in ev:
+                    out["tdur"]=ev["tts"]-begin["tts"]
+                yield out
 
 
-def analyze(record, events):
+def analyze(record, events, allow_wire_only=False):
     gpu = {e["pid"] for e in events if e.get("ph") == "M" and e["name"] == "process_name"
            and e["args"].get("name", "").lower().replace(" ", "") in {"gpu", "gpuprocess"}}
     if len(gpu) != 1:
@@ -87,25 +90,38 @@ def analyze(record, events):
             a=max(n0,ev["ts"]); b=min(n1,ev["ts"]+ev["dur"])
             if b <= a: continue
             name = ev["name"]; kind=classify(name)
-            names[name].append((a,b))
+            names[name].append((a,b,ev))
             if not kind: continue
-            groups[kind].append((a,b))
+            groups[kind].append((a,b,ev))
             if kind=="nativeRenderPipeline":
                 args=ev.get("args",{})
                 label=args.get("label") or args.get("debug",{}).get("label") or "(unlabelled)"
                 labelled[str(label)]+=1
-                if "ShadowMaterial" in str(label): shadow.append((a,b))
+                if "ShadowMaterial" in str(label): shadow.append((a,b,ev))
         def pack(series):
-            return {"slices":len(series),"elapsedSumMs":round(sum(b-a for a,b in series)/1000,3),
-                    "elapsedUnionMs":round(intervals_union_us(series)/1000,3)}
+            intervals=[(a,b) for a,b,_ in series]
+            result={"slices":len(series),"elapsedSumMs":round(sum(b-a for a,b in intervals)/1000,3),
+                    "elapsedUnionMs":round(intervals_union_us(intervals)/1000,3)}
+            # Only sum thread time if every slice supplies a thread clock and none nests on a thread.
+            tids=defaultdict(list)
+            for a,b,ev in series: tids[ev["tid"]].append((a,b))
+            if series and all(0 <= ev.get("tdur",-1) <= ev["dur"]+2 for _,_,ev in series) and all(
+                intervals_union_us(v)==sum(b-a for a,b in v) for v in tids.values()):
+                lower=sum(max(0,ev["tdur"]-(ev["dur"]-(b-a))) for a,b,ev in series)
+                upper=sum(min(b-a,ev["tdur"]) for a,b,ev in series)
+                result["threadCpuLowerMs"]=round(lower/1000,3)
+                result["threadCpuUpperMs"]=round(upper/1000,3)
+            return result
         return {"spanMs":(n1-n0)/1000,"classes":{k:pack(v) for k,v in groups.items()},
                 "explicitShadowLabel":pack(shadow),"pipelineLabels":labelled.most_common(15),
                 "largestNames":sorted(({"name":k,**pack(v)} for k,v in names.items()),key=lambda d:-d["elapsedUnionMs"])[:30]}
     full=report(start,end)
-    if not ({"nativeShaderModule","nativeRenderPipeline"} <= full["classes"].keys()):
+    native_present = {"nativeShaderModule","nativeRenderPipeline"} <= full["classes"].keys()
+    if not native_present and not (allow_wire_only and "dawnDecoder" in full["classes"]):
         raise ValueError("GPU-process Dawn API events were not captured on this Chrome build")
     mg,pg=anchors["moduleGroups"],anchors["stageGroups"]
-    return {"offsetDisagreementMs":abs(offsets[0]-offsets[1])/1000, "gpuProcessIds":sorted(gpu),
+    return {"scope":"native API events" if native_present else "wire handling only; API timing unavailable",
+            "offsetDisagreementMs":abs(offsets[0]-offsets[1])/1000, "gpuProcessIds":sorted(gpu),
             "firstBeauty":full,"afterFence":report(fence,end),
             "shadowVertexSourceCalls":sum(mg.values()),"distinctExactShadowVertexSources":len(mg),
             "shadowStagePairCalls":sum(pg.values()),"distinctExactShadowStagePairs":len(pg),
@@ -118,4 +134,4 @@ if __name__=="__main__":
     folder=Path(sys.argv[1])
     with gzip.open(folder/"dawn.json.gz") as f: receipt=json.load(f)
     with gzip.open(folder/"dawn-events.json.gz") as f: events=json.load(f)["traceEvents"]
-    print(json.dumps(analyze(receipt,events),indent=2))
+    print(json.dumps(analyze(receipt,events,allow_wire_only="--wire-only" in sys.argv[2:]),indent=2))
