@@ -22,6 +22,12 @@ export function markCabinSurfaces(root:Object3D) {
 }
 
 export function configurePracticalLight(light:SpotLight,headlight=false) {
+  if(headlight){
+    // Three r181 uses the full spot intensity outside the projector. Include the
+    // cone down to its 0.1 m inverse-square clamp radius, even at the rim.
+    light.shadow.camera.near=Math.min(light.shadow.camera.near,.1*Math.cos(light.angle));
+    light.shadow.camera.updateProjectionMatrix();
+  }
   const halfSpacing=uniform(.66).onRenderUpdate(()=>light.userData.beamHalfSpacing??.66);
   Object.assign(light,{colorNode:Fn(()=>{
     if(!headlight)return vec3(cabinTransmission);
