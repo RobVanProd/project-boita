@@ -1,0 +1,629 @@
+{
+  "bundle": "35883e95ecdeeff7a8d41550db0157b7892143935daa2ee2a6d615270a6f7bb7",
+  "results": [
+    {
+      "label": "V5-42-noon",
+      "meanNormalErrorDegrees": 1.0672170578144923e-07,
+      "maxNormalErrorDegrees": 8.537736462515939e-07,
+      "frameSHA256": "0bd78308f9395f9699b914f49baa4e5c07aadef9480d0947dae41d324d346872",
+      "groups": {
+        "all": {
+          "direct": 0.00956982591152191,
+          "indirect": 0.07639651050567627,
+          "reflections": 0.001357192551344633,
+          "beauty-opaque": 0.08732840156555177,
+          "indirectFraction": 0.8748674201336635,
+          "samples": 16
+        },
+        "upper side of head": {
+          "direct": 0.0015974141120910644,
+          "indirect": 0.057079338836669914,
+          "reflections": 0.000497639712691307,
+          "beauty-opaque": 0.05916497039794922,
+          "indirectFraction": 0.9645952627385875,
+          "samples": 4
+        },
+        "upper neck": {
+          "direct": 0.013133350753784181,
+          "indirect": 0.06769724426269531,
+          "reflections": 0.0008331920742988586,
+          "beauty-opaque": 0.08167164001464844,
+          "indirectFraction": 0.8289750778694885,
+          "samples": 4
+        },
+        "neck behind ear": {
+          "direct": 0.007314048957824708,
+          "indirect": 0.06341077728271484,
+          "reflections": 0.0008578500509262084,
+          "beauty-opaque": 0.07158757019042969,
+          "indirectFraction": 0.8858397110569447,
+          "samples": 4
+        },
+        "lower neck": {
+          "direct": 0.016234489822387694,
+          "indirect": 0.11739868164062499,
+          "reflections": 0.0032400883674621583,
+          "beauty-opaque": 0.1368894256591797,
+          "indirectFraction": 0.8577181677855106,
+          "samples": 4
+        }
+      }
+    },
+    {
+      "label": "V5-42-sunset",
+      "meanNormalErrorDegrees": 1.0672170578144923e-07,
+      "maxNormalErrorDegrees": 8.537736462515939e-07,
+      "frameSHA256": "83c8cc4d95749c7bde9587395abde290fa8b960a1c490a079d4180c49338eeaf",
+      "groups": {
+        "all": {
+          "direct": 0.0,
+          "indirect": 0.03031166553497314,
+          "reflections": 0.0005146004967391491,
+          "beauty-opaque": 0.03082645092010498,
+          "indirectFraction": 0.9833064278297683,
+          "samples": 16
+        },
+        "upper side of head": {
+          "direct": 0.0,
+          "indirect": 0.02885173110961914,
+          "reflections": 0.0003842036187648773,
+          "beauty-opaque": 0.029237953186035157,
+          "indirectFraction": 0.986858514279283,
+          "samples": 4
+        },
+        "upper neck": {
+          "direct": 0.0,
+          "indirect": 0.028844727325439454,
+          "reflections": 0.0003688696324825287,
+          "beauty-opaque": 0.029213843536376953,
+          "indirectFraction": 0.9873733579259742,
+          "samples": 4
+        },
+        "neck behind ear": {
+          "direct": 0.0,
+          "indirect": 0.019983869171142577,
+          "reflections": 0.0002395728439092636,
+          "beauty-opaque": 0.02022123718261719,
+          "indirectFraction": 0.9881537057969185,
+          "samples": 4
+        },
+        "lower neck": {
+          "direct": 0.0,
+          "indirect": 0.04356633453369141,
+          "reflections": 0.0010657558917999267,
+          "beauty-opaque": 0.04463276977539062,
+          "indirectFraction": 0.9761213090930819,
+          "samples": 4
+        }
+      }
+    },
+    {
+      "label": "V5-42-overcast",
+      "meanNormalErrorDegrees": 1.0672170578144923e-07,
+      "maxNormalErrorDegrees": 8.537736462515939e-07,
+      "frameSHA256": "16aab5cdbf5defa40ef024266e208aa983b195f6ac549a6d346c47bc2fb97e6d",
+      "groups": {
+        "all": {
+          "direct": 0.0,
+          "indirect": 0.0549115047454834,
+          "reflections": 0.0009931414224207402,
+          "beauty-opaque": 0.05589830856323242,
+          "indirectFraction": 0.9822350825826187,
+          "samples": 16
+        },
+        "upper side of head": {
+          "direct": 0.0,
+          "indirect": 0.045602785491943354,
+          "reflections": 0.0005447957247495651,
+          "beauty-opaque": 0.04613831634521484,
+          "indirectFraction": 0.9881944901469181,
+          "samples": 4
+        },
+        "upper neck": {
+          "direct": 0.0,
+          "indirect": 0.04660820617675781,
+          "reflections": 0.0004546949446201324,
+          "beauty-opaque": 0.04705736083984374,
+          "indirectFraction": 0.9903385695784575,
+          "samples": 4
+        },
+        "neck behind ear": {
+          "direct": 0.0,
+          "indirect": 0.03941337203979492,
+          "reflections": 0.000446932327747345,
+          "beauty-opaque": 0.039859532165527345,
+          "indirectFraction": 0.9887875334913078,
+          "samples": 4
+        },
+        "lower neck": {
+          "direct": 0.0,
+          "indirect": 0.0880216552734375,
+          "reflections": 0.002526142692565918,
+          "beauty-opaque": 0.09053802490234375,
+          "indirectFraction": 0.9721015557604795,
+          "samples": 4
+        }
+      }
+    },
+    {
+      "label": "V7-42-noon",
+      "meanNormalErrorDegrees": 0.0,
+      "maxNormalErrorDegrees": 0.0,
+      "frameSHA256": "52e5a472993add9273aa452527a27874ffe80b7db60490c8e322ac6b81a9f608",
+      "groups": {
+        "all": {
+          "direct": 0.020201463661193846,
+          "indirect": 0.09475951904296875,
+          "reflections": 0.002583142856359482,
+          "beauty-opaque": 0.11754587112426755,
+          "indirectFraction": 0.8061612487318917,
+          "samples": 20
+        },
+        "forehead": {
+          "direct": 0.03638165283203125,
+          "indirect": 0.13770735473632814,
+          "reflections": 0.004913708877563476,
+          "beauty-opaque": 0.17898999023437498,
+          "indirectFraction": 0.7693031562341114,
+          "samples": 4
+        },
+        "screen-left cheek": {
+          "direct": 0.055232629394531246,
+          "indirect": 0.148150146484375,
+          "reflections": 0.005514050865173339,
+          "beauty-opaque": 0.20892041015625,
+          "indirectFraction": 0.7092024747023773,
+          "samples": 4
+        },
+        "screen-right cheek": {
+          "direct": 0.00571395378112793,
+          "indirect": 0.10673392639160156,
+          "reflections": 0.0020749857664108273,
+          "beauty-opaque": 0.11452225952148437,
+          "indirectFraction": 0.9319879092819948,
+          "samples": 4
+        },
+        "chin": {
+          "direct": 0.001795011520385742,
+          "indirect": 0.05044126892089844,
+          "reflections": 0.000317611837387085,
+          "beauty-opaque": 0.05255048217773437,
+          "indirectFraction": 0.9598008203356191,
+          "samples": 4
+        },
+        "neck": {
+          "direct": 0.0018840707778930664,
+          "indirect": 0.030764898681640625,
+          "reflections": 9.535693526268007e-05,
+          "beauty-opaque": 0.03274621353149414,
+          "indirectFraction": 0.9395489866155773,
+          "samples": 4
+        }
+      }
+    },
+    {
+      "label": "V7-42-sunset",
+      "meanNormalErrorDegrees": 0.0,
+      "maxNormalErrorDegrees": 0.0,
+      "frameSHA256": "3a7159d93745a2d13076025703d4a3b9dea2418dfdac80c98c3ead74b6082ed8",
+      "groups": {
+        "all": {
+          "direct": 0.0,
+          "indirect": 0.07933026340484618,
+          "reflections": 0.002610890521407128,
+          "beauty-opaque": 0.0819441622543335,
+          "indirectFraction": 0.9681370056887786,
+          "samples": 20
+        },
+        "forehead": {
+          "direct": 0.0,
+          "indirect": 0.1275167755126953,
+          "reflections": 0.006767154693603516,
+          "beauty-opaque": 0.13429795532226563,
+          "indirectFraction": 0.9496056253104358,
+          "samples": 4
+        },
+        "screen-left cheek": {
+          "direct": 0.0,
+          "indirect": 0.07873588867187499,
+          "reflections": 0.0018727864742279052,
+          "beauty-opaque": 0.08061136779785155,
+          "indirectFraction": 0.9767669364267123,
+          "samples": 4
+        },
+        "screen-right cheek": {
+          "direct": 0.0,
+          "indirect": 0.12786346435546875,
+          "reflections": 0.003973880100250244,
+          "beauty-opaque": 0.13182690124511717,
+          "indirectFraction": 0.9698577052150427,
+          "samples": 4
+        },
+        "chin": {
+          "direct": 0.0,
+          "indirect": 0.04514661483764649,
+          "reflections": 0.0003723870068788528,
+          "beauty-opaque": 0.0455276252746582,
+          "indirectFraction": 0.9918190867156802,
+          "samples": 4
+        },
+        "neck": {
+          "direct": 0.0,
+          "indirect": 0.017388573646545412,
+          "reflections": 6.824433207511902e-05,
+          "beauty-opaque": 0.017456961631774903,
+          "indirectFraction": 0.9960906774557254,
+          "samples": 4
+        }
+      }
+    },
+    {
+      "label": "V7-42-overcast",
+      "meanNormalErrorDegrees": 0.0,
+      "maxNormalErrorDegrees": 0.0,
+      "frameSHA256": "f2be5d742f495ede628f59b1bba39202564a53ce31bfa2c77bb812af1f902ac3",
+      "groups": {
+        "all": {
+          "direct": 0.02943552597045898,
+          "indirect": 0.12061065185546878,
+          "reflections": 0.0038124775284528734,
+          "beauty-opaque": 0.1538582029724121,
+          "indirectFraction": 0.783905537050664,
+          "samples": 20
+        },
+        "forehead": {
+          "direct": 0.04873954925537109,
+          "indirect": 0.19962302856445313,
+          "reflections": 0.01045551700592041,
+          "beauty-opaque": 0.25881910400390623,
+          "indirectFraction": 0.7712869870974595,
+          "samples": 4
+        },
+        "screen-left cheek": {
+          "direct": 0.0232808762550354,
+          "indirect": 0.14687281799316404,
+          "reflections": 0.0038118505954742436,
+          "beauty-opaque": 0.1739804473876953,
+          "indirectFraction": 0.8442638346871774,
+          "samples": 4
+        },
+        "screen-right cheek": {
+          "direct": 0.04668951644897461,
+          "indirect": 0.16988195800781247,
+          "reflections": 0.004350000619888305,
+          "beauty-opaque": 0.22090090332031248,
+          "indirectFraction": 0.7689698701715232,
+          "samples": 4
+        },
+        "chin": {
+          "direct": 0.021293460750579835,
+          "indirect": 0.06037614860534668,
+          "reflections": 0.0003684446096420288,
+          "beauty-opaque": 0.08203961906433106,
+          "indirectFraction": 0.7359529594727663,
+          "samples": 4
+        },
+        "neck": {
+          "direct": 0.007174227142333985,
+          "indirect": 0.026299306106567385,
+          "reflections": 7.657481133937835e-05,
+          "beauty-opaque": 0.03355094108581543,
+          "indirectFraction": 0.7838814128212577,
+          "samples": 4
+        }
+      }
+    },
+    {
+      "label": "V5-101.5-noon",
+      "meanNormalErrorDegrees": 1.4105514107443058,
+      "maxNormalErrorDegrees": 10.759563102034758,
+      "frameSHA256": "1168472e42f5f71757f81e395e8841200c6a60a986cae1924296504ea371548a",
+      "groups": {
+        "all": {
+          "direct": 0.0004593647480010986,
+          "indirect": 0.06396061630249023,
+          "reflections": 0.0007974154457449914,
+          "beauty-opaque": 0.06521492176055907,
+          "indirectFraction": 0.9807293718966746,
+          "samples": 16
+        },
+        "upper side of head": {
+          "direct": 0.0018374589920043944,
+          "indirect": 0.052747874450683595,
+          "reflections": 0.0007663310647010803,
+          "beauty-opaque": 0.055357219696044915,
+          "indirectFraction": 0.9529591371844313,
+          "samples": 4
+        },
+        "upper neck": {
+          "direct": 0.0,
+          "indirect": 0.06410067596435547,
+          "reflections": 0.0005015540301799774,
+          "beauty-opaque": 0.06458754882812501,
+          "indirectFraction": 0.9922362737289039,
+          "samples": 4
+        },
+        "neck behind ear": {
+          "direct": 0.0,
+          "indirect": 0.04856513977050782,
+          "reflections": 0.0003286588072776794,
+          "beauty-opaque": 0.048892805480957036,
+          "indirectFraction": 0.9932781085365088,
+          "samples": 4
+        },
+        "lower neck": {
+          "direct": 0.0,
+          "indirect": 0.09042877502441406,
+          "reflections": 0.001593117880821228,
+          "beauty-opaque": 0.09202211303710937,
+          "indirectFraction": 0.9826876210592426,
+          "samples": 4
+        }
+      }
+    },
+    {
+      "label": "V5-101.5-sunset",
+      "meanNormalErrorDegrees": 1.4105514107443058,
+      "maxNormalErrorDegrees": 10.759563102034758,
+      "frameSHA256": "b9c4c80e39ba10587dd17512db85603104c0abf2e0e124ea2ea9967ed005cccf",
+      "groups": {
+        "all": {
+          "direct": 0.0,
+          "indirect": 0.06921822729110719,
+          "reflections": 0.0009395216077566146,
+          "beauty-opaque": 0.07015711097717285,
+          "indirectFraction": 0.9866084413695914,
+          "samples": 16
+        },
+        "upper side of head": {
+          "direct": 0.0,
+          "indirect": 0.04244884757995605,
+          "reflections": 0.00043216511607170106,
+          "beauty-opaque": 0.042886925506591796,
+          "indirectFraction": 0.9899217604972345,
+          "samples": 4
+        },
+        "upper neck": {
+          "direct": 0.0,
+          "indirect": 0.07822142028808593,
+          "reflections": 0.0007331595063209533,
+          "beauty-opaque": 0.07895447998046874,
+          "indirectFraction": 0.9907141611261809,
+          "samples": 4
+        },
+        "neck behind ear": {
+          "direct": 0.0,
+          "indirect": 0.042384748840332026,
+          "reflections": 0.00024970303177833554,
+          "beauty-opaque": 0.04263851242065429,
+          "indirectFraction": 0.9941431630802393,
+          "samples": 4
+        },
+        "lower neck": {
+          "direct": 0.0,
+          "indirect": 0.1138178924560547,
+          "reflections": 0.0023430587768554687,
+          "beauty-opaque": 0.11614852600097657,
+          "indirectFraction": 0.9798292046338577,
+          "samples": 4
+        }
+      }
+    },
+    {
+      "label": "V5-101.5-overcast",
+      "meanNormalErrorDegrees": 1.4105514107443058,
+      "maxNormalErrorDegrees": 10.759563102034758,
+      "frameSHA256": "d1837ca6a7efc963714dac2aa55c3ac6b72e9a366d7604d28ee14de3bace1fef",
+      "groups": {
+        "all": {
+          "direct": 0.0,
+          "indirect": 0.0886646842956543,
+          "reflections": 0.0011575561635196207,
+          "beauty-opaque": 0.08982115592956542,
+          "indirectFraction": 0.9871128112859114,
+          "samples": 16
+        },
+        "upper side of head": {
+          "direct": 0.0,
+          "indirect": 0.06296727905273437,
+          "reflections": 0.0006618297338485718,
+          "beauty-opaque": 0.06362898559570312,
+          "indirectFraction": 0.9895986326624753,
+          "samples": 4
+        },
+        "upper neck": {
+          "direct": 0.0,
+          "indirect": 0.08865515747070311,
+          "reflections": 0.0006075485706329345,
+          "beauty-opaque": 0.08925798034667969,
+          "indirectFraction": 0.9931937020780931,
+          "samples": 4
+        },
+        "neck behind ear": {
+          "direct": 0.0,
+          "indirect": 0.056182067871093755,
+          "reflections": 0.00034747097194194794,
+          "beauty-opaque": 0.05653577423095703,
+          "indirectFraction": 0.9938532848656919,
+          "samples": 4
+        },
+        "lower neck": {
+          "direct": 0.0,
+          "indirect": 0.14685423278808593,
+          "reflections": 0.003013375377655029,
+          "beauty-opaque": 0.1498618835449219,
+          "indirectFraction": 0.979893084205878,
+          "samples": 4
+        }
+      }
+    },
+    {
+      "label": "V7-101.5-noon",
+      "meanNormalErrorDegrees": 0.9391820518443185,
+      "maxNormalErrorDegrees": 3.6847816118805854,
+      "frameSHA256": "1980f89c93e2e0db6c1e8f4b0be63f91e29af52ec5ccfbd6b1eed476abd6be2c",
+      "groups": {
+        "all": {
+          "direct": 0.0013503020966053009,
+          "indirect": 0.05604563369750977,
+          "reflections": 0.0019771969240903855,
+          "beauty-opaque": 0.059374305343627934,
+          "indirectFraction": 0.9439561487097449,
+          "samples": 20
+        },
+        "forehead": {
+          "direct": 0.0014463274061679839,
+          "indirect": 0.08610496215820312,
+          "reflections": 0.0041708339691162106,
+          "beauty-opaque": 0.09172433776855468,
+          "indirectFraction": 0.9387589257761416,
+          "samples": 4
+        },
+        "screen-left cheek": {
+          "direct": 0.0,
+          "indirect": 0.07204087371826172,
+          "reflections": 0.0018968543767929075,
+          "beauty-opaque": 0.07393141174316406,
+          "indirectFraction": 0.9743452439550983,
+          "samples": 4
+        },
+        "screen-right cheek": {
+          "direct": 0.0048528926849365234,
+          "indirect": 0.07399010620117187,
+          "reflections": 0.003370847606658935,
+          "beauty-opaque": 0.08222162322998047,
+          "indirectFraction": 0.8999713473773674,
+          "samples": 4
+        },
+        "chin": {
+          "direct": 0.0004522903919219971,
+          "indirect": 0.030096940994262696,
+          "reflections": 0.00034147468209266656,
+          "beauty-opaque": 0.03089363327026367,
+          "indirectFraction": 0.974304081225589,
+          "samples": 4
+        },
+        "neck": {
+          "direct": 0.0,
+          "indirect": 0.017995285415649414,
+          "reflections": 0.00010597398579120635,
+          "beauty-opaque": 0.018100520706176758,
+          "indirectFraction": 0.9941454910157923,
+          "samples": 4
+        }
+      }
+    },
+    {
+      "label": "V7-101.5-sunset",
+      "meanNormalErrorDegrees": 0.9391820518443185,
+      "maxNormalErrorDegrees": 3.6847816118805854,
+      "frameSHA256": "a8a8194cac35a1fe9cadc08808c2e633479ab1dad6685a46810c0b42d9ec6a28",
+      "groups": {
+        "all": {
+          "direct": 0.0,
+          "indirect": 0.03631596908569336,
+          "reflections": 0.001434768187403679,
+          "beauty-opaque": 0.03774832855224609,
+          "indirectFraction": 0.9619936379778691,
+          "samples": 20
+        },
+        "forehead": {
+          "direct": 0.0,
+          "indirect": 0.05823126068115234,
+          "reflections": 0.003535951900482178,
+          "beauty-opaque": 0.06176369934082031,
+          "indirectFraction": 0.9427535782708522,
+          "samples": 4
+        },
+        "screen-left cheek": {
+          "direct": 0.0,
+          "indirect": 0.0541919418334961,
+          "reflections": 0.0017649202108383176,
+          "beauty-opaque": 0.05595359191894532,
+          "indirectFraction": 0.9684592711892962,
+          "samples": 4
+        },
+        "screen-right cheek": {
+          "direct": 0.0,
+          "indirect": 0.041769225311279294,
+          "reflections": 0.0016291063785552977,
+          "beauty-opaque": 0.04339325790405273,
+          "indirectFraction": 0.9624615436787196,
+          "samples": 4
+        },
+        "chin": {
+          "direct": 0.0,
+          "indirect": 0.01788280086517334,
+          "reflections": 0.00017495191991329193,
+          "beauty-opaque": 0.018058097648620604,
+          "indirectFraction": 0.9903115342204829,
+          "samples": 4
+        },
+        "neck": {
+          "direct": 0.0,
+          "indirect": 0.009504616737365721,
+          "reflections": 6.891052722930908e-05,
+          "beauty-opaque": 0.009572995948791505,
+          "indirectFraction": 0.9928019709638103,
+          "samples": 4
+        }
+      }
+    },
+    {
+      "label": "V7-101.5-overcast",
+      "meanNormalErrorDegrees": 0.9391820518443185,
+      "maxNormalErrorDegrees": 3.6847816118805854,
+      "frameSHA256": "5a00f8396fe7ca3835227a516b4432c03258391c85210553fef9cd8eb888fa64",
+      "groups": {
+        "all": {
+          "direct": 0.0,
+          "indirect": 0.05600548748016356,
+          "reflections": 0.001975796635150909,
+          "beauty-opaque": 0.057980426902771,
+          "indirectFraction": 0.9659235447214071,
+          "samples": 20
+        },
+        "forehead": {
+          "direct": 0.0,
+          "indirect": 0.08828716125488281,
+          "reflections": 0.00456349983215332,
+          "beauty-opaque": 0.09285338439941405,
+          "indirectFraction": 0.9508511864242346,
+          "samples": 4
+        },
+        "screen-left cheek": {
+          "direct": 0.0,
+          "indirect": 0.08545385131835938,
+          "reflections": 0.002596634197235107,
+          "beauty-opaque": 0.08804092712402344,
+          "indirectFraction": 0.9705097117633131,
+          "samples": 4
+        },
+        "screen-right cheek": {
+          "direct": 0.0,
+          "indirect": 0.06495699462890625,
+          "reflections": 0.0024110398769378663,
+          "beauty-opaque": 0.06736918487548828,
+          "indirectFraction": 0.9642109214759902,
+          "samples": 4
+        },
+        "chin": {
+          "direct": 0.0,
+          "indirect": 0.025994890785217287,
+          "reflections": 0.00022273761630058287,
+          "beauty-opaque": 0.026219201469421388,
+          "indirectFraction": 0.9915042805211287,
+          "samples": 4
+        },
+        "neck": {
+          "direct": 0.0,
+          "indirect": 0.015334539413452149,
+          "reflections": 8.507165312767027e-05,
+          "beauty-opaque": 0.01541943664550781,
+          "indirectFraction": 0.9944828924179512,
+          "samples": 4
+        }
+      }
+    }
+  ]
+}

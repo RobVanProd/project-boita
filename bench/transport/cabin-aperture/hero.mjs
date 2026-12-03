@@ -18,7 +18,7 @@ import { createVehicles } from "../../../src/world/vehicles.ts";
 import { layout } from "../../../src/world/layout.ts";
 
 export const sha = (data) => createHash("sha256").update(data).digest("hex");
-export async function buildHero() {
+export async function buildHero(cityFleet, viewer) {
   globalThis.document = {
     createElement: () => createCanvas(8, 8),
     createElementNS: () => createCanvas(8, 8),
@@ -68,7 +68,7 @@ export async function buildHero() {
   const head = await readFile("public/assets/driver/LeePerrySmith.glb");
   hashes["public/assets/driver/LeePerrySmith.glb"] = sha(head);
   await prepareDriverScan(Uint8Array.from(head).buffer);
-  const fleet = createVehicles(layout);
+  const fleet = createVehicles(layout, cityFleet, viewer);
   fleet.update({ time: 42, weather: "noon" });
   fleet.group.updateMatrixWorld(true);
   const hero = fleet.hero;
@@ -76,7 +76,7 @@ export async function buildHero() {
     o.traverse((x) => {
       if (x.isSkinnedMesh) x.skeleton.update();
     });
-  return { hero, hashes };
+  return { hero, hashes, fleet };
 }
 
 const SRGB = Array.from({ length: 256 }, (_, i) => {

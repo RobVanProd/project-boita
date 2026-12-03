@@ -6,6 +6,7 @@ import { gunzipSync } from "node:zlib";
 import { CoastalIrradiance } from "../../../src/atmosphere/irradiance.ts";
 import { Color, PerspectiveCamera, Raycaster, Vector2, Vector3 } from "three";
 import { buildHero, makeShell, sha } from "./hero.mjs";
+import { cosine, sheetReflection } from "./exit-rays.mjs";
 import { WEATHER } from "../../../src/atmosphere/environment.ts";
 
 const dir = process.argv[2],
@@ -128,12 +129,6 @@ for (const [name, cfg] of Object.entries(lighting)) {
   });
 }
 // Transmission-only branch of the same parallel clear sheet used by the front pane and glass shadows.
-function sheetReflection(c) {
-  const t = Math.sqrt(1 - (1 - c * c) / 2.25);
-  const s = ((c - 1.5 * t) / (c + 1.5 * t)) ** 2,
-    p = ((t - 1.5 * c) / (t + 1.5 * c)) ** 2;
-  return s / (1 + s) + p / (1 + p);
-}
 function glazedTransmission(from, dir, maxDistance) {
   let origin = from,
     transmission = 1,
@@ -154,19 +149,6 @@ function random(seed) {
     x = (Math.imul(1664525, x) + 1013904223) >>> 0;
     return (x + 0.5) / 4294967296;
   };
-}
-function cosine(n, u, v) {
-  const tangent = new Vector3()
-    .crossVectors(Math.abs(n.y) < 0.95 ? UP : new Vector3(1, 0, 0), n)
-    .normalize();
-  const t = turn * v,
-    r = Math.sqrt(u);
-  return tangent
-    .clone()
-    .multiplyScalar(r * Math.cos(t))
-    .addScaledVector(new Vector3().crossVectors(n, tangent), r * Math.sin(t))
-    .addScaledVector(n, Math.sqrt(1 - u))
-    .normalize();
 }
 const zero = () => [0, 0, 0];
 function trace(

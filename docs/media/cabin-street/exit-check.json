@@ -1,0 +1,94 @@
+[
+  {
+    "view": "V5",
+    "time": 42,
+    "launched": 16384,
+    "escaped": 8615,
+    "truncationWeightRGBPerLaunch": [
+      0.001437574381051243,
+      8.511083012572156e-05,
+      2.5693910317017587e-05
+    ],
+    "rigidNoon": {
+      "upwardDirectRays": 2201,
+      "settlementInstances": 48,
+      "fleetInstances": 284,
+      "fractionOfUpwardDirectSkyYBlocked": {
+        "settlement": 0.0011018959998020997,
+        "otherCars": 0.05676588894625878,
+        "union": 0.05786778494606087
+      }
+    },
+    "directSkyMean": 0.14201721591543803,
+    "isolated8192Mean": 0.142217501539905,
+    "bias": -0.0014083050419133837,
+    "normalizedAbsoluteError": 0.022513052831839044
+  },
+  {
+    "view": "V7",
+    "time": 42,
+    "launched": 20480,
+    "escaped": 14388,
+    "truncationWeightRGBPerLaunch": [
+      4.61496939298475e-06,
+      6.364451908833107e-07,
+      1.8558784317819452e-07
+    ],
+    "rigidNoon": {
+      "upwardDirectRays": 6624,
+      "settlementInstances": 48,
+      "fleetInstances": 284,
+      "fractionOfUpwardDirectSkyYBlocked": {
+        "settlement": 0.026067327750377324,
+        "otherCars": 0.04691535548863177,
+        "union": 0.07233425454458448
+      }
+    },
+    "directSkyMean": 0.18818336887101014,
+    "isolated8192Mean": 0.1884590135711634,
+    "bias": -0.0014626241267529415,
+    "normalizedAbsoluteError": 0.018427275276715248
+  },
+  {
+    "view": "V5",
+    "time": 101.5,
+    "launched": 16384,
+    "escaped": 8712,
+    "truncationWeightRGBPerLaunch": [
+      0.0015260909471435844,
+      9.049619598778318e-05,
+      2.735066075015408e-05
+    ],
+    "rigidNoon": {
+      "upwardDirectRays": 2310,
+      "settlementInstances": 48,
+      "fleetInstances": 284,
+      "fractionOfUpwardDirectSkyYBlocked": {
+        "settlement": 0.027751815883870372,
+        "otherCars": 0.04197538754641757,
+        "union": 0.06914497444671584
+      }
+    }
+  },
+  {
+    "view": "V7",
+    "time": 101.5,
+    "launched": 20480,
+    "escaped": 14389,
+    "truncationWeightRGBPerLaunch": [
+      7.072935824941683e-06,
+      8.372564809014597e-07,
+      2.4687185227925383e-07
+    ],
+    "rigidNoon": {
+      "upwardDirectRays": 6583,
+      "settlementInstances": 48,
+      "fleetInstances": 284,
+      "fractionOfUpwardDirectSkyYBlocked": {
+        "settlement": 0.0176762415873875,
+        "otherCars": 0.02205433380707705,
+        "union": 0.039589313606467925
+      }
+    }
+  }
+]
