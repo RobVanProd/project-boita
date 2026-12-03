@@ -95,6 +95,15 @@ try {
     .digest('hex');
   console.log(JSON.stringify(info));
   await writeFile(root + '/capture.json', JSON.stringify({ info, method, registrationHash }, null, 2));
+  if (startArg === 'shading-cost') {
+    const measurements = await page.evaluate(async () => {
+      const trials = [];
+      for (let i = 0; i < 3; i++) trials.push(await window.optics.timing());
+      return {trials, card: await window.optics.diffuseCard()};
+    });
+    await writeFile(root + '/shading-cost.json', JSON.stringify(measurements));
+    if (errors.length) throw Error(errors.join('\n'));
+  }
   if (startArg === 'diffuse-card') {
     const result = await page.evaluate(() => window.optics.diffuseCard());
     await writeFile(root + '/diffuse-card.json', JSON.stringify(result, null, 2));

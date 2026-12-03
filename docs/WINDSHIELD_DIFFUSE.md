@@ -25,12 +25,19 @@ This is a comparison against the ordinary renderer's shaded material under the s
 
 The change in the complete glass image is subtle. At donor-hit pixels across nine paired captures, the mean absolute change was 0.35–0.67 levels on an 8-bit display. Even the static-reflection controls differed by 0.25–0.55 levels between the two recordings. The isolated card supports the lighting correction more strongly than these compressed beauty images. In the same 32-frame close-view timing sequence, the previous and revised builds measured 4.85 and 5.96 ms of median active GPU work. CPU submission measured 1.40 and 1.10 ms. The additional 1.11 ms of GPU work at this near-glass pose remains relevant to the full-route budget. [Both timing series and per-view differences](media/windshield-diffuse/matched-cost.json)
 
+## Cost after shading only the closest donor
+
+The first implementation decoded a normal and sampled the material each time traversal found a closer triangle. Some of those triangles were subsequently hidden by another vehicle panel or a static object. The revised loop tests the alpha cutout wherever coverage requires it, keeps the address and barycentric coordinates of the nearest visible triangle, and shades that surface once. A blocked ray exits without shading the hidden vehicle.
+
+Across three 32-frame runs at the same moving close pose, median active reflection-pass times were 5.90, 5.96 and 5.96 ms before this change and 4.39, 4.52 and 4.52 ms afterward. All 313 gray-card, metal and metal-map readbacks matched exactly between the two implementations. These are measurements of the reflection passes on the RX 7800 XT. The complete native drive has a separate frame-pacing gate. [All six timing trials and build fingerprints](media/windshield-diffuse/nearest-cost.json)
+
 ## Reproduction
 
 Build the registered fixture using the [existing instructions](WINDSHIELD_RAY_VISIBILITY.md#reproduce). On the earlier renderer, apply only the two fixture script changes so the same card is available. Serve each build on loopback, then run the capture with its URL and a different output directory for each version.
 
 ```powershell
 node bench/transport/capture-windshield-registered.mjs $url $output diffuse-card
+node bench/transport/capture-windshield-registered.mjs $url $output shading-cost
 python bench/transport/score-reflected-card.py $previous $candidate docs/media/windshield-diffuse
 ```
 

@@ -343,13 +343,13 @@ const readTable = wgsl(`fn windshieldTexel(table: texture_2d<f32>, address: i32)
 const trace = wgslFn(
   `fn windshieldTrace(ro: vec3f, rd: vec3f, geometry: texture_2d<f32>, frame: texture_2d<f32>, tiles: texture_2d<f32>, entries: i32, blockerStart: i32) -> mat3x3f {
   // Columns carry linear albedo, world normal, and (distance, unlit flag, diffuse fraction).
-  var closest=14.0; var result=mat3x3f(); var top=0i;
+  var closest=14.0; var winner=-1i; var triangle=0i; var bary=vec3f(0); var top=0i;
   let worldInv=sign(rd+vec3f(1e-20))/max(abs(rd),vec3f(1e-12));
   loop {
     if(top>=entries){break;}
     // All donor records precede blockers. A ray with no donor can return the
     // existing environment immediately, irrespective of its static occluders.
-    if(top>=blockerStart && result[2].x==0.0){break;}
+    if(top>=blockerStart && winner<0){break;}
     let mn=windshieldTexel(frame,top);
     let mx=windshieldTexel(frame,top+1);
     let l=(mn.xyz-ro)*worldInv;let r=(mx.xyz-ro)*worldInv;
@@ -362,9 +362,7 @@ const trace = wgslFn(
     let m1=windshieldTexel(frame,m+1);
     let m2=windshieldTexel(frame,m+2);
     let geom=windshieldTexel(frame,m+3);
-    let paint=windshieldTexel(frame,m+4);
     let surface=windshieldTexel(frame,m+5);
-    let uvTransform=windshieldTexel(frame,m+6);
     let o=vec3f(dot(m0,vec4f(ro,1)),dot(m1,vec4f(ro,1)),dot(m2,vec4f(ro,1)));
     let d=vec3f(dot(m0.xyz,rd),dot(m1.xyz,rd),dot(m2.xyz,rd));
     let dinv=sign(d+vec3f(1e-20))/max(abs(d),vec3f(1e-12));
@@ -390,45 +388,58 @@ const trace = wgslFn(
         let cv=cross(tv,q.xyz);let v=dot(d,cv)/det;if(v<0.0||u+v>1.0){continue;}
         let dist=dot(s.xyz,cv)/det;if(dist<0.006||dist>=closest){continue;}
         let w=vec3f(1.0-u-v,u,v);
-        let uvY=windshieldTexel(geometry,t+3);
-        let baseUV=vec2f(dot(vec3f(p.w,q.w,s.w),w),dot(uvY.xyz,w));
-        let uv=fract(baseUV*uvTransform.xy+uvTransform.zw);
-        let xy=vec2i(clamp(uv*256.0,vec2f(0),vec2f(255)));
-        var rgba=vec4f(1);
-        if(surface.x>0.0){let tile=i32(surface.x);rgba=textureLoad(tiles,vec2i(tile%8,tile/8)*256+xy,0);}
-        var alpha=rgba.a;
-        if(surface.y>0.0){let tile=i32(surface.y);alpha*=textureLoad(tiles,vec2i(tile%8,tile/8)*256+xy,0).g;}
-        if(alpha<surface.z){continue;}
+        if(surface.z>0.0){
+          let uvTransform=windshieldTexel(frame,m+6);
+          let uvY=windshieldTexel(geometry,t+3);
+          let baseUV=vec2f(dot(vec3f(p.w,q.w,s.w),w),dot(uvY.xyz,w));
+          let uv=fract(baseUV*uvTransform.xy+uvTransform.zw);
+          let xy=vec2i(clamp(uv*256.0,vec2f(0),vec2f(255)));
+          var rgba=vec4f(1);
+          if(surface.x>0.0){let tile=i32(surface.x);rgba=textureLoad(tiles,vec2i(tile%8,tile/8)*256+xy,0);}
+          var alpha=rgba.a;
+          if(surface.y>0.0){let tile=i32(surface.y);alpha*=textureLoad(tiles,vec2i(tile%8,tile/8)*256+xy,0).g;}
+          if(alpha<surface.z){continue;}
+        }
         // A closer blocker proves this donor is hidden, even if more blockers lie behind it.
         if(geom.w==0.0){return mat3x3f();}
-        closest=dist;
-        {
-          let c=paint.rgb*select(pow((rgba.rgb+0.055)/1.055,vec3f(2.4)),rgba.rgb/12.92,rgba.rgb<=vec3f(.04045));
-          let packed=windshieldTexel(geometry,t+4);
-          var local=cross(q.xyz,s.xyz);
-          if(packed.w>0.0){
-            local=vec3f(0);
-            for(var k=0i;k<3;k++){
-              let bits=u32(packed[k]);let oct=vec2f(f32(bits%4096u),f32(bits/4096u))/4095.0*2.0-1.0;
-              var vn=vec3f(oct,1.0-abs(oct.x)-abs(oct.y));
-              if(vn.z<0.0){vn=vec3f((1.0-abs(vn.yx))*sign(vn.xy+vec2f(1e-8)),vn.z);}
-              local+=normalize(vn)*w[k];
-            }
-          }
-          let norm=normalize(m0.xyz*local.x+m1.xyz*local.y+m2.xyz*local.z);
-          var metalness=max(0.0,paint.w);
-          if(surface.w>0.0){
-            let metalUV=windshieldTexel(frame,m+7);
-            let coord=vec2i(fract(baseUV*metalUV.xy+metalUV.zw)*256.0);
-            let tile=i32(surface.w);
-            metalness*=textureLoad(tiles,vec2i(tile%8,tile/8)*256+coord,0).b;
-          }
-          result=mat3x3f(c,norm,vec3f(dist,select(0.0,1.0,paint.w<0.0),1.0-metalness));
-        }
+        closest=dist; winner=m; triangle=t; bary=w;
       }
     }
   }
-  return result;
+  if(winner<0){return mat3x3f();}
+  // Shade only the nearest visible donor. Most traversal candidates need only depth.
+  let m=winner; let t=triangle; let w=bary;
+  let m0=windshieldTexel(frame,m); let m1=windshieldTexel(frame,m+1); let m2=windshieldTexel(frame,m+2);
+  let paint=windshieldTexel(frame,m+4); let surface=windshieldTexel(frame,m+5);
+  let uvTransform=windshieldTexel(frame,m+6);
+  let p=windshieldTexel(geometry,t); let q=windshieldTexel(geometry,t+1); let s=windshieldTexel(geometry,t+2);
+  let uvY=windshieldTexel(geometry,t+3);
+  let baseUV=vec2f(dot(vec3f(p.w,q.w,s.w),w),dot(uvY.xyz,w));
+  let uv=fract(baseUV*uvTransform.xy+uvTransform.zw);
+  let xy=vec2i(clamp(uv*256.0,vec2f(0),vec2f(255)));
+  var rgba=vec4f(1);
+  if(surface.x>0.0){let tile=i32(surface.x);rgba=textureLoad(tiles,vec2i(tile%8,tile/8)*256+xy,0);}
+  let c=paint.rgb*select(pow((rgba.rgb+0.055)/1.055,vec3f(2.4)),rgba.rgb/12.92,rgba.rgb<=vec3f(.04045));
+  let packed=windshieldTexel(geometry,t+4);
+  var local=cross(q.xyz,s.xyz);
+  if(packed.w>0.0){
+    local=vec3f(0);
+    for(var k=0i;k<3;k++){
+      let bits=u32(packed[k]);let oct=vec2f(f32(bits%4096u),f32(bits/4096u))/4095.0*2.0-1.0;
+      var vn=vec3f(oct,1.0-abs(oct.x)-abs(oct.y));
+      if(vn.z<0.0){vn=vec3f((1.0-abs(vn.yx))*sign(vn.xy+vec2f(1e-8)),vn.z);}
+      local+=normalize(vn)*w[k];
+    }
+  }
+  let norm=normalize(m0.xyz*local.x+m1.xyz*local.y+m2.xyz*local.z);
+  var metalness=max(0.0,paint.w);
+  if(surface.w>0.0){
+    let metalUV=windshieldTexel(frame,m+7);
+    let coord=vec2i(fract(baseUV*metalUV.xy+metalUV.zw)*256.0);
+    let tile=i32(surface.w);
+    metalness*=textureLoad(tiles,vec2i(tile%8,tile/8)*256+coord,0).b;
+  }
+  return mat3x3f(c,norm,vec3f(closest,select(0.0,1.0,paint.w<0.0),1.0-metalness));
 }`,
   [readTable],
 );
