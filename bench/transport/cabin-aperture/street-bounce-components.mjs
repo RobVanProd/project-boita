@@ -36,8 +36,8 @@ for(const pose of recipe.views.filter(v=>v.time===42)){
   }
   const cpuSun=physical.map((v,i)=>v-skyOnly[i]), refSun=refs['bounce-with-sun'].map((v,i)=>v-refs.bounce[i]);
   audit.push({view:pose.id,weather:'noon',time:42,cpuVsNativeNormalizedAbsolute:discrepancy,nativeBounce:mean(gpu),recreatedBounce:mean(physical),
-    streetSkyDriven:mean(skyOnly),cyclesSkyDriven:mean(refs.bounce),streetSunDriven:mean(cpuSun),cyclesSunDriven:mean(refSun),
-    largestImperfectLinearityNote:'The packed field quantizes sky-only and combined light independently. Their difference estimates the direct-solar contribution.'});
+    streetSkyDriven:mean(skyOnly),cyclesSkyAndAuthoredEmission:mean(refs.bounce),streetSunDriven:mean(cpuSun),cyclesSunDriven:mean(refSun),
+    quantizationNote:'The packed field quantizes sky-only and combined light independently. Their difference estimates the direct-solar contribution.'});
 }
 await writeFile(out,JSON.stringify(audit,null,2)+'\n');
 console.log(audit);
