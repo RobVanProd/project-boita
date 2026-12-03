@@ -1,0 +1,271 @@
+{
+  "control": {
+    "rawSha": "59ac3c648f517e8928bf231c1e90dad6817bd77fc5606a53126db5a60f166d1b",
+    "sha256": "52919b36d46dbeecc389c5e50d09e8cdfc012c15c123d350dcc79f1aeca647c0",
+    "commit": "a19b48db1658acc425d250a2ed07782da2405a7d",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "idleMedian": 17.700000000000045,
+    "idleP95": 18.200000000000045,
+    "readyMs": 38976.5,
+    "openingDelayMs": 108.30000001192093,
+    "validatedDraw": {
+      "startMs": 10474,
+      "ms": 28499.10000000894,
+      "launchMeshes": 14
+    },
+    "settledDraw": null,
+    "runs": [
+      {
+        "kind": "first",
+        "n": 119,
+        "fps": 18.350887473591673,
+        "median": 35.799999999995634,
+        "p95": 69.59999999999854,
+        "p99": 568.0999999999985,
+        "maximum": 1542.6000000000058,
+        "above100": [
+          1,
+          2
+        ],
+        "above50_2": [
+          1,
+          2,
+          3,
+          5,
+          11,
+          56,
+          58,
+          62,
+          72,
+          73,
+          75,
+          76,
+          78,
+          82,
+          85,
+          88,
+          114,
+          115
+        ],
+        "cpuSubmitP95": 45.69999998807907,
+        "cpuSubmitMax": 566.8999999910593,
+        "percentilesPass": false,
+        "openingIntervals": [
+          568.0999999999985,
+          1542.6000000000058,
+          70,
+          35
+        ],
+        "openingSubmit": 566.8999999910593
+      },
+      {
+        "kind": "warm-1",
+        "n": 119,
+        "fps": 29.932588791628948,
+        "median": 35.69999999999709,
+        "p95": 36.30000000000291,
+        "p99": 53.099999999998545,
+        "maximum": 54.30000000000291,
+        "above100": [],
+        "above50_2": [
+          74,
+          89
+        ],
+        "cpuSubmitP95": 34.70000000298023,
+        "cpuSubmitMax": 37.70000000298023,
+        "percentilesPass": false,
+        "openingIntervals": [
+          36.30000000000291,
+          18.099999999998545,
+          36.099999999998545,
+          34.69999999999709
+        ],
+        "openingSubmit": 21.200000002980232
+      },
+      {
+        "kind": "warm-2",
+        "n": 119,
+        "fps": 28.164347249834346,
+        "median": 35.80000000000291,
+        "p95": 53.299999999995634,
+        "p99": 54.30000000000291,
+        "maximum": 54.400000000001455,
+        "above100": [],
+        "above50_2": [
+          54,
+          63,
+          75,
+          76,
+          79,
+          82,
+          85,
+          89,
+          92,
+          114,
+          118
+        ],
+        "cpuSubmitP95": 37.400000005960464,
+        "cpuSubmitMax": 51.3999999910593,
+        "percentilesPass": false,
+        "openingIntervals": [
+          18.099999999998545,
+          35.599999999998545,
+          35.80000000000291,
+          34.19999999999709
+        ],
+        "openingSubmit": 25.399999991059303
+      },
+      {
+        "kind": "warm-3",
+        "n": 119,
+        "fps": 28.4219828512742,
+        "median": 35.799999999995634,
+        "p95": 36.30000000000291,
+        "p99": 53.900000000001455,
+        "maximum": 54.200000000004366,
+        "above100": [],
+        "above50_2": [
+          5,
+          77,
+          81,
+          88,
+          91
+        ],
+        "cpuSubmitP95": 37.5,
+        "cpuSubmitMax": 40.099999994039536,
+        "percentilesPass": false,
+        "openingIntervals": [
+          34.900000000001455,
+          35.599999999998545,
+          35.60000000000582,
+          35.19999999999709
+        ],
+        "openingSubmit": 27.700000002980232
+      }
+    ]
+  },
+  "candidate": {
+    "rawSha": "6e6148feb2e301b6ddbbd8072fe70b844145ac0854fa38b7e44ffb8e031c25c7",
+    "sha256": "c288c9dbf694d2e7e1b87ae2230796280436a8e75c48e19ba8c7e75854162240",
+    "commit": "a8d3fb00897ac17c5116758f78f6d52e0ea5af2f",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "idleMedian": 17.900000000000034,
+    "idleP95": 18.299999999999955,
+    "readyMs": 43124.20000000298,
+    "openingDelayMs": 107.0,
+    "validatedDraw": {
+      "startMs": 12617.29999999702,
+      "ms": 28546.90000000596,
+      "launchMeshes": 14
+    },
+    "settledDraw": {
+      "startMs": 41164.20000000298,
+      "ms": 1959.3999999910593,
+      "gullMeshes": 3
+    },
+    "runs": [
+      {
+        "kind": "first",
+        "n": 119,
+        "fps": 32.80767534186152,
+        "median": 35.19999999999709,
+        "p95": 36.30000000000291,
+        "p99": 54.30000000000291,
+        "maximum": 88.59999999999854,
+        "above100": [],
+        "above50_2": [
+          2,
+          75,
+          114,
+          115
+        ],
+        "cpuSubmitP95": 33.70000000298023,
+        "cpuSubmitMax": 54.099999994039536,
+        "percentilesPass": false,
+        "openingIntervals": [
+          17.5,
+          54.30000000000291,
+          36.299999999995634,
+          35.80000000000291
+        ],
+        "openingSubmit": 32.6000000089407
+      },
+      {
+        "kind": "warm-1",
+        "n": 119,
+        "fps": 35.96361328538191,
+        "median": 34.69999999999709,
+        "p95": 36.200000000004366,
+        "p99": 36.30000000000291,
+        "maximum": 36.69999999999709,
+        "above100": [],
+        "above50_2": [],
+        "cpuSubmitP95": 29.19999998807907,
+        "cpuSubmitMax": 33.5,
+        "percentilesPass": false,
+        "openingIntervals": [
+          18.099999999998545,
+          35.69999999999709,
+          18.099999999998545,
+          35.80000000000291
+        ],
+        "openingSubmit": 20.599999994039536
+      },
+      {
+        "kind": "warm-2",
+        "n": 119,
+        "fps": 32.48082539509235,
+        "median": 35.19999999999709,
+        "p95": 36.30000000000291,
+        "p99": 53.69999999999709,
+        "maximum": 53.89999999999418,
+        "above100": [],
+        "above50_2": [
+          80,
+          83,
+          85
+        ],
+        "cpuSubmitP95": 34.69999998807907,
+        "cpuSubmitMax": 44,
+        "percentilesPass": false,
+        "openingIntervals": [
+          34.80000000000291,
+          18.099999999998545,
+          36.099999999998545,
+          17.200000000004366
+        ],
+        "openingSubmit": 20.100000008940697
+      },
+      {
+        "kind": "warm-3",
+        "n": 119,
+        "fps": 35.126040498258426,
+        "median": 35.10000000000582,
+        "p95": 36.299999999995634,
+        "p99": 36.30000000000291,
+        "maximum": 36.60000000000582,
+        "above100": [],
+        "above50_2": [],
+        "cpuSubmitP95": 30.5,
+        "cpuSubmitMax": 35.5,
+        "percentilesPass": false,
+        "openingIntervals": [
+          35.200000000004366,
+          17.299999999995634,
+          36.200000000004366,
+          35.69999999999709
+        ],
+        "openingSubmit": 23.400000005960464
+      }
+    ]
+  },
+  "readyDeltaMs": 4147.70000000298,
+  "firstDrawDeltaMs": 47.79999999701977,
+  "candidateSettledCostMs": 1959.3999999910593,
+  "identicalOpeningCamera": true,
+  "identicalRegisteredStartingCamera": true,
+  "identical480Witnesses": true,
+  "recipe": "4cbad1913a9cc3478748b7d98c8345ca7f9d6644d12dcb5ceffcd3686a5ce5bf",
+  "stationCandidatePass": false,
+  "notes": "One new browser process per case, same normal assets and settings. Percentiles use the nearest rank, with a fixed 0.2 ms allowance. Camera and fleet witnesses test transforms and selected detail."
+}

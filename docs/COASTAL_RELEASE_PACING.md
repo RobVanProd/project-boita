@@ -45,3 +45,20 @@ node bench/transport/foreground-tour.mjs $preview "$run/tours" $bundle
 node bench/transport/submission-study.mjs $preview "$run/station" pace foreground first-playable
 python bench/transport/foreground-tour-report.py "$run/tours" "$run/report" --station "$run/station/pace-foreground.json" --baseline docs/media/interactive-performance/f701906
 ```
+
+## Preparing the sun shadow before the first station frame
+
+A private trial added a second validated draw at the ordinary opening camera before High-profile WebGPU accepts input. It repeated the zero-time scene update after the initial beauty pass and submitted the three meshes of one seabird to prepare the shared shadow variants. Culling and temporal history were restored afterward. V6 uses its existing tour preparation. The production source still uses the original opening. The patch applies to `a19b48d`; both builds passed TypeScript and the two culling-restoration tests. [Patch against the release](media/interactive-performance/a19b48d/settled-draw/settled-draw.patch.gz)
+
+The private draw removed both first-use intervals above 100 ms in the registered 1080p station run. Opening CPU submission fell from **566.9 to 32.6 ms**. The first two callback intervals fell from **568.1 and 1,542.6 ms** to **17.5 and 54.3 ms**. The candidate's 88.6 ms maximum occurred at pose 115. Both cases used the same 192 public asset inputs, starting camera and 480 camera/fleet/detail fingerprints. Blank-page median cadence was 17.7 ms for the control and 17.9 ms for the candidate. Visual equivalence at every pixel is outside these timing and transform checks. [Control samples](media/interactive-performance/a19b48d/station-first-playable.json.gz) · [Candidate samples](media/interactive-performance/a19b48d/settled-draw/candidate-pace.json.gz) · [Comparison and hashes](media/interactive-performance/a19b48d/settled-draw/comparison.json)
+
+| Traversal | Released mean fps | Candidate mean fps | Released p95 / p99 / max (ms) | Candidate p95 / p99 / max (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| First controllable | 18.35 | 32.81 | 69.6 / 568.1 / 1,542.6 | 36.3 / 54.3 / 88.6 |
+| Warmed 1 | 29.93 | 35.96 | 36.3 / 53.1 / 54.3 | 36.2 / 36.3 / 36.7 |
+| Warmed 2 | 28.16 | 32.48 | 53.3 / 54.3 / 54.4 | 36.3 / 53.7 / 53.9 |
+| Warmed 3 | 28.42 | 35.13 | 36.3 / 53.9 / 54.2 | 36.3 / 36.3 / 36.6 |
+
+The second validated draw took **1.959 s**. From navigation to readiness the control took 38.977 s and the candidate 43.124 s, an observed increase of 4.148 s across these two fresh browser processes. The initial validated beauty draw took 28.499 and 28.547 s respectively. The stage timer isolates the added work more closely than the end-to-end difference. These two wet openings do not establish the default navigation budget, which uses three cold/warm pairs per build.
+
+The trial supports using the second draw to address the opening hitch. The production decision still needs a paired default-navigation budget and evidence for the station percentiles. The 36.3 ms first p95 and 54.3 ms first p99 exceed the existing thresholds including the fixed timer allowance. The candidate was tested at source `a8d3fb00897ac17c5116758f78f6d52e0ea5af2f`, with module SHA-256 `c288c9dbf694d2e7e1b87ae2230796280436a8e75c48e19ba8c7e75854162240`.
