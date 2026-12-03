@@ -80,6 +80,21 @@
         "ce505a423a29fed5b48042a6922be2ac7291e6eeac48fb897f7f53d4a8cde787"
       ]
     },
+    "V4-wet": {
+      "sampleRectangle": [
+        650,
+        526,
+        1540,
+        840
+      ],
+      "previousMean": 130.2103119051027,
+      "revisedMean": 104.18940004508694,
+      "meanAbsoluteDisplayChange": 26.034693591927287,
+      "nativeImageHashes": [
+        "7ddbaa88e88654c8993122c2195e29a91e8bf8a7fa775fdec2f183ff0cab1e2b",
+        "f6f85a3400b59c4a674354a55e5440a405a01cc41a763ed6eb922dca3905e8e8"
+      ]
+    },
     "V7-sunset": {
       "sampleRectangle": [
         747,

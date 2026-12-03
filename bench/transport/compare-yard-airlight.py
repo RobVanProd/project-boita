@@ -15,6 +15,7 @@ VIEWS = {
     "bay-edge-noon": ("Dry pavement control", (470, 336, 1900, 1075), (1110, 680, 1760, 1020)),
     "V1-noon": ("Dry forecourt from above", (516, 240, 1136, 960), (644, 630, 955, 900)),
     "V3-wet": ("Wet coastal horizon", (200, 330, 1730, 865), (600, 250, 1450, 370)),
+    "V4-wet": ("Launch and wake from above", (270, 210, 1650, 944), (650, 526, 1540, 840)),
     "V7-sunset": ("Windshield at sunset", (505, 235, 1410, 900), (747, 385, 1200, 630)),
 }
 

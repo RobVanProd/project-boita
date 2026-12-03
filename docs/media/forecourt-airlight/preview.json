@@ -1,0 +1,19 @@
+{
+  "source": "c5bfcd1f9917f8f69acf7d8a8f4b333860e1dbda",
+  "url": "http://127.0.0.1:5185/",
+  "runtimeSha256": "26df3dbe3f93f5db7101e3a283eb4ad2ef2ec85f165204f3c954adad4960c531",
+  "runtime": "assets/index-7KV8bKJt.js",
+  "previousRuntime": "assets/index-WF1KCDUQ.js",
+  "previousSha256": "0112762881444b6e4b852a5442e6a2c7daa037c5a5625fbf8d44ed13e03a3500",
+  "verifiedPrivateAssetHashes": {
+    "manifest.json": "9fb033d4fc52fff9439b4664c6707d47ad3d6843e2fb92725a52c1712b067d31",
+    "city-01.glb": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457",
+    "city-02.glb": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a",
+    "city-03.glb": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a",
+    "city-04.glb": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364",
+    "city-04-close.glb": "4bf01034173da6927263f08c7f083f4dce7c9da754f8cbc518aeb929643bfc0a",
+    "city-09.glb": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420"
+  },
+  "validatedCandidateSha256": "8305043b307cdc1a6e4d5a7d9624e3cd0e094cea68836badf9bff5c75653d698",
+  "matchedCompiledSource": "Two embedded source revision strings and one sourceDirty diagnostics boolean differ."
+}
