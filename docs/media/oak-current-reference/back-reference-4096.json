@@ -1,0 +1,57 @@
+{
+  "source": "ed73a172881c608efd596c00f3d323b45a15834b",
+  "nativeSourceRegistration": {
+    "currentSHA256": "06c5342b1d3b976fe525a9cf611fd982e71bc01df4d4283e9e0ab4a8a3f8d71b",
+    "sameAsHistorical": true
+  },
+  "sourceManifestSHA256": "1cd1ee15d9f7911403d2e1771dabfabca2ef7813ed2313d77a08d9cf493e57f2",
+  "sceneContentSHA256": "4e9f09b7b1df74f4fdb1e08e8be18a68b443f450a68dfd4b52ef2053f5eb857b",
+  "fieldSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+  "aperture": {
+    "view": "back",
+    "maskSHA256": "332cbfa04aec40ad41e4965fb155dd9fcd83f239ad79e6395135c89e523abb47",
+    "pixels": 8447,
+    "retainedWithGuard": 15588,
+    "guardPixels": 3,
+    "outsideRectangles": 377
+  },
+  "grayMean": 0.09239262233666667,
+  "grayRelativeSeedMeanDifference": 0.00017828652837089607,
+  "seeds": [
+    {
+      "gray": 0.09240085851660841,
+      "graySHA": "cf8fc840a2edd355ff91c4fe3c2ae2b14464ed8a3176b96b53619acc23dfcf6c",
+      "refSHA": "7e1139349d6aab3bff39b8f0139ce31e77dbb32cad43f4c877f941a8158ec709",
+      "s": 189.3022448999982
+    },
+    {
+      "gray": 0.09238438615672492,
+      "graySHA": "120294ec1c8120785d7e4d9aef5bf3aa952299f395a729a3f43013c319add04f",
+      "refSHA": "6aa81496eb3d0d67b579ab741885f495a57f222721bd63db0faefedfc67100b4",
+      "s": 193.36617130000377
+    }
+  ],
+  "regions": {
+    "whole": {
+      "pixels": 8447,
+      "meanReferenceY": 0.013507582871239968,
+      "seedMeanRelative": 6.932347094727552e-05,
+      "seedNMAE": 0.04585699767245519,
+      "converged": true
+    },
+    "upper": {
+      "pixels": 3144,
+      "meanReferenceY": 0.012785741236309376,
+      "seedMeanRelative": 0.0003781117436485133,
+      "seedNMAE": 0.04898470350461994,
+      "converged": true
+    },
+    "lower": {
+      "pixels": 5303,
+      "meanReferenceY": 0.01393554253562273,
+      "seedMeanRelative": 9.864344102279292e-05,
+      "seedNMAE": 0.04415566657725593,
+      "converged": true
+    }
+  }
+}

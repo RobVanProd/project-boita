@@ -1,4 +1,4 @@
-# Current front-lit street oak reference
+# Current street oak reference
 
 The lower bark of the station oak receives less indirect light on the current street. Its mean reference luminance fell from 0.040301 to 0.036172, a 10.24% change. The tree geometry, materials, 40° camera, noon light source and 42 s wind pose match. The surrounding street changed. The two independent current Cycles renders meet the preregistered convergence limits in every bark region.
 
@@ -71,7 +71,21 @@ The two receiver variants ran from one WebGPU module on the RX 7800 XT. They use
 
 The mixed-resolution receiver passes the 15% absolute-error and 10% mean-bias limits in all three regions of this registered front view. Its lower-trunk error was 12.22% for the centered opaque sample and 12.98% for the equal-weight 64-phase footprint before the final 13.35% resolve. The conventional receiver’s increase from 14.75% to 15.57% includes 0.59 percentage points on the 2,585 pixels more than five pixels inside the wood boundary. The 437 pixels within two pixels of that boundary contributed 0.02 points. The per-pixel improvement extends into the trunk.
 
-This comparison covers one stationary front-lit noon view at 42 s. The current backlit oak needs both independent 4,096-spp seeds and an equivalent full-camera aperture control using the saved street. Overcast needs a separately matched street/sky export, bake, converged references and native controls. Baked solar energy is tied to the measured sun direction and frozen wind geometry. Before use in the street, test the changing sun and moving-tree shadow registration, a neighboring camera and a warmed, matched native driving orbit with CPU frame intervals, GPU elapsed span and pass timings. The study adds four light lookups across two texture bindings; its 25.5% reduction in delivered bytes from the conventional package does not measure frame cost.
+These stationary noon captures use the tree pose at 42 s. Overcast needs a separately matched street/sky export, bake, converged references and native controls. Baked solar energy is tied to the measured sun direction and frozen wind geometry. Before use in the street, test the changing sun and moving-tree shadow registration, a neighboring camera and a warmed, matched native driving orbit with CPU frame intervals, GPU elapsed span and pass timings. The study adds four light lookups across two texture bindings; its 25.5% reduction in delivered bytes from the conventional package does not measure frame cost.
+
+## Opposite-side backlit control
+
+![Current field, uniform receiver, split sunlight and Cycles on the backlit lower trunk](media/oak-current-reference/split-back.png)
+
+The camera moved to the opposite side of the same oak. The noon street, tree, bark, sunlight, coefficients and exposure match the front-lit test. The upper and lower masks contain 3,144 and 5,303 wood pixels. All 43 EXR channels matched the full camera at all 8,447 registered pixels with the camera stop in place. Two independent 4,096-spp seeds disagreed by 4.59%, 4.90% and 4.42% in whole, upper and lower normalized mean absolute error. Mean differences were at most 0.038%. The 18% gray target returned 0.092393 mean linear luminance. [Camera aperture equivalence](media/oak-current-reference/back-aperture.json) · [Seeds, normalization and reference hashes](media/oak-current-reference/back-reference-4096.json)
+
+| Backlit region | Ordinary field error | Uniform 512² error | Split sunlight error | Split mean bias |
+| --- | ---: | ---: | ---: | ---: |
+| Whole | 41.15% | 13.12% | 12.52% | −1.95% |
+| Upper | 43.73% | 13.83% | 13.45% | −2.43% |
+| Lower | 39.74% | 12.73% | 12.02% | −1.70% |
+
+The split receiver retained the backlit result while improving the front-lit lower bark. All six noon regions now meet the limits in two opposing fixed cameras. The conventional receiver also passed the three backlit regions. The repeated ordinary field produced exactly equal masked luminances for albedo, opaque, composite and settled clear. These measurements still describe one oak and a frozen sun, sampling footprint and wind pose. [Native module, phase controls and regional metrics](media/oak-current-reference/split-back.json) · [Paired per-pixel luminance](media/oak-current-reference/split-back-bark.csv.gz)
 
 ### Reproducing the array study
 
@@ -84,6 +98,8 @@ Push-Location $clean
 node "$tools/bench/transport/oak-study-build.mjs" $clean "$servingRoot/oak-field-street" /oak-field-street/
 Pop-Location
 ```
+
+For back light, repeat the full-camera aperture control with the registered back camera and its wood mask. Render seeds 17 and 83 at 4,096 spp from the saved noon world. Pass `--view back` to `oak-current-reference-summary.py` and the comparison scorer and select `back` in the native harness. The same noon coefficient package serves both views.
 
 For both runs use the native capture settings below, including the registered field, full current donors and application detail configuration. Set `BIOTA_OAK_ATLAS_DIR` to the unpacked uniform package on the first run and the unpacked split package on the second. Point `BIOTA_OAK_PHASE_REFERENCE` on the second run to the first run’s `front/native.json`; both must use the exact same build. Supply each output’s registered `back/field.json` and `back/field.bin.gz` before capture. With two output directories `PAIR/native-baseline` and `PAIR/native-split`, run `python bench/transport/oak-current-native-result.py RUN FRONT_BARK_MASK REPORT --native-directory PAIR --split`.
 

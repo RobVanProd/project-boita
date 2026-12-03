@@ -102,7 +102,7 @@ for (const lighting of cases) {
       throw Error("Different release or incomplete original temporal registration");
     const mid = await json(path.join(frozen, lighting, "scene.json")),
       leaf =
-        lighting === "back"
+        lighting === "back" && process.env.BIOTA_OAK_ATLAS !== "1"
           ? await json(path.join(out, "back", "leaves.json"))
           : [];
     const run = await page.evaluate(
