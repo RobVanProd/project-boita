@@ -12,10 +12,13 @@ The bench-only `terrain-prewarm` mode collects the current build's exact ground 
 
 Reject this scheduling experiment if the replay fails, finishes after the ordinary ground request, changes the ordinary descriptors or direct draws, or leaves the measured compilation on the first-beauty critical path. Assess whole-navigation DXC, first-beauty duration and actual foreground readiness separately. The two instrumented warm openings cannot qualify the production startup gate. [Earlier browser cache experiments](STARTUP_BEAUTY.md)
 
+The terrain report tests each descriptor for ordinary indexed or non-indexed draws to the four scene attachments and compares the full ordinary pipeline multiset across arms. It checks whether each of the same-label, native pipeline requests reached DXC during the first beauty. It also reports compiler time from navigation to visible readiness, before the first beauty and during its validation. Cross-thread wall-clock coverage uses the union of compiler intervals. The summed durations show work that can overlap. Checking both lets a successful early compilation be distinguished from a reduction in the player's wait.
+
 ```powershell
 node --import tsx bench/transport/startup-beauty/launch-frustum.mjs
 python bench/transport/startup-beauty/reachability.py
 node --test bench/transport/startup-beauty/cache-identity.test.mjs
 node bench/transport/startup-beauty/run.mjs http://127.0.0.1:5210 bench/results/ground-first-use 0d99ec38b531a0935c13b11862c1ed78b5e0865bd1bf1c947714b7f841382459 e7fbdc8cc5f1159204096202d1fe4ea024dc9eb8 plain-first terrain-prewarm
 python bench/transport/startup-beauty/cache-pair.py bench/results/ground-first-use
+python bench/transport/startup-beauty/terrain-report.py bench/results/ground-first-use
 ```
