@@ -129,7 +129,30 @@ test('licensed hero has credible physical dimensions, rotating wheels, and a cab
     assert.equal(aoMaterials[0].aoMap!.colorSpace,NoColorSpace);
     const aoImage=aoMaterials[0].aoMap!.image as {width:number;height:number};
     assert.deepEqual([aoImage.width,aoImage.height],[2048,2048]);
-    assert.equal(sourceMaterials.get('carconcept-Dashboard')!.emissiveMap!.colorSpace,SRGBColorSpace);
+    const dashboard=sourceMaterials.get('carconcept-Dashboard')!.emissiveMap!;
+    assert.equal(dashboard.colorSpace,SRGBColorSpace);
+    assert.equal(dashboard.name,'BIOTA coupe dashboard emissive');
+    const dashPixels=(dashboard.image as HTMLCanvasElement).getContext('2d')!;
+    const highwayDisplay=dashPixels.getImageData(420,38,356,158).data;
+    const originalImage=await loadImage(await readFile(new URL('Dash_E.jpg',assetRoot)));
+    const originalCanvas=createCanvas(1024,256),originalPixels=originalCanvas.getContext('2d');
+    originalPixels.drawImage(originalImage,0,0);
+    for(const [left,top,width,height] of [[0,0,420,256],[776,0,248,256],[420,0,356,38],[420,196,356,60]]){
+      assert.deepEqual(dashPixels.getImageData(left,top,width,height).data,
+        originalPixels.getImageData(left,top,width,height).data,'Other instruments retain original texels.');
+    }
+    assert.notDeepEqual(highwayDisplay,originalPixels.getImageData(420,38,356,158).data);
+    const unchangedVersion=dashboard.version;
+    vehicles.update({time:42,delta:0,weather:'noon',wind:1,wetness:0,sunDirection:new Vector3(1,1,1)});
+    assert.equal(dashboard.version,unchangedVersion,'An unchanged reading must not upload its texture.');
+    const bendTime=Array.from({length:121},(_,time)=>time).find(time=>vehicles.getHeroPose(time).speed<3)!;
+    assert.ok(Number.isFinite(bendTime));
+    vehicles.update({time:bendTime,delta:0,weather:'noon',wind:1,wetness:0,sunDirection:new Vector3(1,1,1)});
+    assert.equal(dashboard.version,unchangedVersion+1);
+    assert.notDeepEqual(dashPixels.getImageData(420,38,356,158).data,highwayDisplay);
+    vehicles.update({time:42,delta:0,weather:'noon',wind:1,wetness:0,sunDirection:new Vector3(1,1,1)});
+    assert.deepEqual(dashPixels.getImageData(420,38,356,158).data,highwayDisplay,'A replay seek must restore the display.');
+    hero.position.set(0,0,0);hero.rotation.set(0,0,0);hero.updateMatrixWorld(true);
     assert.equal(sourceMaterials.get('carconcept-Paint 1 Carmine')!.normalMap!.colorSpace,NoColorSpace);
     for(const name of['carconcept-Hardware','carconcept-Mirror','carconcept-Brake','carconcept-Rim1','carconcept-Rim2']){
       const material=sourceMaterials.get(name)!;

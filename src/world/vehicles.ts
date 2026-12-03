@@ -14,16 +14,17 @@ import { createTrafficRoute, CRUISE_SPEED, streetTraffic } from './traffic-route
 import { smoothstep } from '../core/random';
 import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js';
 import { instantiateVehicleAsset, vehicleAssetStatus, type ImportedVehicle } from './vehicle-asset';
+import { createCoupeSpeedometer } from './coupe-speedometer';
 
 export interface VehiclePose { position: Vector3; heading: number }
 export interface VehicleSystem extends WorldSystem {
   inspectFleetDetail: CityFleet['inspectDetail'];
   hero: Object3D;
-  getHeroPose(time: number): VehiclePose;
+  getHeroPose(time: number): VehiclePose & { speed: number };
   getCabinPose(time: number): { position: Vector3; target: Vector3 };
   getChasePose(time: number): { position: Vector3; target: Vector3; fov: number };
 }
-interface Car { gaze?:Group; updateDriverArms?:(time:number)=>void; group: Group; wheels: Group[]; brake?: MeshStandardMaterial; steering: Group | null; advanceWheels?: (distance:number, curvature:number)=>void; setBrakeIntensity?: (intensity:number,running:number,headlamps:boolean)=>void; imported?: ImportedVehicle; wheelRadius?:number; wheelbase?:number; dimensions?:readonly number[]; beamMount?:[number,number,number]; }
+interface Car { speedometer?:NonNullable<ReturnType<typeof createCoupeSpeedometer>>; gaze?:Group; updateDriverArms?:(time:number)=>void; group: Group; wheels: Group[]; brake?: MeshStandardMaterial; steering: Group | null; advanceWheels?: (distance:number, curvature:number)=>void; setBrakeIntensity?: (intensity:number,running:number,headlamps:boolean)=>void; imported?: ImportedVehicle; wheelRadius?:number; wheelbase?:number; dimensions?:readonly number[]; beamMount?:[number,number,number]; }
 const AXLE_DISTANCE = 2.86;
 const TIRE_RADIUS = .344;
 
@@ -71,12 +72,17 @@ function createConceptCar(): Car | null {
   context.fillStyle='#40564f';context.textAlign='center';context.font='500 20px Arial';context.fillText('PALMETTO COAST',256,28);
   context.font='600 67px monospace';context.fillText('BT 017',256,96);
   const plate=new CanvasTexture(canvas);plate.colorSpace=SRGBColorSpace;plate.flipY=false;plate.name='BIOTA-original-concept-registration';
+  let speedometer: Car['speedometer'];
   group.traverse(object=>{
     if(!(object instanceof Mesh))return;
     const materials=Array.isArray(object.material)?object.material:[object.material];
     for(const material of materials){
       if(!(material instanceof MeshStandardMaterial))continue;
       if(material.name==='carconcept-License'){material.map=plate;material.color.set(0xffffff);}
+      if(material.name==='carconcept-Dashboard'&&material.emissiveMap&&!speedometer){
+        speedometer=createCoupeSpeedometer(material.emissiveMap)??undefined;
+        if(speedometer)material.emissiveMap=speedometer.texture;
+      }
       if(material.name==='carconcept-Tireside'){material.normalMap=sidewall;material.normalScale.set(.7,.7);}
       if(material.name==='carconcept-Paint 1 Carmine'){material.color.set(0x4d7774);material.metalness=.65;material.roughness=.27;}
       if(material.name==='carconcept-Interior 3 Carmine'){material.color.set(0x6c5e4f);material.roughness=.76;}
@@ -100,7 +106,7 @@ function createConceptCar(): Car | null {
   clothedDriver.userData.assetId=driver.userData.assetId;
   group.remove(driver);group.add(clothedDriver);
   const updateDriverArms=fitDriverArms(group,imported.steering,shirt,resin);
-  return{group,gaze,updateDriverArms,wheels:imported.wheels.map(w=>w.rolling),brake:imported.brake,steering:imported.steering,imported};
+  return{group,gaze,speedometer,updateDriverArms,wheels:imported.wheels.map(w=>w.rolling),brake:imported.brake,steering:imported.steering,imported};
 }
 
 function sedanContactOcclusion() {
@@ -439,6 +445,7 @@ export function createVehicles(layout: WorldLayout, fleet?: CityFleet, viewer?:V
     const runningLight=night?1.65:env.weather==='sunset'||env.weather==='wet'?.25:.09;
     const heroPose=getHeroPose(env.time);
     setCar(heroCar,heroPose,runningLight,night);
+    heroCar.speedometer?.setSpeed(heroPose.speed);
     heroContact.position.copy(heroPose.position);heroContact.position.y+=.012;
     heroContact.rotation.y=heroPose.heading;
     heroCar.updateDriverArms?.(env.time);
@@ -481,6 +488,6 @@ export function createVehicles(layout: WorldLayout, fleet?: CityFleet, viewer?:V
       {id:'driver-mannequin',kind:'character-test',source:'Original fitted driver body, work shirt, cap and wheel-contact arm pose',license:'Project original',version:'1',seed:layout.seed,count:1},
       {id:'dashboard-plate-textures',kind:'texture',source:'Original procedural dashboard, plate and sidewall graphics in src/world/vehicles.ts',license:'Project original',version:'1',seed:0,count:9},
     ],
-    dispose(){group.traverse(o=>{if(o instanceof Mesh)o.geometry.dispose();});},
+    dispose(){heroCar.speedometer?.texture.dispose();group.traverse(o=>{if(o instanceof Mesh)o.geometry.dispose();});},
   };
 }
