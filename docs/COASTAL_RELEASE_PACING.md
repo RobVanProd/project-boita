@@ -1,0 +1,47 @@
+# Frame pacing on the combined coastal release
+
+The ordinary wet tour on clean production build `a19b48d` stayed above 30 fps in all **6,530** complete ten-second windows. It **missed the frame-time target** on all three traversals. Each had a 36.2 ms p95 against a 33.3 ms target with a predeclared 0.2 ms tolerance. The separate first-playable roadside station reached a 1.543-second interval early in its first traversal. [Machine-readable results](media/interactive-performance/a19b48d/timing.json) · [Standing goal](BIOTA_STANDING_GOAL.md)
+
+## First controllable minute and two warmed tours
+
+Ordinary V6 wet began at simulation time 42 s with the production traffic, weather, camera and WebGPU effects. The first tour began 0.3 ms after readiness and loading-screen dismissal. Its first animation callback arrived 31.4 ms after the clock release. The subsequent tours reset to the same start pose in the same Chrome process. Every recorded callback is included. The browser stayed visible and focused throughout each measurement. [Recorder](../bench/transport/foreground-tour.mjs) · [Every interval and CPU sample](media/interactive-performance/a19b48d/frames.csv.gz)
+
+| Traversal and raw recording | Frames / seconds | Mean fps | p95 / p99 (ms) | Peak (ms) | Slowest 10 s (fps) | Window begins (s) | Complete windows |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [First controllable](media/interactive-performance/a19b48d/tour-first.json.gz) | 2,516 / 60.083 | 41.88 | 36.2 / 36.3 | 88.9 | 32.99 | 44.08 | 2,171 |
+| [Warmed 1](media/interactive-performance/a19b48d/tour-warm-1.json.gz) | 2,513 / 60.052 | 41.85 | 36.2 / 36.3 | 53.3 | 32.49 | 44.53 | 2,170 |
+| [Warmed 2](media/interactive-performance/a19b48d/tour-warm-2.json.gz) | 2,536 / 60.049 | 42.23 | 36.2 / 36.3 | 52.7 | 32.78 | 43.36 | 2,189 |
+
+Each rolling window starts on a callback and ends on the first callback at least ten seconds later. The p99 target of 50 ms and the 30 fps window floor both passed on their literal thresholds. The first tour's 88.9 ms peak was its opening telemetry interval. There were four, six and two intervals over 50.2 ms across the three tours. The first warmed run had six such intervals during seconds 38.7–44.6, and the second had two at 46.5 and 50.4 s. Across seconds 35–55 the median CPU render submission was 26.9, 27.1 and 26.8 ms respectively. GPU execution time was unmeasured in these foreground runs. [All rolling windows](media/interactive-performance/a19b48d/rolling-10s.csv.gz) · [Scorer](../bench/transport/rolling-route.py)
+
+![Frame rate in every complete rolling ten-second window on the coastal tour](media/interactive-performance/a19b48d/rolling-10s.png)
+
+The earlier `f701906` release passed the full three-tour gate with the same scorer. Its slowest windows were 31.45, 30.45 and 30.25 fps and its p95 was 33.4 ms in each run. Its empty-page median was 16.7 ms. Both scene contents and observed browser cadence changed between sessions, so this comparison cannot assign the p95 difference to a particular renderer change. [Earlier receipt](media/interactive-performance/f701906/timing.json) · [First-tour comparison](media/interactive-performance/a19b48d/first-tour-comparison.png)
+
+## First-playable wet station
+
+A fresh foreground Chrome process opened ordinary wet V2 with the registered station recorder. It replayed the same 120 poses four times. The 120 camera, fleet and detail fingerprints repeated exactly across all four traversals. The station sampler began 108.3 ms after public readiness. Frame zero took 566.9 ms to submit on the CPU. The next two callback intervals measured 568.1 and 1,542.6 ms. Both excursions cleared on the warmed traversals. The first traversal missed both percentile targets and the 100 ms first-use limit. The timing recorder cannot isolate all work during the 1,542.6 ms interval. [480 native samples and pose fingerprints](media/interactive-performance/a19b48d/station-first-playable.json.gz) · [Station recorder](../bench/transport/submission-study.mjs)
+
+| Station traversal | Intervals | Mean fps | p95 (ms) | p99 (ms) | Peak (ms) | Intervals over 100 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First controllable | 119 | 18.35 | 69.6 | 568.1 | 1,542.6 | 2 |
+| Warmed 1 | 119 | 29.93 | 36.3 | 53.1 | 54.3 | 0 |
+| Warmed 2 | 119 | 28.16 | 53.3 | 54.3 | 54.4 | 0 |
+| Warmed 3 | 119 | 28.42 | 36.3 | 53.9 | 54.2 | 0 |
+
+## Configuration and reproduction
+
+The December 3, 2026 recordings used Windows, foreground Chrome 158, native WebGPU High at 1920 × 1080, AMD Radeon RX 7800 XT with driver 32.0.32029.2010, and the local licensed City Sample fleet. The tours included ten vehicles from five model families and six traffic drivers. Source commit `a19b48db1658acc425d250a2ed07782da2405a7d` produced ordinary module `index-BZvvnTWl.js`, SHA-256 `52919b36d46dbeecc389c5e50d09e8cdfc012c15c123d350dcc79f1aeca647c0`. V6 wet reported readiness at 42.470 seconds on this navigation, including 28.821 s for its validated first draw. This single wet navigation provides a timestamp for the first drive. The default-start loading budget uses its own paired cold and warm measurements.
+
+The empty foreground Chrome page recorded 120 callbacks with an 18.0 ms median, 18.2 ms p95 and one 214.6 ms outlier. Windows reported a 3200 × 1800 desktop mode at 60 Hz and a nominal compositor period of 16.667 ms in five independent samples. Chrome's requestAnimationFrame interval measures a different stage from the desktop's nominal refresh. The measured discrepancy leaves its cause unresolved. The 0.2 ms scoring tolerance was held fixed. [Browser cadence control](media/interactive-performance/a19b48d/empty-page.json) · [Windows compositor samples](media/interactive-performance/a19b48d/desktop-cadence.json)
+
+Use the clean production source and its matching local fleet. Point both commands at the same release, keep Chrome in the foreground, and give the run a fresh output directory. The tour recorder checks the served module hash and the scorer verifies the station source and bundle against it. The scorer retains every valid interval and window.
+
+```powershell
+$preview = 'http://127.0.0.1:5185/'
+$bundle = '52919b36d46dbeecc389c5e50d09e8cdfc012c15c123d350dcc79f1aeca647c0'
+$run = 'bench/results/local-release-pacing'
+node bench/transport/foreground-tour.mjs $preview "$run/tours" $bundle
+node bench/transport/submission-study.mjs $preview "$run/station" pace foreground first-playable
+python bench/transport/foreground-tour-report.py "$run/tours" "$run/report" --station "$run/station/pace-foreground.json" --baseline docs/media/interactive-performance/f701906
+```

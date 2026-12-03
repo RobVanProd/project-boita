@@ -1,0 +1,86 @@
+{
+  "api": "DwmGetCompositionTimingInfo(NULL), Windows SDK dwmapi.h (pack 1)",
+  "counterHz": 10000000,
+  "desktopWMI": {
+    "resolution": [
+      3200,
+      1800
+    ],
+    "reportedHz": 60,
+    "device": "AMD Radeon RX 7800 XT",
+    "driver": "32.0.32029.2010"
+  },
+  "samples": [
+    {
+      "utc": "2026-12-03T12:38:07.407807+00:00",
+      "qpcVBlank": 1276957224446,
+      "cRefresh": 2,
+      "qpcPeriodMs": 16.667,
+      "refresh": [
+        10000000,
+        166670
+      ],
+      "compose": [
+        10000000,
+        166670
+      ]
+    },
+    {
+      "utc": "2026-12-03T12:38:08.408263+00:00",
+      "qpcVBlank": 1276967224646,
+      "cRefresh": 3,
+      "qpcPeriodMs": 16.667,
+      "refresh": [
+        10000000,
+        166670
+      ],
+      "compose": [
+        10000000,
+        166670
+      ]
+    },
+    {
+      "utc": "2026-12-03T12:38:09.408633+00:00",
+      "qpcVBlank": 1276977224846,
+      "cRefresh": 4,
+      "qpcPeriodMs": 16.667,
+      "refresh": [
+        10000000,
+        166670
+      ],
+      "compose": [
+        10000000,
+        166670
+      ]
+    },
+    {
+      "utc": "2026-12-03T12:38:10.409137+00:00",
+      "qpcVBlank": 1276987058376,
+      "cRefresh": 5,
+      "qpcPeriodMs": 16.667,
+      "refresh": [
+        10000000,
+        166670
+      ],
+      "compose": [
+        10000000,
+        166670
+      ]
+    },
+    {
+      "utc": "2026-12-03T12:38:11.409254+00:00",
+      "qpcVBlank": 1276996058556,
+      "cRefresh": 6,
+      "qpcPeriodMs": 16.667,
+      "refresh": [
+        10000000,
+        166670
+      ],
+      "compose": [
+        10000000,
+        166670
+      ]
+    }
+  ],
+  "scope": "Reported desktop compositor mode and nominal refresh period. The per-call counters are recorded as returned, and do not measure browser presentation intervals."
+}
