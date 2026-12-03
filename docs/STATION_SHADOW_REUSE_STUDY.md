@@ -1,0 +1,31 @@
+# Steady station submission
+
+The proposed test asks whether the three street shadows can retain individual draw commands while preserving the renderer's current camera-specific visibility, ordering and dynamic uniforms. On the b8960cf control, the complete ordered draw lists changed at every adjacent pair of poses 2–111. Yet all **65,692** street-shadow source meshes and draw ranges submitted on moving poses 45–111 had already appeared during stationary poses 0–44. Resource identity and timing determine whether this can help the roughly 6 ms recurring CPU deficit at the station. [Read-only builder trace](media/coastal-d1c0706/station-casters/builder-b896-trace-foreground.json.gz) · [Existing pacing measurements](COASTAL_RELEASE_PACING.md)
+
+| Street shadow | Draws on poses 45–111 | Opening mesh/range matches | Measured object callbacks on poses 2–111 |
+| --- | ---: | ---: | ---: |
+| Near | 18,591 | 18,591 | 4.02 ms/frame |
+| Middle | 22,847 | 22,847 | 4.00 ms/frame |
+| Far | 24,254 | 24,254 | 4.43 ms/frame |
+
+These CPU figures include the original draw instrumentation. Over poses 2–111 both d1c0706 and b8960cf issued 1,508.02 ordinary draws and 3,169.35 uniform writes per frame, transferring 949,270 uniform bytes. The City fleet alone contributed 209 main draws and 879.19 main uniform writes per frame. An earlier heavy-route CPU profile sampled only 1.60 ms/frame of inclusive backend draw time inside shadows. Reusing native command encoding alone could cover only part of the deficit on that earlier route. A larger gain requires avoiding enough repeated renderer lookup, geometry validation and pipeline preparation as well. The ordinary per-caster node, motion and binding updates still run whenever their inputs change. [Earlier CPU samples](media/interactive-performance/b85f13d/ground/fixed-ground-cpu-profile.json.gz)
+
+Increasing vegetation cell width previously changed reflected pixels. Parked-wheel merging gave no repeatable pacing gain. The 14.41 MB articulated fleet depth table did little beyond the existing building, foliage and wet-mirror improvements. Actual wet-mirror command bundles did improve submission on the earlier heavy route. Source membership in a shadow pass cannot establish that opaque render attachments, vertex/index or uniform bindings stayed the same. [Parked wheels](STATION_PROFILE.md) · [Earlier ablations and reflection holdouts](INTERACTIVE_PERFORMANCE.md#heavy-route-submission-study)
+
+## Read-only native registration
+
+Use a private clean 1080p High build with the installed fleet and two fresh foreground sessions. Run one browser at a time. Both arms replay the same 120 ordinary camera/traffic poses and check their archived witnesses. They perform no shader substitution or prewarming.
+
+```sh
+python bench/transport/station-shadow-prereg.py
+node --test bench/transport/station-shadow-work.test.mjs
+node bench/transport/station-shadow-work-trial.mjs URL IDENTITY_OUTPUT identity SOURCE_SHA BUNDLE_SHA
+node bench/transport/station-shadow-work-trial.mjs URL STAGES_OUTPUT stages SOURCE_SHA BUNDLE_SHA
+node bench/transport/station-shadow-cost.mjs IDENTITY_OUTPUT STAGES_OUTPUT
+```
+
+The identity arm reconstructs actual WebGPU encoder state at each direct draw in the ordinary street and cabin shadow passes. It checks authored mesh and geometry, draw arguments, native pipeline, material and side, bound index and vertex buffer ranges, immutable bind groups and dynamic offsets, bound attachment subresources, viewport, scissor, blend constant and stencil reference. An indirect draw or active occlusion query is ineligible. State left in unused slots is retained conservatively. It requires an exact count match for each registered light and pose. Opening-state hits use poses 0–44 as the fixed reference and 45–111 as the moving holdout.
+
+The separate CPU arm times per-object lookup, node refresh, geometry, binding and pipeline updates, backend draw and the surrounding renderer scope without observing native draw commands. The join verifies matching source, bundle, cameras and mesh metadata. It reports per-stage exclusive times on objects whose entire moving sequence had an exact opening match, plus an estimate weighted by each object's hit fraction. These are instrumented CPU attribution boundaries. A candidate must continue every dynamic uniform and motion update, and revalidate input geometry, binding, pipeline and draw ranges before considering cached work. The globally sorted current order must be preserved, including moves between casters. Any measured gain then needs the ordinary first-playable recorder and full shadow, velocity and beauty holdouts.
+
+At 980.7 street-shadow draws/frame on poses 2–111, a complete 6 ms reduction would require saving about 6.1 microseconds per draw if all qualify. The measured eligible population may be smaller. If CPU attribution leaves less headroom, use a second targeted census of small render-uniform writes. An older 16-frame heavy-route recording observed 548 byte-identical render-group writes/frame at identical destinations. The byte total and 16-byte alignment imply at least 411 were at most 128 bytes. The new station records contain counts and bytes, so the same opportunities need remeasurement on this route. A private-UBO compare would require the exact native allocation, entire byte range and exclusive writer, and comparison overhead must be included in a pacing A/B. [Older uniform byte census](media/interactive-performance/b85f13d/ground/uniform-writes.json)
