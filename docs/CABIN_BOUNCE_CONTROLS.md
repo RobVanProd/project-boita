@@ -30,7 +30,7 @@ $script = 'bench/transport/cabin-aperture/cycles-receivers.py'
 $common = @('--world',$world,'--registration',$registered,'--samples','1024','--seeds','17','83','--threads','2')
 & $blender -b -P $script -- street $emissionDirectory @common --components emitters-direct emitters-indirect
 & $blender -b -P $script -- street $blackDirectory @common --absorb-opaque-hero $donorManifest --components sky bounce bounce-with-sun emitters-direct emitters-indirect
-python bench/transport/cabin-aperture/score-bounce-control.py $originalReference $blackDirectory $outputJSON
+python bench/transport/cabin-aperture/score-bounce-control.py $originalReference $emissionDirectory $blackDirectory $outputJSON
 ```
 
 The controls operate on the in-memory copy of the verified world. Every output is separately named and preserves the world, material and seed fingerprints for comparison.
