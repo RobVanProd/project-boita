@@ -1,0 +1,20 @@
+{
+  "control": {
+    "source": "a705d6fdc12cfab47ba162a9a2a5b4ee465f689c",
+    "bundle": "0112762881444b6e4b852a5442e6a2c7daa037c5a5625fbf8d44ed13e03a3500",
+    "files": {
+      "night.png": "82e718128912715daa2e20518ea4de3d0b72c3b79a05a6910de9b93e4930c6fb",
+      "noon.png": "db14f602de5561399520c1f68b637871b9d112bdb5ebcfff04718f637f33a50f",
+      "overcast-quarter.png": "377130077a3c1e3209ad08daa09358fa1cac090f97abf0d4f9c2faac0e9ec476"
+    }
+  },
+  "candidate": {
+    "source": "a944a96274d0cc3337af0055809d8da67ff83bdf",
+    "bundle": "ccf4cbabca1b44942a56c9c332cf031d10cf0bd2142e6132fdac93bcb40be149",
+    "files": {
+      "night.png": "2e294fd8d5fddf3f903b51d1fc820693cf63154ab921213d3e265878177d67da",
+      "noon.png": "ea9a3c3aadca6e1f566e02274a632d59a024bac2a2fe6c43f73e6daf9111b4e3",
+      "overcast-quarter.png": "f5063f535909a83208d4de78ba4a6e63afd2a1f8b3258ce5e506464d7452f917"
+    }
+  }
+}

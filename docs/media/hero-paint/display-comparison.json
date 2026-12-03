@@ -1,0 +1,27 @@
+{
+  "recordedBeauty": {
+    "displayPeakMedian": 197.0,
+    "nearWhiteAllChannels230Pixels": 420,
+    "nearWhiteAllChannels245Pixels": 269
+  },
+  "nativeFollowerOnly": {
+    "displayPeakMedian": 168.0,
+    "nearWhiteAllChannels230Pixels": 366,
+    "nearWhiteAllChannels245Pixels": 237
+  },
+  "nativeAllDirect": {
+    "displayPeakMedian": 172.0,
+    "nearWhiteAllChannels230Pixels": 369,
+    "nearWhiteAllChannels245Pixels": 237
+  },
+  "candidateFollowerOnly": {
+    "displayPeakMedian": 211.0,
+    "nearWhiteAllChannels230Pixels": 313,
+    "nearWhiteAllChannels245Pixels": 0
+  },
+  "candidateAllDirectOtherLightsUnchanged": {
+    "displayPeakMedian": 212.0,
+    "nearWhiteAllChannels230Pixels": 314,
+    "nearWhiteAllChannels245Pixels": 0
+  }
+}

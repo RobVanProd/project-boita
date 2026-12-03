@@ -1,0 +1,80 @@
+{
+  "blue-metallic-paint": {
+    "fitted": {
+      "baseRoughness": 0.46401987424891333,
+      "metalness": 0.9999999999999999,
+      "coatWeight": 8.001588009432932e-13,
+      "coatRoughness": 0.42182040389564834
+    },
+    "offCameraTrainingCount": 360,
+    "offCameraTrainingLogRms": 0.18292860465982816,
+    "inCameraNativeShapeError": {
+      "median": 1.1298769983982444,
+      "p90": 2.277279999298187
+    },
+    "inCameraCandidateShapeError": {
+      "median": 0.1972571488249175,
+      "p90": 0.37167301567352923
+    },
+    "nativeToCandidateDose": {
+      "meanRatio": 0.3509132662264774,
+      "normalizedL1": 0.7419802349122828,
+      "correlation": 0.6159067488262076
+    },
+    "nativeToCandidateMeansWithin2Degrees": 0.07263252273228783,
+    "originalFarMeasuredRatio": 4.068654304573198,
+    "candidateFarToNativeRatio": 0.7168696948752503
+  },
+  "green-metallic-paint": {
+    "fitted": {
+      "baseRoughness": 0.5070934749926733,
+      "metalness": 0.9366096089581495,
+      "coatWeight": 0.6357319445540773,
+      "coatRoughness": 0.3730794906446995
+    },
+    "offCameraTrainingCount": 360,
+    "offCameraTrainingLogRms": 0.06570616211532751,
+    "inCameraNativeShapeError": {
+      "median": 0.7123291200557951,
+      "p90": 1.4498963067141526
+    },
+    "inCameraCandidateShapeError": {
+      "median": 0.09910849303511265,
+      "p90": 0.1881896442530539
+    },
+    "nativeToCandidateDose": {
+      "meanRatio": 0.3667507724527144,
+      "normalizedL1": 0.7463066025068403,
+      "correlation": 0.6332272702504729
+    },
+    "nativeToCandidateMeansWithin2Degrees": 0.07625309347615589,
+    "originalFarMeasuredRatio": 1.8710593919197536,
+    "candidateFarToNativeRatio": 1.0563770813861828
+  },
+  "green-metallic-paint2": {
+    "fitted": {
+      "baseRoughness": 0.3032920154837541,
+      "metalness": 0.8387156133558548,
+      "coatWeight": 0.9999999999746708,
+      "coatRoughness": 0.13624298035279897
+    },
+    "offCameraTrainingCount": 360,
+    "offCameraTrainingLogRms": 0.24490464636839498,
+    "inCameraNativeShapeError": {
+      "median": 0.9542893616343471,
+      "p90": 1.4490795492369055
+    },
+    "inCameraCandidateShapeError": {
+      "median": 0.17217282375005857,
+      "p90": 0.3845911095462392
+    },
+    "nativeToCandidateDose": {
+      "meanRatio": 0.9846083619129888,
+      "normalizedL1": 0.11355668514659904,
+      "correlation": 0.9950493706979026
+    },
+    "nativeToCandidateMeansWithin2Degrees": 0.9327654958262154,
+    "originalFarMeasuredRatio": 9.820775267768434,
+    "candidateFarToNativeRatio": 0.5816496020515696
+  }
+}

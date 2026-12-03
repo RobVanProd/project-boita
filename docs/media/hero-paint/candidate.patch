@@ -1,0 +1,20 @@
+diff --git a/src/world/vehicles.ts b/src/world/vehicles.ts
+index c51a1ad..c358ae1 100644
+--- a/src/world/vehicles.ts
++++ b/src/world/vehicles.ts
+@@ -78,7 +78,14 @@ function createConceptCar(): Car | null {
+       if(!(material instanceof MeshStandardMaterial))continue;
+       if(material.name==='carconcept-License'){material.map=plate;material.color.set(0xffffff);}
+       if(material.name==='carconcept-Tireside'){material.normalMap=sidewall;material.normalScale.set(.7,.7);}
+-      if(material.name==='carconcept-Paint 1 Carmine'){material.color.set(0x4d7774);material.metalness=.65;material.roughness=.27;}
++      if (material instanceof MeshPhysicalMaterial && material.name === 'carconcept-Paint 1 Carmine') {
++        // Private directional fit to the green metallic reference, retaining the authored teal hue.
++        material.color.set(0x4d7774);
++        material.roughness = .50709;
++        material.metalness = .93661;
++        material.clearcoat = .63573;
++        material.clearcoatRoughness = .37308;
++      }
+       if(material.name==='carconcept-Interior 3 Carmine'){material.color.set(0x6c5e4f);material.roughness=.76;}
+     }
+   });
