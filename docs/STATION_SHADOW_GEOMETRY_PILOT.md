@@ -29,3 +29,20 @@ node bench/transport/station-shadow-work-trial.mjs CANDIDATE_URL CANDIDATE_OUT g
 ```
 
 An effective correction should remove repeated ordinary-input list construction while retaining the same draws, dynamic writes, nine full depth images, final beauty and moving silhouettes. Check all four shadows, including the separate cabin projection. Compare instrumented stage costs separately if useful. Use fresh, uninstrumented foreground station traversals for first and warm p50/p95/p99, and check the full wet route before any release decision. The pilot is independent of both the command-bundle proposal and the stable instance-buffer naming trial.
+
+### First workstation capture
+
+The stock d1c0706 page began its ordinary 1080p opening at 19:10:06 UTC on December 3, 2026 with 7.08 GiB of available Windows commit. The guard sampled once per second. Its minimum was 913,186,816 bytes (0.85 GiB), below the 1 GiB floor. It closed its Playwright browser by 19:10:39 UTC while the recorder was still waiting for runtime readiness. No station poses or allocation counts were captured. The candidate remained queued. The receipt covers 31 Windows system-counter samples. [Guard receipt](media/coastal-d1c0706/station-shadow-geometry/control-first-start-commit.json)
+
+To repeat either arm on the prepared workstation, use a distinct output file and directory. These are the byte-verified stock and trial entries built from the same clean d1c0706 source. Run them serially once sufficient headroom and the hardware slot are available. The checked-in guard also closes its own browser if the counter stops reporting.
+
+```powershell
+$run='bench/results/d1c-station-geometry-retry'
+New-Item -ItemType Directory -Force -Path $run | Out-Null
+$source='d1c0706a343cef6be82ef2d7657b63ebb564c213'
+$env:BIOTA_COMMIT_RECEIPT="$run/control-memory.json"
+node --import ./bench/transport/station-commit-guard.mjs bench/transport/station-shadow-work-trial.mjs http://127.0.0.1:5211 "$run/control" geometry $source bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b
+if ($LASTEXITCODE -ne 0) { throw 'Stock capture incomplete' }
+$env:BIOTA_COMMIT_RECEIPT="$run/candidate-memory.json"
+node --import ./bench/transport/station-commit-guard.mjs bench/transport/station-shadow-work-trial.mjs http://127.0.0.1:5215 "$run/candidate" geometry $source 04da299c85d93f524b95edd21a632ad664b6e9cb1ebb34403997bf39d7e0b33d
+```
