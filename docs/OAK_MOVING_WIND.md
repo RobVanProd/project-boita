@@ -86,6 +86,8 @@ An older same-page sequence retained the material as well as the camera and cloc
 
 That order test narrows the discrepancy to state carried into or through the first atmospheric epoch. It includes diagnostic renders between epochs. Separating the effect of warming the camera from toggling fog during those diagnostics requires first-epoch history, actual projection offsets and intermediate resolve captures. The project retains the original failed gate. [Archived order controls, independent geometry and optical-distance calculations](media/oak-current-reference/wind/native/first-atmosphere.json).
 
+The next native experiment registers independent warmup and fog-toggle interventions. Its first cold arm reached the 1 GiB system commit guard before the page became ready. The shader readers compiled offline and the browser attempt produced no new oak samples. [Native interruption](media/oak-current-reference/wind/native/cold-keep-memory.json)
+
 ```powershell
 python bench/transport/oak-first-atmosphere.py $phaseRun $priorRun $threeTraaSource $resultJson
 ```

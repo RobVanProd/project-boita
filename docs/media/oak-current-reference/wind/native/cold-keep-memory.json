@@ -1,0 +1,97 @@
+{
+  "start": "2026-12-03T20:01:27.885Z",
+  "samples": 17,
+  "thresholdBytes": 1073741824,
+  "minimumFree": 989319168,
+  "aborted": true,
+  "timeline": [
+    {
+      "observedAtMs": 1796328090229,
+      "limitBytes": 36774752256,
+      "committedBytes": 28136103936
+    },
+    {
+      "observedAtMs": 1796328091239,
+      "limitBytes": 36774752256,
+      "committedBytes": 28241735680
+    },
+    {
+      "observedAtMs": 1796328092252,
+      "limitBytes": 36774752256,
+      "committedBytes": 28873605120
+    },
+    {
+      "observedAtMs": 1796328093260,
+      "limitBytes": 36774752256,
+      "committedBytes": 31029903360
+    },
+    {
+      "observedAtMs": 1796328094267,
+      "limitBytes": 36774752256,
+      "committedBytes": 31826780160
+    },
+    {
+      "observedAtMs": 1796328095277,
+      "limitBytes": 36774752256,
+      "committedBytes": 32259756032
+    },
+    {
+      "observedAtMs": 1796328096289,
+      "limitBytes": 36774752256,
+      "committedBytes": 30436638720
+    },
+    {
+      "observedAtMs": 1796328097303,
+      "limitBytes": 36774752256,
+      "committedBytes": 30905118720
+    },
+    {
+      "observedAtMs": 1796328098308,
+      "limitBytes": 36774752256,
+      "committedBytes": 31626989568
+    },
+    {
+      "observedAtMs": 1796328099320,
+      "limitBytes": 36774752256,
+      "committedBytes": 31761645568
+    },
+    {
+      "observedAtMs": 1796328100334,
+      "limitBytes": 36774752256,
+      "committedBytes": 31858606080
+    },
+    {
+      "observedAtMs": 1796328101338,
+      "limitBytes": 36774752256,
+      "committedBytes": 32298733568
+    },
+    {
+      "observedAtMs": 1796328102353,
+      "limitBytes": 36774752256,
+      "committedBytes": 32465190912
+    },
+    {
+      "observedAtMs": 1796328103361,
+      "limitBytes": 36774752256,
+      "committedBytes": 35054600192
+    },
+    {
+      "observedAtMs": 1796328104368,
+      "limitBytes": 36774752256,
+      "committedBytes": 35176931328
+    },
+    {
+      "observedAtMs": 1796328105374,
+      "limitBytes": 36774752256,
+      "committedBytes": 35286118400
+    },
+    {
+      "observedAtMs": 1796328106382,
+      "limitBytes": 36774752256,
+      "committedBytes": 35785433088
+    }
+  ],
+  "initialFree": 8638648320,
+  "reason": "Below 1 GiB; closing this capture browser",
+  "end": "2026-12-03T20:01:46.422Z"
+}
