@@ -1,0 +1,99 @@
+{
+  "inputBundles": [
+    "0112762881444b6e4b852a5442e6a2c7daa037c5a5625fbf8d44ed13e03a3500",
+    "8305043b307cdc1a6e4d5a7d9624e3cd0e094cea68836badf9bff5c75653d698"
+  ],
+  "recipe": "22d8701c89c3df708e68f20628b9151c2effa5e6f858833854c0d08097d61fa2",
+  "views": {
+    "V1-wet": {
+      "sampleRectangle": [
+        644,
+        630,
+        955,
+        900
+      ],
+      "previousMean": 166.20271206859593,
+      "revisedMean": 100.9683308610218,
+      "meanAbsoluteDisplayChange": 65.23438120757413,
+      "nativeImageHashes": [
+        "3f33eea8e3ad06fed150461d6a4c923d307ebdb1a7531cbb65b7e82fb28e2c12",
+        "e1b546434abfc403078fa68f9e4c357fa188acb4f9a4de1f565c3c0225c964ee"
+      ]
+    },
+    "bay-edge-wet": {
+      "sampleRectangle": [
+        1110,
+        680,
+        1760,
+        1020
+      ],
+      "previousMean": 187.55298156470587,
+      "revisedMean": 156.2555671882353,
+      "meanAbsoluteDisplayChange": 31.597455735746603,
+      "nativeImageHashes": [
+        "723d4e83328f49ce15fd0c8c24cc828bbc4321b0c7f6010e8df92021a445eb3c",
+        "4fa250ca256a4dae77a3a23b870664875d7376c7bd068538cebff1729a90d669"
+      ]
+    },
+    "bay-edge-noon": {
+      "sampleRectangle": [
+        1110,
+        680,
+        1760,
+        1020
+      ],
+      "previousMean": 108.19246692579186,
+      "revisedMean": 107.80068646968324,
+      "meanAbsoluteDisplayChange": 1.2966835764705882,
+      "nativeImageHashes": [
+        "82b8de905becb44691c74f7587249b80f5e500948b5375a59c5d03a743fc4cba",
+        "d5f47c7e7cf941ebb6388961f94081f0791f84afa8313e8893bcf93a33e725b3"
+      ]
+    },
+    "V1-noon": {
+      "sampleRectangle": [
+        644,
+        630,
+        955,
+        900
+      ],
+      "previousMean": 124.80707391925687,
+      "revisedMean": 110.59771170656187,
+      "meanAbsoluteDisplayChange": 14.20943166130761,
+      "nativeImageHashes": [
+        "f256912f9819165327fc3e38424c2371c2437b42a163bcad808c53c7343ee396",
+        "aaaac60fefe89820959e31d486b00cfd68bf9389a23b34f9e15c7fe2d9394b07"
+      ]
+    },
+    "V3-wet": {
+      "sampleRectangle": [
+        600,
+        250,
+        1450,
+        370
+      ],
+      "previousMean": 240.33537164901958,
+      "revisedMean": 240.33992819411762,
+      "meanAbsoluteDisplayChange": 0.02330236078431373,
+      "nativeImageHashes": [
+        "c5c837990f31896c19efc148adae7e787166bc101f51471157e632d00d4a1ecf",
+        "ce505a423a29fed5b48042a6922be2ac7291e6eeac48fb897f7f53d4a8cde787"
+      ]
+    },
+    "V7-sunset": {
+      "sampleRectangle": [
+        747,
+        385,
+        1200,
+        630
+      ],
+      "previousMean": 60.48088635761589,
+      "revisedMean": 60.39056284182547,
+      "meanAbsoluteDisplayChange": 0.15655649141775915,
+      "nativeImageHashes": [
+        "4a47a5cf2f799aa911b4ebd0fa2a569194810dac4511ec4c6f58f42a4cf4824b",
+        "e9ff4556aea2faa8ed3ddabd3a9e35924f842e3a9b7ba20b225efe2e709b3fe6"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3496 @@
+{
+  "origin": "http://127.0.0.1:5641",
+  "bundle": "af039d6ac1cafdeb52dfd4f1e437ff56c8cebeafebc09bef3c4fef20379b1823",
+  "stride": 4,
+  "poses": {
+    "V1-wet": {
+      "camera": [
+        0.9985157079309461,
+        0,
+        0.054464493159869794,
+        0,
+        0.04621797764645467,
+        0.5290524209746972,
+        -0.8473295901850021,
+        0,
+        -0.028814571963388942,
+        0.8485891443218042,
+        0.5282671526621305,
+        0,
+        -43,
+        91,
+        32.00000000000001,
+        1
+      ],
+      "projection": [
+        1.2633956853211215,
+        0,
+        0,
+        0,
+        0,
+        2.246036773904216,
+        0,
+        0,
+        0,
+        0,
+        -1.0001458546037965,
+        -1,
+        0,
+        0,
+        -0.3500510491113287,
+        0
+      ],
+      "sun": [
+        -0.5275364126539664,
+        0.6140215589310384,
+        -0.5870969753729627
+      ],
+      "exposure": 1,
+      "wetness": 0.85,
+      "diagnostics": {
+        "ready": true,
+        "backend": "webgpu",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "threeRevision": "181",
+        "commit": "91383cb888b28ca26cf6c24b017a31b0e5c6e648",
+        "sourceDirty": true,
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "features": [
+          "bgra8unorm-storage",
+          "core-features-and-limits",
+          "depth-clip-control",
+          "float32-blendable",
+          "float32-filterable",
+          "rg11b10ufloat-renderable",
+          "shader-f16",
+          "texture-compression-bc"
+        ],
+        "limits": {
+          "maxTextureDimension1D": 8192,
+          "maxTextureDimension2D": 8192,
+          "maxTextureDimension3D": 2048,
+          "maxTextureArrayLayers": 256,
+          "maxBindGroups": 4,
+          "maxBindGroupsPlusVertexBuffers": 24,
+          "maxBindingsPerBindGroup": 1000,
+          "maxDynamicUniformBuffersPerPipelineLayout": 8,
+          "maxDynamicStorageBuffersPerPipelineLayout": 4,
+          "maxSampledTexturesPerShaderStage": 16,
+          "maxSamplersPerShaderStage": 16,
+          "maxStorageBuffersPerShaderStage": 8,
+          "maxStorageTexturesPerShaderStage": 4,
+          "maxUniformBuffersPerShaderStage": 12,
+          "maxUniformBufferBindingSize": 65536,
+          "maxStorageBufferBindingSize": 134217728,
+          "minUniformBufferOffsetAlignment": 256,
+          "minStorageBufferOffsetAlignment": 256,
+          "maxVertexBuffers": 8,
+          "maxBufferSize": 268435456,
+          "maxVertexAttributes": 16,
+          "maxVertexBufferArrayStride": 2048,
+          "maxInterStageShaderVariables": 16,
+          "maxColorAttachments": 8,
+          "maxColorAttachmentBytesPerSample": 32,
+          "maxComputeWorkgroupStorageSize": 16384,
+          "maxComputeInvocationsPerWorkgroup": 256,
+          "maxComputeWorkgroupSizeX": 256,
+          "maxComputeWorkgroupSizeY": 256,
+          "maxComputeWorkgroupSizeZ": 64,
+          "maxComputeWorkgroupsPerDimension": 65535,
+          "maxImmediateSize": 64,
+          "maxStorageBuffersInFragmentStage": 8,
+          "maxStorageTexturesInFragmentStage": 4,
+          "maxStorageBuffersInVertexStage": 8,
+          "maxStorageTexturesInVertexStage": 4
+        },
+        "outputResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "preset": "V1",
+        "weather": "wet",
+        "seed": 20261201,
+        "time": 42,
+        "frozen": true,
+        "quality": "high",
+        "qualitySelectionReason": "explicit-query",
+        "diagnostic": false,
+        "errors": [],
+        "geometryErrors": [],
+        "assetErrors": [],
+        "assets": [
+          {
+            "id": "coastal-hinterland",
+            "kind": "distant-scenery",
+            "source": "Original low coastal township, water tower and seeded pine/oak stands in src/world/backcountry.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20262005,
+            "count": 2127
+          },
+          {
+            "id": "outer-key-waterfront",
+            "kind": "distant-scenery",
+            "source": "Original apartment facades, setbacks, balconies and window lighting",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 18
+          },
+          {
+            "id": "north-inlet-harbor",
+            "kind": "harbor",
+            "source": "Original graded island, nine-span road bridge, working wharf and harbor buildings in src/world/harbor.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 1
+          },
+          {
+            "id": "coastal-terrain",
+            "kind": "terrain",
+            "source": "Original authored height field and grade masks",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "dimensions": [
+              970,
+              30,
+              1900
+            ]
+          },
+          {
+            "id": "terrain-grass-pbr",
+            "kind": "material",
+            "source": "https://ambientcg.com/view?id=Grass004",
+            "license": "CC0-1.0",
+            "version": "1k-pinned-sha256",
+            "seed": 0
+          },
+          {
+            "id": "littoral-rock-bed",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/coast_sand_rocks_02",
+            "license": "CC0-1.0",
+            "version": "15m survey, 1k",
+            "seed": 0
+          },
+          {
+            "id": "carbonate-bed",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/coral_ground_02",
+            "license": "CC0-1.0",
+            "version": "2m survey, 1k",
+            "seed": 0
+          },
+          {
+            "id": "coastal-bank-ground",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/aerial_grass_rock",
+            "license": "CC0-1.0",
+            "version": "15m survey, 1k",
+            "seed": 0
+          },
+          {
+            "id": "exposed-bank-stubble",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/sparse_grass",
+            "license": "CC0-1.0",
+            "version": "1k, pigment, normal and roughness",
+            "seed": 0
+          },
+          {
+            "id": "coastal-bank-understorey",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/brown_mud_leaves_01",
+            "license": "CC0-1.0",
+            "version": "1.30m, pigment, normal, roughness and relief",
+            "seed": 0
+          },
+          {
+            "id": "coastal-bank-twigs",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/forest_leaves_02",
+            "license": "CC0-1.0",
+            "version": "3.001m, pigment, normal, roughness and relief",
+            "seed": 0
+          },
+          {
+            "id": "oak-litter-ground",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/dry_decay_leaves",
+            "license": "CC0-1.0",
+            "version": "2m survey, 1k",
+            "seed": 0
+          },
+          {
+            "id": "dry-verge-leaf-litter",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/dry_decay_leaves — Amal Kumar",
+            "license": "CC0-1.0",
+            "version": "1k-pinned-sha256",
+            "seed": 0,
+            "count": 3
+          },
+          {
+            "id": "terrain-compact-soil-pbr",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/dry_mud_field_001",
+            "license": "CC0-1.0",
+            "version": "1k-pinned-sha256",
+            "seed": 0
+          },
+          {
+            "id": "terrain-sand-pbr",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/sandy_gravel_02; albedo corrected by scripts/balance_sand.py",
+            "license": "CC0-1.0",
+            "version": "1k-balanced-albedo",
+            "seed": 0
+          },
+          {
+            "id": "rock_07",
+            "kind": "props",
+            "source": "https://polyhaven.com/a/rock_07",
+            "license": "CC0-1.0",
+            "version": "Photogrammetry, registered PBR, 1k",
+            "seed": 20261244,
+            "count": 63
+          },
+          {
+            "id": "rock_09",
+            "kind": "props",
+            "source": "https://polyhaven.com/a/rock_09",
+            "license": "CC0-1.0",
+            "version": "Photogrammetry, registered PBR, 1k",
+            "seed": 20261244,
+            "count": 79
+          },
+          {
+            "id": "coast_rocks_05",
+            "kind": "props",
+            "source": "https://polyhaven.com/a/coast_rocks_05",
+            "license": "CC0-1.0",
+            "version": "Photogrammetry, registered PBR, 1k",
+            "seed": 20261244,
+            "count": 44
+          },
+          {
+            "id": "coastal-road",
+            "kind": "road",
+            "source": "Original procedural geometry and material maps in src/world/settlement.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              6.9,
+              0.22,
+              330
+            ]
+          },
+          {
+            "id": "service-lot",
+            "kind": "parking-lot",
+            "source": "Original authored-scale geometry, repairs and markings",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              31,
+              0.15,
+              64
+            ]
+          },
+          {
+            "id": "tidehouse-marina",
+            "kind": "building",
+            "source": "Original timber/coastal architecture",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              13.2,
+              6.05,
+              21
+            ]
+          },
+          {
+            "id": "workshop-roof-survey",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/worn_corrugated_iron",
+            "license": "CC0-1.0",
+            "version": "1.8 m, measured transverse profile and registered pigment, roughness, metalness and residual normal",
+            "seed": 20262018
+          },
+          {
+            "id": "bay-motor-works",
+            "kind": "building",
+            "source": "Original repair workshop",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              11,
+              5.55,
+              19
+            ]
+          },
+          {
+            "id": "coastal-road-luminaires",
+            "kind": "lighting",
+            "source": "Original three utility streetlights and one workshop wall pack in src/world/settlement.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 4
+          },
+          {
+            "id": "workshop-service-stand",
+            "kind": "workshop-equipment",
+            "source": "Original skiff, outboard, cradle, shelter and open service bay in src/world/workshop.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 1
+          },
+          {
+            "id": "marina-windsock",
+            "kind": "wind-indicator",
+            "source": "Original segmented fabric and weather-driven posture in src/world/windsock.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 1
+          },
+          {
+            "id": "coastal-weathering",
+            "kind": "texture",
+            "source": "Original seeded line wear, siding exposure, standing-seam finish and drive-aisle wear in src/world/surfaces.ts and forecourt-wear.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 6
+          },
+          {
+            "id": "utility-line",
+            "kind": "utility",
+            "source": "Original poles, sagging conductors and transformer",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              2.2,
+              10.9,
+              312
+            ],
+            "count": 8
+          },
+          {
+            "id": "timber-marina",
+            "kind": "dock",
+            "source": "Original timber pilings, slatted decks, slip fingers and fenders",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              46.5,
+              4.7,
+              30
+            ]
+          },
+          {
+            "id": "world-surface-maps",
+            "kind": "texture",
+            "source": "Original deterministic canvas albedo/roughness/bump generators in src/world/surfaces.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 812,
+            "count": 10
+          },
+          {
+            "id": "walk-brushed-concrete",
+            "kind": "texture",
+            "source": "https://polyhaven.com/a/brushed_concrete - provider hash and bytes in assets/materials.json",
+            "license": "CC0-1.0",
+            "version": "1k-jpg",
+            "seed": 0,
+            "count": 3
+          },
+          {
+            "id": "scanned-timber",
+            "kind": "texture",
+            "source": "https://polyhaven.com/a/wood_planks_grey",
+            "license": "CC0-1.0",
+            "version": "1k-pinned-sha256",
+            "seed": 0,
+            "count": 3
+          },
+          {
+            "id": "lot-aerial-asphalt",
+            "kind": "texture",
+            "source": "Poly Haven aerial_asphalt_01, gravel_floor_02 and sandy_gravel_02. Site-registered diffuse and normal/roughness/mineral fraction in assets/service-yard.json",
+            "license": "CC0-1.0",
+            "version": "3-site-registered",
+            "seed": 0,
+            "count": 5
+          },
+          {
+            "id": "polyhaven-asphalt-02",
+            "kind": "texture",
+            "source": "https://polyhaven.com/a/asphalt_02 — Rob Tuytel; acquisition manifest records hashes",
+            "license": "CC0-1.0",
+            "version": "1k-jpg",
+            "seed": 0,
+            "count": 3
+          },
+          {
+            "id": "carconcept-ccby40",
+            "kind": "vehicle",
+            "source": "Eric Chadwick, ©2024 Darmstadt Graphics Group GmbH; original CC0 model by UnityFan. https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/CarConcept — unbranded subset, attribution and SHA-256 manifest in public/assets/vehicles/carconcept/",
+            "license": "CC-BY-4.0",
+            "version": "e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea-biota1",
+            "seed": 20261201,
+            "dimensions": [
+              2.575390934944153,
+              1.2655985311171725,
+              4.799999952316284
+            ],
+            "count": 1
+          },
+          {
+            "id": "city-sample-city-02",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle02_Car/BP_vehicle02_Car",
+            "license": "Fab Standard License",
+            "version": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a",
+            "seed": 0,
+            "dimensions": [
+              2.113944164993298,
+              1.7587352252012352,
+              4.788221253882373
+            ],
+            "count": 3
+          },
+          {
+            "id": "city-sample-city-04",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle04_Truck/BP_vehicle04_Truck",
+            "license": "Fab Standard License",
+            "version": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364",
+            "seed": 0,
+            "dimensions": [
+              2.400586238014072,
+              1.8402126973960549,
+              5.559075565272415
+            ],
+            "count": 2
+          },
+          {
+            "id": "city-sample-city-03",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle03_Car/BP_vehicle03_Car",
+            "license": "Fab Standard License",
+            "version": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a",
+            "seed": 0,
+            "dimensions": [
+              2.1923466649554157,
+              1.5448791850358248,
+              5.409968033065759
+            ],
+            "count": 2
+          },
+          {
+            "id": "city-sample-city-01",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle01_Van/BP_vehicle01_Van",
+            "license": "Fab Standard License",
+            "version": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457",
+            "seed": 0,
+            "dimensions": [
+              2.23313643678388,
+              1.854413041844964,
+              4.794659681669978
+            ],
+            "count": 2
+          },
+          {
+            "id": "city-sample-city-09",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle09_Van/BP_vehicle09_Van",
+            "license": "Fab Standard License",
+            "version": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420",
+            "seed": 0,
+            "dimensions": [
+              2.5381140042570474,
+              2.5458953048801045,
+              6.390105734872174
+            ],
+            "count": 1
+          },
+          {
+            "id": "city-sample-traffic-drivers",
+            "kind": "character",
+            "source": "Fitted seats, hands, and clothing with the licensed driver head scan",
+            "license": "Project original and CC-BY-3.0",
+            "version": "2",
+            "seed": 20261201,
+            "count": 6
+          },
+          {
+            "id": "traffic-low-beams",
+            "kind": "lighting",
+            "source": "Original unshadowed road-projecting spotlights and emissive lenses in src/world/vehicles.ts",
+            "license": "Project original",
+            "version": "3",
+            "seed": 20261201,
+            "count": 4
+          },
+          {
+            "id": "lee-perry-smith-head",
+            "kind": "character",
+            "source": "Infinite, 3D Head Scan by Lee Perry-Smith via three.js r181",
+            "license": "CC-BY-3.0",
+            "version": "r181",
+            "seed": 0,
+            "count": 1
+          },
+          {
+            "id": "makehuman-driver-grip",
+            "kind": "character",
+            "source": "MakeHuman community CC0 base mesh and system skin, fitted to the CarConcept rim",
+            "license": "CC0-1.0",
+            "version": "1",
+            "seed": 0,
+            "count": 2
+          },
+          {
+            "id": "driver-mannequin",
+            "kind": "character-test",
+            "source": "Original fitted driver body, work shirt, cap and wheel-contact arm pose",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 1
+          },
+          {
+            "id": "dashboard-plate-textures",
+            "kind": "texture",
+            "source": "Original procedural dashboard, plate and sidewall graphics in src/world/vehicles.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 0,
+            "count": 9
+          },
+          {
+            "id": "coastal-residents",
+            "kind": "pedestrians",
+            "source": "Original civilian figures, clothing, tools and gait in src/world/pedestrians.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 7
+          },
+          {
+            "id": "biota-palm-mesh-v1",
+            "kind": "vegetation",
+            "source": "Original pinnate crowns and curved pinna atlas: src/vegetation/palm-crowns.ts and textures.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 500,
+            "count": 83
+          },
+          {
+            "id": "polyhaven-jolcham-oak-bark-01",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/jolcham_oak_bark_01",
+            "license": "CC0-1.0",
+            "version": "1k original diffuse, normal and roughness",
+            "seed": 0,
+            "count": 1
+          },
+          {
+            "id": "biota-live-oak-v1",
+            "kind": "vegetation",
+            "source": "Original coastal live oak forms: src/vegetation/live-oak.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 800,
+            "count": 393
+          },
+          {
+            "id": "starr-sea-grape-leaf",
+            "kind": "vegetation",
+            "source": "Forest & Kim Starr, Lido Beach 2003. Cropped leaf from https://commons.wikimedia.org/wiki/File:Starr_031108-0019_Coccoloba_uvifera.jpg",
+            "license": "CC BY 3.0, https://creativecommons.org/licenses/by/3.0/",
+            "version": "1",
+            "seed": 900,
+            "count": 81
+          },
+          {
+            "id": "biota-shrub-biome-v1",
+            "kind": "vegetation",
+            "source": "Original procedural mesh: src/vegetation/species.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 900,
+            "count": 332
+          },
+          {
+            "id": "biota-cabbage-palm",
+            "kind": "vegetation",
+            "source": "Original braced Sabal trunks, three costapalmate crowns: src/vegetation/species.ts and palm-crowns.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 1373,
+            "count": 10
+          },
+          {
+            "id": "biota-saw-palmetto",
+            "kind": "vegetation",
+            "source": "Original pleated fan mesh: src/vegetation/species.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 1121,
+            "count": 257
+          },
+          {
+            "id": "biota-verge-pennywort",
+            "kind": "vegetation",
+            "source": "Original creeping pennywort: src/vegetation/verge-scan.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 4971,
+            "count": 2114
+          },
+          {
+            "id": "biota-verge-rosette",
+            "kind": "vegetation",
+            "source": "Original coastal ground herb: src/vegetation/species.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 1493,
+            "count": 3867
+          },
+          {
+            "id": "biota-grass-v1",
+            "kind": "vegetation",
+            "source": "Original procedural geometry: src/vegetation/species.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 193,
+            "count": 121484
+          },
+          {
+            "id": "polyhaven-grass-medium-02",
+            "kind": "vegetation",
+            "source": "https://polyhaven.com/a/grass_medium_02",
+            "license": "CC0-1.0",
+            "version": "1k tuft reduction",
+            "seed": 20269328,
+            "count": 4260
+          },
+          {
+            "id": "coastal-bank-runners",
+            "kind": "vegetation",
+            "source": "Original rooted colonies with Poly Haven Grass Medium 02 leaf maps",
+            "license": "Project-owned geometry, CC0-1.0 maps",
+            "version": "1",
+            "seed": 20332842,
+            "count": 35978
+          },
+          {
+            "id": "biota-rooted-verge",
+            "kind": "vegetation",
+            "source": "Original creeping turf; leaf maps from Poly Haven Grass Medium 02",
+            "license": "Project-owned geometry, CC0-1.0 maps",
+            "version": "1",
+            "seed": 20431732,
+            "count": 1801
+          },
+          {
+            "id": "polyhaven-island-tree-02-lod2",
+            "kind": "vegetation",
+            "license": "CC0-1.0",
+            "seed": 0,
+            "count": 4,
+            "source": "Island Tree 02 by Rob Tuytel and Rico Cilliers, Poly Haven: https://polyhaven.com/a/island_tree_02. Derived95k LOD; source and retained file hashes in public/assets/vegetation/island_tree_02/asset-manifest.json.",
+            "version": "4292954a33702fc0809a2b2f17a310bb36fd1aca-biota-lod2-95k",
+            "dimensions": [
+              4.057232022285461,
+              3.404968023300171,
+              4.07434868812561
+            ]
+          },
+          {
+            "id": "biota-coastal-waves-v1",
+            "kind": "water",
+            "source": "Original analytic wave/absorption shader: src/water/index.ts; shared spectrum src/water/waves.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 20261201
+          },
+          {
+            "id": "biota-launch-skipper",
+            "kind": "character",
+            "source": "BIOTA workwear, Infinite-Realities Lee Perry-Smith scan and MakeHuman Community arms; see docs/ASSET_LICENSES.md",
+            "license": "Project original, CC BY 3.0 and CC0 respectively",
+            "version": "2",
+            "seed": 0,
+            "count": 1
+          },
+          {
+            "id": "biota-working-launch-v1",
+            "kind": "boat",
+            "source": "Original shell, outboard and canvas in src/water/boat.ts and launch-equipment.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 0,
+            "dimensions": [
+              2.47,
+              3.72,
+              6.52
+            ],
+            "count": 1
+          },
+          {
+            "id": "rws-propeller-wake",
+            "kind": "material",
+            "source": "Rijkswaterstaat, Data-ICT-Dienst, Beeldarchief Rijkswaterstaat. https://commons.wikimedia.org/wiki/File:Propeller-wake.jpg",
+            "license": "CC BY 3.0 NL",
+            "version": "linearized monochrome coverage, 512x256",
+            "seed": 0
+          },
+          {
+            "id": "biota-world-wake-v1",
+            "kind": "water",
+            "source": "Original surface-integrated wake from the emission history: src/water/wake-footprint.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 0
+          },
+          {
+            "id": "shoreline-gulls",
+            "kind": "wildlife",
+            "source": "Original coastal gull mesh and flight paths",
+            "version": "1",
+            "license": "Project original",
+            "seed": 20261504,
+            "count": 8
+          },
+          {
+            "id": "moored-sloop",
+            "kind": "boat",
+            "source": "Original hull loft, cabin, standing rigging and furled sails",
+            "license": "Project original",
+            "version": "1",
+            "seed": 0,
+            "dimensions": [
+              2.84,
+              10.12,
+              7.75
+            ],
+            "count": 1
+          },
+          {
+            "id": "kloofendal_38d_partly_cloudy_puresky",
+            "kind": "sky",
+            "source": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
+            "license": "CC0-1.0",
+            "version": "d250aaf9e25af106894bcf34e6574c63f98ad3bc558d167328132aee15adf4e5",
+            "seed": 0
+          }
+        ],
+        "telemetry": {
+          "sampleCount": 12,
+          "elapsedMs": 283.20000000000437,
+          "fps": 42.37288135593155,
+          "frameIntervalMs": {
+            "p50": 16.700000000004366,
+            "p95": 33.30000000000291,
+            "p99": 33.30000000000291,
+            "mean": 23.600000000000364,
+            "max": 33.30000000000291
+          },
+          "cpuUpdateMs": {
+            "p50": 0.29999999701976776,
+            "p95": 0.4000000059604645,
+            "p99": 0.4000000059604645,
+            "mean": 0.2583333340783914,
+            "max": 0.4000000059604645
+          },
+          "cpuSubmitMs": {
+            "p50": 22.799999997019768,
+            "p95": 24.899999991059303,
+            "p99": 24.899999991059303,
+            "mean": 22.966666667411726,
+            "max": 24.899999991059303
+          },
+          "gpuMs": null,
+          "scope": "complete-retained-run",
+          "samplesIncluded": false,
+          "frames": [],
+          "warmStalls": [],
+          "droppedSamples": 0,
+          "invalidSamples": 0
+        },
+        "fleetDetail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "estimatedResidentBytes": null,
+        "drawCalls": 2040,
+        "renderPassCalls": 71,
+        "triangles": 40742143
+      },
+      "audit": true,
+      "captures": {
+        "stock": {
+          "image": "3df8ac899f59f673a95e4bfca4ec8aaf19fc4ab76053114935c67339b1637b1f",
+          "buffers": {
+            "V1-wet-stock-position.f32.gz": "bd7fb10366ffa25d16d4b8d453a6fa6d9b20eaac9426a4e6a96e346d7f8b083c",
+            "V1-wet-stock-albedo.f32.gz": "326ce243bbd7c165d356de6adb68e034745f0447e72519426af5d5fdd48308a4",
+            "V1-wet-stock-roughness.f32.gz": "f783f376611dd1650444ae2b987464b9f0dc5bff68a0ef4b26787e4ea8755d5c",
+            "V1-wet-stock-normals.f32.gz": "a1c5b14bf989ec07fa94a97298971ca0173336147976e95ce64bcbd57be35853",
+            "V1-wet-stock-direct.f32.gz": "d2444558bb9f7c43c6e5ad0ec256f0882120c277e5a4c36f1d29d44a12ac5b2c",
+            "V1-wet-stock-indirect.f32.gz": "7b35894c765ce4f318a0b4a80469d43ce166a43ee8aca29dd8cf63e87282aeec",
+            "V1-wet-stock-reflections.f32.gz": "e896c1fee7fd5e9f97359e629ee6fa0470b1dc7aabe33ae39f7ec8e0a0b7bbb6",
+            "V1-wet-stock-beauty-opaque.f32.gz": "602c83198ce43428f135c931a622068c804a2c1de0a4c7673bff80d3f190c221"
+          }
+        },
+        "no-fog": {
+          "image": "0684bfcb86e1d3c7e0bac37592baa79dfc3739a8a2325580441a9a40587387a4",
+          "buffers": {}
+        },
+        "dry-yard": {
+          "image": "242a56d73a279953e1fa504d9be835de73377ffc264908941ba89966a68a015b",
+          "buffers": {
+            "V1-wet-dry-yard-albedo.f32.gz": "0712d5fad1e2378d100b4e0fd23d11e54043a98c0c9ca758b0fee498eebd0c06",
+            "V1-wet-dry-yard-roughness.f32.gz": "def6f8ebeeaced403d794aa33bc1bdf2365e279c813953d4b5853acddaed48b6",
+            "V1-wet-dry-yard-direct.f32.gz": "831671c1a87245b30567150084c2d55eb3ddd4b59a35dd5c4ba179a17c16ba67",
+            "V1-wet-dry-yard-indirect.f32.gz": "72d85bbb552b53030e00547c3f6d0645dc94a152d6ece0890b8dfe706f85f3ab",
+            "V1-wet-dry-yard-reflections.f32.gz": "d46ba43ca65350d1ccb16c6eb937b3a89202ed3fd24d3cff78cdf060c04c6f71",
+            "V1-wet-dry-yard-beauty-opaque.f32.gz": "7b8b2e767a91304fba7b8e0dda991065e22f5f0ccf8c54a81db4af9c1f54c90f"
+          }
+        },
+        "absorption": {
+          "image": "ae0e3151547e187f48aa0bfe29842d99e8354c3f070b6e1ad64e8a8f29f1e744",
+          "buffers": {
+            "V1-wet-absorption-albedo.f32.gz": "326ce243bbd7c165d356de6adb68e034745f0447e72519426af5d5fdd48308a4",
+            "V1-wet-absorption-roughness.f32.gz": "def6f8ebeeaced403d794aa33bc1bdf2365e279c813953d4b5853acddaed48b6",
+            "V1-wet-absorption-direct.f32.gz": "b9a402016afd149a757a260b3f75e76bef8c2a214db7c5a420ec58841ec9b929",
+            "V1-wet-absorption-indirect.f32.gz": "884b3d21c21a082516f482d5905897b6058a59dfb6b0d7314bfac994b3b8a0c7",
+            "V1-wet-absorption-reflections.f32.gz": "d46ba43ca65350d1ccb16c6eb937b3a89202ed3fd24d3cff78cdf060c04c6f71",
+            "V1-wet-absorption-beauty-opaque.f32.gz": "7ff95502e93a77e0d348e80d70710894f726d0fe4fe4832b609017ac5d0cc676"
+          }
+        },
+        "half-film": {
+          "image": "effa39f82ddf219f49b37b32640a1bd007f71a367330875990a765f5d87da340",
+          "buffers": {
+            "V1-wet-half-film-albedo.f32.gz": "326ce243bbd7c165d356de6adb68e034745f0447e72519426af5d5fdd48308a4",
+            "V1-wet-half-film-roughness.f32.gz": "0f1f9f410f22945da98944696eb4835a752542dce67132d221512c8087a8d70a",
+            "V1-wet-half-film-direct.f32.gz": "840231d8d8fbc3f0e1e77ca66829b5a260f108a38739b45221d66d7f54530e70",
+            "V1-wet-half-film-indirect.f32.gz": "7ad248e9812cbbb0bc4aaa7f9b014b6efbb167f516d6a884f6a46440f2d1b3ee",
+            "V1-wet-half-film-reflections.f32.gz": "214eabc001a4cf8ec7490beeb3c641bd334cb2f55cce3d0a1809999fa4b67020",
+            "V1-wet-half-film-beauty-opaque.f32.gz": "b0910fc7fd7c715317731ccc2ad28fa8b92f6ba376f7203c66e8a3e175833822"
+          }
+        }
+      }
+    },
+    "bay-edge-noon": {
+      "camera": [
+        0.36439934858051215,
+        -5.551115123125783e-17,
+        -0.9312427797057533,
+        0,
+        -0.2982521417082071,
+        0.9473252092788654,
+        -0.11670735979886358,
+        0,
+        0.882189761174185,
+        0.3202732393828024,
+        0.3452046891551158,
+        0,
+        -60.7,
+        4.36,
+        -16.6,
+        1
+      ],
+      "projection": [
+        1.1039684093466473,
+        0,
+        0,
+        0,
+        0,
+        1.9626105055051506,
+        0,
+        0,
+        0,
+        0,
+        -1.0000666711114075,
+        -1,
+        0,
+        0,
+        -0.16001066737782518,
+        0
+      ],
+      "sun": [
+        0.6162146452403874,
+        0.741980411720831,
+        -0.2640919908173089
+      ],
+      "exposure": 0.92,
+      "wetness": 0,
+      "diagnostics": {
+        "ready": true,
+        "backend": "webgpu",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "threeRevision": "181",
+        "commit": "91383cb888b28ca26cf6c24b017a31b0e5c6e648",
+        "sourceDirty": true,
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "features": [
+          "bgra8unorm-storage",
+          "core-features-and-limits",
+          "depth-clip-control",
+          "float32-blendable",
+          "float32-filterable",
+          "rg11b10ufloat-renderable",
+          "shader-f16",
+          "texture-compression-bc"
+        ],
+        "limits": {
+          "maxTextureDimension1D": 8192,
+          "maxTextureDimension2D": 8192,
+          "maxTextureDimension3D": 2048,
+          "maxTextureArrayLayers": 256,
+          "maxBindGroups": 4,
+          "maxBindGroupsPlusVertexBuffers": 24,
+          "maxBindingsPerBindGroup": 1000,
+          "maxDynamicUniformBuffersPerPipelineLayout": 8,
+          "maxDynamicStorageBuffersPerPipelineLayout": 4,
+          "maxSampledTexturesPerShaderStage": 16,
+          "maxSamplersPerShaderStage": 16,
+          "maxStorageBuffersPerShaderStage": 8,
+          "maxStorageTexturesPerShaderStage": 4,
+          "maxUniformBuffersPerShaderStage": 12,
+          "maxUniformBufferBindingSize": 65536,
+          "maxStorageBufferBindingSize": 134217728,
+          "minUniformBufferOffsetAlignment": 256,
+          "minStorageBufferOffsetAlignment": 256,
+          "maxVertexBuffers": 8,
+          "maxBufferSize": 268435456,
+          "maxVertexAttributes": 16,
+          "maxVertexBufferArrayStride": 2048,
+          "maxInterStageShaderVariables": 16,
+          "maxColorAttachments": 8,
+          "maxColorAttachmentBytesPerSample": 32,
+          "maxComputeWorkgroupStorageSize": 16384,
+          "maxComputeInvocationsPerWorkgroup": 256,
+          "maxComputeWorkgroupSizeX": 256,
+          "maxComputeWorkgroupSizeY": 256,
+          "maxComputeWorkgroupSizeZ": 64,
+          "maxComputeWorkgroupsPerDimension": 65535,
+          "maxImmediateSize": 64,
+          "maxStorageBuffersInFragmentStage": 8,
+          "maxStorageTexturesInFragmentStage": 4,
+          "maxStorageBuffersInVertexStage": 8,
+          "maxStorageTexturesInVertexStage": 4
+        },
+        "outputResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "preset": "V1",
+        "weather": "noon",
+        "seed": 20261201,
+        "time": 42,
+        "frozen": true,
+        "quality": "high",
+        "qualitySelectionReason": "explicit-query",
+        "diagnostic": false,
+        "errors": [],
+        "geometryErrors": [],
+        "assetErrors": [],
+        "assets": [
+          {
+            "id": "coastal-hinterland",
+            "kind": "distant-scenery",
+            "source": "Original low coastal township, water tower and seeded pine/oak stands in src/world/backcountry.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20262005,
+            "count": 2127
+          },
+          {
+            "id": "outer-key-waterfront",
+            "kind": "distant-scenery",
+            "source": "Original apartment facades, setbacks, balconies and window lighting",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 18
+          },
+          {
+            "id": "north-inlet-harbor",
+            "kind": "harbor",
+            "source": "Original graded island, nine-span road bridge, working wharf and harbor buildings in src/world/harbor.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 1
+          },
+          {
+            "id": "coastal-terrain",
+            "kind": "terrain",
+            "source": "Original authored height field and grade masks",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "dimensions": [
+              970,
+              30,
+              1900
+            ]
+          },
+          {
+            "id": "terrain-grass-pbr",
+            "kind": "material",
+            "source": "https://ambientcg.com/view?id=Grass004",
+            "license": "CC0-1.0",
+            "version": "1k-pinned-sha256",
+            "seed": 0
+          },
+          {
+            "id": "littoral-rock-bed",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/coast_sand_rocks_02",
+            "license": "CC0-1.0",
+            "version": "15m survey, 1k",
+            "seed": 0
+          },
+          {
+            "id": "carbonate-bed",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/coral_ground_02",
+            "license": "CC0-1.0",
+            "version": "2m survey, 1k",
+            "seed": 0
+          },
+          {
+            "id": "coastal-bank-ground",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/aerial_grass_rock",
+            "license": "CC0-1.0",
+            "version": "15m survey, 1k",
+            "seed": 0
+          },
+          {
+            "id": "exposed-bank-stubble",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/sparse_grass",
+            "license": "CC0-1.0",
+            "version": "1k, pigment, normal and roughness",
+            "seed": 0
+          },
+          {
+            "id": "coastal-bank-understorey",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/brown_mud_leaves_01",
+            "license": "CC0-1.0",
+            "version": "1.30m, pigment, normal, roughness and relief",
+            "seed": 0
+          },
+          {
+            "id": "coastal-bank-twigs",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/forest_leaves_02",
+            "license": "CC0-1.0",
+            "version": "3.001m, pigment, normal, roughness and relief",
+            "seed": 0
+          },
+          {
+            "id": "oak-litter-ground",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/dry_decay_leaves",
+            "license": "CC0-1.0",
+            "version": "2m survey, 1k",
+            "seed": 0
+          },
+          {
+            "id": "dry-verge-leaf-litter",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/dry_decay_leaves — Amal Kumar",
+            "license": "CC0-1.0",
+            "version": "1k-pinned-sha256",
+            "seed": 0,
+            "count": 3
+          },
+          {
+            "id": "terrain-compact-soil-pbr",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/dry_mud_field_001",
+            "license": "CC0-1.0",
+            "version": "1k-pinned-sha256",
+            "seed": 0
+          },
+          {
+            "id": "terrain-sand-pbr",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/sandy_gravel_02; albedo corrected by scripts/balance_sand.py",
+            "license": "CC0-1.0",
+            "version": "1k-balanced-albedo",
+            "seed": 0
+          },
+          {
+            "id": "rock_07",
+            "kind": "props",
+            "source": "https://polyhaven.com/a/rock_07",
+            "license": "CC0-1.0",
+            "version": "Photogrammetry, registered PBR, 1k",
+            "seed": 20261244,
+            "count": 63
+          },
+          {
+            "id": "rock_09",
+            "kind": "props",
+            "source": "https://polyhaven.com/a/rock_09",
+            "license": "CC0-1.0",
+            "version": "Photogrammetry, registered PBR, 1k",
+            "seed": 20261244,
+            "count": 79
+          },
+          {
+            "id": "coast_rocks_05",
+            "kind": "props",
+            "source": "https://polyhaven.com/a/coast_rocks_05",
+            "license": "CC0-1.0",
+            "version": "Photogrammetry, registered PBR, 1k",
+            "seed": 20261244,
+            "count": 44
+          },
+          {
+            "id": "coastal-road",
+            "kind": "road",
+            "source": "Original procedural geometry and material maps in src/world/settlement.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              6.9,
+              0.22,
+              330
+            ]
+          },
+          {
+            "id": "service-lot",
+            "kind": "parking-lot",
+            "source": "Original authored-scale geometry, repairs and markings",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              31,
+              0.15,
+              64
+            ]
+          },
+          {
+            "id": "tidehouse-marina",
+            "kind": "building",
+            "source": "Original timber/coastal architecture",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              13.2,
+              6.05,
+              21
+            ]
+          },
+          {
+            "id": "workshop-roof-survey",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/worn_corrugated_iron",
+            "license": "CC0-1.0",
+            "version": "1.8 m, measured transverse profile and registered pigment, roughness, metalness and residual normal",
+            "seed": 20262018
+          },
+          {
+            "id": "bay-motor-works",
+            "kind": "building",
+            "source": "Original repair workshop",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              11,
+              5.55,
+              19
+            ]
+          },
+          {
+            "id": "coastal-road-luminaires",
+            "kind": "lighting",
+            "source": "Original three utility streetlights and one workshop wall pack in src/world/settlement.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 4
+          },
+          {
+            "id": "workshop-service-stand",
+            "kind": "workshop-equipment",
+            "source": "Original skiff, outboard, cradle, shelter and open service bay in src/world/workshop.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 1
+          },
+          {
+            "id": "marina-windsock",
+            "kind": "wind-indicator",
+            "source": "Original segmented fabric and weather-driven posture in src/world/windsock.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 1
+          },
+          {
+            "id": "coastal-weathering",
+            "kind": "texture",
+            "source": "Original seeded line wear, siding exposure, standing-seam finish and drive-aisle wear in src/world/surfaces.ts and forecourt-wear.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 6
+          },
+          {
+            "id": "utility-line",
+            "kind": "utility",
+            "source": "Original poles, sagging conductors and transformer",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              2.2,
+              10.9,
+              312
+            ],
+            "count": 8
+          },
+          {
+            "id": "timber-marina",
+            "kind": "dock",
+            "source": "Original timber pilings, slatted decks, slip fingers and fenders",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              46.5,
+              4.7,
+              30
+            ]
+          },
+          {
+            "id": "world-surface-maps",
+            "kind": "texture",
+            "source": "Original deterministic canvas albedo/roughness/bump generators in src/world/surfaces.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 812,
+            "count": 10
+          },
+          {
+            "id": "walk-brushed-concrete",
+            "kind": "texture",
+            "source": "https://polyhaven.com/a/brushed_concrete - provider hash and bytes in assets/materials.json",
+            "license": "CC0-1.0",
+            "version": "1k-jpg",
+            "seed": 0,
+            "count": 3
+          },
+          {
+            "id": "scanned-timber",
+            "kind": "texture",
+            "source": "https://polyhaven.com/a/wood_planks_grey",
+            "license": "CC0-1.0",
+            "version": "1k-pinned-sha256",
+            "seed": 0,
+            "count": 3
+          },
+          {
+            "id": "lot-aerial-asphalt",
+            "kind": "texture",
+            "source": "Poly Haven aerial_asphalt_01, gravel_floor_02 and sandy_gravel_02. Site-registered diffuse and normal/roughness/mineral fraction in assets/service-yard.json",
+            "license": "CC0-1.0",
+            "version": "3-site-registered",
+            "seed": 0,
+            "count": 5
+          },
+          {
+            "id": "polyhaven-asphalt-02",
+            "kind": "texture",
+            "source": "https://polyhaven.com/a/asphalt_02 — Rob Tuytel; acquisition manifest records hashes",
+            "license": "CC0-1.0",
+            "version": "1k-jpg",
+            "seed": 0,
+            "count": 3
+          },
+          {
+            "id": "carconcept-ccby40",
+            "kind": "vehicle",
+            "source": "Eric Chadwick, ©2024 Darmstadt Graphics Group GmbH; original CC0 model by UnityFan. https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/CarConcept — unbranded subset, attribution and SHA-256 manifest in public/assets/vehicles/carconcept/",
+            "license": "CC-BY-4.0",
+            "version": "e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea-biota1",
+            "seed": 20261201,
+            "dimensions": [
+              2.575390934944153,
+              1.2655985311171725,
+              4.799999952316284
+            ],
+            "count": 1
+          },
+          {
+            "id": "city-sample-city-02",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle02_Car/BP_vehicle02_Car",
+            "license": "Fab Standard License",
+            "version": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a",
+            "seed": 0,
+            "dimensions": [
+              2.113944164993298,
+              1.7587352252012352,
+              4.788221253882373
+            ],
+            "count": 3
+          },
+          {
+            "id": "city-sample-city-04",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle04_Truck/BP_vehicle04_Truck",
+            "license": "Fab Standard License",
+            "version": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364",
+            "seed": 0,
+            "dimensions": [
+              2.400586238014072,
+              1.8402126973960549,
+              5.559075565272415
+            ],
+            "count": 2
+          },
+          {
+            "id": "city-sample-city-03",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle03_Car/BP_vehicle03_Car",
+            "license": "Fab Standard License",
+            "version": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a",
+            "seed": 0,
+            "dimensions": [
+              2.1923466649554157,
+              1.5448791850358248,
+              5.409968033065759
+            ],
+            "count": 2
+          },
+          {
+            "id": "city-sample-city-01",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle01_Van/BP_vehicle01_Van",
+            "license": "Fab Standard License",
+            "version": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457",
+            "seed": 0,
+            "dimensions": [
+              2.23313643678388,
+              1.854413041844964,
+              4.794659681669978
+            ],
+            "count": 2
+          },
+          {
+            "id": "city-sample-city-09",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle09_Van/BP_vehicle09_Van",
+            "license": "Fab Standard License",
+            "version": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420",
+            "seed": 0,
+            "dimensions": [
+              2.5381140042570474,
+              2.5458953048801045,
+              6.390105734872174
+            ],
+            "count": 1
+          },
+          {
+            "id": "city-sample-traffic-drivers",
+            "kind": "character",
+            "source": "Fitted seats, hands, and clothing with the licensed driver head scan",
+            "license": "Project original and CC-BY-3.0",
+            "version": "2",
+            "seed": 20261201,
+            "count": 6
+          },
+          {
+            "id": "traffic-low-beams",
+            "kind": "lighting",
+            "source": "Original unshadowed road-projecting spotlights and emissive lenses in src/world/vehicles.ts",
+            "license": "Project original",
+            "version": "3",
+            "seed": 20261201,
+            "count": 4
+          },
+          {
+            "id": "lee-perry-smith-head",
+            "kind": "character",
+            "source": "Infinite, 3D Head Scan by Lee Perry-Smith via three.js r181",
+            "license": "CC-BY-3.0",
+            "version": "r181",
+            "seed": 0,
+            "count": 1
+          },
+          {
+            "id": "makehuman-driver-grip",
+            "kind": "character",
+            "source": "MakeHuman community CC0 base mesh and system skin, fitted to the CarConcept rim",
+            "license": "CC0-1.0",
+            "version": "1",
+            "seed": 0,
+            "count": 2
+          },
+          {
+            "id": "driver-mannequin",
+            "kind": "character-test",
+            "source": "Original fitted driver body, work shirt, cap and wheel-contact arm pose",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 1
+          },
+          {
+            "id": "dashboard-plate-textures",
+            "kind": "texture",
+            "source": "Original procedural dashboard, plate and sidewall graphics in src/world/vehicles.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 0,
+            "count": 9
+          },
+          {
+            "id": "coastal-residents",
+            "kind": "pedestrians",
+            "source": "Original civilian figures, clothing, tools and gait in src/world/pedestrians.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 7
+          },
+          {
+            "id": "biota-palm-mesh-v1",
+            "kind": "vegetation",
+            "source": "Original pinnate crowns and curved pinna atlas: src/vegetation/palm-crowns.ts and textures.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 500,
+            "count": 83
+          },
+          {
+            "id": "polyhaven-jolcham-oak-bark-01",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/jolcham_oak_bark_01",
+            "license": "CC0-1.0",
+            "version": "1k original diffuse, normal and roughness",
+            "seed": 0,
+            "count": 1
+          },
+          {
+            "id": "biota-live-oak-v1",
+            "kind": "vegetation",
+            "source": "Original coastal live oak forms: src/vegetation/live-oak.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 800,
+            "count": 393
+          },
+          {
+            "id": "starr-sea-grape-leaf",
+            "kind": "vegetation",
+            "source": "Forest & Kim Starr, Lido Beach 2003. Cropped leaf from https://commons.wikimedia.org/wiki/File:Starr_031108-0019_Coccoloba_uvifera.jpg",
+            "license": "CC BY 3.0, https://creativecommons.org/licenses/by/3.0/",
+            "version": "1",
+            "seed": 900,
+            "count": 81
+          },
+          {
+            "id": "biota-shrub-biome-v1",
+            "kind": "vegetation",
+            "source": "Original procedural mesh: src/vegetation/species.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 900,
+            "count": 332
+          },
+          {
+            "id": "biota-cabbage-palm",
+            "kind": "vegetation",
+            "source": "Original braced Sabal trunks, three costapalmate crowns: src/vegetation/species.ts and palm-crowns.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 1373,
+            "count": 10
+          },
+          {
+            "id": "biota-saw-palmetto",
+            "kind": "vegetation",
+            "source": "Original pleated fan mesh: src/vegetation/species.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 1121,
+            "count": 257
+          },
+          {
+            "id": "biota-verge-pennywort",
+            "kind": "vegetation",
+            "source": "Original creeping pennywort: src/vegetation/verge-scan.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 4971,
+            "count": 2114
+          },
+          {
+            "id": "biota-verge-rosette",
+            "kind": "vegetation",
+            "source": "Original coastal ground herb: src/vegetation/species.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 1493,
+            "count": 3867
+          },
+          {
+            "id": "biota-grass-v1",
+            "kind": "vegetation",
+            "source": "Original procedural geometry: src/vegetation/species.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 193,
+            "count": 121484
+          },
+          {
+            "id": "polyhaven-grass-medium-02",
+            "kind": "vegetation",
+            "source": "https://polyhaven.com/a/grass_medium_02",
+            "license": "CC0-1.0",
+            "version": "1k tuft reduction",
+            "seed": 20269328,
+            "count": 4260
+          },
+          {
+            "id": "coastal-bank-runners",
+            "kind": "vegetation",
+            "source": "Original rooted colonies with Poly Haven Grass Medium 02 leaf maps",
+            "license": "Project-owned geometry, CC0-1.0 maps",
+            "version": "1",
+            "seed": 20332842,
+            "count": 35978
+          },
+          {
+            "id": "biota-rooted-verge",
+            "kind": "vegetation",
+            "source": "Original creeping turf; leaf maps from Poly Haven Grass Medium 02",
+            "license": "Project-owned geometry, CC0-1.0 maps",
+            "version": "1",
+            "seed": 20431732,
+            "count": 1801
+          },
+          {
+            "id": "polyhaven-island-tree-02-lod2",
+            "kind": "vegetation",
+            "license": "CC0-1.0",
+            "seed": 0,
+            "count": 4,
+            "source": "Island Tree 02 by Rob Tuytel and Rico Cilliers, Poly Haven: https://polyhaven.com/a/island_tree_02. Derived95k LOD; source and retained file hashes in public/assets/vegetation/island_tree_02/asset-manifest.json.",
+            "version": "4292954a33702fc0809a2b2f17a310bb36fd1aca-biota-lod2-95k",
+            "dimensions": [
+              4.057232022285461,
+              3.404968023300171,
+              4.07434868812561
+            ]
+          },
+          {
+            "id": "biota-coastal-waves-v1",
+            "kind": "water",
+            "source": "Original analytic wave/absorption shader: src/water/index.ts; shared spectrum src/water/waves.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 20261201
+          },
+          {
+            "id": "biota-launch-skipper",
+            "kind": "character",
+            "source": "BIOTA workwear, Infinite-Realities Lee Perry-Smith scan and MakeHuman Community arms; see docs/ASSET_LICENSES.md",
+            "license": "Project original, CC BY 3.0 and CC0 respectively",
+            "version": "2",
+            "seed": 0,
+            "count": 1
+          },
+          {
+            "id": "biota-working-launch-v1",
+            "kind": "boat",
+            "source": "Original shell, outboard and canvas in src/water/boat.ts and launch-equipment.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 0,
+            "dimensions": [
+              2.47,
+              3.72,
+              6.52
+            ],
+            "count": 1
+          },
+          {
+            "id": "rws-propeller-wake",
+            "kind": "material",
+            "source": "Rijkswaterstaat, Data-ICT-Dienst, Beeldarchief Rijkswaterstaat. https://commons.wikimedia.org/wiki/File:Propeller-wake.jpg",
+            "license": "CC BY 3.0 NL",
+            "version": "linearized monochrome coverage, 512x256",
+            "seed": 0
+          },
+          {
+            "id": "biota-world-wake-v1",
+            "kind": "water",
+            "source": "Original surface-integrated wake from the emission history: src/water/wake-footprint.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 0
+          },
+          {
+            "id": "shoreline-gulls",
+            "kind": "wildlife",
+            "source": "Original coastal gull mesh and flight paths",
+            "version": "1",
+            "license": "Project original",
+            "seed": 20261504,
+            "count": 8
+          },
+          {
+            "id": "moored-sloop",
+            "kind": "boat",
+            "source": "Original hull loft, cabin, standing rigging and furled sails",
+            "license": "Project original",
+            "version": "1",
+            "seed": 0,
+            "dimensions": [
+              2.84,
+              10.12,
+              7.75
+            ],
+            "count": 1
+          },
+          {
+            "id": "kloofendal_48d_partly_cloudy_puresky",
+            "kind": "sky",
+            "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+            "license": "CC0-1.0",
+            "version": "44165956f672a43214c3b92fc9a2ff5c17f9ce3c01fbf26ce94b343063f8ec63",
+            "seed": 0
+          }
+        ],
+        "telemetry": {
+          "sampleCount": 414,
+          "elapsedMs": 83618.3,
+          "fps": 4.9510693233419,
+          "frameIntervalMs": {
+            "p50": 16.70000000001164,
+            "p95": 133.40000000000873,
+            "p99": 6650.199999999997,
+            "mean": 201.9765700483092,
+            "max": 16033.700000000004
+          },
+          "cpuUpdateMs": {
+            "p50": 0.20000000298023224,
+            "p95": 0.29999999701976776,
+            "p99": 0.30000001192092896,
+            "mean": 0.1760869566441158,
+            "max": 0.4000000059604645
+          },
+          "cpuSubmitMs": {
+            "p50": 21.600000008940697,
+            "p95": 26.200000002980232,
+            "p99": 30.19999998807907,
+            "mean": 70.84130434817882,
+            "max": 7187.5
+          },
+          "gpuMs": null,
+          "scope": "complete-retained-run",
+          "samplesIncluded": false,
+          "frames": [],
+          "warmStalls": [
+            {
+              "index": 13,
+              "timestampMs": 50016.6,
+              "intervalMs": 7216.799999999996,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 25.600000008940697,
+              "gpuMs": null
+            },
+            {
+              "index": 14,
+              "timestampMs": 52500,
+              "intervalMs": 2483.4000000000015,
+              "cpuUpdateMs": 0.30000001192092896,
+              "cpuSubmitMs": 25.69999998807907,
+              "gpuMs": null
+            },
+            {
+              "index": 58,
+              "timestampMs": 53866.7,
+              "intervalMs": 383.29999999999563,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 26.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 61,
+              "timestampMs": 59767,
+              "intervalMs": 5850.300000000003,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 21.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 63,
+              "timestampMs": 75817.3,
+              "intervalMs": 16033.700000000004,
+              "cpuUpdateMs": 0.30000001192092896,
+              "cpuSubmitMs": 27.899999991059303,
+              "gpuMs": null
+            },
+            {
+              "index": 66,
+              "timestampMs": 76017.2,
+              "intervalMs": 150.09999999999127,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 26.799999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 72,
+              "timestampMs": 76300.5,
+              "intervalMs": 150,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 23.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 78,
+              "timestampMs": 76567.2,
+              "intervalMs": 133.39999999999418,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 21.5,
+              "gpuMs": null
+            },
+            {
+              "index": 84,
+              "timestampMs": 76833.9,
+              "intervalMs": 150,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 20.700000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 92,
+              "timestampMs": 77133.9,
+              "intervalMs": 150.09999999999127,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 19.399999991059303,
+              "gpuMs": null
+            },
+            {
+              "index": 99,
+              "timestampMs": 77417.3,
+              "intervalMs": 150.10000000000582,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 20.599999994039536,
+              "gpuMs": null
+            },
+            {
+              "index": 106,
+              "timestampMs": 77683.9,
+              "intervalMs": 133.39999999999418,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 19.599999994039536,
+              "gpuMs": null
+            },
+            {
+              "index": 113,
+              "timestampMs": 77950.6,
+              "intervalMs": 133.40000000000873,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 21,
+              "gpuMs": null
+            },
+            {
+              "index": 117,
+              "timestampMs": 84667.5,
+              "intervalMs": 6650.199999999997,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 27.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 119,
+              "timestampMs": 100251,
+              "intervalMs": 15566.899999999994,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 22.799999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 160,
+              "timestampMs": 101634.5,
+              "intervalMs": 416.8000000000029,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 6480.699999988079,
+              "gpuMs": null
+            },
+            {
+              "index": 161,
+              "timestampMs": 108101.4,
+              "intervalMs": 6466.899999999994,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 22.299999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 162,
+              "timestampMs": 117334.6,
+              "intervalMs": 9233.200000000012,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 22.799999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 204,
+              "timestampMs": 118651.6,
+              "intervalMs": 400.3000000000029,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 25.700000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 209,
+              "timestampMs": 118868,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 18.900000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 216,
+              "timestampMs": 119134.7,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 19.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 222,
+              "timestampMs": 119368,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 20.899999991059303,
+              "gpuMs": null
+            },
+            {
+              "index": 229,
+              "timestampMs": 119651.4,
+              "intervalMs": 133.39999999999418,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 21.299999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 236,
+              "timestampMs": 119934.7,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 25.69999998807907,
+              "gpuMs": null
+            },
+            {
+              "index": 243,
+              "timestampMs": 120251.3,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 21.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 290,
+              "timestampMs": 121668.1,
+              "intervalMs": 400,
+              "cpuUpdateMs": 0.3999999910593033,
+              "cpuSubmitMs": 21.100000008940697,
+              "gpuMs": null
+            },
+            {
+              "index": 295,
+              "timestampMs": 121918.1,
+              "intervalMs": 166.70000000001164,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 19.899999991059303,
+              "gpuMs": null
+            },
+            {
+              "index": 300,
+              "timestampMs": 122134.8,
+              "intervalMs": 133.40000000000873,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 21.200000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 305,
+              "timestampMs": 122368.1,
+              "intervalMs": 133.40000000000873,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 19.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 312,
+              "timestampMs": 122618.1,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 20.19999998807907,
+              "gpuMs": null
+            },
+            {
+              "index": 319,
+              "timestampMs": 122884.8,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 20.5,
+              "gpuMs": null
+            },
+            {
+              "index": 326,
+              "timestampMs": 123134.8,
+              "intervalMs": 116.69999999999709,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 20.5,
+              "gpuMs": null
+            },
+            {
+              "index": 374,
+              "timestampMs": 124501.5,
+              "intervalMs": 383.3000000000029,
+              "cpuUpdateMs": 0.10000000894069672,
+              "cpuSubmitMs": 20.899999991059303,
+              "gpuMs": null
+            },
+            {
+              "index": 378,
+              "timestampMs": 124701.5,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.19999998807907104,
+              "cpuSubmitMs": 22.30000001192093,
+              "gpuMs": null
+            },
+            {
+              "index": 384,
+              "timestampMs": 124968.2,
+              "intervalMs": 133.39999999999418,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 23.200000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 389,
+              "timestampMs": 125201.5,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 19.700000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 396,
+              "timestampMs": 125468.2,
+              "intervalMs": 133.39999999999418,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 19.299999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 403,
+              "timestampMs": 125734.8,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 21.900000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 410,
+              "timestampMs": 126034.8,
+              "intervalMs": 166.60000000000582,
+              "cpuUpdateMs": 0.10000000894069672,
+              "cpuSubmitMs": 21,
+              "gpuMs": null
+            }
+          ],
+          "droppedSamples": 0,
+          "invalidSamples": 0
+        },
+        "fleetDetail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ],
+        "estimatedResidentBytes": null,
+        "drawCalls": 578,
+        "renderPassCalls": 50,
+        "triangles": 15929618
+      },
+      "audit": true,
+      "captures": {
+        "stock": {
+          "image": "3f649fda0cdbac2b1aaaa2c77d8ac1cc2cb8f70a0fc3174934c70282f3bdb586",
+          "buffers": {
+            "bay-edge-noon-stock-position.f32.gz": "f8388c908fdd2682e26e5402a905bdf83177d96ede9f9b52b7ccaff40c99488a",
+            "bay-edge-noon-stock-albedo.f32.gz": "146f26519e94a40ec703ae7e40f1470b2934cb7e81e63c4d3520677b56f7b659",
+            "bay-edge-noon-stock-roughness.f32.gz": "023c53dd670c65dc07fddabeac2a5df1ad6031a84eb8f51f9e13b8bed5a25cc3",
+            "bay-edge-noon-stock-normals.f32.gz": "53f8ab9030e2fd9d149ed2cd4ede9909b8c46ebde2bff895fd57cc5c53edbc1e",
+            "bay-edge-noon-stock-direct.f32.gz": "82016d6d0acd04a5cbd63a21853219ca49d4928f2b11ae9bf1687b1e1b522bc7",
+            "bay-edge-noon-stock-indirect.f32.gz": "56e0e51c762a6606068a1f479fb9e014a55d6b923e2e347a5fc7d5711718ab07",
+            "bay-edge-noon-stock-reflections.f32.gz": "f8deb7380fabdc4c3c7825a69791f019a80280a8e483ec047e20c85b386e6146",
+            "bay-edge-noon-stock-beauty-opaque.f32.gz": "b0775a1cb06a573942094ad9dfc9bbf53a09cd69990b20e4c349b1cfe9bfcdbc"
+          }
+        }
+      }
+    },
+    "bay-edge-wet": {
+      "camera": [
+        0.36439934858051215,
+        -5.551115123125783e-17,
+        -0.9312427797057533,
+        0,
+        -0.2982521417082071,
+        0.9473252092788654,
+        -0.11670735979886358,
+        0,
+        0.882189761174185,
+        0.3202732393828024,
+        0.3452046891551158,
+        0,
+        -60.7,
+        4.36,
+        -16.6,
+        1
+      ],
+      "projection": [
+        1.1039684093466473,
+        0,
+        0,
+        0,
+        0,
+        1.9626105055051506,
+        0,
+        0,
+        0,
+        0,
+        -1.0000666711114075,
+        -1,
+        0,
+        0,
+        -0.16001066737782518,
+        0
+      ],
+      "sun": [
+        -0.5275364126539664,
+        0.6140215589310384,
+        -0.5870969753729627
+      ],
+      "exposure": 1,
+      "wetness": 0.85,
+      "diagnostics": {
+        "ready": true,
+        "backend": "webgpu",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "threeRevision": "181",
+        "commit": "91383cb888b28ca26cf6c24b017a31b0e5c6e648",
+        "sourceDirty": true,
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "features": [
+          "bgra8unorm-storage",
+          "core-features-and-limits",
+          "depth-clip-control",
+          "float32-blendable",
+          "float32-filterable",
+          "rg11b10ufloat-renderable",
+          "shader-f16",
+          "texture-compression-bc"
+        ],
+        "limits": {
+          "maxTextureDimension1D": 8192,
+          "maxTextureDimension2D": 8192,
+          "maxTextureDimension3D": 2048,
+          "maxTextureArrayLayers": 256,
+          "maxBindGroups": 4,
+          "maxBindGroupsPlusVertexBuffers": 24,
+          "maxBindingsPerBindGroup": 1000,
+          "maxDynamicUniformBuffersPerPipelineLayout": 8,
+          "maxDynamicStorageBuffersPerPipelineLayout": 4,
+          "maxSampledTexturesPerShaderStage": 16,
+          "maxSamplersPerShaderStage": 16,
+          "maxStorageBuffersPerShaderStage": 8,
+          "maxStorageTexturesPerShaderStage": 4,
+          "maxUniformBuffersPerShaderStage": 12,
+          "maxUniformBufferBindingSize": 65536,
+          "maxStorageBufferBindingSize": 134217728,
+          "minUniformBufferOffsetAlignment": 256,
+          "minStorageBufferOffsetAlignment": 256,
+          "maxVertexBuffers": 8,
+          "maxBufferSize": 268435456,
+          "maxVertexAttributes": 16,
+          "maxVertexBufferArrayStride": 2048,
+          "maxInterStageShaderVariables": 16,
+          "maxColorAttachments": 8,
+          "maxColorAttachmentBytesPerSample": 32,
+          "maxComputeWorkgroupStorageSize": 16384,
+          "maxComputeInvocationsPerWorkgroup": 256,
+          "maxComputeWorkgroupSizeX": 256,
+          "maxComputeWorkgroupSizeY": 256,
+          "maxComputeWorkgroupSizeZ": 64,
+          "maxComputeWorkgroupsPerDimension": 65535,
+          "maxImmediateSize": 64,
+          "maxStorageBuffersInFragmentStage": 8,
+          "maxStorageTexturesInFragmentStage": 4,
+          "maxStorageBuffersInVertexStage": 8,
+          "maxStorageTexturesInVertexStage": 4
+        },
+        "outputResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "preset": "V1",
+        "weather": "wet",
+        "seed": 20261201,
+        "time": 42,
+        "frozen": true,
+        "quality": "high",
+        "qualitySelectionReason": "explicit-query",
+        "diagnostic": false,
+        "errors": [],
+        "geometryErrors": [],
+        "assetErrors": [],
+        "assets": [
+          {
+            "id": "coastal-hinterland",
+            "kind": "distant-scenery",
+            "source": "Original low coastal township, water tower and seeded pine/oak stands in src/world/backcountry.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20262005,
+            "count": 2127
+          },
+          {
+            "id": "outer-key-waterfront",
+            "kind": "distant-scenery",
+            "source": "Original apartment facades, setbacks, balconies and window lighting",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 18
+          },
+          {
+            "id": "north-inlet-harbor",
+            "kind": "harbor",
+            "source": "Original graded island, nine-span road bridge, working wharf and harbor buildings in src/world/harbor.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 1
+          },
+          {
+            "id": "coastal-terrain",
+            "kind": "terrain",
+            "source": "Original authored height field and grade masks",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "dimensions": [
+              970,
+              30,
+              1900
+            ]
+          },
+          {
+            "id": "terrain-grass-pbr",
+            "kind": "material",
+            "source": "https://ambientcg.com/view?id=Grass004",
+            "license": "CC0-1.0",
+            "version": "1k-pinned-sha256",
+            "seed": 0
+          },
+          {
+            "id": "littoral-rock-bed",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/coast_sand_rocks_02",
+            "license": "CC0-1.0",
+            "version": "15m survey, 1k",
+            "seed": 0
+          },
+          {
+            "id": "carbonate-bed",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/coral_ground_02",
+            "license": "CC0-1.0",
+            "version": "2m survey, 1k",
+            "seed": 0
+          },
+          {
+            "id": "coastal-bank-ground",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/aerial_grass_rock",
+            "license": "CC0-1.0",
+            "version": "15m survey, 1k",
+            "seed": 0
+          },
+          {
+            "id": "exposed-bank-stubble",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/sparse_grass",
+            "license": "CC0-1.0",
+            "version": "1k, pigment, normal and roughness",
+            "seed": 0
+          },
+          {
+            "id": "coastal-bank-understorey",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/brown_mud_leaves_01",
+            "license": "CC0-1.0",
+            "version": "1.30m, pigment, normal, roughness and relief",
+            "seed": 0
+          },
+          {
+            "id": "coastal-bank-twigs",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/forest_leaves_02",
+            "license": "CC0-1.0",
+            "version": "3.001m, pigment, normal, roughness and relief",
+            "seed": 0
+          },
+          {
+            "id": "oak-litter-ground",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/dry_decay_leaves",
+            "license": "CC0-1.0",
+            "version": "2m survey, 1k",
+            "seed": 0
+          },
+          {
+            "id": "dry-verge-leaf-litter",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/dry_decay_leaves — Amal Kumar",
+            "license": "CC0-1.0",
+            "version": "1k-pinned-sha256",
+            "seed": 0,
+            "count": 3
+          },
+          {
+            "id": "terrain-compact-soil-pbr",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/dry_mud_field_001",
+            "license": "CC0-1.0",
+            "version": "1k-pinned-sha256",
+            "seed": 0
+          },
+          {
+            "id": "terrain-sand-pbr",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/sandy_gravel_02; albedo corrected by scripts/balance_sand.py",
+            "license": "CC0-1.0",
+            "version": "1k-balanced-albedo",
+            "seed": 0
+          },
+          {
+            "id": "rock_07",
+            "kind": "props",
+            "source": "https://polyhaven.com/a/rock_07",
+            "license": "CC0-1.0",
+            "version": "Photogrammetry, registered PBR, 1k",
+            "seed": 20261244,
+            "count": 63
+          },
+          {
+            "id": "rock_09",
+            "kind": "props",
+            "source": "https://polyhaven.com/a/rock_09",
+            "license": "CC0-1.0",
+            "version": "Photogrammetry, registered PBR, 1k",
+            "seed": 20261244,
+            "count": 79
+          },
+          {
+            "id": "coast_rocks_05",
+            "kind": "props",
+            "source": "https://polyhaven.com/a/coast_rocks_05",
+            "license": "CC0-1.0",
+            "version": "Photogrammetry, registered PBR, 1k",
+            "seed": 20261244,
+            "count": 44
+          },
+          {
+            "id": "coastal-road",
+            "kind": "road",
+            "source": "Original procedural geometry and material maps in src/world/settlement.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              6.9,
+              0.22,
+              330
+            ]
+          },
+          {
+            "id": "service-lot",
+            "kind": "parking-lot",
+            "source": "Original authored-scale geometry, repairs and markings",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              31,
+              0.15,
+              64
+            ]
+          },
+          {
+            "id": "tidehouse-marina",
+            "kind": "building",
+            "source": "Original timber/coastal architecture",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              13.2,
+              6.05,
+              21
+            ]
+          },
+          {
+            "id": "workshop-roof-survey",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/worn_corrugated_iron",
+            "license": "CC0-1.0",
+            "version": "1.8 m, measured transverse profile and registered pigment, roughness, metalness and residual normal",
+            "seed": 20262018
+          },
+          {
+            "id": "bay-motor-works",
+            "kind": "building",
+            "source": "Original repair workshop",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              11,
+              5.55,
+              19
+            ]
+          },
+          {
+            "id": "coastal-road-luminaires",
+            "kind": "lighting",
+            "source": "Original three utility streetlights and one workshop wall pack in src/world/settlement.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 4
+          },
+          {
+            "id": "workshop-service-stand",
+            "kind": "workshop-equipment",
+            "source": "Original skiff, outboard, cradle, shelter and open service bay in src/world/workshop.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 1
+          },
+          {
+            "id": "marina-windsock",
+            "kind": "wind-indicator",
+            "source": "Original segmented fabric and weather-driven posture in src/world/windsock.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 1
+          },
+          {
+            "id": "coastal-weathering",
+            "kind": "texture",
+            "source": "Original seeded line wear, siding exposure, standing-seam finish and drive-aisle wear in src/world/surfaces.ts and forecourt-wear.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 6
+          },
+          {
+            "id": "utility-line",
+            "kind": "utility",
+            "source": "Original poles, sagging conductors and transformer",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              2.2,
+              10.9,
+              312
+            ],
+            "count": 8
+          },
+          {
+            "id": "timber-marina",
+            "kind": "dock",
+            "source": "Original timber pilings, slatted decks, slip fingers and fenders",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261262,
+            "dimensions": [
+              46.5,
+              4.7,
+              30
+            ]
+          },
+          {
+            "id": "world-surface-maps",
+            "kind": "texture",
+            "source": "Original deterministic canvas albedo/roughness/bump generators in src/world/surfaces.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 812,
+            "count": 10
+          },
+          {
+            "id": "walk-brushed-concrete",
+            "kind": "texture",
+            "source": "https://polyhaven.com/a/brushed_concrete - provider hash and bytes in assets/materials.json",
+            "license": "CC0-1.0",
+            "version": "1k-jpg",
+            "seed": 0,
+            "count": 3
+          },
+          {
+            "id": "scanned-timber",
+            "kind": "texture",
+            "source": "https://polyhaven.com/a/wood_planks_grey",
+            "license": "CC0-1.0",
+            "version": "1k-pinned-sha256",
+            "seed": 0,
+            "count": 3
+          },
+          {
+            "id": "lot-aerial-asphalt",
+            "kind": "texture",
+            "source": "Poly Haven aerial_asphalt_01, gravel_floor_02 and sandy_gravel_02. Site-registered diffuse and normal/roughness/mineral fraction in assets/service-yard.json",
+            "license": "CC0-1.0",
+            "version": "3-site-registered",
+            "seed": 0,
+            "count": 5
+          },
+          {
+            "id": "polyhaven-asphalt-02",
+            "kind": "texture",
+            "source": "https://polyhaven.com/a/asphalt_02 — Rob Tuytel; acquisition manifest records hashes",
+            "license": "CC0-1.0",
+            "version": "1k-jpg",
+            "seed": 0,
+            "count": 3
+          },
+          {
+            "id": "carconcept-ccby40",
+            "kind": "vehicle",
+            "source": "Eric Chadwick, ©2024 Darmstadt Graphics Group GmbH; original CC0 model by UnityFan. https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/CarConcept — unbranded subset, attribution and SHA-256 manifest in public/assets/vehicles/carconcept/",
+            "license": "CC-BY-4.0",
+            "version": "e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea-biota1",
+            "seed": 20261201,
+            "dimensions": [
+              2.575390934944153,
+              1.2655985311171725,
+              4.799999952316284
+            ],
+            "count": 1
+          },
+          {
+            "id": "city-sample-city-02",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle02_Car/BP_vehicle02_Car",
+            "license": "Fab Standard License",
+            "version": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a",
+            "seed": 0,
+            "dimensions": [
+              2.113944164993298,
+              1.7587352252012352,
+              4.788221253882373
+            ],
+            "count": 3
+          },
+          {
+            "id": "city-sample-city-04",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle04_Truck/BP_vehicle04_Truck",
+            "license": "Fab Standard License",
+            "version": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364",
+            "seed": 0,
+            "dimensions": [
+              2.400586238014072,
+              1.8402126973960549,
+              5.559075565272415
+            ],
+            "count": 2
+          },
+          {
+            "id": "city-sample-city-03",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle03_Car/BP_vehicle03_Car",
+            "license": "Fab Standard License",
+            "version": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a",
+            "seed": 0,
+            "dimensions": [
+              2.1923466649554157,
+              1.5448791850358248,
+              5.409968033065759
+            ],
+            "count": 2
+          },
+          {
+            "id": "city-sample-city-01",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle01_Van/BP_vehicle01_Van",
+            "license": "Fab Standard License",
+            "version": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457",
+            "seed": 0,
+            "dimensions": [
+              2.23313643678388,
+              1.854413041844964,
+              4.794659681669978
+            ],
+            "count": 2
+          },
+          {
+            "id": "city-sample-city-09",
+            "kind": "vehicle",
+            "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle09_Van/BP_vehicle09_Van",
+            "license": "Fab Standard License",
+            "version": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420",
+            "seed": 0,
+            "dimensions": [
+              2.5381140042570474,
+              2.5458953048801045,
+              6.390105734872174
+            ],
+            "count": 1
+          },
+          {
+            "id": "city-sample-traffic-drivers",
+            "kind": "character",
+            "source": "Fitted seats, hands, and clothing with the licensed driver head scan",
+            "license": "Project original and CC-BY-3.0",
+            "version": "2",
+            "seed": 20261201,
+            "count": 6
+          },
+          {
+            "id": "traffic-low-beams",
+            "kind": "lighting",
+            "source": "Original unshadowed road-projecting spotlights and emissive lenses in src/world/vehicles.ts",
+            "license": "Project original",
+            "version": "3",
+            "seed": 20261201,
+            "count": 4
+          },
+          {
+            "id": "lee-perry-smith-head",
+            "kind": "character",
+            "source": "Infinite, 3D Head Scan by Lee Perry-Smith via three.js r181",
+            "license": "CC-BY-3.0",
+            "version": "r181",
+            "seed": 0,
+            "count": 1
+          },
+          {
+            "id": "makehuman-driver-grip",
+            "kind": "character",
+            "source": "MakeHuman community CC0 base mesh and system skin, fitted to the CarConcept rim",
+            "license": "CC0-1.0",
+            "version": "1",
+            "seed": 0,
+            "count": 2
+          },
+          {
+            "id": "driver-mannequin",
+            "kind": "character-test",
+            "source": "Original fitted driver body, work shirt, cap and wheel-contact arm pose",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 1
+          },
+          {
+            "id": "dashboard-plate-textures",
+            "kind": "texture",
+            "source": "Original procedural dashboard, plate and sidewall graphics in src/world/vehicles.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 0,
+            "count": 9
+          },
+          {
+            "id": "coastal-residents",
+            "kind": "pedestrians",
+            "source": "Original civilian figures, clothing, tools and gait in src/world/pedestrians.ts",
+            "license": "Project original",
+            "version": "1",
+            "seed": 20261201,
+            "count": 7
+          },
+          {
+            "id": "biota-palm-mesh-v1",
+            "kind": "vegetation",
+            "source": "Original pinnate crowns and curved pinna atlas: src/vegetation/palm-crowns.ts and textures.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 500,
+            "count": 83
+          },
+          {
+            "id": "polyhaven-jolcham-oak-bark-01",
+            "kind": "material",
+            "source": "https://polyhaven.com/a/jolcham_oak_bark_01",
+            "license": "CC0-1.0",
+            "version": "1k original diffuse, normal and roughness",
+            "seed": 0,
+            "count": 1
+          },
+          {
+            "id": "biota-live-oak-v1",
+            "kind": "vegetation",
+            "source": "Original coastal live oak forms: src/vegetation/live-oak.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 800,
+            "count": 393
+          },
+          {
+            "id": "starr-sea-grape-leaf",
+            "kind": "vegetation",
+            "source": "Forest & Kim Starr, Lido Beach 2003. Cropped leaf from https://commons.wikimedia.org/wiki/File:Starr_031108-0019_Coccoloba_uvifera.jpg",
+            "license": "CC BY 3.0, https://creativecommons.org/licenses/by/3.0/",
+            "version": "1",
+            "seed": 900,
+            "count": 81
+          },
+          {
+            "id": "biota-shrub-biome-v1",
+            "kind": "vegetation",
+            "source": "Original procedural mesh: src/vegetation/species.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 900,
+            "count": 332
+          },
+          {
+            "id": "biota-cabbage-palm",
+            "kind": "vegetation",
+            "source": "Original braced Sabal trunks, three costapalmate crowns: src/vegetation/species.ts and palm-crowns.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 1373,
+            "count": 10
+          },
+          {
+            "id": "biota-saw-palmetto",
+            "kind": "vegetation",
+            "source": "Original pleated fan mesh: src/vegetation/species.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 1121,
+            "count": 257
+          },
+          {
+            "id": "biota-verge-pennywort",
+            "kind": "vegetation",
+            "source": "Original creeping pennywort: src/vegetation/verge-scan.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 4971,
+            "count": 2114
+          },
+          {
+            "id": "biota-verge-rosette",
+            "kind": "vegetation",
+            "source": "Original coastal ground herb: src/vegetation/species.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 1493,
+            "count": 3867
+          },
+          {
+            "id": "biota-grass-v1",
+            "kind": "vegetation",
+            "source": "Original procedural geometry: src/vegetation/species.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 193,
+            "count": 121484
+          },
+          {
+            "id": "polyhaven-grass-medium-02",
+            "kind": "vegetation",
+            "source": "https://polyhaven.com/a/grass_medium_02",
+            "license": "CC0-1.0",
+            "version": "1k tuft reduction",
+            "seed": 20269328,
+            "count": 4260
+          },
+          {
+            "id": "coastal-bank-runners",
+            "kind": "vegetation",
+            "source": "Original rooted colonies with Poly Haven Grass Medium 02 leaf maps",
+            "license": "Project-owned geometry, CC0-1.0 maps",
+            "version": "1",
+            "seed": 20332842,
+            "count": 35978
+          },
+          {
+            "id": "biota-rooted-verge",
+            "kind": "vegetation",
+            "source": "Original creeping turf; leaf maps from Poly Haven Grass Medium 02",
+            "license": "Project-owned geometry, CC0-1.0 maps",
+            "version": "1",
+            "seed": 20431732,
+            "count": 1801
+          },
+          {
+            "id": "polyhaven-island-tree-02-lod2",
+            "kind": "vegetation",
+            "license": "CC0-1.0",
+            "seed": 0,
+            "count": 4,
+            "source": "Island Tree 02 by Rob Tuytel and Rico Cilliers, Poly Haven: https://polyhaven.com/a/island_tree_02. Derived95k LOD; source and retained file hashes in public/assets/vegetation/island_tree_02/asset-manifest.json.",
+            "version": "4292954a33702fc0809a2b2f17a310bb36fd1aca-biota-lod2-95k",
+            "dimensions": [
+              4.057232022285461,
+              3.404968023300171,
+              4.07434868812561
+            ]
+          },
+          {
+            "id": "biota-coastal-waves-v1",
+            "kind": "water",
+            "source": "Original analytic wave/absorption shader: src/water/index.ts; shared spectrum src/water/waves.ts",
+            "license": "Project-owned original",
+            "version": "1",
+            "seed": 20261201
+          },
+          {
+            "id": "biota-launch-skipper",
+            "kind": "character",
+            "source": "BIOTA workwear, Infinite-Realities Lee Perry-Smith scan and MakeHuman Community arms; see docs/ASSET_LICENSES.md",
+            "license": "Project original, CC BY 3.0 and CC0 respectively",
+            "version": "2",
+            "seed": 0,
+            "count": 1
+          },
+          {
+            "id": "biota-working-launch-v1",
+            "kind": "boat",
+            "source": "Original shell, outboard and canvas in src/water/boat.ts and launch-equipment.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 0,
+            "dimensions": [
+              2.47,
+              3.72,
+              6.52
+            ],
+            "count": 1
+          },
+          {
+            "id": "rws-propeller-wake",
+            "kind": "material",
+            "source": "Rijkswaterstaat, Data-ICT-Dienst, Beeldarchief Rijkswaterstaat. https://commons.wikimedia.org/wiki/File:Propeller-wake.jpg",
+            "license": "CC BY 3.0 NL",
+            "version": "linearized monochrome coverage, 512x256",
+            "seed": 0
+          },
+          {
+            "id": "biota-world-wake-v1",
+            "kind": "water",
+            "source": "Original surface-integrated wake from the emission history: src/water/wake-footprint.ts",
+            "license": "Project-owned original",
+            "version": "2",
+            "seed": 0
+          },
+          {
+            "id": "shoreline-gulls",
+            "kind": "wildlife",
+            "source": "Original coastal gull mesh and flight paths",
+            "version": "1",
+            "license": "Project original",
+            "seed": 20261504,
+            "count": 8
+          },
+          {
+            "id": "moored-sloop",
+            "kind": "boat",
+            "source": "Original hull loft, cabin, standing rigging and furled sails",
+            "license": "Project original",
+            "version": "1",
+            "seed": 0,
+            "dimensions": [
+              2.84,
+              10.12,
+              7.75
+            ],
+            "count": 1
+          },
+          {
+            "id": "kloofendal_38d_partly_cloudy_puresky",
+            "kind": "sky",
+            "source": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
+            "license": "CC0-1.0",
+            "version": "d250aaf9e25af106894bcf34e6574c63f98ad3bc558d167328132aee15adf4e5",
+            "seed": 0
+          }
+        ],
+        "telemetry": {
+          "sampleCount": 525,
+          "elapsedMs": 97285.3,
+          "fps": 5.396498751609955,
+          "frameIntervalMs": {
+            "p50": 16.700000000004366,
+            "p95": 149.89999999999418,
+            "p99": 6466.899999999994,
+            "mean": 185.30533333333338,
+            "max": 16033.700000000004
+          },
+          "cpuUpdateMs": {
+            "p50": 0.20000000298023224,
+            "p95": 0.29999999701976776,
+            "p99": 0.3999999910593033,
+            "mean": 0.17980952393440974,
+            "max": 0.5
+          },
+          "cpuSubmitMs": {
+            "p50": 21,
+            "p95": 25.900000005960464,
+            "p99": 39.900000005960464,
+            "mean": 65.74171428595271,
+            "max": 7187.5
+          },
+          "gpuMs": null,
+          "scope": "complete-retained-run",
+          "samplesIncluded": false,
+          "frames": [],
+          "warmStalls": [
+            {
+              "index": 13,
+              "timestampMs": 50016.6,
+              "intervalMs": 7216.799999999996,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 25.600000008940697,
+              "gpuMs": null
+            },
+            {
+              "index": 14,
+              "timestampMs": 52500,
+              "intervalMs": 2483.4000000000015,
+              "cpuUpdateMs": 0.30000001192092896,
+              "cpuSubmitMs": 25.69999998807907,
+              "gpuMs": null
+            },
+            {
+              "index": 58,
+              "timestampMs": 53866.7,
+              "intervalMs": 383.29999999999563,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 26.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 61,
+              "timestampMs": 59767,
+              "intervalMs": 5850.300000000003,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 21.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 63,
+              "timestampMs": 75817.3,
+              "intervalMs": 16033.700000000004,
+              "cpuUpdateMs": 0.30000001192092896,
+              "cpuSubmitMs": 27.899999991059303,
+              "gpuMs": null
+            },
+            {
+              "index": 66,
+              "timestampMs": 76017.2,
+              "intervalMs": 150.09999999999127,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 26.799999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 72,
+              "timestampMs": 76300.5,
+              "intervalMs": 150,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 23.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 78,
+              "timestampMs": 76567.2,
+              "intervalMs": 133.39999999999418,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 21.5,
+              "gpuMs": null
+            },
+            {
+              "index": 84,
+              "timestampMs": 76833.9,
+              "intervalMs": 150,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 20.700000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 92,
+              "timestampMs": 77133.9,
+              "intervalMs": 150.09999999999127,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 19.399999991059303,
+              "gpuMs": null
+            },
+            {
+              "index": 99,
+              "timestampMs": 77417.3,
+              "intervalMs": 150.10000000000582,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 20.599999994039536,
+              "gpuMs": null
+            },
+            {
+              "index": 106,
+              "timestampMs": 77683.9,
+              "intervalMs": 133.39999999999418,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 19.599999994039536,
+              "gpuMs": null
+            },
+            {
+              "index": 113,
+              "timestampMs": 77950.6,
+              "intervalMs": 133.40000000000873,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 21,
+              "gpuMs": null
+            },
+            {
+              "index": 117,
+              "timestampMs": 84667.5,
+              "intervalMs": 6650.199999999997,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 27.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 119,
+              "timestampMs": 100251,
+              "intervalMs": 15566.899999999994,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 22.799999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 160,
+              "timestampMs": 101634.5,
+              "intervalMs": 416.8000000000029,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 6480.699999988079,
+              "gpuMs": null
+            },
+            {
+              "index": 161,
+              "timestampMs": 108101.4,
+              "intervalMs": 6466.899999999994,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 22.299999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 162,
+              "timestampMs": 117334.6,
+              "intervalMs": 9233.200000000012,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 22.799999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 204,
+              "timestampMs": 118651.6,
+              "intervalMs": 400.3000000000029,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 25.700000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 209,
+              "timestampMs": 118868,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 18.900000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 216,
+              "timestampMs": 119134.7,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 19.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 222,
+              "timestampMs": 119368,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 20.899999991059303,
+              "gpuMs": null
+            },
+            {
+              "index": 229,
+              "timestampMs": 119651.4,
+              "intervalMs": 133.39999999999418,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 21.299999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 236,
+              "timestampMs": 119934.7,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 25.69999998807907,
+              "gpuMs": null
+            },
+            {
+              "index": 243,
+              "timestampMs": 120251.3,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 21.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 290,
+              "timestampMs": 121668.1,
+              "intervalMs": 400,
+              "cpuUpdateMs": 0.3999999910593033,
+              "cpuSubmitMs": 21.100000008940697,
+              "gpuMs": null
+            },
+            {
+              "index": 295,
+              "timestampMs": 121918.1,
+              "intervalMs": 166.70000000001164,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 19.899999991059303,
+              "gpuMs": null
+            },
+            {
+              "index": 300,
+              "timestampMs": 122134.8,
+              "intervalMs": 133.40000000000873,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 21.200000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 305,
+              "timestampMs": 122368.1,
+              "intervalMs": 133.40000000000873,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 19.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 312,
+              "timestampMs": 122618.1,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 20.19999998807907,
+              "gpuMs": null
+            },
+            {
+              "index": 319,
+              "timestampMs": 122884.8,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 20.5,
+              "gpuMs": null
+            },
+            {
+              "index": 326,
+              "timestampMs": 123134.8,
+              "intervalMs": 116.69999999999709,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 20.5,
+              "gpuMs": null
+            },
+            {
+              "index": 374,
+              "timestampMs": 124501.5,
+              "intervalMs": 383.3000000000029,
+              "cpuUpdateMs": 0.10000000894069672,
+              "cpuSubmitMs": 20.899999991059303,
+              "gpuMs": null
+            },
+            {
+              "index": 378,
+              "timestampMs": 124701.5,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.19999998807907104,
+              "cpuSubmitMs": 22.30000001192093,
+              "gpuMs": null
+            },
+            {
+              "index": 384,
+              "timestampMs": 124968.2,
+              "intervalMs": 133.39999999999418,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 23.200000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 389,
+              "timestampMs": 125201.5,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 19.700000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 396,
+              "timestampMs": 125468.2,
+              "intervalMs": 133.39999999999418,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 19.299999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 403,
+              "timestampMs": 125734.8,
+              "intervalMs": 133.3000000000029,
+              "cpuUpdateMs": 0.09999999403953552,
+              "cpuSubmitMs": 21.900000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 410,
+              "timestampMs": 126034.8,
+              "intervalMs": 166.60000000000582,
+              "cpuUpdateMs": 0.10000000894069672,
+              "cpuSubmitMs": 21,
+              "gpuMs": null
+            },
+            {
+              "index": 415,
+              "timestampMs": 129701.6,
+              "intervalMs": 3533.4000000000087,
+              "cpuUpdateMs": 0.29999999701976776,
+              "cpuSubmitMs": 21.899999991059303,
+              "gpuMs": null
+            },
+            {
+              "index": 417,
+              "timestampMs": 130951.7,
+              "intervalMs": 1233.5,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 14,
+              "gpuMs": null
+            },
+            {
+              "index": 455,
+              "timestampMs": 131918.3,
+              "intervalMs": 350,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 18.299999997019768,
+              "gpuMs": null
+            },
+            {
+              "index": 456,
+              "timestampMs": 135268.5,
+              "intervalMs": 3350.2000000000116,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 13.200000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 458,
+              "timestampMs": 137635.1,
+              "intervalMs": 2349.899999999994,
+              "cpuUpdateMs": 0.19999998807907104,
+              "cpuSubmitMs": 16,
+              "gpuMs": null
+            },
+            {
+              "index": 461,
+              "timestampMs": 137801.8,
+              "intervalMs": 133.39999999999418,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 14,
+              "gpuMs": null
+            },
+            {
+              "index": 468,
+              "timestampMs": 138018.6,
+              "intervalMs": 116.80000000001746,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 16.200000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 476,
+              "timestampMs": 138268.4,
+              "intervalMs": 116.60000000000582,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 15,
+              "gpuMs": null
+            },
+            {
+              "index": 483,
+              "timestampMs": 138501.7,
+              "intervalMs": 133.30000000001746,
+              "cpuUpdateMs": 0.19999998807907104,
+              "cpuSubmitMs": 15.400000005960464,
+              "gpuMs": null
+            },
+            {
+              "index": 493,
+              "timestampMs": 138835.1,
+              "intervalMs": 166.70000000001164,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 17.099999994039536,
+              "gpuMs": null
+            },
+            {
+              "index": 501,
+              "timestampMs": 139118.4,
+              "intervalMs": 149.89999999999418,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 15.599999994039536,
+              "gpuMs": null
+            },
+            {
+              "index": 510,
+              "timestampMs": 139385.1,
+              "intervalMs": 133.39999999999418,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 14.700000002980232,
+              "gpuMs": null
+            },
+            {
+              "index": 519,
+              "timestampMs": 139685.2,
+              "intervalMs": 133.5,
+              "cpuUpdateMs": 0.20000000298023224,
+              "cpuSubmitMs": 14.799999997019768,
+              "gpuMs": null
+            }
+          ],
+          "droppedSamples": 0,
+          "invalidSamples": 0
+        },
+        "fleetDetail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "close",
+                "triangles": 101060
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "close",
+                "triangles": 8616
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "close",
+                "triangles": 101060
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "close",
+                "triangles": 8616
+              }
+            ]
+          }
+        ],
+        "estimatedResidentBytes": null,
+        "drawCalls": 1489,
+        "renderPassCalls": 71,
+        "triangles": 36481826
+      },
+      "audit": true,
+      "captures": {
+        "stock": {
+          "image": "78009379ba41b7f4a59917a4200d1e16e535c1ff0e043aacf963f6bae6e17d8a",
+          "buffers": {
+            "bay-edge-wet-stock-position.f32.gz": "d7ba3c1f9e9b54b009fb117d673ae19fa20ef816427c556ae9c7b4d7da153aa1",
+            "bay-edge-wet-stock-albedo.f32.gz": "4bd103c2d5e3558aacf052dcafd7c0ea96ee27ced504aa53d559440e009ea207",
+            "bay-edge-wet-stock-roughness.f32.gz": "20df950a86e06f97d1b54598bb691d423524ae946778d71c3358e55f8135fdde",
+            "bay-edge-wet-stock-normals.f32.gz": "b90de5abcdf39bf8cba104df0cb00dd81cf7c8a78864b88724fb9206e8820e36",
+            "bay-edge-wet-stock-direct.f32.gz": "270d9d366ca68b6bc452f7fe4707da587308a48735f940099836afbd3e8eb6cc",
+            "bay-edge-wet-stock-indirect.f32.gz": "9655ef839c478535e7095468deb13c97d2f3bd0e099942a541f2f05a5ae055b2",
+            "bay-edge-wet-stock-reflections.f32.gz": "4f341e9ef2103dec000a2f085d654a8c00028c08e3415a07b906686111cc0d50",
+            "bay-edge-wet-stock-beauty-opaque.f32.gz": "833223d38ef2a873b174eee4fd0f104c0812bc530090f4efa4d8feb5f4c113a5"
+          }
+        },
+        "no-fog": {
+          "image": "ad86e32824de99271fdd950a428b3e36c98ea2ed034f7be86bd9e1d036663a49",
+          "buffers": {}
+        },
+        "dry-yard": {
+          "image": "0fed0d24466d9642799d9735313196b5a8f7fa7c97948b02877910f72eaa9285",
+          "buffers": {
+            "bay-edge-wet-dry-yard-albedo.f32.gz": "d11e97e549f5696c3281b13d8f80c5c89ebd823d97b9011046b3c187f20c7007",
+            "bay-edge-wet-dry-yard-roughness.f32.gz": "33362592e0ea0f926aceb80d81efa174bbf2b1ca24a49f791001a952f11fa944",
+            "bay-edge-wet-dry-yard-direct.f32.gz": "117b37d071b108baec5326afe0bf0249068b8b92e1af2ff57513f14514adeeba",
+            "bay-edge-wet-dry-yard-indirect.f32.gz": "078c7743ee884897285abc3535efcc1ca62e12b4c3784352a4c23dbec723735b",
+            "bay-edge-wet-dry-yard-reflections.f32.gz": "4ae09543074024dc42ef87ff66edfe7915c71ff05e4772f1c10d83ca5c7281d1",
+            "bay-edge-wet-dry-yard-beauty-opaque.f32.gz": "c87a56a67ef8a733b55ebb997f32427f3d0c07da4dedcd72cc015ad24aa26266"
+          }
+        },
+        "absorption": {
+          "image": "0ea0d392183e34dfef2a547b6cfb3b88f3ba37c3b3a234539dec5816d6544b6d",
+          "buffers": {
+            "bay-edge-wet-absorption-albedo.f32.gz": "4bd103c2d5e3558aacf052dcafd7c0ea96ee27ced504aa53d559440e009ea207",
+            "bay-edge-wet-absorption-roughness.f32.gz": "33362592e0ea0f926aceb80d81efa174bbf2b1ca24a49f791001a952f11fa944",
+            "bay-edge-wet-absorption-direct.f32.gz": "6d09cdebe3c327cdb429ea9f3d54fa570bd385890c25545ebc8ee399181d7a5b",
+            "bay-edge-wet-absorption-indirect.f32.gz": "2fc19a782f64a2b88931593026942cd2f86bfeed1d4d98cc93b1ab02e14fb987",
+            "bay-edge-wet-absorption-reflections.f32.gz": "4ae09543074024dc42ef87ff66edfe7915c71ff05e4772f1c10d83ca5c7281d1",
+            "bay-edge-wet-absorption-beauty-opaque.f32.gz": "a82ff6b50bd53f4da1464691f01e12e87587b3104a7b46d93f6d6f987edcc3c4"
+          }
+        },
+        "half-film": {
+          "image": "be0de0cf1365ae20be36fab2eba121fe3b6deed0f29cf11a7e540cdd8e2f92e9",
+          "buffers": {
+            "bay-edge-wet-half-film-albedo.f32.gz": "4bd103c2d5e3558aacf052dcafd7c0ea96ee27ced504aa53d559440e009ea207",
+            "bay-edge-wet-half-film-roughness.f32.gz": "d7e83d2d1b7b5f044817b32df9c26d9868496e4529b3917ace4a9b4e02cfb920",
+            "bay-edge-wet-half-film-direct.f32.gz": "dc331d7894da4034e4f5726398a41ee99ff74f684fda7f8b38df547a997cd5a9",
+            "bay-edge-wet-half-film-indirect.f32.gz": "170cea335109e9d1802b4c5d00dcc11ad1df4d6bba837b2f0a68f1f287593e3c",
+            "bay-edge-wet-half-film-reflections.f32.gz": "a9e53592425f4c141e1acb466d845afc00bc8191d91ba1d40bcdf81052e69375",
+            "bay-edge-wet-half-film-beauty-opaque.f32.gz": "267546b22db38d4bd8cf454763b3085ac0be7df4ab4ea91d2c19d9eb689b0228"
+          }
+        }
+      }
+    }
+  }
+}

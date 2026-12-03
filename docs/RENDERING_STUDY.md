@@ -29,6 +29,10 @@ The two lens directions redistribute the highlight most strongly on the smooth c
 
 An absorption model needs a water thickness at the pixel being shaded. In BIOTA, several centimetres of water above the actual beach were disappearing before that model ran. The production correction samples the rendered beach grade and uses the beach and water geometry to locate their intersection. Matched noon and wet frames verify the correction independently of water tint and exposure. [Five-view shoreline study and images](SHORE_CONTACT.md)
 
+### Which light does the air scatter in an overhead view?
+
+The wet forecourt made it possible to separate a surface response from the intervening atmosphere. Looking down, the previous fog assigned horizon radiance to ground-facing rays and lifted the whole yard. At eye height the dominant highlight came from the pavement film flattening the aggregate. Precomputing directional airlight from the same photographed sky recovered aerial contrast. Retaining more aggregate roughness under rain made the close highlight less uniform. The fixed wet coastal horizon remained within 0.024 mean absolute display codes. [Native controls and release comparisons](FORECOURT_AIRLIGHT.md)
+
 ### Where geometry limits the image
 
 Houston also connects bounced light, atmospheric scattering and the sky. BIOTA already stores directional visibility and diffuse bounce at world-space probes and uses a photographed sky for the environment. A useful check under a tree is to rotate a matte receiver in place, freeze the exposure, and compare the sky and bounce terms independently with the same geometry in Cycles. That distinguishes a direction missing from the lighting field from a material that simply absorbs more light. [Current oak transport comparison](OAK_TRANSPORT_GATE.md) · [Rockstar's earlier atmospheric rendering talk](https://advances.realtimerendering.com/s2019/)

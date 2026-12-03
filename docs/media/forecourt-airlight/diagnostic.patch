@@ -1,0 +1,69 @@
+--- a/src/world/ground-materials.ts
++++ b/src/world/ground-materials.ts
+@@ -2,7 +2,7 @@
+ import strip from '../../assets/service-yard-paint.json';
+ import { Color, DoubleSide } from 'three';
+ import { MeshStandardNodeMaterial, type Node } from 'three/webgpu';
+-import { attribute, float, mix, mx_noise_float, normalMap, positionWorld, texture, uv, vec2, vec3 } from 'three/tsl';
++import { attribute, float, mix, mx_noise_float, normalMap, positionWorld, texture, uniform, uv, vec2, vec3 } from 'three/tsl';
+ import { materialResponse, materialTexture, serviceYardPaintTexture, serviceYardTexture } from '../materials/textures';
+ 
+ // The packed response stores the original OpenGL normal XY and perceptual
+@@ -15,6 +15,9 @@
+ export function asphaltFinish(use:'lane'|'turn'|'repair'|'yard'|'cut',wetness:Node) {
+   const mat=new MeshStandardNodeMaterial({metalness:0,roughness:1});
+   const yard=use==='yard';
++  const auditWetness=uniform(1),auditFilm=uniform(1);
++  if(yard)mat.userData.yardAudit={wetness:auditWetness,film:auditFilm};
++  const surfaceWetness=yard?wetness.mul(auditWetness):wetness;
+   // Register both scales to the road, including the physical origins of each scan.
+   const fineUV=yard?positionWorld.xz.div(3):uv();
+   const coarseUV=yard?positionWorld.xz.add(vec2(73,59)).div(vec2(40,74)):positionWorld.xz.add(vec2(3.7,-9.6)).div(30);
+@@ -39,12 +42,13 @@
+     .mul(polishing.mul(-.14).add(1)).mul(repair);
+   const dryRough=mix(fine.b,broad.b,yard?mineral.mul(.37).add(.6):float(.20)).sub(polishing.mul(.105)).add(dust.mul(.035));
+   // Lower, burnished wheel tracks retain a more continuous film than raised grit.
+-  const film=wetness.mul(float(.63).add(polishing.mul(.27)).sub(dust.mul(.15)).sub(stain.mul(.20))).clamp();
++  const film=surfaceWetness.mul(float(.63).add(polishing.mul(.27)).sub(dust.mul(.15)).sub(stain.mul(.20))).clamp();
++  const opticalFilm=yard?film.mul(auditFilm):film;
+   const dryBase=base.mul(yard?.78:.67).mul(dryTone);
+   const dryColor=yard?dryBase:mix(dryBase,dryBase.mul(vec3(1.15,1.11,1.02)),dust);
+   mat.colorNode=dryColor.mul(film.mul(-.44).add(1));
+-  mat.roughnessNode=mix(dryRough,float(.185),film).clamp(.16,.99);
+-  const n=scanNormal(fine).xy.mul(mineral.mul(-.40).add(.75)).add(scanNormal(broad).xy.mul(mineral.mul(.44).add(.26))).mul(polishing.mul(-.25).add(1)).mul(film.mul(-.38).add(1));
++  mat.roughnessNode=mix(dryRough,float(.185),opticalFilm).clamp(.16,.99);
++  const n=scanNormal(fine).xy.mul(mineral.mul(-.40).add(.75)).add(scanNormal(broad).xy.mul(mineral.mul(.44).add(.26))).mul(polishing.mul(-.25).add(1)).mul(opticalFilm.mul(-.38).add(1));
+   let relief=n;
+   if(yard) {
+     // Paint follows the same pavement surface. The pinned mask records broken
+@@ -53,8 +57,8 @@
+     const st=positionWorld.xz.sub(vec2(x0,z0)).div(vec2(x1-x0,z1-z0)).clamp();
+     const cover=texture(serviceYardPaintTexture(),st).r;
+     const pigment=new Color('#'+strip.binderSRGB),paint=vec3(pigment.r,pigment.g,pigment.b);
+-    mat.colorNode=mix(mat.colorNode,paint.mul(wetness.mul(-.24).add(1)),cover);
+-    mat.roughnessNode=mix(mat.roughnessNode,mix(float(.88),float(.29),wetness),cover);
++    mat.colorNode=mix(mat.colorNode,paint.mul(surfaceWetness.mul(-.24).add(1)),cover);
++    mat.roughnessNode=mix(mat.roughnessNode,mix(float(.88),float(.29),surfaceWetness.mul(auditFilm)),cover);
+     relief=n.mul(cover.mul(-.17).add(1));
+   }
+   mat.normalNode=normalMap(vec3(relief,1).normalize().mul(.5).add(.5));
+--- a/src/renderer/transport-inspection.ts
++++ b/src/renderer/transport-inspection.ts
+@@ -5,7 +5,7 @@
+ import type { CoastalIrradiance } from '../atmosphere/irradiance';
+ import { baseAlbedo, directLight, localDiffuse, pbrCoverage, reflectedEnvironment } from './transport-channels';
+ 
+-export const TRANSPORT_VIEWS=['beauty-linear','albedo','normals','roughness','direct','indirect','visibility','reflections','emission','coverage','beauty-opaque'] as const;
++export const TRANSPORT_VIEWS=['beauty-linear','albedo','normals','roughness','direct','indirect','visibility','reflections','emission','coverage','beauty-opaque','position'] as const;
+ export type TransportView=typeof TRANSPORT_VIEWS[number];
+ export function isTransportView(value:unknown):value is TransportView {
+   return TRANSPORT_VIEWS.some(view=>view===value);
+@@ -28,7 +28,7 @@
+     this.target.textures[1].name='surfaceChannel';
+     for(const t of this.target.textures)t.colorSpace=LinearSRGBColorSpace;
+     const visibility=field?.sampleNodes(positionWorld,transformedNormalWorld).visibility??float(1);
+-    const values:Record<TransportView,Node>={'beauty-linear':output,'beauty-opaque':output,albedo:baseAlbedo,normals:transformedNormalWorld,
++    const values:Record<TransportView,Node>={'beauty-linear':output,'beauty-opaque':output,albedo:baseAlbedo,normals:transformedNormalWorld,position:positionWorld,
+       roughness:vec3(roughness),direct:directLight,indirect:localDiffuse,visibility:vec3(visibility),
+       reflections:reflectedEnvironment,emission:emissive,coverage:vec3(pbrCoverage)};
+     // r181 keys cached render objects by framebuffer layout. Keep one graph

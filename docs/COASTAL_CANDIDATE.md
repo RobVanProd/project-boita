@@ -19,6 +19,8 @@ The visually reviewed build at `a19b48d` adds the scanned shoreline and its reba
 
 The [GTA VI rendering study](RENDERING_STUDY.md) examines reflected-vehicle lighting, night-road photometry and shallow water at the surveyed beach. The [standing and aerial bank study](BANK_GROUND_GEOMETRY.md) found 0.00% to 1.58% low-plant triangle coverage in three elevated sample squares. Connected stems and shared grass crowns made little difference to the broad bank. The next ground experiment targets the measured gaps with locally varying low growth and real relief, using the same standing and elevated cameras.
 
+Source `c5bfcd1` corrected the downward airlight and wet aggregate response. On the matched wet captures the aerial pavement recovered contrast while the distant harbor retained its haze. Nine native views matched the production fleet and cameras. [Forecourt evidence](FORECOURT_AIRLIGHT.md)
+
 The independent review of delivered source `a19b48d` scored four of the ten reference categories at 3/5 and six at 2/5. Each needs 4/5. The broad bank, wet forecourt, bright rear panel and cabin lighting remain visible weaknesses. [Current preflight](COASTAL_PREFLIGHT_A19.md) | [48 ordinary views, ten longer settles and three recordings](COASTAL_COMBINED_GALLERY.md) | [Previous e1 review](COASTAL_PREFLIGHT_E1.md)
 
 | Area | Latest measurement | Status |
