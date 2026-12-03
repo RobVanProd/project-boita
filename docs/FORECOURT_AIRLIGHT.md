@@ -7,9 +7,9 @@ BIOTA’s wet forecourt washed out for two different reasons. Across the registe
 | Wet asphalt sample | Surface albedo | Perceptual roughness | Direct | Indirect diffuse | Reflected environment | Opaque beauty |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Overhead, 6,523 samples | .0774 | .4569 | .0409 | .0391 | .0320 | .1119 |
-| Eye height, original | .0849 | — | .2124 | .0386 | .1734 | .4244 |
-| Eye height, half film | .0849 | — | .1128 | .0392 | .1235 | .2755 |
-| Eye height, absorption only | .0849 | — | .0656 | .0396 | .0699 | .1751 |
+| Eye height, original, 19,052 samples | .0849 | .4493 | .2124 | .0386 | .1734 | .4244 |
+| Eye height, half film | .0849 | .6023 | .1128 | .0392 | .1235 | .2755 |
+| Eye height, absorption only | .0849 | .7555 | .0656 | .0396 | .0699 | .1751 |
 
 The surface terms use linear-sRGB luminance on unjittered, fog-free opaque render buffers. A world-position witness identifies the asphalt plane before aggregation. Display values come from tone-mapped frames. The measured close patch includes direct sun and reflected sky, which is consistent with the after-rain weather preset. The half-film trial reduced the broad returned light while retaining a recognizable wet highlight. [Camera, renderer and input hashes](media/forecourt-airlight/diagnostics.json) · [Registered regions and component measurements](media/forecourt-airlight/scores.json)
 

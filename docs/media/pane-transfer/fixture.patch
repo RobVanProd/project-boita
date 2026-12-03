@@ -1,0 +1,382 @@
+diff --git a/bench/transport/pane-transfer-math.mjs b/bench/transport/pane-transfer-math.mjs
+new file mode 100644
+index 0000000..1a287c6
+--- /dev/null
++++ b/bench/transport/pane-transfer-math.mjs
+@@ -0,0 +1,13 @@
++export function luminance(r,g,b){ return .2126*r+.7152*g+.0722*b; }
++/** Add the opaque screen-space lighting change before the sheet transmits it. */
++export function deferredChannel(glazedBeauty,opaqueBeauty,opaqueLighting,reflectance){
++  return glazedBeauty+(1-reflectance)*(opaqueLighting-opaqueBeauty);
++}
++export function packedDonor(opaqueDiffuseFraction,opaqueBeauty,reflectedLight,reflectance){
++  return opaqueDiffuseFraction*((1-reflectance)*opaqueBeauty+reflectance*reflectedLight);
++}
++export function quantile(values, q){
++  if(!values.length)return null;
++  const sorted=[...values].sort((a,b)=>a-b),t=(sorted.length-1)*q,lo=Math.floor(t);
++  return sorted[lo]+(sorted[Math.ceil(t)]-sorted[lo])*(t-lo);
++}
+diff --git a/bench/transport/pane-transfer-cpu.test.mjs b/bench/transport/pane-transfer-cpu.test.mjs
+new file mode 100644
+index 0000000..ac898ca
+--- /dev/null
++++ b/bench/transport/pane-transfer-cpu.test.mjs
+@@ -0,0 +1,15 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import {deferredChannel,packedDonor} from './pane-transfer-math.mjs';
++const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9);
++test('recorded 8-degree radiances expose reflected energy in a mixed donor',()=>{
++ const F=.0768838414,opaque=.02143112/(1-F),incident=.03293405338/F;
++ near(packedDonor(1,opaque,incident,F),.05436517338);
++ near(packedDonor(.4,opaque,incident,F)-packedDonor(.4,opaque,0,F),.4*.03293405338);
++});
++test('late optical composition respects the clear, mirrored and unchanged-light limits',()=>{
++ near(deferredChannel(.81,.05,.15,0),.91);
++ near(deferredChannel(.81,.05,.15,1),.81);
++ near(deferredChannel(.81,.05,.05,.27),.81);
++ near(deferredChannel(.81,.05,.15,.25),.885);
++});
+diff --git a/bench/transport/pane-transfer-native.mjs b/bench/transport/pane-transfer-native.mjs
+new file mode 100644
+index 0000000..7f63688
+--- /dev/null
++++ b/bench/transport/pane-transfer-native.mjs
+@@ -0,0 +1,164 @@
++import {DataUtils,DoubleSide,Matrix3,Mesh,PlaneGeometry,Raycaster,Vector2,Vector3} from 'three';
++import {MeshStandardNodeMaterial,PostProcessing} from 'three/webgpu';
++import {uniform,vec4} from 'three/tsl';
++import {luminance,deferredChannel,quantile} from './pane-transfer-math.mjs';
++
++const sum3=(a,k)=>luminance(a[k],a[k+1],a[k+2]);
++function regions(camera,pane,viewport){
++  pane.updateWorldMatrix(true,false);camera.updateMatrixWorld(true);
++  const positions=pane.geometry.getAttribute('position'),p=new Vector3(),xs=[],ys=[];
++  for(let i=0;i<positions.count;i++){
++    p.fromBufferAttribute(positions,i).applyMatrix4(pane.matrixWorld).project(camera);
++    xs.push((p.x+1)*viewport.x/2);ys.push((1-p.y)*viewport.y/2);
++  }
++  const x=Math.max(0,Math.floor(Math.min(...xs)-12)),y=Math.max(0,Math.floor(Math.min(...ys)-12));
++  const right=Math.min(viewport.x,Math.ceil(Math.max(...xs)+12)),bottom=Math.min(viewport.y,Math.ceil(Math.max(...ys)+12));
++  if(right-x<20||bottom-y<20)throw Error('Windshield projects outside the registered view');
++  return{x,y,width:right-x,height:bottom-y};
++}
++async function readCrop(renderer,target,roi,attachment=0){
++  const {x,y,width,height}=roi;
++  const pixels=await renderer.readRenderTargetPixelsAsync(target,x,y,width,height,attachment);
++  const packed=width*4,stride=height===1?packed:(pixels.length-packed)/(height-1);
++  if(!Number.isInteger(stride)||stride<packed)throw Error('Invalid native row packing');
++  const out=new Float32Array(width*height*4);
++  for(let row=0;row<height;row++)for(let i=0;i<packed;i++){
++    const v=pixels[row*stride+i];out[row*packed+i]=pixels instanceof Uint16Array?DataUtils.fromHalfFloat(v):v;
++  }
++  return out;
++}
++function backingLabel(hit){
++  const name=hit?.object.name??'',mat=hit?.object.material?.name??'';
++  if(/lee perry|photographic skin|face|beard|hairline|cropped.*hair/i.test(name+' '+mat))return 'head';
++  if(/driver|shirt|trouser|upper.arm|forearm/i.test(name+' '+mat))return 'arms or clothing';
++  if(/Interior|Dashboard|seat|gasket/i.test(name+' '+mat))return 'interior';
++  return 'other';
++}
++function taggedSamples(roi,viewport,camera,pane,hero,card){
++  const ray=new Raycaster(),meshes=[],normalMatrix=new Matrix3().getNormalMatrix(pane.matrixWorld);
++  hero.traverseVisible(o=>{if(o.isMesh&&o!==pane&&!o.material.transparent)meshes.push(o);});
++  if(card)meshes.push(card);
++  const result=[],step=Math.max(8,Math.round(roi.width/42));
++  for(let y=step/2|0;y<roi.height;y+=step)for(let x=step/2|0;x<roi.width;x+=step){
++    ray.setFromCamera(new Vector2(2*(roi.x+x+.5)/viewport.x-1,1-2*(roi.y+y+.5)/viewport.y),camera);
++    const h=ray.intersectObject(pane,false)[0];
++    if(!h){result.push({k:4*(y*roi.width+x),x:x+roi.x,y:y+roi.y,label:'outside silhouette',backing:null,analyticF:0});continue;}
++    const hit=ray.intersectObjects(meshes,false)[0];
++    if(!hit||hit.distance<h.distance+.002)continue;
++    const label=card ? (hit.object===card?'matte card':null) : backingLabel(hit);
++    if(label){
++      const n=(h.normal??h.face.normal).clone().applyNormalMatrix(normalMatrix);
++      const c=Math.min(1,Math.abs(n.dot(ray.ray.direction))),ct=Math.sqrt(1-(1-c*c)/2.25);
++      const rs=((c-1.5*ct)/(c+1.5*ct))**2,rp=((ct-1.5*c)/(ct+1.5*c))**2;
++      result.push({k:4*(y*roi.width+x),x:x+roi.x,y:y+roi.y,label,backing:hit.object.name,analyticF:rs/(1+rs)+rp/(1+rp)});
++    }
++  }
++  return result;
++}
++function stats(samples){
++ const loc=samples.length,sum=f=>samples.reduce((s,p)=>s+p[f],0);
++ if(!loc)return{count:0};
++ return{count:loc,meanF:sum('f')/loc,donorDeltaY:sum('donorDelta')/loc,expectedCurrentDonorDeltaY:sum('donorCrossTerm')/loc,
++   unshadedDonorY:sum('donor')/loc,meanActualContaminationY:sum('actualCrossTerm')/loc,
++   currentCompositeY:sum('current')/loc,deferredCompositeY:sum('deferred')/loc,
++   signedImageDeltaY:(sum('deferred')-sum('current'))/loc,
++   relativeAbsoluteImageDelta:sum('error')/Math.max(.000001,sum('current')),
++   p95AbsoluteImageDeltaY:quantile(samples.map(p=>p.error),.95),
++   unchangedMetadataError:Math.max(...samples.map(p=>p.auxError))};
++}
++function display(x){x=Math.max(0,Math.min(1,x));return Math.round(255*(x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055));}
++function image(roi,rgb){
++ const c=document.createElement('canvas');c.width=roi.width;c.height=roi.height;
++ const ctx=c.getContext('2d'),im=ctx.createImageData(c.width,c.height);
++ for(let k=0;k<im.data.length;k+=4){for(let j=0;j<3;j++)im.data[k+j]=display(rgb[k+j]);im.data[k+3]=255;}
++ ctx.putImageData(im,0,0);return c.toDataURL('image/png').split(',')[1];
++}
++export async function paneTransfer(which='street',phases=12){
++ const t=window.__BIOTA_TRANSPORT__,{scene,camera,renderer,pipeline}=t; t.stopLoop();
++ if(![1,12].includes(phases)||!['street','gray18','gray72'].includes(which))throw Error('Invalid private fixture mode');
++ const app=window.__BIOTA__;app.freeze(true);app.setTime(42);
++ const pane=scene.getObjectByName('BodyWindshield'),hero=scene.getObjectByName('CarConcept-unbranded-licensed-hero');
++ if(!hero||!pane?.material.opacityNode||!pipeline.donorTarget||!pipeline.screenLight)throw Error('Need the production hero and SSGI paths');
++ const viewport=renderer.getDrawingBufferSize(new Vector2());scene.updateMatrixWorld(true);
++ const roi=regions(camera,pane,viewport),g=pane.geometry;g.computeBoundingBox();
++ let card=null;
++ if(which!=='street'){
++   const center=g.boundingBox.getCenter(new Vector3()).applyMatrix4(pane.matrixWorld);
++   const direction=center.clone().sub(camera.position).normalize();
++   const mat=new MeshStandardNodeMaterial({color:0xffffff,roughness:1,metalness:0,side:DoubleSide});
++   mat.color.setScalar(which==='gray18'?.18:.72);
++   card=new Mesh(new PlaneGeometry(.62,.32),mat);card.name='Test matte card';
++   card.position.copy(center).addScaledVector(direction,.18);card.lookAt(camera.position);
++   card.receiveShadow=true;scene.add(card);card.updateMatrixWorld(true);
++ }
++ const samples=taggedSamples(roi,viewport,camera,pane,hero,card);
++ const original=pane.material.outputNode,visible=pane.visible,level=uniform(0);
++ const controlled=vec4(level,level,level,pane.material.opacityNode);
++ const fog=scene.fog,fogNode=scene.fogNode;
++ const reader=new PostProcessing(renderer,pipeline.litTarget);reader.outputColorTransform=false;
++ const gi=pipeline.screenLight,originalUpdate=gi.updateBefore;let phase=0;
++ gi.updateBefore=function(frame){const fixed=Object.create(frame);fixed.frameId=phase;return originalUpdate.call(this,fixed);};
++ async function capture(state,average){
++   pane.visible=true;
++   pane.material.outputNode=state==='black'||state==='white'?controlled:(state==='opaque'?vec4(0,0,0,0):original);
++   level.value=state==='white'?1:0;pane.material.needsUpdate=true;
++   let beauty,donor,aux,normal,motion,composite;
++   for(let i=0;i<average;i++){
++     phase=i;await new Promise(resolve=>requestAnimationFrame(resolve));
++     pipeline.withMotionLens(()=>reader.render());
++     const rt=pipeline.scenePass.renderTarget;
++     if(i===0){
++       const read=name=>readCrop(renderer,rt,roi,rt.textures.indexOf(pipeline.scenePass.getTexture(name)));
++       beauty=await read('output');donor=await readCrop(renderer,pipeline.donorTarget.renderTarget,roi);
++       aux=await read('transport');normal=await read('normal');motion=await read('velocity');
++     }
++     const light=await readCrop(renderer,pipeline.litTarget.renderTarget,roi);
++     if(!composite)composite=light;else for(let n=0;n<light.length;n++)composite[n]+=light[n];
++   }
++   if(average>1)for(let i=0;i<composite.length;i++)composite[i]/=average;
++   // Compact backing receiver channels. Preserve the actual MRT semantics.
++   const receiver=new Float32Array(roi.width*roi.height*3);
++   for(let p=0;p<receiver.length/3;p++){
++     receiver[p*3]=normal[p*4+3];receiver[p*3+1]=motion[p*4+2];receiver[p*3+2]=motion[p*4+3];
++   }
++   return {beauty,donor,aux,receiver,composite};
++ }
++ try{
++   pipeline.prepareReflections();pipeline.skyLens?.copy(camera.projectionMatrix);
++   scene.fog=null;scene.fogNode=null;
++   pipeline.litTarget.setSize(viewport.x,viewport.y);pipeline.donorTarget.setSize(viewport.x,viewport.y);
++   const opaque=await capture('opaque',phases),actual=await capture('production',phases);
++   const black=await capture('black',1),white=await capture('white',1);
++   const det=(k)=>Math.min(1,Math.max(0,sum3(white.beauty,k)-sum3(black.beauty,k)));
++   const deferred=new Float32Array(actual.composite.length);
++   for(let k=0;k<deferred.length;k+=4)for(let c=0;c<3;c++){
++     deferred[k+c]=deferredChannel(actual.beauty[k+c],opaque.beauty[k+c],opaque.composite[k+c],det(k));
++   }
++   const groups={},rows=[];
++   for(const {k,x,y,label,backing,analyticF} of samples){
++     const f=det(k);
++     if(label==='outside silhouette'?f>.003:f<.035)continue;
++     const fraction=opaque.aux[k+3],j=(k/4)*3;
++     const current=sum3(actual.composite,k),correct=sum3(deferred,k);
++     const point={f,current,deferred:correct,error:Math.abs(current-correct),
++       donorDelta:sum3(white.donor,k)-sum3(black.donor,k),donorCrossTerm:f*fraction,
++       donor:sum3(actual.donor,k),actualCrossTerm:sum3(actual.donor,k)-(1-f)*sum3(opaque.donor,k),
++       auxError:Math.max(...[0,1,2,3].map(c=>Math.abs(actual.aux[k+c]-opaque.aux[k+c])),
++          ...[0,1,2].map(c=>Math.abs(actual.receiver[j+c]-opaque.receiver[j+c])))};
++     rows.push({x,y,label,backing,analyticF,opaqueFraction:fraction,opaqueBeautyY:sum3(opaque.beauty,k),
++       glazedBeautyY:sum3(actual.beauty,k),blackDonorY:sum3(black.donor,k),whiteDonorY:sum3(white.donor,k),...point});
++     (groups[label]??=[]).push(point);
++     if(label!=='outside silhouette')(groups['all backed pane samples']??=[]).push(point);
++   }
++   return {meta:{which,roi,viewport:viewport.toArray(),phases,dimensions:renderer.domElement.width+'x'+renderer.domElement.height,
++      camera:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),diagnostics:app.getDiagnostics(false),
++      renderTargets:pipeline.scenePass.renderTarget.textures.map(t=>({name:t.name,type:t.type,format:t.format})),
++      imageTransform:'unexposed scene-linear RGB with sRGB display encoding; no bloom, fog or TRAA'},
++     rows,groups:Object.fromEntries(Object.entries(groups).map(([key,rows])=>[key,stats(rows)])),
++     pictures:which==='street'?{current:image(roi,actual.composite),deferred:image(roi,deferred)}:{}};
++ }finally{
++   pane.visible=visible;pane.material.outputNode=original;pane.material.needsUpdate=true;
++   scene.fog=fog;scene.fogNode=fogNode;gi.updateBefore=originalUpdate;reader.dispose();
++   if(card){scene.remove(card);card.geometry.dispose();card.material.dispose();}
++ }
++}
+diff --git a/bench/transport/build-pane-transfer.mjs b/bench/transport/build-pane-transfer.mjs
+new file mode 100644
+index 0000000..5ea42ae
+--- /dev/null
++++ b/bench/transport/build-pane-transfer.mjs
+@@ -0,0 +1,6 @@
++import {build} from 'vite';
++await build({base:'/',publicDir:'public',build:{outDir:'dist',emptyOutDir:true},plugins:[{
++  name:'pane-transfer-controls',transformIndexHtml:{order:'pre',handler(){return [{
++    tag:'script',attrs:{type:'module'},children:"import {paneTransfer} from '/bench/transport/pane-transfer-native.mjs';window.__paneTransfer=paneTransfer;"
++  }];}}
++}]});
+diff --git a/bench/transport/capture-pane-transfer.mjs b/bench/transport/capture-pane-transfer.mjs
+new file mode 100644
+index 0000000..5884c9f
+--- /dev/null
++++ b/bench/transport/capture-pane-transfer.mjs
+@@ -0,0 +1,52 @@
++import assert from 'node:assert/strict';
++import { createHash } from 'node:crypto';
++import { mkdir, rename, writeFile } from 'node:fs/promises';
++import path from 'node:path';
++import { chromium } from 'playwright';
++
++const [base,out,expectedHash,scopes='street,gray18,gray72']=process.argv.slice(2);
++if(!base||!out||!/^\w{64}$/.test(expectedHash??''))throw Error('Usage: node bench/transport/capture-pane-transfer.mjs LOOPBACK_URL OUTPUT EXPECTED_JS_SHA256 [street,gray18,gray72]');
++const u=new URL(base);
++assert.ok(['127.0.0.1','localhost'].includes(u.hostname));
++u.search=new URLSearchParams({transportFixture:'1',preset:'V7',quality:'high',weather:'noon',time:'42',freeze:'1',hideUI:'1'});
++const modes=scopes.split(',');
++assert.ok(modes.every(m=>['street','gray18','gray72'].includes(m)));
++await mkdir(out,{recursive:true});
++const hash=b=>createHash('sha256').update(b).digest('hex');
++async function save(file,body){const f=path.join(out,file);await writeFile(f+'.part',body);await rename(f+'.part',f);}
++const browser=await chromium.launch({channel:'chrome',headless:true});
++try {
++  const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
++  const errors=[];page.on('pageerror',e=>errors.push(e.message));
++  page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('net::ERR_'))errors.push(m.text().slice(0,800));});
++  await page.goto(u.href,{waitUntil:'domcontentloaded'});
++  const source=await page.locator('script[src]').first().getAttribute('src');
++  const response=await page.request.get(new URL(source,u).href);
++  assert.equal(response.status(),200);
++  const bundle=hash(await response.body());assert.equal(bundle,expectedHash);
++  await page.waitForFunction(()=>document.querySelector('#unsupported')?.hidden===false||
++      (window.__BIOTA__?.ready&&typeof window.__paneTransfer==='function'),null,{timeout:180000});
++  const diag=await page.evaluate(()=>window.__BIOTA__.getDiagnostics(false));
++  assert.equal(diag.ready,true);assert.equal(diag.backend,'webgpu');
++  assert.match(JSON.stringify(diag.adapter),/amd|radeon|rdna|1002/i);
++  assert.deepEqual(diag.internalResolution,{width:1920,height:1080});assert.deepEqual(diag.internalResolution,diag.outputResolution);
++  assert.deepEqual([diag.preset,diag.weather,diag.time,diag.frozen],['V7','noon',42,true]);
++  assert.ok(diag.fleetDetail.some(v=>v.panels.some(p=>p.variant==='close')),'Expected ordinary close fleet');
++  const result={bundle,source,url:u.href,diagnostics:diag,scopes:{},errors};
++  await save('fixture.json',JSON.stringify(result,null,2));
++  for(const scope of modes){
++    console.log('Reading',scope);
++    const {meta,groups,rows,pictures}=await page.evaluate(scope=>window.__paneTransfer(scope,scope==='street'?12:1),scope);
++    for(const [key,b64] of Object.entries(pictures))await save(scope+'-'+key+'.png',Buffer.from(b64,'base64'));
++    await save(scope+'-samples.json',JSON.stringify(rows));
++    const g=groups[scope==='street'?'all backed pane samples':'matte card'];
++    const checks={targetCount:meta.renderTargets.length===4,backingResolved:(g?.count??0)>5,
++      reflectedDonorSlope:Math.abs((g?.donorDeltaY??99)-(g?.expectedCurrentDonorDeltaY??0))<.003,
++      unmodifiedMetadata:(g?.unchangedMetadataError??99)<.002,stableOutside:(groups['outside silhouette']?.meanF??999)<.001};
++    result.scopes[scope]={meta,groups,checks};
++    await save('fixture.json',JSON.stringify(result,null,2));
++    console.log(scope,JSON.stringify(checks),g?.signedImageDeltaY,g?.relativeAbsoluteImageDelta);
++  }
++  assert.deepEqual(errors,[]);
++  for(const s of Object.values(result.scopes))assert.ok(Object.values(s.checks).every(Boolean),'See fixture.json and backing samples for failed controls');
++}finally{await browser.close();}
+diff --git a/bench/transport/report-pane-transfer.py b/bench/transport/report-pane-transfer.py
+new file mode 100644
+index 0000000..48a068d
+--- /dev/null
++++ b/bench/transport/report-pane-transfer.py
+@@ -0,0 +1,59 @@
++"""Summarize native windshield readbacks. Requires Pillow for the contact sheet."""
++from pathlib import Path
++from collections import defaultdict
++import gzip
++import json
++import statistics
++import sys
++from PIL import Image, ImageDraw, ImageFont
++
++folder=Path(sys.argv[1])
++run=json.loads((folder/'fixture.json').read_text())
++samples=json.loads((folder/'street-samples.json').read_text())
++groups=defaultdict(list)
++for s in samples:
++    if s['label']=='outside silhouette': continue
++    groups['All covered backings'].append(s)
++    n=s['backing']
++    if 'Perry' in n: groups['Scanned facial skin'].append(s)
++    if 'hair' in n: groups['Hair'].append(s)
++    if n=='driver-cotton-shirt': groups['Cotton shirt'].append(s)
++    if 'Dash' in n: groups['Dashboard'].append(s)
++    if 'Gasket' in n: groups['Windshield gasket'].append(s)
++def summarize(rows):
++    t=sum((1-r['f'])*r['opaqueBeautyY'] for r in rows)
++    b=sum(r['glazedBeautyY'] for r in rows)
++    return {'samples':len(rows),'reflectedY':(b-t)/len(rows),'transmittedY':t/len(rows),
++       'reflectedShare':(b-t)/b,'transmittedShare':t/b,
++       'meanAbsCompositeChangeRelativeToCurrent':sum(r['error'] for r in rows)/sum(r['current'] for r in rows),
++       'medianAbsoluteFresnelWeightError':statistics.median(abs(r['f']-r['analyticF']) for r in rows)}
++breakdown={k:summarize(v) for k,v in groups.items()}
++(folder/'optical-components.json').write_text(json.dumps(breakdown,indent=2))
++lines=['# V7 windshield and cabin transfer', '',
++  'The production screen-space donor accepts reflected radiance from the front pane. Correcting the order of the diffuse-light update changes mean absolute luminance by 0.72% across the 639 sampled backings. Reflectivity and transmitted backing radiance vary sharply across the view.', '',
++  '![Same V7 windshield crop with the production and deferred optical composition](comparison.jpg)', '',
++  '| Backing | Rays | Reflected Y | Transmitted Y | Reflection share | Mean absolute compositor change / mean current Y |',
++  '| --- | ---: | ---: | ---: | ---: | ---: |']
++for k in ['All covered backings','Scanned facial skin','Hair','Cotton shirt','Dashboard','Windshield gasket']:
++    v=breakdown[k]
++    lines.append(f"| {k} | {v['samples']} | {v['reflectedY']:.5f} | {v['transmittedY']:.5f} | {100*v['reflectedShare']:.1f}% | {100*v['meanAbsCompositeChangeRelativeToCurrent']:.2f}% |")
++lines+=['','Y is mean scene-linear outgoing luminance. Reflection share uses the ratio of summed contributions. The transmitted term includes all light returned by the opaque backing. Seven rays hit the original scanned facial mesh. This sample is too sparse to characterize all face pixels or distinguish incident sky, sun and wall bounce. The dashboard partly dominates the aggregate because it occupies much more of the sampled pane.',
++'','## Independent controls','',
++ '| Backing | Rays | Mean measured F | Donor change for black to white | Predicted change | Mean signed change in composed Y |',
++ '| --- | ---: | ---: | ---: | ---: | ---: |']
++for key in ['street','gray18','gray72']:
++    g=run['scopes'][key]['groups']['all backed pane samples']
++    lines.append(f"| {key} | {g['count']} | {g['meanF']:.5f} | {g['donorDeltaY']:.5f} | {g['expectedCurrentDonorDeltaY']:.5f} | {g['signedImageDeltaY']:+.6f} |")
++lines+=['','All three arms retained the four ordinary MRTs. Backing metadata remained unchanged and the 35 outside-pane samples reproduced the production composite. The luminance share from pane reflection is largest on the dark rubber gasket. The more luminous face and shirt transmit substantially more light. These differences are local. The experiment supports preserving the current production optics and keeping this compositor change experimental.',
++'','The cut uses the ordinary full fleet and close geometry with a private readback hook. V7, noon, seed '+str(run['diagnostics']['seed'])+', simulation time 42 s, high profile and 1920 × 1080. Native adapter '+str(run['diagnostics']['adapter'])+'.',
++'','Base revision `'+run['diagnostics']['commit']+'`. Fixture bundle SHA-256 `'+run['bundle']+'`. The native outputs exclude display exposure, bloom, atmospheric fog and temporal resolve. Each side shows the same method of converting unexposed scene-linear RGB to sRGB. Transfer-order evidence is specific to this registered cut.',
++'','[Numeric breakdown](optical-components.json) · [Native receipt](fixture.json) · [All labelled production rays](street-samples.json) · [Original current crop](street-current.png) · [Deferred comparison crop](street-deferred.png)']
++(folder/'REPORT.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
++w=840; gap=12; h=round(w*842/1920)
++canvas=Image.new('RGB',(2*w+gap,40+h),(28,29,31)); d=ImageDraw.Draw(canvas)
++try: font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',21)
++except OSError: font=ImageFont.load_default()
++for x,file,title in [(0,'street-current.png','Production'),(w+gap,'street-deferred.png','Diffuse lighting before windshield reflection')]:
++    im=Image.open(folder/file).convert('RGB');canvas.paste(im.resize((w,h),Image.Resampling.LANCZOS),(x,40))
++    d.text((x+10,5),title,font=font,fill=(249,249,249))
++canvas.save(folder/'comparison.jpg',quality=91,subsampling=0)
+diff --git a/bench/transport/PANE_TRANSFER_STUDY.md b/bench/transport/PANE_TRANSFER_STUDY.md
+new file mode 100644
+index 0000000..95a9513
+--- /dev/null
++++ b/bench/transport/PANE_TRANSFER_STUDY.md
+@@ -0,0 +1,31 @@
++# Windshield transfer control
++
++This private fixture freezes the normal V7 exterior windshield view at noon and simulation time 42 s. It includes the local City Sample runtime assets. The renderer uses its regular four half-float attachments. A readback produces a per-pixel reference for the order of the screen-space light correction and the dielectric sheet.
++
++## Measurement
++
++For each eligible cabin ray, the fixture records backing object, material class, image coordinates, analytic Fresnel weight, measured white-minus-black reflection, beauty, outgoing donor light, receiver metadata, and screen-space composition. Native linear 1920 × 1080 output is cropped only after rendering. Production lighting and the zero-optical-weight control use the same twelve estimator phases on the actual cabin. The independent 18% and 72% diffuse cards use one common phase each. Source reflection stays prepared through the material overrides. The zero-optical-weight pane still casts its production sunlight shadow. Black and white overrides alter the radiance of that same pane while keeping its Fresnel alpha.
++
++Writing Cg for observed glazed beauty, Co for the zero-optical-weight beauty, Lo for its SSGI-corrected light, and F for the measured reflected fraction, the reference is Cg + (1-F) × (Lo-Co). It retains the actual pane reflection once and transmits the opaque correction. The experiment compares this to the native SSGI result; it also measures how much reflected radiance enters the existing diffuse donor. One unit of reflected-radiance change should add F × opaqueDiffuseFraction to the current donor if the reviewed blend behavior is present. A conductor-only sky reflection should contribute zero to a diffuse-only donor. Outside-pane rays are a run-stability check.
++
++The two crops use the same sRGB display encoding on scene-linear values without exposure, fog, temporal accumulation or bloom. These controls isolate the screen-space term. They are not an offline path trace, and they do not measure windshield refraction, driver face asset quality or absolute cabin illumination. Vehicle bodies remain outside the street irradiance bake in all arms.
++
++## Local reproduction
++
++Run from the private worktree with private City files already staged.
++
++    node --test bench/transport/pane-transfer-cpu.test.mjs
++    node bench/transport/build-pane-transfer.mjs
++    python -m http.server 5683 --bind 127.0.0.1 --directory dist
++
++Obtain the exact SHA-256 of the JavaScript referenced by dist/index.html. Supply it to the capture runner. The runner rejects incorrect bundles, software adapters, incorrect camera/quality conditions, missing close geometry and unregistered output sizes.
++
++    node bench/transport/capture-pane-transfer.mjs http://127.0.0.1:5683/ bench/results/pane-transfer/native EXPECTED_BUNDLE_SHA256
++
++The fixture writes fixture.json, per-ray numeric records, and a pair of actual cabin crops. Absolute luminance delta, signed delta, and aligned pictures are the relevant evidence for practical impact. A detected donor cross term on the cards alone cannot establish a visible cabin defect. Inspect separation of body, clothing and cabin groups in the actual view before considering a production change.
++
++## Runtime prototype design and acceptance
++
++If the registered cabin pixels move materially, the direct native prototype is to render this one clear windshield after opaque GI and before temporal resolve. Leave its mesh in the production shadow lists. Exclude its colour draw from the four-attachment geometry pass, so the underlying depth, diffuse donor and receiver correspond to the cabin. Render the normally lit clear sheet with its current reflection probe, normals and Fresnel source-over blend into the existing scene-linear lit colour target while testing against the opaque geometry depth. Keep depth writes disabled. A colour load plus a depth attachment on this separate pass uses one colour attachment and retains the four-attachment maximum on the earlier pass. If r181 cannot rebind the source depth attachment directly for a load operation, sample the frozen main depth with an explicit projected-depth comparison in the sheet pass. Validate the depth direction and test an opaque wiper crossing the pane. Keep the regular transparent sorting for any sheets that actually overlap the study pane.
++
++The readback reference implements this pass order for a fixed scene in image space. It measures lighting changes outside the pane too, because donor changes can affect adjacent receivers. A shipping implementation needs in-motion registration, local-reflection update parity, normal ordering for lights or transparent water overlapping the pane, and raw frame costs. Time spent on this fixture includes readback and has no relationship to production frame cost.

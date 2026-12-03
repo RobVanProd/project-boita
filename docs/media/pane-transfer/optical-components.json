@@ -1,0 +1,56 @@
+{
+  "All covered backings": {
+    "samples": 639,
+    "reflectedY": 0.0478317312133441,
+    "transmittedY": 0.02043880017326863,
+    "reflectedShare": 0.7006204615938217,
+    "transmittedShare": 0.29937953840617837,
+    "meanAbsCompositeChangeRelativeToCurrent": 0.007214168712411514,
+    "medianAbsoluteFresnelWeightError": 0.00013353886499695156
+  },
+  "Windshield gasket": {
+    "samples": 69,
+    "reflectedY": 0.0963096317392985,
+    "transmittedY": 0.004855337431313336,
+    "reflectedShare": 0.9520057439732429,
+    "transmittedShare": 0.04799425602675712,
+    "meanAbsCompositeChangeRelativeToCurrent": 0.001020633316378215,
+    "medianAbsoluteFresnelWeightError": 0.0002759655338228084
+  },
+  "Dashboard": {
+    "samples": 348,
+    "reflectedY": 0.040590625253838934,
+    "transmittedY": 0.01723168764600273,
+    "reflectedShare": 0.7019889592474272,
+    "transmittedShare": 0.2980110407525728,
+    "meanAbsCompositeChangeRelativeToCurrent": 0.006877422946350003,
+    "medianAbsoluteFresnelWeightError": 0.00012482452325005
+  },
+  "Hair": {
+    "samples": 5,
+    "reflectedY": 0.054069928076203935,
+    "transmittedY": 0.0059828746581710645,
+    "reflectedShare": 0.9003730985773559,
+    "transmittedShare": 0.09962690142264401,
+    "meanAbsCompositeChangeRelativeToCurrent": 0.005072757812679648,
+    "medianAbsoluteFresnelWeightError": 0.00022534718073857762
+  },
+  "Scanned facial skin": {
+    "samples": 7,
+    "reflectedY": 0.03907659732210013,
+    "transmittedY": 0.07492271821221906,
+    "reflectedShare": 0.34277922756769735,
+    "transmittedShare": 0.6572207724323027,
+    "meanAbsCompositeChangeRelativeToCurrent": 0.058175397505077386,
+    "medianAbsoluteFresnelWeightError": 0.00015367777243602276
+  },
+  "Cotton shirt": {
+    "samples": 45,
+    "reflectedY": 0.027871401756556318,
+    "transmittedY": 0.04197183581939854,
+    "reflectedShare": 0.3990565547057585,
+    "transmittedShare": 0.6009434452942415,
+    "meanAbsCompositeChangeRelativeToCurrent": 0.009856092167320094,
+    "medianAbsoluteFresnelWeightError": 0.00011637000076317183
+  }
+}
