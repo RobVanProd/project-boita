@@ -8,6 +8,7 @@ const [host,folder,output,weather,mode] = process.argv.slice(2);
 if(!output || !['noon','overcast'].includes(weather) || !['bare','attached','missing','cost-bare','cost-attached','gpu-bare','gpu-attached'].includes(mode))throw Error('Expected HOST BANK OUTPUT WEATHER MODE');
 if(!['127.0.0.1','localhost'].includes(new URL(host).hostname))throw Error('Local controlled build only');
 const cost=/^(cost|gpu)-/.test(mode),query=mode.startsWith('gpu-');
+const historyOnly=process.env.BIOTA_OAK_HISTORY==='1';
 const manifest=JSON.parse(await readFile(path.join(folder,'manifest.json'),'utf8'));
 if(manifest.weather!==weather)throw Error('Bank and weather mismatch');
 await mkdir(output,{recursive:true});
@@ -35,7 +36,7 @@ try{
   await page.waitForFunction(()=>window.__BIOTA__?.ready || document.querySelector('#unsupported')?.hidden===false,null,{timeout:180000});
   const js=await page.locator('script[src]').first().getAttribute('src');
   const bundle=createHash('sha256').update(await (await page.request.get(new URL(js,u).href)).body()).digest('hex');
-  const data=await page.evaluate(async({weather,mode,cost,query,geometry})=>{
+  const data=await page.evaluate(async({weather,mode,cost,query,geometry,historyOnly})=>{
     const app=window.__BIOTA__,api=window.__BIOTA_TRANSPORT__,site=await window.__OAK_OPEN__();
     const diagnostic=app.getDiagnostics(false);
     if(diagnostic.backend!=='webgpu' || !diagnostic.adapter.vendor || /software|swiftshader|llvmpipe/i.test(JSON.stringify(diagnostic.adapter)))throw Error('Native WebGPU required');
@@ -51,7 +52,7 @@ try{
       catch(error){if(mode!=='missing')throw error;expectedFailure=String(error);}
       if(mode==='missing' && !expectedFailure)throw Error('Unverified bank became active');
     }
-    const events=[],motion=[],timings=[];
+    const events=[],motion=[],timings=[],motionReceipt=[];
     function apply(weight,solar){
       if(!receiver)return;
       receiver.weight.value=weight;
@@ -78,13 +79,31 @@ try{
         const target=temporal._resolveRenderTarget;
         const bits=await api.renderer.readRenderTargetPixelsAsync(target,0,0,320,180);
         await read(label+'-resolved',new Float32Array(new Float16Array(bits.buffer,bits.byteOffset,bits.length)));
+        if(historyOnly){
+          const pass=api.pipeline.scenePass;
+          const target=pass.renderTarget,tex=pass.getTexture('velocity'),index=target.textures.indexOf(tex);
+          if(index<0 || tex.name!=='velocity')throw Error('No current production velocity target');
+          const motion=await api.renderer.readRenderTargetPixelsAsync(target,0,0,320,180,index);
+          if(motion.BYTES_PER_ELEMENT!==2||motion.length!==320*180*4)throw Error('Unexpected velocity target format');
+          await read(label+'-velocity',new Float32Array(new Float16Array(motion.buffer,motion.byteOffset,motion.length)));
+          motionReceipt.push({label,index,target:tex.name,phaseFrames:phase,jitterStart:0,jitterIndex:temporal._jitterIndex});
+        }
       }finally{gi.updateBefore=old;}
       for(const [tag,node] of [['opaque','beauty-opaque'],['diffuse','indirect'],['albedo','albedo']]){
         await api.captureLinear(node);const r=await api.captureLinear(node);await read(label+'-'+tag,r.data);
       }
       events.push(signature(label));
     }
-    if(!cost){
+    if(historyOnly){
+      if(cost || !['bare','attached'].includes(mode))throw Error('Choose a bare or attached shutter');
+      apply(1,1);await snap('start');await snap('repeat-start');
+      await api.setWeather('sunset');app.setTime(44);
+      // Update twice here so departure uses a genuinely static 44 s shutter too.
+      app.setTime(44);apply(0,0);await snap('departure');
+      await api.setWeather(weather);app.setTime(42);
+      apply(1,1);await snap('returned-single');
+      app.setTime(42);await snap('returned-settled');
+    }else if(!cost){
       if(mode==='missing' && (wood.geometry!==originalGeometry || wood.material!==originalMaterial || wood.material.setupLightingModel!==originalSetup))throw Error('Failed bank mutated the original geometry or lighting');
       apply(0,0);await snap('original-state');
       if(mode!=='missing'){
@@ -124,8 +143,8 @@ try{
         timings.push({frames:f,gpu:query?await window.__worldTimes.collect(24):null});
       }
     }
-    return {source:diagnostic.commit,adapter:diagnostic.adapter,expectedFailure,events,motion,timings};
-  },{weather,mode,cost,query,geometry:manifest.geometrySHA256});
+    return {source:diagnostic.commit,adapter:diagnostic.adapter,expectedFailure,events,motion,timings,motionReceipt};
+  },{weather,mode,cost,query,geometry:manifest.geometrySHA256,historyOnly});
   if(errors.length)throw Error(errors.join('\n').slice(0,1000));
   await writeFile(path.join(output,'receipt.json'),JSON.stringify({source:data.source,bundle,mode,weather,files,...data},null,2));
 }finally{await browser.close();}

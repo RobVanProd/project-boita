@@ -1,0 +1,254 @@
+{
+  "bare": {
+    "source": "ed73a172881c608efd596c00f3d323b45a15834b",
+    "bundle": "501ecca76bf4f6a9ce1c181326894f75e8c849542dd31c0c41bf267af11e84ca",
+    "controls": {
+      "start": {
+        "meanLinearLuma": 0.019346845704028958,
+        "resolvedNMAE": 0.0,
+        "resolvedAbsoluteDifference": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "velocityPixelsPerFrame": {
+          "mean": 3.9994349075068205e-05,
+          "median": 0.0,
+          "p90": 0.000133514404296875,
+          "p99": 0.00031082836443629177,
+          "max": 0.0005172422937866226
+        },
+        "instantaneousMaxRGBDifference": {
+          "opaque": 0.0,
+          "diffuse": 0.0,
+          "albedo": 0.0
+        }
+      },
+      "repeat-start": {
+        "meanLinearLuma": 0.019333052327486007,
+        "resolvedNMAE": 0.004272349616565479,
+        "resolvedAbsoluteDifference": {
+          "mean": 8.265648882535961e-05,
+          "median": 4.633636474609369e-05,
+          "p90": 0.0001983552551269514,
+          "p99": 0.0005429562835693382,
+          "max": 0.007971170043945312
+        },
+        "velocityPixelsPerFrame": {
+          "mean": 3.9994349075068205e-05,
+          "median": 0.0,
+          "p90": 0.000133514404296875,
+          "p99": 0.00031082836443629177,
+          "max": 0.0005172422937866226
+        },
+        "instantaneousMaxRGBDifference": {
+          "opaque": 0.0,
+          "diffuse": 0.0,
+          "albedo": 0.0
+        }
+      },
+      "returned-single": {
+        "meanLinearLuma": 0.019804840058512033,
+        "resolvedNMAE": 0.08627884364978507,
+        "resolvedAbsoluteDifference": {
+          "mean": 0.0016692234756144303,
+          "median": 0.0007253955841064457,
+          "p90": 0.0035358125305175805,
+          "p99": 0.013613023002624677,
+          "max": 0.2050892364501953
+        },
+        "velocityPixelsPerFrame": {
+          "mean": 0.0976256558479397,
+          "median": 0.05354246955609537,
+          "p90": 0.18326507782273993,
+          "p99": 0.5589397663962378,
+          "max": 0.6726603305451416
+        },
+        "instantaneousMaxRGBDifference": {
+          "opaque": 0.0,
+          "diffuse": 0.0,
+          "albedo": 0.0
+        }
+      },
+      "returned-settled": {
+        "meanLinearLuma": 0.019333052327486007,
+        "resolvedNMAE": 0.004272349616565479,
+        "resolvedAbsoluteDifference": {
+          "mean": 8.265648882535961e-05,
+          "median": 4.633636474609369e-05,
+          "p90": 0.0001983552551269514,
+          "p99": 0.0005429562835693382,
+          "max": 0.007971170043945312
+        },
+        "velocityPixelsPerFrame": {
+          "mean": 3.9994349075068205e-05,
+          "median": 0.0,
+          "p90": 0.000133514404296875,
+          "p99": 0.00031082836443629177,
+          "max": 0.0005172422937866226
+        },
+        "instantaneousMaxRGBDifference": {
+          "opaque": 0.0,
+          "diffuse": 0.0,
+          "albedo": 0.0
+        }
+      }
+    },
+    "settledVsRepeatedStatic": {
+      "opaque": {
+        "differentRegisteredRGBAPixels": 0,
+        "maxAbsoluteChannelDifferenceOnMask": 0.0,
+        "maxAbsoluteChannelDifferenceFullSensor": 0.0
+      },
+      "diffuse": {
+        "differentRegisteredRGBAPixels": 0,
+        "maxAbsoluteChannelDifferenceOnMask": 0.0,
+        "maxAbsoluteChannelDifferenceFullSensor": 0.0
+      },
+      "albedo": {
+        "differentRegisteredRGBAPixels": 0,
+        "maxAbsoluteChannelDifferenceOnMask": 0.0,
+        "maxAbsoluteChannelDifferenceFullSensor": 0.0
+      },
+      "velocity": {
+        "differentRegisteredRGBAPixels": 0,
+        "maxAbsoluteChannelDifferenceOnMask": 0.0,
+        "maxAbsoluteChannelDifferenceFullSensor": 0.0
+      },
+      "resolved": {
+        "differentRegisteredRGBAPixels": 0,
+        "maxAbsoluteChannelDifferenceOnMask": 0.0,
+        "maxAbsoluteChannelDifferenceFullSensor": 0.010986328125
+      }
+    }
+  },
+  "attached": {
+    "source": "ed73a172881c608efd596c00f3d323b45a15834b",
+    "bundle": "501ecca76bf4f6a9ce1c181326894f75e8c849542dd31c0c41bf267af11e84ca",
+    "controls": {
+      "start": {
+        "meanLinearLuma": 0.02406544299726802,
+        "resolvedNMAE": 0.0,
+        "resolvedAbsoluteDifference": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        },
+        "velocityPixelsPerFrame": {
+          "mean": 3.9994349075068205e-05,
+          "median": 0.0,
+          "p90": 0.000133514404296875,
+          "p99": 0.00031082836443629177,
+          "max": 0.0005172422937866226
+        },
+        "instantaneousMaxRGBDifference": {
+          "opaque": 0.0,
+          "diffuse": 0.0,
+          "albedo": 0.0
+        }
+      },
+      "repeat-start": {
+        "meanLinearLuma": 0.024071384784282668,
+        "resolvedNMAE": 0.0048758213868724575,
+        "resolvedAbsoluteDifference": {
+          "mean": 0.00011733880165063943,
+          "median": 7.185211181640842e-05,
+          "p90": 0.000287457275390627,
+          "p99": 0.0005990651245117181,
+          "max": 0.007618020629882809
+        },
+        "velocityPixelsPerFrame": {
+          "mean": 3.9994349075068205e-05,
+          "median": 0.0,
+          "p90": 0.000133514404296875,
+          "p99": 0.00031082836443629177,
+          "max": 0.0005172422937866226
+        },
+        "instantaneousMaxRGBDifference": {
+          "opaque": 0.0,
+          "diffuse": 0.0,
+          "albedo": 0.0
+        }
+      },
+      "returned-single": {
+        "meanLinearLuma": 0.024236378083794037,
+        "resolvedNMAE": 0.08548103220587404,
+        "resolvedAbsoluteDifference": {
+          "mean": 0.0020571389078980935,
+          "median": 0.0010757766723632801,
+          "p90": 0.004345873718261723,
+          "p99": 0.01422459698486332,
+          "max": 0.20221136627197264
+        },
+        "velocityPixelsPerFrame": {
+          "mean": 0.0976256558479397,
+          "median": 0.05354246955609537,
+          "p90": 0.18326507782273993,
+          "p99": 0.5589397663962378,
+          "max": 0.6726603305451416
+        },
+        "instantaneousMaxRGBDifference": {
+          "opaque": 0.0,
+          "diffuse": 0.0,
+          "albedo": 0.0
+        }
+      },
+      "returned-settled": {
+        "meanLinearLuma": 0.024071384784282668,
+        "resolvedNMAE": 0.0048758213868724575,
+        "resolvedAbsoluteDifference": {
+          "mean": 0.00011733880165063943,
+          "median": 7.185211181640842e-05,
+          "p90": 0.000287457275390627,
+          "p99": 0.0005990651245117181,
+          "max": 0.007618020629882809
+        },
+        "velocityPixelsPerFrame": {
+          "mean": 3.9994349075068205e-05,
+          "median": 0.0,
+          "p90": 0.000133514404296875,
+          "p99": 0.00031082836443629177,
+          "max": 0.0005172422937866226
+        },
+        "instantaneousMaxRGBDifference": {
+          "opaque": 0.0,
+          "diffuse": 0.0,
+          "albedo": 0.0
+        }
+      }
+    },
+    "settledVsRepeatedStatic": {
+      "opaque": {
+        "differentRegisteredRGBAPixels": 0,
+        "maxAbsoluteChannelDifferenceOnMask": 0.0,
+        "maxAbsoluteChannelDifferenceFullSensor": 0.0
+      },
+      "diffuse": {
+        "differentRegisteredRGBAPixels": 0,
+        "maxAbsoluteChannelDifferenceOnMask": 0.0,
+        "maxAbsoluteChannelDifferenceFullSensor": 0.0
+      },
+      "albedo": {
+        "differentRegisteredRGBAPixels": 0,
+        "maxAbsoluteChannelDifferenceOnMask": 0.0,
+        "maxAbsoluteChannelDifferenceFullSensor": 0.0
+      },
+      "velocity": {
+        "differentRegisteredRGBAPixels": 0,
+        "maxAbsoluteChannelDifferenceOnMask": 0.0,
+        "maxAbsoluteChannelDifferenceFullSensor": 0.0
+      },
+      "resolved": {
+        "differentRegisteredRGBAPixels": 0,
+        "maxAbsoluteChannelDifferenceOnMask": 0.0,
+        "maxAbsoluteChannelDifferenceFullSensor": 0.010986328125
+      }
+    }
+  },
+  "n": 8440,
+  "motionConversion": "Raw scene velocity equals current minus previous NDC; X * 160, Y * minus 90 at 320 x 180."
+}
