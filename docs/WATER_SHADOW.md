@@ -27,3 +27,19 @@ $result = 'bench/results/water-shadow-a19'
 node --import tsx bench/transport/water-shadow-rays.mjs $matrix $result
 python bench/transport/score-water-shadow.py $matrix $result
 ```
+
+## Finite solar disc on the current coast
+
+The production `ed73a17` dusk and sunset cameras register to the same displaced water surface and current launch geometry. The CPU control casts rays from that surface through the real angular radius of the sun, 0.2665°, against each of the ten opaque launch casters. Each row is aligned to its first center-ray occlusion. Direct visibility is the fraction of the solar disc visible from that water pixel. [NASA solar diameter](https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html?level=1) · [Current camera and asset fingerprints](COASTAL_CURRENT_GALLERY.md)
+
+| Width of the transition from 90% to 10% disc visibility | Dusk | Sunset |
+| --- | ---: | ---: |
+| Median across registered rows 755–799 | 3 px | 2 px |
+| Median across all registered rows | 7 px | 6 px |
+| Median across registered rows 965 and lower in the frame | 10 px | 13.5 px |
+
+The 128-direction and independently rotated 512-direction samples differed by 0.006 in mean visibility across the partial-shadow pixels. The growing width is a geometry prediction. A registered light-visibility readback is needed to establish how closely the current cascade filter follows it. The beauty image also contains variation from changing wave normals, reflected sky and the underlying bed. [CPU geometry and visibility samples](media/water-shadow/finite-sun-current.json.gz)
+
+```powershell
+node --import tsx bench/transport/water-shadow-rays.mjs bench/results/coastal-ed73a17-gallery/matrix bench/results/water-solar-disc-current ed73a172881c608efd596c00f3d323b45a15834b --finite-sun
+```

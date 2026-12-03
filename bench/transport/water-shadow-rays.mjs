@@ -20,7 +20,8 @@ import { CAMERA_PRESETS } from "../../src/tools/presets";
 import { trackBoatCamera } from "../../src/core/camera-rigs";
 import { WEATHER } from "../../src/atmosphere/environment";
 import skies from "../../assets/skies.json" with { type: "json" };
-const [photos, output] = process.argv.slice(2);
+const [photos, output, source = "a19b48db1658acc425d250a2ed07782da2405a7d", experiment] = process.argv.slice(2);
+if (experiment && experiment !== "--finite-sun") throw Error(`Unknown experiment ${experiment}`);
 if (!photos || !output)
   throw Error("Supply the native matrix directory and an output directory");
 mkdirSync(output, { recursive: true });
@@ -45,7 +46,7 @@ const ray = new Raycaster(),
 ray.firstHitOnly = shadow.firstHitOnly = true;
 const screen = new Vector2();
 const report = {
-  source: "a19b48db1658acc425d250a2ed07782da2405a7d",
+  source,
   width,
   height,
   camera: v3,
@@ -54,6 +55,20 @@ const report = {
   conditions: {},
 };
 const sha = (b) => createHash("sha256").update(b).digest("hex");
+
+// NASA Sun Fact Sheet. 1919 arcseconds is the apparent diameter at 1 AU.
+const sunHalfAngle = (1919 / 2) * Math.PI / (180 * 3600);
+const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+function solarDirections(sun, count, phase) {
+  const right = new Vector3().crossVectors(sun, new Vector3(0, 1, 0)).normalize();
+  const up = new Vector3().crossVectors(right, sun).normalize();
+  return Array.from({ length: count }, (_, i) => {
+    const radius = Math.tan(sunHalfAngle) * Math.sqrt((i + 0.5) / count);
+    const angle = i * goldenAngle + phase;
+    return sun.clone().addScaledVector(right, Math.cos(angle) * radius)
+      .addScaledVector(up, Math.sin(angle) * radius).normalize();
+  });
+}
 for (const weather of ["dusk", "sunset"]) {
   const image = readFileSync(join(photos, "V3-" + weather + ".png"));
   const photo = PNG.sync.read(image);
@@ -64,7 +79,10 @@ for (const weather of ["dusk", "sunset"]) {
     receipt.commit !== report.source ||
     receipt.time !== t ||
     receipt.preset !== "V3" ||
-    receipt.weather !== weather
+    receipt.weather !== weather ||
+    (experiment && (receipt.sourceDirty !== false || receipt.quality !== "high" ||
+      receipt.backend !== "webgpu" || receipt.adapter.architecture !== "rdna-3" ||
+      photo.width !== width || photo.height !== height))
   )
     throw Error("Wrong source photo");
   const settings = WEATHER[weather],
@@ -109,13 +127,17 @@ for (const weather of ["dusk", "sunset"]) {
       m.geometry.boundsTree = new MeshBVH(m.geometry, { indirect: true });
     m.raycast = acceleratedRaycast;
   }
+  const origin = new Vector3();
+  const shadowHit = (receiver, direction) => {
+    shadow.set(origin.copy(receiver).addScaledVector(direction, 0.001), direction);
+    return shadow.intersectObjects(casters, false)[0];
+  };
   const query = (x, y) => {
     screen.set((2 * (x + 0.5)) / width - 1, 1 - (2 * (y + 0.5)) / height);
     ray.setFromCamera(screen, camera);
     const w = ray.intersectObject(sea, false)[0];
     if (!w) return null;
-    shadow.set(w.point.clone().addScaledVector(sun, 0.001), sun);
-    const hit = shadow.intersectObjects(casters, false)[0];
+    const hit = shadowHit(w.point, sun);
     return { receiver: w.point, hit };
   };
   const box = new Box3();
@@ -189,6 +211,24 @@ for (const weather of ["dusk", "sunset"]) {
     spans: samples,
     points,
   };
+  if (experiment) {
+    const directions = [solarDirections(sun, 128, 0), solarDirections(sun, 512, 0.83)];
+    const offsets = Array.from({ length: 49 }, (_, i) => i - 24);
+    const rows = edge.filter(([, y]) => (y - 755) % 5 === 0).map(([x, y]) => {
+      const values = offsets.map(dx => {
+        const q = query(x + dx, y);
+        if (!q) throw Error("Missing receiver in penumbra measurement");
+        const coverage = directions.map(rays => {
+          let open = 0;
+          for (const d of rays) open += Number(!shadowHit(q.receiver, d));
+          return open / rays.length;
+        });
+        return { center: Number(!q.hit), disc: coverage, centerDistance: q.hit?.distance ?? null };
+      });
+      return { origin: [x, y], values };
+    });
+    c.finiteSun = { radiusRadians: sunHalfAngle, directionCounts: directions.map(a => a.length), offsets, rows };
+  }
   report.conditions[weather] = c;
 }
 writeFileSync(
