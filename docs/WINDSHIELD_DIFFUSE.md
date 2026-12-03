@@ -11,13 +11,19 @@ The test placed an 18% neutral, fully rough card three metres from the productio
 | Scene-linear measurement | Previous | Revised | Shaded card |
 | --- | ---: | ---: | ---: |
 | Mean luminance | 0 | 0.02923665 | 0.02923738 |
-| Sum of absolute errors divided by summed reference luminance | 100% | 0.0612% | â€” |
+| Sum of absolute errors divided by summed reference luminance | 100% | 0.0612% | — |
 
-With the direct lamp disabled, a fully metallic control returned zero diffuse light. Applying a metallic texture with blue value 128/255 gave 49.804% of the dielectric response, matching its remaining diffuse fraction. The captures used native 1920 Ã— 1080 WebGPU on the AMD RDNA 3 workstation. [Capture settings and linear summaries](media/windshield-diffuse/gray-card.json) Â· [Every registered pixel](media/windshield-diffuse/gray-card.csv)
+With the direct lamp disabled, a fully metallic control returned zero diffuse light. Applying a metallic texture with blue value 128/255 gave 49.804% of the dielectric response, matching its remaining diffuse fraction. The captures used native 1920 × 1080 WebGPU on the AMD RDNA 3 workstation. [Capture settings and linear summaries](media/windshield-diffuse/gray-card.json) · [Every registered pixel](media/windshield-diffuse/gray-card.csv)
 
 The 25-pose moving-vehicle registration also passed with this shader. It recovered all 5,701 visible donor samples, including 2,129 along the edges, with zero false detections. The 32-frame close-pose sample recorded median active GPU pass time of 5.96 ms and CPU submission of 1.10 ms for the reflection work. These timings cover that pose and those passes only. [Counts, timings and build fingerprint](media/windshield-diffuse/visibility.json)
 
 This is a comparison against the ordinary renderer's shaded material under the same lighting. The test does not establish absolute agreement with measured real-world paint. Direct shadowing, glossy reflections in the reflected panel itself, and the fraction of the ordinary drive using fallback shading remain separate questions.
+
+## Matched cabin views and cost
+
+![Two registered cabin views with the old and revised lighting, matched within each row](media/windshield-diffuse/registered-windshields.jpg)
+
+The change in the complete glass image is subtle. At donor-hit pixels across nine paired captures, the mean absolute change was 0.35–0.67 levels on an 8-bit display. Even the static-reflection controls differed by 0.25–0.55 levels between the two recordings. The isolated card supports the lighting correction more strongly than these compressed beauty images. In the same 32-frame close-view timing sequence, the previous and revised builds measured 4.85 and 5.96 ms of median active GPU work. CPU submission measured 1.40 and 1.10 ms. The additional 1.11 ms of GPU work at this near-glass pose remains relevant to the full-route budget. [Both timing series and per-view differences](media/windshield-diffuse/matched-cost.json)
 
 ## Reproduction
 

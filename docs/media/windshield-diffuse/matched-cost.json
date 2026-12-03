@@ -1,0 +1,559 @@
+{
+  "sampleDomain": "JPEG display RGB differences over positive CPU donor witnesses, 0-255; two separately recorded runs, twelve settle frames",
+  "passes": {
+    "previous": {
+      "build": {
+        "info": {
+          "resolution": [
+            1920,
+            1080
+          ],
+          "sourceBranches": 8144,
+          "heroBranches": 54,
+          "registration": 1,
+          "total": 25,
+          "backend": "webgpu",
+          "activeSource": "curved rays",
+          "adapter": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "device": "",
+            "description": ""
+          },
+          "revision": "ae1218059b38a8d0ab091b3a35536046c1045689",
+          "sourceDirty": true,
+          "bundle": "ed7b8c389b25043e924f991dd42b5b163ccea572219d30ae70d37abf4b2cb9e1"
+        },
+        "method": "ordinary",
+        "registrationHash": "5efb58c4a4e2b65fc6c37e3a0f80267a71a5118253fb1a38072367f0901ef5bd"
+      },
+      "cpuSubmissionMs": [
+        1.7000000029802322,
+        1.9000000059604645,
+        1.3999999910593033,
+        1.5999999940395355,
+        1.2999999970197678,
+        1.4000000059604645,
+        1.5999999940395355,
+        1.6000000089406967,
+        1.3999999910593033,
+        1.5999999940395355,
+        1.6000000089406967,
+        1.5,
+        1.0999999940395355,
+        1.2999999970197678,
+        1.300000011920929,
+        1.7000000029802322,
+        1.2999999970197678,
+        1.4000000059604645,
+        1.4000000059604645,
+        1.0999999940395355,
+        1.3999999910593033,
+        1.300000011920929,
+        1.5,
+        1.2999999970197678,
+        1.7999999970197678,
+        1.5,
+        1.2999999970197678,
+        1.2999999970197678,
+        1.7000000029802322,
+        1.2000000029802322,
+        1.2999999970197678,
+        1.2000000029802322
+      ],
+      "gpuFrames": [
+        {
+          "raf": 99546,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 99564.1,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 4.915200009942055
+        },
+        {
+          "raf": 99582.2,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 99600.4,
+          "passMs": 4.980735999999999,
+          "passCount": 2,
+          "gpuSpanMs": 4.980736002326012
+        },
+        {
+          "raf": 99617.5,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 4.9807359874248505
+        },
+        {
+          "raf": 99635.6,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 99653.7,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 99671.8,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.7841279953718185
+        },
+        {
+          "raf": 99689.9,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 99708.1,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.9151999950408936
+        },
+        {
+          "raf": 99725.3,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 99743.4,
+          "passMs": 5.111808,
+          "passCount": 2,
+          "gpuSpanMs": 5.111808001995087
+        },
+        {
+          "raf": 99761.5,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 99779.6,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.8496639877557755
+        },
+        {
+          "raf": 99797.2,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 99815.4,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 4.9151999950408936
+        },
+        {
+          "raf": 99833.6,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.915200009942055
+        },
+        {
+          "raf": 99850.7,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 99868.4,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.9151999950408936
+        },
+        {
+          "raf": 99886.5,
+          "passMs": 4.980735999999999,
+          "passCount": 2,
+          "gpuSpanMs": 4.980736002326012
+        },
+        {
+          "raf": 99904.5,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 99922.7,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.849664002656937
+        },
+        {
+          "raf": 99940.7,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.915200009942055
+        },
+        {
+          "raf": 99958.9,
+          "passMs": 4.718592,
+          "passCount": 2,
+          "gpuSpanMs": 4.7841279953718185
+        },
+        {
+          "raf": 99977,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.8496639877557755
+        },
+        {
+          "raf": 99994.1,
+          "passMs": 4.718592,
+          "passCount": 2,
+          "gpuSpanMs": 4.7841279953718185
+        },
+        {
+          "raf": 100011.9,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.9151999950408936
+        },
+        {
+          "raf": 100030,
+          "passMs": 4.980735999999999,
+          "passCount": 2,
+          "gpuSpanMs": 5.046271994709969
+        },
+        {
+          "raf": 100048,
+          "passMs": 4.784128,
+          "passCount": 2,
+          "gpuSpanMs": 4.8496639877557755
+        },
+        {
+          "raf": 100065.8,
+          "passMs": 4.849664,
+          "passCount": 2,
+          "gpuSpanMs": 4.9151999950408936
+        },
+        {
+          "raf": 100082.8,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 4.915200009942055
+        },
+        {
+          "raf": 100100.6,
+          "passMs": 4.9152,
+          "passCount": 2,
+          "gpuSpanMs": 4.915200009942055
+        }
+      ],
+      "medianCpuMs": 1.3999999985098839,
+      "medianActiveGpuMs": 4.849664,
+      "medianGpuSpanMs": 4.849664002656937
+    },
+    "candidate": {
+      "build": {
+        "info": {
+          "resolution": [
+            1920,
+            1080
+          ],
+          "sourceBranches": 8144,
+          "heroBranches": 54,
+          "registration": 1,
+          "total": 25,
+          "backend": "webgpu",
+          "activeSource": "curved rays",
+          "adapter": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "device": "",
+            "description": ""
+          },
+          "revision": "ae1218059b38a8d0ab091b3a35536046c1045689",
+          "sourceDirty": true,
+          "bundle": "131f2247ce289df3b4375d416f254777e5c6cac883cd73eabfa77b5842b6a55c"
+        },
+        "method": "ordinary",
+        "registrationHash": "5efb58c4a4e2b65fc6c37e3a0f80267a71a5118253fb1a38072367f0901ef5bd"
+      },
+      "cpuSubmissionMs": [
+        2.0999999940395355,
+        1.7999999970197678,
+        1.5999999940395355,
+        1.1000000089406967,
+        1,
+        1.300000011920929,
+        1.7999999970197678,
+        1.2999999970197678,
+        1.2999999970197678,
+        1.2999999970197678,
+        1.2000000029802322,
+        1,
+        1.1000000089406967,
+        0.7999999970197678,
+        0.9000000059604645,
+        0.9000000059604645,
+        0.9000000059604645,
+        1.2999999970197678,
+        1.0999999940395355,
+        1,
+        1.0999999940395355,
+        1,
+        1.1000000089406967,
+        0.8999999910593033,
+        0.7999999970197678,
+        1,
+        0.7999999970197678,
+        1,
+        1.0999999940395355,
+        1.1000000089406967,
+        1.2999999970197678,
+        1.2999999970197678
+      ],
+      "gpuFrames": [
+        {
+          "raf": 93101.3,
+          "passMs": 5.963775999999999,
+          "passCount": 2,
+          "gpuSpanMs": 5.963775992393494
+        },
+        {
+          "raf": 93119.5,
+          "passMs": 6.029312,
+          "passCount": 2,
+          "gpuSpanMs": 6.09484800696373
+        },
+        {
+          "raf": 93137.6,
+          "passMs": 6.029312,
+          "passCount": 2,
+          "gpuSpanMs": 6.029311999678612
+        },
+        {
+          "raf": 93155.7,
+          "passMs": 6.094848,
+          "passCount": 2,
+          "gpuSpanMs": 6.094847992062569
+        },
+        {
+          "raf": 93173.8,
+          "passMs": 6.029312,
+          "passCount": 2,
+          "gpuSpanMs": 6.094847992062569
+        },
+        {
+          "raf": 93191.9,
+          "passMs": 5.832704,
+          "passCount": 2,
+          "gpuSpanMs": 5.898240000009537
+        },
+        {
+          "raf": 93209.9,
+          "passMs": 5.8982399999999995,
+          "passCount": 2,
+          "gpuSpanMs": 5.963776007294655
+        },
+        {
+          "raf": 93228,
+          "passMs": 5.963775999999999,
+          "passCount": 2,
+          "gpuSpanMs": 5.963776007294655
+        },
+        {
+          "raf": 93246.2,
+          "passMs": 5.963775999999999,
+          "passCount": 2,
+          "gpuSpanMs": 5.963776007294655
+        },
+        {
+          "raf": 93264.3,
+          "passMs": 5.8982399999999995,
+          "passCount": 2,
+          "gpuSpanMs": 5.898240000009537
+        },
+        {
+          "raf": 93282.4,
+          "passMs": 6.029312,
+          "passCount": 2,
+          "gpuSpanMs": 6.029311999678612
+        },
+        {
+          "raf": 93300.5,
+          "passMs": 6.029312,
+          "passCount": 2,
+          "gpuSpanMs": 6.094847992062569
+        },
+        {
+          "raf": 93318.6,
+          "passMs": 6.029312,
+          "passCount": 2,
+          "gpuSpanMs": 6.029311999678612
+        },
+        {
+          "raf": 93336.7,
+          "passMs": 6.029312,
+          "passCount": 2,
+          "gpuSpanMs": 6.029311999678612
+        },
+        {
+          "raf": 93353.8,
+          "passMs": 5.8982399999999995,
+          "passCount": 2,
+          "gpuSpanMs": 5.963776007294655
+        },
+        {
+          "raf": 93371.8,
+          "passMs": 6.029312,
+          "passCount": 2,
+          "gpuSpanMs": 6.029311999678612
+        },
+        {
+          "raf": 93390,
+          "passMs": 5.8982399999999995,
+          "passCount": 2,
+          "gpuSpanMs": 5.963775992393494
+        },
+        {
+          "raf": 93407.5,
+          "passMs": 5.963776,
+          "passCount": 2,
+          "gpuSpanMs": 6.029311999678612
+        },
+        {
+          "raf": 93425.6,
+          "passMs": 5.8982399999999995,
+          "passCount": 2,
+          "gpuSpanMs": 5.963775992393494
+        },
+        {
+          "raf": 93443.7,
+          "passMs": 6.094848,
+          "passCount": 2,
+          "gpuSpanMs": 6.094847992062569
+        },
+        {
+          "raf": 93461.7,
+          "passMs": 5.832704,
+          "passCount": 2,
+          "gpuSpanMs": 5.898240000009537
+        },
+        {
+          "raf": 93478.9,
+          "passMs": 5.8982399999999995,
+          "passCount": 2,
+          "gpuSpanMs": 5.963776007294655
+        },
+        {
+          "raf": 93496.5,
+          "passMs": 5.832704,
+          "passCount": 2,
+          "gpuSpanMs": 5.898240000009537
+        },
+        {
+          "raf": 93514.5,
+          "passMs": 5.8982399999999995,
+          "passCount": 2,
+          "gpuSpanMs": 5.898240000009537
+        },
+        {
+          "raf": 93532.6,
+          "passMs": 5.8982399999999995,
+          "passCount": 2,
+          "gpuSpanMs": 5.963775992393494
+        },
+        {
+          "raf": 93550.7,
+          "passMs": 5.832704,
+          "passCount": 2,
+          "gpuSpanMs": 5.898240000009537
+        },
+        {
+          "raf": 93567.8,
+          "passMs": 5.963775999999999,
+          "passCount": 2,
+          "gpuSpanMs": 5.963775992393494
+        },
+        {
+          "raf": 93585.8,
+          "passMs": 6.029312,
+          "passCount": 2,
+          "gpuSpanMs": 6.094847992062569
+        },
+        {
+          "raf": 93604,
+          "passMs": 6.029312,
+          "passCount": 2,
+          "gpuSpanMs": 6.029311999678612
+        },
+        {
+          "raf": 93622,
+          "passMs": 6.094848,
+          "passCount": 2,
+          "gpuSpanMs": 6.09484800696373
+        },
+        {
+          "raf": 93640,
+          "passMs": 5.8982399999999995,
+          "passCount": 2,
+          "gpuSpanMs": 5.963776007294655
+        },
+        {
+          "raf": 93658.1,
+          "passMs": 6.029312,
+          "passCount": 2,
+          "gpuSpanMs": 6.029311999678612
+        }
+      ],
+      "medianCpuMs": 1.1000000014901161,
+      "medianActiveGpuMs": 5.963775999999999,
+      "medianGpuSpanMs": 5.963776007294655
+    }
+  },
+  "comparison": {
+    "0": {
+      "staticMeanAbsoluteDisplayChange": 0.3005464480874317,
+      "nearMeanAbsoluteDisplayChange": 0.3524590163934426
+    },
+    "1": {
+      "staticMeanAbsoluteDisplayChange": 0.48138297872340424,
+      "nearMeanAbsoluteDisplayChange": 0.5638297872340425
+    },
+    "2": {
+      "staticMeanAbsoluteDisplayChange": 0.5519379844961241,
+      "nearMeanAbsoluteDisplayChange": 0.627906976744186
+    },
+    "3": {
+      "staticMeanAbsoluteDisplayChange": 0.25,
+      "nearMeanAbsoluteDisplayChange": 0.48148148148148145
+    },
+    "5": {
+      "staticMeanAbsoluteDisplayChange": 0.3344407530454042,
+      "nearMeanAbsoluteDisplayChange": 0.37763012181616834
+    },
+    "9": {
+      "staticMeanAbsoluteDisplayChange": 0.49063670411985016,
+      "nearMeanAbsoluteDisplayChange": 0.6666666666666666
+    },
+    "12": {
+      "staticMeanAbsoluteDisplayChange": 0.41830065359477125,
+      "nearMeanAbsoluteDisplayChange": 0.46895424836601307
+    },
+    "14": {
+      "staticMeanAbsoluteDisplayChange": 0.3162393162393162,
+      "nearMeanAbsoluteDisplayChange": 0.4888888888888889
+    },
+    "16": {
+      "staticMeanAbsoluteDisplayChange": 0.4166666666666667,
+      "nearMeanAbsoluteDisplayChange": 0.6285714285714286
+    }
+  }
+}
