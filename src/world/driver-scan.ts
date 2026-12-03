@@ -1,8 +1,35 @@
-import { BufferGeometry, Mesh, MeshPhysicalMaterial, SRGBColorSpace, TextureLoader } from 'three';
+import { BufferGeometry, CanvasTexture, DataTexture, Mesh, MeshPhysicalMaterial, SRGBColorSpace, Texture, TextureLoader } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const directory='/assets/driver/';
 let scan:Mesh<BufferGeometry,MeshPhysicalMaterial>|undefined;
+
+function copySpecularMask(rgba: Uint8Array | Uint8ClampedArray) {
+  for (let i = 0; i < rgba.length; i += 4) rgba[i + 3] = rgba[i];
+}
+
+// The photographed specular map is grayscale. Three reads intensity from
+// alpha, which is uniformly opaque in the source JPEG.
+function skinSpecularMap(source: Texture<HTMLImageElement>) {
+  if (!source.image) return source; // Geometry-only consumers omit image data.
+  if (source instanceof DataTexture) {
+    // The offscreen loader supplies already-decoded RGBA bytes.
+    const pixels = new Uint8Array(source.image.data as Uint8Array);
+    copySpecularMask(pixels);
+    source.image = { ...source.image, data: pixels };
+    source.needsUpdate = true;
+    return source;
+  }
+  const mask = document.createElement('canvas');
+  mask.width = source.image.width;
+  mask.height = source.image.height;
+  const context = mask.getContext('2d')!;
+  context.drawImage(source.image, 0, 0);
+  const pixels = context.getImageData(0, 0, mask.width, mask.height);
+  copySpecularMask(pixels.data);
+  context.putImageData(pixels, 0, 0);
+  return new CanvasTexture(mask);
+}
 
 /** The source bust includes shoulders. Keep its face and neck above the shirt collar. */
 export async function prepareDriverScan(bytes?:ArrayBuffer) {
@@ -35,7 +62,7 @@ export async function prepareDriverScan(bytes?:ArrayBuffer) {
   }
   g.computeBoundingBox();g.computeBoundingSphere();
   albedo.colorSpace=SRGBColorSpace;
-  const skin=new MeshPhysicalMaterial({map:albedo,normalMap:normal,roughness:.61,specularIntensity:.46,specularIntensityMap:specular});
+  const skin=new MeshPhysicalMaterial({map:albedo,normalMap:normal,roughness:.61,specularIntensity:.46,specularIntensityMap:skinSpecularMap(specular)});
   skin.normalScale.set(.60,.60);skin.name='Lee Perry-Smith photographic skin';
   scan=new Mesh(g,skin);scan.castShadow=scan.receiveShadow=true;
 }
