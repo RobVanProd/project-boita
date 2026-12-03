@@ -91,17 +91,35 @@ def build(folder, out, texture_out=None, car_overhand=False):
     # Index above little finger. Back of the hand runs from the forearm towards
     # the outside of the rim. The palm then turns forward behind the wheel.
     gripAcross = np.array([.06, 1., .19])
-    # The launch uses the original grip. In the car the wrist approaches the
-    # outer rim from the driver side; the thumb opposes the curled fingers.
+    # Seat the donor's middle knuckle just over the driver-facing surface.
+    # Derive the wrist from the full measured metacarpal rather than reusing an
+    # earlier grip origin. The dorsal plane faces the camera (wheel-local -Z).
     if car_overhand:
-        target_distal = [-.24, .05, .97]
-        origin = np.array([.050, -.002, -.100])
+        target_distal = [.88, .36, .29]
+        gripAcross = np.array([-.32, .95, -.06])
+        rotation = frame(np.array(target_distal), gripAcross) @ frame(distal, across).T
+        origin = np.array([.011, .006, -.029]) - rotation @ distal
     else:
-        target_distal = [.49, .05, .87]
+        rotation = frame(np.array([.49, .05, .87]), gripAcross) @ frame(distal, across).T
         origin = np.array([-.012, -.002, -.084])
-    rotation = frame(np.array(target_distal), gripAcross) @ frame(distal, across).T
     def palm(p):
         return (p - wrist) @ rotation.T + origin
+
+    if car_overhand:
+        # Oppose the four fingers with the inner, driver-side thumb pad. Solve
+        # the two proximal links to a chosen distal approach, at donor lengths.
+        thumb_base = palm(joint('finger1-1'))
+        lengths = [np.linalg.norm(joint(f'finger1-{i}', 'tail') - joint(f'finger1-{i}')) for i in (1,2,3)]
+        thumb_tip = np.array([-.022, .052, -.014])
+        thumb_ip = thumb_tip - lengths[2] * unit(np.array([.55,.60,.58]))
+        line = thumb_ip - thumb_base
+        reach = np.linalg.norm(line)
+        axis = unit(line)
+        along = (lengths[0]**2 - lengths[1]**2 + reach**2) / (2 * reach)
+        pole = np.array([-.6,.2,.77])
+        perpendicular = unit(pole - axis*np.dot(axis,pole))
+        thumb_mcp = thumb_base + along*axis + np.sqrt(lengths[0]**2 - along**2) * perpendicular
+        thumb_chain = [thumb_base, thumb_mcp, thumb_ip, thumb_tip]
 
     posed = np.zeros_like(xyz)
     totals = np.zeros(len(xyz))
@@ -135,6 +153,8 @@ def build(folder, out, texture_out=None, car_overhand=False):
                 angular_step = np.arccos(np.clip((radius**2+target_radius**2-chord**2)/(2*radius*target_radius),-1,1))
                 next_angle = np.arctan2(z,x) + (-1 if digit == 1 else 1)*angular_step
                 direction = unit(np.array([target_radius*np.cos(next_angle)-x,ystep,target_radius*np.sin(next_angle)-z]))
+                if car_overhand and digit == 1:
+                    direction = unit(thumb_chain[k]-thumb_chain[k-1])
                 if k == segment:
                     twist = frame(direction,gripAcross) @ frame(delta,across).T
                     moved = (xyz[indices]-src) @ twist.T + head

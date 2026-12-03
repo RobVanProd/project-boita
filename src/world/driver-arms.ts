@@ -56,7 +56,7 @@ function gripTrack(profile:ReturnType<typeof steeringRimProfile>,contact:Vector3
 /** Bind-pose skin shared by the car and launch. All points are in the seated operator's frame. */
 export function anatomicalArm(shoulder:Vector3,elbow:Vector3,wrist:Vector3,centre:Vector3,orientation:Quaternion,side:number,handPose:Pick<typeof grip,'positions'>=grip) {
   const axis = wrist.clone().sub(elbow), normal = axis.clone().normalize();
-  const across = new Vector3(.06,1,.19).applyQuaternion(orientation);
+  const across = (handPose===grip?new Vector3(.06,1,.19):new Vector3(-.32*side,.95,-.06)).applyQuaternion(orientation);
   across.addScaledVector(normal,-normal.dot(across)).normalize();
   const depth = normal.clone().cross(across).multiplyScalar(side);
   const humerus = elbow.clone().sub(shoulder);
@@ -149,16 +149,17 @@ export function fitDriverArms(parent:Group,pivot:Group,shirt:MeshStandardMateria
   const releaseMaterial=()=>{if(--liveArms===0)armSkinMaterial.dispose();};
   const arms=[-1,1].map(side=>{
     const high=side>0,shoulder=new Vector3(side*.174+(high?.005:0),high?.858:.844,high?.436:.416);
-    const elbowRest=new Vector3(side*(high?.236:.239),high?.704:.662,high?.667:.654);
-    const guess=new Vector3(high?.112:-.161,high?.842:.759,high?.989:.956);
+    const elbowRest=new Vector3(side*(high?.158:.163),high?.704:.689,high?.667:.654);
+    const guess=new Vector3(high?.108:-.112,high?.842:.833,high?.989:.981);
     const wheelLocal=closest(points,guess.clone().sub(pivot.position).applyQuaternion(inverse));
     const anchor=wheelLocal.clone().applyQuaternion(rest).add(pivot.position);
     const track=gripTrack(profile,wheelLocal),delta=new Quaternion(),feedRotation=new Quaternion();
     const centre=track.centre.clone().applyQuaternion(rest).add(pivot.position);
     const angle=track.neutralTangent-Math.PI/2+(side<0?Math.PI:0);
-    // The car bind starts outside the rim. Its fingers wrap around the far
-    // side of the tube and the thumb opposes them on the driver's side.
-    const orientation=rest.clone().multiply(new Quaternion().setFromAxisAngle(steeringAxis,angle));
+    // The donor grip uses -Z towards the driver. The imported wheel faces
+    // the driver with +Z. Turn the contact frame about its radial X axis.
+    const orientation=rest.clone().multiply(new Quaternion().setFromAxisAngle(steeringAxis,angle))
+      .multiply(new Quaternion().setFromAxisAngle(new Vector3(1,0,0),Math.PI));
     const wristOffset=new Vector3(overhand.wrist[0]*side,overhand.wrist[1],overhand.wrist[2])
       .applyQuaternion(orientation).add(centre).sub(anchor);
     const wristRest=anchor.clone().add(wristOffset),humerus=shoulder.distanceTo(elbowRest),radius=elbowRest.distanceTo(wristRest);
