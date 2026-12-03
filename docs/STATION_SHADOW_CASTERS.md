@@ -60,7 +60,22 @@ The clean b8960cf build names the instance-matrix buffer inside the renderer. It
 | Distinct full descriptors before first interaction | 339 | 87 |
 | During the registered 120 poses | 4 | 0 |
 
-The readback establishes that the actual builder eliminated the four first-use shadow requests on this route while preserving the sampled shadow maps. Pacing must be scored from the separately recorded ordinary traversals. Repeat the observer using `builder-depth SOURCE_SHA BUNDLE_SHA` after the URL and output directory. [Builder request inventory](media/coastal-d1c0706/station-casters/builder-b896-caster-programs.json.gz)
+The ordinary WebGPU renderer assigns each anonymous instance matrix a stable name within its vertex builder. Three.js still selects its bindings and buffer values. The registered route eliminated all four first-use shadow requests and preserved the sampled depth maps. Repeat the observer using `builder-depth SOURCE_SHA BUNDLE_SHA` after the URL and output directory. [Renderer change](../src/renderer/shadow-instance-uniforms.ts) · [Builder request inventory](media/coastal-d1c0706/station-casters/builder-b896-caster-programs.json.gz)
+
+### Ordinary foreground station comparison
+
+The clean d1c0706 and b8960cf builds ran in fresh foreground Chrome processes at native 1920 × 1080 High on the RX 7800 XT. Each process recorded one first-playable traversal and three repeats after the full route rendered. All 480 camera, traffic and vehicle detail witnesses matched. Both displayed the same production close pickup panels. These two runs used the pacing recorder with the shader and depth observers absent. The pacing statistics use all 119 intervals of each traversal and the nearest rank for percentile values. [Prior build raw intervals and witness data](media/coastal-d1c0706/station-casters/program-control-pace.json.gz) · [Stable-name build raw intervals and witness data](media/coastal-d1c0706/station-casters/program-stable-pace.json.gz)
+
+| Traversal | Prior fps | Stable-name fps | Prior p95 / p99 / max, ms | Stable-name p95 / p99 / max, ms |
+| --- | ---: | ---: | ---: | ---: |
+| First controllable | 26.94 | 26.74 | 50.1 / 67.1 / 83.4 | 50.1 / 66.6 / 66.7 |
+| Warm 1 | 28.91 | 28.67 | 50.0 / 50.0 / 50.1 | 50.0 / 50.0 / 50.1 |
+| Warm 2 | 29.14 | 28.91 | 50.1 / 50.1 / 50.2 | 50.0 / 50.0 / 50.1 |
+| Warm 3 | 26.35 | 29.02 | 50.1 / 50.1 / 66.9 | 50.0 / 50.1 / 50.1 |
+
+In this pair, navigation to station interactivity went from 44.797 to 39.113 s. The validated first draw went from 28.649 to 24.055 s, with the settled draw falling from 2.272 to 1.064 s. The 16.7 ms median idle callback period was the same in both processes. The station still exceeds its first-playable percentile limits and the warm frame-time limit. This pair gives one observation of the peak and loading improvement. The earlier 100 ms ordinary peak was absent from both runs.
+
+For the pacing comparison use the recorder from source d1c0706 in a clean checkout with its dependencies, passing each local production URL and a fresh results directory followed by `pace foreground first-playable`. Pin the compiled bytes for both runs using the digests in the archived witness data. [Pacing recorder](https://github.com/RobVanProd/project-boita/blob/d1c0706a343cef6be82ef2d7657b63ebb564c213/bench/transport/submission-study.mjs)
 
 ## Registered native test
 
