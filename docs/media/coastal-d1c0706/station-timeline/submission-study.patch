@@ -1,0 +1,91 @@
+diff --git a/bench/transport/submission-study.mjs b/bench/transport/submission-study.mjs
+index 4b497d5..e76d20d 100644
+--- a/bench/transport/submission-study.mjs
++++ b/bench/transport/submission-study.mjs
+@@ -5,13 +5,17 @@ import {createHash} from 'node:crypto';
+ import {once} from 'node:events';
+ import path from 'node:path';
+ import {installSubmissionAudit} from './submission-instrument.mjs';
++import {startStationTimeline} from './station-timeline.mjs';
++import {saveDawnCapture} from './startup-beauty/dawn.mjs';
+
+ const [base,out,mode='trace',presentation='headless',variant='ordinary']=process.argv.slice(2);
+ if (!['ordinary','stills','prepare-launch','prepare-control','first-playable','first-default'].includes(variant)) throw Error('Unknown trial option');
+-if(!['trace','pace','still'].includes(mode)||!['foreground','headless'].includes(presentation)||!out) {
+-  throw Error('Usage: node bench/transport/submission-study.mjs URL OUTPUT trace|pace|still foreground|headless');
++if(!['trace','pace','still','timeline'].includes(mode)||!['foreground','headless'].includes(presentation)||!out) {
++  throw Error('Usage: node bench/transport/submission-study.mjs URL OUTPUT trace|pace|still|timeline foreground|headless');
+ }
+ const firstUse = variant === 'first-playable' || variant === 'first-default';
++if(mode==='timeline' && (variant!=='first-playable' || presentation!=='foreground'))
++  throw Error('The station timeline requires the foreground first-playable route');
+ const url=new URL(base);
+ if(!['localhost','127.0.0.1'].includes(url.hostname))throw Error('Native loopback preview required');
+ url.searchParams.set('transportFixture','1');
+@@ -114,16 +118,18 @@ try{
+     await page.evaluate(async()=>{for(let i=0;i<64;i++){await new Promise(requestAnimationFrame);window.__submissionStep(0)}});
+   }
+   const cdp=await page.context().newCDPSession(page);
++  if(mode==='timeline')await startStationTimeline(cdp);
+   if(mode==='trace'){
+     await page.evaluate(installSubmissionAudit);
+     await cdp.send('Tracing.start',{categories:'blink.user_timing,v8,devtools.timeline,disabled-by-default-v8.gc',transferMode:'ReturnAsStream'});
+   }
+   const report=await page.evaluate(async({r,mode,variant})=>{
+     const frames=[],witnesses=[],photos={},observerRows=[],queueCompletions=[],pending=[];
++    const timeline=mode==='timeline';
+     let firstRenderedCamera;
+-    const observer=mode==='trace'?new PerformanceObserver(list=>{for(const e of list.getEntries())observerRows.push({type:e.entryType,start:e.startTime,ms:e.duration})}):null;
++    const observer=mode==='trace'||timeline?new PerformanceObserver(list=>{for(const e of list.getEntries())observerRows.push({type:e.entryType,start:e.startTime,ms:e.duration})}):null;
+     observer?.observe({entryTypes:['longtask','long-animation-frame']});
+-    for(let run=0;run<(mode==='pace'?4:1);run++){
++    for(let run=0;run<(mode==='pace'?4:timeline?2:1);run++){
+       if(run){window.__BIOTA_TRANSPORT__.pipeline.resetHistory();for(let i=0;i<16;i++){await new Promise(requestAnimationFrame);window.__submissionStep(0)}}
+       const route=mode==='still'?[0,44,83,119]:Array.from({length:r.frames},(_,i)=>i);
+       let prev;
+@@ -132,9 +138,14 @@ try{
+           window.__BIOTA_TRANSPORT__.pipeline.resetHistory();window.__BIOTA_TRANSPORT__.pipeline.temporal._jitterIndex=0;
+           for(let n=0;n<64;n++){await new Promise(requestAnimationFrame);window.__submissionStep(i)}
+         }
+-        const wall=await new Promise(requestAnimationFrame);
++        const sampled=timeline && (i<=3 || (i>=70 && i<=93) || i>=110);
++        const mark=sampled ? phase=>performance.mark('station-lap-'+run+'-frame-'+i+'-'+phase).startTime : null;
++        if(sampled)mark('request');
++        const wall=sampled ? await new Promise(resolve=>requestAnimationFrame(stamp=>{mark('callback');resolve(stamp)}))
++          : await new Promise(requestAnimationFrame);
+         if(mode==='trace'){performance.mark('station-frame-'+i);window.__submissionAudit.begin(i);}
+         const state=window.__submissionStep(i);
++        if(sampled)mark('issued');
+         if (run===0 && i===0) {
+           const camera=window.__BIOTA_TRANSPORT__.camera;
+           firstRenderedCamera={world:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),fov:camera.fov};
+@@ -148,10 +159,21 @@ try{
+         const counts=mode==='trace'?window.__submissionAudit.end():null;
+         frames.push({run,frame:i,raf:wall,interval:prev===undefined?null:wall-prev,...state,...(counts?{counts}:{})});prev=wall;
+         witnesses.push(window.__submissionState());
++        if(sampled){
++          mark('witness');
++          // Queue callbacks can arrive after native completion while the main thread is busy.
++          if(i===73||i===113||i===114){
++            const queuedAt=mark('fence-request');
++            pending.push(window.__BIOTA_TRANSPORT__.renderer.backend.device.queue.onSubmittedWorkDone().then(()=>{
++              queueCompletions.push({run,frame:i,queuedAt,completedAt:mark('fence-delivery')});
++            }));
++          }
++        }
+         if(mode==='still') photos[i]=window.__BIOTA_TRANSPORT__.renderer.domElement.toDataURL('image/png').split(',')[1];
+       }
+     }
+     await new Promise(requestAnimationFrame);
++    if(timeline && observer)for(const e of observer.takeRecords())observerRows.push({type:e.entryType,start:e.startTime,ms:e.duration});
+     observer?.disconnect();
+     await Promise.all(pending);
+     if(variant==='stills'){
+@@ -165,6 +187,7 @@ try{
+     return {frames,witnesses,photos,firstRenderedCamera,long:observerRows,queueCompletions,audit:window.__submissionAudit?.finish(),
+       focused:document.hasFocus(),visibility:document.visibilityState,focusChanges:window.__stationFocusChanges??[]};
+   },{r:recipe,mode,variant});
++  if(mode==='timeline')await saveDawnCapture(cdp,path.join(out,'station-native-events.json.gz'));
+   if(mode==='trace'){
+     const completed=once(cdp,'Tracing.tracingComplete');await cdp.send('Tracing.end');const [{stream}]=await completed;
+     let trace='';for(;;){const x=await cdp.send('IO.read',{handle:stream});trace+=x.data;if(x.eof)break;}

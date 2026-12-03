@@ -1,0 +1,2286 @@
+{
+  "bundle": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+  "recipe": "3aba1d17aa3b85a076514ca417c43ccae25d335014c12a8808eb2f0b5fe2b48f",
+  "registeredFingerprints": 240,
+  "focusChanges": [],
+  "samples": [
+    {
+      "lap": 0,
+      "frame": 0,
+      "intervalMs": null,
+      "requestToDelivery": {
+        "wallMs": 15.885,
+        "rendererMainTaskUnionMs": 0.272
+      },
+      "currentIssue": {
+        "wallMs": 39.495,
+        "rendererMainTaskUnionMs": 39.495,
+        "gpuServiceDawnCommandsUnionMs": 9.22,
+        "gpuServiceQueueSubmitUnionMs": 4.465,
+        "gpuServiceD3d12RecordingUnionMs": 2.625
+      },
+      "currentWitness": {
+        "wallMs": 0.153,
+        "rendererMainTaskUnionMs": 0.153,
+        "gpuServiceDawnCommandsUnionMs": 0.151
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 1,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.414,
+        "rendererMainTaskUnionMs": 0.368,
+        "gpuServiceDawnCommandsUnionMs": 0.412
+      },
+      "currentIssue": {
+        "wallMs": 50.059,
+        "rendererMainTaskUnionMs": 50.059,
+        "gpuServiceDawnCommandsUnionMs": 36.888,
+        "gpuServiceQueueSubmitUnionMs": 6.577,
+        "gpuServiceD3d12RecordingUnionMs": 3.698,
+        "rendererGcUnionMs": 1.222,
+        "gpuServicePipelineUnionMs": 24.943,
+        "gpuServiceDxcUnionMs": 23.516
+      },
+      "currentWitness": {
+        "wallMs": 0.062,
+        "rendererMainTaskUnionMs": 0.062,
+        "gpuServiceDawnCommandsUnionMs": 0.062,
+        "gpuServicePipelineUnionMs": 0.062,
+        "gpuServiceDxcUnionMs": 0.062
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.428,
+        "rendererMainTaskUnionMs": 0.382,
+        "gpuServiceDawnCommandsUnionMs": 0.426
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 2,
+      "intervalMs": 50,
+      "requestToDelivery": {
+        "wallMs": 0.838,
+        "rendererMainTaskUnionMs": 0.711,
+        "gpuServiceDawnCommandsUnionMs": 0.838,
+        "gpuServicePipelineUnionMs": 0.838,
+        "gpuServiceDxcUnionMs": 0.838
+      },
+      "currentIssue": {
+        "wallMs": 39.242,
+        "rendererMainTaskUnionMs": 39.242,
+        "gpuServiceDawnCommandsUnionMs": 26.882,
+        "gpuServiceQueueSubmitUnionMs": 11.934,
+        "gpuServiceD3d12RecordingUnionMs": 6.807,
+        "rendererGcUnionMs": 1.352,
+        "gpuServicePipelineUnionMs": 0.645,
+        "gpuServiceDxcUnionMs": 0.14
+      },
+      "currentWitness": {
+        "wallMs": 0.054,
+        "rendererMainTaskUnionMs": 0.054,
+        "gpuServiceDawnCommandsUnionMs": 0.054
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.85,
+        "rendererMainTaskUnionMs": 0.723,
+        "gpuServiceDawnCommandsUnionMs": 0.85,
+        "gpuServicePipelineUnionMs": 0.85,
+        "gpuServiceDxcUnionMs": 0.85
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 3,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.708,
+        "rendererMainTaskUnionMs": 0.536,
+        "gpuServiceDawnCommandsUnionMs": 0.702
+      },
+      "currentIssue": {
+        "wallMs": 33.791,
+        "rendererMainTaskUnionMs": 33.791,
+        "gpuServiceDawnCommandsUnionMs": 14.831,
+        "gpuServiceQueueSubmitUnionMs": 8.305,
+        "gpuServiceD3d12RecordingUnionMs": 4.669
+      },
+      "currentWitness": {
+        "wallMs": 0.05,
+        "rendererMainTaskUnionMs": 0.05,
+        "gpuServiceDawnCommandsUnionMs": 0.05
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.717,
+        "rendererMainTaskUnionMs": 0.545,
+        "gpuServiceDawnCommandsUnionMs": 0.711
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 70,
+      "intervalMs": 33.39999999999418,
+      "requestToDelivery": {
+        "wallMs": 0.692,
+        "rendererMainTaskUnionMs": 0.529,
+        "gpuServiceDawnCommandsUnionMs": 0.689
+      },
+      "currentIssue": {
+        "wallMs": 29.456,
+        "rendererMainTaskUnionMs": 29.456,
+        "gpuServiceDawnCommandsUnionMs": 13.175,
+        "gpuServiceQueueSubmitUnionMs": 6.941,
+        "gpuServiceD3d12RecordingUnionMs": 4.033
+      },
+      "currentWitness": {
+        "wallMs": 0.042,
+        "rendererMainTaskUnionMs": 0.042,
+        "gpuServiceDawnCommandsUnionMs": 0.042
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 71,
+      "intervalMs": 16.60000000000582,
+      "requestToDelivery": {
+        "wallMs": 0.642,
+        "rendererMainTaskUnionMs": 0.481,
+        "gpuServiceDawnCommandsUnionMs": 0.634
+      },
+      "currentIssue": {
+        "wallMs": 45.636,
+        "rendererMainTaskUnionMs": 45.636,
+        "gpuServiceDawnCommandsUnionMs": 16.304,
+        "gpuServiceQueueSubmitUnionMs": 8.487,
+        "gpuServiceD3d12RecordingUnionMs": 4.727,
+        "rendererGcUnionMs": 0.898
+      },
+      "currentWitness": {
+        "wallMs": 0.041,
+        "rendererMainTaskUnionMs": 0.041,
+        "gpuServiceDawnCommandsUnionMs": 0.041
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.649,
+        "rendererMainTaskUnionMs": 0.488,
+        "gpuServiceDawnCommandsUnionMs": 0.641
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 72,
+      "intervalMs": 50,
+      "requestToDelivery": {
+        "wallMs": 0.707,
+        "rendererMainTaskUnionMs": 0.541,
+        "gpuServiceDawnCommandsUnionMs": 0.703
+      },
+      "currentIssue": {
+        "wallMs": 32.797,
+        "rendererMainTaskUnionMs": 32.797,
+        "gpuServiceDawnCommandsUnionMs": 19.53,
+        "gpuServiceQueueSubmitUnionMs": 9.589,
+        "gpuServiceD3d12RecordingUnionMs": 5.556
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.715,
+        "rendererMainTaskUnionMs": 0.549,
+        "gpuServiceDawnCommandsUnionMs": 0.711
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 73,
+      "intervalMs": 33.39999999999418,
+      "requestToDelivery": {
+        "wallMs": 0.686,
+        "rendererMainTaskUnionMs": 0.513,
+        "gpuServiceDawnCommandsUnionMs": 0.681
+      },
+      "currentIssue": {
+        "wallMs": 54.908,
+        "rendererMainTaskUnionMs": 54.908,
+        "gpuServiceDawnCommandsUnionMs": 16.752,
+        "gpuServiceQueueSubmitUnionMs": 8.164,
+        "gpuServiceD3d12RecordingUnionMs": 4.546,
+        "rendererGcUnionMs": 0.977
+      },
+      "currentWitness": {
+        "wallMs": 0.053,
+        "rendererMainTaskUnionMs": 0.053,
+        "gpuServiceDawnCommandsUnionMs": 0.052
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.694,
+        "rendererMainTaskUnionMs": 0.521,
+        "gpuServiceDawnCommandsUnionMs": 0.689
+      },
+      "queueJavaScriptDelivery": {
+        "wallMs": 87.564,
+        "rendererMainTaskUnionMs": 87.103,
+        "gpuServiceDawnCommandsUnionMs": 36.065,
+        "gpuServiceQueueSubmitUnionMs": 16.827,
+        "gpuServiceD3d12RecordingUnionMs": 9.216,
+        "rendererGcUnionMs": 0.801
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 74,
+      "intervalMs": 50,
+      "requestToDelivery": {
+        "wallMs": 0.843,
+        "rendererMainTaskUnionMs": 0.652,
+        "gpuServiceDawnCommandsUnionMs": 0.837
+      },
+      "currentIssue": {
+        "wallMs": 53.315,
+        "rendererMainTaskUnionMs": 53.315,
+        "gpuServiceDawnCommandsUnionMs": 18.425,
+        "gpuServiceQueueSubmitUnionMs": 8.383,
+        "gpuServiceD3d12RecordingUnionMs": 4.512,
+        "rendererGcUnionMs": 0.801
+      },
+      "currentWitness": {
+        "wallMs": 0.037,
+        "rendererMainTaskUnionMs": 0.037,
+        "gpuServiceDawnCommandsUnionMs": 0.037
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.891,
+        "rendererMainTaskUnionMs": 0.7,
+        "gpuServiceDawnCommandsUnionMs": 0.885
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 75,
+      "intervalMs": 66.60000000000582,
+      "requestToDelivery": {
+        "wallMs": 0.816,
+        "rendererMainTaskUnionMs": 0.618,
+        "gpuServiceDawnCommandsUnionMs": 0.807
+      },
+      "currentIssue": {
+        "wallMs": 32.208,
+        "rendererMainTaskUnionMs": 32.208,
+        "gpuServiceDawnCommandsUnionMs": 15.622,
+        "gpuServiceQueueSubmitUnionMs": 8.444,
+        "gpuServiceD3d12RecordingUnionMs": 4.704
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.825,
+        "rendererMainTaskUnionMs": 0.627,
+        "gpuServiceDawnCommandsUnionMs": 0.816
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 76,
+      "intervalMs": 33.39999999999418,
+      "requestToDelivery": {
+        "wallMs": 0.789,
+        "rendererMainTaskUnionMs": 0.544,
+        "gpuServiceDawnCommandsUnionMs": 0.777
+      },
+      "currentIssue": {
+        "wallMs": 37.223,
+        "rendererMainTaskUnionMs": 37.223,
+        "gpuServiceDawnCommandsUnionMs": 16.137,
+        "gpuServiceQueueSubmitUnionMs": 7.931,
+        "gpuServiceD3d12RecordingUnionMs": 4.593,
+        "rendererGcUnionMs": 0.866
+      },
+      "currentWitness": {
+        "wallMs": 0.037,
+        "rendererMainTaskUnionMs": 0.037,
+        "gpuServiceDawnCommandsUnionMs": 0.037
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.797,
+        "rendererMainTaskUnionMs": 0.552,
+        "gpuServiceDawnCommandsUnionMs": 0.785
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 77,
+      "intervalMs": 33.200000000004366,
+      "requestToDelivery": {
+        "wallMs": 0.738,
+        "rendererMainTaskUnionMs": 0.555,
+        "gpuServiceDawnCommandsUnionMs": 0.733
+      },
+      "currentIssue": {
+        "wallMs": 35.999,
+        "rendererMainTaskUnionMs": 35.999,
+        "gpuServiceDawnCommandsUnionMs": 17.941,
+        "gpuServiceQueueSubmitUnionMs": 8.005,
+        "gpuServiceD3d12RecordingUnionMs": 4.642
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.746,
+        "rendererMainTaskUnionMs": 0.563,
+        "gpuServiceDawnCommandsUnionMs": 0.741
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 78,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.752,
+        "rendererMainTaskUnionMs": 0.573,
+        "gpuServiceDawnCommandsUnionMs": 0.752,
+        "gpuServiceQueueSubmitUnionMs": 0.728,
+        "gpuServiceD3d12RecordingUnionMs": 0.124
+      },
+      "currentIssue": {
+        "wallMs": 34.401,
+        "rendererMainTaskUnionMs": 34.401,
+        "gpuServiceDawnCommandsUnionMs": 13.383,
+        "gpuServiceQueueSubmitUnionMs": 7.062,
+        "gpuServiceD3d12RecordingUnionMs": 4.314
+      },
+      "currentWitness": {
+        "wallMs": 0.043,
+        "rendererMainTaskUnionMs": 0.043,
+        "gpuServiceDawnCommandsUnionMs": 0.043
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.76,
+        "rendererMainTaskUnionMs": 0.581,
+        "gpuServiceDawnCommandsUnionMs": 0.76,
+        "gpuServiceQueueSubmitUnionMs": 0.728,
+        "gpuServiceD3d12RecordingUnionMs": 0.124
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 79,
+      "intervalMs": 33.299999999995634,
+      "requestToDelivery": {
+        "wallMs": 0.688,
+        "rendererMainTaskUnionMs": 0.513,
+        "gpuServiceDawnCommandsUnionMs": 0.683
+      },
+      "currentIssue": {
+        "wallMs": 32.024,
+        "rendererMainTaskUnionMs": 32.024,
+        "gpuServiceDawnCommandsUnionMs": 17.641,
+        "gpuServiceQueueSubmitUnionMs": 9.009,
+        "gpuServiceD3d12RecordingUnionMs": 5.056,
+        "rendererGcUnionMs": 0.798
+      },
+      "currentWitness": {
+        "wallMs": 0.057,
+        "rendererMainTaskUnionMs": 0.057,
+        "gpuServiceDawnCommandsUnionMs": 0.057
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.696,
+        "rendererMainTaskUnionMs": 0.521,
+        "gpuServiceDawnCommandsUnionMs": 0.691
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 80,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.674,
+        "rendererMainTaskUnionMs": 0.509,
+        "gpuServiceDawnCommandsUnionMs": 0.669
+      },
+      "currentIssue": {
+        "wallMs": 31.173,
+        "rendererMainTaskUnionMs": 31.173,
+        "gpuServiceDawnCommandsUnionMs": 18.675,
+        "gpuServiceQueueSubmitUnionMs": 9.226,
+        "gpuServiceD3d12RecordingUnionMs": 4.874
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.037
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.682,
+        "rendererMainTaskUnionMs": 0.517,
+        "gpuServiceDawnCommandsUnionMs": 0.676
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 81,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.705,
+        "rendererMainTaskUnionMs": 0.537,
+        "gpuServiceDawnCommandsUnionMs": 0.703,
+        "gpuServiceQueueSubmitUnionMs": 0.077
+      },
+      "currentIssue": {
+        "wallMs": 38.397,
+        "rendererMainTaskUnionMs": 38.397,
+        "gpuServiceDawnCommandsUnionMs": 14.502,
+        "gpuServiceQueueSubmitUnionMs": 8.321,
+        "gpuServiceD3d12RecordingUnionMs": 4.409,
+        "rendererGcUnionMs": 0.839
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.712,
+        "rendererMainTaskUnionMs": 0.544,
+        "gpuServiceDawnCommandsUnionMs": 0.71,
+        "gpuServiceQueueSubmitUnionMs": 0.077
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 82,
+      "intervalMs": 50,
+      "requestToDelivery": {
+        "wallMs": 0.732,
+        "rendererMainTaskUnionMs": 0.557,
+        "gpuServiceDawnCommandsUnionMs": 0.728
+      },
+      "currentIssue": {
+        "wallMs": 31.445,
+        "rendererMainTaskUnionMs": 31.445,
+        "gpuServiceDawnCommandsUnionMs": 16.917,
+        "gpuServiceQueueSubmitUnionMs": 7.999,
+        "gpuServiceD3d12RecordingUnionMs": 4.432
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.74,
+        "rendererMainTaskUnionMs": 0.565,
+        "gpuServiceDawnCommandsUnionMs": 0.736
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 83,
+      "intervalMs": 16.69999999999709,
+      "requestToDelivery": {
+        "wallMs": 0.682,
+        "rendererMainTaskUnionMs": 0.517,
+        "gpuServiceDawnCommandsUnionMs": 0.679
+      },
+      "currentIssue": {
+        "wallMs": 32.129,
+        "rendererMainTaskUnionMs": 32.129,
+        "gpuServiceDawnCommandsUnionMs": 17.389,
+        "gpuServiceQueueSubmitUnionMs": 8.23,
+        "gpuServiceD3d12RecordingUnionMs": 4.574
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.689,
+        "rendererMainTaskUnionMs": 0.524,
+        "gpuServiceDawnCommandsUnionMs": 0.686
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 84,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.716,
+        "rendererMainTaskUnionMs": 0.541,
+        "gpuServiceDawnCommandsUnionMs": 0.71
+      },
+      "currentIssue": {
+        "wallMs": 36.159,
+        "rendererMainTaskUnionMs": 36.159,
+        "gpuServiceDawnCommandsUnionMs": 16.107,
+        "gpuServiceQueueSubmitUnionMs": 8.255,
+        "gpuServiceD3d12RecordingUnionMs": 4.642,
+        "rendererGcUnionMs": 0.828
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.724,
+        "rendererMainTaskUnionMs": 0.549,
+        "gpuServiceDawnCommandsUnionMs": 0.718
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 85,
+      "intervalMs": 49.900000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.735,
+        "rendererMainTaskUnionMs": 0.55,
+        "gpuServiceDawnCommandsUnionMs": 0.732
+      },
+      "currentIssue": {
+        "wallMs": 33.659,
+        "rendererMainTaskUnionMs": 33.659,
+        "gpuServiceDawnCommandsUnionMs": 15.556,
+        "gpuServiceQueueSubmitUnionMs": 7.497,
+        "gpuServiceD3d12RecordingUnionMs": 4.371
+      },
+      "currentWitness": {
+        "wallMs": 0.04,
+        "rendererMainTaskUnionMs": 0.04,
+        "gpuServiceDawnCommandsUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.743,
+        "rendererMainTaskUnionMs": 0.558,
+        "gpuServiceDawnCommandsUnionMs": 0.74
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 86,
+      "intervalMs": 33.299999999995634,
+      "requestToDelivery": {
+        "wallMs": 0.684,
+        "rendererMainTaskUnionMs": 0.511,
+        "gpuServiceDawnCommandsUnionMs": 0.679
+      },
+      "currentIssue": {
+        "wallMs": 40.725,
+        "rendererMainTaskUnionMs": 40.725,
+        "gpuServiceDawnCommandsUnionMs": 14.714,
+        "gpuServiceQueueSubmitUnionMs": 7.534,
+        "gpuServiceD3d12RecordingUnionMs": 4.22,
+        "rendererGcUnionMs": 0.825
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.692,
+        "rendererMainTaskUnionMs": 0.519,
+        "gpuServiceDawnCommandsUnionMs": 0.687
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 87,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.68,
+        "rendererMainTaskUnionMs": 0.518,
+        "gpuServiceDawnCommandsUnionMs": 0.675
+      },
+      "currentIssue": {
+        "wallMs": 33.005,
+        "rendererMainTaskUnionMs": 33.005,
+        "gpuServiceDawnCommandsUnionMs": 15.331,
+        "gpuServiceQueueSubmitUnionMs": 7.813,
+        "gpuServiceD3d12RecordingUnionMs": 4.323
+      },
+      "currentWitness": {
+        "wallMs": 0.04,
+        "rendererMainTaskUnionMs": 0.04,
+        "gpuServiceDawnCommandsUnionMs": 0.04
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.692,
+        "rendererMainTaskUnionMs": 0.53,
+        "gpuServiceDawnCommandsUnionMs": 0.687
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 88,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.848,
+        "rendererMainTaskUnionMs": 0.547,
+        "gpuServiceDawnCommandsUnionMs": 0.844
+      },
+      "currentIssue": {
+        "wallMs": 33.47,
+        "rendererMainTaskUnionMs": 33.47,
+        "gpuServiceDawnCommandsUnionMs": 18.429,
+        "gpuServiceQueueSubmitUnionMs": 7.771,
+        "gpuServiceD3d12RecordingUnionMs": 4.544
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039,
+        "gpuServiceQueueSubmitUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.856,
+        "rendererMainTaskUnionMs": 0.555,
+        "gpuServiceDawnCommandsUnionMs": 0.852
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 89,
+      "intervalMs": 33.299999999995634,
+      "requestToDelivery": {
+        "wallMs": 0.715,
+        "rendererMainTaskUnionMs": 0.537,
+        "gpuServiceDawnCommandsUnionMs": 0.715,
+        "gpuServiceQueueSubmitUnionMs": 0.715,
+        "gpuServiceD3d12RecordingUnionMs": 0.257
+      },
+      "currentIssue": {
+        "wallMs": 33.212,
+        "rendererMainTaskUnionMs": 33.212,
+        "gpuServiceDawnCommandsUnionMs": 13.73,
+        "gpuServiceQueueSubmitUnionMs": 7.134,
+        "gpuServiceD3d12RecordingUnionMs": 4.204,
+        "rendererGcUnionMs": 0.733
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.723,
+        "rendererMainTaskUnionMs": 0.545,
+        "gpuServiceDawnCommandsUnionMs": 0.723,
+        "gpuServiceQueueSubmitUnionMs": 0.723,
+        "gpuServiceD3d12RecordingUnionMs": 0.257
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 90,
+      "intervalMs": 33.200000000004366,
+      "requestToDelivery": {
+        "wallMs": 0.717,
+        "rendererMainTaskUnionMs": 0.529,
+        "gpuServiceDawnCommandsUnionMs": 0.712
+      },
+      "currentIssue": {
+        "wallMs": 30.748,
+        "rendererMainTaskUnionMs": 30.748,
+        "gpuServiceDawnCommandsUnionMs": 16.96,
+        "gpuServiceQueueSubmitUnionMs": 7.716,
+        "gpuServiceD3d12RecordingUnionMs": 4.246
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.724,
+        "rendererMainTaskUnionMs": 0.536,
+        "gpuServiceDawnCommandsUnionMs": 0.718
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 91,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.69,
+        "rendererMainTaskUnionMs": 0.527,
+        "gpuServiceDawnCommandsUnionMs": 0.682
+      },
+      "currentIssue": {
+        "wallMs": 34.554,
+        "rendererMainTaskUnionMs": 34.554,
+        "gpuServiceDawnCommandsUnionMs": 18.941,
+        "gpuServiceQueueSubmitUnionMs": 7.875,
+        "gpuServiceD3d12RecordingUnionMs": 4.608,
+        "rendererGcUnionMs": 0.803
+      },
+      "currentWitness": {
+        "wallMs": 0.046,
+        "rendererMainTaskUnionMs": 0.046,
+        "gpuServiceDawnCommandsUnionMs": 0.046
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.7,
+        "rendererMainTaskUnionMs": 0.537,
+        "gpuServiceDawnCommandsUnionMs": 0.692
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 92,
+      "intervalMs": 33.39999999999418,
+      "requestToDelivery": {
+        "wallMs": 0.732,
+        "rendererMainTaskUnionMs": 0.554,
+        "gpuServiceDawnCommandsUnionMs": 0.728
+      },
+      "currentIssue": {
+        "wallMs": 27.219,
+        "rendererMainTaskUnionMs": 27.219,
+        "gpuServiceDawnCommandsUnionMs": 13.511,
+        "gpuServiceQueueSubmitUnionMs": 7.164,
+        "gpuServiceD3d12RecordingUnionMs": 4.319
+      },
+      "currentWitness": {
+        "wallMs": 0.041,
+        "rendererMainTaskUnionMs": 0.041,
+        "gpuServiceDawnCommandsUnionMs": 0.041
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.74,
+        "rendererMainTaskUnionMs": 0.562,
+        "gpuServiceDawnCommandsUnionMs": 0.736
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 93,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.637,
+        "rendererMainTaskUnionMs": 0.476,
+        "gpuServiceDawnCommandsUnionMs": 0.633
+      },
+      "currentIssue": {
+        "wallMs": 28.962,
+        "rendererMainTaskUnionMs": 28.962,
+        "gpuServiceDawnCommandsUnionMs": 15.026,
+        "gpuServiceQueueSubmitUnionMs": 7.308,
+        "gpuServiceD3d12RecordingUnionMs": 4.249
+      },
+      "currentWitness": {
+        "wallMs": 0.042,
+        "rendererMainTaskUnionMs": 0.042,
+        "gpuServiceDawnCommandsUnionMs": 0.042
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.645,
+        "rendererMainTaskUnionMs": 0.484,
+        "gpuServiceDawnCommandsUnionMs": 0.641
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 110,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.649,
+        "rendererMainTaskUnionMs": 0.49,
+        "gpuServiceDawnCommandsUnionMs": 0.645
+      },
+      "currentIssue": {
+        "wallMs": 26.145,
+        "rendererMainTaskUnionMs": 26.145,
+        "gpuServiceDawnCommandsUnionMs": 14.417,
+        "gpuServiceQueueSubmitUnionMs": 6.658,
+        "gpuServiceD3d12RecordingUnionMs": 3.868
+      },
+      "currentWitness": {
+        "wallMs": 0.058,
+        "rendererMainTaskUnionMs": 0.058,
+        "gpuServiceDawnCommandsUnionMs": 0.058
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 111,
+      "intervalMs": 16.599999999998545,
+      "requestToDelivery": {
+        "wallMs": 0.72,
+        "rendererMainTaskUnionMs": 0.541,
+        "gpuServiceDawnCommandsUnionMs": 0.717
+      },
+      "currentIssue": {
+        "wallMs": 26.856,
+        "rendererMainTaskUnionMs": 26.856,
+        "gpuServiceDawnCommandsUnionMs": 16.916,
+        "gpuServiceQueueSubmitUnionMs": 7.527,
+        "gpuServiceD3d12RecordingUnionMs": 4.152
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.733,
+        "rendererMainTaskUnionMs": 0.554,
+        "gpuServiceDawnCommandsUnionMs": 0.73
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 112,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.693,
+        "rendererMainTaskUnionMs": 0.521,
+        "gpuServiceDawnCommandsUnionMs": 0.671
+      },
+      "currentIssue": {
+        "wallMs": 30.388,
+        "rendererMainTaskUnionMs": 30.388,
+        "gpuServiceDawnCommandsUnionMs": 14.203,
+        "gpuServiceQueueSubmitUnionMs": 8.203,
+        "gpuServiceD3d12RecordingUnionMs": 4.61
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.708,
+        "rendererMainTaskUnionMs": 0.536,
+        "gpuServiceDawnCommandsUnionMs": 0.686
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 113,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.636,
+        "rendererMainTaskUnionMs": 0.482,
+        "gpuServiceDawnCommandsUnionMs": 0.629
+      },
+      "currentIssue": {
+        "wallMs": 60.332,
+        "rendererMainTaskUnionMs": 60.332,
+        "gpuServiceDawnCommandsUnionMs": 24.959,
+        "gpuServiceQueueSubmitUnionMs": 6.703,
+        "gpuServiceD3d12RecordingUnionMs": 3.798,
+        "rendererGcUnionMs": 0.914,
+        "gpuServicePipelineUnionMs": 8.493,
+        "gpuServiceDxcUnionMs": 7.055
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039,
+        "gpuServicePipelineUnionMs": 0.039,
+        "gpuServiceDxcUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.644,
+        "rendererMainTaskUnionMs": 0.49,
+        "gpuServiceDawnCommandsUnionMs": 0.637
+      },
+      "queueJavaScriptDelivery": {
+        "wallMs": 152.881,
+        "rendererMainTaskUnionMs": 148.96,
+        "gpuServiceDawnCommandsUnionMs": 146.298,
+        "gpuServiceQueueSubmitUnionMs": 36.138,
+        "gpuServiceD3d12RecordingUnionMs": 17.358,
+        "rendererGcUnionMs": 18.321,
+        "gpuServicePipelineUnionMs": 72.813,
+        "gpuServiceDxcUnionMs": 68.438,
+        "rendererGcAndGpuServiceDxcOverlapMs": 14.347
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 114,
+      "intervalMs": 66.69999999999709,
+      "requestToDelivery": {
+        "wallMs": 0.738,
+        "rendererMainTaskUnionMs": 0.572,
+        "gpuServiceDawnCommandsUnionMs": 0.738,
+        "gpuServicePipelineUnionMs": 0.738,
+        "gpuServiceDxcUnionMs": 0.738
+      },
+      "currentIssue": {
+        "wallMs": 28.875,
+        "rendererMainTaskUnionMs": 28.875,
+        "gpuServiceDawnCommandsUnionMs": 28.872,
+        "rendererGcUnionMs": 0.889,
+        "gpuServicePipelineUnionMs": 27.864,
+        "gpuServiceDxcUnionMs": 25.903,
+        "rendererGcAndGpuServiceDxcOverlapMs": 0.889
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038,
+        "gpuServicePipelineUnionMs": 0.038,
+        "gpuServiceDxcUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.771,
+        "rendererMainTaskUnionMs": 0.605,
+        "gpuServiceDawnCommandsUnionMs": 0.771,
+        "gpuServicePipelineUnionMs": 0.771,
+        "gpuServiceDxcUnionMs": 0.771
+      },
+      "queueJavaScriptDelivery": {
+        "wallMs": 155.199,
+        "rendererMainTaskUnionMs": 151.176,
+        "gpuServiceDawnCommandsUnionMs": 139.901,
+        "gpuServiceQueueSubmitUnionMs": 48.409,
+        "gpuServiceD3d12RecordingUnionMs": 22.426,
+        "rendererGcUnionMs": 17.432,
+        "gpuServicePipelineUnionMs": 44.141,
+        "gpuServiceDxcUnionMs": 41.727,
+        "rendererGcAndGpuServiceDxcOverlapMs": 13.458
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 115,
+      "intervalMs": 16.80000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.41,
+        "rendererMainTaskUnionMs": 0.303,
+        "gpuServiceDawnCommandsUnionMs": 0.41,
+        "gpuServicePipelineUnionMs": 0.41,
+        "gpuServiceDxcUnionMs": 0.41
+      },
+      "currentIssue": {
+        "wallMs": 28.694,
+        "rendererMainTaskUnionMs": 28.694,
+        "gpuServiceDawnCommandsUnionMs": 28.694,
+        "gpuServicePipelineUnionMs": 27.932,
+        "gpuServiceDxcUnionMs": 25.975
+      },
+      "currentWitness": {
+        "wallMs": 0.044,
+        "rendererMainTaskUnionMs": 0.044,
+        "gpuServiceDawnCommandsUnionMs": 0.044,
+        "gpuServicePipelineUnionMs": 0.044,
+        "gpuServiceDxcUnionMs": 0.044
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.437,
+        "rendererMainTaskUnionMs": 0.33,
+        "gpuServiceDawnCommandsUnionMs": 0.437,
+        "gpuServicePipelineUnionMs": 0.437,
+        "gpuServiceDxcUnionMs": 0.437
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 116,
+      "intervalMs": 66.59999999999854,
+      "requestToDelivery": {
+        "wallMs": 27.269,
+        "rendererMainTaskUnionMs": 23.751,
+        "gpuServiceDawnCommandsUnionMs": 26.121,
+        "gpuServiceQueueSubmitUnionMs": 5.155,
+        "gpuServiceD3d12RecordingUnionMs": 2.781,
+        "rendererGcUnionMs": 17.432,
+        "gpuServicePipelineUnionMs": 15.727,
+        "gpuServiceDxcUnionMs": 15.27,
+        "rendererGcAndGpuServiceDxcOverlapMs": 13.458
+      },
+      "currentIssue": {
+        "wallMs": 33.288,
+        "rendererMainTaskUnionMs": 33.288,
+        "gpuServiceDawnCommandsUnionMs": 31.59,
+        "gpuServiceQueueSubmitUnionMs": 16.467,
+        "gpuServiceD3d12RecordingUnionMs": 8.657
+      },
+      "currentWitness": {
+        "wallMs": 0.04,
+        "rendererMainTaskUnionMs": 0.04,
+        "gpuServiceDawnCommandsUnionMs": 0.04,
+        "gpuServiceQueueSubmitUnionMs": 0.04
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 27.277,
+        "rendererMainTaskUnionMs": 23.759,
+        "gpuServiceDawnCommandsUnionMs": 26.129,
+        "gpuServiceQueueSubmitUnionMs": 5.155,
+        "gpuServiceD3d12RecordingUnionMs": 2.781,
+        "rendererGcUnionMs": 17.432,
+        "gpuServicePipelineUnionMs": 15.735,
+        "gpuServiceDxcUnionMs": 15.278,
+        "rendererGcAndGpuServiceDxcOverlapMs": 13.458
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 117,
+      "intervalMs": 33.299999999995634,
+      "requestToDelivery": {
+        "wallMs": 0.574,
+        "rendererMainTaskUnionMs": 0.474,
+        "gpuServiceDawnCommandsUnionMs": 0.574,
+        "gpuServiceQueueSubmitUnionMs": 0.574
+      },
+      "currentIssue": {
+        "wallMs": 32.515,
+        "rendererMainTaskUnionMs": 32.515,
+        "gpuServiceDawnCommandsUnionMs": 28.799,
+        "gpuServiceQueueSubmitUnionMs": 13.867,
+        "gpuServiceD3d12RecordingUnionMs": 5.92
+      },
+      "currentWitness": {
+        "wallMs": 0.04,
+        "rendererMainTaskUnionMs": 0.04,
+        "gpuServiceDawnCommandsUnionMs": 0.04,
+        "gpuServiceQueueSubmitUnionMs": 0.028
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.581,
+        "rendererMainTaskUnionMs": 0.481,
+        "gpuServiceDawnCommandsUnionMs": 0.581,
+        "gpuServiceQueueSubmitUnionMs": 0.581
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 118,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.995,
+        "rendererMainTaskUnionMs": 0.736,
+        "gpuServiceDawnCommandsUnionMs": 0.987
+      },
+      "currentIssue": {
+        "wallMs": 30.937,
+        "rendererMainTaskUnionMs": 30.937,
+        "gpuServiceDawnCommandsUnionMs": 22.227,
+        "gpuServiceQueueSubmitUnionMs": 12.271,
+        "gpuServiceD3d12RecordingUnionMs": 5.068
+      },
+      "currentWitness": {
+        "wallMs": 0.042,
+        "rendererMainTaskUnionMs": 0.042,
+        "gpuServiceDawnCommandsUnionMs": 0.042
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 1.056,
+        "rendererMainTaskUnionMs": 0.797,
+        "gpuServiceDawnCommandsUnionMs": 1.03
+      }
+    },
+    {
+      "lap": 0,
+      "frame": 119,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 1.03,
+        "rendererMainTaskUnionMs": 0.727,
+        "gpuServiceDawnCommandsUnionMs": 1.025
+      },
+      "currentIssue": {
+        "wallMs": 28.252,
+        "rendererMainTaskUnionMs": 28.252,
+        "gpuServiceDawnCommandsUnionMs": 17.142,
+        "gpuServiceQueueSubmitUnionMs": 8.611,
+        "gpuServiceD3d12RecordingUnionMs": 4.381
+      },
+      "currentWitness": {
+        "wallMs": 0.056,
+        "rendererMainTaskUnionMs": 0.056,
+        "gpuServiceDawnCommandsUnionMs": 0.056
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 1.039,
+        "rendererMainTaskUnionMs": 0.736,
+        "gpuServiceDawnCommandsUnionMs": 1.034
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 0,
+      "intervalMs": null,
+      "requestToDelivery": {
+        "wallMs": 0.655,
+        "rendererMainTaskUnionMs": 0.522,
+        "gpuServiceDawnCommandsUnionMs": 0.653
+      },
+      "currentIssue": {
+        "wallMs": 22.432,
+        "rendererMainTaskUnionMs": 22.432,
+        "gpuServiceDawnCommandsUnionMs": 10.476,
+        "gpuServiceQueueSubmitUnionMs": 6.201,
+        "gpuServiceD3d12RecordingUnionMs": 3.503
+      },
+      "currentWitness": {
+        "wallMs": 0.037,
+        "rendererMainTaskUnionMs": 0.037,
+        "gpuServiceDawnCommandsUnionMs": 0.037
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 1,
+      "intervalMs": 33.39999999999418,
+      "requestToDelivery": {
+        "wallMs": 0.569,
+        "rendererMainTaskUnionMs": 0.425,
+        "gpuServiceDawnCommandsUnionMs": 0.568
+      },
+      "currentIssue": {
+        "wallMs": 27.481,
+        "rendererMainTaskUnionMs": 27.481,
+        "gpuServiceDawnCommandsUnionMs": 13.564,
+        "gpuServiceQueueSubmitUnionMs": 7.141,
+        "gpuServiceD3d12RecordingUnionMs": 3.865
+      },
+      "currentWitness": {
+        "wallMs": 0.043,
+        "rendererMainTaskUnionMs": 0.043,
+        "gpuServiceDawnCommandsUnionMs": 0.043
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.577,
+        "rendererMainTaskUnionMs": 0.433,
+        "gpuServiceDawnCommandsUnionMs": 0.576
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 2,
+      "intervalMs": 16.700000000004366,
+      "requestToDelivery": {
+        "wallMs": 0.724,
+        "rendererMainTaskUnionMs": 0.554,
+        "gpuServiceDawnCommandsUnionMs": 0.72
+      },
+      "currentIssue": {
+        "wallMs": 28.353,
+        "rendererMainTaskUnionMs": 28.353,
+        "gpuServiceDawnCommandsUnionMs": 14.591,
+        "gpuServiceQueueSubmitUnionMs": 7.812,
+        "gpuServiceD3d12RecordingUnionMs": 4.375
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.733,
+        "rendererMainTaskUnionMs": 0.563,
+        "gpuServiceDawnCommandsUnionMs": 0.728
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 3,
+      "intervalMs": 33.299999999995634,
+      "requestToDelivery": {
+        "wallMs": 0.684,
+        "rendererMainTaskUnionMs": 0.515,
+        "gpuServiceDawnCommandsUnionMs": 0.678
+      },
+      "currentIssue": {
+        "wallMs": 27.807,
+        "rendererMainTaskUnionMs": 27.807,
+        "gpuServiceDawnCommandsUnionMs": 15.671,
+        "gpuServiceQueueSubmitUnionMs": 7.207,
+        "gpuServiceD3d12RecordingUnionMs": 4.115
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.692,
+        "rendererMainTaskUnionMs": 0.523,
+        "gpuServiceDawnCommandsUnionMs": 0.686
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 70,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.78,
+        "rendererMainTaskUnionMs": 0.606,
+        "gpuServiceDawnCommandsUnionMs": 0.777
+      },
+      "currentIssue": {
+        "wallMs": 34.65,
+        "rendererMainTaskUnionMs": 34.65,
+        "gpuServiceDawnCommandsUnionMs": 18.285,
+        "gpuServiceQueueSubmitUnionMs": 8.753,
+        "gpuServiceD3d12RecordingUnionMs": 4.864
+      },
+      "currentWitness": {
+        "wallMs": 0.056,
+        "rendererMainTaskUnionMs": 0.056,
+        "gpuServiceDawnCommandsUnionMs": 0.056
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 71,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.672,
+        "rendererMainTaskUnionMs": 0.519,
+        "gpuServiceDawnCommandsUnionMs": 0.669
+      },
+      "currentIssue": {
+        "wallMs": 38.682,
+        "rendererMainTaskUnionMs": 38.682,
+        "gpuServiceDawnCommandsUnionMs": 15.438,
+        "gpuServiceQueueSubmitUnionMs": 8.936,
+        "gpuServiceD3d12RecordingUnionMs": 5.112
+      },
+      "currentWitness": {
+        "wallMs": 0.043,
+        "rendererMainTaskUnionMs": 0.043,
+        "gpuServiceDawnCommandsUnionMs": 0.043
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.68,
+        "rendererMainTaskUnionMs": 0.527,
+        "gpuServiceDawnCommandsUnionMs": 0.677
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 72,
+      "intervalMs": 33.19999999999709,
+      "requestToDelivery": {
+        "wallMs": 0.727,
+        "rendererMainTaskUnionMs": 0.551,
+        "gpuServiceDawnCommandsUnionMs": 0.722
+      },
+      "currentIssue": {
+        "wallMs": 37.465,
+        "rendererMainTaskUnionMs": 37.465,
+        "gpuServiceDawnCommandsUnionMs": 17.529,
+        "gpuServiceQueueSubmitUnionMs": 9.194,
+        "gpuServiceD3d12RecordingUnionMs": 5.11
+      },
+      "currentWitness": {
+        "wallMs": 0.047,
+        "rendererMainTaskUnionMs": 0.047,
+        "gpuServiceDawnCommandsUnionMs": 0.047
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.735,
+        "rendererMainTaskUnionMs": 0.559,
+        "gpuServiceDawnCommandsUnionMs": 0.73
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 73,
+      "intervalMs": 50.099999999998545,
+      "requestToDelivery": {
+        "wallMs": 0.839,
+        "rendererMainTaskUnionMs": 0.646,
+        "gpuServiceDawnCommandsUnionMs": 0.833
+      },
+      "currentIssue": {
+        "wallMs": 37.835,
+        "rendererMainTaskUnionMs": 37.835,
+        "gpuServiceDawnCommandsUnionMs": 20.45,
+        "gpuServiceQueueSubmitUnionMs": 9.239,
+        "gpuServiceD3d12RecordingUnionMs": 5.164
+      },
+      "currentWitness": {
+        "wallMs": 0.043,
+        "rendererMainTaskUnionMs": 0.043,
+        "gpuServiceDawnCommandsUnionMs": 0.043
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.847,
+        "rendererMainTaskUnionMs": 0.654,
+        "gpuServiceDawnCommandsUnionMs": 0.841
+      },
+      "queueJavaScriptDelivery": {
+        "wallMs": 75.008,
+        "rendererMainTaskUnionMs": 74.59,
+        "gpuServiceDawnCommandsUnionMs": 34.78,
+        "gpuServiceQueueSubmitUnionMs": 17.549,
+        "gpuServiceD3d12RecordingUnionMs": 9.917,
+        "rendererGcUnionMs": 0.963
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 74,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.716,
+        "rendererMainTaskUnionMs": 0.535,
+        "gpuServiceDawnCommandsUnionMs": 0.712
+      },
+      "currentIssue": {
+        "wallMs": 37.579,
+        "rendererMainTaskUnionMs": 37.579,
+        "gpuServiceDawnCommandsUnionMs": 16.06,
+        "gpuServiceQueueSubmitUnionMs": 9.057,
+        "gpuServiceD3d12RecordingUnionMs": 5.096,
+        "rendererGcUnionMs": 0.963
+      },
+      "currentWitness": {
+        "wallMs": 0.04,
+        "rendererMainTaskUnionMs": 0.04,
+        "gpuServiceDawnCommandsUnionMs": 0.04
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.748,
+        "rendererMainTaskUnionMs": 0.567,
+        "gpuServiceDawnCommandsUnionMs": 0.744
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 75,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.751,
+        "rendererMainTaskUnionMs": 0.552,
+        "gpuServiceDawnCommandsUnionMs": 0.745
+      },
+      "currentIssue": {
+        "wallMs": 35.593,
+        "rendererMainTaskUnionMs": 35.593,
+        "gpuServiceDawnCommandsUnionMs": 16.896,
+        "gpuServiceQueueSubmitUnionMs": 8.492,
+        "gpuServiceD3d12RecordingUnionMs": 4.821
+      },
+      "currentWitness": {
+        "wallMs": 0.05,
+        "rendererMainTaskUnionMs": 0.05,
+        "gpuServiceDawnCommandsUnionMs": 0.05
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.759,
+        "rendererMainTaskUnionMs": 0.56,
+        "gpuServiceDawnCommandsUnionMs": 0.753
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 76,
+      "intervalMs": 49.89999999999418,
+      "requestToDelivery": {
+        "wallMs": 0.909,
+        "rendererMainTaskUnionMs": 0.676,
+        "gpuServiceDawnCommandsUnionMs": 0.9
+      },
+      "currentIssue": {
+        "wallMs": 36.25,
+        "rendererMainTaskUnionMs": 36.25,
+        "gpuServiceDawnCommandsUnionMs": 17.327,
+        "gpuServiceQueueSubmitUnionMs": 8.355,
+        "gpuServiceD3d12RecordingUnionMs": 4.779
+      },
+      "currentWitness": {
+        "wallMs": 0.06,
+        "rendererMainTaskUnionMs": 0.06,
+        "gpuServiceDawnCommandsUnionMs": 0.057
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.918,
+        "rendererMainTaskUnionMs": 0.685,
+        "gpuServiceDawnCommandsUnionMs": 0.909
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 77,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.808,
+        "rendererMainTaskUnionMs": 0.626,
+        "gpuServiceDawnCommandsUnionMs": 0.804
+      },
+      "currentIssue": {
+        "wallMs": 35.632,
+        "rendererMainTaskUnionMs": 35.632,
+        "gpuServiceDawnCommandsUnionMs": 16.739,
+        "gpuServiceQueueSubmitUnionMs": 8.406,
+        "gpuServiceD3d12RecordingUnionMs": 4.678
+      },
+      "currentWitness": {
+        "wallMs": 0.045,
+        "rendererMainTaskUnionMs": 0.045,
+        "gpuServiceDawnCommandsUnionMs": 0.045
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.817,
+        "rendererMainTaskUnionMs": 0.635,
+        "gpuServiceDawnCommandsUnionMs": 0.813
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 78,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.708,
+        "rendererMainTaskUnionMs": 0.538,
+        "gpuServiceDawnCommandsUnionMs": 0.702
+      },
+      "currentIssue": {
+        "wallMs": 36.76,
+        "rendererMainTaskUnionMs": 36.76,
+        "gpuServiceDawnCommandsUnionMs": 17.172,
+        "gpuServiceQueueSubmitUnionMs": 8.401,
+        "gpuServiceD3d12RecordingUnionMs": 4.835
+      },
+      "currentWitness": {
+        "wallMs": 0.041,
+        "rendererMainTaskUnionMs": 0.041,
+        "gpuServiceDawnCommandsUnionMs": 0.041
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.716,
+        "rendererMainTaskUnionMs": 0.546,
+        "gpuServiceDawnCommandsUnionMs": 0.71
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 79,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.793,
+        "rendererMainTaskUnionMs": 0.616,
+        "gpuServiceDawnCommandsUnionMs": 0.786
+      },
+      "currentIssue": {
+        "wallMs": 38.604,
+        "rendererMainTaskUnionMs": 38.604,
+        "gpuServiceDawnCommandsUnionMs": 17.846,
+        "gpuServiceQueueSubmitUnionMs": 9.72,
+        "gpuServiceD3d12RecordingUnionMs": 5.386
+      },
+      "currentWitness": {
+        "wallMs": 0.04,
+        "rendererMainTaskUnionMs": 0.04,
+        "gpuServiceDawnCommandsUnionMs": 0.04
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.801,
+        "rendererMainTaskUnionMs": 0.624,
+        "gpuServiceDawnCommandsUnionMs": 0.794
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 80,
+      "intervalMs": 50,
+      "requestToDelivery": {
+        "wallMs": 0.673,
+        "rendererMainTaskUnionMs": 0.513,
+        "gpuServiceDawnCommandsUnionMs": 0.668
+      },
+      "currentIssue": {
+        "wallMs": 43.462,
+        "rendererMainTaskUnionMs": 43.462,
+        "gpuServiceDawnCommandsUnionMs": 16.231,
+        "gpuServiceQueueSubmitUnionMs": 8.201,
+        "gpuServiceD3d12RecordingUnionMs": 4.653,
+        "rendererGcUnionMs": 0.971
+      },
+      "currentWitness": {
+        "wallMs": 0.041,
+        "rendererMainTaskUnionMs": 0.041,
+        "gpuServiceDawnCommandsUnionMs": 0.041
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.68,
+        "rendererMainTaskUnionMs": 0.52,
+        "gpuServiceDawnCommandsUnionMs": 0.675
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 81,
+      "intervalMs": 33.19999999999709,
+      "requestToDelivery": {
+        "wallMs": 0.747,
+        "rendererMainTaskUnionMs": 0.566,
+        "gpuServiceDawnCommandsUnionMs": 0.743
+      },
+      "currentIssue": {
+        "wallMs": 42.772,
+        "rendererMainTaskUnionMs": 42.772,
+        "gpuServiceDawnCommandsUnionMs": 18.193,
+        "gpuServiceQueueSubmitUnionMs": 9.918,
+        "gpuServiceD3d12RecordingUnionMs": 5.361
+      },
+      "currentWitness": {
+        "wallMs": 0.04,
+        "rendererMainTaskUnionMs": 0.04,
+        "gpuServiceDawnCommandsUnionMs": 0.04
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.755,
+        "rendererMainTaskUnionMs": 0.574,
+        "gpuServiceDawnCommandsUnionMs": 0.751
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 82,
+      "intervalMs": 50.099999999998545,
+      "requestToDelivery": {
+        "wallMs": 0.727,
+        "rendererMainTaskUnionMs": 0.55,
+        "gpuServiceDawnCommandsUnionMs": 0.722
+      },
+      "currentIssue": {
+        "wallMs": 38.203,
+        "rendererMainTaskUnionMs": 38.203,
+        "gpuServiceDawnCommandsUnionMs": 18.08,
+        "gpuServiceQueueSubmitUnionMs": 9.487,
+        "gpuServiceD3d12RecordingUnionMs": 5.372
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.734,
+        "rendererMainTaskUnionMs": 0.557,
+        "gpuServiceDawnCommandsUnionMs": 0.729
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 83,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.695,
+        "rendererMainTaskUnionMs": 0.524,
+        "gpuServiceDawnCommandsUnionMs": 0.691
+      },
+      "currentIssue": {
+        "wallMs": 31.52,
+        "rendererMainTaskUnionMs": 31.52,
+        "gpuServiceDawnCommandsUnionMs": 16.302,
+        "gpuServiceQueueSubmitUnionMs": 8.574,
+        "gpuServiceD3d12RecordingUnionMs": 4.861
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.703,
+        "rendererMainTaskUnionMs": 0.532,
+        "gpuServiceDawnCommandsUnionMs": 0.699
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 84,
+      "intervalMs": 33.299999999995634,
+      "requestToDelivery": {
+        "wallMs": 0.667,
+        "rendererMainTaskUnionMs": 0.505,
+        "gpuServiceDawnCommandsUnionMs": 0.657
+      },
+      "currentIssue": {
+        "wallMs": 31.735,
+        "rendererMainTaskUnionMs": 31.735,
+        "gpuServiceDawnCommandsUnionMs": 18.932,
+        "gpuServiceQueueSubmitUnionMs": 8.515,
+        "gpuServiceD3d12RecordingUnionMs": 4.619
+      },
+      "currentWitness": {
+        "wallMs": 0.041,
+        "rendererMainTaskUnionMs": 0.041,
+        "gpuServiceDawnCommandsUnionMs": 0.041
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.674,
+        "rendererMainTaskUnionMs": 0.512,
+        "gpuServiceDawnCommandsUnionMs": 0.664
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 85,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.707,
+        "rendererMainTaskUnionMs": 0.529,
+        "gpuServiceDawnCommandsUnionMs": 0.699
+      },
+      "currentIssue": {
+        "wallMs": 39.241,
+        "rendererMainTaskUnionMs": 39.241,
+        "gpuServiceDawnCommandsUnionMs": 14.448,
+        "gpuServiceQueueSubmitUnionMs": 8.385,
+        "gpuServiceD3d12RecordingUnionMs": 4.661,
+        "rendererGcUnionMs": 0.949
+      },
+      "currentWitness": {
+        "wallMs": 0.044,
+        "rendererMainTaskUnionMs": 0.044,
+        "gpuServiceDawnCommandsUnionMs": 0.044
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.714,
+        "rendererMainTaskUnionMs": 0.536,
+        "gpuServiceDawnCommandsUnionMs": 0.706
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 86,
+      "intervalMs": 50,
+      "requestToDelivery": {
+        "wallMs": 0.744,
+        "rendererMainTaskUnionMs": 0.567,
+        "gpuServiceDawnCommandsUnionMs": 0.733
+      },
+      "currentIssue": {
+        "wallMs": 32.206,
+        "rendererMainTaskUnionMs": 32.206,
+        "gpuServiceDawnCommandsUnionMs": 15.44,
+        "gpuServiceQueueSubmitUnionMs": 7.991,
+        "gpuServiceD3d12RecordingUnionMs": 4.318
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.752,
+        "rendererMainTaskUnionMs": 0.575,
+        "gpuServiceDawnCommandsUnionMs": 0.741
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 87,
+      "intervalMs": 16.700000000004366,
+      "requestToDelivery": {
+        "wallMs": 0.713,
+        "rendererMainTaskUnionMs": 0.531,
+        "gpuServiceDawnCommandsUnionMs": 0.708
+      },
+      "currentIssue": {
+        "wallMs": 33.432,
+        "rendererMainTaskUnionMs": 33.432,
+        "gpuServiceDawnCommandsUnionMs": 16.659,
+        "gpuServiceQueueSubmitUnionMs": 8.356,
+        "gpuServiceD3d12RecordingUnionMs": 4.566
+      },
+      "currentWitness": {
+        "wallMs": 0.047,
+        "rendererMainTaskUnionMs": 0.047,
+        "gpuServiceDawnCommandsUnionMs": 0.047
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.721,
+        "rendererMainTaskUnionMs": 0.539,
+        "gpuServiceDawnCommandsUnionMs": 0.716
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 88,
+      "intervalMs": 50,
+      "requestToDelivery": {
+        "wallMs": 0.705,
+        "rendererMainTaskUnionMs": 0.526,
+        "gpuServiceDawnCommandsUnionMs": 0.702
+      },
+      "currentIssue": {
+        "wallMs": 33.064,
+        "rendererMainTaskUnionMs": 33.064,
+        "gpuServiceDawnCommandsUnionMs": 16.371,
+        "gpuServiceQueueSubmitUnionMs": 8.188,
+        "gpuServiceD3d12RecordingUnionMs": 4.599
+      },
+      "currentWitness": {
+        "wallMs": 0.044,
+        "rendererMainTaskUnionMs": 0.044,
+        "gpuServiceDawnCommandsUnionMs": 0.044
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.713,
+        "rendererMainTaskUnionMs": 0.534,
+        "gpuServiceDawnCommandsUnionMs": 0.71
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 89,
+      "intervalMs": 33.19999999999709,
+      "requestToDelivery": {
+        "wallMs": 0.767,
+        "rendererMainTaskUnionMs": 0.582,
+        "gpuServiceDawnCommandsUnionMs": 0.762
+      },
+      "currentIssue": {
+        "wallMs": 37.171,
+        "rendererMainTaskUnionMs": 37.171,
+        "gpuServiceDawnCommandsUnionMs": 17.319,
+        "gpuServiceQueueSubmitUnionMs": 8.931,
+        "gpuServiceD3d12RecordingUnionMs": 5.122
+      },
+      "currentWitness": {
+        "wallMs": 0.053,
+        "rendererMainTaskUnionMs": 0.053,
+        "gpuServiceDawnCommandsUnionMs": 0.053
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.776,
+        "rendererMainTaskUnionMs": 0.591,
+        "gpuServiceDawnCommandsUnionMs": 0.77
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 90,
+      "intervalMs": 33.5,
+      "requestToDelivery": {
+        "wallMs": 0.741,
+        "rendererMainTaskUnionMs": 0.559,
+        "gpuServiceDawnCommandsUnionMs": 0.734
+      },
+      "currentIssue": {
+        "wallMs": 45.771,
+        "rendererMainTaskUnionMs": 45.771,
+        "gpuServiceDawnCommandsUnionMs": 20.093,
+        "gpuServiceQueueSubmitUnionMs": 9.666,
+        "gpuServiceD3d12RecordingUnionMs": 5.511,
+        "rendererGcUnionMs": 0.911
+      },
+      "currentWitness": {
+        "wallMs": 0.043,
+        "rendererMainTaskUnionMs": 0.043,
+        "gpuServiceDawnCommandsUnionMs": 0.043
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.767,
+        "rendererMainTaskUnionMs": 0.585,
+        "gpuServiceDawnCommandsUnionMs": 0.76
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 91,
+      "intervalMs": 50,
+      "requestToDelivery": {
+        "wallMs": 0.792,
+        "rendererMainTaskUnionMs": 0.608,
+        "gpuServiceDawnCommandsUnionMs": 0.788
+      },
+      "currentIssue": {
+        "wallMs": 35.278,
+        "rendererMainTaskUnionMs": 35.278,
+        "gpuServiceDawnCommandsUnionMs": 16.357,
+        "gpuServiceQueueSubmitUnionMs": 8.829,
+        "gpuServiceD3d12RecordingUnionMs": 5.141
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.806,
+        "rendererMainTaskUnionMs": 0.622,
+        "gpuServiceDawnCommandsUnionMs": 0.802
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 92,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.71,
+        "rendererMainTaskUnionMs": 0.54,
+        "gpuServiceDawnCommandsUnionMs": 0.704
+      },
+      "currentIssue": {
+        "wallMs": 32.395,
+        "rendererMainTaskUnionMs": 32.395,
+        "gpuServiceDawnCommandsUnionMs": 16.475,
+        "gpuServiceQueueSubmitUnionMs": 8.537,
+        "gpuServiceD3d12RecordingUnionMs": 4.94
+      },
+      "currentWitness": {
+        "wallMs": 0.042,
+        "rendererMainTaskUnionMs": 0.042,
+        "gpuServiceDawnCommandsUnionMs": 0.042
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.718,
+        "rendererMainTaskUnionMs": 0.548,
+        "gpuServiceDawnCommandsUnionMs": 0.712
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 93,
+      "intervalMs": 33.299999999995634,
+      "requestToDelivery": {
+        "wallMs": 0.647,
+        "rendererMainTaskUnionMs": 0.487,
+        "gpuServiceDawnCommandsUnionMs": 0.64
+      },
+      "currentIssue": {
+        "wallMs": 29.669,
+        "rendererMainTaskUnionMs": 29.669,
+        "gpuServiceDawnCommandsUnionMs": 18.313,
+        "gpuServiceQueueSubmitUnionMs": 8.573,
+        "gpuServiceD3d12RecordingUnionMs": 5.058
+      },
+      "currentWitness": {
+        "wallMs": 0.044,
+        "rendererMainTaskUnionMs": 0.044,
+        "gpuServiceDawnCommandsUnionMs": 0.044
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.654,
+        "rendererMainTaskUnionMs": 0.494,
+        "gpuServiceDawnCommandsUnionMs": 0.647
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 110,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.752,
+        "rendererMainTaskUnionMs": 0.583,
+        "gpuServiceDawnCommandsUnionMs": 0.748
+      },
+      "currentIssue": {
+        "wallMs": 27.146,
+        "rendererMainTaskUnionMs": 27.146,
+        "gpuServiceDawnCommandsUnionMs": 15.795,
+        "gpuServiceQueueSubmitUnionMs": 9.11,
+        "gpuServiceD3d12RecordingUnionMs": 5.722
+      },
+      "currentWitness": {
+        "wallMs": 0.04,
+        "rendererMainTaskUnionMs": 0.04,
+        "gpuServiceDawnCommandsUnionMs": 0.04
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 111,
+      "intervalMs": 16.69999999999709,
+      "requestToDelivery": {
+        "wallMs": 0.647,
+        "rendererMainTaskUnionMs": 0.495,
+        "gpuServiceDawnCommandsUnionMs": 0.643
+      },
+      "currentIssue": {
+        "wallMs": 26.298,
+        "rendererMainTaskUnionMs": 26.298,
+        "gpuServiceDawnCommandsUnionMs": 14.362,
+        "gpuServiceQueueSubmitUnionMs": 6.92,
+        "gpuServiceD3d12RecordingUnionMs": 3.81
+      },
+      "currentWitness": {
+        "wallMs": 0.037,
+        "rendererMainTaskUnionMs": 0.037,
+        "gpuServiceDawnCommandsUnionMs": 0.037
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.655,
+        "rendererMainTaskUnionMs": 0.503,
+        "gpuServiceDawnCommandsUnionMs": 0.651
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 112,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.664,
+        "rendererMainTaskUnionMs": 0.488,
+        "gpuServiceDawnCommandsUnionMs": 0.66
+      },
+      "currentIssue": {
+        "wallMs": 25.426,
+        "rendererMainTaskUnionMs": 25.426,
+        "gpuServiceDawnCommandsUnionMs": 13.833,
+        "gpuServiceQueueSubmitUnionMs": 6.704,
+        "gpuServiceD3d12RecordingUnionMs": 3.81
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.674,
+        "rendererMainTaskUnionMs": 0.498,
+        "gpuServiceDawnCommandsUnionMs": 0.67
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 113,
+      "intervalMs": 16.69999999999709,
+      "requestToDelivery": {
+        "wallMs": 0.637,
+        "rendererMainTaskUnionMs": 0.491,
+        "gpuServiceDawnCommandsUnionMs": 0.634
+      },
+      "currentIssue": {
+        "wallMs": 27.47,
+        "rendererMainTaskUnionMs": 27.47,
+        "gpuServiceDawnCommandsUnionMs": 17.156,
+        "gpuServiceQueueSubmitUnionMs": 7.682,
+        "gpuServiceD3d12RecordingUnionMs": 4.305
+      },
+      "currentWitness": {
+        "wallMs": 0.042,
+        "rendererMainTaskUnionMs": 0.042,
+        "gpuServiceDawnCommandsUnionMs": 0.042
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.645,
+        "rendererMainTaskUnionMs": 0.499,
+        "gpuServiceDawnCommandsUnionMs": 0.642
+      },
+      "queueJavaScriptDelivery": {
+        "wallMs": 56.8,
+        "rendererMainTaskUnionMs": 56.449,
+        "gpuServiceDawnCommandsUnionMs": 32.829,
+        "gpuServiceQueueSubmitUnionMs": 16.246,
+        "gpuServiceD3d12RecordingUnionMs": 8.913
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 114,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.642,
+        "rendererMainTaskUnionMs": 0.488,
+        "gpuServiceDawnCommandsUnionMs": 0.619
+      },
+      "currentIssue": {
+        "wallMs": 27.794,
+        "rendererMainTaskUnionMs": 27.794,
+        "gpuServiceDawnCommandsUnionMs": 15.556,
+        "gpuServiceQueueSubmitUnionMs": 8.377,
+        "gpuServiceD3d12RecordingUnionMs": 4.469
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.669,
+        "rendererMainTaskUnionMs": 0.515,
+        "gpuServiceDawnCommandsUnionMs": 0.646
+      },
+      "queueJavaScriptDelivery": {
+        "wallMs": 28.722,
+        "rendererMainTaskUnionMs": 28.365,
+        "gpuServiceDawnCommandsUnionMs": 17.008,
+        "gpuServiceQueueSubmitUnionMs": 7.869,
+        "gpuServiceD3d12RecordingUnionMs": 4.444
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 115,
+      "intervalMs": 33.299999999995634,
+      "requestToDelivery": {
+        "wallMs": 0.702,
+        "rendererMainTaskUnionMs": 0.537,
+        "gpuServiceDawnCommandsUnionMs": 0.695
+      },
+      "currentIssue": {
+        "wallMs": 27.31,
+        "rendererMainTaskUnionMs": 27.31,
+        "gpuServiceDawnCommandsUnionMs": 15.608,
+        "gpuServiceQueueSubmitUnionMs": 7.869,
+        "gpuServiceD3d12RecordingUnionMs": 4.444
+      },
+      "currentWitness": {
+        "wallMs": 0.039,
+        "rendererMainTaskUnionMs": 0.039,
+        "gpuServiceDawnCommandsUnionMs": 0.039
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.73,
+        "rendererMainTaskUnionMs": 0.565,
+        "gpuServiceDawnCommandsUnionMs": 0.723
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 116,
+      "intervalMs": 33.400000000001455,
+      "requestToDelivery": {
+        "wallMs": 0.72,
+        "rendererMainTaskUnionMs": 0.509,
+        "gpuServiceDawnCommandsUnionMs": 0.715
+      },
+      "currentIssue": {
+        "wallMs": 28.004,
+        "rendererMainTaskUnionMs": 28.004,
+        "gpuServiceDawnCommandsUnionMs": 16.203,
+        "gpuServiceQueueSubmitUnionMs": 8.41,
+        "gpuServiceD3d12RecordingUnionMs": 5.226
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.728,
+        "rendererMainTaskUnionMs": 0.517,
+        "gpuServiceDawnCommandsUnionMs": 0.723
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 117,
+      "intervalMs": 16.700000000004366,
+      "requestToDelivery": {
+        "wallMs": 0.621,
+        "rendererMainTaskUnionMs": 0.482,
+        "gpuServiceDawnCommandsUnionMs": 0.617
+      },
+      "currentIssue": {
+        "wallMs": 28.571,
+        "rendererMainTaskUnionMs": 28.571,
+        "gpuServiceDawnCommandsUnionMs": 16.88,
+        "gpuServiceQueueSubmitUnionMs": 8.343,
+        "gpuServiceD3d12RecordingUnionMs": 4.642
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.629,
+        "rendererMainTaskUnionMs": 0.49,
+        "gpuServiceDawnCommandsUnionMs": 0.625
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 118,
+      "intervalMs": 33.299999999995634,
+      "requestToDelivery": {
+        "wallMs": 0.647,
+        "rendererMainTaskUnionMs": 0.49,
+        "gpuServiceDawnCommandsUnionMs": 0.643
+      },
+      "currentIssue": {
+        "wallMs": 27.438,
+        "rendererMainTaskUnionMs": 27.438,
+        "gpuServiceDawnCommandsUnionMs": 14.351,
+        "gpuServiceQueueSubmitUnionMs": 7.73,
+        "gpuServiceD3d12RecordingUnionMs": 4.156
+      },
+      "currentWitness": {
+        "wallMs": 0.038,
+        "rendererMainTaskUnionMs": 0.038,
+        "gpuServiceDawnCommandsUnionMs": 0.038
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.655,
+        "rendererMainTaskUnionMs": 0.498,
+        "gpuServiceDawnCommandsUnionMs": 0.651
+      }
+    },
+    {
+      "lap": 1,
+      "frame": 119,
+      "intervalMs": 33.30000000000291,
+      "requestToDelivery": {
+        "wallMs": 0.654,
+        "rendererMainTaskUnionMs": 0.489,
+        "gpuServiceDawnCommandsUnionMs": 0.652
+      },
+      "currentIssue": {
+        "wallMs": 29.23,
+        "rendererMainTaskUnionMs": 29.23,
+        "gpuServiceDawnCommandsUnionMs": 16.148,
+        "gpuServiceQueueSubmitUnionMs": 8.548,
+        "gpuServiceD3d12RecordingUnionMs": 5.172,
+        "rendererGcUnionMs": 0.978
+      },
+      "currentWitness": {
+        "wallMs": 0.037,
+        "rendererMainTaskUnionMs": 0.037,
+        "gpuServiceDawnCommandsUnionMs": 0.037
+      },
+      "previousWitnessToDelivery": {
+        "wallMs": 0.661,
+        "rendererMainTaskUnionMs": 0.496,
+        "gpuServiceDawnCommandsUnionMs": 0.658
+      }
+    }
+  ],
+  "longEntries": [
+    {
+      "type": "longtask",
+      "start": 45236,
+      "ms": 50
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 45179.5,
+      "ms": 56.30000001192093
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 45236,
+      "ms": 50.30000001192093
+    },
+    {
+      "type": "longtask",
+      "start": 47606.70000001788,
+      "ms": 55
+    },
+    {
+      "type": "longtask",
+      "start": 47662.59999999404,
+      "ms": 53
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 47606.20000001788,
+      "ms": 55.69999998807907
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 47662.09999999404,
+      "ms": 54
+    },
+    {
+      "type": "longtask",
+      "start": 48921.30000001192,
+      "ms": 60
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 48920.90000000596,
+      "ms": 61
+    },
+    {
+      "type": "long-animation-frame",
+      "start": 49040.80000001192,
+      "ms": 60.5
+    }
+  ],
+  "classEvents": {
+    "rendererMainTask": 15409,
+    "gpuServiceDawnCommands": 14768,
+    "gpuServiceQueueSubmit": 7306,
+    "gpuServiceD3d12Recording": 7050,
+    "rendererGc": 1741,
+    "gpuServicePipeline": 4,
+    "gpuServiceDxc": 4
+  },
+  "compiler": {
+    "nestedCalls": [
+      {
+        "parentLabel": "renderPipeline_ShadowMaterial_1273",
+        "nativeStageOrdinal": 1,
+        "observedNativeStages": 2,
+        "elapsedMs": 24.568,
+        "threadCpuMs": 24.437,
+        "lastMarkedCallbackAtStart": [
+          0,
+          1
+        ],
+        "lastMarkedCallbackAtEnd": [
+          0,
+          2
+        ]
+      },
+      {
+        "parentLabel": "renderPipeline_ShadowMaterial_1305",
+        "nativeStageOrdinal": 1,
+        "observedNativeStages": 2,
+        "elapsedMs": 23.94,
+        "threadCpuMs": 23.852,
+        "lastMarkedCallbackAtStart": [
+          0,
+          113
+        ],
+        "lastMarkedCallbackAtEnd": [
+          0,
+          114
+        ]
+      },
+      {
+        "parentLabel": "renderPipeline_ShadowMaterial_1305",
+        "nativeStageOrdinal": 1,
+        "observedNativeStages": 2,
+        "elapsedMs": 23.437,
+        "threadCpuMs": 23.365,
+        "lastMarkedCallbackAtStart": [
+          0,
+          114
+        ],
+        "lastMarkedCallbackAtEnd": [
+          0,
+          115
+        ]
+      },
+      {
+        "parentLabel": "renderPipeline_ShadowMaterial_1304",
+        "nativeStageOrdinal": 1,
+        "observedNativeStages": 2,
+        "elapsedMs": 28.163,
+        "threadCpuMs": 27.982,
+        "lastMarkedCallbackAtStart": [
+          0,
+          115
+        ],
+        "lastMarkedCallbackAtEnd": [
+          0,
+          115
+        ]
+      }
+    ],
+    "createdShaderModuleLabels": [
+      "vertex_ShadowMaterial",
+      "vertex_ShadowMaterial",
+      "vertex_ShadowMaterial",
+      "vertex_ShadowMaterial"
+    ]
+  },
+  "limits": "Wall and CPU-service scopes may overlap. Native GPU pass execution, compositor scanout and exclusive JS CPU time are unmeasured. Queue promise delivery includes main-thread scheduling. Instrumented frame rates do not qualify the ordinary gate."
+}

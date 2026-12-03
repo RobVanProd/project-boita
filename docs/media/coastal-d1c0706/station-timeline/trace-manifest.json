@@ -1,0 +1,12 @@
+{
+  "original": {
+    "bytes": 9529863,
+    "events": 686733,
+    "sha256": "08fe0756515410a088087c1dbafda692e2877593aadc768b6f239980feeea7a4"
+  },
+  "compact": {
+    "bytes": 509971,
+    "events": 46613,
+    "sha256": "b156df95fbc0fad8bee234afa6ba9bebf64a33b268303b79167e2807bf77fc0f"
+  }
+}
