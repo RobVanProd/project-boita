@@ -1,0 +1,375 @@
+{
+  "phase": {
+    "time": 43,
+    "wind": 0.9,
+    "weather": "overcast",
+    "bankGeometry": "6b8e7c9e29457f2f51d45e6555e4cd665d5034a3952713c919e310663cd15f88",
+    "heldGeometry": "9437914dd958439e84b0b7e736e84ff3e1c9cdd531e1c3e6fde988679e1e79fa"
+  },
+  "source": "ed73a172881c608efd596c00f3d323b45a15834b",
+  "field": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+  "module": "30dabff6fbedec683dceaeb3478749ae005b11bfe84faa5f928245414696ea76",
+  "shutter": {
+    "phase": {
+      "time": 43,
+      "wind": 0.9,
+      "weather": "overcast",
+      "bankGeometry": "6b8e7c9e29457f2f51d45e6555e4cd665d5034a3952713c919e310663cd15f88",
+      "heldGeometry": "9437914dd958439e84b0b7e736e84ff3e1c9cdd531e1c3e6fde988679e1e79fa"
+    },
+    "module": "30dabff6fbedec683dceaeb3478749ae005b11bfe84faa5f928245414696ea76",
+    "pixels": 1024,
+    "views": {
+      "mid": {
+        "resolved": {
+          "maxAbsolute": 0.009510040283203125,
+          "sameRGBA": 693
+        },
+        "resolved-clear": {
+          "maxAbsolute": 0.0,
+          "sameRGBA": 1024
+        },
+        "velocity": {
+          "maxAbsolute": 0.0,
+          "sameRGBA": 1024,
+          "sensorMaxPx": 0.0004388213609412659,
+          "p99Px": 0.0003459238539222519
+        }
+      },
+      "atlas-complete": {
+        "resolved": {
+          "maxAbsolute": 0.0,
+          "sameRGBA": 1024
+        },
+        "resolved-clear": {
+          "maxAbsolute": 0.0,
+          "sameRGBA": 1024
+        },
+        "velocity": {
+          "maxAbsolute": 0.0,
+          "sameRGBA": 1024,
+          "sensorMaxPx": 0.0004103956178920518,
+          "p99Px": 0.000324249267578125
+        }
+      }
+    },
+    "pass": false
+  },
+  "nativePackets": {
+    "heldFirst": {
+      "native.json": "2fee8031a1b6e7d065280ce87a52ef4c3aa8dd42caec1f980a60163d77c475d7",
+      "mid-resolved-clear.f32": "bae3c2ed76d3fcc3629063c3dcba31f1cc6f81243d96314698b3cea84e312381",
+      "atlas-complete-resolved-clear.f32": "bac235655ce28d7e0a9f1f9c762b6c379188a24e7556acc5b29cc2be4bf2482d",
+      "mid-resolved.f32": "d0e417c76108bfac237396ba13723d2d2d177e1c5cccf87377bf1da489054bc7",
+      "atlas-complete-resolved.f32": "c5250698122672336f79f44aaeae9cd581b3c541e5ded4672abf452d2e0c2923",
+      "mid-velocity.f32": "d69fa8ed07e6bf16c155cd7cdcf84f98da17d7ba2c12a931c6ec35160247bbfc",
+      "atlas-complete-velocity.f32": "137386a2c08310b39b6c3111b2ba72e7a60f3166ff010adaf315b1d4a3fd99e5"
+    },
+    "heldRepeat": {
+      "native.json": "2fee8031a1b6e7d065280ce87a52ef4c3aa8dd42caec1f980a60163d77c475d7",
+      "mid-resolved-clear.f32": "7df602525ac15a086138f80e3ba12b9fb97660bf69421b494e30f378694fc764",
+      "atlas-complete-resolved-clear.f32": "9ff8b95b8aa642fdaaca692fa31f5276cc984465f9a02c781f650b2c6d122e2e",
+      "mid-resolved.f32": "60be5e0249acef87729b2c695f01226b7fb5e89b32d00784609fe428f1a239a8",
+      "atlas-complete-resolved.f32": "f0badbe355a952f71e569b3d9ff2efa123933663d56366799e0aa4224812a88e",
+      "mid-velocity.f32": "d69fa8ed07e6bf16c155cd7cdcf84f98da17d7ba2c12a931c6ec35160247bbfc",
+      "atlas-complete-velocity.f32": "137386a2c08310b39b6c3111b2ba72e7a60f3166ff010adaf315b1d4a3fd99e5"
+    },
+    "liveSolar": {
+      "native.json": "a1a9daffc529e4cfed74a43769c69d3bb44c60aecdaaf64bbd33aa1c01a153d6",
+      "mid-resolved-clear.f32": "e90beb112c510c80d7115716b4c367c7cbf2d43700d11e8066fd2218d56905ad",
+      "atlas-complete-resolved-clear.f32": "6d5546da0af9504f4720367520ec3cb6a59b96203667e12eefed43c98f55960d",
+      "mid-resolved.f32": "8925e11e3cbdff7958da0a53ed445ce5b15a9283e403c932c13c9d13f3f74b0e",
+      "atlas-complete-resolved.f32": "34878c1db73d0007011d4bc65eaf17a2bb76e7570e03d8314e755f0094d67954",
+      "mid-velocity.f32": "d69fa8ed07e6bf16c155cd7cdcf84f98da17d7ba2c12a931c6ec35160247bbfc",
+      "atlas-complete-velocity.f32": "137386a2c08310b39b6c3111b2ba72e7a60f3166ff010adaf315b1d4a3fd99e5"
+    }
+  },
+  "regions": {
+    "tile": {
+      "mid": {
+        "pixels": 1024,
+        "heldMeanY": 0.060234237861726436,
+        "liveMeanY": 0.060234237861726436,
+        "heldRepeatMaxRGB": 0.0,
+        "liveMinusHeldMeanY": 0.0,
+        "relativeMeanDelta": 0.0,
+        "relativeMAE": 0.0,
+        "p99AbsDeltaY": 0.0
+      },
+      "atlas-complete": {
+        "pixels": 1024,
+        "heldMeanY": 0.06089123386666179,
+        "liveMeanY": 0.06098425606209785,
+        "heldRepeatMaxRGB": 0.0,
+        "liveMinusHeldMeanY": 9.302219543606042e-05,
+        "relativeMeanDelta": 0.001527677951801047,
+        "relativeMAE": 0.006858107267990265,
+        "p99AbsDeltaY": 0.002998804824829101
+      }
+    },
+    "whole": {
+      "mid": {
+        "pixels": 8440,
+        "heldMeanY": 0.014299742433550231,
+        "liveMeanY": 0.014299742433550231,
+        "heldRepeatMaxRGB": 0.0,
+        "liveMinusHeldMeanY": 0.0,
+        "relativeMeanDelta": 0.0,
+        "relativeMAE": 0.0,
+        "p99AbsDeltaY": 0.0
+      },
+      "atlas-complete": {
+        "pixels": 8440,
+        "heldMeanY": 0.019045366672158805,
+        "liveMeanY": 0.019428081692914826,
+        "heldRepeatMaxRGB": 0.0,
+        "liveMinusHeldMeanY": 0.00038271502075602087,
+        "relativeMeanDelta": 0.02009491480757298,
+        "relativeMAE": 0.041254968800982096,
+        "p99AbsDeltaY": 0.005332422149658213
+      }
+    },
+    "upper": {
+      "mid": {
+        "pixels": 3123,
+        "heldMeanY": 0.0110103390907119,
+        "liveMeanY": 0.0110103390907119,
+        "heldRepeatMaxRGB": 0.0,
+        "liveMinusHeldMeanY": 0.0,
+        "relativeMeanDelta": 0.0,
+        "relativeMAE": 0.0,
+        "p99AbsDeltaY": 0.0
+      },
+      "atlas-complete": {
+        "pixels": 3123,
+        "heldMeanY": 0.01575720566130585,
+        "liveMeanY": 0.01598421158245501,
+        "heldRepeatMaxRGB": 0.0,
+        "liveMinusHeldMeanY": 0.00022700592114915463,
+        "relativeMeanDelta": 0.014406483359330726,
+        "relativeMAE": 0.05974720707349303,
+        "p99AbsDeltaY": 0.006112227661132786
+      }
+    },
+    "lower": {
+      "mid": {
+        "pixels": 5317,
+        "heldMeanY": 0.016231810637365184,
+        "liveMeanY": 0.016231810637365184,
+        "heldRepeatMaxRGB": 0.0,
+        "liveMinusHeldMeanY": 0.0,
+        "relativeMeanDelta": 0.0,
+        "relativeMAE": 0.0,
+        "p99AbsDeltaY": 0.0
+      },
+      "atlas-complete": {
+        "pixels": 5317,
+        "heldMeanY": 0.020976705178251294,
+        "liveMeanY": 0.021450877697234184,
+        "heldRepeatMaxRGB": 0.0,
+        "liveMinusHeldMeanY": 0.00047417251898288626,
+        "relativeMeanDelta": 0.02260471866070319,
+        "relativeMAE": 0.033095972548387496,
+        "p99AbsDeltaY": 0.004637766967773438
+      }
+    }
+  },
+  "heldRepeatControls": {
+    "mid-albedo": {
+      "tile": {
+        "pixels": 1024,
+        "identicalRGBA": 1024,
+        "maxAbsolute": 0.0
+      },
+      "fixed": {
+        "pixels": 8440,
+        "identicalRGBA": 8440,
+        "maxAbsolute": 0.0
+      },
+      "sensor": {
+        "pixels": 57600,
+        "identicalRGBA": 57600,
+        "maxAbsolute": 0.0
+      }
+    },
+    "mid-diffuse": {
+      "tile": {
+        "pixels": 1024,
+        "identicalRGBA": 1024,
+        "maxAbsolute": 0.0
+      },
+      "fixed": {
+        "pixels": 8440,
+        "identicalRGBA": 8440,
+        "maxAbsolute": 0.0
+      },
+      "sensor": {
+        "pixels": 57600,
+        "identicalRGBA": 57600,
+        "maxAbsolute": 0.0
+      }
+    },
+    "mid-opaque": {
+      "tile": {
+        "pixels": 1024,
+        "identicalRGBA": 1024,
+        "maxAbsolute": 0.0
+      },
+      "fixed": {
+        "pixels": 8440,
+        "identicalRGBA": 8440,
+        "maxAbsolute": 0.0
+      },
+      "sensor": {
+        "pixels": 57600,
+        "identicalRGBA": 57600,
+        "maxAbsolute": 0.0
+      }
+    },
+    "mid-sky": {
+      "tile": {
+        "pixels": 1024,
+        "identicalRGBA": 1024,
+        "maxAbsolute": 0.0
+      },
+      "fixed": {
+        "pixels": 8440,
+        "identicalRGBA": 8440,
+        "maxAbsolute": 0.0
+      },
+      "sensor": {
+        "pixels": 57600,
+        "identicalRGBA": 57600,
+        "maxAbsolute": 0.0
+      }
+    },
+    "mid-resolved": {
+      "tile": {
+        "pixels": 1024,
+        "identicalRGBA": 693,
+        "maxAbsolute": 0.009510040283203125
+      },
+      "fixed": {
+        "pixels": 8440,
+        "identicalRGBA": 6069,
+        "maxAbsolute": 0.001068115234375
+      },
+      "sensor": {
+        "pixels": 57600,
+        "identicalRGBA": 48042,
+        "maxAbsolute": 0.015625
+      }
+    },
+    "mid-resolved-clear": {
+      "tile": {
+        "pixels": 1024,
+        "identicalRGBA": 1024,
+        "maxAbsolute": 0.0
+      },
+      "fixed": {
+        "pixels": 8440,
+        "identicalRGBA": 8440,
+        "maxAbsolute": 0.0
+      },
+      "sensor": {
+        "pixels": 57600,
+        "identicalRGBA": 57593,
+        "maxAbsolute": 0.0028076171875
+      }
+    },
+    "mid-velocity": {
+      "tile": {
+        "pixels": 1024,
+        "identicalRGBA": 1024,
+        "maxAbsolute": 0.0
+      },
+      "fixed": {
+        "pixels": 8440,
+        "identicalRGBA": 8440,
+        "maxAbsolute": 0.0
+      },
+      "sensor": {
+        "pixels": 57600,
+        "identicalRGBA": 57600,
+        "maxAbsolute": 0.0
+      }
+    },
+    "atlas-complete-resolved": {
+      "tile": {
+        "pixels": 1024,
+        "identicalRGBA": 1024,
+        "maxAbsolute": 0.0
+      },
+      "fixed": {
+        "pixels": 8440,
+        "identicalRGBA": 8440,
+        "maxAbsolute": 0.0
+      },
+      "sensor": {
+        "pixels": 57600,
+        "identicalRGBA": 57595,
+        "maxAbsolute": 0.0010986328125
+      }
+    },
+    "atlas-complete-resolved-clear": {
+      "tile": {
+        "pixels": 1024,
+        "identicalRGBA": 1024,
+        "maxAbsolute": 0.0
+      },
+      "fixed": {
+        "pixels": 8440,
+        "identicalRGBA": 8440,
+        "maxAbsolute": 0.0
+      },
+      "sensor": {
+        "pixels": 57600,
+        "identicalRGBA": 57595,
+        "maxAbsolute": 0.0054931640625
+      }
+    },
+    "atlas-complete-velocity": {
+      "tile": {
+        "pixels": 1024,
+        "identicalRGBA": 1024,
+        "maxAbsolute": 0.0
+      },
+      "fixed": {
+        "pixels": 8440,
+        "identicalRGBA": 8440,
+        "maxAbsolute": 0.0
+      },
+      "sensor": {
+        "pixels": 57600,
+        "identicalRGBA": 57600,
+        "maxAbsolute": 0.0
+      }
+    }
+  },
+  "firstAtmosphericTileByCurrentSurface": {
+    "wood": {
+      "pixels": 523,
+      "different": 236,
+      "maxAbsRGBA": [
+        0.000732421875,
+        0.00067138671875,
+        0.000701904296875,
+        0.0
+      ],
+      "meanDeltaY": 2.480612293484106e-06,
+      "maxAbsDeltaY": 0.000686566162109375
+    },
+    "surroundings": {
+      "pixels": 501,
+      "different": 95,
+      "maxAbsRGBA": [
+        0.0065765380859375,
+        0.00756072998046875,
+        0.009510040283203125,
+        0.0
+      ],
+      "meanDeltaY": -4.7314949568636166e-05,
+      "maxAbsDeltaY": 0.007492230987548828
+    }
+  }
+}

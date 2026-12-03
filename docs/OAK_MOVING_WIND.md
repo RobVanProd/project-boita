@@ -6,11 +6,11 @@ At 43 s the photographed oak's wood corners have moved a median 24.6 mm from the
 
 | Registered sensor region | Pixels | Wood at 42 s | Wood at 43 s | Gained | Lost |
 |---|---:|---:|---:|---:|---:|
-| Full 320 � 180 sensor | 57,600 | 12,499 | 12,458 | 399 | 440 |
+| Full 320 × 180 sensor | 57,600 | 12,499 | 12,458 | 399 | 440 |
 | Fixed bark comparison | 8,440 | 8,440 | 8,437 | 0 | 3 |
-| Independent 32 � 32 shutter tile | 1,024 | 516 | 523 | 11 | 4 |
+| Independent 32 × 32 shutter tile | 1,024 | 516 | 523 | 11 | 4 |
 
-The tile spans columns 264�295 and rows 56�87. It contains 415 pixels of the historic high-confidence bark region and 516 pixels of visible bark in the original native camera. The future radiance comparison retains all 8,440 fixed samples, including the three that changed coverage. The image above measures where wood appears. The comparison of light reaching those surfaces awaits an independent Cycles rendering of the new full street.
+The tile spans columns 264–295 and rows 56–87. It contains 415 pixels of the historic high-confidence bark region and 516 pixels of visible bark in the original native camera. The future radiance comparison retains all 8,440 fixed samples, including the three that changed coverage. The image above measures where wood appears. The comparison of light reaching those surfaces awaits an independent Cycles rendering of the new full street.
 
 | Geometry package | 42 s SHA-256 | 43 s SHA-256 |
 |---|---|---|
@@ -42,4 +42,27 @@ python bench/transport/oak-wind-register.py $phaseRun $priorRun --module-sha $mo
 python bench/transport/oak-wind-inputs.py $priorRun $phaseRun $evidenceDirectory
 ```
 
-The next stages hold the current and preceding vegetation clocks at 43 s, repeat the native shutter until its readbacks agree, and compare the 42 s chart against two independent 4,096-sample, eight-bounce references for the 43 s scene. A three-pixel guard sends 1,444 primary pixels through the shutter tile and 15,565 through the full bark mask. The remaining full-street BVH and all secondary light paths are required. The resource guard checks free physical memory and free commit at 300 ms intervals and enforces 9 GiB at admission and 1 GiB while rendering. The nine accepted static regions keep their earlier registration. [Static oak reference](OAK_CURRENT_STREET_REFERENCE.md) � [Previous-wind shutter control](OAK_TRANSITION_AND_COST.md).
+The next stages hold the current and preceding vegetation clocks at 43 s, repeat the native shutter until its readbacks agree, and compare the 42 s chart against two independent 4,096-sample, eight-bounce references for the 43 s scene. A three-pixel guard sends 1,444 primary pixels through the shutter tile and 15,565 through the full bark mask. The remaining full-street BVH and all secondary light paths are required. The resource guard checks free physical memory and free commit at 300 ms intervals and enforces 9 GiB at admission and 1 GiB while rendering. The nine accepted static regions keep their earlier registration. [Static oak reference](OAK_CURRENT_STREET_REFERENCE.md) · [Previous-wind shutter control](OAK_TRANSITION_AND_COST.md).
+
+## Native shutter and moving shadows
+
+Three independent WebGPU pages rendered the same 43 s pose. On all 8,440 fixed bark pixels, the ordinary clear-air color and the chart's clear-air color reproduced exactly across their two held runs. The maximum measured motion in the separate 32 × 32 tile was 0.00044 sensor pixels in the ordinary street and 0.00041 with the chart attached. The scene velocity buffer itself reproduced bit for bit.
+
+![The moving oak at the fixed camera with the ordinary renderer, the 42-second solar chart, and the same study using live sun shadows](media/oak-current-reference/wind/native/native-light.png)
+
+Replacing only the stored solar term with the live cascaded sun shadows raised mean clear-air bark luminance by 2.01% across the fixed set. The normalized mean absolute change was 4.13%. Both paths use the same 512² overcast sky and signed bounced-light inputs. These values measure sensitivity to the sun-shadow source at 43 s. Independent physical accuracy remains open until the full 43 s street is rendered in Cycles.
+
+| Registered region | Pixels | Held solar mean Y | Live solar mean Y | Mean change | Normalized absolute change |
+|---|---:|---:|---:|---:|---:|
+| Fixed bark | 8,440 | 0.01905 | 0.01943 | +2.01% | 4.13% |
+| Upper bark | 3,123 | 0.01576 | 0.01598 | +1.44% | 5.97% |
+| Lower bark | 5,317 | 0.02098 | 0.02145 | +2.26% | 3.31% |
+| Full shutter tile | 1,024 | 0.06089 | 0.06098 | +0.15% | 0.69% |
+
+### First-view atmospheric repeat failed
+
+In the ordinary street's first atmospheric readback, 693 of 1,024 tile pixels reproduced exactly. The largest channel change was 0.00951 in blue and belonged to a background pixel. Within the tile's 523 current wood pixels, the largest RGB-channel change was 0.000733. The entire tile's albedo, sky, diffuse, opaque, velocity and clear-air readbacks reproduced exactly. The chart's later atmospheric readback also matched on every tile pixel. All three pages recorded the same camera, weather, cascades, jitter registration and 64-sample SSGI phase sequence. The cause of this first-view temporal difference remains unresolved.
+
+[Native summary and channel controls](media/oak-current-reference/wind/native/native-shutter.json) · [Raw atmospheric RGBA samples](media/oak-current-reference/wind/native/atmospheric-tile.csv.gz) · [Raw clear-air RGB and velocity samples](media/oak-current-reference/wind/native/native-tile.csv.gz). [First held receipt](media/oak-current-reference/wind/native/held-first.json.gz) · [Repeat receipt](media/oak-current-reference/wind/native/held-repeat.json.gz) · [Live-sun receipt](media/oak-current-reference/wind/native/live-sun.json.gz) · [Strict shutter check](media/oak-current-reference/wind/native/held-shutter.json.gz).
+
+The native field driver starts at the verified 42 s bank, advances the whole street twice to 43 s, authenticates the measured geometry against the independent prediction, and reads the production scene pass's velocity attachment. Reproduce it by applying the decompressed field-driver patch to a copy of ed73a17's oak-field-native.mjs named .oak-moving-field.mjs. Use the same 512² sky package and the BIOTA_OAK_STREET_FIELD and BIOTA_OAK_CLEAR_MATCH settings from the accepted static study. For both repeat arms supply the first native receipt through BIOTA_OAK_PHASE_REFERENCE. Enable BIOTA_OAK_LIVE_SUN only for the independent live-sun arm. Run oak-wind-shutter.py to apply the strict shutter comparison, then oak-wind-native-summary.py to reproduce the scoped results even when that strict comparison fails. [Native field-driver patch](media/oak-current-reference/wind/native/field-native.patch.gz).
