@@ -1,0 +1,75 @@
+{
+  "registeredPixels": 4656,
+  "blockedOneLens": 34,
+  "blockedBothLenses": 0,
+  "affectedPixelBounds": [
+    [
+      800,
+      585
+    ],
+    [
+      825,
+      645
+    ]
+  ],
+  "nativeLinearFollowerAtAffected": {
+    "mean": 0.02123181381225586,
+    "p10": 0.007875585479736328,
+    "median": 0.01036529769897461,
+    "p90": 0.042379547119140625,
+    "max": 0.045244970703125
+  },
+  "currentTotalDirectAtAffected": {
+    "mean": 0.1299615820043227,
+    "p10": 0.03624214385986328,
+    "median": 0.056103466796875,
+    "p90": 0.2910398803710937,
+    "max": 0.33928725585937497
+  },
+  "blockedLuxAtAffected": {
+    "mean": 0.07481164836420764,
+    "p10": 0.06204932801426306,
+    "median": 0.07142389087695497,
+    "p90": 0.09234413755092231,
+    "max": 0.09875341382331015
+  },
+  "blockedLensEnergyFractionAtAffected": {
+    "mean": 0.3163384747590139,
+    "p10": 0.30799422867929926,
+    "median": 0.3164264334116209,
+    "p90": 0.3232943569155816,
+    "max": 0.3272428081798339
+  },
+  "estimatedLeakedDirectLuminanceAtAffected": {
+    "mean": 0.006669182404282371,
+    "p10": 0.0025150947833252725,
+    "median": 0.003290104759479485,
+    "p90": 0.013068359267785464,
+    "max": 0.013799331094361622
+  },
+  "estimatedFractionOfAllDirectAtAffected": {
+    "mean": 0.05908539428724167,
+    "p10": 0.04334514464316816,
+    "median": 0.0564683746092962,
+    "p90": 0.08080078974571055,
+    "max": 0.10286999984274668
+  },
+  "equalLensReferenceMeanEstimatedLeak": 0.01061590690612793,
+  "originalPlaneBothBlocked": 378,
+  "originalPlaneHiddenByHero": 154,
+  "originalPlaneOutsideFrame": 0,
+  "potentialScreenUmbraStepPx": 3,
+  "potentialScreenUmbraCountVisiblePastHero": 1321,
+  "potentialScreenUmbraBounds": [
+    [
+      861.0,
+      486.0
+    ],
+    [
+      1038.0,
+      576.0
+    ]
+  ],
+  "potentialScreenOnlySingleLens": 1135,
+  "signedReducedSumAllRegisteredRoadDirect": 0.0004025423965331472
+}

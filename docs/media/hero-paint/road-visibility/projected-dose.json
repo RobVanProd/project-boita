@@ -1,0 +1,41 @@
+{
+  "candidatePlaneSamples": 1321,
+  "assumedFlatRoadNormal": [
+    0,
+    1,
+    0
+  ],
+  "noAdditionalEmitterOcclusionTested": true,
+  "sourceLuxByIndex": {
+    "4": {
+      "p10": 0.4499917813063046,
+      "median": 2.12940305238422,
+      "p90": 3.175101250897238
+    },
+    "5": {
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 0.0
+    },
+    "6": {
+      "p10": 0.027661614791608086,
+      "median": 0.11987549173488385,
+      "p90": 0.1985868588810356
+    },
+    "7": {
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 0.0
+    }
+  },
+  "followerShareOfAllUnoccludedVehicleLux": {
+    "p10": 0.04846025712088538,
+    "median": 0.05668278555341647,
+    "p90": 0.06377259725384735
+  },
+  "followerShareOfChaseAndFollowerLux": {
+    "p10": 0.04875980313934455,
+    "median": 0.05668278555341647,
+    "p90": 0.06377259725384735
+  }
+}
