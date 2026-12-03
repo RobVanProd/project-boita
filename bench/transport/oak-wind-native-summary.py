@@ -52,6 +52,20 @@ for n,region in [('wood',tile&wood),('surroundings',tile&~wood)]:
     raw=delta[region];y=raw[:,:3]@W
     report['firstAtmosphericTileByCurrentSurface'][n]={'pixels':int(region.sum()),'different':int(np.any(raw!=0,axis=1).sum()),'maxAbsRGBA':np.max(abs(raw),axis=0).tolist(),'meanDeltaY':float(y.mean()),'maxAbsDeltaY':float(abs(y).max())}
 
+# Independent material-hiding readbacks classify the *current* sample at the
+# registered center. A filtered pixel may also include nearby branches or sky.
+albedo=get(A,'mid-albedo')[:,:,:3]
+branches=np.any(albedo!=get(A,'mid-without-wood')[:,:,:3],axis=2)
+leaves=np.any(albedo!=get(A,'mid-without-leaves')[:,:,:3],axis=2)
+assert not np.any(branches&leaves&tile)
+ya=get(A,'mid-resolved')[:,:,:3]@W;yb=get(B,'mid-resolved')[:,:,:3]@W;dy=yb-ya
+total=np.abs(dy[tile]).sum()
+surfaces={}
+for tag,region in [('wood',tile&branches),('oakLeaves',tile&leaves),('other',tile&~(branches|leaves))]:
+    surfaces[tag]={'pixels':int(region.sum()),'differentY':int(np.count_nonzero(dy[region])),'absYFraction':float(abs(dy[region]).sum()/total),'maxAbsDeltaY':float(abs(dy[region]).max())}
+iy,ix=np.unravel_index(np.where(tile,abs(dy),-1).argmax(),dy.shape)
+gy,gx=np.gradient((ya+yb)*.5);design=np.column_stack([gx[tile],gy[tile],np.ones(tile.sum())]);fit=np.linalg.lstsq(design,dy[tile],rcond=None)[0]
+report['firstAtmosphericAttribution']={'surfaces':surfaces,'maxAbsLuminancePixelXY':[int(ix),int(iy)],'maxPixelIsOakLeaf':bool(leaves[iy,ix]),'uniformShiftFit':{'xPixels':float(fit[0]),'yPixels':float(fit[1]),'offsetY':float(fit[2]),'explainedVariance':float(1-((dy[tile]-design@fit)**2).sum()/((dy[tile]-dy[tile].mean())**2).sum())}}
 (out/'native-shutter.json').write_text(json.dumps(report,indent=2)+'\n')
 # Keep an independent raw sample table for the complete tile, including the sky.
 t=np.argwhere(tile);x,y=t[:,1],t[:,0]

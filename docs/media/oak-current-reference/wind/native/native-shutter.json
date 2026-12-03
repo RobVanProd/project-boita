@@ -371,5 +371,38 @@
       "meanDeltaY": -4.7314949568636166e-05,
       "maxAbsDeltaY": 0.007492230987548828
     }
+  },
+  "firstAtmosphericAttribution": {
+    "surfaces": {
+      "wood": {
+        "pixels": 523,
+        "differentY": 236,
+        "absYFraction": 0.07115971321850494,
+        "maxAbsDeltaY": 0.000686566162109381
+      },
+      "oakLeaves": {
+        "pixels": 385,
+        "differentY": 53,
+        "absYFraction": 0.5990443387882486,
+        "maxAbsDeltaY": 0.00749223098754883
+      },
+      "other": {
+        "pixels": 116,
+        "differentY": 42,
+        "absYFraction": 0.32979594799324635,
+        "maxAbsDeltaY": 0.006957958984375012
+      }
+    },
+    "maxAbsLuminancePixelXY": [
+      276,
+      70
+    ],
+    "maxPixelIsOakLeaf": true,
+    "uniformShiftFit": {
+      "xPixels": 0.00031567970647403484,
+      "yPixels": 0.0005108780185153084,
+      "offsetY": 2.23127044666436e-05,
+      "explainedVariance": 0.00734070922296437
+    }
   }
 }
