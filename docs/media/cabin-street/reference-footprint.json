@@ -1,0 +1,78 @@
+{
+  "fileSize": 1432511887,
+  "blockCount": 142924,
+  "payloadBytesByOwner": {
+    "REND": 264,
+    "TEST": 65544,
+    "GLOB": 1216,
+    "WM": 4128,
+    "WS": 7304,
+    "SN": 197155,
+    "SC": 118953,
+    "OB": 1186974,
+    "CA": 4080,
+    "LA": 4512,
+    "ME": 1400079255,
+    "WO": 17400,
+    "MA": 25578705,
+    "IM": 538240,
+    "DNA1": 134572,
+    "ENDB": 0
+  },
+  "mesh": {
+    "meshes": 753,
+    "points": 16423635,
+    "edges": 25741600,
+    "faces": 12183217,
+    "corners": 36549652
+  },
+  "meshAttributeBytes": {
+    ".select_vert": 16423635,
+    "position": 197083620,
+    ".corner_vert": 146198608,
+    ".corner_edge": 146198608,
+    ".select_poly": 12183217,
+    "sharp_face": 12183217,
+    ".edge_verts": 205932800,
+    ".select_edge": 753,
+    "custom_normal": 146198592,
+    "sharp_edge": 25741596,
+    "UV": 201741072,
+    "material_index": 48565536,
+    "face_offsets": 48735880,
+    "Color": 178454032,
+    "Baked": 6586920,
+    "ThreeTangent": 4300224,
+    "ThreeHandedness": 1433408
+  },
+  "identicalArrayBytes": {
+    ".select_edge": 752,
+    ".select_vert": 9764817,
+    ".corner_vert": 81608772,
+    ".corner_edge": 81608772,
+    ".select_poly": 6917164,
+    "sharp_face": 6917163,
+    ".edge_verts": 118176720,
+    "sharp_edge": 14876518,
+    "UV": 109650984,
+    "material_index": 27603220,
+    "face_offsets": 27669772,
+    "Color": 115302064,
+    "custom_normal": 1034112,
+    "position": 734940,
+    "ThreeHandedness": 73800,
+    "ThreeTangent": 192276
+  },
+  "externalImageCounts": {
+    ".exr": 166,
+    ".png": 122
+  },
+  "externalDecodedChannelBytes": {
+    ".exr": 192430080,
+    ".png": 617437888
+  },
+  "originalSHA256": "bc7216fa573f8804647f49f74ed6b2d24f9d4af5c42bba88a230c02572280d4c",
+  "reconstructedSHA256": "bc7216fa573f8804647f49f74ed6b2d24f9d4af5c42bba88a230c02572280d4c",
+  "canonicalStreamBytes": 830380041,
+  "aliasedBlocks": 3418
+}
