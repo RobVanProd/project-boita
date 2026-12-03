@@ -168,7 +168,12 @@ export class TrafficReflections {
           const directSample = texture(this.target.textures[1], base).level(float(0)).toVar();
           const nearbySample = texture(this.target.textures[1], base).level(float(3)).toVar();
           const directHit = vec4(directSample.xyz, directSample.a.oneMinus());
-          const neighborhood = vec4(nearbySample.xyz, nearbySample.a.oneMinus());
+          const near = vec4(nearbySample.xyz, nearbySample.a.oneMinus());
+          // A rough reflection can still see the vehicle outside the narrow
+          // seed footprint. Blend premultiplied hit positions and coverage.
+          const wideSample = texture(this.target.textures[1], base).level(float(5)).toVar();
+          const wide = vec4(wideSample.xyz, wideSample.a.oneMinus());
+          const neighborhood = mix(wide, near, near.a.smoothstep(0.01, 0.16));
           const hit = mix(neighborhood, directHit, directHit.a).toVar();
           const distance = hit.xyz.div(hit.a.max(0.0001)).sub(positionWorld).length().toVar();
           const point = positionWorld.add(mirrorRay.mul(distance));
@@ -197,7 +202,11 @@ export class TrafficReflections {
             .and(uv.y.greaterThanEqual(0))
             .and(uv.y.lessThanEqual(1))
             .and(hit.a.greaterThan(0.001));
-          result.assign(valid.select(sample.rgb.add(original.mul(sample.a.oneMinus())), original));
+          const reflected = sample.rgb.add(original.mul(sample.a.oneMinus()));
+          // Low coverage gives an uncertain distance estimate. Reintroduce the
+          // environment continuously instead of ending the reflection in a step.
+          const confidence = hit.a.smoothstep(0.001, 0.06);
+          result.assign(valid.select(mix(original, reflected, confidence), original));
         });
         return result;
       })();
