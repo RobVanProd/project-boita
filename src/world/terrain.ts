@@ -5,17 +5,16 @@ import { PATH_START_Z, PATH_END_Z, PATH_START_X, PATH_END_X } from './footpath';
 import { buildTerrainTiles } from './terrain-grid';
 import { stationCoverNode } from './station-groundcover';
 import { createVergeDeposit } from './verge-deposits';
-import { DataTexture, LinearFilter, RGFormat, Color, Group, Mesh, IcosahedronGeometry, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
+import { DataTexture, LinearFilter, RGFormat, Group, Mesh } from 'three';
 import { MeshStandardNodeMaterial } from 'three/webgpu';
-import { exp, float, int, Fn, mix, mx_noise_float, normalMap, positionLocal, positionPrevious, positionWorld, smoothstep, texture, vec2, vec3, uniform } from 'three/tsl';
+import { exp, float, int, mix, mx_noise_float, normalMap, positionWorld, smoothstep, texture, vec2, vec3, uniform } from 'three/tsl';
 import type { WorldLayout, WorldSystem } from '../core/types';
-import { seededRandom } from '../core/random';
 import { scanNormal } from './ground-materials';
 import { landScanLayers } from '../materials/ground-scans';
 import { createHarbor } from './harbor';
 import { createOuterWaterfront } from './outer-waterfront';
 import { createCoastalHinterland } from './backcountry';
-import { staticInstancePreviousPosition } from '../renderer/instance-motion';
+import { createTidalStones } from './tidal-stones';
 
 export function createTerrain(layout: WorldLayout): WorldSystem & { gradedTiles: ReturnType<typeof buildTerrainTiles>; setPlantCover(weights:Uint8Array):void } {
   const group = new Group(); group.name = 'coastal-terrain';
@@ -204,27 +203,8 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { gradedTiles:
   makePatch(380,620,100,160,-78,640,'south-headland');
   makePatch(360,248,72,50,292,-741,'outer-key-and-shoals');
 
-  const rng=seededRandom(layout.seed+43);
-  const rockMaterial = new MeshStandardNodeMaterial({color:'#817d6d',roughness:0.96});
-  // r181's instance stage only transforms the current vertex. Retain the same
-  // fixed instance transform for history so stationary stones report zero motion.
-  rockMaterial.positionNode = Fn(() => {
-    const base = positionLocal.toVar();
-    positionPrevious.assign(staticInstancePreviousPosition(base));
-    return base;
-  })();
-  const rocks=new InstancedMesh(new IcosahedronGeometry(1,2),rockMaterial,210);
-  const m=new Matrix4(),q=new Quaternion(),s=new Vector3(),v=new Vector3();
-  let count=0;
-  for(let i=0;i<210;i++) {
-    const z=-290+rng()*580,x=layout.shoreX(z)-1.0-rng()*8;
-    if(z>32&&z<87)continue;
-    const size=0.13+Math.pow(rng(),3)*1.1;
-    v.set(x,layout.heightAt(x,z)+size*0.16,z);s.set(size*(1.3+rng()),size*(0.4+rng()*0.5),size);
-    q.setFromAxisAngle(new Vector3(0,1,0),rng()*Math.PI*2);m.compose(v,q,s);rocks.setMatrixAt(count,m);
-    rocks.setColorAt(count,new Color().setHSL(0.10,0.07+rng()*0.08,0.36+rng()*0.18));count++;
-  }
-  rocks.count=count;rocks.castShadow=true;rocks.receiveShadow=true;rocks.name='tidal-stones';rocks.computeBoundingSphere();group.add(rocks);
+  const stones=createTidalStones(layout);
+  group.add(stones.group);
   const hinterland=createCoastalHinterland(layout);
   const town=createOuterWaterfront(layout);
   group.add(hinterland.group,createHarbor(layout),town.group);
@@ -244,6 +224,6 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { gradedTiles:
     {id:'dry-verge-leaf-litter',kind:'material',source:'https://polyhaven.com/a/dry_decay_leaves — Amal Kumar',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0,count:3},
     {id:'terrain-compact-soil-pbr',kind:'material',source:'https://polyhaven.com/a/dry_mud_field_001',license:'CC0-1.0',version:'1k-pinned-sha256',seed:0},
     {id:'terrain-sand-pbr',kind:'material',source:'https://polyhaven.com/a/sandy_gravel_02; albedo corrected by scripts/balance_sand.py',license:'CC0-1.0',version:'1k-balanced-albedo',seed:0},
-    {id:'tidal-stones',kind:'props',source:'Original procedural geometry',license:'Project original',version:'1',seed:layout.seed+43,count},
+    ...stones.assets,
   ]};
 }

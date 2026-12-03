@@ -21,6 +21,7 @@ import {layout} from '../src/world/layout';
 import {smoothstep} from '../src/core/random';
 import {footpathDistance} from '../src/world/footpath';
 import {createHarbor} from '../src/world/harbor';
+import {createTidalStones} from '../src/world/tidal-stones';
 import {createCoastalHinterland} from '../src/world/backcountry';
 import {loadYardBounce} from './yard-bounce';
 import {readTextureMean,type TextureMean} from './irradiance-texture-mean';
@@ -67,7 +68,7 @@ const tree=await prepareTreeAsset({basePath:dir+'/',gltf:await readFile(dir+'/is
   async loadTexture(s){return decoded(path.join(dir,s),256);}});
 if(tree.state!=='ready')throw Error(tree.error);
 const plants=createVegetation(layout);
-const roots=[createSettlement(layout).group,plants.group,createCoastalHinterland(layout).group,createHarbor(layout)];
+const roots=[createSettlement(layout).group,plants.group,createCoastalHinterland(layout).group,createHarbor(layout),createTidalStones(layout).group];
 const terrainScans=['coral_ground_02_diff_1k.jpg','coast_sand_rocks_02_diff_1k.jpg','dry_decay_leaves_diff_1k.jpg','sparse_grass_diff_1k.jpg','brown_mud_leaves_01_diff_1k.jpg','forest_leaves_02_diff_1k.jpg','aerial_grass_rock_diff_1k.jpg','grass_004_diff_1k.jpg','dry_mud_field_001_diff_1k.jpg','sandy_gravel_02_balanced_diff_1k.jpg','asphalt_02_diff_1k.jpg','brushed_concrete_diff_1k.jpg'];
 for(const scan of terrainScans)requestImage('/assets/pbr/'+scan);
 // Small bright values in packed metalness maps can vanish when a JPEG is
@@ -150,8 +151,8 @@ const matrix=new Matrix4(),inst=new Matrix4(),v=new Vector3();
 const metalBlue = new Map<Texture,number>();
 const mappedMetals:Record<string,{source:string;blueMean:number;factor:number}> = {};
 type SurfaceInput = {name:string;material:string;source:string|null;base:Triple;cutoff:number;mean:TextureMean;diffuse:number};
-type OakInput = SurfaceInput & {instances:number;triangles:number;geometrySha256:string};
-const provenance={geometry:createHash('sha256'),materials:createHash('sha256'),stationOak:[] as OakInput[]};
+type InstancedSurfaceInput = SurfaceInput & {instances:number;triangles:number;geometrySha256:string};
+const provenance={geometry:createHash('sha256'),materials:createHash('sha256'),stationOak:[] as InstancedSurfaceInput[],tidalStones:[] as InstancedSurfaceInput[]};
 function voxelize(root:Object3D){
   root.updateMatrixWorld(true);
   root.traverse(o=>{
@@ -205,6 +206,9 @@ function voxelize(root:Object3D){
     if(included){
       const digest=geometry.digest('hex');
       provenance.geometry.update(digest);provenance.materials.update(JSON.stringify(info));
+      if(root.name==='tidal-stones'){
+        provenance.tidalStones.push({...info,instances:included,triangles:(ix?.count??pos.count)/3,geometrySha256:digest});
+      }
       if(g.userData.scaffoldTriangles||g.userData.stationSprigs){
         provenance.stationOak.push({...info,instances:included,triangles:(ix?.count??pos.count)/3,geometrySha256:digest});
       }
@@ -222,7 +226,7 @@ const bytes=grid.bake(z=>{if(z%10===0)console.log('Probe slice',z+1,'/',PROBE_CO
 const gz=gzipSync(bytes,{level:9});
 await mkdir(out,{recursive:true});await writeFile(out+'/coastal-irradiance.bin.gz',gz);
 await writeFile(out+'/provenance.json',JSON.stringify({version:2,skyVisibility:{model:"Cosine-weighted escape conditional on the PMREM horizon, using the same primary rays and signed-axis interpolation as the diffuse bounce.",horizonFade:[-.18,-.012],openAxes:SKY_SUPPORT_WEIGHT,legacy:"BIR1 layout for full-domain visibility and bounce, recalculated for the current static scene."},domain:{origin:PROBE_ORIGIN,spacing:PROBE_SPACING,count:PROBE_COUNT},
-  inputs:{mappedMetals,seabed:{model:'Area-mean sand, carbonate and littoral sources with depth-conditioned coverage and return of downwelling illumination',meanMobileBed:.5,meanLooseFraction:.39},groundDeposits:{domain:WOODLAND,format:'RG8 row-major linear litter and open bank weights',sha256:sha(plants.deposits),interior:'Unmanaged road-to-dune bank outside the station verge and footpaths',sources:{soil:{id:'brown_mud_leaves_01',metres:1.30},litter:{id:'forest_leaves_02',metres:3.001},stubble:'sparse_grass',decay:'dry_decay_leaves'},integration:'Broad habitat masks are sampled per voxel. The scan albedos and sub-voxel height masks are area-averaged.'},geometrySha256:provenance.geometry.digest('hex'),materialSha256:provenance.materials.digest('hex'),fileSha256:Object.fromEntries([...fileHashes].sort()),stationOak:provenance.stationOak},
+  inputs:{mappedMetals,seabed:{model:'Area-mean sand, carbonate and littoral sources with depth-conditioned coverage and return of downwelling illumination',meanMobileBed:.5,meanLooseFraction:.39},groundDeposits:{domain:WOODLAND,format:'RG8 row-major linear litter and open bank weights',sha256:sha(plants.deposits),interior:'Unmanaged road-to-dune bank outside the station verge and footpaths',sources:{soil:{id:'brown_mud_leaves_01',metres:1.30},litter:{id:'forest_leaves_02',metres:3.001},stubble:'sparse_grass',decay:'dry_decay_leaves'},integration:'Broad habitat masks are sampled per voxel. The scan albedos and sub-voxel height masks are area-averaged.'},geometrySha256:provenance.geometry.digest('hex'),materialSha256:provenance.materials.digest('hex'),fileSha256:Object.fromEntries([...fileHashes].sort()),stationOak:provenance.stationOak,tidalStones:provenance.tidalStones},
   worldSeed:layout.seed,raysPerProbe:64,secondarySkyRays:12,voxelMetres:1.25,traceMetres:60,sunDirections:sunRays,
   yardReflectance:{albedo:serviceYard.albedo.sha256,response:serviceYard.response.sha256,binderGrain:{source:binderGrain.sourceSha256,packed:surfaceResponses.find(r=>r.asset==='asphalt_02')!.sha256,linearGain:binderGrain.linearGain,footprintMetres:1/serviceYard.pixelsPerMetre},paintCoverage:stallPaint.maskSha256,paintAreaM2:stallPaint.coveredAreaMetres2,areaAverageMetres:1},
   source:'Actual static service yard, marina, terrain height field, trees and shrubs with covered leaf area, authored RGB and photographic mean albedo. Moving objects are receivers. Grass below voxel scale is represented by its ground reflectance.',

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "rock_07",
+    "author": "Jenelle van Heerden",
+    "source": "https://polyhaven.com/a/rock_07",
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "files": {
+      "rock_07.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_07/rock_07_1k.gltf",
+        "bytes": 2979,
+        "providerMD5": "2bdb563c126a9d284e60e94951759e2f",
+        "sha256": "efcc2dcaa133ff8ad5c865dc2135772e8f5dbc83fa38db2ee2cf25382436b6e6"
+      },
+      "rock_07.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_07/rock_07.bin",
+        "bytes": 468936,
+        "providerMD5": "817b2cfd1626cb06f18a825f87f58ec3",
+        "sha256": "e4a532a6d6cf4a08c288f501b790f32cba0528136a29959ce774c3cd39369e7e"
+      },
+      "textures/rock_07_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_arm_1k.jpg",
+        "bytes": 309735,
+        "providerMD5": "530bfd2a510fe6f778bb1198a2395574",
+        "sha256": "1ed76e9a8542c76bdc6b7b018720ae1f52cd75d9f5ae719f613de3f5032cf4da"
+      },
+      "textures/rock_07_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_diff_1k.jpg",
+        "bytes": 635452,
+        "providerMD5": "b68ac1824bb3bd3867641b830ad02099",
+        "sha256": "8ff1965aa1664cc4abcc0131c44ee2b97ab14d6e131d7a51429ff261eeb101c8"
+      },
+      "textures/rock_07_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_nor_gl_1k.jpg",
+        "bytes": 766986,
+        "providerMD5": "d3a2a0df0db0177c4df8ef644b003652",
+        "sha256": "57cb2210951aeb376164fce5f7c65f03e5599def04873b56cad0f173c275d78d"
+      }
+    }
+  },
+  {
+    "id": "rock_09",
+    "author": "Jenelle van Heerden",
+    "source": "https://polyhaven.com/a/rock_09",
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "files": {
+      "rock_09.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_09/rock_09_1k.gltf",
+        "bytes": 2745,
+        "providerMD5": "d12ac6e8433fe1346fe6945154269f66",
+        "sha256": "636e57eb0090889627da18edaec202ff9f65f83101b94f91b7da4d21dc080ab9"
+      },
+      "rock_09.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_09/rock_09.bin",
+        "bytes": 286592,
+        "providerMD5": "6f2f71c9ca594566c1a3b29da27293a1",
+        "sha256": "780c37d6fc11ca3a01c3763535ef883908b6007271a46bd446d2289ded820751"
+      },
+      "textures/rock_09_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_09/rock_09_arm_1k.jpg",
+        "bytes": 322950,
+        "providerMD5": "323d7cca17cd87656e7f80230a372368",
+        "sha256": "594e2cec49e6bb40bd9bab2649e37dcc261079456cf4d6f680f56770c19db5ea"
+      },
+      "textures/rock_09_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_09/rock_09_diff_1k.jpg",
+        "bytes": 595103,
+        "providerMD5": "07f92b23d6e05fbd28cbabecdd98b321",
+        "sha256": "afb7ae5ae82238d304aba589391ac6bc87f7cf1dbfe50980c21f762cfdd87efd"
+      },
+      "textures/rock_09_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_09/rock_09_nor_gl_1k.jpg",
+        "bytes": 757031,
+        "providerMD5": "dc1a208133a23006582f792a309c2dcc",
+        "sha256": "2195b5c7da3a23af2a5f93dbb20f38bc069028509b106397bc8d2aee0bc55729"
+      }
+    }
+  },
+  {
+    "id": "coast_rocks_05",
+    "author": "Rob Tuytel",
+    "source": "https://polyhaven.com/a/coast_rocks_05",
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "files": {
+      "coast_rocks_05.gltf": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/coast_rocks_05/coast_rocks_05_1k.gltf",
+        "bytes": 2821,
+        "providerMD5": "4d4e9186fe053d2385913fd2bf7eddd9",
+        "sha256": "4b5e97d42b4d9e1999ee5961922adc6b5d81f4aad34219915def7975bb2a8eb7"
+      },
+      "coast_rocks_05.bin": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/coast_rocks_05/coast_rocks_05.bin",
+        "bytes": 22102224,
+        "providerMD5": "9d4e639dd13128e96335a5d9828b3f47",
+        "sha256": "c46b19d62dd5d42d5f03bc7508e22fdc00ec88fa197b4fdf8db8e40929ea13cc"
+      },
+      "textures/coast_rocks_05_arm_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coast_rocks_05/coast_rocks_05_arm_1k.jpg",
+        "bytes": 893696,
+        "providerMD5": "e1254e9d26745f5d06e7a266a1231360",
+        "sha256": "26b851f13a6e00500440d964393bee8aa1865660777c05b9082bdb12c43a23b6"
+      },
+      "textures/coast_rocks_05_diff_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coast_rocks_05/coast_rocks_05_diff_1k.jpg",
+        "bytes": 954605,
+        "providerMD5": "f2b66bad46855efa031e21aa392f4349",
+        "sha256": "2ec4ec09422a14d55cc890ad902486cf76df8e663688fbc32f78a15684646ee1"
+      },
+      "textures/coast_rocks_05_nor_gl_1k.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coast_rocks_05/coast_rocks_05_nor_gl_1k.jpg",
+        "bytes": 1327762,
+        "providerMD5": "e5f4c65b6fafd54885044cb25a783265",
+        "sha256": "5d32e03ea42abc05dd913e7ead4e915d9d60f27c8942f75128a87f84e7baee9d"
+      }
+    }
+  }
+]

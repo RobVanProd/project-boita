@@ -113,3 +113,8 @@ MakeHuman Community supplies the CC0 base mesh, rig weights and middle-aged male
 ## Soil and litter on the coastal bank
 
 The bank retains the two scans’ registered pigment, OpenGL normals, roughness and displacement. Height is encoded in the upper half of the packed response alpha channel. The ground shader uses it at soil, stubble and loose litter boundaries. [Source files, authors and fingerprints](../assets/materials.json) · [Channel packer](../scripts/pack_ground_response.py)
+
+
+## Shoreline stone scans
+
+The shoreline uses three Poly Haven models under CC0. Jenelle van Heerden made [Rock 07](https://polyhaven.com/a/rock_07) and [Rock 09](https://polyhaven.com/a/rock_09). Rob Tuytel made the weathered limestone ledge [Coast Rocks 05](https://polyhaven.com/a/coast_rocks_05). BIOTA reduces their mesh data and keeps the photographed diffuse, OpenGL normal and roughness channels at 1K. The source record pins the original 1K glTF, binary and material files. [Provider URLs, MD5, byte counts and SHA-256](../assets/tidal-stone-sources.json) · [Poly Haven license](https://polyhaven.com/license)

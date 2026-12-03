@@ -617,5 +617,110 @@
         "colorSpace": "linear"
       }
     ]
+  },
+  {
+    "id": "rock_07",
+    "source": "https://polyhaven.com/a/rock_07",
+    "license": "CC0-1.0",
+    "licenseSource": "https://polyhaven.com/license",
+    "physicalWidthMetres": 0.32028,
+    "scaleBasis": "Full source scan width after rotation to the shoreline X axis; unique mesh UV atlas",
+    "resolution": 1024,
+    "files": [
+      {
+        "path": "public/assets/pbr/rock_07_diff_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_diff_1k.jpg",
+        "sha256": "8ff1965aa1664cc4abcc0131c44ee2b97ab14d6e131d7a51429ff261eeb101c8",
+        "bytes": 635452,
+        "channel": "diff",
+        "colorSpace": "sRGB"
+      },
+      {
+        "path": "public/assets/pbr/rock_07_nor_gl_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_nor_gl_1k.jpg",
+        "sha256": "57cb2210951aeb376164fce5f7c65f03e5599def04873b56cad0f173c275d78d",
+        "bytes": 766986,
+        "channel": "nor_gl",
+        "colorSpace": "linear"
+      },
+      {
+        "path": "public/assets/pbr/rock_07_rough_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_arm_1k.jpg",
+        "sha256": "1ed76e9a8542c76bdc6b7b018720ae1f52cd75d9f5ae719f613de3f5032cf4da",
+        "bytes": 309735,
+        "channel": "rough",
+        "colorSpace": "linear"
+      }
+    ]
+  },
+  {
+    "id": "rock_09",
+    "source": "https://polyhaven.com/a/rock_09",
+    "license": "CC0-1.0",
+    "licenseSource": "https://polyhaven.com/license",
+    "physicalWidthMetres": 0.14462,
+    "scaleBasis": "Full source scan width after rotation to the shoreline X axis; unique mesh UV atlas",
+    "resolution": 1024,
+    "files": [
+      {
+        "path": "public/assets/pbr/rock_09_diff_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_09/rock_09_diff_1k.jpg",
+        "sha256": "afb7ae5ae82238d304aba589391ac6bc87f7cf1dbfe50980c21f762cfdd87efd",
+        "bytes": 595103,
+        "channel": "diff",
+        "colorSpace": "sRGB"
+      },
+      {
+        "path": "public/assets/pbr/rock_09_nor_gl_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_09/rock_09_nor_gl_1k.jpg",
+        "sha256": "2195b5c7da3a23af2a5f93dbb20f38bc069028509b106397bc8d2aee0bc55729",
+        "bytes": 757031,
+        "channel": "nor_gl",
+        "colorSpace": "linear"
+      },
+      {
+        "path": "public/assets/pbr/rock_09_rough_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_09/rock_09_arm_1k.jpg",
+        "sha256": "594e2cec49e6bb40bd9bab2649e37dcc261079456cf4d6f680f56770c19db5ea",
+        "bytes": 322950,
+        "channel": "rough",
+        "colorSpace": "linear"
+      }
+    ]
+  },
+  {
+    "id": "coast_rocks_05",
+    "source": "https://polyhaven.com/a/coast_rocks_05",
+    "license": "CC0-1.0",
+    "licenseSource": "https://polyhaven.com/license",
+    "physicalWidthMetres": 3.74765,
+    "scaleBasis": "Full source scan width after rotation to the shoreline X axis; unique mesh UV atlas",
+    "resolution": 1024,
+    "files": [
+      {
+        "path": "public/assets/pbr/coast_rocks_05_diff_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coast_rocks_05/coast_rocks_05_diff_1k.jpg",
+        "sha256": "2ec4ec09422a14d55cc890ad902486cf76df8e663688fbc32f78a15684646ee1",
+        "bytes": 954605,
+        "channel": "diff",
+        "colorSpace": "sRGB"
+      },
+      {
+        "path": "public/assets/pbr/coast_rocks_05_nor_gl_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coast_rocks_05/coast_rocks_05_nor_gl_1k.jpg",
+        "sha256": "5d32e03ea42abc05dd913e7ead4e915d9d60f27c8942f75128a87f84e7baee9d",
+        "bytes": 1327762,
+        "channel": "nor_gl",
+        "colorSpace": "linear"
+      },
+      {
+        "path": "public/assets/pbr/coast_rocks_05_rough_1k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coast_rocks_05/coast_rocks_05_arm_1k.jpg",
+        "sha256": "26b851f13a6e00500440d964393bee8aa1865660777c05b9082bdb12c43a23b6",
+        "bytes": 893696,
+        "channel": "rough",
+        "colorSpace": "linear"
+      }
+    ]
   }
 ]

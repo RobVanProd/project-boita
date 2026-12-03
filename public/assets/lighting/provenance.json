@@ -71,13 +71,16 @@
       },
       "integration": "Broad habitat masks are sampled per voxel. The scan albedos and sub-voxel height masks are area-averaged."
     },
-    "geometrySha256": "210b9c136f92f0c7c851fd8943ab984a7991b78c8d40aa83459fc9d543d4e3ef",
-    "materialSha256": "02855df805ed5e75434879f2ed6b1fdb10d813bfe2ec94bada5084e24a72a779",
+    "geometrySha256": "22e67cd53559ae4aaedf5e909d265aa19a08d5168546d26aef6785fc5d48c297",
+    "materialSha256": "5ba8f8aca0ce0d8da9266c8629040bb94cb77290de340251a5b17291843d5536",
     "fileSha256": {
       "public/assets/pbr/aerial_grass_rock_diff_1k.jpg": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d",
       "public/assets/pbr/asphalt_02_diff_1k.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
       "public/assets/pbr/brown_mud_leaves_01_diff_1k.jpg": "c598c555f13cd5328409fd5e2a45496a26e319e52299e3959042f1449c2f1b06",
       "public/assets/pbr/brushed_concrete_diff_1k.jpg": "4054ed6eb65cd063356ffb4a88706b7d7b78c5435051c48bf0ee64290f04bc8c",
+      "public/assets/pbr/coast_rocks_05_diff_1k.jpg": "2ec4ec09422a14d55cc890ad902486cf76df8e663688fbc32f78a15684646ee1",
+      "public/assets/pbr/coast_rocks_05_nor_gl_1k.jpg": "5d32e03ea42abc05dd913e7ead4e915d9d60f27c8942f75128a87f84e7baee9d",
+      "public/assets/pbr/coast_rocks_05_rough_1k.jpg": "26b851f13a6e00500440d964393bee8aa1865660777c05b9082bdb12c43a23b6",
       "public/assets/pbr/coast_sand_rocks_02_diff_1k.jpg": "78eae8ce6209f79417a15ba863fe828f983c22f7e63a9ee3ef504a0062a05ea9",
       "public/assets/pbr/coral_ground_02_diff_1k.jpg": "83b51ff02b9b3b45a1eeb5676ab406b77e31c172e029e1e3e4280640fe197656",
       "public/assets/pbr/dry_decay_leaves_diff_1k.jpg": "0dfdb176dff08d921391852ac150da7ddc82920035914fd667b3cab456fdf7a0",
@@ -89,6 +92,12 @@
       "public/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg": "08c26b3ea38718dfc3902d0889ac06e2ce0ae9cddb31d8988723eee1780a71c8",
       "public/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg": "bdc5a310b183fdb3dee4c2c8871b15f57f2fbbaf68253a73303d8320976b1826",
       "public/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg": "070f859c0c86dbb9d75d53cb885e07e9c3d8a0385fe82ab1c3083032aff7f31a",
+      "public/assets/pbr/rock_07_diff_1k.jpg": "8ff1965aa1664cc4abcc0131c44ee2b97ab14d6e131d7a51429ff261eeb101c8",
+      "public/assets/pbr/rock_07_nor_gl_1k.jpg": "57cb2210951aeb376164fce5f7c65f03e5599def04873b56cad0f173c275d78d",
+      "public/assets/pbr/rock_07_rough_1k.jpg": "1ed76e9a8542c76bdc6b7b018720ae1f52cd75d9f5ae719f613de3f5032cf4da",
+      "public/assets/pbr/rock_09_diff_1k.jpg": "afb7ae5ae82238d304aba589391ac6bc87f7cf1dbfe50980c21f762cfdd87efd",
+      "public/assets/pbr/rock_09_nor_gl_1k.jpg": "2195b5c7da3a23af2a5f93dbb20f38bc069028509b106397bc8d2aee0bc55729",
+      "public/assets/pbr/rock_09_rough_1k.jpg": "594e2cec49e6bb40bd9bab2649e37dcc261079456cf4d6f680f56770c19db5ea",
       "public/assets/pbr/sandy_gravel_02_balanced_diff_1k.jpg": "554c52f592ad33c54e50b9f111468838cdc21f80e5d0a95c54a8589d253847e0",
       "public/assets/pbr/sandy_gravel_02_nor_gl_1k.jpg": "36db1d118fb74885991ada4a3028f4fe346c65a8e3c75edea123c08856068e41",
       "public/assets/pbr/sandy_gravel_02_rough_1k.jpg": "a215a6cee823f170a5b2e51f8a30ff8ca49e00c72f73d9dbee1a9c0ec2d56ed1",
@@ -167,6 +176,77 @@
         "triangles": 10720,
         "geometrySha256": "56d6bd08ea5c9e2774b00ca0b6891d0c1a9f9e63f1fc38108728bfc0968cedaa"
       }
+    ],
+    "tidalStones": [
+      {
+        "name": "Tidal stone rock_07",
+        "material": "intertidal-rock_07",
+        "source": "public/assets/pbr/rock_07_diff_1k.jpg",
+        "base": [
+          0.18139305537340222,
+          0.11684137962311913,
+          0.06993842665663864
+        ],
+        "cutoff": 0,
+        "mean": {
+          "color": [
+            0.18139305537340222,
+            0.11684137962311913,
+            0.06993842665663864
+          ],
+          "alpha": 1
+        },
+        "diffuse": 1,
+        "instances": 50,
+        "triangles": 599,
+        "geometrySha256": "7031bc82520f3cc9e7d32496d054ab0a0f3ae0ce8003309da68a49bb5967bae7"
+      },
+      {
+        "name": "Tidal stone rock_09",
+        "material": "intertidal-rock_09",
+        "source": "public/assets/pbr/rock_09_diff_1k.jpg",
+        "base": [
+          0.08172064382128438,
+          0.04823964608304366,
+          0.02286852056025679
+        ],
+        "cutoff": 0,
+        "mean": {
+          "color": [
+            0.08172064382128438,
+            0.04823964608304366,
+            0.02286852056025679
+          ],
+          "alpha": 1
+        },
+        "diffuse": 1,
+        "instances": 61,
+        "triangles": 600,
+        "geometrySha256": "739eb02399886353e9049b5d13059386365f1d689c7e7ab0210268a1b8f7764c"
+      },
+      {
+        "name": "Tidal stone coast_rocks_05",
+        "material": "intertidal-coast_rocks_05",
+        "source": "public/assets/pbr/coast_rocks_05_diff_1k.jpg",
+        "base": [
+          0.11841653448754193,
+          0.08395303480197946,
+          0.043658948831253555
+        ],
+        "cutoff": 0,
+        "mean": {
+          "color": [
+            0.11841653448754193,
+            0.08395303480197946,
+            0.043658948831253555
+          ],
+          "alpha": 1
+        },
+        "diffuse": 1,
+        "instances": 36,
+        "triangles": 1921,
+        "geometrySha256": "6cff31bd4825c0e3f7398f421055c3f081bf070b30cd80e5dc23416103b5ed91"
+      }
     ]
   },
   "worldSeed": 20261201,
@@ -222,12 +302,12 @@
   "source": "Actual static service yard, marina, terrain height field, trees and shrubs with covered leaf area, authored RGB and photographic mean albedo. Moving objects are receivers. Grass below voxel scale is represented by its ground reflectance.",
   "units": "Dimensionless first-diffuse-hit transfer; runtime sky E and direct normal E match the scene lighting.",
   "stats": {
-    "triangles": 3925330,
-    "surfaceSamples": 10858885,
-    "occupiedCells": 109776,
-    "secondarySurfaces": 262906
+    "triangles": 4054319,
+    "surfaceSamples": 10989177,
+    "occupiedCells": 111042,
+    "secondarySurfaces": 264498
   },
-  "bytes": 3914298,
+  "bytes": 3908472,
   "uncompressedBytes": 7335674,
-  "sha256": "2503168967cb8bf3c714a8cf72fc02318942a2c0aaa57aef9809ca215e2a5b01"
+  "sha256": "d1593233a961bbf593c4412ae92b910bf7f77f110e47bae6f512edfa53128899"
 }
