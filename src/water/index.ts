@@ -1,13 +1,12 @@
 import { wakeCoverageTexture } from '../materials/textures';
 import {
-  BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Group,
+  BufferGeometry, Color, Float32BufferAttribute, Group,
   Mesh, Vector3,
 } from 'three';
-import { MeshStandardNodeMaterial } from 'three/webgpu';
 import type { Node } from 'three/webgpu';
 import {
-  abs, attribute, cameraPosition, cameraViewMatrix, cos, dFdx, dFdy, exp, float, Fn, If, mix, mx_noise_float, positionLocal,
-  positionPrevious, positionWorld, refract, sin, smoothstep, texture, uniform, uv, vec2, vec3,
+  abs, cameraPosition, cameraViewMatrix, cos, dFdx, dFdy, exp, float, Fn, If, mix, positionLocal,
+  positionPrevious, positionWorld, refract, sin, smoothstep, texture, uniform, vec2, vec3,
 } from 'three/tsl';
 import type { AssetRecord, EnvironmentState, WorldLayout, WorldSystem } from '../core/types';
 import { createLaunch, addLaunchLights } from './boat';
@@ -15,6 +14,7 @@ import { createWakeFootprint } from './wake-footprint';
 import { createSkipper } from './skipper';
 import { boatPosition, MICRO_WAVES, sampleWaveHeight, WAVE_COMPONENTS } from './waves';
 import { buildShoreBed } from './shore-bed';
+import { createShoreWash } from './shore-wash';
 import { buildCoastalTerrain } from '../world/terrain-grid';
 import { SANDBANK } from '../world/layout';
 import { harborKeyDepthNode } from '../world/harbor-key';
@@ -41,65 +41,6 @@ function oceanGeometry(): BufferGeometry {
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
   geometry.setAttribute('uv', new Float32BufferAttribute(uvs, 2));
   geometry.setIndex(indices); geometry.computeVertexNormals(); geometry.computeBoundingSphere();
-  return geometry;
-}
-
-/** Match the wave triangles under foam. Raw analytic heights can dip below the
- * interpolated raster surface between ocean grid vertices and cut a wake into dots. */
-function foamSurface(geometry: BufferGeometry) {
-  const vertices = geometry.getAttribute('position');
-  const xs = Array.from({length: nx + 1}, (_, i) => vertices.getX(i));
-  const zs = Array.from({length: nz + 1}, (_, j) => vertices.getZ(j * (nx + 1)));
-  const heights = new Float32Array(vertices.count), stamps = new Uint32Array(vertices.count);
-  let frame = 0, time = 0, wind = 0;
-  const interval = (value: number, grid: number[]) => {
-    let low = 0, high = grid.length - 1;
-    while (high - low > 1) {
-      const mid = (high + low) >>> 1;
-      if (value < grid[mid]) high = mid; else low = mid;
-    }
-    return low;
-  };
-  function height(i: number, j: number) {
-    const index = j * (nx + 1) + i;
-    if (stamps[index] !== frame) {
-      heights[index] = sampleWaveHeight(xs[i], zs[j], time, wind); stamps[index] = frame;
-    }
-    return heights[index];
-  }
-  return {
-    update(t: number, w: number) {
-      time = t; wind = w;
-      if (++frame >= 0xffffffff) { stamps.fill(0); frame = 1; }
-    },
-    at(x: number, z: number) {
-      const i = interval(x, xs), j = interval(z, zs);
-      const u = (x - xs[i]) / (xs[i + 1] - xs[i]), v = (z - zs[j]) / (zs[j + 1] - zs[j]);
-      const b = height(i + 1, j), c = height(i, j + 1);
-      if (u + v < 1) return height(i, j) * (1 - u - v) + b * u + c * v;
-      return height(i + 1, j + 1) * (u + v - 1) + b * (1 - v) + c * (1 - u);
-    },
-  };
-}
-
-function ribbonGeometry(segments: number, columns = 2): BufferGeometry {
-  const geometry = new BufferGeometry(), count = (segments + 1) * columns;
-  const positions = new Float32Array(count * 3), foam = new Float32Array(count);
-  const textureCoordinates = new Float32Array(count * 2), indices: number[] = [];
-  for (let i = 0; i <= segments; i++) {
-    for (let j = 0; j < columns; j++) {
-      const a = i * columns + j;
-      textureCoordinates.set([j / (columns - 1), i / segments], a * 2);
-      if (i < segments && j < columns - 1) {
-        indices.push(a, a + columns, a + 1, a + 1, a + columns, a + columns + 1);
-      }
-    }
-  }
-  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('previousPosition', new Float32BufferAttribute(positions.slice(), 3));
-  geometry.setAttribute('uv', new Float32BufferAttribute(textureCoordinates, 2));
-  geometry.setAttribute('foam', new Float32BufferAttribute(foam, 1));
-  geometry.setIndex(indices);
   return geometry;
 }
 
@@ -147,6 +88,7 @@ export function createWater(layout: WorldLayout, gradedTiles?: BufferGeometry[])
   const seabed = mix(baseDepth, float(SANDBANK.depth), bankWeight).min(harborKeyDepthNode(positionWorld.x, positionWorld.z));
   const tiles=gradedTiles??buildCoastalTerrain(layout);
   const shoreBed=buildShoreBed(layout,tiles);
+  const shoreWash=createShoreWash(layout,shoreBed.contact);
   if(!gradedTiles)for(const g of tiles)g.dispose();
   const shoreReach=smoothstep(295,315,abs(positionWorld.z)).oneMinus();
   const littoral=shoreReach.mul(smoothstep(4,8,shoreDistance).oneMinus());
@@ -200,27 +142,13 @@ export function createWater(layout: WorldLayout, gradedTiles?: BufferGeometry[])
   const ocean = new Mesh(oceanGeometry(), material); ocean.name = 'Continuous analytic coastal surface';
   ocean.receiveShadow = true; ocean.castShadow = false; ocean.frustumCulled = false;
   group.add(ocean);
-  const foamPlane = foamSurface(ocean.geometry);
 
   const boat = createLaunch(); group.add(boat);
   const runningLights=addLaunchLights(boat);
   const skipper = createSkipper(); boat.add(skipper.group);
-  const shoreMaterial = new MeshStandardNodeMaterial({color: '#f4f3e7', roughness: .91, metalness: 0, transparent: true, depthWrite: false, side: DoubleSide});
-  shoreMaterial.name = 'Shoreline foam';
-  shoreMaterial.positionNode = Fn(() => {
-    positionPrevious.assign(attribute('previousPosition', 'vec3'));
-    return positionLocal;
-  })();
-  const u = uv();
-  const edge = float(1).sub(smoothstep(.15, 1, abs(u.x.mul(2).sub(1))));
-  // Foam fragments inherit surface drift in metres. Two noise scales break the
-  // sheet into connected lace and leave clear water between dissolving patches.
   const drift = vec2(.039, -.016).mul(clock).mul(wind);
   const sheet = positionWorld.xz.add(drift);
-  const eddy = mx_noise_float(sheet.mul(.91));
-  const bubble = mx_noise_float(sheet.mul(5.7).add(eddy.mul(1.9)));
-  const strands = smoothstep(.02, .36, bubble.add(eddy.mul(.68)).abs());
-  const islands = smoothstep(-.37, .25, eddy.add(bubble.mul(.42)));
+  const shoreCoverage=shoreWash.coverage(shoreDistance,sheet,wind);
   const wake = createWakeFootprint();
   const wakeOrigin = uniform(wake.origin);
   const mask = texture(wake.map, positionWorld.xz.sub(wakeOrigin).div(wake.extent)).rg;
@@ -243,34 +171,17 @@ export function createWater(layout: WorldLayout, gradedTiles?: BufferGeometry[])
       const dense = mix(occupied, float(1), mask.g.pow(4).mul(.45));
       coverage.assign(mask.r.mul(dense).mul(.94));
     });
-    return coverage;
+    // Both sources occupy the displaced water surface. Combine their uncovered fractions.
+    return coverage.oneMinus().mul(shoreCoverage.oneMinus()).oneMinus();
   })();
 
-  // Thin, broken shore foam forms only over the sloped, shallow coastal bed.
-  const shoreSegments = 350;
-  const shoreGeometry = ribbonGeometry(shoreSegments);
-  const swashContact=Array.from({length:shoreSegments+1},(_,i)=>shoreBed.contact(-285+i/shoreSegments*570));
-  shoreMaterial.opacityNode = attribute('foam', 'float').mul(edge).mul(strands).mul(islands).mul(.67);
-  const shoreFoam = new Mesh(shoreGeometry, shoreMaterial); shoreFoam.name = 'Shallow breakers';
-  shoreFoam.frustumCulled = false; shoreFoam.renderOrder = 2; group.add(shoreFoam);
-
-  let initializedFoam = false, foamMoved = false;
+  let initialized = false;
   function update(environment: EnvironmentState) {
     runningLights.visible=environment.weather==='night'||environment.weather==='dusk';
     const t = environment.time, w = environment.wind;
     previousClock.value = clock.value; previousWind.value = wind.value;
     clock.value = t; wind.value = w;
-    if (initializedFoam && previousClock.value === t && previousWind.value === w) {
-      // A still needs one history sync after motion, then no CPU mesh uploads.
-      if (foamMoved) {
-        const positions = shoreGeometry.getAttribute('position') as Float32BufferAttribute;
-        const previous = shoreGeometry.getAttribute('previousPosition') as Float32BufferAttribute;
-        previous.copy(positions); previous.needsUpdate = true;
-        foamMoved = false;
-      }
-      return;
-    }
-    foamPlane.update(t, w);
+    if (initialized && previousClock.value === t && previousWind.value === w) return;
     const path = boatPosition(t);
     const cruise = Math.min(1, path.speed / 6.7);
     boat.position.set(path.x, sampleWaveHeight(path.x, path.z, t, w) + .05 + cruise * .09, path.z);
@@ -290,26 +201,8 @@ export function createWater(layout: WorldLayout, gradedTiles?: BufferGeometry[])
       - .28 * Math.max(0, Math.sin(t * .16 - 1.7)) ** 5;
     skipper.head.rotation.z = -roll * .48; skipper.head.rotation.x = -pitch * .32;
     wake.update(t, w);
-    const shorePositions = shoreGeometry.getAttribute('position') as Float32BufferAttribute;
-    const previousShorePositions = shoreGeometry.getAttribute('previousPosition') as Float32BufferAttribute;
-    previousShorePositions.copy(shorePositions);
-    const shoreAlpha = shoreGeometry.getAttribute('foam') as Float32BufferAttribute;
-    for (let i = 0; i <= shoreSegments; i++) {
-      const z = -285 + i / shoreSegments * 570;
-      const shoreline = layout.shoreX(z);
-      const crest = sampleWaveHeight(shoreline + 9, z, t - .8, w);
-      const pulse = Math.max(0, Math.min(1, .43 + crest * 5.3));
-      const distance = 2.5 - pulse * 1.6;
-      for (let e = 0; e < 2; e++) {
-        const x = swashContact[i] + distance + (e * 2 - 1) * (.18 + pulse * .59);
-        shorePositions.setXYZ(i * 2 + e, x, foamPlane.at(x, z) + .019, z);
-        shoreAlpha.setX(i * 2 + e, pulse * (.39 + Math.min(1.4, w) * .43));
-      }
-    }
-    if (!initializedFoam) previousShorePositions.copy(shorePositions);
-    previousShorePositions.needsUpdate = true;
-    shorePositions.needsUpdate = true; shoreAlpha.needsUpdate = true; shoreGeometry.computeVertexNormals();
-    initializedFoam = true; foamMoved = true;
+    shoreWash.update(t, w);
+    initialized = true;
   }
   update({time: 0, delta: 0, weather: 'sunset', wind: 1, wetness: 0, sunDirection: new Vector3(0, 1, 0)});
 
@@ -321,8 +214,8 @@ export function createWater(layout: WorldLayout, gradedTiles?: BufferGeometry[])
     {id: 'biota-world-wake-v1', kind: 'water', source: 'Original surface-integrated wake from the emission history: src/water/wake-footprint.ts', license: 'Project-owned original', version: '2', seed: 0},
   ];
   group.userData.boatName = boat.name;
-  group.userData.water = {model: `${WAVE_COMPONENTS.length} irregular analytic gravity waves + ${MICRO_WAVES.length} filtered normal-only micro-waves`, refraction: 'depth-valid LOD0 framebuffer refraction with one extinction model', scattering: 'homogeneous single-scattering approximation from shared shadowed direct/environment irradiance', wake: 'analytic world-space trail with age spread, wind drift, decay', gpuFFT: false, screenSpaceReflection: true};
-  return {group, launch: boat, assets, update, dispose() { shoreBed.texture.dispose();
+  group.userData.water = {model: `${WAVE_COMPONENTS.length} irregular analytic gravity waves + ${MICRO_WAVES.length} filtered normal-only micro-waves`, shoreWash: 'crest-driven foam coverage on the displaced water surface', refraction: 'depth-valid LOD0 framebuffer refraction with one extinction model', scattering: 'homogeneous single-scattering approximation from shared shadowed direct/environment irradiance', wake: 'analytic world-space trail with age spread, wind drift, decay', gpuFFT: false, screenSpaceReflection: true};
+  return {group, launch: boat, assets, update, dispose() { shoreBed.texture.dispose(); shoreWash.map.dispose();
     wake.map.dispose();
     group.traverse(o => { if (o instanceof Mesh) { o.geometry.dispose(); const list = Array.isArray(o.material) ? o.material : [o.material]; list.forEach(m => m.dispose()); } });
   }};

@@ -1,5 +1,5 @@
 /**
- * Small native diagnostic of the production water/foam previous-position nodes.
+ * Small native diagnostic of water velocity and the moving coverage of shoreline foam.
  * A correctness check of the reported native adapter. Frame rate is not measured.
  * Optional BIOTA_VULKAN_ICD selects an existing native Vulkan ICD.
  */
@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import {
-  Scene, OrthographicCamera, PlaneGeometry, Mesh, Float32BufferAttribute,
+  Scene, OrthographicCamera, PlaneGeometry, Mesh,
   RenderTarget, FloatType, RGBAFormat, LinearSRGBColorSpace, NoToneMapping,
   DoubleSide, Vector3,
 } from 'three';
@@ -20,6 +20,7 @@ import { createWater } from '../src/water';
 import { layout } from '../src/world/layout';
 import { classifyAdapter } from '../src/tools/validation';
 import { sampleWater } from '../src/water/waves';
+import type { CoastalWaterMaterial } from '../src/water/material';
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outputArgument = process.argv.slice(2).find(value => value.startsWith('--out='));
@@ -32,7 +33,7 @@ await writeFile(path.join(output, 'result.json'), JSON.stringify({
   status: 'INCOMPLETE', passed: false, startedAt, stage: 'initializing native motion audit',
   evidenceClass: 'NATIVE_GPU_CORRECTNESS_DIAGNOSTIC', hardwareGate: 'BLOCKED', realtimePerformance: null,
 }, null, 2));
-const sourcePaths = ['src/water/index.ts', 'src/water/waves.ts', 'package-lock.json', 'bench/custom-motion-audit.ts'];
+const sourcePaths = ['src/water/index.ts', 'src/water/material.ts', 'src/water/shore-wash.ts', 'src/water/waves.ts', 'package-lock.json', 'bench/custom-motion-audit.ts'];
 const hashSources = async () => Object.fromEntries(await Promise.all(sourcePaths.map(async filename => [
   filename, createHash('sha256').update(await readFile(path.join(repository, filename))).digest('hex'),
 ])));
@@ -91,7 +92,6 @@ const environment = (time: number) => ({ time, delta: 0, weather: 'sunset' as co
   wind: .7, wetness: 0, sunDirection: new Vector3(0, 1, 0) });
 water.update(environment(42)); water.update(environment(42));
 const sourceWater = water.group.children.find(object => object.name === 'Continuous analytic coastal surface') as Mesh;
-const sourceFoam = water.group.children.find(object => object.name === 'Shallow breakers') as Mesh;
 function velocityMaterial(source: NodeMaterial) {
   const material = new MeshBasicNodeMaterial({ side: DoubleSide, toneMapped: false });
   material.positionNode = source.positionNode;
@@ -100,11 +100,14 @@ function velocityMaterial(source: NodeMaterial) {
   material.colorNode = vec4(velocity.add(.5), 0, 1);
   return material;
 }
-async function renderAndRead() {
+async function readPixels() {
   animation.callback?.(); device.pushErrorScope('validation');
   renderer.render(scene, camera); await device.queue.onSubmittedWorkDone();
   const error = await device.popErrorScope(); if (error) errors.push(error.message);
-  const pixels = await renderer.readRenderTargetPixelsAsync(target, 0, 0, width, height) as Float32Array;
+  return await renderer.readRenderTargetPixelsAsync(target, 0, 0, width, height) as Float32Array;
+}
+async function readVelocity() {
+  const pixels=await readPixels();
   // RGBA32Float rows at width 32 already satisfy WebGPU's 256-byte alignment.
   const points: [number, number][] = [];
   for (let i = 0; i < pixels.length; i += 4) {
@@ -120,8 +123,8 @@ async function renderAndRead() {
 const waterGeometry = new PlaneGeometry(8, 8, 8, 8);
 waterGeometry.rotateX(-Math.PI / 2); waterGeometry.translate(100, 0, 130);
 const ocean = new Mesh(waterGeometry, velocityMaterial(sourceWater.material as NodeMaterial)); scene.add(ocean);
-await renderAndRead(); const waterFrozen = await renderAndRead();
-water.update(environment(42.1)); const waterMoving = await renderAndRead();
+await readVelocity(); const waterFrozen = await readVelocity();
+water.update(environment(42.1)); const waterMoving = await readVelocity();
 const expectedWaterY: number[] = [];
 const waterPositions = waterGeometry.getAttribute('position'); camera.updateMatrixWorld();
 for (let i = 0; i < waterPositions.count; i++) {
@@ -131,26 +134,47 @@ for (let i = 0; i < waterPositions.count; i++) {
   expectedWaterY.push(after.y - before.y);
 }
 scene.remove(ocean);
-const foamGeometry = new PlaneGeometry(8, 8, 1, 1);
-foamGeometry.rotateX(-Math.PI / 2); foamGeometry.translate(100, 0, 130);
-foamGeometry.setAttribute('previousPosition', new Float32BufferAttribute(foamGeometry.getAttribute('position').array.slice(), 3));
-const foam = new Mesh(foamGeometry, velocityMaterial(sourceFoam.material as NodeMaterial)); scene.add(foam);
-await renderAndRead(); const foamFrozen = await renderAndRead();
-const current = foamGeometry.getAttribute('position') as Float32BufferAttribute;
-for (let i = 0; i < current.count; i++) current.setX(i, current.getX(i) + .1);
-current.needsUpdate = true;
-const foamShift = await renderAndRead();
-const previous = foamGeometry.getAttribute('previousPosition') as Float32BufferAttribute;
-previous.copy(current); previous.needsUpdate = true;
-const foamSettled = await renderAndRead();
+const shoreZ = -30, shoreX = layout.shoreX(shoreZ) + 2;
+camera.up.set(0,0,-1);
+camera.position.set(shoreX,8,shoreZ);
+camera.lookAt(shoreX,0,shoreZ);
+camera.updateMatrixWorld();
+const foamGeometry = new PlaneGeometry(8,8,8,8);
+foamGeometry.rotateX(-Math.PI / 2).translate(shoreX,0,shoreZ);
+const foamMaterial = new MeshBasicNodeMaterial({ side: DoubleSide, toneMapped: false });
+const sourceWaterMaterial = sourceWater.material as CoastalWaterMaterial;
+foamMaterial.positionNode = sourceWaterMaterial.positionNode;
+foamMaterial.colorNode = vec4(sourceWaterMaterial.foamCoverageNode, 0, 0, 1);
+const foam = new Mesh(foamGeometry,foamMaterial);
+scene.add(foam);
+
+async function readCoverage(time: number) {
+  water.update(environment(time));
+  water.update(environment(time));
+  const pixels = await readPixels();
+  return Array.from(pixels).filter((_, i) => i % 4 === 0);
+}
+
+const firstCoverage = await readCoverage(42), frozenCoverage = await readCoverage(42);
+const movingCoverage = await readCoverage(43.6), soughtCoverage = await readCoverage(42);
+const mostChange = (reference: number[], sample: number[]) =>
+  Math.max(...reference.map((value,i)=>Math.abs(value-sample[i])));
+const shorelineFoam = {
+  analysedPixels: firstCoverage.length,
+  coveredPixels: firstCoverage.filter(value=>value>.01).length,
+  maximumCoverage: Math.max(...firstCoverage),
+  frozenAbsoluteChange: mostChange(firstCoverage,frozenCoverage),
+  movingAbsoluteChange: mostChange(firstCoverage,movingCoverage),
+  soughtAbsoluteChange: mostChange(firstCoverage,soughtCoverage),
+};
 const sourceHashesAfter = await hashSources();
 const changedSources = sourcePaths.filter(filename => sourceHashes[filename] !== sourceHashesAfter[filename]);
 const tolerance = 1e-5;
 const expectedWaterYRange = [Math.min(...expectedWaterY), Math.max(...expectedWaterY)];
 const passed = errors.length === 0 && changedSources.length === 0
-  && waterFrozen.maxAbs <= tolerance && foamFrozen.maxAbs <= tolerance && foamSettled.maxAbs <= tolerance
-  && Math.abs(foamShift.xMin - .025) <= tolerance && Math.abs(foamShift.xMax - .025) <= tolerance
-  && Math.max(Math.abs(foamShift.yMin), Math.abs(foamShift.yMax)) <= tolerance
+  && waterFrozen.maxAbs <= tolerance && shorelineFoam.frozenAbsoluteChange <= tolerance
+  && shorelineFoam.soughtAbsoluteChange <= tolerance && shorelineFoam.movingAbsoluteChange > .02
+  && shorelineFoam.coveredPixels > 0 && shorelineFoam.maximumCoverage <= 1
   && waterMoving.maxAbs > tolerance && waterMoving.yMin >= expectedWaterYRange[0] - tolerance
   && waterMoving.yMax <= expectedWaterYRange[1] + tolerance
   && Math.max(Math.abs(waterMoving.xMin), Math.abs(waterMoving.xMax)) <= tolerance;
@@ -162,9 +186,9 @@ const result = {
   evidenceClass: classifyAdapter(adapter.info) === 'software' ? 'SOFTWARE_DIAGNOSTIC' : 'NATIVE_GPU_CORRECTNESS_DIAGNOSTIC',
   hardwareGate: 'BLOCKED', realtimePerformance: null,
   adapter: { vendor: adapter.info.vendor, description: adapter.info.description }, width, height,
-  actualPositionNodes: 'createWater(layout) production nodes, attached to small plain-Mesh velocity-color probes',
+  productionNodes: 'createWater(layout) wave positions and surface foam coverage, attached to small plain-Mesh probes',
   waterFrozen, waterMoving, waterExpectedYRange: expectedWaterYRange,
-  foamFrozen, foamShift, foamExpectedShiftNdcX: .025, foamSettled, tolerance, errors, passed,
+  shorelineFoam, tolerance, errors, passed,
 };
 await writeFile(path.join(output, 'result.json'), JSON.stringify(result, null, 2));
 for (let i = 0; i < codes.length; i++) await writeFile(path.join(output, `vertex-${i}.wgsl`), codes[i]);
