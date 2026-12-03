@@ -22,13 +22,24 @@ The convergence limits are 1% for seed means and 5% for normalized per-pixel dis
 | Glossy indirect | 0.002576 | 0.001875 |
 | Combined | 0.040301 | 0.036172 |
 
-The reduction in diffuse and glossy indirect light accounts for the change within 0.000005 linear Y. The experiment does not identify a particular neighboring object as its cause. The current reference provides a target for runtime calibration. A new 2,048² surface bake from these street inputs and a matched current native comparison remain separate pending measurements. The earlier native lower-trunk result was 14.08% normalized mean absolute error before temporal reconstruction and 15.64% after it, against a 15% limit on the earlier street. [Historical receiver and gates](OAK_STREET_RECEIVER_COMPARISON.md)
+The reduction in diffuse and glossy indirect light accounts for the change within 0.000005 linear Y. The experiment does not identify a particular neighboring object as its cause. The current reference provides a target for runtime calibration. The 2,048² surface bake now uses these street inputs. Matching the ordinary native receiver to that reference remains a separate pending measurement. The earlier native lower-trunk result was 14.08% normalized mean absolute error before temporal reconstruction and 15.64% after it, against a 15% limit on the earlier street. [Historical receiver and gates](OAK_STREET_RECEIVER_COMPARISON.md)
 
 ## Scene and pose identity
 
 The source revision is `ed73a172881c608efd596c00f3d323b45a15834b`. The deployed runtime bundle hash starts `35883e95`. A clean diagnostic entry from the same revision exposes the scene export and material baking helpers; its bundle starts `ceba80f9`. All 15 tested resource hashes matched across the deployment and diagnostic entry, including the fleet, bark, sprigs and irradiance field. Both current tree exports reproduced their previous 6,024,000-byte geometry buffer and four decoded maps exactly. All original 9,352 front and 8,447 back wood pixels remain visible in the current native removal controls. [Served inputs](media/oak-current-reference/http-materials.json) · [Frozen cameras, geometry, maps and coverage](media/oak-current-reference/registration.json)
 
 The clean street export contains 749 objects, 465 shared geometries, 274 materials and 141 texture records. Its accepted content hash starts `4e9f09b7`. The earlier exporter left two posed driver forearms in their bind pose. The corrected exporter reads the two positions and normals from the frozen pose and verifies them against Three’s joint palette. Out of 2,591 files, 2,586 matched exactly. The four changed geometry arrays contain the two arms' positions and normals; the fifth change is the donor manifest. The maximum displacement from bind pose is 1.325 mm and maximum palette position discrepancy is 2.64 µm. The import uses 12,355,727 donor triangle instances and retains the source's recorded omissions. Both generated lighting images matched their decoded hashes and contained nonzero light. [Donor and fleet receipt](media/oak-current-reference/donor-receipt.json) · [Pose and file comparison](media/oak-current-reference/pose-proof.json) · [Sky, cloud and world hashes](media/oak-current-reference/world-integrity.json)
+
+## Current receiver packing
+
+The 2,048 × 2,048 irradiance bake used 192 Cycles samples per texel and the same donor manifest, field, geometry and chart as the registered camera experiment. Both candidate packages keep all 93,336 UV corners byte-for-byte. The conventional package averages sunlight, sky and bounce into separate 512² RGB9E5 maps. The split package uses three 256² RGB9E5 maps and a 1,024² R16F solar luminance texture. Local solar chromaticity comes from the coarse solar map.
+
+| Package | Raw coefficient bytes | Gzip coefficient bytes | Delivered bytes including UVs and manifest |
+| --- | ---: | ---: | ---: |
+| Conventional | 3,145,728 | 2,372,839 | 2,733,160 |
+| Split sunlight | 2,883,584 | 1,673,429 | 2,035,720 |
+
+At high-resolution texel centers, all 370,760 fully unlit source texels reconstructed exactly black. R16F rounded 91,190 faint positive values to zero. The largest lost luminance was 0.0000000298, and together they account for 0.00000147% of source solar energy. One positive scalar texel used the source sun chromaticity because the coarse map rounded to black; its luminance was 0.0000000596. These are coefficient checks. Native sampling across shadow boundaries, footprint reconstruction, frame cost and acceptance of the current receiver remain to be measured. [Packing, hashes and errors](media/oak-current-reference/packed-receipt.json)
 
 ## Reproduction
 
