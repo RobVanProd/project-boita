@@ -17,13 +17,17 @@ p.add_argument("out",type=Path)
 p.add_argument("--world",type=Path)
 p.add_argument("--registration",type=Path)
 p.add_argument("--public",type=Path,default=Path("public"))
+p.add_argument("--absorb-opaque-hero",type=Path,metavar="POSED_DONOR_MANIFEST")
 p.add_argument("--samples",type=int,default=1024)
 p.add_argument("--seeds",type=int,nargs="+",default=[17])
 p.add_argument("--threads",type=int,default=2)
 p.add_argument("--offset-mm",type=float,default=.35)
-p.add_argument("--components",nargs="+",choices=["sky","bounce","bounce-with-sun","solar-direct","leaf-transmission-off"],default=["sky"])
+p.add_argument("--components",nargs="+",choices=["sky","bounce","bounce-with-sun","solar-direct","leaf-transmission-off","emitters-direct","emitters-indirect"],default=["sky"])
 a=p.parse_args(sys.argv[sys.argv.index("--")+1:])
 a.out.mkdir(parents=True,exist_ok=True)
+if a.absorb_opaque_hero and (a.mode!="street" or set(a.components)-{"bounce","bounce-with-sun","sky","emitters-direct","emitters-indirect"}):
+    raise ValueError("Use the registered street with direct-sky or bounced controls")
+
 axis=np.asarray([[1,0,0],[0,0,-1],[0,1,0]])
 
 
@@ -146,20 +150,34 @@ else:
     for m in mats:clear_sheet(m)
     source=dict(worldSHA256=blendsha,textureHashes=restored,glassMaterials=sorted(m.name for m in mats),glassObjects=names,
         donorSHA256=cache["proof"]["contentSHA256"],registeredPhase=42)
+    if a.absorb_opaque_hero:
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
+        from bounce_control import absorb_hero
+        source["opaqueHeroAbsorbers"]=absorb_hero(bpy,scene,a.absorb_opaque_hero,cache["proof"]["sourceManifestSHA256"])
     sun=bpy.data.lights["Measured directional sun"]
     original_sun=sun.energy
-    if "solar-direct" in a.components and a.components[-1]!="solar-direct":
-        raise ValueError("Solar-only changes the sky. Request it as the last component.")
+    bg=scene.world.node_tree.nodes["Background"]
+    strength=bg.inputs["Strength"]
+    original_strength=strength.default_value
+    original_link=strength.links[0].from_socket if strength.is_linked else None
+    if a.mode=="street":
+        source["sceneLights"]=[dict(name=o.name,kind=o.data.type,energy=o.data.energy) for o in scene.objects if o.type=="LIGHT"]
+
     if "leaf-transmission-off" in a.components and a.components[-1]!="leaf-transmission-off":
         raise ValueError("Run the leaf control last, after its intact comparison.")
 
 def configure(component):
     if a.mode=="analytic":return {"DIRECT"}
-    sun.energy=0 if component in ("sky","bounce","leaf-transmission-off") else original_sun
-    if component=="solar-direct":
-        bg=scene.world.node_tree.nodes["Background"]
-        for link in list(bg.inputs["Strength"].links):scene.world.node_tree.links.remove(link)
-        bg.inputs["Strength"].default_value=0
+    sun.energy=0 if component in ("sky","bounce","leaf-transmission-off","emitters-direct","emitters-indirect") else original_sun
+    for link in list(strength.links):scene.world.node_tree.links.remove(link)
+    strength.default_value=original_strength
+    if component in ("solar-direct","emitters-direct","emitters-indirect"):
+        strength.default_value=0
+    elif original_link is not None:
+        scene.world.node_tree.links.new(original_link,strength)
+    source["worldEnabled"]=component not in ("solar-direct","emitters-direct","emitters-indirect")
+    source["sunEnergy"]=float(sun.energy)
+
     if component=="leaf-transmission-off":
         changed=[]
         for m in bpy.data.materials:
@@ -171,7 +189,7 @@ def configure(component):
                 socket.default_value=(0,0,0,1);changed.append(m.name)
         if not changed:raise ValueError("Could not locate diffuse leaf transmission")
         source["mutedLeafClosures"]=changed
-    return {"DIRECT"} if component in ("solar-direct","sky") else {"INDIRECT"}
+    return {"DIRECT"} if component in ("solar-direct","sky","emitters-direct") else {"INDIRECT"}
 
 scene.render.engine="CYCLES";scene.cycles.device="CPU"
 scene.render.threads_mode="FIXED";scene.render.threads=a.threads
@@ -193,6 +211,7 @@ for component in a.components:
             raise ValueError("Analytic diffuse receiver calibration exceeded 0.003 scene-linear units.")
         proof=dict(mode=a.mode,component=component,blender=bpy.app.version_string,source=source,
                    samples=a.samples,seed=seed,bounces=8,offsetMillimetres=a.offset_mm,rows=rows)
-        out=a.out/f"{a.mode}-{component}-{a.samples}-{seed}.json"
+        prefix="absorbing-hero-" if a.absorb_opaque_hero else ""
+        out=a.out/f"{prefix}{a.mode}-{component}-{a.samples}-{seed}.json"
         out.write_text(json.dumps(proof,indent=2)+"\n",encoding="utf8")
         print("Recorded",out,flush=True)
