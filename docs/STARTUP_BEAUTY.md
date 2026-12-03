@@ -2,7 +2,7 @@
 
 The default sunset street on production `ed73a17` took **36.827 s** to accept input on a warm relaunch. The first validated beauty draw occupied 26.077 s. A separate instrumented opening found that most of the first-draw interval lay between timestamped GPU passes. It also exposed 19 allocations and uploads of one immutable ambient-occlusion texture on the hero coupe.
 
-A private candidate reduced those 19 copies to one. It eliminated **288 MiB** of logical base-level uploads, almost **384 MiB** of logical texture allocation and **198 mipmap passes**. Its ordinary warm launch still took **36.812 s**. The candidate improves resource use. This pair gives no evidence of a useful warm-start gain.
+The verified change reduces those 19 copies to one. In the measured candidate it eliminated **288 MiB** of logical base-level uploads, almost **384 MiB** of logical texture allocation and **198 mipmap passes**. Its ordinary warm launch took **36.812 s**. Production integrates the same change at `fe99c38`. The single matched pair supports the resource savings and leaves the integrated loading gate open.
 
 ## Ordinary production navigation
 
