@@ -25,3 +25,37 @@ node --import tsx bench/transport/cabin-aperture/street-register.mjs bench/resul
 python bench/transport/cabin-aperture/sky-transfer.py trace bench/results/cabin-registered bench/results/cabin-panes $donors $donorReceipt bench/results/cabin-pane-hits
 python bench/transport/cabin-aperture/sky-transfer.py score bench/results/cabin-registered bench/results/cabin-panes bench/results/cabin-pane-hits docs/media/cabin-street bench/results/cabin-pane-score.json
 ```
+
+## Measured result
+
+The full 128-sector, four-pane representation kept eleven of the twelve cases within the predeclared 10% contour-error limit. Its return-heading side view at noon reached **12.34%**. Cutting it to four factors increased the worst case to **15.32%**. Every candidate missed at least one condition. This sweep uses the original shell with car glazing and no spectacle attenuation, both for the receiver weights and for the per-ray target. The separate eyewear control below preserves that baseline. [All 44 configurations, twelve case contours and errors](media/cabin-street/angular-sweep.json.gz)
+
+| Exterior sampling and receiver weights | Largest normalized absolute error | Cases above 10%, out of 12 | Lowest prediction |
+| --- | ---: | ---: | --- |
+| One window, one hemispherical average | 122.70% | 12 | Positive |
+| One window, 128 sectors, full weights | 12.98% | 2 | Positive |
+| Four windows, 128 sectors, full weights | 12.34% | 1 | Positive |
+| Four windows, 128 sectors, four factors | 15.32% | 2 | Positive |
+| Four windows, 128 sectors, eight factors | 13.44% | 1 | Negative in one case |
+
+All twelve recomputed full-path contours reproduce the published cutout fractions within 0.000001. A follow-up held the exterior samples and angular binning fixed and recomputed the local shell weights for the opposite pose’s measured skin normals. Return-noon side error grew from 12.34% to 17.10%, while frontal error moved from 4.51% to 3.98%. Substituting the opposite pose’s receiver weights alone does not explain the side failure.
+
+## The missing spectacle shadow
+
+The largest frontal residual in the earlier full-path comparison sits on the cheeks. The original helper excludes translucent materials, with a specific exception for the car windows. It consequently skipped the driver’s own `driver-tinted-lenses`. The path-traced street includes them. The independent control restores those exact 22 triangles at the registered head transform, with the release’s opacity of 0.77. It intersects both straight segments of every admitted direct ray and multiplies its contribution by 0.23 per lens crossing. The cabin, glass, receiver normals, sky, exterior blockers and exposure are held fixed.
+
+![Measured effect of the driver’s glasses, with the ordinary V7 capture and five facial regions](media/cabin-street/eyewear.png)
+
+| Noon at 42 s | Original direct-sky estimate | With spectacles | Cycles | Signed bias before → after | Normalized absolute error before → after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| V5 side | 0.07052 | 0.07050 | 0.06882 | +2.47% → +2.44% | 5.41% → 5.39% |
+| V7 front | 0.12845 | 0.11425 | 0.11433 | +12.35% → −0.08% | 14.14% → 3.62% |
+
+The lenses intersect 818 of 4,982 admitted frontal rays and one of 1,116 side rays. At pixel (930, 452) on the left cheek, the path estimate falls from 0.2538 to 0.1714. The two independent Cycles measurements there are 0.1528 and 0.1527. A residual remains at that pixel even though the frontal mean agrees closely. Direct sky is now within 5.4% normalized absolute error across each of the two registered noon contours. The other ten cases have paired CPU contours and await independent Cycles references. [All forty-two-second and opposite-heading samples, traced crossings and opaque-lens control](media/cabin-street/spectacle-contours.json.gz)
+
+The ordinary cabin still uses the previously measured exterior lighting field. The evidence supports including the eyewear in a local transport model. It also identifies a prerequisite for a hardware trial. Compare continuous directions at each actual window exit against the same directions sampled at a single point on each pane. That comparison isolates spatial parallax from angular binning at the failing return-side view. Resolve that error on a new held street position before allocating a GPU shader trial. No interactive cost was measured for these offline candidates.
+
+```powershell
+python bench/transport/cabin-aperture/eyewear-check.py bench/results/cabin-registered $donors $donorReceipt bench/results/cabin-pane-hits docs/media/cabin-street bench/results/cabin-eyewear.json
+python bench/transport/cabin-aperture/eyewear-figure.py bench/results/cabin-eyewear.json bench/results/cabin-native/V7-42-noon.png bench/results/cabin-eyewear.png
+```
