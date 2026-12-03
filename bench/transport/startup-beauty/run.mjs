@@ -6,14 +6,22 @@ import path from "node:path";
 import { installBeautyProbe } from "./probe.mjs";
 import { summarizeBeauty } from "./summary.mjs";
 
-const [base, out, sha, commit, order = "plain-first"] = process.argv.slice(2);
+import {
+  installDawnMarkers,
+  startDawnCapture,
+  saveDawnCapture,
+} from "./dawn.mjs";
+
+const [base, out, sha, commit, order = "plain-first", traceMode = "trace"] =
+  process.argv.slice(2);
 const url = new URL(base);
 if (
   !["127.0.0.1", "localhost"].includes(url.hostname) ||
   !out ||
   !/^[0-9a-f]{64}$/.test(sha) ||
   !/^[0-9a-f]{40}$/.test(commit) ||
-  !["plain-first", "trace-first"].includes(order)
+  !["plain-first", "trace-first"].includes(order) ||
+  !["trace", "dawn"].includes(traceMode)
 )
   throw Error(
     "Supply an immutable local baseline URL, unused output directory, module SHA-256, source SHA and optional order",
@@ -50,6 +58,14 @@ async function run(mode) {
     cdp.on("Network.loadingFinished", (r) => {
       networkBytes += r.encodedDataLength;
     });
+    let nativeCategories, initialHistograms;
+    if (mode === "dawn") {
+      nativeCategories = await startDawnCapture(cdp);
+      initialHistograms = await cdp.send("Browser.getHistograms", {
+        query: "D3D12.CreateGraphicsPipelineState",
+      });
+      await page.addInitScript(installDawnMarkers);
+    }
     if (mode === "trace") await page.addInitScript(installBeautyProbe);
     await page.addInitScript(() => {
       window.__openingSeen = null;
@@ -121,6 +137,7 @@ async function run(mode) {
       if (fleet.length !== 5 || fleet.reduce((s, x) => s + x.count, 0) !== 10)
         throw Error("Installed City fleet differs");
       return {
+        nativeAnchors: mode === "dawn" ? window.__dawnEnd() : undefined,
         release: d.commit,
         adapter: d.adapter,
         internalResolution: d.internalResolution,
@@ -165,6 +182,14 @@ async function run(mode) {
       errors,
       ...record,
     };
+    if (mode === "dawn") {
+      full.nativeCategories = nativeCategories;
+      full.initialHistograms = initialHistograms;
+      full.finalHistograms = await cdp.send("Browser.getHistograms", {
+        query: "D3D12.CreateGraphicsPipelineState",
+      });
+      await saveDawnCapture(cdp, path.join(out, "dawn-events.json.gz"));
+    }
     await save(mode + ".json.gz", full);
     if (mode === "trace")
       await save("breakdown.json", summarizeBeauty(record.trace));
@@ -183,7 +208,7 @@ async function run(mode) {
 }
 const sequence = [
     "fill",
-    ...(order === "plain-first" ? ["plain", "trace"] : ["trace", "plain"]),
+    ...(order === "plain-first" ? ["plain", traceMode] : [traceMode, "plain"]),
   ],
   receipts = [];
 for (const mode of sequence) receipts.push(await run(mode));

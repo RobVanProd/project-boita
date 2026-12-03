@@ -43,3 +43,20 @@ python bench/transport/startup-beauty/textures.py docs/media/startup-beauty/ed73
 python bench/transport/startup-beauty/compare.py docs/media/startup-beauty/ed73a17 docs/media/startup-beauty/c404f3f
 node --import tsx bench/transport/startup-beauty/carconcept-signature.mjs .
 ~~~
+
+## Native Dawn CPU event capture
+
+The two archived V3 captures each observed 266 vertex modules labeled ShadowMaterial. Their source lengths fall into 16 buckets. Among 455 pipeline creations, 282 paired shadow vertex and fragment labels. Another paired a shadow vertex with a bloom fragment. Module labels and code lengths cannot establish identical compiled shaders or pipeline state.
+
+The next diagnostic runs the same ordinary V3 route with a fresh-profile fill, plain warm relaunch and native Dawn warm relaunch. Add the final instrument argument `dawn` to the existing command. This mode requests Chromium trace categories for Dawn, GPU-service work and browser user timing. It adds two clock anchors, three existing queue-fence witnesses, and groups exact shadow vertex/fragment source strings after readiness. The recorder exports only the source group counts. Pipeline specialization, vertex layouts, binding layouts, render states and driver caches can still differ between entries in a source group.
+
+~~~powershell
+node bench/transport/startup-beauty/run.mjs <local-origin> <new-directory> <module-sha256> <clean-source-sha> plain-first dawn
+python bench/transport/startup-beauty/dawn-report.py <new-directory>
+node --test bench/transport/startup-beauty/dawn.test.mjs bench/transport/startup-beauty/probe.test.mjs
+python bench/transport/startup-beauty/dawn-report.test.py
+~~~
+
+Chrome 158.0.8127.89 installed on the study machine includes native Dawn API event names, D3D12 command recording and graphics-pipeline cache hit/miss histogram names. The reporter requires real native pipeline and shader events from the GPU process, identifiable marks on the renderer clock and a complete three-fence opening. It clips events to first beauty and to the post-submission wait and reports both summed elapsed time and the union of overlapping intervals. The browser-wide histogram snapshot is secondary and can be empty. Every CPU interval can include blocking. Missing transfer events do not establish zero driver copy work. Public source explains the native event and the D3D12 PSO cache timer. [Dawn device API traces](https://dawn.googlesource.com/dawn/+/59db6d898ffb6a5c68c654262b67416f171b4e22/src/dawn/native/Device.cpp) · [D3D12 graphics pipeline creation](https://dawn.googlesource.com/dawn/+/9c2fb609d69308ce85d905d4d963a03bd4d911d7/src/dawn/native/d3d12/RenderPipelineD3D12.cpp)
+
+If native shadow-labeled pipeline intervals occupy a large share of the post-fence wait, test one cache/reuse change only after checking equivalent complete pipeline descriptors. If transfer spans dominate, an intervention moving those exact uploads before the same validation can be compared with the existing ordinary control. If the trace leaves most time unclassified, capture driver-level engine and CPU scheduling evidence before changing renderer behavior.
