@@ -26,19 +26,20 @@ export function stationCasterRunner(original,options={source,bundle}) {
   replaceOnce("new URL('./station-replay.json',import.meta.url)",'new URL('+literal('station-replay.json')+')');
   const scripts=[];
   const beforeInstruments=options.alias?'('+installInstanceAliases.toString()+')('+JSON.stringify(options.alias)+','+!!options.active+');':'';
-  if (options.alias) scripts.push('('+installStationDepthReadback.toString()+')();');
+  if (options.alias || options.depthOnly) scripts.push('('+installStationDepthReadback.toString()+')();');
   if (options.location) scripts.push('('+installWindshieldYield.toString()+')('+JSON.stringify(options.location)+');');
   if (options.replay) scripts.push('('+installTerrainPrewarm.toString()+')('+JSON.stringify(options.replay)+',true);');
   replaceOnce('  await page.goto(url.href',`  await page.addInitScript({content:
     ${JSON.stringify(beforeInstruments)}+'(' + installPipelineIdentities.toString() + ')();(' + installStationCasterPrograms.toString() + ')(${!!options.exportSources});' + ${JSON.stringify(scripts.join('\n'))}});
   await page.goto(url.href`);
   replaceOnce('    window.__submissionStep=i=>{','    window.__submissionStep=i=>{\n      window.__stationCasterPrograms.enter(i);');
-  if (options.alias) replaceOnce('        witnesses.push(window.__submissionState());',
+  if (options.alias || options.depthOnly) replaceOnce('        witnesses.push(window.__submissionState());',
     '        witnesses.push(window.__submissionState()); await window.__readStationShadowDepth(i);');
   replaceOnce('    await new Promise(requestAnimationFrame);\n    observer?.disconnect();',`    window.__casterResult=await window.__stationCasterPrograms.finish();
     if(window.__terrainPrewarmReceipt) window.__casterResult.prewarm=await window.__terrainPrewarmReceipt();
     window.__casterResult.windshieldYield=window.__windshieldGeometryYield;
-    if(window.__stationAliasReceipt) {window.__casterResult.alias=window.__stationAliasReceipt;window.__casterResult.depth=window.__stationDepthRows;}
+    if(window.__stationAliasReceipt) window.__casterResult.alias=window.__stationAliasReceipt;
+    if(window.__stationDepthRows) window.__casterResult.depth=window.__stationDepthRows;
     await new Promise(requestAnimationFrame);
     observer?.disconnect();`);
   replaceOnce('  if(errors.length)throw Error',`  if (bundle!==${JSON.stringify(options.bundle)} || settings.commit!==${JSON.stringify(options.source)})
@@ -80,9 +81,10 @@ async function run() {
   if (!output || !url) throw Error('Usage: node bench/transport/station-caster-trial.mjs URL OUTPUT');
   const options={source,bundle};
   if (mode) {
-    if (!['sources','replay','alias-control','alias-test'].includes(mode) || !/^[a-f0-9]{40}$/.test(buildSource??'') || !/^[a-f0-9]{64}$/.test(buildBundle??''))
-      throw Error('Pass sources|replay|alias-control|alias-test SOURCE_SHA BUNDLE_SHA [VERIFIED_SOURCE_OUTPUT]');
+    if (!['sources','replay','alias-control','alias-test','builder-depth'].includes(mode) || !/^[a-f0-9]{40}$/.test(buildSource??'') || !/^[a-f0-9]{64}$/.test(buildBundle??''))
+      throw Error('Pass sources|replay|alias-control|alias-test|builder-depth SOURCE_SHA BUNDLE_SHA [VERIFIED_SOURCE_OUTPUT]');
     Object.assign(options,{source:buildSource,bundle:buildBundle,exportSources:mode==='sources'});
+    options.depthOnly=mode==='builder-depth';
     options.location=await resolveWindshieldYield(url,buildBundle);
     if (mode==='replay') {
       const load=async file=>JSON.parse(await readFile(path.join(sourceFolder,file)));
@@ -114,6 +116,16 @@ async function run() {
   const findings={source:options.source,bundle:options.bundle,matchedPoses:120,rows};
   if (mode && !raw.windshieldYield?.yields?.length) throw Error('Missing verified windshield preparation boundary');
   if (mode==='sources') selectReplay(findings,raw,options);
+  if (mode==='builder-depth') {
+    if (raw.alias || raw.prewarm || options.alias || options.replay) throw Error('Observer contains a shader substitution');
+    const archive=async file=>JSON.parse(gunzipSync(await readFile(new URL(
+      '../../docs/media/coastal-d1c0706/station-casters/alias-control-'+file+'.json.gz',here))));
+    const control=await archive('caster-findings'),controlTrace=await archive('trace-foreground');
+    findings.depth=raw.depth;
+    findings.controlComparison=scoreOrdinaryDepth(control,controlTrace,findings,actual);
+    await writeFile(path.join(output,'caster-findings.json'),JSON.stringify(findings,null,2));
+    if (!findings.controlComparison.passed) throw Error('Ordinary builder comparison differs; inspect caster-findings.json');
+  }
   if (mode?.startsWith('alias-')) {
     const receipt=raw.alias;
     for(const {name} of options.alias) {
@@ -137,5 +149,24 @@ async function run() {
   }
   await writeFile(path.join(output,'caster-findings.json'),JSON.stringify(findings,null,2));
   console.log('Matched station poses',actual.witnesses.length,'late shadow requests',rows.length);
+}
+
+export function scoreOrdinaryDepth(control,controlTrace,measured,trace) {
+  const drawMap=f=>Object.fromEntries(Object.entries(f.counts).filter(([,v])=>v.draws)
+    .map(([k,v])=>[k,v.draws]).sort(([a],[b])=>a.localeCompare(b)));
+  const mismatchedDrawFrames=trace.frames.filter((f,i)=>controlTrace.frames[i]?.frame!==f.frame ||
+    JSON.stringify(drawMap(f))!==JSON.stringify(drawMap(controlTrace.frames[i]))).map(f=>f.frame);
+  const matchedWitnesses=trace.witnesses.filter((w,i)=>w===controlTrace.witnesses[i]).length;
+  const maps=(measured.depth??[]).map(d=>{
+    const before=control.depth.find(p=>p.pose===d.pose && p.pass===d.pass);
+    return {pose:d.pose,pass:d.pass,observed:d.sha,reference:before?.sha,texels:d.width*d.height,
+      matched:!!before && before.width===d.width && before.height===d.height && before.format===d.format && before.sha===d.sha};
+  });
+  const exactMaps=maps.length===9 && new Set(maps.map(m=>m.pose+'/'+m.pass)).size===9 && maps.every(m=>m.matched);
+  const frames=trace.frames.length;
+  return {controlSource:control.source,controlBundle:control.bundle,frames,matchedWitnesses,mismatchedDrawFrames,
+    ordinaryDraws:trace.frames.reduce((n,f)=>n+Object.values(drawMap(f)).reduce((s,v)=>s+v,0),0),
+    maps,matchedDepthTexels:maps.filter(m=>m.matched).reduce((n,m)=>n+m.texels,0),
+    passed:exactMaps && frames===120 && matchedWitnesses===120 && !mismatchedDrawFrames.length};
 }
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url) await run();

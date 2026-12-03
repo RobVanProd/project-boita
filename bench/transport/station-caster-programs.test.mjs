@@ -6,7 +6,22 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {classifyLateCasters,installStationCasterPrograms} from './station-caster-programs.mjs';
-import {selectReplay,stationCasterRunner} from './station-caster-trial.mjs';
+import {selectReplay,stationCasterRunner,scoreOrdinaryDepth} from './station-caster-trial.mjs';
+
+test('ordinary builder observer scores the full depth words, draws and poses without any substitute pipeline',()=>{
+  const read=file=>JSON.parse(gunzipSync(readFileSync(new URL('../../docs/media/coastal-d1c0706/station-casters/alias-control-'+file+'.json.gz',import.meta.url))));
+  const control=read('caster-findings'),trace=read('trace-foreground');
+  const check=scoreOrdinaryDepth(control,trace,control,trace);
+  assert.equal(check.passed,true);assert.equal(check.ordinaryDraws,181254);assert.equal(check.matchedDepthTexels,37748736);
+  const different=structuredClone(control);different.depth[2].sha='different';
+  assert.equal(scoreOrdinaryDepth(control,trace,different,trace).passed,false);
+  const changedTrace={...trace,frames:[{...trace.frames[0],counts:{}},...trace.frames.slice(1)]};
+  assert.deepEqual(scoreOrdinaryDepth(control,trace,control,changedTrace).mismatchedDrawFrames,[0]);
+  const source=execFileSync('git',['cat-file','blob','4b497d5b223f66277239bbb50503422982f159c7'],{cwd:new URL('../../',import.meta.url),encoding:'utf8'});
+  const runner=stationCasterRunner(source,{source:'test',bundle:'test',depthOnly:true});
+  assert.match(runner,/installStationDepthReadback/);
+  assert.doesNotMatch(runner,/function installInstanceAliases|function installTerrainPrewarm/);
+});
 
 test('preparation accepts only complete matching recipes for the four witnessed draws',()=>{
   const hash=text=>createHash('sha256').update(text).digest('hex');
