@@ -25,7 +25,19 @@ The parking bays also apply half of the existing roughness and normal flattening
 
 Both runs captured nine identical views using High WebGPU at native 1920 × 1080 on the RX 7800 XT with the installed City Sample fleet. The registered wet forecourt from above dropped from 166.20 to 100.97 mean displayed luminance. The eye-height rectangle dropped from 187.55 to 156.26. The same dry pavement rectangle changed by a mean absolute 1.30 display codes, and the distant wet shoreline and skyline sample changed by 0.023. From above at noon the forecourt dropped by 14.21 codes with the new airlight. These are matched output comparisons and the rectangles differ from the masks used to decompose surface contributions above. [Full comparison sheet](media/forecourt-airlight/comparisons.jpg) · [Matched image hashes and sample rectangles](media/forecourt-airlight/captures.json)
 
-The tested candidate and the clean source release `c5bfcd1` produced byte-identical compiled rendering logic. The binaries differ in two embedded commit strings and the diagnostics flag reporting the tree’s state. The ordinary workstation preview now serves the clean release. The overhead wet launch also gained contrast between water and foam. [Local preview](http://127.0.0.1:5185/) · [Release and fleet fingerprints](media/forecourt-airlight/preview.json) The whole-scene visual acceptance gate and the previous frame-time percentile failure remain open.
+The tested candidate and the clean source release `c5bfcd1` produced byte-identical compiled rendering logic. The binaries differ in two embedded commit strings and the diagnostics flag reporting the tree’s state. The ordinary workstation preview now serves the clean release. The overhead wet launch also gained contrast between water and foam. The whole-scene visual acceptance gate remains open. [Local preview](http://127.0.0.1:5185/) · [Release and fleet fingerprints](media/forecourt-airlight/preview.json)
+
+## Native real-time tours on the deployed build
+
+Three foreground 60-second tours used the delivered module at native 1920 × 1080. All 6,408 ten-second windows stayed above 30 fps. The slowest delivered 31.20 fps. All three p95s were 33.4 ms, within the established 0.2 ms timer allowance on the 33.3 ms gate. The first callback interval was 100.2 ms, and the remainder of that traversal stayed at or below 50.1 ms. Warmed traversals peaked at 50.1 and 66.8 ms. The first 100 ms threshold remains open.
+
+| Traversal | Mean fps | Slowest ten seconds | p95 | p99 | Longest interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First controllable | 40.28 | 31.25 fps | 33.4 ms | 33.5 ms | 100.2 ms |
+| Warmed 1 | 41.27 | 31.45 fps | 33.4 ms | 33.5 ms | 50.1 ms |
+| Warmed 2 | 41.61 | 31.20 fps | 33.4 ms | 33.4 ms | 66.8 ms |
+
+The empty browser’s median cadence was 16.7 ms, compared with 18.0 ms in the prior release session. The measurements establish delivered timing on this run. Isolating the shader's cost would require matched browser cadence and pass instrumentation. [Timing report](media/forecourt-airlight/tours/timing.json) · [All frame intervals](media/forecourt-airlight/tours/frames.csv.gz) · [Rolling windows](media/forecourt-airlight/tours/rolling-10s.csv.gz)
 
 ## Reproduction
 
