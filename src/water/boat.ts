@@ -1,3 +1,4 @@
+import { helmWheel } from './helm-wheel';
 import {
   BoxGeometry, CylinderGeometry, DoubleSide,
   Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PointLight, SphereGeometry, TorusGeometry, Vector3,
@@ -51,7 +52,7 @@ export function createLaunch(): Group {
   const windshield = new Mesh(new BoxGeometry(.86, .59, .035), glass); windshield.position.set(0, 1.58, .28); windshield.rotation.x = -.13; boat.add(windshield);
   for (const x of [-.44, .44]) tube(new Vector3(x, 1.28, .26), new Vector3(x, 1.89, .36), .019, metal);
   box('Instrument screen', [.24, .13, .018], [-.19, 1.40, -.24], rubber, .01);
-  const wheel = new Mesh(new TorusGeometry(.145, .014, 6, 24), rubber); wheel.position.set(.16, 1.31, -.35); wheel.rotation.x = -.33; boat.add(wheel);
+  boat.add(helmWheel(rubber));
   for (let i = 0; i < 3; i++) {
     const a = i * Math.PI * 2 / 3;
     tube(new Vector3(.16, 1.31, -.35), new Vector3(.16 + Math.cos(a) * .14, 1.31 + Math.sin(a) * .14, -.35), .009, metal);

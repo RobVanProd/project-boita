@@ -1,73 +1,129 @@
-import {
-  BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute, Group, Matrix4, Mesh, MeshStandardMaterial,
-  Quaternion, SphereGeometry, Vector3,
-} from 'three';
+import { BufferGeometry, Group, Mesh, MeshStandardMaterial, Quaternion, SphereGeometry, Vector3 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { anatomicalArm } from '../world/driver-arms';
+import { fitRimPads, steeringRimProfile } from '../world/driver-rim';
+import grip from '../world/driver-grip.json';
+import { addBeardShadow } from '../world/driver-hair';
+import { skipperGlasses } from './skipper-glasses';
+import { scannedDriverHead } from '../world/driver-scan';
+import { driverArmTexture, skipperSkinTexture } from '../materials/textures';
+import { helmWheel } from './helm-wheel';
+import { workingClothes } from './skipper-workwear';
 
-/** Seated launch operator. Measurements and axes are in the boat's local frame. */
+function armsAtHelm(skin: MeshStandardMaterial) {
+  const wheel = helmWheel(skin);
+  const points = wheel.geometry.getAttribute('position'),
+    ix = wheel.geometry.index!;
+  const vertices = Array.from({ length: points.count }, (_, i) => new Vector3().fromBufferAttribute(points, i));
+  const edges: [Vector3, Vector3][] = [];
+  for (let i = 0; i < ix.count; i += 3)
+    for (let j = 0; j < 3; j++) {
+      edges.push([vertices[ix.getX(i + j)], vertices[ix.getX(i + ((j + 1) % 3))]]);
+    }
+  const profile = steeringRimProfile(edges);
+  const surfaces: BufferGeometry[] = [];
+  for (const side of [-1, 1]) {
+    // A higher right-hand grip and lower left elbow accommodate the off-centre helm.
+    const phi = side > 0 ? 0.47 : Math.PI - 0.19;
+    const local = profile.centreAt(phi);
+    const tangent = profile.centreAt(phi + 0.002).sub(profile.centreAt(phi - 0.002));
+    const twist = Math.atan2(tangent.y, tangent.x) - Math.PI / 2 + (side < 0 ? Math.PI : 0);
+    const q = wheel.quaternion.clone().multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), twist));
+    const centre = local.clone().applyQuaternion(wheel.quaternion).add(wheel.position);
+    const wrist = new Vector3(grip.wrist[0] * side, grip.wrist[1], grip.wrist[2]).applyQuaternion(q).add(centre);
+    const shoulder = new Vector3(0.09 + side * 0.167, 1.498, -0.867);
+    const elbow = new Vector3(0.09 + side * 0.232, 1.291 + (side > 0 ? 0.022 : 0), -0.658);
+    const { geometry, positions, indices } = anatomicalArm(shoulder, elbow, wrist, centre, q, side);
+    // The launch is narrower than the car cockpit. Ease the last section of
+    // forearm into the palm's resting orientation instead of twisting the
+    // entire change across the anatomical wrist ring.
+    const fitted = geometry.getAttribute('position'),
+      atRest = new Vector3(),
+      blended = new Vector3();
+    for (let i = 0; i < grip.blend.length; i++) {
+      if (grip.lower[i] === 0 || grip.blend[i] === 255) continue;
+      const fraction = grip.forearm[3 * i] * grip.unitMetres;
+      const t = Math.max(0, Math.min(1, (fraction - 0.62) / 0.36));
+      if (t === 0) continue;
+      atRest.fromArray(grip.positions, 3 * i).multiplyScalar(grip.unitMetres);
+      atRest.x *= side;
+      atRest.applyQuaternion(q).add(centre);
+      blended.fromArray(positions, 3 * i).lerp(atRest, t * t * (3 - 2 * t));
+      blended.toArray(positions, 3 * i);
+      fitted.setXYZ(i, blended.x, blended.y, blended.z);
+    }
+    // The launch has a 28 mm rim. Close the relaxed car grip around the smaller
+    // tube, tapering the correction out at the palm. The final pad fit samples
+    // all triangles of this particular 24-sided helm to respect its flats.
+    const wheelInverse = wheel.quaternion.clone().invert();
+    const vertex = new Vector3(),
+      radial = new Vector3();
+    for (let i = 0; i < grip.blend.length; i++) {
+      if (grip.blend[i] !== 255) continue;
+      vertex
+        .fromArray(positions, 3 * i)
+        .sub(wheel.position)
+        .applyQuaternion(wheelInverse);
+      const spine = profile.centreAt(Math.atan2(vertex.y, vertex.x));
+      radial.subVectors(vertex, spine);
+      const distance = radial.length(),
+        fade = Math.max(0, Math.min(1, (0.064 - distance) / 0.035));
+      if (distance < 0.001 || fade === 0) continue;
+      vertex
+        .addScaledVector(radial, (-0.0085 * fade) / distance)
+        .applyQuaternion(wheel.quaternion)
+        .add(wheel.position);
+      vertex.toArray(positions, 3 * i);
+    }
+    fitRimPads(geometry, positions, wheel.position, wheel.quaternion, local, profile, indices)(local, 0, 0);
+    geometry.deleteAttribute('skinIndex');
+    geometry.deleteAttribute('skinWeight');
+    surfaces.push(geometry);
+  }
+  const arms = new Mesh(mergeGeometries(surfaces), skin);
+  wheel.geometry.dispose();
+  surfaces.forEach((g) => g.dispose());
+  arms.castShadow = arms.receiveShadow = true;
+  arms.name = 'Skipper forearms and hands on the helm';
+  return arms;
+}
+
+/** One seated operator in launch coordinates. The neck pivot follows roll and heading
+ * independently of the scan origin, preserving wheel and seat contact in a turn. */
 export function createSkipper() {
-  const group = new Group(); group.name = 'Launch skipper'; group.userData.assetId = 'biota-launch-skipper';
-  type Point = [number, number, number];
-  const parts: BufferGeometry[] = [];
-  const skin = '#aa7857', shirt = '#8ea7a4', vest = '#b7703e', straps = '#414540', canvas = '#5c655e', sole = '#403d33';
-  const cloth = new MeshStandardMaterial({ vertexColors: true, roughness: .87 });
-  function add(geometry: BufferGeometry, tint: string) {
-    const tone = new Color(tint);
-    const colors = new Float32Array(geometry.getAttribute('position').count * 3);
-    for (let i = 0; i < colors.length; i += 3) tone.toArray(colors, i);
-    geometry.setAttribute('color', new Float32BufferAttribute(colors, 3));
-    parts.push(geometry);
+  const group = new Group();
+  group.name = 'Launch skipper';
+  group.userData.assetId = 'biota-launch-skipper';
+  const { body, cap } = workingClothes();
+  const skin = new MeshStandardMaterial({ color: '#af856f', roughness: 0.63 });
+  if (typeof document !== 'undefined' && typeof document.createElementNS === 'function') {
+    skin.map = driverArmTexture();
+    skin.color.setRGB(1, 1, 1);
   }
-  function shape(center: Point, radii: Point, tint: string, lean = 0) {
-    const geometry = new SphereGeometry(1, 16, 12);
-    geometry.scale(...radii).rotateX(lean).translate(...center); add(geometry, tint);
+  const head = new Group();
+  head.name = 'Skipper neck pivot';
+  head.position.set(0.09, 1.565, -0.849);
+  const skull = new Group();
+  skull.position.set(0.003, 0.142, 0.014);
+  const face = scannedDriverHead();
+  if (face) {
+    face.name = 'Skipper photographic head';
+    addBeardShadow(face);
+    face.material.map = skipperSkinTexture();
+    // The scan was recorded with eyes closed. Sun glasses fitted to its temples
+    // provide ordinary glare protection for a day working on open water.
+    skull.add(skipperGlasses());
+    face.castShadow = face.receiveShadow = true;
+    skull.add(face);
+  } else {
+    // Geometry-only tools can inspect seat and hand placement before the browser decodes the scan.
+    const oval = new SphereGeometry(1, 18, 16);
+    oval.scale(0.086, 0.112, 0.089);
+    skull.add(new Mesh(oval, skin));
   }
-  function limb(start: Point, end: Point, upper: number, lower: number, tint: string) {
-    const a = new Vector3(...start), b = new Vector3(...end), d = b.clone().sub(a);
-    const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), d.clone().normalize());
-    const geometry = new CylinderGeometry(lower, upper, d.length(), 12);
-    geometry.applyMatrix4(new Matrix4().compose(a.lerp(b, .5), q, new Vector3(1, 1, 1)));
-    add(geometry, tint);
-  }
-  function assemble(name: string) {
-    const mesh = new Mesh(mergeGeometries(parts), cloth); mesh.name = name;
-    parts.forEach(g => g.dispose()); parts.length = 0;
-    mesh.castShadow = mesh.receiveShadow = true; group.add(mesh); return mesh;
-  }
-  // Seat top .98m, sole .36m, wheel centre at (.16, 1.31, -.35).
-  shape([.09, 1.045, -.925], [.174, .083, .14], canvas);
-  shape([.09, 1.306, -.88], [.203, .284, .139], shirt, .13);
-  shape([.09, 1.324, -.872], [.209, .231, .151], vest, .13);
-  shape([.09, 1.253, -.886], [.211, .026, .154], straps, .13);
-  for (const side of [-1, 1]) {
-    const hip: Point = [.09 + side * .098, 1.055, -.915];
-    const knee: Point = [.09 + side * .145, .93, -.53];
-    const ankle: Point = [.09 + side * .173, .445, -.625];
-    limb(hip, knee, .095, .083, canvas);
-    shape(knee, [.083, .08, .078], canvas);
-    limb(knee, ankle, .074, .044, canvas);
-    shape([ankle[0], .416, -.572], [.068, .061, .125], sole);
-    const shoulder: Point = [.09 + side * .158, 1.495, -.855];
-    const elbow: Point = [.09 + side * .23, 1.275, -.672];
-    const wrist: Point = [.16 + side * .12, 1.367, -.38];
-    limb(shoulder, elbow, .072, .055, shirt);
-    shape(shoulder, [.068, .067, .069], shirt);
-    limb(elbow, wrist, .048, .029, skin);
-    shape(elbow, [.048, .05, .048], skin);
-    shape(wrist, [.034, .046, .039], skin);
-  }
-  limb([.09, 1.50, -.838], [.09, 1.635, -.815], .058, .05, skin);
-  assemble('Fitted workwear, flotation vest and boots');
-  // The cap and features turn together about the neck.
-  shape([0, .113, .003], [.09, .125, .099], skin);
-  shape([0, .113, .093], [.023, .028, .025], skin);
-  shape([0, .182, -.002], [.095, .068, .101], '#455345');
-  shape([0, .161, .085], [.094, .009, .076], '#455345', .055);
-  for (const side of [-1, 1]) {
-    shape([side * .087, .107, -.005], [.014, .025, .017], skin);
-    shape([side * .039, .137, .089], [.033, .015, .012], '#45483d');
-  }
-  const head = assemble('Skipper in a canvas cap');
-  head.position.set(.09, 1.605, -.814);
-  return {group, head};
+
+  skull.add(cap);
+  head.add(skull);
+  group.add(body, armsAtHelm(skin), head);
+  return { group, head };
 }

@@ -1,0 +1,70 @@
+{
+  "before": {
+    "meshes": [
+      {
+        "name": "Fitted workwear, flotation vest and boots",
+        "triangles": 5360,
+        "vertices": 3778,
+        "geometryBytes": 198392
+      },
+      {
+        "name": "Skipper in a canvas cap",
+        "triangles": 2816,
+        "vertices": 1768,
+        "geometryBytes": 94688
+      }
+    ],
+    "parts": 2,
+    "triangles": 8176,
+    "geometryBytes": 293080
+  },
+  "after": {
+    "meshes": [
+      {
+        "name": "Twill, woven flotation cover and webbing",
+        "triangles": 26016,
+        "vertices": 78048,
+        "geometryBytes": 3434112
+      },
+      {
+        "name": "Work shoe rubber",
+        "triangles": 5584,
+        "vertices": 16752,
+        "geometryBytes": 737088
+      },
+      {
+        "name": "Skipper forearms and hands on the helm",
+        "triangles": 7864,
+        "vertices": 4450,
+        "geometryBytes": 189584
+      },
+      {
+        "name": "Skipper acetate frame",
+        "triangles": 992,
+        "vertices": 2976,
+        "geometryBytes": 95232
+      },
+      {
+        "name": "Skipper smoke lenses",
+        "triangles": 154,
+        "vertices": 462,
+        "geometryBytes": 14784
+      },
+      {
+        "name": "Skipper photographic head",
+        "triangles": 16202,
+        "vertices": 9279,
+        "geometryBytes": 505488
+      },
+      {
+        "name": "Twill, woven flotation cover and webbing",
+        "triangles": 9000,
+        "vertices": 27000,
+        "geometryBytes": 1188000
+      }
+    ],
+    "parts": 7,
+    "triangles": 65812,
+    "geometryBytes": 6164288
+  }
+}
