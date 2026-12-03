@@ -123,3 +123,15 @@ On deployed source `e3d1d74`, the bank field, forecourt, and corrected skin mask
 One foreground A/B pair tested completing windshield preparation after the initial beauty submission for the registered harbor opening. Both paths still drained the queue and drew settled shadows before accepting input. The matched warm opening changed from 37.446 to 36.086 seconds and the cold opening from 45.672 to 44.797 seconds. The first 24 intervals peaked at 50.3 ms or less in all four openings. One pair does not establish a median, and the candidate stayed outside the release.
 
 On that baseline warm opening, 9.163 seconds elapsed before the first queue fence and 17.537 seconds elapsed from requesting it until completion. The queue wait can include compilation, transfers, and submitted GPU work. The next diagnosis needs separate pipeline, submission and pass times during the first validated beauty draw. [Native startup experiment](media/coastal-candidate/startup-overlap.json)
+
+## Current coastal build after the wet reflection correction
+
+The clean `ed73a17` preview with the accepted overhand grip, curb drainage and corrected wet pickup reflection completed the first controllable V6 traversal and two warmed 60-second traversals on the RX 7800 XT. All 6,447 rolling ten-second windows reached 30 fps. The tour and the matched reflection captures use the same deployed JavaScript hash.
+
+| Run | Mean fps | Slowest ten-second window | P95 frame interval | P99 frame interval | Longest interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First controllable | 40.88 | 31.05 fps | 33.4 ms | 49.9 ms | 83.4 ms |
+| Route warmed 1 | 41.56 | 31.60 fps | 33.4 ms | 33.5 ms | 50.1 ms |
+| Route warmed 2 | 41.34 | 31.00 fps | 33.4 ms | 33.5 ms | 50.2 ms |
+
+The three 1080p High tours meet the scoped rolling, percentile and first-use tests with the predeclared 0.2 ms allowance. The empty foreground page had p95 delivery at 16.8 ms and one longer interval of 216.7 ms. Two first-run intervals exceeded 50 ms plus the allowance. These tours do not isolate the reflection shader cost or measure the default warm opening. [Per-run timings](media/coastal-ed73a17/timing.json) · [Every delivered callback](media/coastal-ed73a17/frames.csv.gz) · [Every complete window](media/coastal-ed73a17/rolling-10s.csv.gz) · [Matched reflection captures](WET_TRAFFIC_REFLECTION_EDGES.md)
