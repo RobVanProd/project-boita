@@ -32,3 +32,16 @@ foreach ($arm in 'stock','pilot') {
   python bench/transport/foreground-tour-report.py "$run/$arm/coast" "$run/$arm/report" --station "$run/$arm/station/pace-foreground.json"
 }
 ```
+
+## Initial station attempt
+
+The ordinary stock 1080p station completed four traversals and reproduced all 480 archived pose witnesses. Its empty-page p95 was 16.8 ms. The ready-to-sampler delay was 116.6 ms and the first traversal's longest delivered interval was also 116.6 ms, at pose 116. Those are separate measurements. This opening missed the p95 and p99 limits. All three warmed traversals also missed at least the p95 limit. [Native stock receipt](media/coastal-d1c0706/station-shadow-geometry/stock-pace.json.gz) · [Station statistics](media/coastal-d1c0706/station-shadow-geometry/ordinary-station.json)
+
+| Traversal | Mean fps | p95 ms | p99 ms | Peak ms | CPU update + submission p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First playable | 23.64 | 66.7 | 83.4 | 116.6 | 54.3 |
+| Warm 1 | 25.23 | 50.1 | 66.5 | 66.8 | 47.2 |
+| Warm 2 | 25.87 | 50.1 | 50.2 | 50.2 | 46.4 |
+| Warm 3 | 25.68 | 50.1 | 50.2 | 50.2 | 45.9 |
+
+Stock started with 6.68 GiB of available system commit and bottomed at 2.08 GiB. The fresh pilot process then started with 7.93 GiB and reached readiness. During the station capture the system had 989,462,528 bytes (0.92 GiB) remaining, triggering the 1 GiB guard. The recorder writes its pacing receipt only after all four traversals. This attempt produced no completed pilot pacing receipt or paired CPU delta. The memory samples describe the whole workstation and cannot isolate the renderer's own peak allocation. The full V6 series remains unmeasured for this candidate. [Stock memory](media/coastal-d1c0706/station-shadow-geometry/stock-station-pace-memory.json) · [Pilot memory](media/coastal-d1c0706/station-shadow-geometry/pilot-station-pace-memory.json) · [Replayable station scorer](../bench/transport/station-geometry-pace-compare.py)

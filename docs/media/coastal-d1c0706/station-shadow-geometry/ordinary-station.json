@@ -1,0 +1,112 @@
+{
+  "source": "d1c0706a343cef6be82ef2d7657b63ebb564c213",
+  "bundles": {
+    "stock": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+    "pilot": "04da299c85d93f524b95edd21a632ad664b6e9cb1ebb34403997bf39d7e0b33d"
+  },
+  "timerAllowanceMs": 0.2,
+  "station": {
+    "stock": {
+      "runs": [
+        {
+          "index": 0,
+          "fps": 23.64254067907733,
+          "intervalP95Ms": 66.70000000000437,
+          "intervalP99Ms": 83.40000000000146,
+          "maximumMs": 116.59999999999854,
+          "above100Ms": [
+            {
+              "pose": 116,
+              "intervalMs": 116.59999999999854
+            }
+          ],
+          "literalFrameGate": false,
+          "frameGateWithAllowance": false,
+          "cpuAll": {
+            "poses": 120,
+            "p50Ms": 41.29999998211861,
+            "p95Ms": 54.29999998211861,
+            "above33AndOneThirdMs": 98
+          },
+          "cpuMovingBeforeCabin": {
+            "poses": 67,
+            "p50Ms": 40.60000002384186,
+            "p95Ms": 58.400000005960464,
+            "above33AndOneThirdMs": 54
+          }
+        },
+        {
+          "index": 1,
+          "fps": 25.22950367841925,
+          "intervalP95Ms": 50.10000000000582,
+          "intervalP99Ms": 66.5,
+          "maximumMs": 66.79999999999563,
+          "above100Ms": [],
+          "literalFrameGate": false,
+          "frameGateWithAllowance": false,
+          "cpuAll": {
+            "poses": 120,
+            "p50Ms": 39.5,
+            "p95Ms": 47.20000001788139,
+            "above33AndOneThirdMs": 110
+          },
+          "cpuMovingBeforeCabin": {
+            "poses": 67,
+            "p50Ms": 39.80000001192093,
+            "p95Ms": 47.80000001192093,
+            "above33AndOneThirdMs": 64
+          }
+        },
+        {
+          "index": 2,
+          "fps": 25.869002847764147,
+          "intervalP95Ms": 50.10000000000582,
+          "intervalP99Ms": 50.19999999999709,
+          "maximumMs": 50.19999999999709,
+          "above100Ms": [],
+          "literalFrameGate": false,
+          "frameGateWithAllowance": false,
+          "cpuAll": {
+            "poses": 120,
+            "p50Ms": 39.19999998807907,
+            "p95Ms": 46.400000005960464,
+            "above33AndOneThirdMs": 100
+          },
+          "cpuMovingBeforeCabin": {
+            "poses": 67,
+            "p50Ms": 40.099999994039536,
+            "p95Ms": 46.5,
+            "above33AndOneThirdMs": 60
+          }
+        },
+        {
+          "index": 3,
+          "fps": 25.68363801178424,
+          "intervalP95Ms": 50.10000000000582,
+          "intervalP99Ms": 50.19999999999709,
+          "maximumMs": 50.19999999999709,
+          "above100Ms": [],
+          "literalFrameGate": false,
+          "frameGateWithAllowance": false,
+          "cpuAll": {
+            "poses": 120,
+            "p50Ms": 40.099999994039536,
+            "p95Ms": 45.900000005960464,
+            "above33AndOneThirdMs": 98
+          },
+          "cpuMovingBeforeCabin": {
+            "poses": 67,
+            "p50Ms": 39.79999998211861,
+            "p95Ms": 46.0,
+            "above33AndOneThirdMs": 50
+          }
+        }
+      ],
+      "readyToSamplerMs": 116.59999999403954,
+      "idleP95Ms": 16.800000000000068,
+      "allFrameGates": false
+    },
+    "pilot": null,
+    "pilotMinusStock": null
+  }
+}
