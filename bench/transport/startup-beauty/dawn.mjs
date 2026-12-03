@@ -7,6 +7,9 @@ export async function startDawnCapture(cdp) {
   const required = [
     "blink.user_timing",
     "gpu",
+    "gpu.dawn",
+    "gpu.dawn.recording",
+    "gpu.dawn.validation",
     "disabled-by-default-gpu.dawn",
     "disabled-by-default-gpu.dawn.recording",
     "disabled-by-default-gpu.dawn.validation",

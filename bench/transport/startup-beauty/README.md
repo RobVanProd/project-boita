@@ -66,3 +66,6 @@ The archived integrated wire-only capture retains both browser clock anchors plu
 ~~~powershell
 python bench/transport/startup-beauty/dawn-report.py docs/media/startup-beauty/fe99c38-wire --wire-only
 ~~~
+
+
+On Chrome 158, Chromium's Dawn wire decoder emits in `disabled-by-default-gpu.dawn`, and Dawn's native Perfetto namespace uses the literal `gpu.dawn` category and subcategories. The decoder tracing alone can expose the command handling window without native API slices. A final command argument naming an earlier verified output directory reopens its profile for one additional instrumented launch. The runner verifies that this profile has ordinary fill and warm controls with the same URL, source and entry digest. [Chrome 158's pinned Dawn revision](https://chromium.googlesource.com/chromium/src/+/refs/tags/158.0.8127.89/third_party/dawn) · [Native trace category declarations](https://dawn.googlesource.com/dawn/+/6e24542436a3ef58d4a1110f01712da9afbff3e3/src/dawn/platform/tracing/trace_categories.h)

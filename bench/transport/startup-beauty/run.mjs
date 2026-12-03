@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, writeFile, readFile, readdir } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -12,8 +12,15 @@ import {
   saveDawnCapture,
 } from "./dawn.mjs";
 
-const [base, out, sha, commit, order = "plain-first", traceMode = "trace"] =
-  process.argv.slice(2);
+const [
+  base,
+  out,
+  sha,
+  commit,
+  order = "plain-first",
+  traceMode = "trace",
+  priorDirectory,
+] = process.argv.slice(2);
 const url = new URL(base);
 if (
   !["127.0.0.1", "localhost"].includes(url.hostname) ||
@@ -28,7 +35,30 @@ if (
   );
 url.search = new URLSearchParams({ quality: "high" }); // same navigation as the unmodified gate recorder
 await mkdir(out, { recursive: false });
-const profile = await mkdtemp(path.resolve(out, "profile-"));
+let profile;
+if (priorDirectory) {
+  const prior = JSON.parse(
+    await readFile(path.join(priorDirectory, "navigation.json"), "utf8"),
+  );
+  if (
+    traceMode !== "dawn" ||
+    prior.url !== url.href ||
+    prior.commit !== commit ||
+    !["fill", "plain"].every((mode) =>
+      prior.receipts.some((r) => r.mode === mode && r.sha256 === sha),
+    )
+  )
+    throw Error(
+      "Same verified cold and warm controls are required to reuse a profile",
+    );
+  const profiles = (
+    await readdir(priorDirectory, { withFileTypes: true })
+  ).filter((d) => d.isDirectory() && d.name.startsWith("profile-"));
+  if (profiles.length !== 1) throw Error("No unique verified Chrome profile");
+  profile = path.resolve(priorDirectory, profiles[0].name);
+} else {
+  profile = await mkdtemp(path.resolve(out, "profile-"));
+}
 const save = async (name, obj) =>
   writeFile(
     path.join(out, name),
@@ -206,10 +236,14 @@ async function run(mode) {
     await browser.close();
   }
 }
-const sequence = [
-    "fill",
-    ...(order === "plain-first" ? ["plain", traceMode] : [traceMode, "plain"]),
-  ],
+const sequence = priorDirectory
+    ? ["dawn"]
+    : [
+        "fill",
+        ...(order === "plain-first"
+          ? ["plain", traceMode]
+          : [traceMode, "plain"]),
+      ],
   receipts = [];
 for (const mode of sequence) receipts.push(await run(mode));
 await save("navigation.json", {
@@ -217,6 +251,9 @@ await save("navigation.json", {
   order,
   url: url.href,
   receipts,
+  reusedControls: priorDirectory
+    ? path.relative(out, priorDirectory)
+    : undefined,
   scope:
     "Warm trace attribution. Fresh Chrome process per navigation and one shared private profile. The standing-gate recorder and its three cold/warm pairs are separate.",
 });
