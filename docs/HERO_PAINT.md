@@ -75,6 +75,20 @@ The EPFL Realistic Graphics Lab's isotropic iridescent paints supply an addition
 
 The loader uses linear sRGB values. The reconstruction divides out its cosine-weighted response before applying the archived illumination on the geometric normal. Weighted reciprocity errors are 6.85–10.81% across the three files. The two measurements of the first coating provide a repeatability check, and the other coating provides a distinct lobe. These are optically measured samples of other finishes. The current coupe still needs a held-out test of its daylight panel shape alongside the dark road. [Official loader](https://github.com/rgl-epfl/brdf-loader) · [Evaluation code](../bench/transport/paint-study/compare-rgl.py)
 
+### Opaque night-scene projection
+
+The archived native output lets us isolate the following headlamp while retaining the other light already present on the rear of the coupe. Subtract its measured contribution at each paint sample, add the response of a measured coating at the same directions and irradiance, then apply the pinned Three.js exposure and display transfer. The adjacent road retains its original linear output at all 912 samples. Global exposure controls use the same headlamp and road measurements. [Captured native inputs](media/hero-paint/native-surface-reads.zip) · [Projection, exact display counts and input hashes](media/hero-paint/rgl-opaque-recomposition.json)
+
+| Projected control | Rear median display luma | Rear samples with all channels at least 200 | Rear samples with all channels at least 245 | Road median display luma |
+| --- | ---: | ---: | ---: | ---: |
+| Released paint and 0.96 exposure | 164.77 | 542 | 239 | 90.65 |
+| Released paint and 0.70 exposure | 141.88 | 465 | 196 | 71.59 |
+| Released paint and 0.50 exposure | 117.03 | 391 | 146 | 54.38 |
+| First measured coating and 0.96 exposure | 102.84 | 171 | 51 | 90.65 |
+| Second measured coating and 0.96 exposure | 165.46 | 431 | 108 | 90.65 |
+
+In this opaque-buffer projection, the second coating removes 55% of the near-white samples while keeping the median panel code and reducing the broader bright region. The 0.50 exposure control darkens the road median by 40% and retains more near-white panel samples. The actual rendered control has 273 near-white samples versus the projection's 239. The projection omits later temporal, atmospheric and bloom effects. Only the follower's contribution uses the measured coating. A production material changes response to every light and reflection. Use the second coating for a native prototype and include both previously registered daylight views before changing the released finish.
+
 ### Reproduction of the measured control
 
 Use a local directory at `bench/results/night-calibration`. Clone the linked loader there as `loader` and check out `c9ea6f9f8a5fae7135cd359d29c50302a8a3b9ab`. Download the RGB tables named `irid_flake_paint1`, `irid_flake_paint1_fine` and `irid_flake_paint2` from the measured materials page. Save each with the same base name and a `.bsdf` extension. Check their SHA-256 values against the result.

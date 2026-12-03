@@ -1,0 +1,197 @@
+{
+  "nativeSource": "a705d6fdc12cfab47ba162a9a2a5b4ee465f689c",
+  "nativeBundle": "0112762881444b6e4b852a5442e6a2c7daa037c5a5625fbf8d44ed13e03a3500",
+  "nativeArchiveSha256": "b76eade2c48981792758f37e652b53c2297cd5db1a61487de00bee13685a2061",
+  "scope": "Only the isolated following headlamp return on the 1,680 paint samples changes. The projection starts from the opaque buffers and does not include subsequent temporal resolve, airlight, bloom or other postprocessing.",
+  "paintSamples": 1680,
+  "adjacentRoadSamples": 912,
+  "deliveredCrop": {
+    "medianLuma": 191.35619999999997,
+    "p99Luma": 254.99999999999997,
+    "uniformlyAtLeast": {
+      "200": 605,
+      "230": 423,
+      "245": 273
+    }
+  },
+  "opaqueExposureControls": {
+    "0.96": {
+      "rearPaint": {
+        "medianLuma": 164.7747,
+        "p99Luma": 254.99999999999997,
+        "uniformlyAtLeast": {
+          "200": 542,
+          "230": 374,
+          "245": 239
+        }
+      },
+      "road": {
+        "medianLuma": 90.65159999999999,
+        "p99Luma": 131.06787199999997,
+        "uniformlyAtLeast": {
+          "200": 0,
+          "230": 0,
+          "245": 0
+        }
+      }
+    },
+    "0.85": {
+      "rearPaint": {
+        "medianLuma": 156.02599999999998,
+        "p99Luma": 254.99999999999997,
+        "uniformlyAtLeast": {
+          "200": 498,
+          "230": 349,
+          "245": 219
+        }
+      },
+      "road": {
+        "medianLuma": 82.8682,
+        "p99Luma": 121.94335599999998,
+        "uniformlyAtLeast": {
+          "200": 0,
+          "230": 0,
+          "245": 0
+        }
+      }
+    },
+    "0.7": {
+      "rearPaint": {
+        "medianLuma": 141.8836,
+        "p99Luma": 254.99999999999997,
+        "uniformlyAtLeast": {
+          "200": 465,
+          "230": 310,
+          "245": 196
+        }
+      },
+      "road": {
+        "medianLuma": 71.5874,
+        "p99Luma": 107.95529799999997,
+        "uniformlyAtLeast": {
+          "200": 0,
+          "230": 0,
+          "245": 0
+        }
+      }
+    },
+    "0.5": {
+      "rearPaint": {
+        "medianLuma": 117.02799999999999,
+        "p99Luma": 254.92779999999996,
+        "uniformlyAtLeast": {
+          "200": 391,
+          "230": 259,
+          "245": 146
+        }
+      },
+      "road": {
+        "medianLuma": 54.382799999999996,
+        "p99Luma": 85.88315599999997,
+        "uniformlyAtLeast": {
+          "200": 0,
+          "230": 0,
+          "245": 0
+        }
+      }
+    },
+    "0.35": {
+      "rearPaint": {
+        "medianLuma": 92.23939999999999,
+        "p99Luma": 254.85559999999998,
+        "uniformlyAtLeast": {
+          "200": 317,
+          "230": 207,
+          "245": 102
+        }
+      },
+      "road": {
+        "medianLuma": 39.8212,
+        "p99Luma": 65.40169799999998,
+        "uniformlyAtLeast": {
+          "200": 0,
+          "230": 0,
+          "245": 0
+        }
+      }
+    },
+    "0.25": {
+      "rearPaint": {
+        "medianLuma": 71.95079999999999,
+        "p99Luma": 253.8556,
+        "uniformlyAtLeast": {
+          "200": 264,
+          "230": 157,
+          "245": 66
+        }
+      },
+      "road": {
+        "medianLuma": 29.187399999999997,
+        "p99Luma": 49.19562799999999,
+        "uniformlyAtLeast": {
+          "200": 0,
+          "230": 0,
+          "245": 0
+        }
+      }
+    },
+    "0.15": {
+      "rearPaint": {
+        "medianLuma": 47.4444,
+        "p99Luma": 251.71119999999996,
+        "uniformlyAtLeast": {
+          "200": 191,
+          "230": 93,
+          "245": 33
+        }
+      },
+      "road": {
+        "medianLuma": 16.8384,
+        "p99Luma": 30.589214,
+        "uniformlyAtLeast": {
+          "200": 0,
+          "230": 0,
+          "245": 0
+        }
+      }
+    }
+  },
+  "coatingRecompositions": {
+    "irid_flake_paint1": {
+      "materialSha256": "ee24fadc8813a4e2ef9def9bffd9ae35179ce50b83aff99da6659a41d29f2aea",
+      "rearPaint": {
+        "medianLuma": 102.83569999999999,
+        "p99Luma": 254.99999999999997,
+        "uniformlyAtLeast": {
+          "200": 171,
+          "230": 84,
+          "245": 51
+        }
+      }
+    },
+    "irid_flake_paint1_fine": {
+      "materialSha256": "798ea8e68fbe589d3ab864b4e070eb6250208ac2bb3288646217fc967be36ec1",
+      "rearPaint": {
+        "medianLuma": 101.188,
+        "p99Luma": 254.99999999999997,
+        "uniformlyAtLeast": {
+          "200": 168,
+          "230": 85,
+          "245": 51
+        }
+      }
+    },
+    "irid_flake_paint2": {
+      "materialSha256": "9b878a52b85f892ee61ceb1c947767f76ffa3fa7d22c2044400e901be5116eb9",
+      "rearPaint": {
+        "medianLuma": 165.464,
+        "p99Luma": 254.99999999999997,
+        "uniformlyAtLeast": {
+          "200": 431,
+          "230": 213,
+          "245": 108
+        }
+      }
+    }
+  }
+}
