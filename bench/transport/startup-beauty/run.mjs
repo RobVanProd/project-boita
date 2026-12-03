@@ -97,6 +97,33 @@ async function run(mode) {
     cdp.on("Network.loadingFinished", (r) => {
       networkBytes += r.encodedDataLength;
     });
+    let rendererEnvironment;
+    if (fingerprint) {
+      const { arguments: argv } = await cdp.send(
+        "Browser.getBrowserCommandLine",
+      );
+      // Retain graphics/cache flags. Never include profile directories or unrelated command-line data.
+      const graphicsFlags = argv.flatMap((value) => {
+        if (/^--(?:enable|disable)-features=/.test(value)) {
+          const [name, items] = value.split("=", 2);
+          const selected = items
+            .split(",")
+            .filter((f) =>
+              /dawn|webgpu|cache|shader|angle|d3d|vulkan|gpu/i.test(f),
+            );
+          return selected.length ? [name + "=" + selected.join(",")] : [];
+        }
+        return /^--(?:(?:enable|disable)-(?:gpu|shader|webgpu|dawn|disk-cache)|use-(?:angle|gl|vulkan)|gpu-disk-cache-size-kb=\d+$|enable-automation$|incognito$)/.test(
+          value,
+        )
+          ? [value]
+          : [];
+      });
+      rendererEnvironment = {
+        browser: await cdp.send("Browser.getVersion"),
+        graphicsFlags,
+      };
+    }
     let nativeCategories, initialHistograms;
     if (nativeMode) {
       nativeCategories = await startDawnCapture(cdp);
@@ -249,6 +276,7 @@ async function run(mode) {
       ...record,
     };
     if (nativeMode) {
+      if (rendererEnvironment) full.rendererEnvironment = rendererEnvironment;
       full.nativeCategories = nativeCategories;
       full.initialHistograms = initialHistograms;
       full.finalHistograms = await cdp.send("Browser.getHistograms", {
