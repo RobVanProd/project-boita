@@ -33,6 +33,16 @@ The finite-distance window removes all projected headlamp light beyond 62 m. A 7
 
 The vehicle beams cast no geometry shadows. On a horizontal grid at the coupeâ€™s contact height, the original opaque vehicle mesh blocked both following lamps at 378 of 900 sample points between 24.5 and 42 m forward. The production beam still predicts a median 0.183 lx at those blocked points. The measured source would leak about 1.02 lx without visibility. This is an isolated geometric road-plane test. The rendered road includes additional lights, normals and height variation. [Road visibility witness](media/night-photometry/road-visibility.json)
 
+## The false lamp in the oncoming grille
+
+The oncoming car showed a bright spot in its central grille emblem between the actual headlamp lenses. Two sampled opaque pixels on the emblem had zero emission and direct luminances of 63,364.57 and 6,671.86. Disabling only this car's own beam reduced both to approximately 0.00007. The surfaces lay 10.9 to 11.2 cm from the combined spotlight's origin and about 70 to 79 cm from the individual lenses. Both were 9.8 cm forward of its projector.
+
+Three r181 applies the spotlight's full unpatterned intensity when a point lies outside the projector volume. Its default near plane was 0.5 m. The street now projects the authored headlamp pattern down to the spotlight's inverse-square clamp radius. For the 0.68-radian cone, a 0.1 m radius gives an axial near plane of 0.07776 m at the rim. The source positions, colours, intensities, optical pattern, vehicle materials and exposure were held fixed.
+
+![Native night chase and grille detail before and after restoring the low-beam pattern at the nearby surface](media/night-photometry/close-source.jpg)
+
+On the clean production scene, the corrected emblem pixels measured 0.00223 and 0.00029. Across the full front window, median direct luminance moved from 0.05214 to 0.05209 and the maximum fell from 65,504 to 34.25. The headlamps remain visibly lit. A 5 mm near-plane control gave the same values in that window. The road and hero rear direct buffers remained byte-identical, and restoring the original projection reproduced every sampled value. The separate hero-rear highlight remains an open material and exposure question. [Per-pixel geometry and controls](media/night-photometry/near-plane.json) · [Dense measurements](media/night-photometry/near-plane.csv) · [Projection regression](../tests/headlamp-projection.test.ts)
+
 ## Reproduction
 
 Build the included experiment in a separate checkout of the recorded production revision. The overlay contains the angular model, original-geometry ray witness, matched camera and per-light capture harness, neutral card, and score scripts. The experimental material and capture hooks are confined to that checkout. The original lossless captures and float buffers remain on the workstation. [Study source and commands](media/night-photometry/study-source.zip)
