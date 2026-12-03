@@ -1,0 +1,16 @@
+{
+  "angles": 281,
+  "fromRadians": -2.8,
+  "toRadians": 2.8,
+  "hands": 562,
+  "digitVertices": 961582,
+  "digitInteriorVertices": 0,
+  "digitFaceCentroids": 1661272,
+  "digitInteriorFaceCentroids": 8,
+  "deepestFaceCentroidMm": 0.49276912221087554,
+  "worstClosestDigitMm": 3.98,
+  "rightThumbWorstMm": 2.55,
+  "rightThumbNeutralMm": 1.03,
+  "assetSha256": "5fd67728d6966dbcafafe8e0e33529bb3892b8a88744dffacb10275959867eb7",
+  "uncompressedSha256": "21945115076824e524e7e0fafca782e0939fd21416cf596b2679ac76e0de22d2"
+}

@@ -113,3 +113,7 @@ The bare foreground page measured 18.0 ms median and 18.1 ms p95 across 120 call
 The first run's largest interval was its opening 89.0 ms sample. On the warmed runs the longer intervals clustered around seconds 47–48 and 33–34 respectively. During seconds 35–55 the three tours delivered 32.01, 32.10 and 32.10 fps, with median CPU submission at 28.6, 28.5 and 28.4 ms. The bursts occurred at different times, which leaves their cause unresolved. Both the preceding build and this release passed every measured rolling window and missed the p95 target. [First-tour comparison against the preceding build](media/interactive-performance/a705d6f/first-tour-comparison.png)
 
 ![Delivered frame rate for all rolling ten-second windows on the deployed release](media/interactive-performance/a705d6f/rolling-10s.png)
+
+## Three integrated bank and cabin tours before the second grip reset
+
+On deployed source `e3d1d74`, the bank field, forecourt, and corrected skin mask passed 6,565 ten-second windows at 30 fps or higher across three native 1080p foreground runs. The slowest was 31.40 fps. Frame-time p95 was 33.4 ms on every run, inside the declared 0.2 ms timer allowance. Largest intervals were 83.3, 50.1 and 50.1 ms. This test precedes the final hand pose at `c878276`, which was verified in the native V5 and V7 views and with a 281-angle contact sweep. [Per-run timings](media/driver-overhand/tours/timing.json) · [Every sampled interval](media/driver-overhand/tours/frames.csv.gz) · [Grip reset](DRIVER_OVERHAND.md)
