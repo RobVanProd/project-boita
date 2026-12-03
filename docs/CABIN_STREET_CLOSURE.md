@@ -33,3 +33,11 @@ node bench/transport/cabin-aperture/street-capture.mjs $production $registration
 & $blender -b --factory-startup -t 2 --python-exit-code 1 -P bench/transport/cabin-aperture/cycles-receivers.py -- street bench/results/cabin-cycles-current --world $world --registration $registration --public public --samples 1024 --threads 2 --seeds 17 83 --components sky bounce-with-sun bounce leaf-transmission-off
 python bench/transport/cabin-aperture/compare-unit.py bench/results/cabin-street-unit bench/results/cabin-cycles-current/comparison.json --cycles bench/results/cabin-cycles-current
 ```
+
+## Opposite-heading traffic registration
+
+A CPU replay reproduces all 421 traffic surfaces and material identities from the native street export at 42 seconds. The reconstructed local positions and both skinned normal buffers match at float32 precision. The largest world-matrix element difference is 8.21 × 10⁻¹³. On the return passage at 101.5 seconds, 292 of those surfaces change world transform. The optional last argument to the registration tool writes the two private pose sets, including separate skinned positions and normals. This supplies the traffic input for a return-heading reference. Exterior vegetation and lighting still need their matching phases. [Registration counts, tolerances and private-file fingerprints](media/cabin-street/traffic-registration.json)
+
+```powershell
+node --import tsx bench/transport/cabin-aperture/street-register.mjs bench/results/cabin-dynamic $privateFleet 0 bench/results/cabin-native $noonDonorDirectory
+```

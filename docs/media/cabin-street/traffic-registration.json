@@ -1,0 +1,17 @@
+{
+  "source": "ed73a172881c608efd596c00f3d323b45a15834b",
+  "referenceTime": 42,
+  "holdoutTime": 101.5,
+  "actorSurfaces": 421,
+  "skinnedSurfaces": 2,
+  "surfacesWithChangedWorldMatrix": 292,
+  "referencePhase": {
+    "maxPositionError": 0,
+    "maxWorldError": 8.202327705930657e-13,
+    "maxNormalError": 0
+  },
+  "privateRecords": {
+    "42": "5c3d800cccc23f83f786734b81ecfbfaefbd361b0ff52756df32c2f1015906f6",
+    "101.5": "b13c8a5b5ee4664e63207c29ea1909c43ba5678212283bd0f0d76933077cdd55"
+  }
+}

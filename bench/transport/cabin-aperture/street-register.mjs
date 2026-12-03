@@ -13,8 +13,9 @@ import { sampleWindowExits } from './exit-rays.mjs';
 import { flagRigidBlockers, solidStreet } from './street-blockers.mjs';
 import { createSettlement } from '../../../src/world/settlement.ts';
 import { layout } from '../../../src/world/layout.ts';
+import { trafficPoses } from './traffic-poses.mjs';
 
-const [out, privateDirectory, countText='0', nativeDir] = process.argv.slice(2);
+const [out, privateDirectory, countText='0', nativeDir, donors] = process.argv.slice(2);
 if (!out || !privateDirectory) throw Error('Supply output directory and installed City Sample fleet directory.');
 const pathCount=Number(countText);
 if(!Number.isInteger(pathCount)||pathCount<0) throw Error('Optional exit-path count must be a nonnegative integer.');
@@ -98,6 +99,7 @@ if (!holdouts.length || holdouts[0].latitudeError>1) throw Error('No opposing st
 const heldTime=holdouts[0].time;
 for (const time of [42, heldTime]) for (const id of ['V5','V7']) {
   const {camera, rig, pose}=setup(time,id);
+  if(donors&&id==='V5')await trafficPoses(out,donors,fleet.group,time);
   const skin = makeShell(hero,o => o.material?.name === head.name);
   const full = makeShell(hero,() => true);
   const glass = makeShell(hero,() => true,true);
