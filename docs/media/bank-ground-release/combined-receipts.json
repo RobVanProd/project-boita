@@ -1,0 +1,632 @@
+{
+  "control": {
+    "bundle": "26df3dbe3f93f5db7101e3a283eb4ad2ef2ec85f165204f3c954adad4960c531",
+    "cameraRecipe": "a1ae621215ecea2bc2d01e0901813f9b3edc188760d8ecf9452560668a905fd7",
+    "frames": {
+      "bank": {
+        "camera": [
+          0.8567581085196794,
+          -6.938893903907228e-18,
+          0.5157184730895155,
+          0,
+          0.07511907955374589,
+          0.9893348430748042,
+          -0.12479459990380369,
+          0,
+          -0.5102182546447935,
+          0.14565908237440067,
+          0.8476206488453831,
+          0,
+          -25.3,
+          4.449999999999999,
+          -7.199999999999996,
+          1
+        ],
+        "projection": [
+          1.153295910888354,
+          0,
+          0,
+          0,
+          0,
+          2.0503038415792965,
+          0,
+          0,
+          0,
+          0,
+          -1.0000666711114075,
+          -1,
+          0,
+          0,
+          -0.16001066737782518,
+          0
+        ],
+        "eye": [
+          -25.3,
+          4.449999999999999,
+          -7.199999999999996
+        ],
+        "target": [
+          -19.1,
+          2.6799999999999997,
+          -17.499999999999996
+        ],
+        "sky": "kloofendal_38d_partly_cloudy_puresky",
+        "exposure": 1,
+        "toneMapping": 4,
+        "outputSpace": "srgb",
+        "sun": [
+          -0.5275364126539664,
+          0.6140215589310384,
+          -0.5870969753729627
+        ],
+        "wind": 0.8,
+        "wetness": 0.85,
+        "sha256": "186f2c3d6ca900b0c91165663809ea72a15327b719126b7d697a0872451b6798",
+        "frame": {
+          "adapter": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "device": "",
+            "description": ""
+          },
+          "sourceDirty": false,
+          "time": 42,
+          "quality": "high",
+          "backend": "webgpu",
+          "drawCalls": 1071,
+          "triangles": 23272676,
+          "internalResolution": {
+            "width": 1920,
+            "height": 1080
+          }
+        }
+      },
+      "workshop": {
+        "camera": [
+          0.8466365492110046,
+          5.551115123125783e-17,
+          0.5321715452183459,
+          0,
+          0.24283848794552956,
+          0.889817701326994,
+          -0.3863339580951606,
+          0,
+          -0.473535661077823,
+          0.45631618249317474,
+          0.7533521880783547,
+          0,
+          -66.00000000000001,
+          24,
+          7.000000000000007,
+          1
+        ],
+        "projection": [
+          1.0359961233938202,
+          0,
+          0,
+          0,
+          0,
+          1.8417708860334578,
+          0,
+          0,
+          0,
+          0,
+          -1.0000916750702147,
+          -1,
+          0,
+          0,
+          -0.22002016851544723,
+          0
+        ],
+        "eye": [
+          -66.00000000000001,
+          24,
+          7.000000000000007
+        ],
+        "target": [
+          -44.00000000000001,
+          2.8000000000000003,
+          -28
+        ],
+        "sky": "kloofendal_48d_partly_cloudy_puresky",
+        "exposure": 0.92,
+        "toneMapping": 4,
+        "outputSpace": "srgb",
+        "sun": [
+          0.6162146452403874,
+          0.741980411720831,
+          -0.2640919908173089
+        ],
+        "wind": 0.5,
+        "wetness": 0,
+        "sha256": "ce221b4164f644cf700b90e94e56f8ea77c53e7788bf5b2ff312151ef5e81e7c",
+        "frame": {
+          "adapter": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "device": "",
+            "description": ""
+          },
+          "sourceDirty": false,
+          "time": 42,
+          "quality": "high",
+          "backend": "webgpu",
+          "drawCalls": 1386,
+          "triangles": 24716863,
+          "internalResolution": {
+            "width": 1920,
+            "height": 1080
+          }
+        }
+      }
+    },
+    "runnerCount": 35978,
+    "squares": [
+      {
+        "view": "bank",
+        "x": -26,
+        "z": -11,
+        "projectedPlantFraction": 0.1701388888888889,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 8.43346847378678,
+          "rmsMm": 1.6493895713908557
+        }
+      },
+      {
+        "view": "bank",
+        "x": -26,
+        "z": -13,
+        "projectedPlantFraction": 0.1847873263888889,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 5.297230858003387,
+          "rmsMm": 1.1246467303865466
+        }
+      },
+      {
+        "view": "bank",
+        "x": -24,
+        "z": -10,
+        "projectedPlantFraction": 0.05967881944444445,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 7,
+          "rangeMm": 6.433760830989746,
+          "rmsMm": 1.8712957213645807
+        }
+      },
+      {
+        "view": "bank",
+        "x": -23,
+        "z": -12,
+        "projectedPlantFraction": 0.03591579861111111,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 2.133368355955657,
+          "rmsMm": 0.4476466528808572
+        }
+      },
+      {
+        "view": "bank",
+        "x": -22,
+        "z": -9,
+        "projectedPlantFraction": 0.026584201388888888,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 3,
+          "rangeMm": 1.7660937999339559,
+          "rmsMm": 0.2020691439425169
+        }
+      },
+      {
+        "view": "bank",
+        "x": -21,
+        "z": -11,
+        "projectedPlantFraction": 0.04481336805555555,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 3,
+          "rangeMm": 0.8555719637668305,
+          "rmsMm": 0.2078008693729352
+        }
+      },
+      {
+        "view": "workshop",
+        "x": -25,
+        "z": -32,
+        "projectedPlantFraction": 0.015842013888888888,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 5.263991701668914,
+          "rmsMm": 0.9654782618402444
+        }
+      },
+      {
+        "view": "workshop",
+        "x": -18,
+        "z": -21,
+        "projectedPlantFraction": 0,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 8.21521027707821,
+          "rmsMm": 1.3940454397979143
+        }
+      },
+      {
+        "view": "workshop",
+        "x": -13,
+        "z": -13,
+        "projectedPlantFraction": 0.002495659722222222,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 1,
+          "rangeMm": 1.5126355029648764e-11,
+          "rmsMm": 3.265362158407412e-12
+        }
+      }
+    ]
+  },
+  "combined": {
+    "bundle": "c134a28d4ef0d9166cb1dd85785acdb6fe7a81b83f912dd57355d48e402cf0fa",
+    "cameraRecipe": "a1ae621215ecea2bc2d01e0901813f9b3edc188760d8ecf9452560668a905fd7",
+    "frames": {
+      "bank": {
+        "camera": [
+          0.8567581085196794,
+          -6.938893903907228e-18,
+          0.5157184730895155,
+          0,
+          0.07511907955374589,
+          0.9893348430748042,
+          -0.12479459990380369,
+          0,
+          -0.5102182546447935,
+          0.14565908237440067,
+          0.8476206488453831,
+          0,
+          -25.3,
+          4.449999999999999,
+          -7.199999999999996,
+          1
+        ],
+        "projection": [
+          1.153295910888354,
+          0,
+          0,
+          0,
+          0,
+          2.0503038415792965,
+          0,
+          0,
+          0,
+          0,
+          -1.0000666711114075,
+          -1,
+          0,
+          0,
+          -0.16001066737782518,
+          0
+        ],
+        "eye": [
+          -25.3,
+          4.449999999999999,
+          -7.199999999999996
+        ],
+        "target": [
+          -19.1,
+          2.6799999999999997,
+          -17.499999999999996
+        ],
+        "sky": "kloofendal_38d_partly_cloudy_puresky",
+        "exposure": 1,
+        "toneMapping": 4,
+        "outputSpace": "srgb",
+        "sun": [
+          -0.5275364126539664,
+          0.6140215589310384,
+          -0.5870969753729627
+        ],
+        "wind": 0.8,
+        "wetness": 0.85,
+        "sha256": "160591b6021f4d466677b71fe792cc0995d8b64a95e9f2de9852f88c17d6922f",
+        "frame": {
+          "adapter": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "device": "",
+            "description": ""
+          },
+          "sourceDirty": true,
+          "time": 42,
+          "quality": "high",
+          "backend": "webgpu",
+          "drawCalls": 1071,
+          "triangles": 23706536,
+          "internalResolution": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "crop": {
+          "bounds": [
+            480,
+            610,
+            1200,
+            1015
+          ],
+          "fractionOver8of255": 0.798244170096022
+        }
+      },
+      "workshop": {
+        "camera": [
+          0.8466365492110046,
+          5.551115123125783e-17,
+          0.5321715452183459,
+          0,
+          0.24283848794552956,
+          0.889817701326994,
+          -0.3863339580951606,
+          0,
+          -0.473535661077823,
+          0.45631618249317474,
+          0.7533521880783547,
+          0,
+          -66.00000000000001,
+          24,
+          7.000000000000007,
+          1
+        ],
+        "projection": [
+          1.0359961233938202,
+          0,
+          0,
+          0,
+          0,
+          1.8417708860334578,
+          0,
+          0,
+          0,
+          0,
+          -1.0000916750702147,
+          -1,
+          0,
+          0,
+          -0.22002016851544723,
+          0
+        ],
+        "eye": [
+          -66.00000000000001,
+          24,
+          7.000000000000007
+        ],
+        "target": [
+          -44.00000000000001,
+          2.8000000000000003,
+          -28
+        ],
+        "sky": "kloofendal_48d_partly_cloudy_puresky",
+        "exposure": 0.92,
+        "toneMapping": 4,
+        "outputSpace": "srgb",
+        "sun": [
+          0.6162146452403874,
+          0.741980411720831,
+          -0.2640919908173089
+        ],
+        "wind": 0.5,
+        "wetness": 0,
+        "sha256": "d6be009d258a0b5a0b31ef771a4ab71f29f970eb0c872da3a30de2f0186e93e0",
+        "frame": {
+          "adapter": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "device": "",
+            "description": ""
+          },
+          "sourceDirty": true,
+          "time": 42,
+          "quality": "high",
+          "backend": "webgpu",
+          "drawCalls": 1386,
+          "triangles": 25082255,
+          "internalResolution": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "crop": {
+          "bounds": [
+            1140,
+            310,
+            1860,
+            715
+          ],
+          "fractionOver8of255": 0.20556241426611796
+        }
+      }
+    },
+    "runnerCount": 51174,
+    "squares": [
+      {
+        "view": "bank",
+        "x": -26,
+        "z": -11,
+        "projectedPlantFraction": 0.20887586805555555,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 64,
+          "rangeMm": 33.06268955547419,
+          "rmsMm": 6.942094583520325
+        }
+      },
+      {
+        "view": "bank",
+        "x": -26,
+        "z": -13,
+        "projectedPlantFraction": 0.20247395833333334,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 51,
+          "rangeMm": 38.453206902056436,
+          "rmsMm": 6.42796601029273
+        }
+      },
+      {
+        "view": "bank",
+        "x": -24,
+        "z": -10,
+        "projectedPlantFraction": 0.13172743055555555,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 97,
+          "rangeMm": 74.22494388813638,
+          "rmsMm": 15.525931695578256
+        }
+      },
+      {
+        "view": "bank",
+        "x": -23,
+        "z": -12,
+        "projectedPlantFraction": 0.17393663194444445,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 95,
+          "rangeMm": 48.12420898230845,
+          "rmsMm": 9.070899651831171
+        }
+      },
+      {
+        "view": "bank",
+        "x": -22,
+        "z": -9,
+        "projectedPlantFraction": 0.08821614583333333,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 94,
+          "rangeMm": 49.14026052595554,
+          "rmsMm": 7.729556559335969
+        }
+      },
+      {
+        "view": "bank",
+        "x": -21,
+        "z": -11,
+        "projectedPlantFraction": 0.1579861111111111,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 100,
+          "rangeMm": 60.417299979965165,
+          "rmsMm": 11.842210855367528
+        }
+      },
+      {
+        "view": "workshop",
+        "x": -25,
+        "z": -32,
+        "projectedPlantFraction": 0.15559895833333334,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 100,
+          "rangeMm": 63.69721423353472,
+          "rmsMm": 9.489378771468788
+        }
+      },
+      {
+        "view": "workshop",
+        "x": -18,
+        "z": -21,
+        "projectedPlantFraction": 0.07628038194444445,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 50,
+          "rangeMm": 69.9299114110108,
+          "rmsMm": 16.522805391247548
+        }
+      },
+      {
+        "view": "workshop",
+        "x": -13,
+        "z": -13,
+        "projectedPlantFraction": 0.0929904513888889,
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 97,
+          "rangeMm": 63.278101497127466,
+          "rmsMm": 10.382523445084896
+        }
+      }
+    ]
+  },
+  "support": {
+    "control": {
+      "gzipSHA256": "d1593233a961bbf593c4412ae92b910bf7f77f110e47bae6f512edfa53128899",
+      "payloadSHA256": "4637ad9b995f35babf5cda33f9c4dcb1b30486179ba3352dd0f77bc24fa1932b",
+      "bytes": 3908472,
+      "stats": {
+        "triangles": 4054319,
+        "surfaceSamples": 10989177,
+        "occupiedCells": 111042,
+        "secondarySurfaces": 264498
+      }
+    },
+    "combined": {
+      "gzipSHA256": "c1c6a292926eb3759c3d7c1ca72c8a1fdb19ef02cbf685a270105849b9ccef13",
+      "payloadSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+      "bytes": 3908404,
+      "stats": {
+        "triangles": 4054319,
+        "surfaceSamples": 10989177,
+        "occupiedCells": 111042,
+        "secondarySurfaces": 264496
+      }
+    },
+    "decodedBytes": 7335674,
+    "changedDecodedBytes": 48684,
+    "maxAbsCodeChange": 77,
+    "rootedBank": {
+      "scope": {
+        "west": -33,
+        "east": 11,
+        "south": -54,
+        "north": 8
+      },
+      "sourcePigment": "grass_004_diff_1k.jpg",
+      "turfBlend": 0.86,
+      "samplesPerVoxel": 16,
+      "geometrySha256": "6b4d291368182ab38787bba0583d0294b1785a19b668cd29526c2d36a6750a6e",
+      "coverageSha256": "b6adbe0405553c287b3ba70b999d528b27e21ac5489ada5ba235e0bdb136e844",
+      "integration": "Area-averaged barycentric interpolation of the actual terrain height and planted-stolon material weight at 4 x 4 subcells per 1.25 m voxel. Grass below voxel scale enters through ground reflectance.",
+      "summary": {
+        "alteredVoxels": 1315,
+        "meanTurfWeight": 0.30299612172453744,
+        "maxTurfWeight": 0.858995446208646,
+        "maximumAbsHeightChangeM": 0.05649619978036366
+      },
+      "voxelInputSha256": "2f028fa945c28d0bf412d3a29e63349122c835cbefb6ba773201f35f8e833986"
+    },
+    "matchingStaticFields": [
+      "geometrySha256",
+      "materialSha256",
+      "groundDeposits",
+      "mappedMetals",
+      "stationOak",
+      "tidalStones",
+      "seabed"
+    ],
+    "previousAssetHashesRetained": 54,
+    "newlyFingerprintedAssets": [
+      "public/assets/pbr/brown_mud_leaves_01_disp_1k.jpg",
+      "public/assets/vegetation/grass_medium_02/blade-rgba.png",
+      "public/assets/vegetation/grass_medium_02/grass_medium_02_arm_1k.jpg",
+      "public/assets/vegetation/grass_medium_02/grass_medium_02_nor_gl_1k.jpg",
+      "public/assets/vegetation/grass_medium_02/verge-tufts.bin",
+      "public/assets/vegetation/grass_medium_02/verge-tufts.gltf"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "c5bfcd1f9917f8f69acf7d8a8f4b333860e1dbda",
+  "patchSha256": "6516d079dba3df4a7c1fde52426d79f4e7f59def887d8df83fb41646b7a1992a",
+  "files": {
+    "assets/bank-understorey-height.json": "a899551c4e08fda6e3cc1567922f3c8129fda8a2364e9381fb1c1c7e42f34c86",
+    "bench/offscreen.ts": "85fa41590ad68ad3c1df479d04f3f2887911211c3ec08ebb8f6da56fa117ba77",
+    "public/assets/lighting/coastal-irradiance.bin.gz": "c1c6a292926eb3759c3d7c1ca72c8a1fdb19ef02cbf685a270105849b9ccef13",
+    "public/assets/lighting/provenance.json": "bb07e1ff8f03ed6cb9727aa637323d40dc99d702b5134547073b58a0218604c7",
+    "scripts/bake-irradiance.ts": "b89dc8f6853dfae8f3bdb29f6978884e311e73ae3488e18cbfc459addef3e3db",
+    "scripts/bank-bounce.ts": "39c484b214ca0ffcf3f2da68444cda53a7d1948841a9d4ceb55142151cc58540",
+    "src/main.ts": "3d9d41dd55e680f45df107a2951cd1ca7e2ff1d5abfeb16e002e387920eb8812",
+    "src/vegetation/bank-runners.ts": "a9d3145043926fc09e07ad2fb015f0653fd4f444db578edf95ccf5c6015b011f",
+    "src/vegetation/index.ts": "75634ec008eef0a0e67c3aac61727fc29aed9e3eb773ad04add141869dd783b8",
+    "src/water/index.ts": "a2883bbafcfb9d5866081ac121635bb9205f6b73ef13b8d4cab18204e9f4ca3f",
+    "src/world/bank-bed.ts": "16c2aa6b6cc8cb05ea5d63341a5ede07c5c814b132f5fd8205bd30ce2b3d745e",
+    "src/world/bank-ground.ts": "8ed747684410d7fa58b8a36d75809dff7f9cbf0550eee607d0a9b661fcae8353",
+    "src/world/terrain-grid.ts": "e60a1074c32c54c3602f6464fd4137b79d778356792656ca2daa17865c05808f",
+    "src/world/terrain.ts": "c250c8d7164e8b555b37fde029d1fd33a27e0dbcf34afa51a3d2d24840d86474",
+    "tests/bank-bed.test.ts": "8dfbdc6bdf9031c0dd75ef6c064d316039fc7ada2a002334e5fbd16fe4348b22"
+  },
+  "jsBundle": "c134a28d4ef0d9166cb1dd85785acdb6fe7a81b83f912dd57355d48e402cf0fa"
+}

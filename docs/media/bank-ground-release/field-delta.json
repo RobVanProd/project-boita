@@ -1,0 +1,66 @@
+{
+  "control": {
+    "gzipSHA256": "d1593233a961bbf593c4412ae92b910bf7f77f110e47bae6f512edfa53128899",
+    "payloadSHA256": "4637ad9b995f35babf5cda33f9c4dcb1b30486179ba3352dd0f77bc24fa1932b",
+    "bytes": 3908472,
+    "stats": {
+      "triangles": 4054319,
+      "surfaceSamples": 10989177,
+      "occupiedCells": 111042,
+      "secondarySurfaces": 264498
+    }
+  },
+  "combined": {
+    "gzipSHA256": "c1c6a292926eb3759c3d7c1ca72c8a1fdb19ef02cbf685a270105849b9ccef13",
+    "payloadSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+    "bytes": 3908404,
+    "stats": {
+      "triangles": 4054319,
+      "surfaceSamples": 10989177,
+      "occupiedCells": 111042,
+      "secondarySurfaces": 264496
+    }
+  },
+  "decodedBytes": 7335674,
+  "changedDecodedBytes": 48684,
+  "maxAbsCodeChange": 77,
+  "rootedBank": {
+    "scope": {
+      "west": -33,
+      "east": 11,
+      "south": -54,
+      "north": 8
+    },
+    "sourcePigment": "grass_004_diff_1k.jpg",
+    "turfBlend": 0.86,
+    "samplesPerVoxel": 16,
+    "geometrySha256": "6b4d291368182ab38787bba0583d0294b1785a19b668cd29526c2d36a6750a6e",
+    "coverageSha256": "b6adbe0405553c287b3ba70b999d528b27e21ac5489ada5ba235e0bdb136e844",
+    "integration": "Area-averaged barycentric interpolation of the actual terrain height and planted-stolon material weight at 4 x 4 subcells per 1.25 m voxel. Grass below voxel scale enters through ground reflectance.",
+    "summary": {
+      "alteredVoxels": 1315,
+      "meanTurfWeight": 0.30299612172453744,
+      "maxTurfWeight": 0.858995446208646,
+      "maximumAbsHeightChangeM": 0.05649619978036366
+    },
+    "voxelInputSha256": "2f028fa945c28d0bf412d3a29e63349122c835cbefb6ba773201f35f8e833986"
+  },
+  "matchingStaticFields": [
+    "geometrySha256",
+    "materialSha256",
+    "groundDeposits",
+    "mappedMetals",
+    "stationOak",
+    "tidalStones",
+    "seabed"
+  ],
+  "previousAssetHashesRetained": 54,
+  "newlyFingerprintedAssets": [
+    "public/assets/pbr/brown_mud_leaves_01_disp_1k.jpg",
+    "public/assets/vegetation/grass_medium_02/blade-rgba.png",
+    "public/assets/vegetation/grass_medium_02/grass_medium_02_arm_1k.jpg",
+    "public/assets/vegetation/grass_medium_02/grass_medium_02_nor_gl_1k.jpg",
+    "public/assets/vegetation/grass_medium_02/verge-tufts.bin",
+    "public/assets/vegetation/grass_medium_02/verge-tufts.gltf"
+  ]
+}

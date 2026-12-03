@@ -21,6 +21,8 @@ The [GTA VI rendering study](RENDERING_STUDY.md) examines reflected-vehicle ligh
 
 Source `c5bfcd1` corrected the downward airlight and wet aggregate response. On the matched wet captures the aerial pavement recovered contrast while the distant harbor retained its haze. Nine native views matched the production fleet and cameras. [Forecourt evidence](FORECOURT_AIRLIGHT.md)
 
+Source `92bf3fc` adds rooted grass colonies on raised ground and bakes the corresponding material weights into the static field. The matched street and workshop cameras show a greener, irregular bank with exposed soil and the worn path still visible. [Ground cover, contact and field measurements](BANK_GROUND_RELEASE.md)
+
 The independent review of delivered source `a19b48d` scored four of the ten reference categories at 3/5 and six at 2/5. Each needs 4/5. The broad bank, wet forecourt, bright rear panel and cabin lighting remain visible weaknesses. [Current preflight](COASTAL_PREFLIGHT_A19.md) | [48 ordinary views, ten longer settles and three recordings](COASTAL_COMBINED_GALLERY.md) | [Previous e1 review](COASTAL_PREFLIGHT_E1.md)
 
 | Area | Latest measurement | Status |
