@@ -1,0 +1,53 @@
+[
+  {
+    "id": "path-scale-noon",
+    "weather": "noon",
+    "eye": [
+      -25,
+      48.5,
+      -44
+    ],
+    "target": [
+      -20,
+      2.65,
+      -35
+    ],
+    "near": 0.16,
+    "far": 2400,
+    "fov": 51
+  },
+  {
+    "id": "tideline-noon",
+    "weather": "noon",
+    "eye": [
+      -1.3,
+      2.61,
+      -32.2
+    ],
+    "target": [
+      3.0,
+      0.69,
+      -27.6
+    ],
+    "near": 0.12,
+    "far": 2400,
+    "fov": 52
+  },
+  {
+    "id": "tideline-wet",
+    "weather": "wet",
+    "eye": [
+      -1.3,
+      2.61,
+      -32.2
+    ],
+    "target": [
+      3.0,
+      0.69,
+      -27.6
+    ],
+    "near": 0.12,
+    "far": 2400,
+    "fov": 52
+  }
+]

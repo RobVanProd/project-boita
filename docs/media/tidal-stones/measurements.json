@@ -1,0 +1,195 @@
+{
+  "beforeBundle": "1cb3fd95cf749037c8a8c3ce50d0912deeb4eb730541c10836ec04bfa129c408",
+  "afterBundle": "52919b36d46dbeecc389c5e50d09e8cdfc012c15c123d350dcc79f1aeca647c0",
+  "silhouetteStudy": {
+    "dimensions": [
+      768,
+      768
+    ],
+    "scope": "Whole stone in normalized footprint, ortho, before burial",
+    "rows": [
+      {
+        "asset": "rock_07",
+        "degrees": [
+          0,
+          12
+        ],
+        "referencePixels": 196368,
+        "sphereIoU": 0.749264823215629,
+        "scanIoU": 0.9847747948988709
+      },
+      {
+        "asset": "rock_07",
+        "degrees": [
+          73,
+          20
+        ],
+        "referencePixels": 256680,
+        "sphereIoU": 0.7051295842393601,
+        "scanIoU": 0.9845659539665849
+      },
+      {
+        "asset": "rock_07",
+        "degrees": [
+          144,
+          35
+        ],
+        "referencePixels": 281556,
+        "sphereIoU": 0.6362649824659351,
+        "scanIoU": 0.9876046687307819
+      },
+      {
+        "asset": "rock_07",
+        "degrees": [
+          223,
+          45
+        ],
+        "referencePixels": 203688,
+        "sphereIoU": 0.7063417613822291,
+        "scanIoU": 0.9866128045048354
+      },
+      {
+        "asset": "rock_07",
+        "degrees": [
+          0,
+          88
+        ],
+        "referencePixels": 199102,
+        "sphereIoU": 0.8120177180101887,
+        "scanIoU": 0.9876951156528759
+      },
+      {
+        "asset": "rock_09",
+        "degrees": [
+          0,
+          12
+        ],
+        "referencePixels": 174802,
+        "sphereIoU": 0.7592026700738934,
+        "scanIoU": 0.97743674587101
+      },
+      {
+        "asset": "rock_09",
+        "degrees": [
+          73,
+          20
+        ],
+        "referencePixels": 216445,
+        "sphereIoU": 0.7592649097265206,
+        "scanIoU": 0.9707763777640541
+      },
+      {
+        "asset": "rock_09",
+        "degrees": [
+          144,
+          35
+        ],
+        "referencePixels": 211981,
+        "sphereIoU": 0.7375758155886423,
+        "scanIoU": 0.9772981194430622
+      },
+      {
+        "asset": "rock_09",
+        "degrees": [
+          223,
+          45
+        ],
+        "referencePixels": 193053,
+        "sphereIoU": 0.7113028302056532,
+        "scanIoU": 0.9817048331623103
+      },
+      {
+        "asset": "rock_09",
+        "degrees": [
+          0,
+          88
+        ],
+        "referencePixels": 184375,
+        "sphereIoU": 0.807685023769867,
+        "scanIoU": 0.9893207131756173
+      },
+      {
+        "asset": "coast_rocks_05",
+        "degrees": [
+          0,
+          12
+        ],
+        "referencePixels": 130265,
+        "sphereIoU": 0.6358223101331025,
+        "scanIoU": 0.9530550162801719
+      },
+      {
+        "asset": "coast_rocks_05",
+        "degrees": [
+          73,
+          20
+        ],
+        "referencePixels": 134451,
+        "sphereIoU": 0.581298154694883,
+        "scanIoU": 0.9477988631653739
+      },
+      {
+        "asset": "coast_rocks_05",
+        "degrees": [
+          144,
+          35
+        ],
+        "referencePixels": 201422,
+        "sphereIoU": 0.6641057028882535,
+        "scanIoU": 0.9711052167974742
+      },
+      {
+        "asset": "coast_rocks_05",
+        "degrees": [
+          223,
+          45
+        ],
+        "referencePixels": 184244,
+        "sphereIoU": 0.6161255533619182,
+        "scanIoU": 0.981715353701223
+      },
+      {
+        "asset": "coast_rocks_05",
+        "degrees": [
+          0,
+          88
+        ],
+        "referencePixels": 196259,
+        "sphereIoU": 0.8984704341594801,
+        "scanIoU": 0.9901503659889846
+      }
+    ]
+  },
+  "views": {
+    "path-scale-noon": {
+      "original": "b8c1f115a69f03b412169bfeb824091ab98464d58163a71b74a2e38bb64bb888",
+      "current": "9e325ef9c2b66dee3467f819c0f5e906bbeeda7f7408fa078c904a6b2c48c189"
+    },
+    "tideline-noon": {
+      "original": "d1cc59afe097ebb1115ac6ca038d967a4e7ec73bacafc6aa58f766bf5bb34f21",
+      "current": "4f7125593f16f21fcf33e6c399ee76412647837b1725cbafc601fad52613c64c",
+      "standingCrop": [
+        775,
+        365,
+        1140,
+        540
+      ],
+      "meanAbsoluteDisplayDifference": 27.919655577299412
+    },
+    "tideline-wet": {
+      "original": "ae600a4e60fd93e85e170b8ac0078307e00303a1bd38ce627780b6986b6c47e3",
+      "current": "eaf714c29f8d3fe9d804d413186b793924766f67b7eae27ce065608225c10e04",
+      "standingCrop": [
+        775,
+        365,
+        1140,
+        540
+      ],
+      "meanAbsoluteDisplayDifference": 23.850285714285715
+    },
+    "coast": {
+      "original": "83dbd9f23aaf5dcc4e24510c35ae3dbb02a46c69463d8521bd58ba7d9b1dc1c1",
+      "current": "be0a83938751f1b3eb45034c7cdaf76aa4a390674959019e320c7e292d50cf15"
+    }
+  }
+}

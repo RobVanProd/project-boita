@@ -1,0 +1,149 @@
+{
+  "originalModule": "0569f0c5a536e5117191d8f41dffbb7680e48037b91a584ebdf63d2d2364c3ae",
+  "candidateModule": "0569f0c5a536e5117191d8f41dffbb7680e48037b91a584ebdf63d2d2364c3ae",
+  "poses": {
+    "tideline-noon": {
+      "global": {
+        "rectXYXY": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "meanAbsDisplayCode": 1.384036,
+        "max": 125,
+        "pixelsAnyChannelOver12": 24206
+      },
+      "sunwardRockAndGrass": {
+        "rectXYXY": [
+          850,
+          424,
+          1120,
+          485
+        ],
+        "meanAbsDisplayCode": 5.445153,
+        "max": 67,
+        "pixelsAnyChannelOver12": 2004,
+        "previousMeanDisplayCode": 63.68154219793564,
+        "rebakedMeanDisplayCode": 58.31625177089658
+      },
+      "unobstructedSky": {
+        "rectXYXY": [
+          0,
+          0,
+          1000,
+          140
+        ],
+        "meanAbsDisplayCode": 0.001331,
+        "max": 12,
+        "pixelsAnyChannelOver12": 0
+      },
+      "frameSHA256": [
+        "5203487fa8e8df771884b9e8bf793a65647bdefacf930ec22bcd87ee69110aca",
+        "ea643213b30e5f820f6a9c55579fcad5d886c81d552976e0f00cbddc05ea8164"
+      ]
+    },
+    "tideline-wet": {
+      "global": {
+        "rectXYXY": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "meanAbsDisplayCode": 1.93594,
+        "max": 117,
+        "pixelsAnyChannelOver12": 60393
+      },
+      "sunwardRockAndGrass": {
+        "rectXYXY": [
+          850,
+          424,
+          1120,
+          485
+        ],
+        "meanAbsDisplayCode": 7.9136,
+        "max": 72,
+        "pixelsAnyChannelOver12": 4085,
+        "previousMeanDisplayCode": 90.38890912770694,
+        "rebakedMeanDisplayCode": 82.64495041489577
+      },
+      "unobstructedSky": {
+        "rectXYXY": [
+          0,
+          0,
+          1000,
+          140
+        ],
+        "meanAbsDisplayCode": 0.002948,
+        "max": 17,
+        "pixelsAnyChannelOver12": 1
+      },
+      "frameSHA256": [
+        "8be4d7dc5fc72e0746ca603a7aad75529e0c43521088cec6662dc2f162f20258",
+        "03e244fc802f45b0b767860e835b61ffeb2970badc872220ef46642f2fe23cc7"
+      ]
+    },
+    "path-scale-noon": {
+      "global": {
+        "rectXYXY": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "meanAbsDisplayCode": 0.495435,
+        "max": 127,
+        "pixelsAnyChannelOver12": 3653
+      },
+      "frameSHA256": [
+        "c88ebb5b232a8eead989d66141fb387b3296ff9eb93cef953ab4508a3d87213d",
+        "5ef12cb44cc535d6ac3f8ad24f3eacd1ec8d0a391cb550c6d48c1a24a9cd1a36"
+      ]
+    },
+    "coast": {
+      "global": {
+        "rectXYXY": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "meanAbsDisplayCode": 0.163258,
+        "max": 34,
+        "pixelsAnyChannelOver12": 102
+      },
+      "frameSHA256": [
+        "c933c4030ed0c0957618a33f68cb47ae1b866b062bd663c2461b48b14d0e06cc",
+        "e246463f7b2d550bc1d8682bf0c96535eea30d3476046eb7fc4deeb178307e98"
+      ]
+    }
+  },
+  "scope": "Isolated probe experiment. The two 194-file previews served identical application modules and geometry; only the compressed irradiance field and its manifest differed.",
+  "fields": {
+    "previous": "2503168967cb8bf3c714a8cf72fc02318942a2c0aaa57aef9809ca215e2a5b01",
+    "rebaked": "d1593233a961bbf593c4412ae92b910bf7f77f110e47bae6f512edfa53128899"
+  },
+  "volume": {
+    "dimensions": [
+      47,
+      13,
+      87
+    ],
+    "probes": 53157,
+    "probesWithAnyChangedByte": 15159,
+    "changedProbeExtentXZMetres": [
+      [
+        -60,
+        -211
+      ],
+      [
+        48,
+        219
+      ]
+    ],
+    "changedProbeCountAtXAtMostMinus45m": 40,
+    "probesAtXAtMostMinus45m": 26013,
+    "unchangedFractionOfFieldBytes": 0.9473276756846065
+  }
+}

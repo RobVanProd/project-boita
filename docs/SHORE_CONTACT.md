@@ -40,3 +40,15 @@ node --import tsx --test tests/shore-bed.test.ts tests/water-optics.test.ts
 ```
 
 The regression test rays intersect the actual submitted triangles. It checks R16F height samples to a millimetre at sampled grid centres, the sea-connected contour at eight cross sections, the submerged strip and the adjacent emergent sand. Between sample centres the optical data use bilinear interpolation; the visible contact still uses the triangle depth test.
+
+## Scanned stone at the standing shoreline
+
+At the same eye height and light, the former smooth boulder has an eroded lip, broken sides and an uneven top. Three CC0 scans occupy the existing 186 stone locations. Poly Haven’s Coast Rocks 05 supplies the 44 largest outcrops. Rock 07 and Rock 09 supply the smaller stones. The registered upper and middle rows show noon and wet overcast. The aerial crop exposes the repeated shape of neighboring large outcrops. The stone shader also shares its roughness map across weather conditions.
+
+![Registered noon and wet shoreline with the original and scanned stones, followed by the aerial crop](media/tidal-stones/tideline-detail.jpg)
+
+The reduced limestone retained 94.8–99.0% silhouette intersection-over-union against the original 771,724-triangle scan across five directions. It uses 1,921 triangles per instance. All 15 source files match the provider’s MD5 values and the pinned SHA-256 values. [Whole registered frames and elevated crop](media/tidal-stones/shoreline-stones.jpg) · [Source files](../assets/tidal-stone-sources.json) · [Mesh and frame measurements](media/tidal-stones/measurements.json)
+
+The production irradiance volume includes 147 stone instances within its sampling bounds. In a second experiment the browser held the renderer, stone geometry, textures, cameras and weather fixed while only the baked field and its manifest changed. The fixed rock-and-grass crop darkened by 5.37 display codes at noon and 7.74 under wet overcast. The unobstructed sky crops changed by under 0.003 code on average. These are 8-bit display-space checks of the updated contact lighting. [Control rectangles, image hashes and volume changes](media/tidal-stones/field.json) · [Ordinary and windshield native openings](media/tidal-stones/preview.json)
+
+To reproduce, download the three pinned glTF packages and their associated files into folders named for each model. Run `node scripts/pack-tidal-stones.mjs <source-directory>`, then `node --import tsx scripts/bake-irradiance.ts`. Build each revision independently. Set `BIOTA_ADDITIONAL_POSES=bench/transport/tidal-stone-poses.json` and capture `path-scale-noon tideline-noon tideline-wet coast` with `bench/transport/holdout-capture.mjs`. Run `bench/transport/stone-silhouettes.py` and `bench/transport/compare-tidal-stones.py` to regenerate the scoring tables and images.

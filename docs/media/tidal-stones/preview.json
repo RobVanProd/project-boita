@@ -1,0 +1,335 @@
+{
+  "sourceRevision": "a19b48db1658acc425d250a2ed07782da2405a7d",
+  "module": "assets/index-BZvvnTWl.js",
+  "moduleSHA256": "52919b36d46dbeecc389c5e50d09e8cdfc012c15c123d350dcc79f1aeca647c0",
+  "served": "http://127.0.0.1:5185/assets/index-BZvvnTWl.js",
+  "whenUTC": "2026-12-03T12:32:12.372607+00:00",
+  "candidateFileCount": 195,
+  "existingOrdinaryFilesPreserved": 196,
+  "archiveFilesPreserved": 207,
+  "changedFiles": [
+    "credits.html",
+    "assets/index-BZvvnTWl.js",
+    "assets/driver/skipper-skin.webp",
+    "assets/lighting/coastal-irradiance.bin.gz",
+    "assets/lighting/provenance.json",
+    "assets/pbr/coast_rocks_05_diff_1k.jpg",
+    "assets/pbr/coast_rocks_05_nor_gl_1k.jpg",
+    "assets/pbr/coast_rocks_05_rough_1k.jpg",
+    "assets/pbr/rock_07_diff_1k.jpg",
+    "assets/pbr/rock_07_nor_gl_1k.jpg",
+    "assets/pbr/rock_07_rough_1k.jpg",
+    "assets/pbr/rock_09_diff_1k.jpg",
+    "assets/pbr/rock_09_nor_gl_1k.jpg",
+    "assets/pbr/rock_09_rough_1k.jpg",
+    "index.html"
+  ],
+  "verifiedCityPayloads": 7,
+  "ordinaryURL": "http://127.0.0.1:5185/",
+  "archiveNavigation": {
+    "method": "Chrome with GPU disabled executed each redirect and verified its destination URL, query, fragment, and scripts. All destination HTML and script payloads were separately verified against the frozen archive.",
+    "entries": [
+      {
+        "entry": "/lab/",
+        "target": "http://127.0.0.1:5241/lab/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+        "sha256": "e80e89f2f33880f5c290cd5cb8dc538ff680cc25d85a16284114aa49a6b7a20b",
+        "scripts": [
+          "/lab/assets/index-CTbs6VHt.js"
+        ]
+      },
+      {
+        "entry": "/lab-feffe39a/",
+        "target": "http://127.0.0.1:5241/lab-feffe39a/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+        "sha256": "beae3d04c204427b78505b25dcceb7b0368ab9c654d5a1fc009ad2d134a9cbb5",
+        "scripts": [
+          "/lab-feffe39a/assets/index-K7GYb1tE.js"
+        ]
+      },
+      {
+        "entry": "/lab-leaf-control/",
+        "target": "http://127.0.0.1:5241/lab-leaf-control/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+        "sha256": "540d0a584a6e9f2186bbb24f037bb11df105bd3fe3c80fc319905ea99ff0af7e",
+        "scripts": [
+          "/lab-leaf-control/assets/index-DLagXQyL.js"
+        ]
+      },
+      {
+        "entry": "/lab-leaf-transport/",
+        "target": "http://127.0.0.1:5241/lab-leaf-transport/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+        "sha256": "592650e6ab197d142b14ffc4d6f193cde7645a11cf130464810d5c7c3f452917",
+        "scripts": [
+          "/lab-leaf-transport/assets/index-BEqqq5sl.js"
+        ]
+      },
+      {
+        "entry": "/lab-oak/",
+        "target": "http://127.0.0.1:5241/lab-oak/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+        "sha256": "4b0ce87d34469f0f120596c81accb5db67fdf4fe90433915e5378257041c1983",
+        "scripts": [
+          "/lab-oak/assets/index-d0jpXw6Y.js"
+        ]
+      },
+      {
+        "entry": "/lab-oak-base/",
+        "target": "http://127.0.0.1:5241/lab-oak-base/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+        "sha256": "11537e808f38b69033ff0eb4f824a35071214fe4c9fa3bb0c503a3fdcb0b450b",
+        "scripts": [
+          "/lab-oak-base/assets/index-9BJSt4Dv.js"
+        ]
+      },
+      {
+        "entry": "/lab-oak-optics/",
+        "target": "http://127.0.0.1:5241/lab-oak-optics/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1&quality=high&hideUI=1#capture",
+        "sha256": "a78687d9551315936e75e509611d9605c9a975637dd3d449de4fc631212673d5",
+        "scripts": [
+          "/lab-oak-optics/assets/index-DYQT7ssh.js"
+        ]
+      },
+      {
+        "entry": "/lab-vehicle-optics/",
+        "target": "http://127.0.0.1:5241/lab-vehicle-optics/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1#capture",
+        "sha256": "c9ab859dabc2854dd0cbdfff01e460ba7e97c0a3b03eb1208b44ff2bdfaa0eb5",
+        "scripts": [
+          "/lab-vehicle-optics/assets/index-D-h8ojeR.js"
+        ]
+      },
+      {
+        "entry": "/lab-vehicle-optics-corrected/",
+        "target": "http://127.0.0.1:5241/lab-vehicle-optics-corrected/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1#capture",
+        "sha256": "846c2c24781cc7b152a766a9e8469f655ba181307eeb7f5a4be69dfaa88091e3",
+        "scripts": [
+          "/lab-vehicle-optics-corrected/assets/index-HBD6aRjf.js"
+        ]
+      },
+      {
+        "entry": "/oak-scaffold/",
+        "target": "http://127.0.0.1:5241/oak-scaffold/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1#capture",
+        "sha256": "81e88e6d69f87e22833ec54b8c66ff64a52e79284f2ca58b5f9e1699b4ec0056",
+        "scripts": [
+          "/oak-scaffold/assets/index-DyvW1yVH.js"
+        ]
+      },
+      {
+        "entry": "/oak-scaffold/inspect.html",
+        "target": "http://127.0.0.1:5241/oak-scaffold/inspect.html?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1#capture",
+        "sha256": "a5d83e4ee112ae0de58368248871c0d35ef36675cd38a2aa0757985db282c4d2",
+        "scripts": [
+          "/oak-scaffold/assets/index-DyvW1yVH.js",
+          "/oak-scaffold/oak-viewer.mjs"
+        ]
+      },
+      {
+        "entry": "/oak-study/",
+        "target": "http://127.0.0.1:5241/oak-study/?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1#capture",
+        "sha256": "42491abd4fe7c5aeeca1fd40aa89064c8eb8e26657591074e02b080b79816679",
+        "scripts": [
+          "/oak-study/assets/index-BFjs35_o.js"
+        ]
+      },
+      {
+        "entry": "/oak-study/inspect.html",
+        "target": "http://127.0.0.1:5241/oak-study/inspect.html?preset=V2&time=42&freeze=1&weather=overcast&transportFixture=1#capture",
+        "sha256": "ca0810dbb713c7050afdc6e4ec753848038a5702cc0603ca78a0dfe22572980a",
+        "scripts": [
+          "/oak-study/assets/index-BFjs35_o.js",
+          "/oak-study/oak-viewer.mjs"
+        ]
+      }
+    ]
+  },
+  "privateFleetPayloadSHA256": {
+    "assets/vehicles/city-sample/city-01.glb": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457",
+    "assets/vehicles/city-sample/city-02.glb": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a",
+    "assets/vehicles/city-sample/city-03.glb": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a",
+    "assets/vehicles/city-sample/city-04-close.glb": "4bf01034173da6927263f08c7f083f4dce7c9da754f8cbc518aeb929643bfc0a",
+    "assets/vehicles/city-sample/city-04.glb": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364",
+    "assets/vehicles/city-sample/city-09.glb": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420",
+    "assets/vehicles/city-sample/manifest.json": "9fb033d4fc52fff9439b4664c6707d47ad3d6843e2fb92725a52c1712b067d31"
+  },
+  "nativeOpenings": [
+    {
+      "url": "http://127.0.0.1:5185/",
+      "whenUTC": "2026-12-03T12:32:53.836Z",
+      "networkOrConsoleErrors": [],
+      "runtime": {
+        "commit": "a19b48db1658acc425d250a2ed07782da2405a7d",
+        "sourceDirty": false,
+        "preset": "V3",
+        "weather": "sunset",
+        "quality": "high",
+        "backend": "webgpu",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "outputResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "ready": true,
+        "errors": [],
+        "geometryErrors": [],
+        "assetErrors": [],
+        "fleetDetail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "standard",
+                "triangles": 4778
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "standard",
+                "triangles": 262
+              }
+            ]
+          }
+        ]
+      },
+      "cityFleet": [
+        {
+          "id": "city-sample-city-02",
+          "count": 3
+        },
+        {
+          "id": "city-sample-city-04",
+          "count": 2
+        },
+        {
+          "id": "city-sample-city-03",
+          "count": 2
+        },
+        {
+          "id": "city-sample-city-01",
+          "count": 2
+        },
+        {
+          "id": "city-sample-city-09",
+          "count": 1
+        },
+        {
+          "id": "city-sample-traffic-drivers",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5185/?preset=V7",
+      "whenUTC": "2026-12-03T12:33:37.824Z",
+      "networkOrConsoleErrors": [],
+      "runtime": {
+        "commit": "a19b48db1658acc425d250a2ed07782da2405a7d",
+        "sourceDirty": false,
+        "preset": "V7",
+        "weather": "sunset",
+        "quality": "high",
+        "backend": "webgpu",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "outputResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "ready": true,
+        "errors": [],
+        "geometryErrors": [],
+        "assetErrors": [],
+        "fleetDetail": [
+          {
+            "slot": 0,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "close",
+                "triangles": 101060
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "close",
+                "triangles": 8616
+              }
+            ]
+          },
+          {
+            "slot": 5,
+            "model": "city-04",
+            "panels": [
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_2",
+                "variant": "close",
+                "triangles": 101060
+              },
+              {
+                "mesh": "SM_vehTruck_vehicle04_No_Wheel_8",
+                "variant": "close",
+                "triangles": 8616
+              }
+            ]
+          }
+        ]
+      },
+      "cityFleet": [
+        {
+          "id": "city-sample-city-02",
+          "count": 3
+        },
+        {
+          "id": "city-sample-city-04",
+          "count": 2
+        },
+        {
+          "id": "city-sample-city-03",
+          "count": 2
+        },
+        {
+          "id": "city-sample-city-01",
+          "count": 2
+        },
+        {
+          "id": "city-sample-city-09",
+          "count": 1
+        },
+        {
+          "id": "city-sample-traffic-drivers",
+          "count": 6
+        }
+      ]
+    }
+  ]
+}
