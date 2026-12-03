@@ -52,6 +52,8 @@ Verify this result offline with `node bench/transport/station-shadow-proof.mjs`.
 
 ### Actual builder pilot
 
+The pilot stays out of production after both full-tour series missed the warmed pacing gate. The following shadow, station and loading measurements describe the isolated build. [Full-route controls and hold decision](STATION_SHADOW_TOUR_GATE.md)
+
 The clean b8960cf build names the instance-matrix buffer inside the renderer. Its compiled entry was `b56dda425bfb603dbddef944f95e6053f893924a55b5262b32662e7995e667ae`. The observer issued the same nine depth readbacks with shader-module substitution, pipeline substitution and asynchronous replay all absent. All nine digests again matched d1c0706, including all 37,748,736 depth values. All 120 camera, traffic and detail witnesses and all 181,254 ordinary draws matched. [Builder depth hashes](media/coastal-d1c0706/station-casters/builder-b896-caster-findings.json.gz) · [Ordinary draws and witnesses](media/coastal-d1c0706/station-casters/builder-b896-trace-foreground.json.gz)
 
 | Native shadow requests | d1c0706 | b8960cf |
@@ -60,7 +62,7 @@ The clean b8960cf build names the instance-matrix buffer inside the renderer. It
 | Distinct full descriptors before first interaction | 339 | 87 |
 | During the registered 120 poses | 4 | 0 |
 
-The ordinary WebGPU renderer assigns each anonymous instance matrix a stable name within its vertex builder. Three.js still selects its bindings and buffer values. The registered route eliminated all four first-use shadow requests and preserved the sampled depth maps. Repeat the observer using `builder-depth SOURCE_SHA BUNDLE_SHA` after the URL and output directory. [Renderer change](../src/renderer/shadow-instance-uniforms.ts) · [Builder request inventory](media/coastal-d1c0706/station-casters/builder-b896-caster-programs.json.gz)
+The pilot assigns each anonymous instance matrix a stable name within its vertex builder. Three.js still selects its bindings and buffer values. The registered route eliminated all four first-use shadow requests and preserved the sampled depth maps. Repeat the observer using `builder-depth SOURCE_SHA BUNDLE_SHA` after the URL and output directory. [Tested renderer change](https://github.com/RobVanProd/project-boita/blob/b8960cf8543b3be2235a76d3cd5916a31a4d6e56/src/renderer/shadow-instance-uniforms.ts) · [Builder request inventory](media/coastal-d1c0706/station-casters/builder-b896-caster-programs.json.gz)
 
 ### Ordinary foreground station comparison
 

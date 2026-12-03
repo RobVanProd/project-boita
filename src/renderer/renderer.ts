@@ -1,5 +1,4 @@
 import { separateCutoutShadows } from './shadow-overrides';
-import { stabilizeShadowInstanceUniforms } from './shadow-instance-uniforms';
 import { ACESFilmicToneMapping, getConsoleFunction, PCFShadowMap, setConsoleFunction, SRGBColorSpace } from 'three';
 import { WebGPURenderer } from 'three/webgpu';
 import type { AdapterInfoEvidence, BackendEvidence } from '../tools/validation';
@@ -99,13 +98,11 @@ export async function createRenderer(canvas:HTMLCanvasElement,compatibility:bool
     errors.push(message);document.dispatchEvent(new CustomEvent('biota:render-error',{detail:message}));
   });
   const dispose=renderer.dispose.bind(renderer);
-  let releaseShadowUniformNames: (() => void) | undefined;
-  renderer.dispose=()=>{releaseShadowUniformNames?.();releaseShadowVariants();releaseErrorCapture();dispose();};
+  renderer.dispose=()=>{releaseShadowVariants();releaseErrorCapture();dispose();};
   renderer.onDeviceLost=info=>{errors.push(`Device lost: ${info.message}`);document.dispatchEvent(new CustomEvent('biota:device-lost',{detail:info.message}));};
   try{await renderer.init();}catch(error){releaseErrorCapture();throw error;}
   const backend=(renderer.backend as typeof renderer.backend & {isWebGPUBackend?:boolean}).isWebGPUBackend?'webgpu':'webgl';
   if(!compatibility&&backend!=='webgpu'){renderer.dispose();throw new Error('Three.js selected WebGL. The WebGPU benchmark refuses an implicit backend fallback.');}
-  if(backend==='webgpu')releaseShadowUniformNames=stabilizeShadowInstanceUniforms(renderer);
   if(backend==='webgl') {
     const gl=canvas.getContext('webgl2');
     const ext=gl?.getExtension('WEBGL_debug_renderer_info');
