@@ -14,6 +14,17 @@ On the registered chase camera, merely substituting the absolute median of 62 me
 
 The two lenses are 1.777 m apart. Seen from the sampled paint about 22.26 m away, their centres span roughly 4.6 degrees. BIOTA uses both lens positions to calculate beam strength, then passes one spotlight direction to the material. A two-source control at the same total incident energy could distinguish a misplaced glossy highlight from an overly bright lamp. The present rear-panel experiment establishes the lighting contributions. The effect of the angular approximation on the observed hotspot remains open. [BIOTA beam distribution](../src/world/practical-light.ts) · [Three.js spotlight direction, r181](https://github.com/mrdoob/three.js/blob/r181/src/nodes/lighting/SpotLightNode.js#L123-L162)
 
+#### How much difference do the two directions make?
+
+A scalar dielectric GGX calculation used the recorded world position, shaded normal, camera and roughness at each of 1,680 rear-panel pixels. Each pixel received the same unit of incident irradiance in both calculations. One calculation sent it from the centre of the lamp pair. The other sent half from each actual lens. The receiver faced the camera and both lenses at all 1,680 pixels. The table gives the change from the centre-source calculation. The absolute difference sums the magnitudes of the pixel changes and divides by the original sum.
+
+| Isolated material response | Mean response change | Normalized absolute difference | 99th-percentile response change |
+| --- | ---: | ---: | ---: |
+| Recorded surface roughness | −2.3% | 6.0% | −9.6% |
+| Smooth dielectric at roughness 0.14 | −6.5% | 64.4% | −9.1% |
+
+The two lens directions redistribute the highlight most strongly on the smooth control. The modest change in the regional mean gives little support for using this correction alone to fix the broad white rear panel. This test uses equal energy from each lens, a neutral 4% reflectance at normal incidence, the same shaded normal for both controls and linear output. The vehicle's actual layer mixture, individual beam weights, exposure and bloom still need a matched production capture. The calculation checks the source, camera and compressed buffer fingerprints before scoring. [Reproducible calculation](../bench/transport/headlamp-directions.py) · [Registered source and buffer hashes](media/night-photometry/registered.json)
+
 ### Where does shallow water begin?
 
 An absorption model needs a water thickness at the pixel being shaded. In BIOTA, several centimetres of water above the actual beach were disappearing before that model ran. The production correction samples the rendered beach grade and uses the beach and water geometry to locate their intersection. Matched noon and wet frames verify the correction independently of water tint and exposure. [Five-view shoreline study and images](SHORE_CONTACT.md)
