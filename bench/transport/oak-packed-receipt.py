@@ -3,10 +3,10 @@ import argparse,gzip,hashlib,json
 from pathlib import Path
 import numpy as np
 from scipy.ndimage import map_coordinates
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('run',type=Path);a=p.parse_args();r=a.run
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('run',type=Path);p.add_argument('--view',choices=['front','back','overcast'],default='front');a=p.parse_args();r=a.run
 read=lambda d:json.loads(d.read_text())
 sha=lambda b:hashlib.sha256(b).hexdigest();Y=np.array([.2126,.7152,.0722])
-full=read(r/'chart/lightmap.json');base=read(r/'uniform/manifest.json');split=read(r/'split/manifest.json');ref=read(r/'front-reference-4096.json')
+full=read(r/'chart/lightmap.json');base=read(r/'uniform/manifest.json');split=read(r/'split/manifest.json');ref=read(r/f'{a.view}-reference-4096.json')
 assert all(x['worldDonors']['sourceManifestSHA256']==ref['sourceManifestSHA256'] for x in [full,base,split])
 assert all(x['worldDonors']['provenance']['fieldSHA256']==ref['fieldSHA256'] for x in [full,base,split])
 assert base['geometrySHA256']==split['geometrySHA256']==ref['nativeSourceRegistration']['currentSHA256']

@@ -1,0 +1,64 @@
+{
+  "source": "ed73a172881c608efd596c00f3d323b45a15834b",
+  "sourceManifestSHA256": "47ace5610c073859da54c19840ac68dda1666918211325948f758590620d4751",
+  "streetContentSHA256": "230eb724f69c8e17cae271d3517fec57a7d8e3a83bb06d35cfda76e92a04d239",
+  "decodedFieldSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+  "geometrySHA256": "6b8e7c9e29457f2f51d45e6555e4cd665d5034a3952713c919e310663cd15f88",
+  "chartUVSHA256": "683bfd2053fe6a8dd017d428b8dd41e9774691aebe2dc04539b9980efb3ecf2c",
+  "cornerCount": 93336,
+  "samples": 192,
+  "sourceMapSHA256": {
+    "sky": "ddd638cd0a15d32fdd02cedc5606a9afb10625d8851988a904f132ca43881ee7",
+    "bounce": "2cc49d701a36262494043a0deaf11bef90d4077fd75e0c154538ec1c52d7cf4b",
+    "solar": "154ab9338cd9cfb83c3cb5be46adbd088252579632e090d03498dfb17d8275d6"
+  },
+  "areaFilter": {
+    "source": 2048,
+    "lowEdge": 256,
+    "solarEnergyEdge": 1024
+  },
+  "allSourceTexels": 1048576,
+  "darkExact": {
+    "count": 437362,
+    "meanAbsoluteRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maxAbsoluteRGB": 0.0,
+    "meanSignedY": 0.0
+  },
+  "lit": {
+    "count": 611214,
+    "meanAbsoluteRGB": [
+      5.4692986340190334e-05,
+      1.76505605794667e-05,
+      0.0001274965853995656
+    ],
+    "maxAbsoluteRGB": 0.008148956502825915,
+    "meanSignedY": 2.4154306712888668e-08
+  },
+  "falseNonzeroDarkReturns": 0,
+  "nonzeroSourceRoundedToZero": 74033,
+  "maxVanishedSourceY": 2.9802322387695312e-08,
+  "fractionOfSourceEnergyVanished": 1.1895862073450724e-07,
+  "maxFallbackY": 5.960464477539063e-08,
+  "positiveEnergyWithoutCoarseHue": 11,
+  "maxNormalizationError": 4.163336342344337e-17,
+  "uniform": {
+    "samplingTextures": 3,
+    "rawCoefficientBytes": 3145728,
+    "gzipCoefficientBytes": 2347194,
+    "uvGzipBytes": 355790,
+    "manifestBytes": 4537,
+    "totalPackageBytes": 2707521
+  },
+  "split": {
+    "samplingTextures": 4,
+    "rawCoefficientBytes": 2883584,
+    "gzipCoefficientBytes": 1636708,
+    "uvGzipBytes": 355790,
+    "manifestBytes": 6503,
+    "totalPackageBytes": 1999001
+  }
+}

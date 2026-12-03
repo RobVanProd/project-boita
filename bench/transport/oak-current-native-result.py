@@ -127,6 +127,6 @@ if __name__ == '__main__':
     for arg in ('run', 'mask', 'output'): parser.add_argument(arg,type=Path)
     parser.add_argument('--split',action='store_true')
     parser.add_argument('--native-directory', type=Path)
-    parser.add_argument('--view', choices=['front','back'], default='front')
+    parser.add_argument('--view', choices=['front','back','overcast'], default='front')
     args = parser.parse_args()
     compare_receiver(args.run,args.mask,args.output,args.split,args.native_directory,args.view)

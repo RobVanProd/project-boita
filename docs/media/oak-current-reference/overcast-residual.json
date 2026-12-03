@@ -1,0 +1,167 @@
+{
+  "upperPixels": 3123,
+  "normalizerY": 0.016038575294861558,
+  "referenceAOVClosure": {
+    "pixels": 3123,
+    "bias": 0.010224575728653875,
+    "nmae": 0.010224945020033011
+  },
+  "centered": {
+    "pixels": 3123,
+    "bias": -0.02326397916513766,
+    "nmae": 0.15452853051508247
+  },
+  "resolved": {
+    "pixels": 3123,
+    "bias": -0.0203653173012673,
+    "nmae": 0.15226590127819578
+  },
+  "measuredNativeClosure": {
+    "pixels": 3123,
+    "bias": -2.238243335793518e-06,
+    "nmae": 0.00016551505264595406
+  },
+  "checkPackedSkyDiffuse": {
+    "pixels": 3123,
+    "bias": 0.00013029159992463657,
+    "nmae": 0.0003433507809238256
+  },
+  "checkPackedAmbientDiffuse": {
+    "pixels": 3123,
+    "bias": 0.0002853404131720603,
+    "nmae": 0.0005218278402464911
+  },
+  "diffuseError": {
+    "pixels": 3123,
+    "bias": 0.0193539739323671,
+    "nmae": 0.1247623872165177
+  },
+  "inferredGlossError": {
+    "pixels": 3123,
+    "bias": -0.03239337734128972,
+    "nmae": 0.04509537355217975
+  },
+  "diffuseOnlyPigmentSubstitution": {
+    "pixels": 3123,
+    "bias": -0.033140588325183344,
+    "nmae": 0.14161055398634032
+  },
+  "changeVisibleGlossToReference": {
+    "pixels": 3123,
+    "bias": 0.009129398176823287,
+    "nmae": 0.1348416472626607
+  },
+  "changeVisibleDiffuseToReference": {
+    "pixels": 3123,
+    "bias": -0.04261795309683354,
+    "nmae": 0.053772482176536546
+  },
+  "highResolutionDiffuseOnly": {
+    "sky": {
+      "pixels": 3123,
+      "bias": -0.02334925719275305,
+      "nmae": 0.14359065325419587
+    },
+    "bounce": {
+      "pixels": 3123,
+      "bias": -0.013172118481015953,
+      "nmae": 0.16178269596358671
+    },
+    "solar": {
+      "pixels": 3123,
+      "bias": -0.022268978641983583,
+      "nmae": 0.14305877521007831
+    },
+    "sky+bounce": {
+      "pixels": 3123,
+      "bias": -0.013257394080073615,
+      "nmae": 0.15134656550521944
+    },
+    "sky+bounce+solar": {
+      "pixels": 3123,
+      "bias": -0.012262394558893646,
+      "nmae": 0.14250321755767045
+    }
+  },
+  "shadeParameters": {
+    "nativeMeanAlbedoY": 0.08760525749913783,
+    "cyclesMeanAlbedoY": 0.08655975641196847,
+    "meanAbsoluteAlbedoY": 0.006630223895291452,
+    "roughnessNativeMean": 0.9908303618431091,
+    "roughnessCyclesMean": 0.943595290184021
+  },
+  "skyResolutionOnly": {
+    "256": {
+      "pixels": 3123,
+      "bias": -0.02325915439179408,
+      "nmae": 0.1545435210165042
+    },
+    "512": {
+      "pixels": 3123,
+      "bias": -0.02630742842965092,
+      "nmae": 0.14477921112439396
+    },
+    "1024": {
+      "pixels": 3123,
+      "bias": -0.02578256160524842,
+      "nmae": 0.14224197458473026
+    },
+    "2048": {
+      "pixels": 3123,
+      "bias": -0.02334925719275305,
+      "nmae": 0.14359065325419587
+    }
+  },
+  "edgeDistance": {
+    "within2": {
+      "centered": {
+        "pixels": 728,
+        "bias": -0.07804290507301768,
+        "nmae": 0.2016522055452324
+      },
+      "resolved": {
+        "pixels": 728,
+        "bias": -0.0652822828530317,
+        "nmae": 0.17286559411731442
+      }
+    },
+    "above2to5": {
+      "centered": {
+        "pixels": 933,
+        "bias": -0.05692744865876788,
+        "nmae": 0.16034236482791148
+      },
+      "resolved": {
+        "pixels": 933,
+        "bias": -0.06262596207852568,
+        "nmae": 0.1696915322084252
+      }
+    },
+    "beyond5": {
+      "centered": {
+        "pixels": 1462,
+        "bias": 0.025495990122477687,
+        "nmae": 0.12735319341807935
+      },
+      "resolved": {
+        "pixels": 1462,
+        "bias": 0.028970341042690674,
+        "nmae": 0.13088786431186034
+      }
+    }
+  },
+  "repeatedControl": {
+    "pixels": 3123,
+    "bias": -2.508683661318613e-07,
+    "nmae": 2.508683661318613e-07,
+    "maxAbsoluteLinearY": 1.2565612792968748e-05
+  },
+  "geometryNormal": {
+    "note": "Cycles Normal is not an explicit material normal AOV. The native shading normal includes mapped bark relief.",
+    "angleQuartilesDegrees": [
+      1.7100312283907297,
+      2.8728001502613907,
+      4.578515298389172
+    ]
+  }
+}

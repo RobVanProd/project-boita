@@ -101,6 +101,22 @@ The saved Cycles world contains the weather-specific decoded sky and cloud atten
 
 The weather-specific reference passes the 1% seed-mean and 5% normalized per-pixel agreement checks in every region. The overcast native receiver must use coefficients traced from this overcast world.
 
+## Overcast receiver result
+
+![Overcast lower wood in the current field, conventional receiver, split receiver and Cycles](media/oak-current-reference/split-overcast.png)
+
+| Overcast region | Ordinary field error | Uniform 512² error | Split sunlight error | Split mean bias |
+| --- | ---: | ---: | ---: | ---: |
+| Whole | 35.50% | 12.50% | 12.55% | −0.61% |
+| Upper | 39.37% | 15.31% | **15.23%** | −2.04% |
+| Lower | 33.77% | 11.24% | 11.34% | +0.04% |
+
+The split receiver passes eight of the nine fixed noon and overcast checks. On the 3,123 upper overcast wood pixels it misses the 15% error limit by 0.23 percentage points. Those pixels already have 15.45% error at the centered opaque sample, then 15.12% in the equally averaged 64-sample footprint. The repeated ordinary-field control differed by at most 0.00001257 scene-linear luminance in the settled upper pixels and 0.0000251% on average relative to the regional mean. The other repeated upper buffers agreed exactly. The two weather-specific packages occupy 1,999,001 and 2,707,521 delivered bytes for the split and conventional receiver. [Stage results and controls](media/oak-current-reference/split-overcast.json) · [Registered pixels](media/oak-current-reference/split-overcast-bark.csv.gz) · [Weather package and coefficient checks](media/oak-current-reference/overcast-packed.json)
+
+Distance to the common centered wood silhouette separates two error regimes. The 728 upper samples within two pixels of the boundary average 17.29% settled error. The next 933 samples two to five pixels away average 16.97%. The 1,462 samples deeper than five pixels average 13.09%. All three use the same upper-region normalizer. These groups describe proximity to the silhouette. They cannot assign the observed error to a particular leaf, material, subpixel coverage or lighting term.
+
+A CPU reconstruction of packed sky-plus-bounce diffuse radiance agrees with the actual native channel within 0.0522% of mean upper-bark luminance. In centered, diffuse-only substitutions that preserve the measured native glossy return, changing the pigment to the camera-integrated Cycles albedo lowers total error from 15.45% to 14.16%. Changing only the sky chart from 256² to 512² lowers it to 14.48%, 1,024² gives 14.22%, and the raw 2,048² gives 14.36%. Changing only bounce to the raw 2,048² increases error to 16.18%. The substitutions preserve the original luminance scale. These are diagnostic sampling experiments; they do not qualify a new native receiver. Native roughness averages 0.991, compared with 0.944 for the Cycles material AOV. The native channel includes Three’s geometric roughness adjustment. The available Cycles normal channel cannot isolate bark normal-map filtering from geometry. [Substitutions and per-region differences](media/oak-current-reference/overcast-residual.json)
+
 ### Reproducing the array study
 
 The exact receiver edit is archived as a unified diff against `ed73a17`. Apply it to a separate copy of the release’s original oak study shader. Set `BIOTA_OAK_RECEIVER_OVERLAY` to the absolute path of that patched shader and run the build from the clean release checkout. The ordinary entry is independent of the study. With the local licensed assets staged, this reproduced the tested study module SHA-256 `f3b22cfa27a4a70c91db57be21d2cf877f29ea4f7827d2b5904f300b47f11e62`. [Archived study shader patch](media/oak-current-reference/array-receiver.patch)
