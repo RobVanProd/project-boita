@@ -1,0 +1,315 @@
+{
+  "order": [
+    [
+      "control",
+      "stable"
+    ],
+    [
+      "stable",
+      "control"
+    ],
+    [
+      "control",
+      "stable"
+    ]
+  ],
+  "builds": {
+    "control": {
+      "source": "d1c0706a343cef6be82ef2d7657b63ebb564c213",
+      "bundle": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+      "recorderSha256": "9d959da7bec449428d55045032d431716fcfc26cb9532dd0a3f3ce3ddfbe6f67",
+      "trials": [
+        {
+          "pair": 1,
+          "condition": "cold",
+          "rawArchive": "loading-control-cold-1.json.gz",
+          "rawSha256": "e206d68a26be42bd2bb62e85345c83bcb68721d8cf7d07db8956a7cd28390b36",
+          "interactiveMs": 50992.09999999404,
+          "firstDrawStartMs": 17996.09999999404,
+          "firstDrawDurationMs": 31672.600000023842,
+          "encodedNetworkBytes": 149898311,
+          "windshieldPreparationMs": 5833,
+          "settledDrawDurationMs": 1318.5
+        },
+        {
+          "pair": 1,
+          "condition": "warm",
+          "rawArchive": "loading-control-warm-1.json.gz",
+          "rawSha256": "a608d31aae27c48e712093bc5cec41a04174cce5f837acb16ecb13335d2983a8",
+          "interactiveMs": 37114.40000000596,
+          "firstDrawStartMs": 9812.90000000596,
+          "firstDrawDurationMs": 25957.19999998808,
+          "encodedNetworkBytes": 16461,
+          "windshieldPreparationMs": 1713.6000000238419,
+          "settledDrawDurationMs": 1339.4000000059605
+        },
+        {
+          "pair": 2,
+          "condition": "cold",
+          "rawArchive": "loading-control-cold-2.json.gz",
+          "rawSha256": "f7edcbdc1ebd0191f247987f68b22557615cb04c932b430589735c1c77d6ca37",
+          "interactiveMs": 49875.70000001788,
+          "firstDrawStartMs": 16478.30000001192,
+          "firstDrawDurationMs": 32056,
+          "encodedNetworkBytes": 149898311,
+          "windshieldPreparationMs": 5845.0999999940395,
+          "settledDrawDurationMs": 1337.5999999940395
+        },
+        {
+          "pair": 2,
+          "condition": "warm",
+          "rawArchive": "loading-control-warm-2.json.gz",
+          "rawSha256": "37562a86172f7f1a17c594b0b7418bd39acb658c44d8af2fa832821424920423",
+          "interactiveMs": 36648.09999999404,
+          "firstDrawStartMs": 9527.300000011921,
+          "firstDrawDurationMs": 25820.5,
+          "encodedNetworkBytes": 16461,
+          "windshieldPreparationMs": 1761.5,
+          "settledDrawDurationMs": 1284.2999999821186
+        },
+        {
+          "pair": 3,
+          "condition": "cold",
+          "rawArchive": "loading-control-cold-3.json.gz",
+          "rawSha256": "dc2276d03eedb0773b3ecb70fe24e225dc486eba1c0939812b8b1292c0e0f2c5",
+          "interactiveMs": 48385.40000000596,
+          "firstDrawStartMs": 16523.30000001192,
+          "firstDrawDurationMs": 30550.59999999404,
+          "encodedNetworkBytes": 149898311,
+          "windshieldPreparationMs": 5738.699999988079,
+          "settledDrawDurationMs": 1301.300000011921
+        },
+        {
+          "pair": 3,
+          "condition": "warm",
+          "rawArchive": "loading-control-warm-3.json.gz",
+          "rawSha256": "0b66802c5b32c2f48b3dda3eb5aa8257631a0a9cdbef3391e7a1b1bff795f011",
+          "interactiveMs": 37552.10000002384,
+          "firstDrawStartMs": 9684.90000000596,
+          "firstDrawDurationMs": 26553.59999999404,
+          "encodedNetworkBytes": 16461,
+          "windshieldPreparationMs": 1715.5,
+          "settledDrawDurationMs": 1312.800000011921
+        }
+      ],
+      "cold": {
+        "budgetMs": 45000,
+        "pass": false,
+        "interactiveMs": 49875.70000001788,
+        "firstDrawStartMs": 16523.30000001192,
+        "firstDrawDurationMs": 31672.600000023842,
+        "settledDrawDurationMs": 1318.5,
+        "encodedNetworkBytes": 149898311
+      },
+      "warm": {
+        "budgetMs": 30000,
+        "pass": false,
+        "interactiveMs": 37114.40000000596,
+        "firstDrawStartMs": 9684.90000000596,
+        "firstDrawDurationMs": 25957.19999998808,
+        "settledDrawDurationMs": 1312.800000011921,
+        "encodedNetworkBytes": 16461
+      }
+    },
+    "stable": {
+      "source": "b8960cf8543b3be2235a76d3cd5916a31a4d6e56",
+      "bundle": "b56dda425bfb603dbddef944f95e6053f893924a55b5262b32662e7995e667ae",
+      "recorderSha256": "9d959da7bec449428d55045032d431716fcfc26cb9532dd0a3f3ce3ddfbe6f67",
+      "trials": [
+        {
+          "pair": 1,
+          "condition": "cold",
+          "rawArchive": "loading-stable-cold-1.json.gz",
+          "rawSha256": "0cfb31e2d52f3ccf8d0a8211cb47108e11ed14fd252ede881989d7dda52619bb",
+          "interactiveMs": 40730.5,
+          "firstDrawStartMs": 17359.19999998808,
+          "firstDrawDurationMs": 22654,
+          "encodedNetworkBytes": 149898492,
+          "windshieldPreparationMs": 5736.9000000059605,
+          "settledDrawDurationMs": 708.7000000178814
+        },
+        {
+          "pair": 1,
+          "condition": "warm",
+          "rawArchive": "loading-stable-warm-1.json.gz",
+          "rawSha256": "a379889a7046c218066ebbe54085e93335090cb951eed5b340f77f92e6aafb3b",
+          "interactiveMs": 32146.79999998212,
+          "firstDrawStartMs": 9567.5,
+          "firstDrawDurationMs": 21801,
+          "encodedNetworkBytes": 16461,
+          "windshieldPreparationMs": 1712.2000000178814,
+          "settledDrawDurationMs": 767.9000000059605
+        },
+        {
+          "pair": 2,
+          "condition": "cold",
+          "rawArchive": "loading-stable-cold-2.json.gz",
+          "rawSha256": "910bb8728ee114002b751d0af11cddaeeed047a62918dc24ea09c031b97d75c9",
+          "interactiveMs": 41499.5,
+          "firstDrawStartMs": 17529.09999999404,
+          "firstDrawDurationMs": 23152,
+          "encodedNetworkBytes": 149898492,
+          "windshieldPreparationMs": 5753.200000017881,
+          "settledDrawDurationMs": 810.7999999821186
+        },
+        {
+          "pair": 2,
+          "condition": "warm",
+          "rawArchive": "loading-stable-warm-2.json.gz",
+          "rawSha256": "15a3c2cfdd7b0de9eaedace9cad68137df9b0d81b921c32d08d0de2b6c088bd2",
+          "interactiveMs": 31726.29999998212,
+          "firstDrawStartMs": 9586.09999999404,
+          "firstDrawDurationMs": 21375.90000000596,
+          "encodedNetworkBytes": 16461,
+          "windshieldPreparationMs": 1715.9000000059605,
+          "settledDrawDurationMs": 756.1999999880791
+        },
+        {
+          "pair": 3,
+          "condition": "cold",
+          "rawArchive": "loading-stable-cold-3.json.gz",
+          "rawSha256": "310daeb5788822dcaef45de40f391719126fed2628f2536ea6b5b37a691e0184",
+          "interactiveMs": 39886.29999998212,
+          "firstDrawStartMs": 16697.29999998212,
+          "firstDrawDurationMs": 22434.30000001192,
+          "encodedNetworkBytes": 149898492,
+          "windshieldPreparationMs": 5669.0999999940395,
+          "settledDrawDurationMs": 741.0999999940395
+        },
+        {
+          "pair": 3,
+          "condition": "warm",
+          "rawArchive": "loading-stable-warm-3.json.gz",
+          "rawSha256": "74a2522e46a0c603219711af5f5876cb4f9a9e503d26963b085eb6a41d650066",
+          "interactiveMs": 31457.899999976158,
+          "firstDrawStartMs": 9782.399999976158,
+          "firstDrawDurationMs": 20907.70000001788,
+          "encodedNetworkBytes": 16461,
+          "windshieldPreparationMs": 1786.5,
+          "settledDrawDurationMs": 752.0999999940395
+        }
+      ],
+      "cold": {
+        "budgetMs": 45000,
+        "pass": true,
+        "interactiveMs": 40730.5,
+        "firstDrawStartMs": 17359.19999998808,
+        "firstDrawDurationMs": 22654,
+        "settledDrawDurationMs": 741.0999999940395,
+        "encodedNetworkBytes": 149898492
+      },
+      "warm": {
+        "budgetMs": 30000,
+        "pass": false,
+        "interactiveMs": 31726.29999998212,
+        "firstDrawStartMs": 9586.09999999404,
+        "firstDrawDurationMs": 21375.90000000596,
+        "settledDrawDurationMs": 756.1999999880791,
+        "encodedNetworkBytes": 16461
+      }
+    }
+  },
+  "conditions": {
+    "cold": {
+      "readinessImprovementMs": [
+        10261.59999999404,
+        8376.200000017881,
+        8499.100000023842
+      ]
+    },
+    "warm": {
+      "readinessImprovementMs": [
+        4967.600000023842,
+        4921.800000011921,
+        6094.200000047684
+      ]
+    }
+  },
+  "environment": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "driver": {
+      "vendor": "amd",
+      "architecture": "rdna-3",
+      "device": "",
+      "description": ""
+    },
+    "systemVideoDrivers": {
+      "Name": "AMD Radeon RX 7800 XT",
+      "DriverVersion": "32.0.32029.2010",
+      "DriverDate": "/Date(1794960000000)/"
+    },
+    "fleet": [
+      {
+        "id": "city-sample-city-02",
+        "kind": "vehicle",
+        "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle02_Car/BP_vehicle02_Car",
+        "license": "Fab Standard License",
+        "version": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a",
+        "seed": 0,
+        "dimensions": [
+          2.113944164993298,
+          1.7587352252012352,
+          4.788221253882373
+        ],
+        "count": 3
+      },
+      {
+        "id": "city-sample-city-04",
+        "kind": "vehicle",
+        "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle04_Truck/BP_vehicle04_Truck",
+        "license": "Fab Standard License",
+        "version": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364",
+        "seed": 0,
+        "dimensions": [
+          2.400586238014072,
+          1.8402126973960549,
+          5.559075565272415
+        ],
+        "count": 2
+      },
+      {
+        "id": "city-sample-city-03",
+        "kind": "vehicle",
+        "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle03_Car/BP_vehicle03_Car",
+        "license": "Fab Standard License",
+        "version": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a",
+        "seed": 0,
+        "dimensions": [
+          2.1923466649554157,
+          1.5448791850358248,
+          5.409968033065759
+        ],
+        "count": 2
+      },
+      {
+        "id": "city-sample-city-01",
+        "kind": "vehicle",
+        "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle01_Van/BP_vehicle01_Van",
+        "license": "Fab Standard License",
+        "version": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457",
+        "seed": 0,
+        "dimensions": [
+          2.23313643678388,
+          1.854413041844964,
+          4.794659681669978
+        ],
+        "count": 2
+      },
+      {
+        "id": "city-sample-city-09",
+        "kind": "vehicle",
+        "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle09_Van/BP_vehicle09_Van",
+        "license": "Fab Standard License",
+        "version": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420",
+        "seed": 0,
+        "dimensions": [
+          2.5381140042570474,
+          2.5458953048801045,
+          6.390105734872174
+        ],
+        "count": 1
+      }
+    ]
+  },
+  "browsingCaches": "Each cold launch used a fresh Chrome profile. Its warm launch reopened the same profile in a fresh Chrome process. OS filesystem and driver caches persisted across arms."
+}

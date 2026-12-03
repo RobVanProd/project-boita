@@ -73,9 +73,28 @@ The clean d1c0706 and b8960cf builds ran in fresh foreground Chrome processes at
 | Warm 2 | 29.14 | 28.91 | 50.1 / 50.1 / 50.2 | 50.0 / 50.0 / 50.1 |
 | Warm 3 | 26.35 | 29.02 | 50.1 / 50.1 / 66.9 | 50.0 / 50.1 / 50.1 |
 
-In this pair, navigation to station interactivity went from 44.797 to 39.113 s. The validated first draw went from 28.649 to 24.055 s, with the settled draw falling from 2.272 to 1.064 s. The 16.7 ms median idle callback period was the same in both processes. The station still exceeds its first-playable percentile limits and the warm frame-time limit. This pair gives one observation of the peak and loading improvement. The earlier 100 ms ordinary peak was absent from both runs.
+In this pair, navigation to station interactivity went from 44.797 to 39.113 s. The validated first draw went from 28.649 to 24.055 s, with the settled draw falling from 2.272 to 1.064 s. The 16.7 ms median idle callback period was the same in both processes. The station still exceeds its first-playable percentile limits and the warm frame-time limit. This pair gives one observation of the peak and loading improvement. The earlier 100 ms ordinary peak was absent from both runs. In the three warmed traversals of the new build, CPU update plus submission was 38.9–39.1 ms at p95. Restricting the calculation to poses before the cabin shadow activates gives the same range.
 
 For the pacing comparison use the recorder from source d1c0706 in a clean checkout with its dependencies, passing each local production URL and a fresh results directory followed by `pace foreground first-playable`. Pin the compiled bytes for both runs using the digests in the archived witness data. [Pacing recorder](https://github.com/RobVanProd/project-boita/blob/d1c0706a343cef6be82ef2d7657b63ebb564c213/bench/transport/submission-study.mjs)
+
+### Matched harbor loading
+
+Both compiled builds ran the ordinary V3 sunset opening in foreground Chrome 158, High WebGPU at 1920 × 1080 on the RX 7800 XT. In each block each build used a new profile for cold, then relaunched Chrome with that profile for warm. The stable-name build went first in block two. The prior build went first in blocks one and three. OS file caches and driver caches persisted. The recorder verifies the exact bundle, foreground state, ten City vehicles, 14 launch meshes in the first draw, three GPU completion signals and 24 valid initial frames on each opening. Cold transfers were 149,898,311 and 149,898,492 bytes by build. Every warm load transferred 16,461 bytes. [Trial checklist, stage timings and SHA-256s](media/coastal-d1c0706/station-casters/loading-matched.json)
+
+| Opening | Prior readiness, all three, s | Stable-name readiness, all three, s | Median before to after | Budget result after change |
+| --- | --- | --- | --- | --- |
+| Cold | 50.992 / 49.876 / 48.385 | 40.731 / 41.500 / 39.886 | 49.876 to 40.731 s | Pass, at most 45 s |
+| Warm | 37.114 / 36.648 / 37.552 | 32.147 / 31.726 / 31.458 | 37.114 to 31.726 s | Fail, 1.726 s above 30 s |
+
+The validated first-draw median fell from 31.673 to 22.654 s cold and 25.957 to 21.376 s warm. The settled draw fell from 1.319 to 0.741 s cold and 1.313 to 0.756 s warm. The archive records each resource transfer and each GPU completion signal. The cold improvement passes the scoped loading check. Warm loading remains open.
+
+| Block | Prior build receipts | Stable-name build receipts |
+| --- | --- | --- |
+| 1 | [Cold](media/coastal-d1c0706/station-casters/loading-control-cold-1.json.gz) · [Warm](media/coastal-d1c0706/station-casters/loading-control-warm-1.json.gz) | [Cold](media/coastal-d1c0706/station-casters/loading-stable-cold-1.json.gz) · [Warm](media/coastal-d1c0706/station-casters/loading-stable-warm-1.json.gz) |
+| 2 | [Cold](media/coastal-d1c0706/station-casters/loading-control-cold-2.json.gz) · [Warm](media/coastal-d1c0706/station-casters/loading-control-warm-2.json.gz) | [Cold](media/coastal-d1c0706/station-casters/loading-stable-cold-2.json.gz) · [Warm](media/coastal-d1c0706/station-casters/loading-stable-warm-2.json.gz) |
+| 3 | [Cold](media/coastal-d1c0706/station-casters/loading-control-cold-3.json.gz) · [Warm](media/coastal-d1c0706/station-casters/loading-control-warm-3.json.gz) | [Cold](media/coastal-d1c0706/station-casters/loading-stable-cold-3.json.gz) · [Warm](media/coastal-d1c0706/station-casters/loading-stable-warm-3.json.gz) |
+
+To repeat, extract the archived recorder inside the repository. Use one persistent results directory per build. Pass the local build URL, its directory, its entry SHA-256 and the block number to the recorder. Across arms follow the block order in the summary. [Exact navigation recorder](media/interactive-performance/a19b48d/settled-draw/default-navigation/navigation-readiness.mjs.gz)
 
 ## Registered native test
 
