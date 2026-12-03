@@ -33,3 +33,9 @@ Build the registered fixture using the [existing instructions](WINDSHIELD_RAY_VI
 node bench/transport/capture-windshield-registered.mjs $url $output diffuse-card
 python bench/transport/score-reflected-card.py $previous $candidate docs/media/windshield-diffuse
 ```
+
+## Ordinary workstation preview
+
+The unmodified workstation URL opened the harbor at sunset (V3, high quality) on native WebGPU at 1920 × 1080. Runtime diagnostics identified clean revision `924945a`, the AMD RDNA 3 adapter and the installed City Sample fleet. The browser and application reported zero loading or rendering errors. This entry includes both the windshield change and the [shoreline contact repair](SHORE_CONTACT.md).
+
+The promotion installed the new JavaScript module before switching the ordinary index. All seven installed City Sample payloads matched their pre-promotion hashes. All 13 archived study links retained their query string and fragment in browser navigation, and all 207 files in the archive retained their hashes. The archived study renderers were checked at the entry-page and script level. [Deployment hashes, routes and native runtime diagnostics](media/windshield-diffuse/preview.json)
