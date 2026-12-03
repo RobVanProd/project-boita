@@ -99,7 +99,7 @@ export function installPipelineIdentities(recipeLabel = "") {
       if (recipeLabel && opname === "createRenderPipeline" && d.label?.startsWith(recipeLabel))
         selected.set(result, row);
     });
-  window.__finishPipelineIdentities = async function (lo, hi) {
+  window.__finishPipelineIdentities = async function (lo, hi, selectedOrdinals) {
     for (const [name, native] of originals) device[name] = native;
     for (const undo of restore) undo();
     const inside = (e) => e.t >= lo && e.t <= hi;
@@ -127,6 +127,7 @@ export function installPipelineIdentities(recipeLabel = "") {
     const out = [];
     const recipes = [];
     const directDraws = {};
+    let ordinal=0;
     for (const row of pipelines.filter(inside)) {
       const { label, layout, v, f, fixed } = row.state;
       if (layout === undefined || layout?.bindGroupLayouts?.includes(undefined))
@@ -148,7 +149,9 @@ export function installPipelineIdentities(recipeLabel = "") {
         stageOptions,
         fixedHash,
       });
-      if (recipeLabel && label.startsWith(recipeLabel) &&
+      const exportByOrdinal=selectedOrdinals && label.startsWith(selectedOrdinals.prefix) &&
+        selectedOrdinals.indices.includes(ordinal++);
+      if ((exportByOrdinal || (recipeLabel && label.startsWith(recipeLabel))) &&
           !recipes.some(recipe => recipe.descriptor === descriptor))
         recipes.push({descriptor, label, layout, v, f, fixed});
       if (recipeLabel && label.startsWith(recipeLabel))
@@ -169,7 +172,7 @@ export function installPipelineIdentities(recipeLabel = "") {
       });
     }
     return {
-      ...(recipeLabel ? {recipes, directDraws} : {}),
+      ...(recipeLabel || selectedOrdinals ? {recipes, directDraws} : {}),
       shaderCounts,
       pipelines: out,
       exactWGSLHashes: sourceHashes.size,

@@ -3,9 +3,30 @@ import {test} from 'node:test';
 import {runInNewContext} from 'node:vm';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {classifyLateCasters,installStationCasterPrograms} from './station-caster-programs.mjs';
-import {stationCasterRunner} from './station-caster-trial.mjs';
+import {selectReplay,stationCasterRunner} from './station-caster-trial.mjs';
+
+test('preparation accepts only complete matching recipes for the four witnessed draws',()=>{
+  const hash=text=>createHash('sha256').update(text).digest('hex');
+  const inputs=[['Sea grape: leaves','street 0',1],['Rooted roadside turf','cabin',113],
+    ['Coastal live oak: leaves','cabin',113],['Coastal live oak: wood','cabin',113]];
+  const recipes=inputs.map(([name])=>{
+    const layout={bindGroupLayouts:[]},fixed={primitive:{topology:'triangle-list'}};
+    const descriptor=hash(JSON.stringify({fixedHash:hash(JSON.stringify(fixed)),fragment:null,
+      layoutHash:hash(JSON.stringify(layout)),stageOptions:hash('{"fragment":null,"vertex":{}}'),vertex:hash(name)}));
+    return {label:'shadow',v:{source:name,options:{}},f:null,layout,fixed,descriptor};
+  });
+  const identity={source:'s',bundle:'b'}, rows=inputs.map(([name,pass,firstPose],i)=>({
+    request:{descriptor:recipes[i].descriptor},firstDraw:{firstCaster:{name,pass},firstPose},earlierIdenticalRequests:[],
+  }));
+  const findings={...identity,matchedPoses:120,rows};
+  assert.deepEqual(selectReplay(findings,{recipes},identity),recipes);
+  assert.throws(()=>selectReplay(findings,{recipes},{source:'s',bundle:'other'}),/identity/);
+  recipes[1].fixed.primitive.topology='line-list';
+  assert.throws(()=>selectReplay(findings,{recipes},identity),/fingerprint/);
+});
 
 test('actual draws join exact descriptors, original geometry and matching camera plus target',async()=>{
   class Device {

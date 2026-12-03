@@ -1,5 +1,5 @@
 /** Browser preloader for the pinned station recorder. Receives no production privileges. */
-export function installStationCasterPrograms() {
+export function installStationCasterPrograms(exportSources=false) {
   const prefix = 'renderPipeline_ShadowMaterial_';
   const requests = [], handles = new WeakMap(), bound = new WeakMap();
   const phases = new Map(), settledCasters = new Map(), restore = [];
@@ -94,7 +94,11 @@ export function installStationCasterPrograms() {
     enter(i) {pose=i;},
     async finish() {
       for (const undo of restore.reverse()) undo();
-      const identities = await window.__finishPipelineIdentities(0,performance.now());
+      const selected=new Set(requests.filter(r=>r.pose!==null).map(r=>r.id));
+      const lateObjects=new Set(requests.filter(r=>r.pose!==null && r.caster).map(r=>r.caster.objectId));
+      for (const row of settledCasters.values()) if (lateObjects.has(row.caster.objectId)) selected.add(row.id);
+      const identities = await window.__finishPipelineIdentities(0,performance.now(),
+        exportSources ? {prefix,indices:[...selected]} : undefined);
       const shadows = identities.pipelines.filter(r => r.label.startsWith(prefix));
       if (shadows.length !== requests.length) throw Error('Shadow descriptor count mismatch');
       for (const [i,row] of requests.entries()) {
@@ -107,7 +111,8 @@ export function installStationCasterPrograms() {
       if (!measure || measure.duration<=0) throw Error('Missing ordinary settled-draw boundaries');
       const settled={start:measure.startTime,end:measure.startTime+measure.duration};
       const observed=[...settledCasters.values()].filter(d=>d.times.some(t=>t>=settled.start && t<=settled.end));
-      return {requests,draws:[...phases.values()],settled,settledCasters:observed.map(({id,caster})=>({id,caster}))};
+      return {requests,draws:[...phases.values()],settled,settledCasters:observed.map(({id,caster})=>({id,caster})),
+        ...(exportSources ? {recipes:identities.recipes} : {})};
     }
   };
 }

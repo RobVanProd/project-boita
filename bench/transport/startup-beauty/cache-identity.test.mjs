@@ -14,6 +14,7 @@ async function collect({
   entryPoint = "main",
   reverse = false,
   capture = false,
+  exportOrdinals,
 } = {}) {
   let clock = 0;
   class GPUDevice {
@@ -87,9 +88,18 @@ async function collect({
     pass.draw();
   }
   desc.primitive.topology = "line-strip"; // original dictionary may be reused by caller
-  const receipt = await window.__finishPipelineIdentities(0, 100);
-  return capture ? receipt : receipt.pipelines[0];
+  const receipt = await window.__finishPipelineIdentities(0, 100, exportOrdinals);
+  return capture || exportOrdinals ? receipt : receipt.pipelines[0];
 }
+
+test("source-only export selects exact matching-family ordinals without drawing extra geometry", async () => {
+  const include=await collect({exportOrdinals:{prefix:"material-",indices:[0]}});
+  const exclude=await collect({exportOrdinals:{prefix:"material-",indices:[1]}});
+  assert.equal(include.recipes[0].descriptor,include.pipelines[0].descriptor);
+  assert.equal(include.recipes[0].v.source,"abc");
+  assert.equal(exclude.recipes.length,0);
+  assert.equal(Object.keys(include.directDraws).length,0);
+});
 
 test("fingerprints ignore runtime labels, layout object identity and binding list order", async () => {
   const [a, b] = await Promise.all([

@@ -1,9 +1,12 @@
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {mkdir, mkdtemp, readFile, writeFile} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {classifyLateCasters} from './station-caster-programs.mjs';
+import {installTerrainPrewarm} from './startup-beauty/terrain-prewarm.mjs';
+import {installWindshieldYield,resolveWindshieldYield} from './startup-beauty/windshield-yield.mjs';
 
 const source = 'd1c0706a343cef6be82ef2d7657b63ebb564c213';
 const bundle = 'bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b';
@@ -12,21 +15,26 @@ const here = new URL('.',import.meta.url);
 const literal = rel=>JSON.stringify(new URL(rel,here).href);
 
 /** Reuse the original registered route from Git without editing a user's recorder. */
-export function stationCasterRunner(original, expected = {source,bundle}) {
+export function stationCasterRunner(original,options={source,bundle}) {
   function replaceOnce(a,b) {
     if (original.split(a).length!==2) throw Error('Station recorder source anchor changed: '+a);
     original=original.replace(a,b);
   }
   replaceOnce("from './submission-instrument.mjs'",'from '+literal('submission-instrument.mjs'));
   replaceOnce("new URL('./station-replay.json',import.meta.url)",'new URL('+literal('station-replay.json')+')');
+  const scripts=[];
+  if (options.location) scripts.push('('+installWindshieldYield.toString()+')('+JSON.stringify(options.location)+');');
+  if (options.replay) scripts.push('('+installTerrainPrewarm.toString()+')('+JSON.stringify(options.replay)+',true);');
   replaceOnce('  await page.goto(url.href',`  await page.addInitScript({content:
-    '(' + installPipelineIdentities.toString() + ')();(' + installStationCasterPrograms.toString() + ')();'});
+    '(' + installPipelineIdentities.toString() + ')();(' + installStationCasterPrograms.toString() + ')(${!!options.exportSources});' + ${JSON.stringify(scripts.join('\n'))}});
   await page.goto(url.href`);
   replaceOnce('    window.__submissionStep=i=>{','    window.__submissionStep=i=>{\n      window.__stationCasterPrograms.enter(i);');
   replaceOnce('    await new Promise(requestAnimationFrame);\n    observer?.disconnect();',`    window.__casterResult=await window.__stationCasterPrograms.finish();
+    if(window.__terrainPrewarmReceipt) window.__casterResult.prewarm=await window.__terrainPrewarmReceipt();
+    window.__casterResult.windshieldYield=window.__windshieldGeometryYield;
     await new Promise(requestAnimationFrame);
     observer?.disconnect();`);
-  replaceOnce('  if(errors.length)throw Error',`  if (bundle!==${JSON.stringify(expected.bundle)} || settings.commit!==${JSON.stringify(expected.source)})
+  replaceOnce('  if(errors.length)throw Error',`  if (bundle!==${JSON.stringify(options.bundle)} || settings.commit!==${JSON.stringify(options.source)})
     throw Error('Unexpected station production source or compiled bytes');
   await writeFile(path.join(out,'caster-programs.json'),JSON.stringify(await page.evaluate(()=>window.__casterResult)));
   if(errors.length)throw Error`);
@@ -34,16 +42,52 @@ export function stationCasterRunner(original, expected = {source,bundle}) {
     ';\nimport {installStationCasterPrograms} from '+literal('station-caster-programs.mjs')+';\n'+original;
 }
 
+export function selectReplay(sourceRecord,programs,identity) {
+  if (sourceRecord.source!==identity.source || sourceRecord.bundle!==identity.bundle || sourceRecord.matchedPoses!==120)
+    throw Error('Replay source identity differs');
+  const expected=[
+    ['Sea grape: leaves','street 0',1],['Rooted roadside turf','cabin',113],
+    ['Coastal live oak: leaves','cabin',113],['Coastal live oak: wood','cabin',113],
+  ];
+  if (sourceRecord.rows.length!==expected.length) throw Error('Unexpected number of late shadow programs');
+  const hash=s=>createHash('sha256').update(s).digest('hex');
+  const ordered=v=>Array.isArray(v)?v.map(ordered):v && typeof v==='object'
+    ?Object.fromEntries(Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>[k,ordered(v[k])])):v;
+  const digest=v=>hash(JSON.stringify(ordered(v)));
+  return sourceRecord.rows.map((row,i)=>{
+    const {request:r,firstDraw}=row,[name,pass,pose]=expected[i];
+    if (firstDraw?.firstCaster?.name!==name || firstDraw.firstCaster.pass!==pass || firstDraw.firstPose!==pose ||
+      row.earlierIdenticalRequests.length) throw Error('Registered first-use draw differs');
+    const recipe=programs.recipes?.find(x=>x.descriptor===r.descriptor);
+    if (!recipe) throw Error('Missing complete vertex source and layout');
+    const descriptor=digest({layoutHash:digest(recipe.layout),vertex:hash(recipe.v.source),
+      fragment:recipe.f?hash(recipe.f.source):null,stageOptions:digest({vertex:recipe.v.options,fragment:recipe.f?.options??null}),
+      fixedHash:digest(recipe.fixed)});
+    if (descriptor!==r.descriptor) throw Error('Replay dictionary fingerprint differs');
+    return recipe;
+  });
+}
+
 async function run() {
-  const [url,output,revision=source,digest=bundle]=process.argv.slice(2);
-  if (!output || !url || !/^[a-f0-9]{40}$/.test(revision) || !/^[a-f0-9]{64}$/.test(digest))
-    throw Error('Usage: node bench/transport/station-caster-trial.mjs URL OUTPUT [SOURCE_SHA BUNDLE_SHA256]');
+  const [url,output,mode,buildSource,buildBundle,sourceFolder]=process.argv.slice(2);
+  if (!output || !url) throw Error('Usage: node bench/transport/station-caster-trial.mjs URL OUTPUT');
+  const options={source,bundle};
+  if (mode) {
+    if (!['sources','replay'].includes(mode) || !/^[a-f0-9]{40}$/.test(buildSource??'') || !/^[a-f0-9]{64}$/.test(buildBundle??''))
+      throw Error('Pass sources|replay SOURCE_SHA BUNDLE_SHA [VERIFIED_SOURCE_OUTPUT]');
+    Object.assign(options,{source:buildSource,bundle:buildBundle,exportSources:mode==='sources'});
+    options.location=await resolveWindshieldYield(url,buildBundle);
+    if (mode==='replay') {
+      const load=async file=>JSON.parse(await readFile(path.join(sourceFolder,file)));
+      options.replay=selectReplay(await load('caster-findings.json'),await load('caster-programs.json'),options);
+    }
+  }
   const repo=fileURLToPath(new URL('../../',here));
   const supplied=execFileSync('git',['cat-file','blob',baselineRecorder],{cwd:repo,encoding:'utf8'});
   const tempBase=path.join(repo,'bench','results','station-caster-runner');
   await mkdir(tempBase,{recursive:true});
   const file=path.join(await mkdtemp(path.join(tempBase,'capture-')),'runner.mjs');
-  await writeFile(file,stationCasterRunner(supplied.replaceAll('\r\n','\n'),{source:revision,bundle:digest}));
+  await writeFile(file,stationCasterRunner(supplied.replaceAll('\r\n','\n'),options));
   process.argv=[process.argv[0],file,url,output,'trace','foreground','first-playable'];
   await import(pathToFileURL(file).href);
   const raw=JSON.parse(await readFile(path.join(output,'caster-programs.json')));
@@ -53,7 +97,19 @@ async function run() {
   if (expected.length!==120 || actual.witnesses.length!==120 || expected.some((h,i)=>actual.witnesses[i]!==h))
     throw Error('Registered camera/traffic/detail witnesses differ');
   const rows=classifyLateCasters(raw);
-  await writeFile(path.join(output,'caster-findings.json'),JSON.stringify({source:revision,bundle:digest,matchedPoses:120,rows},null,2));
+  const findings={source:options.source,bundle:options.bundle,matchedPoses:120,rows};
+  if (mode && !raw.windshieldYield?.yields?.length) throw Error('Missing verified windshield preparation boundary');
+  if (mode==='sources') selectReplay(findings,raw,options);
+  if (mode==='replay') {
+    findings.replay=options.replay.map(recipe=>{
+      const row=rows.find(r=>r.request.descriptor===recipe.descriptor);
+      const prepared=raw.prewarm?.rows.find(r=>r.descriptor===recipe.descriptor);
+      if (!row?.firstDraw || !prepared || prepared.error || !Number.isFinite(prepared.end)) throw Error('Missing normal draw or failed replay');
+      return {descriptor:recipe.descriptor,request:row.request.requestedAt,prepared:prepared.end,
+        completedBeforeNormalRequest:prepared.end<row.request.requestedAt,ordinaryDraws:row.firstDraw.draws};
+    });
+  }
+  await writeFile(path.join(output,'caster-findings.json'),JSON.stringify(findings,null,2));
   console.log('Matched station poses',actual.witnesses.length,'late shadow requests',rows.length);
 }
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url) await run();
