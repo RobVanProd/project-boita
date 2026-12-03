@@ -35,6 +35,22 @@ def crossings(origins, directions, maximum, triangles):
     return count + (dt > 1e-6).sum(axis=1)
 
 
+def lens_crossings(r, v, tri):
+    idx = r[:, 9].astype(int)
+    pts = np.asarray([w["world"] for w in v["receivers"]])
+    ng = np.asarray([w["geometricNormal"] for w in v["receivers"]])
+    start = (pts + .00035 * ng)[idx]
+    direction = r[:, 3:6]
+    stop = r[:, :3] - .00035 * direction
+    delta = stop - start
+    distance = np.linalg.norm(delta, axis=1)
+    forward = delta / np.maximum(distance, 1e-12)[:, None]
+    hit_pre = crossings(start, forward, distance, tri)
+    hit_pre[r[:, 11] == 0] = 0
+    hit_post = crossings(r[:, :3], direction, np.inf, tri)
+    return hit_pre, hit_post
+
+
 def reference(evidence):
     with zipfile.ZipFile(evidence / "cycles-noon.zip") as z:
         raw = [json.loads(z.read(name)) for name in sorted(z.namelist()) if name.startswith("street-sky-")]
@@ -81,17 +97,8 @@ def main(args):
             raise ValueError("The two-segment lens test cannot represent this optical path")
         idx = r[:, 9].astype(int)
         counts = np.array([s["launched"] for s in exits["summary"]])
-        pts = np.asarray([w["world"] for w in v["receivers"]])
-        ng = np.asarray([w["geometricNormal"] for w in v["receivers"]])
-        start = (pts + .00035 * ng)[idx]
         direction = r[:, 3:6]
-        stop = r[:, :3] - .00035 * direction
-        delta = stop - start
-        distance = np.linalg.norm(delta, axis=1)
-        forward = delta / np.maximum(distance, 1e-12)[:, None]
-        hit_pre = crossings(start, forward, distance, tri)
-        hit_pre[r[:, 11] == 0] = 0
-        hit_post = crossings(r[:, :3], direction, np.inf, tri)
+        hit_pre, hit_post = lens_crossings(r, v, tri)
         lens_hits = hit_pre + hit_post
         for weather, cfg in registered["weather"].items():
             mask = np.load(args.hits / f"hits-{time}-{weather}.npz")[view]

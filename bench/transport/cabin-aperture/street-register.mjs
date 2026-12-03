@@ -15,6 +15,7 @@ import { createSettlement } from '../../../src/world/settlement.ts';
 import { layout } from '../../../src/world/layout.ts';
 import { trafficPoses } from './traffic-poses.mjs';
 import { writePaneProbes } from './pane-probes.mjs';
+import { spatialRigid } from './spatial-rigid.mjs';
 
 const [out, privateDirectory, countText='0', nativeDir, donors, paneProbes] = process.argv.slice(2);
 if (!out || !privateDirectory) throw Error('Supply output directory and installed City Sample fleet directory.');
@@ -101,6 +102,7 @@ const heldTime=holdouts[0].time;
 for (const time of [42, heldTime]) for (const id of ['V5','V7']) {
   const {camera, rig, pose}=setup(time,id);
   if(donors && donors!=='-' && id==='V5')await trafficPoses(out,donors,fleet.group,time);
+  if(paneProbes?.startsWith('spatial=') && id==='V5')await spatialRigid(paneProbes.slice(8),fleet,architecture,time);
   if(paneProbes==='pane-probes' && id==='V5')await writePaneProbes(out,hero,fleet.group,architecture,time);
   const skin = makeShell(hero,o => o.material?.name === head.name);
   const full = makeShell(hero,() => true);
