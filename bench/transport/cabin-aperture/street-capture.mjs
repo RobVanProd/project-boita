@@ -11,7 +11,7 @@ if (!base || !['127.0.0.1','localhost'].includes(new URL(base).hostname) ||
 const recipe=JSON.parse(await readFile(registration,'utf8'));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const cases=recipe.views.flatMap(pose=>Object.keys(recipe.weather).map(weather=>({
-  label:[pose.id,pose.time,weather].join('-'), pose, weather}))).filter(c=>!subset||c.label===subset);
+  label:[pose.id,pose.time,weather].join('-'), pose, weather}))).filter(c=>!subset||subset.split(',').includes(c.label));
 if(!cases.length)throw Error('No matching registered case.');
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:'chrome', headless:true, args:['--enable-unsafe-webgpu','--disable-background-timer-throttling']});
