@@ -7,7 +7,7 @@ import { uniform } from 'three/tsl';
 import { asphaltFinish } from './ground-materials';
 import { timberFinish, mapTimberMembers } from './timber-material';
 import { materialTexture } from '../materials/textures';
-import { forecourtFilletEdge, FORECOURT_CORNER_RADIUS, FORECOURT_MAX_Z, FORECOURT_MIN_Z } from './pavement';
+import { forecourtFilletEdge, FORECOURT_CORNER_RADIUS, FORECOURT_MAX_Z, FORECOURT_MIN_Z, ROAD_SURFACE_Y } from './pavement';
 
 import { addYardTrailer } from './yard-trailer';
 import { addWorkshopRoof } from './workshop-roof';
@@ -97,7 +97,7 @@ export function createSettlement(layout: WorldLayout,contactShadows=true): World
       const axleOffset=Math.abs(lateral-1.73)-.78;
       const trafficWear=Math.exp(-((axleOffset/.30)**2))*approach;
       const edgeDust=smoothstep(3.6,4.22,Math.abs(offset))*(.5+.5*Math.sin(z*.087));
-      roadPositions.push(center+offset,2.676,z);
+      roadPositions.push(center+offset,ROAD_SURFACE_Y,z);
       roadColors.push(trafficWear,edgeDust,0);
       roadUvs.push(offset/3,z/3);
       if(i<rows&&n<crossSections){

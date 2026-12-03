@@ -4,11 +4,12 @@ import { seededRandom, smoothstep } from '../core/random';
 import type { Node } from 'three/webgpu';
 import { createVergeDeposit } from './verge-deposits';
 import { sidewalkFinish } from './ground-materials';
+import { ROAD_SURFACE_Y } from './pavement';
 import { PATH_START_Z } from './footpath';
 
 export function addRoadsideWalk(raw:Group,layout:WorldLayout,wetness:Node) {
   const rng=seededRandom(layout.seed+4317);
-  const finish=sidewalkFinish(wetness);
+  const finish=sidewalkFinish(wetness,ROAD_SURFACE_Y);
   const pos:number[]=[],uv:number[]=[],colors:number[]=[],index:number[]=[];
   type P=[number,number,number];
   function height(z:number,offset:number) {
@@ -61,7 +62,7 @@ export function addRoadsideWalk(raw:Group,layout:WorldLayout,wetness:Node) {
     const za=-71+i*177/88+.005,zb=-71+(i+1)*177/88-.005;
     const profile=(z:number)=>{
       const rise=(height(z,4.48)-2.692)/.122;
-      return [[4.225,2.674],[4.225,height(z,4.48)-.024],[4.255,height(z,4.48)+.016*rise],[4.442,height(z,4.48)+.016*rise],[4.466,height(z,4.48)-.010]];
+      return [[4.225,ROAD_SURFACE_Y-.002],[4.225,height(z,4.48)-.024],[4.255,height(z,4.48)+.016*rise],[4.442,height(z,4.48)+.016*rise],[4.466,height(z,4.48)-.010]];
     };
     const a=profile(za),b=profile(zb);
     for(let k=0;k<4;k++)face([[layout.roadX(za)+a[k][0],a[k][1],za],[layout.roadX(zb)+b[k][0],b[k][1],zb],

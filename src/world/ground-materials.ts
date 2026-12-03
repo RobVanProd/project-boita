@@ -2,7 +2,7 @@ import binder from '../../assets/service-yard-binder.json';
 import strip from '../../assets/service-yard-paint.json';
 import { Color, DoubleSide } from 'three';
 import { MeshStandardNodeMaterial, type Node } from 'three/webgpu';
-import { attribute, float, mix, mx_noise_float, normalMap, positionWorld, texture, uv, vec2, vec3 } from 'three/tsl';
+import { attribute, float, mix, mx_noise_float, normalMap, normalWorldGeometry, positionWorld, texture, uv, vec2, vec3 } from 'three/tsl';
 import { materialResponse, materialTexture, serviceYardPaintTexture, serviceYardTexture } from '../materials/textures';
 
 // The packed response stores the original OpenGL normal XY and perceptual
@@ -65,7 +65,7 @@ export function asphaltFinish(use:'lane'|'turn'|'repair'|'yard'|'cut',wetness:No
   return mat;
 }
 
-export function sidewalkFinish(wetness:Node) {
+export function sidewalkFinish(wetness:Node,roadSurfaceY:number) {
   const mat=new MeshStandardNodeMaterial({roughness:1,metalness:0,side:DoubleSide});
   mat.name='walk-brushed-concrete';
   const base=texture(materialTexture('brushed_concrete','diff'),uv()).rgb;
@@ -78,10 +78,17 @@ export function sidewalkFinish(wetness:Node) {
   const lateral=positionWorld.x.sub(positionWorld.z.div(108).sin().mul(9).add(-34));
   const track=lateral.sub(5.30).add(runoff.sub(.5).mul(.23)).abs().smoothstep(.20,.75).oneMinus();
   const film=wetness.mul(float(.49).add(margin.mul(.26)).add(runoff.mul(.13))).clamp();
+  // Absorbed rain darkens the whole porous pour. A coherent water film also
+  // needs a supporting surface. The wall drains and its bottom remains exposed
+  // to gutter splash, while the upward cap and slab retain their old response.
+  const vertical=normalWorldGeometry.y.abs().smoothstep(.20,.85).oneMinus();
+  const splash=positionWorld.y.sub(roadSurfaceY).smoothstep(.012,.09).oneMinus();
+  const retention=mix(float(1),splash.mul(.34).add(.2),vertical);
+  const surfaceFilm=film.mul(retention);
   mat.colorNode=base.mul(shade.mul(.69).add(.31)).mul(runoff.sub(.5).mul(.13).add(1))
     .mul(track.mul(.04).add(1)).mul(film.mul(-.39).add(1));
-  mat.roughnessNode=mix(response.b.sub(track.mul(.047)).add(margin.mul(.029)),float(.24),film).clamp(.17,.99);
+  mat.roughnessNode=mix(response.b.sub(track.mul(.047)).add(margin.mul(.029)),float(.24),surfaceFilm).clamp(.17,.99);
   const normal=scanNormal(response);
-  mat.normalNode=normalMap(normal.mul(.5).add(.5),vec2(float(.68).sub(track.mul(.09)).sub(film.mul(.21))));
+  mat.normalNode=normalMap(normal.mul(.5).add(.5),vec2(float(.68).sub(track.mul(.09)).sub(surfaceFilm.mul(.21))));
   return mat;
 }

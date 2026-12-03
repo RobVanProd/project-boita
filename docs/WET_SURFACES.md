@@ -77,3 +77,21 @@ python bench/wet-surfaces/measure.py bench/results/wet-surfaces/control bench/re
 ```
 
 Each state writes six gzip-compressed little-endian Float32 RGBA rasters in top-down row order and a display image. The GPU targets use RGBA16F before readback. Camera matrices and bundle SHA-256 values accompany each capture. [Per-material values and camera records](media/roadside/wet-surface-values.json)
+
+## Drainage on the poured curb
+
+The road and the curb share the same 2.676 m pavement height. Rain darkens the porous concrete on its cap and street-facing wall. The horizontal cap retains the original surface film. On the vertical wall, the shader preserves more of the scanned roughness and relief as water drains. The lower face keeps a stronger film within the first 90 mm above the gutter. The retention factors are authored estimates.
+
+![Native-scale crops of the wet curb at two street positions, before and after the drainage change](media/roadside/curb-drainage.jpg)
+
+Both 1280 × 720 High WebGPU captures used the same partly cloudy wet sky, 0.85 world wetness, exposure 1, wind 0.8 and frozen time 42 s. The 49° camera faced down the curb at street coordinate z = −19 m, then faced the other direction at z = +17 m. The opaque sample masks select the actual curb by geometric normal, world position and height. The first row shows the station and the second shows the opposite street view. The wet face reads slightly more diffuse at eye height.
+
+| Region | Station mean roughness, previous → revised | Opposite view mean roughness, previous → revised |
+| --- | ---: | ---: |
+| Upper face | 0.503 → 0.734 | 0.477 → 0.729 |
+| Lower face | 0.472 → 0.642 | 0.446 → 0.631 |
+| Cap | 0.506 → 0.506 | 0.481 → 0.481 |
+| Walk | 0.501 → 0.501 | 0.490 → 0.490 |
+| Asphalt | 0.455 → 0.455 | 0.448 → 0.448 |
+
+Across 6,337 and 6,119 upper-face pixels, the difference between the 90th percentile and median reflected-environment luminance decreased by 30% and 51%. Mean reflected luminance rose as the lobe broadened. Both wet captures contained identical per-pixel base-color luminance for all five regions. The wet cap, walk and asphalt retained identical roughness, reflected luminance and opaque luminance. With concrete moisture set to zero, all four measured channels matched pixel for pixel in all five regions at both locations. Frame times and optical agreement with a measured wet concrete sample were outside this comparison.

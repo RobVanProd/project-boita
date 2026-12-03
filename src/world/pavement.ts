@@ -1,5 +1,6 @@
 import type { WorldLayout } from '../core/types';
 
+export const ROAD_SURFACE_Y = 2.676;
 export const FORECOURT_MIN_Z = -54;
 export const FORECOURT_MAX_Z = 10;
 export const FORECOURT_CORNER_RADIUS = 4;
