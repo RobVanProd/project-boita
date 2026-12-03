@@ -1,0 +1,62 @@
+{
+  "writer": {
+    "sourceSHA256": "bc7216fa573f8804647f49f74ed6b2d24f9d4af5c42bba88a230c02572280d4c",
+    "shellSHA256": "6d954167206e7d4fd39d841392e5be5e59a0233d56e46e0703c95e17486ce343",
+    "reconstructedOriginalSHA256": "bc7216fa573f8804647f49f74ed6b2d24f9d4af5c42bba88a230c02572280d4c",
+    "dnaSHA256": "73b82b7c7731f18e31c13d75d27fb3f37bdf2f0532f459449c34de864d82550b",
+    "hydrationSHA256": "810e2bcb3a1f613b2364eac33b6bf2d264029fbdfb2f774783f38d0a67b9aee1",
+    "sourceBytes": 1432511887,
+    "shellBytes": 637314829,
+    "ioChunkBytes": 4194304,
+    "nativeIDCounts": {
+      "REND": 1,
+      "TEST": 1,
+      "GLOB": 1,
+      "WM": 1,
+      "WS": 11,
+      "SN": 11,
+      "SC": 1,
+      "OB": 909,
+      "CA": 1,
+      "LA": 1,
+      "ME": 753,
+      "WO": 1,
+      "MA": 360,
+      "IM": 290,
+      "DNA1": 1,
+      "ENDB": 1
+    },
+    "deferredMeshes": 175,
+    "eligibleTemplatesAndChildren": 213,
+    "templateChildrenUsedByLaterChildren": 1,
+    "comparedObjectRecords": 909,
+    "resolvedExternalImages": 288,
+    "generatedImagesPreserved": 2,
+    "changedLayerBytes": 197427600,
+    "largestChangedLayerBytes": 1665168,
+    "maximumDeltaBytesInOneMesh": 2615592,
+    "valid": true,
+    "nativeHydrationRun": false,
+    "templateSculptDisplaySeedDiffers": 121,
+    "generatedDecodedSHA256": {
+      "Decoded production sky": "3f67aaed803dcff58a6b50f64ca71249de50a580c8cbbcd6468f32c1f1237ab8",
+      "Measured cloud attenuation": "331fc61b80fd2d7fab00e021a73fad4d224a9e90b5257d4d7c8dbfca91c2d666"
+    }
+  },
+  "independentAudit": {
+    "sourceAndShellSHA256Verified": true,
+    "planSHA256Verified": true,
+    "records": 175,
+    "verifiedChangedLayers": 347,
+    "verifiedChangedBytes": 197427600,
+    "verifiedImageFiles": 288,
+    "reorderedActualDependencyRejected": true,
+    "nativeRenderPerformed": false
+  },
+  "layoutNegative": {
+    "verifiedNativeSerializerSHA256": "73b82b7c7731f18e31c13d75d27fb3f37bdf2f0532f459449c34de864d82550b",
+    "collidingMeshLocalDATAAddressesRejected": true
+  },
+  "firstRejectedAssumption": "The registered native Screen IDs use SR name prefixes inside SN file blocks. This version checks both explicitly.",
+  "scope": "Offline full-shell binary and sidecar proof. The native one-child experiment is separate. Full native open, hydration, allocator peak, optical control and radiometry still require measurements."
+}

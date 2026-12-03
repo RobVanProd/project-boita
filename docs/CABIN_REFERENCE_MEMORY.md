@@ -63,6 +63,21 @@ python bench/transport/cabin-aperture/deferred-fixture.py prepare $localRecipe $
 python bench/transport/cabin-aperture/deferred-fixture.py verify $localRecipe $privateDeferredOutput
 ```
 
-A full candidate still needs to retain every external texture at its original resolved path, restore every deferred mesh before dependency-graph evaluation, and validate all original material associations and object transforms. The source fingerprint, per-layer hashes and evaluated texture bounds form the recovery specification. Full native peak and intact direct-light agreement remain open.
+### Complete private file and reconstruction plan
+
+The full writer produced a **637,314,829-byte** private scene file. Reading that file and substituting the original deferred ranges recovered the source's complete SHA-256. All 909 serialized object records matched byte-for-byte, including each object's owner data and material overrides. The native object, mesh, material and image identities matched the source. Each of the 175 deferred meshes retained its native ID, slot table and zero geometry counts. The writer uses 4 MiB file-transfer chunks and read-only memory maps. The generated binary, texture paths and per-asset reconstruction recipe remain private. [Full writer and independent audit receipt](media/cabin-street/reference-full-shell.json)
+
+Of the 175 meshes, one receives data before serving as a template for another. The independent reader rejected a trial that placed its dependent mesh first. It also checked all 347 distinct posed layer ranges against their source hashes. They total **197,427,600 bytes**. The largest layer needs 1,665,168 bytes and the largest child needs 2,615,592 bytes of distinct input. These figures describe transfer size. Native scene evaluation, image decode and Cycles acceleration structures have their own memory costs. [Reconstruction measurements](media/cabin-street/reference-full-shell.json)
+
+All 288 external images use absolute paths in the private file, which resolve to the same source files with the same hashes. The two generated lighting inputs retain their original IDs. The writer independently decompressed their archived floating-point pixels and verified the recorded sky and cloud hashes. The native reference must still restore those two inputs after opening the private file. The decoder checks the relevant native DNA offsets, including Blender's historical `SN` file code for `SR` screen IDs. A test that gave two data blocks in one mesh the same stored address was rejected. [Layout and lighting controls](media/cabin-street/reference-full-shell.json)
+
+Comparison of every fixed field in each eligible native Mesh header exposed an additional distinction. **121 child/template pairs have different sculpt face-set display-color seeds.** The private file retains each original child value, and the reconstruction recipe records both values. The eligible meshes have no sculpt face-set attribute. A reconstruction that creates a Mesh datablock from a template must account for that field before claiming complete native metadata equivalence. Its effect on Cycles radiometry has not been measured here.
+
+```powershell
+python bench/transport/cabin-aperture/prepare-deferred-street.py $frozenStreetBlend $localRecipe $newPrivateFolder
+python bench/transport/cabin-aperture/check-deferred-street.py $newPrivateFolder "$newPrivateFolder/independent-audit.json"
+```
+
+The remaining gate is a guarded native load and hydration of all 175 children, followed by comparison of the actual evaluated bindings, geometry and intact direct-light response at both registered seeds. Only that run can measure the full peak and establish lighting agreement.
 
 A separate option would spatially chunk the original world for ray tracing. Each chunk must retain exact posed vertex positions, triangle identities, UVs, split normals and material assignments. At every ray segment, a renderer would compare intersections from **all** eligible chunks before shading the nearest hit. A deterministic source-ID tie-break resolves coincident hits. The renderer must continue cutout and optical transmission along the same path and repeat that search for subsequent bounces. Independently shading each chunk would lose occlusion and light exchange across boundaries. This would be a new backend requiring registered direct, bounce and transparent-material equivalence checks before using it to attribute cabin lighting errors.
