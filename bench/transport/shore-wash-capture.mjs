@@ -70,6 +70,8 @@ try {
       await t.setWeather(pose.weather);
       app.setTime(42);
       const { camera, controls }=t;
+      // Transfer the tracked boat preset to the same manual camera path used by OrbitControls.
+      controls.dispatchEvent({type:'start'});
       controls.minPolarAngle=0; controls.maxPolarAngle=Math.PI;
       controls.minDistance=0; controls.maxDistance=Infinity;
       camera.position.fromArray(pose.eye);
@@ -99,6 +101,11 @@ try {
       const run=app.getDiagnostics(false);
       if (run.errors.length || run.geometryErrors.length || run.assetErrors.length || run.time!==42
           || run.weather!==pose.weather) throw Error('Unexpected captured state');
+      const aligned = (actual, expected) => actual.every((value,i) => Math.abs(value-expected[i])<1e-9);
+      if (!aligned(camera.position.toArray(),pose.eye) || !aligned(controls.target.toArray(),pose.target)
+          || camera.fov!==pose.fov || camera.near!==pose.near || camera.far!==pose.far) {
+        throw Error('The production camera did not retain the registered shoreline pose.');
+      }
       return {
         camera:t.camera.matrixWorld.toArray(), projection:t.camera.projectionMatrix.toArray(),
         eye:camera.position.toArray(), target:controls.target.toArray(), sky:t.atmosphere.skyAsset.id,
