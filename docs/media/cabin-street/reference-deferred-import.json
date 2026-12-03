@@ -1,0 +1,103 @@
+{
+  "frozenWorldIndex": {
+    "sourceSize": 1432511887,
+    "sourceDataBlocks": {
+      "REND": 1,
+      "TEST": 1,
+      "GLOB": 1,
+      "WM": 1,
+      "WS": 11,
+      "SN": 11,
+      "SC": 1,
+      "OB": 909,
+      "CA": 1,
+      "LA": 1,
+      "ME": 753,
+      "WO": 1,
+      "MA": 360,
+      "IM": 290,
+      "DNA1": 1,
+      "ENDB": 1
+    },
+    "children": 175,
+    "deferredGeometryBytes": 794832315,
+    "omittedBlockBytes": 795197058,
+    "derivedFileSize": 637314829,
+    "changedOrOmittedSpans": 7059,
+    "sourceSHA256": "bc7216fa573f8804647f49f74ed6b2d24f9d4af5c42bba88a230c02572280d4c",
+    "rawSourceDeltas": 197427600
+  },
+  "smallFixture": {
+    "sourceSHA256": "bc7216fa573f8804647f49f74ed6b2d24f9d4af5c42bba88a230c02572280d4c",
+    "sourceMesh": "Coastal live oak: leaves.015",
+    "inputMesh": "__audit_1",
+    "sourceMeshFileBytes": 5972895,
+    "shellBytes": 235520,
+    "storedPrecursorBounds": [
+      -160.66204833984375,
+      12.044876098632812,
+      17.43494987487793,
+      66.06946563720703,
+      84.16860961914062,
+      9.511568069458008,
+      1
+    ],
+    "storedOriginalBounds": [
+      -146.77688598632812,
+      -9.13370132446289,
+      17.657909393310547,
+      62.65309524536133,
+      118.45133972167969,
+      9.223027229309082,
+      3
+    ],
+    "restoredSourceFixtureSHA256": "f11fd7118709ce3d36458a640bcba55843c8cf4a29d2de9aeef0087d0ab0748f",
+    "shellSHA256": "3caea5537826a7aaa62f0ae31d0b49ad40749beeb0435f2b707fe6696b316999"
+  },
+  "native": {
+    "nativeBlender": "5.2.1 LTS",
+    "empty": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "hydrated": [
+      64320,
+      96480,
+      42880,
+      128640
+    ],
+    "sourceChild": "Coastal live oak: leaves.015",
+    "rawBytesFromOriginal": 2315520,
+    "changedLayers": [
+      "Color",
+      "custom_normal",
+      "position"
+    ],
+    "originalMaterialCount": 1,
+    "originalTextureSpacePreserved": true,
+    "testObjectRemapAndShellMaterialPointersPreserved": true
+  },
+  "verifiedOutput": {
+    "matchedSerializedGeometryLayers": 14,
+    "allSHA256AndLengthsEqual": true,
+    "serializedObjectCount": 1,
+    "serializedMaterialSlots": 1,
+    "geometryBytes": 5735205,
+    "sameStoredTextureTransformAndSelection": true
+  },
+  "nativeGuard": {
+    "exit": 0,
+    "guard": null,
+    "peakSampledPrivateBytes": 307134464,
+    "minAvailableCommitBytes": 4413739008,
+    "minAvailablePhysicalBytes": 13890596864,
+    "lastSampleSeconds": 3.245
+  },
+  "rejectedPrecursor": {
+    "firstFailure": "Generated texture-space comparison after copying pose deltas. The geometry-only precursor retained the template cached coordinates and automatic-evaluated flag differed from the registered source.",
+    "nativeExit": 1
+  },
+  "scope": "Derived full file size is an index calculation. The tiny native case verifies a real source child, its geometry and generated-space transform, and one locally constructed test object with the shell material. No full-scene native hydration, timing, memory or radiometry was measured."
+}
