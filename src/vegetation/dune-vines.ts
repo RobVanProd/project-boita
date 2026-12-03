@@ -45,6 +45,7 @@ export function duneVinePigment() {
   }
   const texture = new DataTexture(data, size, size, RGBAFormat);
   texture.name = 'Original railroad vine leaf pigment';
+  texture.userData.bakeSource = 'procedural:dune-vine-pigment-v1';
   texture.colorSpace = LinearSRGBColorSpace;
   texture.minFilter = LinearMipmapLinearFilter;
   texture.magFilter = LinearFilter;

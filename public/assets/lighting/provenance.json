@@ -102,8 +102,8 @@
       },
       "integration": "Broad habitat masks are sampled per voxel. The scan albedos and sub-voxel height masks are area-averaged."
     },
-    "geometrySha256": "22e67cd53559ae4aaedf5e909d265aa19a08d5168546d26aef6785fc5d48c297",
-    "materialSha256": "5ba8f8aca0ce0d8da9266c8629040bb94cb77290de340251a5b17291843d5536",
+    "geometrySha256": "4590847ced7a60ceea219337d6365ba95c5325a13fecf0c525542159353ee963",
+    "materialSha256": "d1f6675bfb7ce4e7e4d12def8cb796594e5e87a72508fa8e3ff943c653cc616d",
     "fileSha256": {
       "public/assets/pbr/aerial_grass_rock_diff_1k.jpg": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d",
       "public/assets/pbr/asphalt_02_diff_1k.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
@@ -284,7 +284,242 @@
         "triangles": 1921,
         "geometrySha256": "6cff31bd4825c0e3f7398f421055c3f081bf070b30cd80e5dc23416103b5ed91"
       }
-    ]
+    ],
+    "duneVines": {
+      "pigmentRgbaSha256": "c023614645dcd41f7e0e1f53286081a112f98333d19b3ddaedcf28d192754bb3",
+      "patches": [
+        {
+          "name": "Railroad vine on the upper beach -112",
+          "material": "BIOTA thin leaf (sea-grape, 530 micrometres)",
+          "source": "procedural:dune-vine-pigment-v1",
+          "base": [
+            0.9221047794118109,
+            0.922021803513118,
+            0.9219439338235758
+          ],
+          "cutoff": 0,
+          "mean": {
+            "color": [
+              0.9221047794118109,
+              0.922021803513118,
+              0.9219439338235758
+            ],
+            "alpha": 1
+          },
+          "diffuse": 1,
+          "instances": 1,
+          "triangles": 10244,
+          "geometrySha256": "fb7b03a9a672cb61ad9c0373ef843d0f97569afab0d33f228422dd666c457f71"
+        },
+        {
+          "name": "Railroad vine on the upper beach -80",
+          "material": "BIOTA thin leaf (sea-grape, 530 micrometres)",
+          "source": "procedural:dune-vine-pigment-v1",
+          "base": [
+            0.9221047794118109,
+            0.922021803513118,
+            0.9219439338235758
+          ],
+          "cutoff": 0,
+          "mean": {
+            "color": [
+              0.9221047794118109,
+              0.922021803513118,
+              0.9219439338235758
+            ],
+            "alpha": 1
+          },
+          "diffuse": 1,
+          "instances": 1,
+          "triangles": 8472,
+          "geometrySha256": "e568261ad25d6a38061a4ce02b0e04d8f569c4b348ab5c5c077fd13a71a2969b"
+        },
+        {
+          "name": "Railroad vine on the upper beach -48",
+          "material": "BIOTA thin leaf (sea-grape, 530 micrometres)",
+          "source": "procedural:dune-vine-pigment-v1",
+          "base": [
+            0.9221047794118109,
+            0.922021803513118,
+            0.9219439338235758
+          ],
+          "cutoff": 0,
+          "mean": {
+            "color": [
+              0.9221047794118109,
+              0.922021803513118,
+              0.9219439338235758
+            ],
+            "alpha": 1
+          },
+          "diffuse": 1,
+          "instances": 1,
+          "triangles": 9540,
+          "geometrySha256": "61a56a702bd0b5ebe811e839ba045fa26f81cb23f5b4fd8c7b95e5d94a32d042"
+        },
+        {
+          "name": "Railroad vine on the upper beach -16",
+          "material": "BIOTA thin leaf (sea-grape, 530 micrometres)",
+          "source": "procedural:dune-vine-pigment-v1",
+          "base": [
+            0.9221047794118109,
+            0.922021803513118,
+            0.9219439338235758
+          ],
+          "cutoff": 0,
+          "mean": {
+            "color": [
+              0.9221047794118109,
+              0.922021803513118,
+              0.9219439338235758
+            ],
+            "alpha": 1
+          },
+          "diffuse": 1,
+          "instances": 1,
+          "triangles": 9232,
+          "geometrySha256": "93cd7da2fbf10715bdea9f4df16cb0fd11475bdaf4bad938eb4086f883306097"
+        },
+        {
+          "name": "Railroad vine on the upper beach 16",
+          "material": "BIOTA thin leaf (sea-grape, 530 micrometres)",
+          "source": "procedural:dune-vine-pigment-v1",
+          "base": [
+            0.9221047794118109,
+            0.922021803513118,
+            0.9219439338235758
+          ],
+          "cutoff": 0,
+          "mean": {
+            "color": [
+              0.9221047794118109,
+              0.922021803513118,
+              0.9219439338235758
+            ],
+            "alpha": 1
+          },
+          "diffuse": 1,
+          "instances": 1,
+          "triangles": 10112,
+          "geometrySha256": "c5f7e25b2b9635710980ddf8e6d36a9f7b52c6f1f1b3d5f96821c0283f265a0b"
+        },
+        {
+          "name": "Railroad vine on the upper beach 48",
+          "material": "BIOTA thin leaf (sea-grape, 530 micrometres)",
+          "source": "procedural:dune-vine-pigment-v1",
+          "base": [
+            0.9221047794118109,
+            0.922021803513118,
+            0.9219439338235758
+          ],
+          "cutoff": 0,
+          "mean": {
+            "color": [
+              0.9221047794118109,
+              0.922021803513118,
+              0.9219439338235758
+            ],
+            "alpha": 1
+          },
+          "diffuse": 1,
+          "instances": 1,
+          "triangles": 6276,
+          "geometrySha256": "a80671988c74be9d9f361b803ce535bbc1fd8fb7d2db4117f949936e3e289def"
+        },
+        {
+          "name": "Railroad vine on the upper beach 80",
+          "material": "BIOTA thin leaf (sea-grape, 530 micrometres)",
+          "source": "procedural:dune-vine-pigment-v1",
+          "base": [
+            0.9221047794118109,
+            0.922021803513118,
+            0.9219439338235758
+          ],
+          "cutoff": 0,
+          "mean": {
+            "color": [
+              0.9221047794118109,
+              0.922021803513118,
+              0.9219439338235758
+            ],
+            "alpha": 1
+          },
+          "diffuse": 1,
+          "instances": 1,
+          "triangles": 7020,
+          "geometrySha256": "287f643b6ccbea7698a34c1e9bc20f18cb87f84a224adb3aeb6d2f5c65352ce1"
+        },
+        {
+          "name": "Railroad vine on the upper beach 112",
+          "material": "BIOTA thin leaf (sea-grape, 530 micrometres)",
+          "source": "procedural:dune-vine-pigment-v1",
+          "base": [
+            0.9221047794118109,
+            0.922021803513118,
+            0.9219439338235758
+          ],
+          "cutoff": 0,
+          "mean": {
+            "color": [
+              0.9221047794118109,
+              0.922021803513118,
+              0.9219439338235758
+            ],
+            "alpha": 1
+          },
+          "diffuse": 1,
+          "instances": 1,
+          "triangles": 10712,
+          "geometrySha256": "18d3e499212f3128a165f7e080c36654f7645a8ed8edc516830ae1618af8395f"
+        },
+        {
+          "name": "Railroad vine on the upper beach 144",
+          "material": "BIOTA thin leaf (sea-grape, 530 micrometres)",
+          "source": "procedural:dune-vine-pigment-v1",
+          "base": [
+            0.9221047794118109,
+            0.922021803513118,
+            0.9219439338235758
+          ],
+          "cutoff": 0,
+          "mean": {
+            "color": [
+              0.9221047794118109,
+              0.922021803513118,
+              0.9219439338235758
+            ],
+            "alpha": 1
+          },
+          "diffuse": 1,
+          "instances": 1,
+          "triangles": 4552,
+          "geometrySha256": "44663ca78b1985e7d3a552e8206c884cb430fdf5e48752097d085c5afbeb0297"
+        },
+        {
+          "name": "Railroad vine on the upper beach -144",
+          "material": "BIOTA thin leaf (sea-grape, 530 micrometres)",
+          "source": "procedural:dune-vine-pigment-v1",
+          "base": [
+            0.9221047794118109,
+            0.922021803513118,
+            0.9219439338235758
+          ],
+          "cutoff": 0,
+          "mean": {
+            "color": [
+              0.9221047794118109,
+              0.922021803513118,
+              0.9219439338235758
+            ],
+            "alpha": 1
+          },
+          "diffuse": 1,
+          "instances": 1,
+          "triangles": 1492,
+          "geometrySha256": "e9a55c26fe9d2a5aadb34def506f3d909397f7d7923a4f518dceeb806050d09e"
+        }
+      ]
+    }
   },
   "worldSeed": 20261201,
   "raysPerProbe": 64,
@@ -339,12 +574,12 @@
   "source": "Actual static service yard, marina, terrain height field, trees and shrubs with covered leaf area, authored RGB and photographic mean albedo. Moving objects are receivers. Grass below voxel scale is represented by its ground reflectance.",
   "units": "Dimensionless first-diffuse-hit transfer; runtime sky E and direct normal E match the scene lighting.",
   "stats": {
-    "triangles": 4054319,
-    "surfaceSamples": 10989177,
-    "occupiedCells": 111042,
-    "secondarySurfaces": 264496
+    "triangles": 4131971,
+    "surfaceSamples": 11066829,
+    "occupiedCells": 111329,
+    "secondarySurfaces": 264941
   },
-  "bytes": 3907982,
+  "bytes": 3907743,
   "uncompressedBytes": 7335674,
-  "sha256": "f2d0ff55f3e82e509022ec5626221f322f2e585a6bbba694b8427e4bd893c763"
+  "sha256": "eb54a3a126560cde2aa43df7cb3aafb46cc64b5ca175d80a4414798949a7c727"
 }
