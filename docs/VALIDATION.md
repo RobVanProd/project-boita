@@ -107,7 +107,7 @@ npm run bench:offscreen -- --preset=V0 --weather=sunset --time=42 --quality=high
 # Small instanced-motion regression through the actual high-quality pipeline.
 npm run bench:motion
 
-# Small signed-motion check using the production water and foam position nodes.
+# Small signed-motion and foam-coverage check using the production water surface.
 npm run bench:water-motion
 
 # Explicit lighting/composition experiment. Overrides are saved in diagnostics.
@@ -120,7 +120,7 @@ node --import tsx bench/offscreen.ts --preset=V0 --width=640 --height=360 --fram
 node --import tsx bench/offscreen.ts --preset=V0 --width=640 --height=360 --warmup-frames=16 --frames=300 --motion-step=0.0333333333 --save-frames
 ```
 
-The two motion regressions also accept the process-scoped `BIOTA_VULKAN_ICD` selection and `--out=...`. `bench:motion` runs at 64 × 64 and saves `motion-regression.json` plus generated shaders under `bench/results/vegetation-motion/`. It reads signed half-float motion vectors from the high-quality scene MRT, testing frozen wind, shared materials on different batches, the large-batch attribute path and known positive/negative deformation or whole-mesh displacement. `bench:water-motion` uses the production water/foam position nodes on small 32 × 32 plain meshes and saves `result.json` plus vertex WGSL under `bench/results/custom-motion-audit/`. It preserves negative velocities by offsetting them before float color output, then undoing that offset at readback. Both record source identity and numeric measurements. They diagnose particular transform/deformation paths; neither establishes full-scene temporal quality, convergence, hardware performance or reference parity.
+The two motion regressions also accept the process-scoped `BIOTA_VULKAN_ICD` selection and `--out=...`. `bench:motion` runs at 64 × 64 and saves `motion-regression.json` plus generated shaders under `bench/results/vegetation-motion/`. It reads signed half-float motion vectors from the high-quality scene MRT, testing frozen wind, shared materials on different batches, the large-batch attribute path and known positive/negative deformation or whole-mesh displacement. `bench:water-motion` uses production wave positions and surface foam coverage on small 32 × 32 plain meshes and saves `result.json` plus vertex WGSL under `bench/results/custom-motion-audit/`. It preserves negative velocities by offsetting them before float color output, then undoing that offset at readback. Both record source identity and numeric measurements. They diagnose particular transform/deformation paths; neither establishes full-scene temporal quality, convergence, hardware performance or reference parity.
 
 The managed diagnostic used an existing standalone SwiftShader Vulkan library, byte-checked against the native SwiftShader archive in `@sparticuz/chromium@138.0.2`. No browser executable was used. Native library SHA-256: `fec5ccba6dffd503a71a13a65a53f150caea2f84d23d2f230eec146c541eda1d`; ICD SHA-256: `c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd`; source native archive SHA-256: `71af55ca8ad04fc2b43495f41591a40fd8468e4ce9a62b732c9296285cd7c06e`. These runtime binaries are not project assets and are not redistributed with the repo.
 

@@ -1,0 +1,1197 @@
+{
+  "threshold": 0.002,
+  "roi": {
+    "x": 0,
+    "y": 190,
+    "w": 1344,
+    "h": 400
+  },
+  "scenes": {
+    "tideline-noon": {
+      "buffers": {
+        "primary": {
+          "zeroRibbonVersusHidden": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          },
+          "ribbonVersusHidden": {
+            "changedPixels": 12126,
+            "meanAbs": 0.0011788863921537995,
+            "maximumAbs": 0.387451171875
+          },
+          "surfaceFoamVersusZero": {
+            "changedPixels": 12083,
+            "meanAbs": 0.001057641115039587,
+            "maximumAbs": 0.32421875
+          },
+          "surfaceZeroVersusHiddenRibbon": {
+            "changedPixels": 22,
+            "meanAbs": 4.255203975844779e-07,
+            "maximumAbs": 0.04638671875
+          },
+          "luminanceDelta": {
+            "zeroRibbon": {
+              "brighterPixels": 0,
+              "darkerPixels": 0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "ribbon": {
+              "brighterPixels": 12099,
+              "darkerPixels": 0,
+              "minimum": 0.0,
+              "maximum": 0.374805908203125
+            },
+            "surface": {
+              "brighterPixels": 12076,
+              "darkerPixels": 0,
+              "minimum": 0.0,
+              "maximum": 0.322728662109375
+            }
+          }
+        },
+        "lit": {
+          "zeroRibbonVersusHidden": {
+            "changedPixels": 20657,
+            "meanAbs": 0.0020099934190511703,
+            "maximumAbs": 0.28460693359375
+          },
+          "ribbonVersusHidden": {
+            "changedPixels": 20658,
+            "meanAbs": 0.001969147240743041,
+            "maximumAbs": 0.35400390625
+          },
+          "surfaceFoamVersusZero": {
+            "changedPixels": 12083,
+            "meanAbs": 0.001057641115039587,
+            "maximumAbs": 0.32421875
+          },
+          "surfaceZeroVersusHiddenRibbon": {
+            "changedPixels": 22,
+            "meanAbs": 4.255203975844779e-07,
+            "maximumAbs": 0.04638671875
+          },
+          "luminanceDelta": {
+            "zeroRibbon": {
+              "brighterPixels": 0,
+              "darkerPixels": 20657,
+              "minimum": -0.22776957702636716,
+              "maximum": 0.0012041015624999999
+            },
+            "ribbon": {
+              "brighterPixels": 4620,
+              "darkerPixels": 15803,
+              "minimum": -0.22776957702636716,
+              "maximum": 0.3337244140625
+            },
+            "surface": {
+              "brighterPixels": 12076,
+              "darkerPixels": 0,
+              "minimum": 0.0,
+              "maximum": 0.322728662109375
+            }
+          }
+        },
+        "transport": {
+          "zeroRibbonVersusHidden": {
+            "changedPixels": 20657,
+            "meanAbs": 0.023116910830140114,
+            "maximumAbs": 0.97119140625
+          },
+          "ribbonVersusHidden": {
+            "changedPixels": 20657,
+            "meanAbs": 0.023116910830140114,
+            "maximumAbs": 0.97119140625
+          },
+          "surfaceFoamVersusZero": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          },
+          "surfaceZeroVersusHiddenRibbon": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          }
+        },
+        "normal": {
+          "zeroRibbonVersusHidden": {
+            "changedPixels": 20657,
+            "meanAbs": 0.008710308000445366,
+            "maximumAbs": 1.171630859375
+          },
+          "ribbonVersusHidden": {
+            "changedPixels": 20657,
+            "meanAbs": 0.008710308000445366,
+            "maximumAbs": 1.171630859375
+          },
+          "surfaceFoamVersusZero": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          },
+          "surfaceZeroVersusHiddenRibbon": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          }
+        },
+        "velocity": {
+          "zeroRibbonVersusHidden": {
+            "changedPixels": 20657,
+            "meanAbs": 0.014545035548508167,
+            "maximumAbs": 0.798828125
+          },
+          "ribbonVersusHidden": {
+            "changedPixels": 20657,
+            "meanAbs": 0.014545035548508167,
+            "maximumAbs": 0.798828125
+          },
+          "surfaceFoamVersusZero": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          },
+          "surfaceZeroVersusHiddenRibbon": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          }
+        }
+      },
+      "registration": {
+        "hidden": {
+          "state": {
+            "camera": [
+              -0.7305269393249267,
+              0,
+              0.682883878064605,
+              0,
+              0.19916896790863928,
+              0.956522477904258,
+              0.21306447729761427,
+              0,
+              -0.6531937791672252,
+              0.291658617674668,
+              -0.6987654381788924,
+              0,
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2,
+              1
+            ],
+            "projection": [
+              1.1532959108883543,
+              0,
+              0,
+              0,
+              0,
+              2.050303841579296,
+              0,
+              0,
+              0,
+              0,
+              -1.0000500025001249,
+              -1,
+              0,
+              0,
+              -0.120006000300015,
+              0
+            ],
+            "eye": [
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2
+            ],
+            "target": [
+              3,
+              0.69,
+              -27.6
+            ],
+            "sky": "kloofendal_48d_partly_cloudy_puresky",
+            "exposure": 0.92,
+            "sun": [
+              0.6162146452403874,
+              0.741980411720831,
+              -0.2640919908173089
+            ],
+            "wind": 0.5,
+            "wetness": 0,
+            "drawCalls": 1056,
+            "triangles": 22810403
+          },
+          "slices": {
+            "primary": {
+              "file": "tideline-noon-hidden-primary.f16",
+              "sha256": "2c7d5035a8b2b3af2daa16a447e947edc7d87dfac39978a6fb49ac17ee85a5ec"
+            },
+            "lit": {
+              "file": "tideline-noon-hidden-lit.f16",
+              "sha256": "6839283ae62325035a0002c557a45cd6587001393c3c096d4bd824a15206d558"
+            },
+            "transport": {
+              "file": "tideline-noon-hidden-transport.f16",
+              "sha256": "d138486f5d2ed14eabdea8be1aca5e1430465914e479d087a0e42ae174abd92b"
+            },
+            "normal": {
+              "file": "tideline-noon-hidden-normal.f16",
+              "sha256": "24b0404012908acf5e7c505457c2cc93209481ee9eaff3869f56a00f9494a539"
+            },
+            "velocity": {
+              "file": "tideline-noon-hidden-velocity.f16",
+              "sha256": "69c628ea73e1b70fc79fc4ce8eafbbc1aea9296eef78d850000da517792ce853"
+            }
+          },
+          "image": {
+            "file": "tideline-noon-hidden.png",
+            "sha256": "bd73541f0e88b9b3a9f45edf765809059486f9f235a6e3197ff2e8e862bfd85f"
+          }
+        },
+        "zero": {
+          "state": {
+            "camera": [
+              -0.7305269393249267,
+              0,
+              0.682883878064605,
+              0,
+              0.19916896790863928,
+              0.956522477904258,
+              0.21306447729761427,
+              0,
+              -0.6531937791672252,
+              0.291658617674668,
+              -0.6987654381788924,
+              0,
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2,
+              1
+            ],
+            "projection": [
+              1.1532959108883543,
+              0,
+              0,
+              0,
+              0,
+              2.050303841579296,
+              0,
+              0,
+              0,
+              0,
+              -1.0000500025001249,
+              -1,
+              0,
+              0,
+              -0.120006000300015,
+              0
+            ],
+            "eye": [
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2
+            ],
+            "target": [
+              3,
+              0.69,
+              -27.6
+            ],
+            "sky": "kloofendal_48d_partly_cloudy_puresky",
+            "exposure": 0.92,
+            "sun": [
+              0.6162146452403874,
+              0.741980411720831,
+              -0.2640919908173089
+            ],
+            "wind": 0.5,
+            "wetness": 0,
+            "drawCalls": 1058,
+            "triangles": 22811803
+          },
+          "slices": {
+            "primary": {
+              "file": "tideline-noon-zero-primary.f16",
+              "sha256": "2c7d5035a8b2b3af2daa16a447e947edc7d87dfac39978a6fb49ac17ee85a5ec"
+            },
+            "lit": {
+              "file": "tideline-noon-zero-lit.f16",
+              "sha256": "4310513aaf8b9252b37c20b167d2a3d6dd5a791f39de20925c591c8de49ea9a7"
+            },
+            "transport": {
+              "file": "tideline-noon-zero-transport.f16",
+              "sha256": "87ba35c7c49bd535b98895d95913c45894b794028637e818d1bc16fc2ec99289"
+            },
+            "normal": {
+              "file": "tideline-noon-zero-normal.f16",
+              "sha256": "b09ce097e8170c2d64ba37adb7a399b2980b66999a40b5b52da6d9e53f442846"
+            },
+            "velocity": {
+              "file": "tideline-noon-zero-velocity.f16",
+              "sha256": "1cdfee196f91ae0116d3b2e6a1888da616c2485e9ee4a5baf4bb603e4fec3c7c"
+            }
+          },
+          "image": {
+            "file": "tideline-noon-zero.png",
+            "sha256": "df6ebede060393d7093dce7e3442f96e87695e979523c346ad853024cb5f3f58"
+          }
+        },
+        "ribbon": {
+          "state": {
+            "camera": [
+              -0.7305269393249267,
+              0,
+              0.682883878064605,
+              0,
+              0.19916896790863928,
+              0.956522477904258,
+              0.21306447729761427,
+              0,
+              -0.6531937791672252,
+              0.291658617674668,
+              -0.6987654381788924,
+              0,
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2,
+              1
+            ],
+            "projection": [
+              1.1532959108883543,
+              0,
+              0,
+              0,
+              0,
+              2.050303841579296,
+              0,
+              0,
+              0,
+              0,
+              -1.0000500025001249,
+              -1,
+              0,
+              0,
+              -0.120006000300015,
+              0
+            ],
+            "eye": [
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2
+            ],
+            "target": [
+              3,
+              0.69,
+              -27.6
+            ],
+            "sky": "kloofendal_48d_partly_cloudy_puresky",
+            "exposure": 0.92,
+            "sun": [
+              0.6162146452403874,
+              0.741980411720831,
+              -0.2640919908173089
+            ],
+            "wind": 0.5,
+            "wetness": 0,
+            "drawCalls": 1058,
+            "triangles": 22811803
+          },
+          "slices": {
+            "primary": {
+              "file": "tideline-noon-authored-primary.f16",
+              "sha256": "792f85c2e53f67ad40a62b8c18b61c4cd26fe446bac3e69c1f9ab0c277d2e02d"
+            },
+            "lit": {
+              "file": "tideline-noon-authored-lit.f16",
+              "sha256": "723d0bd7e1e6f86be00b366373eff3f8dda2998ebeb6ef37310e7bdffb40bea6"
+            },
+            "transport": {
+              "file": "tideline-noon-authored-transport.f16",
+              "sha256": "87ba35c7c49bd535b98895d95913c45894b794028637e818d1bc16fc2ec99289"
+            },
+            "normal": {
+              "file": "tideline-noon-authored-normal.f16",
+              "sha256": "b09ce097e8170c2d64ba37adb7a399b2980b66999a40b5b52da6d9e53f442846"
+            },
+            "velocity": {
+              "file": "tideline-noon-authored-velocity.f16",
+              "sha256": "1cdfee196f91ae0116d3b2e6a1888da616c2485e9ee4a5baf4bb603e4fec3c7c"
+            }
+          },
+          "image": {
+            "file": "tideline-noon-authored.png",
+            "sha256": "8e85a134873ebe604f48b1938c4b13ea7394592f099b7ccadcdb099f4539adbe"
+          }
+        },
+        "surface": {
+          "state": {
+            "camera": [
+              -0.7305269393249267,
+              0,
+              0.682883878064605,
+              0,
+              0.19916896790863928,
+              0.956522477904258,
+              0.21306447729761427,
+              0,
+              -0.6531937791672252,
+              0.291658617674668,
+              -0.6987654381788924,
+              0,
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2,
+              1
+            ],
+            "projection": [
+              1.1532959108883543,
+              0,
+              0,
+              0,
+              0,
+              2.050303841579296,
+              0,
+              0,
+              0,
+              0,
+              -1.0000500025001249,
+              -1,
+              0,
+              0,
+              -0.120006000300015,
+              0
+            ],
+            "eye": [
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2
+            ],
+            "target": [
+              3,
+              0.69,
+              -27.6
+            ],
+            "sky": "kloofendal_48d_partly_cloudy_puresky",
+            "exposure": 0.92,
+            "sun": [
+              0.6162146452403874,
+              0.741980411720831,
+              -0.2640919908173089
+            ],
+            "wind": 0.5,
+            "wetness": 0,
+            "drawCalls": 1056,
+            "triangles": 22810403
+          },
+          "slices": {
+            "primary": {
+              "file": "tideline-noon-authored-primary.f16",
+              "sha256": "c4d9ab6a59a9b78dfac2bb9b2082dae6664ecd417d77c273472822f9bf3f5724"
+            },
+            "lit": {
+              "file": "tideline-noon-authored-lit.f16",
+              "sha256": "ddff8a34d3c505663f37af994d2664fc8eea662e94f62f522cf68152a60abfd3"
+            },
+            "transport": {
+              "file": "tideline-noon-authored-transport.f16",
+              "sha256": "d138486f5d2ed14eabdea8be1aca5e1430465914e479d087a0e42ae174abd92b"
+            },
+            "normal": {
+              "file": "tideline-noon-authored-normal.f16",
+              "sha256": "24b0404012908acf5e7c505457c2cc93209481ee9eaff3869f56a00f9494a539"
+            },
+            "velocity": {
+              "file": "tideline-noon-authored-velocity.f16",
+              "sha256": "69c628ea73e1b70fc79fc4ce8eafbbc1aea9296eef78d850000da517792ce853"
+            }
+          },
+          "image": {
+            "file": "tideline-noon-authored.png",
+            "sha256": "e4c48d903294370ad898419eb3862003a5bf128e27ea8fded31c8f0c7b0d5f3a"
+          }
+        },
+        "surfaceZero": {
+          "state": {
+            "camera": [
+              -0.7305269393249267,
+              0,
+              0.682883878064605,
+              0,
+              0.19916896790863928,
+              0.956522477904258,
+              0.21306447729761427,
+              0,
+              -0.6531937791672252,
+              0.291658617674668,
+              -0.6987654381788924,
+              0,
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2,
+              1
+            ],
+            "projection": [
+              1.1532959108883543,
+              0,
+              0,
+              0,
+              0,
+              2.050303841579296,
+              0,
+              0,
+              0,
+              0,
+              -1.0000500025001249,
+              -1,
+              0,
+              0,
+              -0.120006000300015,
+              0
+            ],
+            "eye": [
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2
+            ],
+            "target": [
+              3,
+              0.69,
+              -27.6
+            ],
+            "sky": "kloofendal_48d_partly_cloudy_puresky",
+            "exposure": 0.92,
+            "sun": [
+              0.6162146452403874,
+              0.741980411720831,
+              -0.2640919908173089
+            ],
+            "wind": 0.5,
+            "wetness": 0,
+            "drawCalls": 1056,
+            "triangles": 22810403
+          },
+          "slices": {
+            "primary": {
+              "file": "tideline-noon-zero-primary.f16",
+              "sha256": "b7bb6ef1bb19695f04dcff67fcf359132c0f8bb65ce31732ccaa2850e18ceb67"
+            },
+            "lit": {
+              "file": "tideline-noon-zero-lit.f16",
+              "sha256": "bc75fdc9a15d67a21f3d60bd2a40875fed6dee25ed6d99ceb758f8c7a68e3735"
+            },
+            "transport": {
+              "file": "tideline-noon-zero-transport.f16",
+              "sha256": "d138486f5d2ed14eabdea8be1aca5e1430465914e479d087a0e42ae174abd92b"
+            },
+            "normal": {
+              "file": "tideline-noon-zero-normal.f16",
+              "sha256": "24b0404012908acf5e7c505457c2cc93209481ee9eaff3869f56a00f9494a539"
+            },
+            "velocity": {
+              "file": "tideline-noon-zero-velocity.f16",
+              "sha256": "69c628ea73e1b70fc79fc4ce8eafbbc1aea9296eef78d850000da517792ce853"
+            }
+          },
+          "image": {
+            "file": "tideline-noon-zero.png",
+            "sha256": "bdb815feeb664137dc39ff164a45593058a25a8a4e4be86f005bbf0b906c2dae"
+          }
+        }
+      }
+    },
+    "tideline-wet": {
+      "buffers": {
+        "primary": {
+          "zeroRibbonVersusHidden": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          },
+          "ribbonVersusHidden": {
+            "changedPixels": 13807,
+            "meanAbs": 0.0012050505029037595,
+            "maximumAbs": 0.3109130859375
+          },
+          "surfaceFoamVersusZero": {
+            "changedPixels": 13583,
+            "meanAbs": 0.0008956667734310031,
+            "maximumAbs": 0.30859375
+          },
+          "surfaceZeroVersusHiddenRibbon": {
+            "changedPixels": 21,
+            "meanAbs": 1.9845508347771101e-07,
+            "maximumAbs": 0.0166015625
+          },
+          "luminanceDelta": {
+            "zeroRibbon": {
+              "brighterPixels": 0,
+              "darkerPixels": 0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "ribbon": {
+              "brighterPixels": 13807,
+              "darkerPixels": 0,
+              "minimum": 0.0,
+              "maximum": 0.30483002929687497
+            },
+            "surface": {
+              "brighterPixels": 13312,
+              "darkerPixels": 0,
+              "minimum": 0.0,
+              "maximum": 0.277274365234375
+            }
+          }
+        },
+        "lit": {
+          "zeroRibbonVersusHidden": {
+            "changedPixels": 21392,
+            "meanAbs": 0.0022431358229368925,
+            "maximumAbs": 0.28753662109375
+          },
+          "ribbonVersusHidden": {
+            "changedPixels": 21392,
+            "meanAbs": 0.0020146321039646864,
+            "maximumAbs": 0.28753662109375
+          },
+          "surfaceFoamVersusZero": {
+            "changedPixels": 13583,
+            "meanAbs": 0.0008956667734310031,
+            "maximumAbs": 0.30859375
+          },
+          "surfaceZeroVersusHiddenRibbon": {
+            "changedPixels": 21,
+            "meanAbs": 1.9845508347771101e-07,
+            "maximumAbs": 0.0166015625
+          },
+          "luminanceDelta": {
+            "zeroRibbon": {
+              "brighterPixels": 0,
+              "darkerPixels": 21391,
+              "minimum": -0.25660872802734375,
+              "maximum": 0.00198441162109375
+            },
+            "ribbon": {
+              "brighterPixels": 4761,
+              "darkerPixels": 16409,
+              "minimum": -0.25660872802734375,
+              "maximum": 0.2733190185546875
+            },
+            "surface": {
+              "brighterPixels": 13312,
+              "darkerPixels": 0,
+              "minimum": 0.0,
+              "maximum": 0.277274365234375
+            }
+          }
+        },
+        "transport": {
+          "zeroRibbonVersusHidden": {
+            "changedPixels": 21391,
+            "meanAbs": 0.02517729625105858,
+            "maximumAbs": 0.974609375
+          },
+          "ribbonVersusHidden": {
+            "changedPixels": 21391,
+            "meanAbs": 0.02517729625105858,
+            "maximumAbs": 0.974609375
+          },
+          "surfaceFoamVersusZero": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          },
+          "surfaceZeroVersusHiddenRibbon": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          }
+        },
+        "normal": {
+          "zeroRibbonVersusHidden": {
+            "changedPixels": 21391,
+            "meanAbs": 0.009023060090839863,
+            "maximumAbs": 1.1064453125
+          },
+          "ribbonVersusHidden": {
+            "changedPixels": 21391,
+            "meanAbs": 0.009023060090839863,
+            "maximumAbs": 1.1064453125
+          },
+          "surfaceFoamVersusZero": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          },
+          "surfaceZeroVersusHiddenRibbon": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          }
+        },
+        "velocity": {
+          "zeroRibbonVersusHidden": {
+            "changedPixels": 21391,
+            "meanAbs": 0.015061923302710056,
+            "maximumAbs": 0.798828125
+          },
+          "ribbonVersusHidden": {
+            "changedPixels": 21391,
+            "meanAbs": 0.015061923302710056,
+            "maximumAbs": 0.798828125
+          },
+          "surfaceFoamVersusZero": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          },
+          "surfaceZeroVersusHiddenRibbon": {
+            "changedPixels": 0,
+            "meanAbs": 0.0,
+            "maximumAbs": 0.0
+          }
+        }
+      },
+      "registration": {
+        "hidden": {
+          "state": {
+            "camera": [
+              -0.7305269393249267,
+              0,
+              0.682883878064605,
+              0,
+              0.19916896790863928,
+              0.956522477904258,
+              0.21306447729761427,
+              0,
+              -0.6531937791672252,
+              0.291658617674668,
+              -0.6987654381788924,
+              0,
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2,
+              1
+            ],
+            "projection": [
+              1.1532959108883543,
+              0,
+              0,
+              0,
+              0,
+              2.050303841579296,
+              0,
+              0,
+              0,
+              0,
+              -1.0000500025001249,
+              -1,
+              0,
+              0,
+              -0.120006000300015,
+              0
+            ],
+            "eye": [
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2
+            ],
+            "target": [
+              3,
+              0.69,
+              -27.6
+            ],
+            "sky": "kloofendal_38d_partly_cloudy_puresky",
+            "exposure": 1,
+            "sun": [
+              -0.5275364126539664,
+              0.6140215589310384,
+              -0.5870969753729627
+            ],
+            "wind": 0.8,
+            "wetness": 0.85,
+            "drawCalls": 1036,
+            "triangles": 22609754
+          },
+          "slices": {
+            "primary": {
+              "file": "tideline-wet-hidden-primary.f16",
+              "sha256": "a554b4076c43c1ce2085acdde17f44c129ce2ac021320af15a77fc6f1f8f79a3"
+            },
+            "lit": {
+              "file": "tideline-wet-hidden-lit.f16",
+              "sha256": "28ee96d84102da0a198e9cd35926cccd4f48fbf9e7f9d185baead8ea7e1bb77f"
+            },
+            "transport": {
+              "file": "tideline-wet-hidden-transport.f16",
+              "sha256": "10fcecab726dfa419bd92f71794f4d11641a9ff96bb0e81e943d39fc1ac53f66"
+            },
+            "normal": {
+              "file": "tideline-wet-hidden-normal.f16",
+              "sha256": "1923e2bace599f18736c18d78c1fb0a4d6a3dd533ad029f0f1b4e44892050948"
+            },
+            "velocity": {
+              "file": "tideline-wet-hidden-velocity.f16",
+              "sha256": "398cffbb5c2e6e6bd02db2c681b7e071c68c5b6459057b24fb133e32bca0642a"
+            }
+          },
+          "image": {
+            "file": "tideline-wet-hidden.png",
+            "sha256": "77aba448a15125c2d74d2963fef31d5d447b71818279dcb5ba4df323c20d14fb"
+          }
+        },
+        "zero": {
+          "state": {
+            "camera": [
+              -0.7305269393249267,
+              0,
+              0.682883878064605,
+              0,
+              0.19916896790863928,
+              0.956522477904258,
+              0.21306447729761427,
+              0,
+              -0.6531937791672252,
+              0.291658617674668,
+              -0.6987654381788924,
+              0,
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2,
+              1
+            ],
+            "projection": [
+              1.1532959108883543,
+              0,
+              0,
+              0,
+              0,
+              2.050303841579296,
+              0,
+              0,
+              0,
+              0,
+              -1.0000500025001249,
+              -1,
+              0,
+              0,
+              -0.120006000300015,
+              0
+            ],
+            "eye": [
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2
+            ],
+            "target": [
+              3,
+              0.69,
+              -27.6
+            ],
+            "sky": "kloofendal_38d_partly_cloudy_puresky",
+            "exposure": 1,
+            "sun": [
+              -0.5275364126539664,
+              0.6140215589310384,
+              -0.5870969753729627
+            ],
+            "wind": 0.8,
+            "wetness": 0.85,
+            "drawCalls": 1038,
+            "triangles": 22611154
+          },
+          "slices": {
+            "primary": {
+              "file": "tideline-wet-zero-primary.f16",
+              "sha256": "a554b4076c43c1ce2085acdde17f44c129ce2ac021320af15a77fc6f1f8f79a3"
+            },
+            "lit": {
+              "file": "tideline-wet-zero-lit.f16",
+              "sha256": "85678f10ef7bcfe1665c7d3b6b01cd6c13b9cec1030a24265e501a17b3b5cd94"
+            },
+            "transport": {
+              "file": "tideline-wet-zero-transport.f16",
+              "sha256": "53dca0b14f18df11f4b5b77821a77ebbe8b9155c3fa3272b101e7918654847af"
+            },
+            "normal": {
+              "file": "tideline-wet-zero-normal.f16",
+              "sha256": "38f7bced12de679e066507a09046eb856756720a5cb4a693dbf7c8d2c8a3b172"
+            },
+            "velocity": {
+              "file": "tideline-wet-zero-velocity.f16",
+              "sha256": "7e45e80df9498ecc721074edaf19b0a22fa3f6d98bea73945944c0be32dcdda5"
+            }
+          },
+          "image": {
+            "file": "tideline-wet-zero.png",
+            "sha256": "f5694a6423d2d973c7d420debd5370921f0486918541f5f7a29c776b1be51706"
+          }
+        },
+        "ribbon": {
+          "state": {
+            "camera": [
+              -0.7305269393249267,
+              0,
+              0.682883878064605,
+              0,
+              0.19916896790863928,
+              0.956522477904258,
+              0.21306447729761427,
+              0,
+              -0.6531937791672252,
+              0.291658617674668,
+              -0.6987654381788924,
+              0,
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2,
+              1
+            ],
+            "projection": [
+              1.1532959108883543,
+              0,
+              0,
+              0,
+              0,
+              2.050303841579296,
+              0,
+              0,
+              0,
+              0,
+              -1.0000500025001249,
+              -1,
+              0,
+              0,
+              -0.120006000300015,
+              0
+            ],
+            "eye": [
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2
+            ],
+            "target": [
+              3,
+              0.69,
+              -27.6
+            ],
+            "sky": "kloofendal_38d_partly_cloudy_puresky",
+            "exposure": 1,
+            "sun": [
+              -0.5275364126539664,
+              0.6140215589310384,
+              -0.5870969753729627
+            ],
+            "wind": 0.8,
+            "wetness": 0.85,
+            "drawCalls": 1038,
+            "triangles": 22611154
+          },
+          "slices": {
+            "primary": {
+              "file": "tideline-wet-authored-primary.f16",
+              "sha256": "d4f2e56619391a2314d184a28f299f06176387200221d492d10df13ffb8eab2e"
+            },
+            "lit": {
+              "file": "tideline-wet-authored-lit.f16",
+              "sha256": "c3f94f266dbdc26f0965c4b6c6f9ce8b44a7f1bfa29f8a9b78b1cb29ead32da1"
+            },
+            "transport": {
+              "file": "tideline-wet-authored-transport.f16",
+              "sha256": "53dca0b14f18df11f4b5b77821a77ebbe8b9155c3fa3272b101e7918654847af"
+            },
+            "normal": {
+              "file": "tideline-wet-authored-normal.f16",
+              "sha256": "38f7bced12de679e066507a09046eb856756720a5cb4a693dbf7c8d2c8a3b172"
+            },
+            "velocity": {
+              "file": "tideline-wet-authored-velocity.f16",
+              "sha256": "7e45e80df9498ecc721074edaf19b0a22fa3f6d98bea73945944c0be32dcdda5"
+            }
+          },
+          "image": {
+            "file": "tideline-wet-authored.png",
+            "sha256": "e81ecddbb003c0acfe50a0585e414a53532821e234a40af07af89443104168a9"
+          }
+        },
+        "surface": {
+          "state": {
+            "camera": [
+              -0.7305269393249267,
+              0,
+              0.682883878064605,
+              0,
+              0.19916896790863928,
+              0.956522477904258,
+              0.21306447729761427,
+              0,
+              -0.6531937791672252,
+              0.291658617674668,
+              -0.6987654381788924,
+              0,
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2,
+              1
+            ],
+            "projection": [
+              1.1532959108883543,
+              0,
+              0,
+              0,
+              0,
+              2.050303841579296,
+              0,
+              0,
+              0,
+              0,
+              -1.0000500025001249,
+              -1,
+              0,
+              0,
+              -0.120006000300015,
+              0
+            ],
+            "eye": [
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2
+            ],
+            "target": [
+              3,
+              0.69,
+              -27.6
+            ],
+            "sky": "kloofendal_38d_partly_cloudy_puresky",
+            "exposure": 1,
+            "sun": [
+              -0.5275364126539664,
+              0.6140215589310384,
+              -0.5870969753729627
+            ],
+            "wind": 0.8,
+            "wetness": 0.85,
+            "drawCalls": 1036,
+            "triangles": 22609754
+          },
+          "slices": {
+            "primary": {
+              "file": "tideline-wet-authored-primary.f16",
+              "sha256": "6def68b55c3523c1e677c0c636e0a9b497950411d6e4c32524a4d33ab66f6260"
+            },
+            "lit": {
+              "file": "tideline-wet-authored-lit.f16",
+              "sha256": "2ef7740f934102af820f5e0fbdb2eec26962810ed9d2ca83f83df9c08065b005"
+            },
+            "transport": {
+              "file": "tideline-wet-authored-transport.f16",
+              "sha256": "10fcecab726dfa419bd92f71794f4d11641a9ff96bb0e81e943d39fc1ac53f66"
+            },
+            "normal": {
+              "file": "tideline-wet-authored-normal.f16",
+              "sha256": "1923e2bace599f18736c18d78c1fb0a4d6a3dd533ad029f0f1b4e44892050948"
+            },
+            "velocity": {
+              "file": "tideline-wet-authored-velocity.f16",
+              "sha256": "398cffbb5c2e6e6bd02db2c681b7e071c68c5b6459057b24fb133e32bca0642a"
+            }
+          },
+          "image": {
+            "file": "tideline-wet-authored.png",
+            "sha256": "990817dcda60c18890652b69bb551b055ffe51b41f5121aca4cb84dc706dd3aa"
+          }
+        },
+        "surfaceZero": {
+          "state": {
+            "camera": [
+              -0.7305269393249267,
+              0,
+              0.682883878064605,
+              0,
+              0.19916896790863928,
+              0.956522477904258,
+              0.21306447729761427,
+              0,
+              -0.6531937791672252,
+              0.291658617674668,
+              -0.6987654381788924,
+              0,
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2,
+              1
+            ],
+            "projection": [
+              1.1532959108883543,
+              0,
+              0,
+              0,
+              0,
+              2.050303841579296,
+              0,
+              0,
+              0,
+              0,
+              -1.0000500025001249,
+              -1,
+              0,
+              0,
+              -0.120006000300015,
+              0
+            ],
+            "eye": [
+              -1.299999999999998,
+              2.6099999999999994,
+              -32.2
+            ],
+            "target": [
+              3,
+              0.69,
+              -27.6
+            ],
+            "sky": "kloofendal_38d_partly_cloudy_puresky",
+            "exposure": 1,
+            "sun": [
+              -0.5275364126539664,
+              0.6140215589310384,
+              -0.5870969753729627
+            ],
+            "wind": 0.8,
+            "wetness": 0.85,
+            "drawCalls": 1036,
+            "triangles": 22609754
+          },
+          "slices": {
+            "primary": {
+              "file": "tideline-wet-zero-primary.f16",
+              "sha256": "c3b7abf991d9bee523e88a7bcbeeede4a10911798dd7421fedb0665ad8303cf7"
+            },
+            "lit": {
+              "file": "tideline-wet-zero-lit.f16",
+              "sha256": "1c51b18dad7df834b6dc9ba6290010d52919b75ab38478c569809612137311f0"
+            },
+            "transport": {
+              "file": "tideline-wet-zero-transport.f16",
+              "sha256": "10fcecab726dfa419bd92f71794f4d11641a9ff96bb0e81e943d39fc1ac53f66"
+            },
+            "normal": {
+              "file": "tideline-wet-zero-normal.f16",
+              "sha256": "1923e2bace599f18736c18d78c1fb0a4d6a3dd533ad029f0f1b4e44892050948"
+            },
+            "velocity": {
+              "file": "tideline-wet-zero-velocity.f16",
+              "sha256": "398cffbb5c2e6e6bd02db2c681b7e071c68c5b6459057b24fb133e32bca0642a"
+            }
+          },
+          "image": {
+            "file": "tideline-wet-zero.png",
+            "sha256": "1e637de499366a80fa09124fea532e3bafea9ccc1b06d0865b53dcba83dea94e"
+          }
+        }
+      }
+    }
+  },
+  "engineBundles": [
+    "0d99ec38b531a0935c13b11862c1ed78b5e0865bd1bf1c947714b7f841382459",
+    "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b"
+  ]
+}

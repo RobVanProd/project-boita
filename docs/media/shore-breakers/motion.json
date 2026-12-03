@@ -1,0 +1,65 @@
+{
+  "status": "PASSED",
+  "startedAt": "2026-12-03T17:18:19.745Z",
+  "commit": "d1c0706a343cef6be82ef2d7657b63ebb564c213",
+  "sourceDirty": false,
+  "sourceHashes": {
+    "src/water/index.ts": "261003438d70b8252d7687bcd43a305b5b15365555e50354723c2020b9d1de5d",
+    "src/water/material.ts": "d26501533905ca9172aa86c747df65ddc7f9362aab88682213560d1ef8ff3418",
+    "src/water/shore-wash.ts": "fd903254d639c3646a17b1c6eca396c28765a76b18c426283eb7e947df840aa8",
+    "src/water/waves.ts": "8bca7176651ee698694325d37849011a3018c7b9eb3eb1d4f5a9f1f83916a7cc",
+    "package-lock.json": "67fc56da0ea5b50eeaadec839e61c36ee0e8506246484cdcf7a604b862f95f2e",
+    "bench/custom-motion-audit.ts": "4aaa09eac337b1dd1c711f33e3f996259fea6ef68d2879ed158ba81907283c4f"
+  },
+  "sourceHashesAfter": {
+    "src/water/index.ts": "261003438d70b8252d7687bcd43a305b5b15365555e50354723c2020b9d1de5d",
+    "src/water/material.ts": "d26501533905ca9172aa86c747df65ddc7f9362aab88682213560d1ef8ff3418",
+    "src/water/shore-wash.ts": "fd903254d639c3646a17b1c6eca396c28765a76b18c426283eb7e947df840aa8",
+    "src/water/waves.ts": "8bca7176651ee698694325d37849011a3018c7b9eb3eb1d4f5a9f1f83916a7cc",
+    "package-lock.json": "67fc56da0ea5b50eeaadec839e61c36ee0e8506246484cdcf7a604b862f95f2e",
+    "bench/custom-motion-audit.ts": "4aaa09eac337b1dd1c711f33e3f996259fea6ef68d2879ed158ba81907283c4f"
+  },
+  "changedSources": [],
+  "evidenceClass": "NATIVE_GPU_CORRECTNESS_DIAGNOSTIC",
+  "hardwareGate": "BLOCKED",
+  "realtimePerformance": null,
+  "adapter": {
+    "vendor": "amd",
+    "description": "D3D12 driver version 32.0.32029.2010"
+  },
+  "width": 32,
+  "height": 32,
+  "productionNodes": "createWater(layout) wave positions and surface foam coverage, attached to small plain-Mesh probes",
+  "waterFrozen": {
+    "count": 622,
+    "xMin": 0,
+    "xMax": 0,
+    "yMin": 0,
+    "yMax": 0,
+    "maxAbs": 0
+  },
+  "waterMoving": {
+    "count": 623,
+    "xMin": 0,
+    "xMax": 0,
+    "yMin": -0.007511138916015625,
+    "yMax": 0.0059490203857421875,
+    "maxAbs": 0.007511138916015625
+  },
+  "waterExpectedYRange": [
+    -0.007682672015395298,
+    0.006106872518572004
+  ],
+  "shorelineFoam": {
+    "analysedPixels": 1024,
+    "coveredPixels": 59,
+    "maximumCoverage": 0.45821720361709595,
+    "frozenAbsoluteChange": 0,
+    "movingAbsoluteChange": 0.45821720361709595,
+    "soughtAbsoluteChange": 0,
+    "mixedAbsoluteChange": 0
+  },
+  "tolerance": 0.00001,
+  "errors": [],
+  "passed": true
+}
