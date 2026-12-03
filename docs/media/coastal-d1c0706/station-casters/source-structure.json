@@ -1,0 +1,166 @@
+[
+  {
+    "name": "Sea grape: leaves",
+    "pass": "street 0",
+    "pose": 1,
+    "lateDescriptor": "91d57f9e69ff37a5dea1705b5575e6880698e757c33f15d0afc9b2cb2e86b7b9",
+    "controls": [
+      {
+        "pass": "street 1",
+        "earlyDescriptor": "2c89deec3577f9a94a9876824707b2049def241ba65bc56a088957a278e59f66",
+        "slot": "1:6",
+        "oldName": "NodeBuffer_1318335",
+        "newName": "NodeBuffer_1338823",
+        "type": "array< mat4x4<f32>, 5 >",
+        "offset": 0,
+        "vertexBefore": "3ec7f5a6c17aa64f819528554b3aa35bb1b465e341e8d034e443827311fbc43c",
+        "vertexAfter": "92358f681303cb9005098395e0c6815890cadda7f389aa63b029793ec282c481",
+        "renamedOccurrences": 25
+      },
+      {
+        "pass": "street 2",
+        "earlyDescriptor": "46736d4111043bbf5cdcb340caa662a5f9d03bb30225aefa25e793407e4ca51f",
+        "slot": "1:6",
+        "oldName": "NodeBuffer_1329201",
+        "newName": "NodeBuffer_1338823",
+        "type": "array< mat4x4<f32>, 5 >",
+        "offset": 0,
+        "vertexBefore": "0f134e55f3e1b0148b39978ddeb7e422ce230446f3dca8310e3b32e442eefbcd",
+        "vertexAfter": "92358f681303cb9005098395e0c6815890cadda7f389aa63b029793ec282c481",
+        "renamedOccurrences": 25
+      }
+    ]
+  },
+  {
+    "name": "Rooted roadside turf",
+    "pass": "cabin",
+    "pose": 113,
+    "lateDescriptor": "dff2585a90c74434fef6e40e2c2cbe502224b7c4656d78a11c25a655177f1971",
+    "controls": [
+      {
+        "pass": "street 0",
+        "earlyDescriptor": "c02b0a41cc28e90cef6e28439a062658abed6dcd926d6b0a868758c1d31fe1ea",
+        "slot": "1:6",
+        "oldName": "NodeBuffer_309679",
+        "newName": "NodeBuffer_1340032",
+        "type": "array< mat4x4<f32>, 1 >",
+        "offset": 0,
+        "vertexBefore": "cd257f381f0dc05e047055a49755da4e8940e2df9a1ce86a95729ad366d7bad1",
+        "vertexAfter": "9c30d48657a38c72484d0f0f14ac74ec11a04b18be424393ec2e7a15c7d3ebb5",
+        "renamedOccurrences": 25
+      },
+      {
+        "pass": "street 1",
+        "earlyDescriptor": "6cc83ba5ec4acc46f8a0b22ff2cbc19b1f61eac5a510073e6436c89315694484",
+        "slot": "1:6",
+        "oldName": "NodeBuffer_333805",
+        "newName": "NodeBuffer_1340032",
+        "type": "array< mat4x4<f32>, 1 >",
+        "offset": 0,
+        "vertexBefore": "885aee8207f5b0dcc8bb3335d64ae8beaaba3b1c7957818da712c700820687b4",
+        "vertexAfter": "9c30d48657a38c72484d0f0f14ac74ec11a04b18be424393ec2e7a15c7d3ebb5",
+        "renamedOccurrences": 25
+      },
+      {
+        "pass": "street 2",
+        "earlyDescriptor": "1b8eff6cd62a89228b78151975fe5d93c10df42ec78f9c51043c356fc40e85cd",
+        "slot": "1:6",
+        "oldName": "NodeBuffer_358146",
+        "newName": "NodeBuffer_1340032",
+        "type": "array< mat4x4<f32>, 1 >",
+        "offset": 0,
+        "vertexBefore": "c9e1efddabb81154336504dbf3c733ddeb8b3866db7eb495b74e9ac02f18cf8c",
+        "vertexAfter": "9c30d48657a38c72484d0f0f14ac74ec11a04b18be424393ec2e7a15c7d3ebb5",
+        "renamedOccurrences": 25
+      }
+    ]
+  },
+  {
+    "name": "Coastal live oak: leaves",
+    "pass": "cabin",
+    "pose": 113,
+    "lateDescriptor": "939d96984b985712e7e2ad2816be084d247f9c0c7580a9c1ac5d7b69b23cb5cb",
+    "controls": [
+      {
+        "pass": "street 0",
+        "earlyDescriptor": "60a9f94b9666f61d1cc73a296649fbc7ace06e0a90299d2bdb843aafb2ed86ea",
+        "slot": "1:6",
+        "oldName": "NodeBuffer_298198",
+        "newName": "NodeBuffer_1340479",
+        "type": "array< mat4x4<f32>, 1 >",
+        "offset": 0,
+        "vertexBefore": "a5d9bd3fc49ec19abdae3c2c1954806d7dc0a6f7796361214110c7c91abe027c",
+        "vertexAfter": "21bd9dbe112cf0bdee5cc10eaad2e7e4463ce659080b18056bbbbc8602040d4a",
+        "renamedOccurrences": 25
+      },
+      {
+        "pass": "street 1",
+        "earlyDescriptor": "544e955e049cfb5f5461ecf929f805cd64a396f520158392ebe4751460d38e46",
+        "slot": "1:6",
+        "oldName": "NodeBuffer_322354",
+        "newName": "NodeBuffer_1340479",
+        "type": "array< mat4x4<f32>, 1 >",
+        "offset": 0,
+        "vertexBefore": "af519dfe535dc32823ca793320bc5dd303369f00aab7ff3ccbcdcbc934395fac",
+        "vertexAfter": "21bd9dbe112cf0bdee5cc10eaad2e7e4463ce659080b18056bbbbc8602040d4a",
+        "renamedOccurrences": 25
+      },
+      {
+        "pass": "street 2",
+        "earlyDescriptor": "ef07fe9612e3e55d10211aa944257d9283ee1b173dd955c7564a65907bd0ed56",
+        "slot": "1:6",
+        "oldName": "NodeBuffer_346719",
+        "newName": "NodeBuffer_1340479",
+        "type": "array< mat4x4<f32>, 1 >",
+        "offset": 0,
+        "vertexBefore": "c2db3ddcabe073e592fa082c2a4f227d6f57dab2f729eddff495a736d6392893",
+        "vertexAfter": "21bd9dbe112cf0bdee5cc10eaad2e7e4463ce659080b18056bbbbc8602040d4a",
+        "renamedOccurrences": 25
+      }
+    ]
+  },
+  {
+    "name": "Coastal live oak: wood",
+    "pass": "cabin",
+    "pose": 113,
+    "lateDescriptor": "0ade546c50c8635ebe277edd64364aea5765fca24bea4cf7873ddee2e5f9f257",
+    "controls": [
+      {
+        "pass": "street 0",
+        "earlyDescriptor": "90cf5586564f17f62b04f3ca910e6bd3be89df5eaac13a003c38d5c9a890b68e",
+        "slot": "1:5",
+        "oldName": "NodeBuffer_294519",
+        "newName": "NodeBuffer_1340916",
+        "type": "array< mat4x4<f32>, 1 >",
+        "offset": 0,
+        "vertexBefore": "e0290295783e66104d7ccd0f4de8160ccdd20e802b3f2525c938d599f2c9daf8",
+        "vertexAfter": "aa9cd6226807b3fa6d4f8e09531c3406c1ef116cba4982f4294b56f79a313fee",
+        "renamedOccurrences": 25
+      },
+      {
+        "pass": "street 1",
+        "earlyDescriptor": "ccd8bca17272f1268d6d38bb7475048b965ba843d934251d60f84268787fac91",
+        "slot": "1:5",
+        "oldName": "NodeBuffer_318756",
+        "newName": "NodeBuffer_1340916",
+        "type": "array< mat4x4<f32>, 1 >",
+        "offset": 0,
+        "vertexBefore": "3b131f248b9c4535a555e1d7a7bd67fc246310afdba58e0b583baefa704e0853",
+        "vertexAfter": "aa9cd6226807b3fa6d4f8e09531c3406c1ef116cba4982f4294b56f79a313fee",
+        "renamedOccurrences": 25
+      },
+      {
+        "pass": "street 2",
+        "earlyDescriptor": "27f20a001930ad595252d9764b4362e13d0748e41dcc114aaffc59163255b57b",
+        "slot": "1:5",
+        "oldName": "NodeBuffer_343121",
+        "newName": "NodeBuffer_1340916",
+        "type": "array< mat4x4<f32>, 1 >",
+        "offset": 0,
+        "vertexBefore": "9543b453c9dc8643326117662bcba7c7664e7497eb51df0056eb48c691b5d58f",
+        "vertexAfter": "aa9cd6226807b3fa6d4f8e09531c3406c1ef116cba4982f4294b56f79a313fee",
+        "renamedOccurrences": 25
+      }
+    ]
+  }
+]

@@ -7,6 +7,8 @@ import path from 'node:path';
 import {classifyLateCasters} from './station-caster-programs.mjs';
 import {installTerrainPrewarm} from './startup-beauty/terrain-prewarm.mjs';
 import {installWindshieldYield,resolveWindshieldYield} from './startup-beauty/windshield-yield.mjs';
+import {registerInstanceAliases,aliasSpec,installInstanceAliases} from './station-instance-alias.mjs';
+import {installStationDepthReadback} from './station-shadow-depth.mjs';
 
 const source = 'd1c0706a343cef6be82ef2d7657b63ebb564c213';
 const bundle = 'bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b';
@@ -23,15 +25,20 @@ export function stationCasterRunner(original,options={source,bundle}) {
   replaceOnce("from './submission-instrument.mjs'",'from '+literal('submission-instrument.mjs'));
   replaceOnce("new URL('./station-replay.json',import.meta.url)",'new URL('+literal('station-replay.json')+')');
   const scripts=[];
+  const beforeInstruments=options.alias?'('+installInstanceAliases.toString()+')('+JSON.stringify(options.alias)+','+!!options.active+');':'';
+  if (options.alias) scripts.push('('+installStationDepthReadback.toString()+')();');
   if (options.location) scripts.push('('+installWindshieldYield.toString()+')('+JSON.stringify(options.location)+');');
   if (options.replay) scripts.push('('+installTerrainPrewarm.toString()+')('+JSON.stringify(options.replay)+',true);');
   replaceOnce('  await page.goto(url.href',`  await page.addInitScript({content:
-    '(' + installPipelineIdentities.toString() + ')();(' + installStationCasterPrograms.toString() + ')(${!!options.exportSources});' + ${JSON.stringify(scripts.join('\n'))}});
+    ${JSON.stringify(beforeInstruments)}+'(' + installPipelineIdentities.toString() + ')();(' + installStationCasterPrograms.toString() + ')(${!!options.exportSources});' + ${JSON.stringify(scripts.join('\n'))}});
   await page.goto(url.href`);
   replaceOnce('    window.__submissionStep=i=>{','    window.__submissionStep=i=>{\n      window.__stationCasterPrograms.enter(i);');
+  if (options.alias) replaceOnce('        witnesses.push(window.__submissionState());',
+    '        witnesses.push(window.__submissionState()); await window.__readStationShadowDepth(i);');
   replaceOnce('    await new Promise(requestAnimationFrame);\n    observer?.disconnect();',`    window.__casterResult=await window.__stationCasterPrograms.finish();
     if(window.__terrainPrewarmReceipt) window.__casterResult.prewarm=await window.__terrainPrewarmReceipt();
     window.__casterResult.windshieldYield=window.__windshieldGeometryYield;
+    if(window.__stationAliasReceipt) {window.__casterResult.alias=window.__stationAliasReceipt;window.__casterResult.depth=window.__stationDepthRows;}
     await new Promise(requestAnimationFrame);
     observer?.disconnect();`);
   replaceOnce('  if(errors.length)throw Error',`  if (bundle!==${JSON.stringify(options.bundle)} || settings.commit!==${JSON.stringify(options.source)})
@@ -73,13 +80,20 @@ async function run() {
   if (!output || !url) throw Error('Usage: node bench/transport/station-caster-trial.mjs URL OUTPUT');
   const options={source,bundle};
   if (mode) {
-    if (!['sources','replay'].includes(mode) || !/^[a-f0-9]{40}$/.test(buildSource??'') || !/^[a-f0-9]{64}$/.test(buildBundle??''))
-      throw Error('Pass sources|replay SOURCE_SHA BUNDLE_SHA [VERIFIED_SOURCE_OUTPUT]');
+    if (!['sources','replay','alias-control','alias-test'].includes(mode) || !/^[a-f0-9]{40}$/.test(buildSource??'') || !/^[a-f0-9]{64}$/.test(buildBundle??''))
+      throw Error('Pass sources|replay|alias-control|alias-test SOURCE_SHA BUNDLE_SHA [VERIFIED_SOURCE_OUTPUT]');
     Object.assign(options,{source:buildSource,bundle:buildBundle,exportSources:mode==='sources'});
     options.location=await resolveWindshieldYield(url,buildBundle);
     if (mode==='replay') {
       const load=async file=>JSON.parse(await readFile(path.join(sourceFolder,file)));
       options.replay=selectReplay(await load('caster-findings.json'),await load('caster-programs.json'),options);
+    }
+    if (mode.startsWith('alias-')) {
+      const load=async file=>JSON.parse(await readFile(path.join(sourceFolder,file)));
+      const findings=await load('caster-findings.json'),raw=await load('caster-programs.json');
+      selectReplay(findings,raw,options);
+      options.alias=aliasSpec(registerInstanceAliases(findings.rows,raw));
+      options.active=mode==='alias-test';
     }
   }
   const repo=fileURLToPath(new URL('../../',here));
@@ -100,6 +114,18 @@ async function run() {
   const findings={source:options.source,bundle:options.bundle,matchedPoses:120,rows};
   if (mode && !raw.windshieldYield?.yields?.length) throw Error('Missing verified windshield preparation boundary');
   if (mode==='sources') selectReplay(findings,raw,options);
+  if (mode?.startsWith('alias-')) {
+    const receipt=raw.alias;
+    for(const {name} of options.alias) {
+      const pipelines=receipt.pipelines.filter(p=>p.name===name);
+      const modules=receipt.modules.filter(p=>p.name===name);
+      if(pipelines.length!==1 || pipelines[0].handleReused!==options.active ||
+         !modules.length || modules.some(m=>m.reused!==options.active))
+        throw Error('Unverified native module/pipeline control: '+name);
+    }
+    if(raw.depth.length!==9) throw Error('Incomplete transition depth readback');
+    findings.alias=receipt;findings.depth=raw.depth;
+  }
   if (mode==='replay') {
     findings.replay=options.replay.map(recipe=>{
       const row=rows.find(r=>r.request.descriptor===recipe.descriptor);

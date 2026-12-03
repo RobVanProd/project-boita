@@ -39,8 +39,12 @@ export function installStationCasterPrograms(exportSources=false) {
       if (!d.label?.startsWith(prefix)) return result;
       const id = requests.length;
       requests.push({id, label:d.label, method:name, requestedAt:performance.now(), pose, caster:caster()});
-      if (name === 'createRenderPipelineAsync') result.then(h=>handles.set(h,id),()=>{});
-      else handles.set(result,id);
+      function register(h) {
+        if (!handles.has(h)) handles.set(h,[id]);
+        else handles.get(h).push(id);
+      }
+      if (name === 'createRenderPipelineAsync') result.then(register,()=>{});
+      else register(result);
       return result;
     });
   }
@@ -71,8 +75,16 @@ export function installStationCasterPrograms(exportSources=false) {
     for (const method of ['draw','drawIndexed','drawIndirect','drawIndexedIndirect']) {
       wrap(proto,method,native=>function(...args) {
         const r = native.apply(this,args);
-        const id = bound.get(this);
-        if (id === undefined) return r;
+        const ids = bound.get(this);
+        if (!ids) return r;
+        let id=ids[0];
+        if (ids.length>1 && context) {
+          // A benchmark-only alias can bind one physical handle for two cameras.
+          // Resolve the ordinary logical draw using the observed originating object and camera.
+          const requested=ids.find(i=>requests[i].pose!==null && requests[i].caster?.objectId===context[0].id &&
+            requests[i].caster.cameraId===context[3]?.uuid);
+          if (requested!==undefined) id=requested;
+        }
         const phase = pose === null ? (app ? 'startup-after-fixture' : 'startup-before-fixture') : 'replay';
         if (phase === 'startup-after-fixture' && context) {
           const key = [id,context[0].id,context[3].id,app.renderer.getRenderTarget()?.uuid].join('/');
