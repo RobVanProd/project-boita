@@ -59,12 +59,20 @@ test('grass coverage comes from more narrow blades instead of enlarged leaf geom
   for (const tall of [false, true]) {
     const geometry = makeGrass(193, tall), positions = geometry.getAttribute('position');
     try {
-      for (let i = 0; i < positions.count; i += 5) {
+      for (let i = 0; i < positions.count; i += tall ? 7 : 5) {
         const left = new Vector3().fromBufferAttribute(positions, i + 2), right = new Vector3().fromBufferAttribute(positions, i + 3);
         const width = left.distanceTo(right);
         assert.ok(width >= .0099 && width <= .0191, `blade width ${width}m must stay physically small`);
         assert.equal(positions.getY(i), 0); assert.equal(positions.getY(i + 1), 0);
+        if (tall) {
+          const base = new Vector3().fromBufferAttribute(positions, i)
+            .lerp(new Vector3().fromBufferAttribute(positions, i + 1), .5);
+          const mid = left.clone().lerp(right, .5).sub(base);
+          const tip = new Vector3().fromBufferAttribute(positions, i + 6).sub(base);
+          assert.ok(mid.cross(tip).length() > .001, 'dune blades should bend rather than run in a straight line');
+        }
       }
+      if (tall) assert.equal(geometry.getIndex()!.count / 3, 30);
     } finally { geometry.dispose(); }
   }
 });
