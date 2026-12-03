@@ -1,0 +1,38 @@
+# Station shadow caster registration
+
+At station pose 113 the moving coupe enters the seven-metre range of the driver cabin's close solar shadow. The shipping visibility method switches the shadow map's automatic update on at that pose. An earlier native station audit requested three vegetation shadow pipelines at exactly the same pose. This gives a specific explanation to test for the three late compilations in the d1c0706 capture. [Native timing and its limits](STATION_FIRST_USE_ATTRIBUTION.md)
+
+| Station pose | Camera to cabin centre | Close-shadow weight | Automatic update |
+| ---: | ---: | ---: | --- |
+| 0 | 36.8712 m | 0 | Off |
+| 112 | 7.1430 m | 0 | Off |
+| 113 | 6.9809 m | 0.00955 | On |
+| 114 | 6.8288 m | 0.08561 | On |
+| 119 | 6.2235 m | 0.38827 | On |
+
+The CPU replay used the production traffic spline and cabin visibility method with the registered 1080p camera. Seven of 120 poses switch the light on. The visibility, vehicle placement, route, layout and replay source files in this checkout match d1c0706. This test measures eligibility to update the map. The native capture still needs to identify the shader that a given mesh used. [Executable replay](../bench/transport/station-cabin-activation.mjs)
+
+| Predicted first requester | Earlier application pose and label | d1c0706 GPU service start pose and label | DXC wall time |
+| --- | --- | --- | ---: |
+| Sea grape foliage, near street cascade | 1, `_1249` | 1, `_1273` | 24.568 ms |
+| Rooted roadside turf, proposed close cabin map | 113, `_1281` | 113, `_1305` | 23.940 ms |
+| Coastal live oak foliage, proposed close cabin map | 113, `_1281` | 114, `_1305` | 23.437 ms |
+| Coastal live oak wood, proposed close cabin map | 113, `_1280` | 115, `_1304` | 28.163 ms |
+
+The f701906 registered traversal and the 30d509d settled-draw trial both reported these four names in this order after pose zero. The earlier tracer saw a second shadow scene with light ID 7216 for the final three. The frozen f701906 default view recorded zero new shadow pipeline requests after pose zero. Three.js assigns a material ID to the pipeline label. Two rows share a label, so their exact descriptor and individual native shader identity still need a current draw witness. Native compilation may begin several poses after the application request. The ordinary 100 ms interval remains unattributed. [Earlier registered route](media/interactive-performance/f701906/first-use/registered-trace.json.gz) · [Earlier settled trial](media/interactive-performance/f701906/first-use/candidate-trace.json.gz) · [Earlier default camera](media/interactive-performance/f701906/first-use/default-trace.json.gz)
+
+## Registered native test
+
+Run the following commands from the checkout. The final command requires the private fleet installed in the pinned clean d1c0706 preview, hardware Chrome and an exclusive foreground GPU slot. It creates a diagnostic capture and no acceptance timing.
+
+```sh
+node --test bench/transport/station-caster-programs.test.mjs
+node --import tsx bench/transport/station-cabin-activation.mjs
+node bench/transport/station-caster-trial.mjs http://127.0.0.1:5211 bench/results/station-caster-programs
+```
+
+The runner reads the existing registered recorder from Git blob `4b497d5b223f66277239bbb50503422982f159c7` into its own ignored directory. It requires the original production source and bundle digest and checks all 120 camera, fleet and detail witnesses against the original first traversal. It identifies registered shadow passes by equality of both the depth target and the light's camera. It records actual encoded draw calls, the original material and geometry, and the full pipeline descriptor hash. The hash covers vertex and fragment WGSL, layout, stage options and fixed-function state. Startup GPU bindings are visible from navigation. The renderer supplies authored mesh identity immediately after its first draw, in time for the ordinary settled draw. Object and light IDs identify objects within one process. Cross-launch comparison uses shader hashes and authored geometry names. [Recorder](../bench/transport/station-caster-programs.mjs) · [Driver](../bench/transport/station-caster-trial.mjs)
+
+Inspect every late request in `caster-findings.json`, including unexpected casters and unmatched lights. Accept the proposed association only when the four actual draw witnesses agree with the mesh and pass named above. Use `earlierIdenticalDraws` to check whether any of the complete descriptors already issued a draw before control. `settledStatesOfCaster` lists the earlier passes and differing descriptor components for that same live object.
+
+If an exact descriptor was already used, investigate duplicate pipeline creation or deferred native compilation first. If the near street cascade already draws the exact sea-grape state on another handle, that existing draw provides a candidate for handle reuse. If the three late descriptors belong to the newly active cabin map and have no startup witness, test replaying just those registered descriptors asynchronously during existing windshield preparation. That experiment must verify that the actual road draws consume the prepared handles. It needs a separate uninstrumented cold/warm first traversal, unchanged camera and fleet hashes, and incremental startup timing. The ordinary lighting gate, camera, steady-state draw count and ready signal stay part of the control. No runtime intervention has been tested in this registration.
