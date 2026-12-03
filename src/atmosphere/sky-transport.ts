@@ -1,6 +1,6 @@
 import { DataTexture, RedFormat, LinearFilter, Vector3 } from 'three';
 import type { Node } from 'three/webgpu';
-import { cameraPosition, exp, float, fog, positionWorld, texture, uniform, vec2, vec3 } from 'three/tsl';
+import { Fn, If, cameraPosition, exp, float, fog, mix, positionWorld, smoothstep, texture, uniform, uniformArray, uint, vec2, vec3 } from 'three/tsl';
 import transfer from '../../assets/sky-transport.json';
 import type { Weather } from '../core/types';
 
@@ -11,6 +11,8 @@ export class SkyTransport {
   private sunRGB=uniform(new Vector3(1,1,1));
   private extinction=uniform(0);
   private horizon=Array.from({length:8},()=>uniform(new Vector3()));
+  private downwardCoefficients=Array.from({length:15},()=>new Vector3());
+  private downwardAirlight=uniformArray(this.downwardCoefficients);
   readonly skyIrradiance=new Vector3();
   readonly sunNode;
   readonly fogNode;
@@ -28,8 +30,28 @@ export class SkyTransport {
       const a=i*Math.PI/4, weight=ray.dot(vec2(Math.cos(a),Math.sin(a))).max(0).pow(8);
       scattered=scattered.add(this.horizon[i].mul(weight));weights=weights.add(weight);
     }
-    const airlight=scattered.div(weights.max(.0001));
-    const transmission=exp(view.length().mul(this.extinction).negate());
+    const distance=view.length().toVar();
+    const downward=view.y.negate().div(distance.max(.0001)).clamp().toVar();
+    const airlight=Fn(()=>{
+      const result=vec3(0).toVar();
+      If(downward.lessThan(.45),()=>{
+        result.assign(scattered.div(weights.max(.0001)));
+      });
+      If(downward.greaterThan(.04),()=>{
+        // The low-frequency directional field fits in an existing uniform
+        // group even when the surface uses every sampled texture binding.
+        const row=downward.mul(4).toVar();
+        const first=uint(row.floor()).mul(3).toVar();
+        const second=first.add(3).min(12).toVar();
+        const ring=(offset:Node)=>this.downwardAirlight.element(offset)
+          .add(this.downwardAirlight.element(offset.add(1)).mul(ray.x))
+          .add(this.downwardAirlight.element(offset.add(2)).mul(ray.y));
+        const overGround=mix(ring(first),ring(second),row.fract()).max(0);
+        result.assign(mix(result,overGround,smoothstep(.04,.45,downward)));
+      });
+      return result;
+    })();
+    const transmission=exp(distance.mul(this.extinction).negate());
     this.fogNode=fog(airlight,transmission.oneMinus());
   }
   /** Same UNORM samples, clamped footprint and texel centres as the material sun. */
@@ -46,6 +68,17 @@ export class SkyTransport {
     this.direction.value.copy(sunDirection);this.sunRGB.value.copy(sunRGB);
     this.skyIrradiance.fromArray(data.skyIrradiance).multiply(tint).multiplyScalar(skyScale);
     for(let i=0;i<8;i++)this.horizon[i].value.fromArray(data.horizon[i]).multiply(tint).multiplyScalar(skyScale);
+    for(const [row,ring] of data.downwardAirlight.entries()){
+      const mean=this.downwardCoefficients[row*3].set(0,0,0);
+      const cosine=this.downwardCoefficients[row*3+1].set(0,0,0);
+      const sine=this.downwardCoefficients[row*3+2].set(0,0,0);
+      for(const [sector,rgb] of ring.entries()){
+        const a=sector*Math.PI/4, radiance=new Vector3().fromArray(rgb).multiply(tint).multiplyScalar(skyScale);
+        mean.addScaledVector(radiance,1/8);
+        cosine.addScaledVector(radiance,Math.cos(a)/4);
+        sine.addScaledVector(radiance,Math.sin(a)/4);
+      }
+    }
     const pixels=this.cloud.image.data as Uint8Array;
     data.cloudRatio.forEach((v,i)=>{pixels[i]=Math.round(Math.max(0,Math.min(2,v))*127.5);});
     this.cloud.needsUpdate=true;this.extinction.value=density;

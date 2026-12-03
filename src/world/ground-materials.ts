@@ -40,11 +40,14 @@ export function asphaltFinish(use:'lane'|'turn'|'repair'|'yard'|'cut',wetness:No
   const dryRough=mix(fine.b,broad.b,yard?mineral.mul(.37).add(.6):float(.20)).sub(polishing.mul(.105)).add(dust.mul(.035));
   // Lower, burnished wheel tracks retain a more continuous film than raised grit.
   const film=wetness.mul(float(.63).add(polishing.mul(.27)).sub(dust.mul(.15)).sub(stain.mul(.20))).clamp();
+  // Damp aggregate in the parking bays keeps more of its scanned slope
+  // distribution. Retain the absorbed moisture and reduce surface smoothing.
+  const opticalFilm=yard?film.mul(.5):film;
   const dryBase=base.mul(yard?.78:.67).mul(dryTone);
   const dryColor=yard?dryBase:mix(dryBase,dryBase.mul(vec3(1.15,1.11,1.02)),dust);
   mat.colorNode=dryColor.mul(film.mul(-.44).add(1));
-  mat.roughnessNode=mix(dryRough,float(.185),film).clamp(.16,.99);
-  const n=scanNormal(fine).xy.mul(mineral.mul(-.40).add(.75)).add(scanNormal(broad).xy.mul(mineral.mul(.44).add(.26))).mul(polishing.mul(-.25).add(1)).mul(film.mul(-.38).add(1));
+  mat.roughnessNode=mix(dryRough,float(.185),opticalFilm).clamp(.16,.99);
+  const n=scanNormal(fine).xy.mul(mineral.mul(-.40).add(.75)).add(scanNormal(broad).xy.mul(mineral.mul(.44).add(.26))).mul(polishing.mul(-.25).add(1)).mul(opticalFilm.mul(-.38).add(1));
   let relief=n;
   if(yard) {
     // Paint follows the same pavement surface. The pinned mask records broken
@@ -54,7 +57,7 @@ export function asphaltFinish(use:'lane'|'turn'|'repair'|'yard'|'cut',wetness:No
     const cover=texture(serviceYardPaintTexture(),st).r;
     const pigment=new Color('#'+strip.binderSRGB),paint=vec3(pigment.r,pigment.g,pigment.b);
     mat.colorNode=mix(mat.colorNode,paint.mul(wetness.mul(-.24).add(1)),cover);
-    mat.roughnessNode=mix(mat.roughnessNode,mix(float(.88),float(.29),wetness),cover);
+    mat.roughnessNode=mix(mat.roughnessNode,mix(float(.88),float(.29),wetness.mul(.5)),cover);
     relief=n.mul(cover.mul(-.17).add(1));
   }
   mat.normalNode=normalMap(vec3(relief,1).normalize().mul(.5).add(.5));
