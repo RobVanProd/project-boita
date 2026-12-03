@@ -110,7 +110,7 @@ def build(folder, out, texture_out=None, car_overhand=False):
         # the two proximal links to a chosen distal approach, at donor lengths.
         thumb_base = palm(joint('finger1-1'))
         lengths = [np.linalg.norm(joint(f'finger1-{i}', 'tail') - joint(f'finger1-{i}')) for i in (1,2,3)]
-        thumb_tip = np.array([-.022, .052, -.014])
+        thumb_tip = np.array([-.016, .047, -.008])
         thumb_ip = thumb_tip - lengths[2] * unit(np.array([.55,.60,.58]))
         line = thumb_ip - thumb_base
         reach = np.linalg.norm(line)
