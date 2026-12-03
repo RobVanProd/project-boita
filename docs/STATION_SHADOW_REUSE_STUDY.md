@@ -14,6 +14,10 @@ Increasing vegetation cell width previously changed reflected pixels. Parked-whe
 
 ## Read-only native registration
 
+The workstation's ordinary `:5214` entry `/assets/index-m7CaU1CN.js` was verified over HTTP before either observer launched. It contains 1,786,918 bytes and has SHA-256 `b56dda425bfb603dbddef944f95e6053f893924a55b5262b32662e7995e667ae`. Its last native runtime identity was clean source `b8960cf8543b3be2235a76d3cd5916a31a4d6e56`. At registration, main `d07f8dfbfc35d2d881692d65b80ae5123e3d7513` had the identical production source tree `4b7ae90af4caebed7d32b7132d10f9b908214527`, public tree `35adfc4a1c6b10ec4aeff3f84a014f6403b623f4`, HTML, package manifest, lockfile and Vite configuration.
+
+The archived 120-pose control contains 33,314 near, 40,920 middle and 43,422 far street-shadow draws, plus 763 cabin-shadow draws. These are 118,419 shadow draws out of 181,254 ordinary draws. The identity arm must match all 120 per-light counts, including cabin activation. Only the 65,692 street-shadow draws in moving poses 45–111 enter the reuse calculation. The CPU arm measures the same 67 poses independently.
+
 Use a private clean 1080p High build with the installed fleet and two fresh foreground sessions. Run one browser at a time. Both arms replay the same 120 ordinary camera/traffic poses and check their archived witnesses. They perform no shader substitution or prewarming.
 
 ```sh
