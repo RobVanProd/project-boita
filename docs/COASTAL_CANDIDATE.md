@@ -15,6 +15,8 @@
 
 ## Current gate results
 
+The [GTA VI rendering study](RENDERING_STUDY.md) examines reflected-vehicle lighting, night-road photometry and shallow water at the surveyed beach.
+
 The independent review of clean production build `e1dbb00` scored four reference categories at 3 and six at 2. The widest recurring defects were the sparse bank and rigid palm leaves, lighting across the road and service yard, and the driver and skipper at close range. All 48 ordinary camera and weather checks rendered at native 1080p on the RX 7800 XT. [Independent scores and native crops](COASTAL_PREFLIGHT_E1.md) · [48-view gallery](COASTAL_INTEGRATED_RELEASE.md)
 
 | Area | Latest measurement | Status |
