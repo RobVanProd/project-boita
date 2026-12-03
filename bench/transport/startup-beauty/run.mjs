@@ -9,6 +9,7 @@ import {
 } from "./cache-identity.mjs";
 import { installBeautyProbe } from "./probe.mjs";
 import { summarizeBeauty } from "./summary.mjs";
+import { installTerrainPrewarm } from "./terrain-prewarm.mjs";
 
 import {
   installDawnMarkers,
@@ -26,7 +27,10 @@ const [
   priorDirectory,
 ] = process.argv.slice(2);
 const budgetTest = ["budget-default", "budget-64m"].includes(traceMode);
-const fingerprintStudy = budgetTest || traceMode === "cache-pair";
+const terrainTrial = traceMode === "terrain-prewarm";
+const fingerprintStudy = budgetTest || terrainTrial || traceMode === "cache-pair";
+const terrainLabel = "renderPipeline_photographic-turf-soil-and-shore_";
+let terrainRecipes;
 const url = new URL(base);
 if (
   !["127.0.0.1", "localhost"].includes(url.hostname) ||
@@ -34,7 +38,7 @@ if (
   !/^[0-9a-f]{64}$/.test(sha) ||
   !/^[0-9a-f]{40}$/.test(commit) ||
   !["plain-first", "trace-first"].includes(order) ||
-  !["trace", "dawn", "cache-pair", "budget-default", "budget-64m"].includes(
+  !["trace", "dawn", "cache-pair", "budget-default", "budget-64m", "terrain-prewarm"].includes(
     traceMode,
   ) ||
   (fingerprintStudy && (priorDirectory || order !== "plain-first"))
@@ -158,7 +162,10 @@ async function run(mode) {
             installDawnMarkers.toString() +
             ")();(" +
             installPipelineIdentities.toString() +
-            ")()",
+            ")(" + JSON.stringify(terrainTrial ? terrainLabel : "") + ")" +
+            (terrainTrial && mode === "warm-b"
+              ? ";(" + installTerrainPrewarm.toString() + ")(" + JSON.stringify(terrainRecipes) + ")"
+              : ""),
         });
       } else await page.addInitScript(installDawnMarkers);
     }
@@ -247,6 +254,7 @@ async function run(mode) {
         identities = await pending;
       } else if (mode === "dawn") nativeAnchors = window.__dawnEnd();
       return {
+        terrainPrewarm: window.__terrainPrewarmReceipt ? await window.__terrainPrewarmReceipt() : undefined,
         identities,
         nativeAnchors,
         release: d.commit,
@@ -285,6 +293,18 @@ async function run(mode) {
         "Runtime mismatch " +
           JSON.stringify({ release: record.release, errors }),
       );
+    if (terrainTrial && fingerprint) {
+      const recipes = record.identities.recipes;
+      if (!recipes?.length || recipes.length > 4 ||
+          recipes.some(r => !r.layout?.bindGroupLayouts || !r.label.startsWith(terrainLabel)))
+        throw Error("Expected bounded first-beauty terrain recipes with explicit layouts");
+      if (mode === "warm-a") terrainRecipes = recipes;
+      else if (JSON.stringify(terrainRecipes.map(r => r.descriptor).sort()) !==
+               JSON.stringify(recipes.map(r => r.descriptor).sort()))
+        throw Error("Ground descriptor hashes changed between native arms");
+      // Avoid persisting generated shader source; only hashes and native results are published.
+      delete record.identities.recipes;
+    }
     const full = {
       mode,
       origin: url.href,
@@ -328,7 +348,7 @@ async function run(mode) {
 }
 const sequence = budgetTest
     ? ["fill", "warm-a"]
-    : traceMode === "cache-pair"
+    : traceMode === "cache-pair" || terrainTrial
       ? ["fill", "warm-a", "warm-b"]
       : priorDirectory
         ? ["dawn"]
@@ -356,6 +376,8 @@ await save("navigation.json", {
     : undefined,
   scope: budgetTest
     ? "Fresh ordinary cache fill then one fingerprinted warm relaunch at fixed process budget. Diagnostic timing only."
+    : terrainTrial
+      ? "First warm records exact terrain dictionaries; the next warm submits them early on the same native device. Ordinary first and settled draws remain mandatory. Diagnostic timing only."
     : traceMode === "cache-pair"
       ? "One plain cache fill followed by two fingerprinted warm relaunches in the same profile. Diagnostic timings only."
       : "Warm trace attribution. Fresh Chrome process per navigation and one shared private profile. The standing-gate recorder and its three cold/warm pairs are separate.",

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 import { webcrypto } from "node:crypto";
 import { installPipelineIdentities } from "./cache-identity.mjs";
+import { installTerrainPrewarm } from "./terrain-prewarm.mjs";
 
 async function collect({
   suffix = "1",
@@ -12,6 +13,7 @@ async function collect({
   topology = "triangle-list",
   entryPoint = "main",
   reverse = false,
+  capture = false,
 } = {}) {
   let clock = 0;
   class GPUDevice {
@@ -29,9 +31,17 @@ async function collect({
     }
   }
   const window = {};
-  vm.runInNewContext("(" + installPipelineIdentities.toString() + ")()", {
+  class GPUTexture { createView() {return {};} }
+  class GPURenderPassEncoder {
+    setPipeline() {}
+    draw() {} drawIndexed() {} drawIndirect() {} drawIndexedIndirect() {}
+  }
+  class GPUCommandEncoder { beginRenderPass() {return new GPURenderPassEncoder();} }
+  vm.runInNewContext("(" + installPipelineIdentities.toString() + ")(prefix)", {
+    prefix: capture ? "material-" : "",
     window,
     GPUDevice,
+    GPUTexture, GPURenderPassEncoder, GPUCommandEncoder,
     structuredClone,
     performance: { now: () => ++clock },
     crypto: webcrypto,
@@ -66,9 +76,19 @@ async function collect({
     fragment: { module: fragment, targets: [{ format: "rgba8unorm" }] },
     primitive: { topology },
   };
-  d.createRenderPipeline(desc);
+  const targetPipeline = d.createRenderPipeline(desc);
+  if (capture) {
+    const texture = new GPUTexture();
+    texture.label = "output";
+    const pass = new GPUCommandEncoder().beginRenderPass({colorAttachments: [{view: texture.createView()}]});
+    pass.setPipeline(targetPipeline);
+    pass.drawIndexed();
+    pass.setPipeline({});
+    pass.draw();
+  }
   desc.primitive.topology = "line-strip"; // original dictionary may be reused by caller
-  return (await window.__finishPipelineIdentities(0, 100)).pipelines[0];
+  const receipt = await window.__finishPipelineIdentities(0, 100);
+  return capture ? receipt : receipt.pipelines[0];
 }
 
 test("fingerprints ignore runtime labels, layout object identity and binding list order", async () => {
@@ -79,6 +99,47 @@ test("fingerprints ignore runtime labels, layout object identity and binding lis
   assert.equal(a.descriptor, b.descriptor);
   assert.equal(a.layout, b.layout);
   assert.match(a.vertex, /^[a-f0-9]{64}$/);
+});
+
+test("early terrain work retains exact WGSL, bindings, stage options and fixed state, including native failures", async () => {
+  const capture = await collect({capture: true});
+  const [recipe] = capture.recipes;
+  assert.equal(recipe.descriptor, capture.pipelines[0].descriptor);
+  assert.equal(capture.directDraws[recipe.descriptor]['["output"]'], 1);
+  assert.equal(recipe.fixed.primitive.topology, "triangle-list");
+  for (const failure of [false, true]) {
+    const window = {}, ordinary = {}, calls = [];
+    let clock = 0;
+    const device = {
+      createShaderModule: d => d,
+      createBindGroupLayout: d => d,
+      createPipelineLayout: d => d,
+      createRenderPipeline() { return ordinary; },
+      async createRenderPipelineAsync(d) {
+        calls.push(d);
+        if (failure) throw Error("injected validation failure");
+        return {};
+      },
+    };
+    class GPUAdapter { async requestDevice() { return device; } }
+    vm.runInNewContext("(" + installTerrainPrewarm.toString() + ")(recipes)", {
+      window, GPUAdapter, recipes: capture.recipes, performance: {now: () => ++clock},
+    });
+    assert.equal(await new GPUAdapter().requestDevice(), device);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(device.createRenderPipeline({label: recipe.label}), ordinary);
+    const stats = await window.__terrainPrewarmReceipt();
+    assert.equal(stats.completedBeforeDemand, !failure);
+    assert.equal(Boolean(stats.rows[0].error), failure);
+    assert.equal(calls.length, 1);
+    const d = calls[0];
+    assert.equal(d.vertex.module.code, "abc");
+    assert.equal(d.fragment.module.code, "xyz");
+    assert.equal(d.layout.bindGroupLayouts[0].entries[1].binding, 1);
+    assert.equal(d.vertex.constants.factor, 4);
+    assert.equal(d.fragment.targets[0].format, "rgba8unorm");
+    assert.equal(d.primitive.topology, "triangle-list");
+  }
 });
 test("fingerprints retain same-length source edits, binding layout, specialization, entry point and fixed state", async () => {
   const a = await collect();

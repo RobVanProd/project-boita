@@ -1,0 +1,106 @@
+{
+  "passRecording": "c404f3f6a1aff8b5b08f2261014c89b9c6cc7b92",
+  "targets": [
+    "output",
+    "normal",
+    "velocity",
+    "transport"
+  ],
+  "passes": [
+    5,
+    600,
+    601
+  ],
+  "namedBoundFamilies": 65,
+  "terrainBindings": 18,
+  "launchA": {
+    "source": "f54c17ed6059626eeb1f0659492e088a91442bae",
+    "entry": "b3938ce0837f66f54e34376fc1e984634a9902aaa7e93915cc007621774217ec",
+    "totalDxcMs": 21972.124,
+    "groups": {
+      "matchedNamedFamilies": {
+        "requests": 98,
+        "distinctDescriptors": 97,
+        "dxcMs": 14473.022
+      },
+      "shadows": {
+        "requests": 282,
+        "distinctDescriptors": 270,
+        "dxcMs": 4396.334
+      },
+      "terrain": {
+        "requests": 2,
+        "distinctDescriptors": 2,
+        "dxcMs": 1201.798
+      },
+      "noNativeStage": {
+        "requests": 30,
+        "distinctDescriptors": 16,
+        "dxcMs": 0
+      }
+    },
+    "terrainDescriptors": [
+      {
+        "descriptor": "0001c9f435ae8b25e6740e948c677cda43d8ac25a6cce78c192cdf1b41d48c43",
+        "label": "renderPipeline_photographic-turf-soil-and-shore_15",
+        "dxcMs": 583.857,
+        "stageOutcomes": {
+          "dxcFallback": 2
+        }
+      },
+      {
+        "descriptor": "31e19e05f25f4af2d7f963b621f674f3f39f47ebf6b7b1e2c5c01168f059b3c7",
+        "label": "renderPipeline_photographic-turf-soil-and-shore_15",
+        "dxcMs": 617.941,
+        "stageOutcomes": {
+          "dxcFallback": 2
+        }
+      }
+    ]
+  },
+  "launchB": {
+    "source": "f54c17ed6059626eeb1f0659492e088a91442bae",
+    "entry": "b3938ce0837f66f54e34376fc1e984634a9902aaa7e93915cc007621774217ec",
+    "totalDxcMs": 22357.349,
+    "groups": {
+      "matchedNamedFamilies": {
+        "requests": 98,
+        "distinctDescriptors": 97,
+        "dxcMs": 14697.059
+      },
+      "shadows": {
+        "requests": 282,
+        "distinctDescriptors": 270,
+        "dxcMs": 4511.175
+      },
+      "terrain": {
+        "requests": 2,
+        "distinctDescriptors": 2,
+        "dxcMs": 1157.757
+      },
+      "noNativeStage": {
+        "requests": 30,
+        "distinctDescriptors": 16,
+        "dxcMs": 0
+      }
+    },
+    "terrainDescriptors": [
+      {
+        "descriptor": "0001c9f435ae8b25e6740e948c677cda43d8ac25a6cce78c192cdf1b41d48c43",
+        "label": "renderPipeline_photographic-turf-soil-and-shore_15",
+        "dxcMs": 589.576,
+        "stageOutcomes": {
+          "dxcFallback": 2
+        }
+      },
+      {
+        "descriptor": "31e19e05f25f4af2d7f963b621f674f3f39f47ebf6b7b1e2c5c01168f059b3c7",
+        "label": "renderPipeline_photographic-turf-soil-and-shore_15",
+        "dxcMs": 568.181,
+        "stageOutcomes": {
+          "dxcFallback": 2
+        }
+      }
+    ]
+  }
+}

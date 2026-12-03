@@ -1,0 +1,139 @@
+{
+  "input": {
+    "preset": "V3",
+    "weather": "sunset",
+    "timeSeconds": 42,
+    "output": {
+      "width": 1920,
+      "height": 1080,
+      "pixelRatio": 1
+    },
+    "position": [
+      131,
+      5.8,
+      161
+    ],
+    "target": [
+      112,
+      1.6,
+      109
+    ]
+  },
+  "overrideMeshCount": 14,
+  "ordinaryVisible": 14,
+  "fullyInside": 14,
+  "rows": [
+    {
+      "name": "Painted hull",
+      "materials": [
+        "Painted hull"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 4.389
+    },
+    {
+      "name": "Moulded deck and gunwales",
+      "materials": [
+        "Moulded deck and gunwales"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 5.168
+    },
+    {
+      "name": "Upholstery and canopy",
+      "materials": [
+        "Upholstery and canopy"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 6.32
+    },
+    {
+      "name": "Outboard and rub rail",
+      "materials": [
+        "Outboard and rub rail"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 4.722
+    },
+    {
+      "name": "Rails and steering gear",
+      "materials": [
+        "Rails and steering gear"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 5.264
+    },
+    {
+      "name": "Flotation ring",
+      "materials": [
+        "Flotation ring"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 7.793
+    },
+    {
+      "name": "",
+      "materials": [
+        "MeshPhysicalMaterial"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 8.375
+    },
+    {
+      "name": "Twill, woven flotation cover and webbing",
+      "materials": [
+        "Twill, woven flotation cover and webbing"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 7.846
+    },
+    {
+      "name": "Work shoe rubber",
+      "materials": [
+        "Work shoe rubber"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 7.669
+    },
+    {
+      "name": "Skipper forearms and hands on the helm",
+      "materials": [
+        "MeshStandardMaterial"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 8.436
+    },
+    {
+      "name": "Skipper acetate frame",
+      "materials": [
+        "Skipper acetate frame"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 8.992
+    },
+    {
+      "name": "Skipper smoke lenses",
+      "materials": [
+        "Skipper smoke lenses"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 9.018
+    },
+    {
+      "name": "Skipper photographic head",
+      "materials": [
+        "Lee Perry-Smith photographic skin"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 8.837
+    },
+    {
+      "name": "Twill, woven flotation cover and webbing",
+      "materials": [
+        "Twill, woven flotation cover and webbing"
+      ],
+      "ordinaryVisible": true,
+      "insideMarginMetres": 9.009
+    }
+  ]
+}

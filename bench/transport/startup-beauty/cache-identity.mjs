@@ -3,7 +3,7 @@ import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 /** Capture the WebGPU dictionaries at call time. Hash WGSL and descriptors after readiness. */
-export function installPipelineIdentities() {
+export function installPipelineIdentities(recipeLabel = "") {
   const device = GPUDevice.prototype;
   const originals = new Map(),
     modules = new WeakMap(),
@@ -11,6 +11,29 @@ export function installPipelineIdentities() {
     layouts = new WeakMap();
   const shaders = [],
     pipelines = [];
+  const selected = new WeakMap(), issuedDraws = [], restore = [];
+  if (recipeLabel && typeof GPURenderPassEncoder !== "undefined") {
+    const views = new WeakMap(), attachments = new WeakMap(), active = new WeakMap();
+    const wrap = (proto, name, f) => {
+      const original = proto[name];
+      proto[name] = function (...args) {
+        const result = original.apply(this, args);
+        f(this, args, result);
+        return result;
+      };
+      restore.push(() => {proto[name] = original;});
+    };
+    wrap(GPUTexture.prototype, "createView", (texture, _, view) => views.set(view, texture.label));
+    wrap(GPUCommandEncoder.prototype, "beginRenderPass", (_, [d], pass) => {
+      attachments.set(pass, Array.from(d.colorAttachments, a => a ? views.get(a.view) ?? "unknown" : null));
+    });
+    wrap(GPURenderPassEncoder.prototype, "setPipeline", (pass, [p]) => active.set(pass, selected.get(p)));
+    for (const method of ["draw", "drawIndexed", "drawIndirect", "drawIndexedIndirect"])
+      wrap(GPURenderPassEncoder.prototype, method, pass => {
+        const pipeline = active.get(pass);
+        if (pipeline) issuedDraws.push({t: performance.now(), pipeline, targets: attachments.get(pass)});
+      });
+  }
   const clone = structuredClone;
   const hook = (name, finish) => {
     const native = device[name];
@@ -70,9 +93,15 @@ export function installPipelineIdentities() {
     });
   });
   for (const opname of ["createRenderPipeline", "createRenderPipelineAsync"])
-    hook(opname, (d, _, t) => pipelines.push({ t, state: state(d), opname }));
+    hook(opname, (d, result, t) => {
+      const row = { t, state: state(d), opname };
+      pipelines.push(row);
+      if (recipeLabel && opname === "createRenderPipeline" && d.label?.startsWith(recipeLabel))
+        selected.set(result, row);
+    });
   window.__finishPipelineIdentities = async function (lo, hi) {
     for (const [name, native] of originals) device[name] = native;
+    for (const undo of restore) undo();
     const inside = (e) => e.t >= lo && e.t <= hi;
     const sourceHashes = new Map(),
       layoutsSeen = new Map(),
@@ -96,6 +125,8 @@ export function installPipelineIdentities() {
       shaderCounts[h] = (shaderCounts[h] ?? 0) + 1;
     }
     const out = [];
+    const recipes = [];
+    const directDraws = {};
     for (const row of pipelines.filter(inside)) {
       const { label, layout, v, f, fixed } = row.state;
       if (layout === undefined || layout?.bindGroupLayouts?.includes(undefined))
@@ -117,6 +148,15 @@ export function installPipelineIdentities() {
         stageOptions,
         fixedHash,
       });
+      if (recipeLabel && label.startsWith(recipeLabel) &&
+          !recipes.some(recipe => recipe.descriptor === descriptor))
+        recipes.push({descriptor, label, layout, v, f, fixed});
+      if (recipeLabel && label.startsWith(recipeLabel))
+        for (const draw of issuedDraws.filter(draw => inside(draw) && draw.pipeline === row)) {
+          const targets = JSON.stringify(draw.targets);
+          directDraws[descriptor] ??= {};
+          directDraws[descriptor][targets] = (directDraws[descriptor][targets] ?? 0) + 1;
+        }
       out.push({
         label,
         descriptor,
@@ -129,6 +169,7 @@ export function installPipelineIdentities() {
       });
     }
     return {
+      ...(recipeLabel ? {recipes, directDraws} : {}),
       shaderCounts,
       pipelines: out,
       exactWGSLHashes: sourceHashes.size,
