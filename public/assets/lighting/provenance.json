@@ -75,9 +75,19 @@
         "height": 800,
         "spacing": 1
       },
-      "format": "RG8 row-major linear litter and open bank weights",
-      "sha256": "3e3a2197cd9bb76cc3b4b2d4d9b6212f3673c163eb421956f2ea6e9aaedd2a42",
+      "format": "RGBA8 row-major linear litter, open bank, workshop floor and sward establishment weights",
+      "sha256": "fa5a639962e6696ecf8dd0959c8352bbdb388825d308a1d821715f3436e82d0f",
       "interior": "Unmanaged road-to-dune bank outside the station verge and footpaths",
+      "workshop": {
+        "bounds": {
+          "west": -145,
+          "east": -44,
+          "south": -100,
+          "north": 46
+        },
+        "runners": 8394,
+        "cover": "Sward, dormant blades and exposed soil in the established footprint outside the west, north and south fence lines"
+      },
       "sources": {
         "soil": {
           "id": "brown_mud_leaves_01",
@@ -334,7 +344,7 @@
     "occupiedCells": 111042,
     "secondarySurfaces": 264496
   },
-  "bytes": 3908404,
+  "bytes": 3907982,
   "uncompressedBytes": 7335674,
-  "sha256": "c1c6a292926eb3759c3d7c1ca72c8a1fdb19ef02cbf685a270105849b9ccef13"
+  "sha256": "f2d0ff55f3e82e509022ec5626221f322f2e585a6bbba694b8427e4bd893c763"
 }

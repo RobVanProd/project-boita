@@ -1,0 +1,5 @@
+[
+  {"id":"workshop-floor-noon","weather":"noon","eye":[-81,5.284,-28],"target":[-100,5.1,-35],"fov":52,"near":0.16,"far":2400},
+  {"id":"workshop-floor-wet","weather":"wet","eye":[-81,5.284,-28],"target":[-100,5.1,-35],"fov":52,"near":0.16,"far":2400},
+  {"id":"workshop-fence-wet","weather":"wet","eye":[-86,5.5,-42],"target":[-71,3.85,-36],"fov":53,"near":0.16,"far":2400}
+]

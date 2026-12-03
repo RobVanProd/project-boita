@@ -12,7 +12,7 @@ import {IrradianceVoxelGrid,type Triple} from '../src/atmosphere/irradiance-bake
 import {SKY_SUPPORT_WEIGHT,PROBE_COUNT,PROBE_ORIGIN,PROBE_SPACING,PROBE_WEATHER} from '../src/atmosphere/irradiance-format';
 import {prepareTreeAsset} from '../src/vegetation/licensed-tree';
 import {WATER_EXTINCTION_PER_METRE,DOWNWELLING_PATH_PER_DEPTH,DOWNWELLING_SURFACE_TRANSMITTANCE} from '../src/water/optics';
-import {bankWeightAt,WOODLAND} from '../src/world/woodland-footprint';
+import {bankWeightAt,WOODLAND,WORKSHOP_FLOOR} from '../src/world/woodland-footprint';
 import {createVegetation} from '../src/vegetation';
 import {prepareVergeAsset} from '../src/vegetation/verge-scan';
 import {buildCoastalTerrain} from '../src/world/terrain-grid';
@@ -143,6 +143,7 @@ const grid=new IrradianceVoxelGrid(sunRays,(x,z)=>{
   const pathWorn=Math.max(0,1-footpathDistance(x,z)/1.05);
   const soilFraction=.36+pathWorn*.60;
   const litter=bankWeightAt(plants.deposits,x,z,0),sward=bankWeightAt(plants.deposits,x,z,1);
+  const workshop=bankWeightAt(plants.deposits,x,z,2),establishedFloor=bankWeightAt(plants.deposits,x,z,3);
   // The voxel integrates the fine pigment masks. Use the same broad crown,
   // sand and traffic boundaries as the terrain, averaging the sub-voxel noise.
   const interior=smoothstep(7.15,9.8,x-layout.roadX(z))*smoothstep(6,12,inland)
@@ -154,7 +155,10 @@ const grid=new IrradianceVoxelGrid(sunRays,(x,z)=>{
     const exposed=land*(1-sward)+bank[c]*sward;
     const exposedScan=understorey[c]*(1-dry)+thatch[c]*dry;
     const surveyed=exposedScan*(1-bed.turf)+turf[c]*bed.turf;
-    const openGround=exposed*(1-interior)+surveyed*interior;
+    const openBank=exposed*(1-interior)+surveyed*interior;
+    const floorSward=thatch[c]*(1-establishedFloor)+turf[c]*establishedFloor;
+    const floor=understorey[c]*(1-establishedFloor)+floorSward*establishedFloor;
+    const openGround=openBank*(1-workshop)+floor*workshop;
     const woodyLitter=leaves[c]*(1-loose)+forest[c]*loose;
     return sandy[c]*(1-mix)+(openGround*(1-litter)+woodyLitter*litter)*mix;
   }) as Triple;
@@ -183,7 +187,7 @@ function voxelize(root:Object3D){
   root.updateMatrixWorld(true);
   root.traverse(o=>{
     if(!(o instanceof Mesh)||Array.isArray(o.material))return;
-    if(o.userData.grassCell||/photographic verge|rosettes|pennywort|headland-stands|^Rooted roadside turf$|^Station margin grass |^Bank grass runners /i.test(o.name))return;
+    if(o.userData.grassCell||/photographic verge|rosettes|pennywort|headland-stands|^Rooted roadside turf$|^Station margin grass |^Bank grass runners |^Workshop understory /i.test(o.name))return;
     const m=o.material as MeshStandardMaterial;
     if(!(m.color instanceof Color)||m.transparent&&m.opacity<.65||m.depthWrite===false)return;
     const tex=textureMean(m.map,m.alphaTest),color:Triple=nodeAlbedo[m.name]??[m.color.r*tex.color[0],m.color.g*tex.color[1],m.color.b*tex.color[2]];
@@ -252,7 +256,7 @@ const bytes=grid.bake(z=>{if(z%10===0)console.log('Probe slice',z+1,'/',PROBE_CO
 const gz=gzipSync(bytes,{level:9});
 await mkdir(out,{recursive:true});await writeFile(out+'/coastal-irradiance.bin.gz',gz);
 await writeFile(out+'/provenance.json',JSON.stringify({version:2,skyVisibility:{model:"Cosine-weighted escape conditional on the PMREM horizon, using the same primary rays and signed-axis interpolation as the diffuse bounce.",horizonFade:[-.18,-.012],openAxes:SKY_SUPPORT_WEIGHT,legacy:"BIR1 layout for full-domain visibility and bounce, recalculated for the current static scene."},domain:{origin:PROBE_ORIGIN,spacing:PROBE_SPACING,count:PROBE_COUNT},
-  inputs:{mappedMetals,rootedBank,seabed:{model:'Area-mean sand, carbonate and littoral sources with depth-conditioned coverage and return of downwelling illumination',meanMobileBed:.5,meanLooseFraction:.39},groundDeposits:{domain:WOODLAND,format:'RG8 row-major linear litter and open bank weights',sha256:sha(plants.deposits),interior:'Unmanaged road-to-dune bank outside the station verge and footpaths',sources:{soil:{id:'brown_mud_leaves_01',metres:1.30},litter:{id:'forest_leaves_02',metres:3.001},stubble:'sparse_grass',decay:'dry_decay_leaves'},integration:'Broad habitat masks are sampled per voxel. The scan albedos and sub-voxel height masks are area-averaged.'},geometrySha256:provenance.geometry.digest('hex'),materialSha256:provenance.materials.digest('hex'),fileSha256:Object.fromEntries([...fileHashes].sort()),stationOak:provenance.stationOak,tidalStones:provenance.tidalStones},
+  inputs:{mappedMetals,rootedBank,seabed:{model:'Area-mean sand, carbonate and littoral sources with depth-conditioned coverage and return of downwelling illumination',meanMobileBed:.5,meanLooseFraction:.39},groundDeposits:{domain:WOODLAND,format:'RGBA8 row-major linear litter, open bank, workshop floor and sward establishment weights',sha256:sha(plants.deposits),interior:'Unmanaged road-to-dune bank outside the station verge and footpaths',workshop:{bounds:WORKSHOP_FLOOR,runners:plants.assets.find(a=>a.id==='workshop-understory')?.count??0,cover:'Sward, dormant blades and exposed soil in the established footprint outside the west, north and south fence lines'},sources:{soil:{id:'brown_mud_leaves_01',metres:1.30},litter:{id:'forest_leaves_02',metres:3.001},stubble:'sparse_grass',decay:'dry_decay_leaves'},integration:'Broad habitat masks are sampled per voxel. The scan albedos and sub-voxel height masks are area-averaged.'},geometrySha256:provenance.geometry.digest('hex'),materialSha256:provenance.materials.digest('hex'),fileSha256:Object.fromEntries([...fileHashes].sort()),stationOak:provenance.stationOak,tidalStones:provenance.tidalStones},
   worldSeed:layout.seed,raysPerProbe:64,secondarySkyRays:12,voxelMetres:1.25,traceMetres:60,sunDirections:sunRays,
   yardReflectance:{albedo:serviceYard.albedo.sha256,response:serviceYard.response.sha256,binderGrain:{source:binderGrain.sourceSha256,packed:surfaceResponses.find(r=>r.asset==='asphalt_02')!.sha256,linearGain:binderGrain.linearGain,footprintMetres:1/serviceYard.pixelsPerMetre},paintCoverage:stallPaint.maskSha256,paintAreaM2:stallPaint.coveredAreaMetres2,areaAverageMetres:1},
   source:'Actual static service yard, marina, terrain height field, trees and shrubs with covered leaf area, authored RGB and photographic mean albedo. Moving objects are receivers. Grass below voxel scale is represented by its ground reflectance.',

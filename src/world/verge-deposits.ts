@@ -42,7 +42,7 @@ export function vergeSupportSampler(layout: WorldLayout, substrates: BufferGeome
 
 // Traced outlines in the CC0 Dry Decay Leaves scan, in its 512-pixel preview coordinates.
 // Their pigment, cut edge, normal and roughness all follow the same captured leaf.
-const leafOutlines: Point[][] = [
+export const leafOutlines: readonly (readonly Point[])[] = [
   [[160,340],[161,327],[167,320],[179,317],[190,316],[190,322],[187,329],[183,336],[174,340],[166,341]],
   [[251,352],[254,345],[259,342],[264,344],[269,350],[269,359],[265,364],[260,366],[255,363],[251,357]],
   [[245,329],[248,322],[254,318],[266,314],[270,315],[267,322],[263,329],[257,335],[250,337],[247,334]],

@@ -1,7 +1,7 @@
 import { bedWeight } from '../world/bank-bed';
 import { bankGround } from '../world/bank-ground';
-import { bankRunners } from './bank-runners';
-import { bankDeposits } from '../world/woodland-footprint';
+import { bankRunners, workshopRunners } from './bank-runners';
+import { bankDeposits, workshopFloorWeight } from '../world/woodland-footprint';
 import { runnerGeometry, stationSurroundings } from './station-surroundings';
 import {
   CanvasTexture, Color, DoubleSide, Group, InstancedMesh, Matrix4, Mesh,
@@ -241,7 +241,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
       groundNormal.set(ground(p.x - .2, p.z) - ground(p.x + .2, p.z), .4,
         ground(p.x, p.z - .2) - ground(p.x, p.z + .2)).normalize();
       root.set(p.x,ground(p.x,p.z),p.z);
-      if(fitStem && bedWeight(layout,p.x,p.z)>0) {
+      if(fitStem && (bedWeight(layout,p.x,p.z)>0 || workshopFloorWeight(layout,p.x,p.z)>0)) {
         const length=.156*p.scale,dx=length*Math.cos(p.angle),dz=-length*Math.sin(p.angle);
         stem.set(dx,ground(p.x+dx,p.z+dz)-root.y,dz);
         across.crossVectors(stem,groundNormal).normalize();
@@ -302,7 +302,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
       group.add(mesh);meshes.push(mesh);
     }
   }
-  let bankCount=0;
+  let bankCount=0,workshopCount=0;
   if(photographicVerge && gradedTerrain.length) {
     const cells=bankRunners(layout,deposits,support);
     const runners=runnerGeometry();
@@ -312,6 +312,13 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
       placeGroundCover(mesh,plants,support,true);
       thinSubpixelGrass(mesh,plants.length,.014);
       group.add(mesh);meshes.push(mesh);bankCount+=plants.length;
+    }
+    for(const [cell,plants] of workshopRunners(layout,deposits)){
+      const mesh=new InstancedMesh(runners,photographicVerge.material,plants.length);
+      mesh.name='Workshop understory '+cell;mesh.receiveShadow=true;
+      placeGroundCover(mesh,plants,support,true);
+      thinSubpixelGrass(mesh,plants.length,.014);
+      group.add(mesh);meshes.push(mesh);workshopCount+=plants.length;
     }
   }
   function retainTallClump(plant:Placement) {
@@ -407,6 +414,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
     ...(photographicVerge ? [{id:'polyhaven-grass-medium-02', kind:'vegetation', source:'https://polyhaven.com/a/grass_medium_02',
       license:'CC0-1.0', version:'1k tuft reduction', seed:layout.seed + 8127, count:scannedTufts}] : []),
     ...(bankCount ? [{id:'coastal-bank-runners',kind:'vegetation',source:'Original rooted colonies with Poly Haven Grass Medium 02 leaf maps',license:'Project-owned geometry, CC0-1.0 maps',version:'1',seed:layout.seed+71641,count:bankCount}] : []),
+    ...(workshopCount ? [{id:'workshop-understory',kind:'vegetation',source:'Original service-lot sward with Poly Haven Grass Medium 02 leaf maps',license:'Project-owned geometry, CC0-1.0 maps',version:'1',seed:layout.seed+74165,count:workshopCount}] : []),
     ...(rooted ? [{id:'biota-rooted-verge',kind:'vegetation',source:'Original creeping turf; leaf maps from Poly Haven Grass Medium 02',
       license:'Project-owned geometry, CC0-1.0 maps',version:'1',seed:layout.seed+170531,count:rooted.userData.runners}] : []),
     ...(detailedTrees.asset ? [detailedTrees.asset] : []),
