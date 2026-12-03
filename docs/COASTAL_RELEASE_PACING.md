@@ -135,3 +135,25 @@ The clean `ed73a17` preview with the accepted overhand grip, curb drainage and c
 | Route warmed 2 | 41.34 | 31.00 fps | 33.4 ms | 33.5 ms | 50.2 ms |
 
 The three 1080p High tours meet the scoped rolling, percentile and first-use tests with the predeclared 0.2 ms allowance. The empty foreground page had p95 delivery at 16.8 ms and one longer interval of 216.7 ms. Two first-run intervals exceeded 50 ms plus the allowance. These tours do not isolate the reflection shader cost or measure the default warm opening. [Per-run timings](media/coastal-ed73a17/timing.json) · [Every delivered callback](media/coastal-ed73a17/frames.csv.gz) · [Every complete window](media/coastal-ed73a17/rolling-10s.csv.gz) · [Matched reflection captures](WET_TRAFFIC_REFLECTION_EDGES.md)
+
+## Native pacing with the surface breakers
+
+The clean `d1c0706` build ran the ordinary wet V6 coastal tour at native 1920 × 1080 on the RX 7800 XT in foreground Chrome. The first tour began 0.1 ms after readiness and continued through the entire 60-second route. The other two tours reset to the same time and pose in the same browser. The empty foreground control had 16.9 ms p95 and kept one 216.6 ms interval. All 6,360 registered ten-second windows reached 30 fps. [Settings, per-run timings and browser cadence](media/coastal-d1c0706/timing.json) · [All 7,344 delivered intervals](media/coastal-d1c0706/frames.csv.gz) · [All complete windows](media/coastal-d1c0706/rolling-10s.csv.gz)
+
+| Ordinary tour | Average fps | Slowest ten seconds | p95 | p99 | Maximum | Seconds 35–55 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First | 40.99 | 31.70 fps | 33.4 ms | 33.5 ms | 50.2 ms | 32.30 fps |
+| Warm 1 | 40.53 | 30.40 fps | 33.4 ms | 33.5 ms | 50.1 ms | 31.10 fps |
+| Warm 2 | 40.70 | 30.35 fps | 33.4 ms | 50.0 ms | 50.2 ms | 30.68 fps |
+
+![All measured ten-second windows on the three foreground coastal tours](media/coastal-d1c0706/rolling-10s.png)
+
+Each tour passes the interval thresholds with the fixed 0.2 ms timer allowance. The first browser animation callback reached the recorder 127.9 ms after the clock release. Its browser-assigned timestamp is 81.5 ms after release and the first saved interval begins there. The 127.9 ms leading delay sits outside the interval statistics above and its cause remains unresolved. Warm callback delivery took 28.1 and 28.6 ms. [First raw route receipt](media/coastal-d1c0706/tour-first.json.gz) · [Warm run 1](media/coastal-d1c0706/tour-warm-1.json.gz) · [Warm run 2](media/coastal-d1c0706/tour-warm-2.json.gz)
+
+On a fresh V2 wet opening of the same build, the focused station replay missed the first-run percentile limits. It measured 28.45 fps, 50.0 ms p95, 66.7 ms p99 and a 100.0 ms maximum. The longest interval was at sample 115. The three warm repeats reached 32.16, 32.16 and 32.31 fps and passed with the fixed timer allowance. The replay holds the 120 recorded camera states, production fleet and time seed, and records every interval. Each short pass is about four seconds. The ten-second window results apply to the ordinary full tour. GPU pass times and the cause of the first-run delay require a focused trace. [Raw station timings and 480 scene fingerprints](media/coastal-d1c0706/station-first-playable.json.gz)
+
+```powershell
+node bench/transport/foreground-tour.mjs $preview "$run/tours" $bundle
+node bench/transport/submission-study.mjs $preview "$run/station" pace foreground first-playable
+python bench/transport/foreground-tour-report.py "$run/tours" "$run/report" --station "$run/station/pace-foreground.json" --baseline docs/media/coastal-ed73a17
+```
