@@ -1,0 +1,101 @@
+{
+  "commit": "f54c17ed6059626eeb1f0659492e088a91442bae",
+  "study": "budget-64m",
+  "order": "plain-first",
+  "url": "http://127.0.0.1:5209/?quality=high",
+  "receipts": [
+    {
+      "mode": "fill",
+      "ready": 44952.70000001788,
+      "sha256": "b3938ce0837f66f54e34376fc1e984634a9902aaa7e93915cc007621774217ec",
+      "networkBytes": 149960928,
+      "first24MaxMs": 33.400000000001455,
+      "featureList": [
+        "bgra8unorm-storage",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "float32-blendable",
+        "float32-filterable",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "texture-compression-bc"
+      ],
+      "cacheAfterExit": {
+        "Default/DawnWebGPUCache": {
+          "exists": true,
+          "files": 330,
+          "bytes": 28064741,
+          "metadataDigest": "6a2d3b18173722becf0f9bed2747b1bb2a53f2dce4e7b201a7c22e832f1c7000"
+        },
+        "GPUPersistentCache/DawnWebGPUCache": {
+          "exists": false
+        },
+        "Default/DawnGraphiteCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "1b2d7d5da1c27991cfe1eeb4712b4aa96f4f44455eb07129bca844f0522da8f8"
+        },
+        "Default/GPUCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "b819d5e58c6482a80e701baafdd09ed2f2fe438171576f546505b6ef774d5c1e"
+        },
+        "ShaderCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "5bed4077061a7caf7c3cd9f3e321e8c3b48a7054b82ca75fa9a8e6e23511a1f2"
+        }
+      }
+    },
+    {
+      "mode": "warm-a",
+      "ready": 37073.79999998212,
+      "sha256": "b3938ce0837f66f54e34376fc1e984634a9902aaa7e93915cc007621774217ec",
+      "networkBytes": 16461,
+      "first24MaxMs": 33.400000000001455,
+      "featureList": [
+        "bgra8unorm-storage",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "float32-blendable",
+        "float32-filterable",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "texture-compression-bc"
+      ],
+      "cacheAfterExit": {
+        "Default/DawnWebGPUCache": {
+          "exists": true,
+          "files": 331,
+          "bytes": 28083896,
+          "metadataDigest": "421db00508c419d844dd939cf9e966d0d1627cd1eebd4ffaeb5f17bcfd4cbf2d"
+        },
+        "GPUPersistentCache/DawnWebGPUCache": {
+          "exists": false
+        },
+        "Default/DawnGraphiteCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "6f9634f6225ea648f0b9295f76f4a1925d11d59ce6fb8225f46f4a7c5018b5db"
+        },
+        "Default/GPUCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "9bae5cbaa4c10dd6eeeae6f653a8b2c98ba16950ae647aa8916b241a81d8efc3"
+        },
+        "ShaderCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "a195dcf5d0d9ff53d170e0fe84714025589ad7a0514232cefbb31b8c4d3395e9"
+        }
+      }
+    }
+  ],
+  "scope": "Fresh ordinary cache fill then one fingerprinted warm relaunch at fixed process budget. Diagnostic timing only."
+}

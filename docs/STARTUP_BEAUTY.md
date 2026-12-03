@@ -99,3 +99,20 @@ The native classifier considers events only inside the individual D3D12 shader s
 The profile's `Default/DawnWebGPUCache` held 330 files occupying 28,064,741 bytes after the fill. Both warm closes retained 331 files occupying 28,083,896 bytes. The metadata fingerprints changed on both closes. These totals cover filesystem allocation structures and blobs; they do not measure resident shader bytecode or identify eviction. The captured browser switches showed no explicit GPU-cache size override.
 
 **Next control.** Chromium's default Dawn memory cache uses a desktop base limit of 6 MiB, with a possible factor of two from the aggressive shader-cache-limits feature. Run a fresh cache fill and one instrumented warm relaunch for each of two process settings: unchanged Chrome defaults and a 64 MiB base cache limit. Keep scene inputs, browser, source and WebGPU descriptors fixed. A drop in fallback invocations and DXC time under the second setting would implicate effective cache capacity. A browser flag is a diagnostic lever. Production clients require a renderer-side reduction in the shader working set if capacity proves causal. [Dawn cache construction](https://chromium.googlesource.com/chromium/src/+/refs/tags/158.0.8127.89/gpu/command_buffer/service/dawn_caching_interface.cc) · [Desktop limit](https://chromium.googlesource.com/chromium/src/+/refs/tags/158.0.8127.89/gpu/config/gpu_preferences.h) · [Limit override and feature multiplier](https://chromium.googlesource.com/chromium/src/+/refs/tags/158.0.8127.89/gpu/config/gpu_preferences.cc)
+
+### Fresh cache-budget control
+
+Two further independent profiles tested the unchanged `f54c17e` build. Each performed one ordinary fill and one instrumented warm relaunch. The default arm ran first. The second arm supplied Chrome's GPU disk-cache size switch on both processes. Chrome confirmed `--gpu-disk-cache-size-kb=65536` in the second browser process and no override in the first.
+
+| Native observation | Default | Requested 64 MiB base budget |
+|---|---:|---:|
+| Fresh-profile readiness | 45.524 s | 44.953 s |
+| Instrumented warm readiness | 36.302 s | 37.074 s |
+| Warm DXC elapsed union | 21.572 s | 22.212 s |
+| Native shader-stage hit / DXC fallback | 402 / 450 | 402 / 450 |
+| Distinct pipeline descriptors reaching DXC | 356 | 356 |
+| After-close DawnWebGPUCache files / bytes | 331 / 28,083,896 | 331 / 28,083,896 |
+
+All 515 module hashes, all 455 submitted descriptors and each descriptor's stage-outcome combination repeated. The browser-level switch produced no observed compilation or readiness benefit in this comparison. This is a one-pair instrumented result and does not qualify the default production startup gate. [Comparison and both sets of exact native outcomes](media/startup-beauty/f54c17e-budget/comparison.json)
+
+Pinned Chromium code distinguishes the host-side disk cache from Dawn's GPU-process in-memory cache. The host-side disk backend and a serialized GPU program-cache preference consult the browser's computed budget. Dawn's default memory-cache factory calls the budget getter within its own process. The GPU child command-line forwarding lists for this Chrome version do not explicitly list the disk-cache-size switch. The recorded browser switch proves the request reached the browser. Its effective limit in the GPU child was unmeasured. The evidence supports leaving this flag out of production and investigating native pipeline demand. [GPU process switch forwarding](https://github.com/chromium/chromium/blob/1de57fa19722fa6d6841d4f596c394d015580656/content/browser/gpu/gpu_process_host.cc) · [Program-cache preference](https://github.com/chromium/chromium/blob/1de57fa19722fa6d6841d4f596c394d015580656/content/browser/gpu/gpu_data_manager_impl_private.cc) · [Host disk-cache construction](https://github.com/chromium/chromium/blob/1de57fa19722fa6d6841d4f596c394d015580656/gpu/ipc/host/gpu_disk_cache.cc)
