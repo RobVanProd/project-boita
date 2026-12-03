@@ -121,6 +121,14 @@ test('licensed hero has credible physical dimensions, rotating wheels, and a cab
     assert.ok(vehicles.assets.some(a=>a.id==='carconcept-ccby40'&&a.license==='CC-BY-4.0'));
     const sourceMaterials=new Map<string,MeshStandardMaterial>();
     hero.traverse(o=>{if(o instanceof Mesh){for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(m instanceof MeshStandardMaterial)sourceMaterials.set(m.name,m);}});
+    const aoMaterials=[...sourceMaterials.values()].filter(material=>material.aoMap?.name==='Occlusion.jpg');
+    const sourceAO=parsed.materials.filter((m:{occlusionTexture?:unknown})=>m.occlusionTexture);
+    assert.deepEqual(aoMaterials.map(m=>m.aoMapIntensity).sort(),sourceAO.map((m:{occlusionTexture:{strength:number}})=>m.occlusionTexture.strength).sort());
+    assert.equal(new Set(aoMaterials.map(m=>m.aoMap)).size,1,'The nineteen UV1 assignments must share one immutable AO texture.');
+    assert.equal(aoMaterials[0].aoMap!.channel,1);
+    assert.equal(aoMaterials[0].aoMap!.colorSpace,NoColorSpace);
+    const aoImage=aoMaterials[0].aoMap!.image as {width:number;height:number};
+    assert.deepEqual([aoImage.width,aoImage.height],[2048,2048]);
     assert.equal(sourceMaterials.get('carconcept-Dashboard')!.emissiveMap!.colorSpace,SRGBColorSpace);
     assert.equal(sourceMaterials.get('carconcept-Paint 1 Carmine')!.normalMap!.colorSpace,NoColorSpace);
     for(const name of['carconcept-Hardware','carconcept-Mirror','carconcept-Brake','carconcept-Rim1','carconcept-Rim2']){

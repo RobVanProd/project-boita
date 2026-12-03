@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { BufferGeometry, Group, Mesh, MeshStandardMaterial, NearestFilter, RepeatWrapping, SRGBColorSpace, Texture } from 'three';
+import { shareCarConceptOcclusion } from '../src/world/carconcept-occlusion';
+
+test('CarConcept UV1 AO shares identical sampling and only disposes orphaned clones', () => {
+  const atlas = new Texture();
+  atlas.name = 'Occlusion.jpg';
+  atlas.channel = 1;
+  const same = atlas.clone(), stillUsed = atlas.clone(), alternateUV = atlas.clone();
+  alternateUV.channel = 0;
+  const alternateTransform = atlas.clone();
+  alternateTransform.offset.x = .25;
+  const alternateManualMatrix = atlas.clone();
+  alternateManualMatrix.matrixAutoUpdate = false;
+  alternateManualMatrix.matrix.setUvTransform(.2, .3, .8, .6, .1, .5, .5);
+  const alternateSampler = atlas.clone();
+  alternateSampler.minFilter = NearestFilter;
+  const alternateWrap = atlas.clone();
+  alternateWrap.wrapT = RepeatWrapping;
+  const alternateColor = atlas.clone();
+  alternateColor.colorSpace = SRGBColorSpace;
+  const otherImage = new Texture();
+  otherImage.name = atlas.name;
+  otherImage.channel = 1;
+  const variants = [alternateUV, alternateTransform, alternateManualMatrix, alternateSampler, alternateWrap, alternateColor, otherImage];
+  const materials = [atlas, same, stillUsed, ...variants].map((aoMap, index) =>
+    new MeshStandardMaterial({aoMap, aoMapIntensity: index / 10}));
+  const retainedSlot = new MeshStandardMaterial({roughnessMap: stillUsed});
+  const main = new Group(), other = new Group();
+  main.add(new Mesh(new BufferGeometry(), materials));
+  other.add(new Mesh(new BufferGeometry(), retainedSlot));
+  const disposed: Texture[] = [];
+  for (const t of [atlas, same, stillUsed, ...variants]) t.addEventListener('dispose', () => disposed.push(t));
+  shareCarConceptOcclusion([main, other]);
+  shareCarConceptOcclusion([main, other]);
+  assert.deepEqual(materials.map(m => m.aoMap), [atlas, atlas, atlas, ...variants]);
+  assert.deepEqual(materials.map(m => m.aoMapIntensity), materials.map((_, i) => i / 10));
+  assert.equal(retainedSlot.roughnessMap, stillUsed);
+  assert.deepEqual(disposed, [same]);
+});

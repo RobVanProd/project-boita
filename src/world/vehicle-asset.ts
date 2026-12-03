@@ -6,6 +6,7 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { shareCarConceptOcclusion } from './carconcept-occlusion';
 import { assertRequiredGLTFTextures } from './gltf-validation';
 
 /** Native diagnostics inject byte IO only; browser and native use the same parser, meshes and materials. */
@@ -108,6 +109,7 @@ export async function prepareVehicleAsset(options: VehicleAssetOptions = {}): Pr
       }
       const gltf = await loader.parseAsync(source, basePath);
       await assertRequiredGLTFTextures(gltf, 'Car Concept');
+      shareCarConceptOcclusion(gltf.scenes);
       prepared = normalizeVehicle(gltf.scene);
       let meshes = 0, triangles = 0;
       prepared.group.traverse(object => {
