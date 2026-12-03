@@ -1,0 +1,134 @@
+{
+  "baseline": {
+    "commit": "ed73a172881c608efd596c00f3d323b45a15834b",
+    "digest": "35883e95ecdeeff7a8d41550db0157b7892143935daa2ee2a6d615270a6f7bb7",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "plain": {
+      "fill": {
+        "readyMs": 48234.29999998212,
+        "bytes": 149959491,
+        "first24MaxMs": 33.400000000001455,
+        "stagesMs": {
+          "biota-windshield-preparation": 5520.0,
+          "biota-first-draw": 30441.80000001192,
+          "biota-settled-draw": 1444.7999999821186
+        }
+      },
+      "warm": {
+        "readyMs": 36826.59999999404,
+        "bytes": 16461,
+        "first24MaxMs": 33.400000000001455,
+        "stagesMs": {
+          "biota-windshield-preparation": 1719.5,
+          "biota-first-draw": 26077.29999998212,
+          "biota-settled-draw": 1189.2000000178814
+        }
+      }
+    },
+    "traced": {
+      "readyMs": 41914.40000000596,
+      "firstBeautyMs": 27348.5,
+      "beforeFenceMs": 9105.899999976158,
+      "fenceWaitMs": 18237.5,
+      "timestampedPasses": 823,
+      "gpuPassUnionMs": 18.743296,
+      "gpuSpanMs": 27317.567488,
+      "submissions": 111,
+      "externalCopies": {
+        "calls": 82,
+        "apiReturnMs": 263.69999998807907,
+        "maxCallMs": 19.5,
+        "knownBytes": 483552192,
+        "unknownSizeCount": 0
+      },
+      "ao": {
+        "label": "Occlusion.jpg",
+        "dimensions": [
+          2048,
+          2048
+        ],
+        "uploads": 19,
+        "bytes": 318767104,
+        "externalApiMs": 84.99999997019768,
+        "mipPasses": 209
+      },
+      "mipPasses": 797,
+      "textureAllocations": {
+        "calls": 127,
+        "apiReturnMs": 0.7000000178813934,
+        "maxCallMs": 0.20000001788139343,
+        "knownBytes": 953517882,
+        "unknownSizeCount": 11
+      },
+      "pipelineCreates": 455
+    }
+  },
+  "candidate": {
+    "commit": "c404f3f6a1aff8b5b08f2261014c89b9c6cc7b92",
+    "digest": "1f2f497e06c0acac9b50b751df530c9c33d7c4a8aabb77ca53d6a8de1b933e7e",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "plain": {
+      "fill": {
+        "readyMs": 45452.5,
+        "bytes": 149959896,
+        "first24MaxMs": 33.5,
+        "stagesMs": {
+          "biota-windshield-preparation": 5376.199999988079,
+          "biota-first-draw": 27234.5,
+          "biota-settled-draw": 1204.5999999940395
+        }
+      },
+      "warm": {
+        "readyMs": 36811.59999999404,
+        "bytes": 16461,
+        "first24MaxMs": 33.400000000001455,
+        "stagesMs": {
+          "biota-windshield-preparation": 1733.0,
+          "biota-first-draw": 25997.40000000596,
+          "biota-settled-draw": 1219.5999999940395
+        }
+      }
+    },
+    "traced": {
+      "readyMs": 41418.40000000596,
+      "firstBeautyMs": 26685.5,
+      "beforeFenceMs": 8817.5,
+      "fenceWaitMs": 17862.79999998212,
+      "timestampedPasses": 625,
+      "gpuPassUnionMs": 18.219008,
+      "gpuSpanMs": 26652.442624,
+      "submissions": 93,
+      "externalCopies": {
+        "calls": 64,
+        "apiReturnMs": 176.20000004768372,
+        "maxCallMs": 18.5,
+        "knownBytes": 181562304,
+        "unknownSizeCount": 0
+      },
+      "ao": {
+        "label": "Occlusion.jpg",
+        "dimensions": [
+          2048,
+          2048
+        ],
+        "uploads": 1,
+        "bytes": 16777216,
+        "externalApiMs": 1.4000000059604645,
+        "mipPasses": 11
+      },
+      "mipPasses": 599,
+      "textureAllocations": {
+        "calls": 109,
+        "apiReturnMs": 1.1000000536441803,
+        "maxCallMs": 0.10000002384185791,
+        "knownBytes": 550864722,
+        "unknownSizeCount": 11
+      },
+      "pipelineCreates": 455
+    }
+  },
+  "timingDeltaMs": {
+    "fill": -2781.7999999821186,
+    "warm": -15.0
+  }
+}

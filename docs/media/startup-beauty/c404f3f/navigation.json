@@ -1,0 +1,60 @@
+{
+  "commit": "c404f3f6a1aff8b5b08f2261014c89b9c6cc7b92",
+  "order": "plain-first",
+  "url": "http://127.0.0.1:5728/?quality=high",
+  "receipts": [
+    {
+      "mode": "fill",
+      "ready": 45452.5,
+      "sha256": "1f2f497e06c0acac9b50b751df530c9c33d7c4a8aabb77ca53d6a8de1b933e7e",
+      "networkBytes": 149959896,
+      "first24MaxMs": 33.5,
+      "featureList": [
+        "bgra8unorm-storage",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "float32-blendable",
+        "float32-filterable",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "texture-compression-bc"
+      ]
+    },
+    {
+      "mode": "plain",
+      "ready": 36811.59999999404,
+      "sha256": "1f2f497e06c0acac9b50b751df530c9c33d7c4a8aabb77ca53d6a8de1b933e7e",
+      "networkBytes": 16461,
+      "first24MaxMs": 33.400000000001455,
+      "featureList": [
+        "bgra8unorm-storage",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "float32-blendable",
+        "float32-filterable",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "texture-compression-bc"
+      ]
+    },
+    {
+      "mode": "trace",
+      "ready": 41418.40000000596,
+      "sha256": "1f2f497e06c0acac9b50b751df530c9c33d7c4a8aabb77ca53d6a8de1b933e7e",
+      "networkBytes": 16461,
+      "first24MaxMs": 33.400000000001455,
+      "featureList": [
+        "bgra8unorm-storage",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "float32-blendable",
+        "float32-filterable",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "texture-compression-bc",
+        "timestamp-query"
+      ]
+    }
+  ],
+  "scope": "Warm trace attribution. Fresh Chrome process per navigation and one shared private profile. The standing-gate recorder and its three cold/warm pairs are separate."
+}

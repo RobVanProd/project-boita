@@ -1,0 +1,503 @@
+{
+  "triangles": 213347,
+  "meshes": 49,
+  "positionNormalTexcoordHash": "72aa7dee6adef1cdcd1b52f35ddecb75d6ca15a136d6976cb0509c9879b34b16",
+  "textureObjects": 19,
+  "sourceImageObjects": 1,
+  "materials": [
+    {
+      "name": "carconcept-Brake",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Dashboard",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Disc",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Floormat",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Hardware",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Interior 1",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Interior 2",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Interior 3 Carmine",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-License",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Mechanical",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Mirror",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Paint 1 Carmine",
+      "aoStrength": 0,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Paint 2 Carmine",
+      "aoStrength": 0,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-panel",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Panel Sides",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Rim1",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Rim2",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Tireside",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    },
+    {
+      "name": "carconcept-Tiretread",
+      "aoStrength": 0.85,
+      "uv": 1,
+      "pixelSHA256": "dade9b8a24992a954a57f135a7c7daf80e1a5b86e630253278125b6f83d71679",
+      "sampler": [
+        1000,
+        1000,
+        1008,
+        1006,
+        4
+      ],
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "flipY": false,
+      "colorSpace": ""
+    }
+  ]
+}

@@ -1,0 +1,1287 @@
+{
+  "scope": "First production beauty on a separately instrumented warm V3 baseline opening",
+  "cpu": {
+    "firstValidatedMs": 27348.5,
+    "beforeFenceMs": 9105.899999976158,
+    "postFenceWaitMs": 18237.5,
+    "afterFenceCallbackToValidationEndMs": 5.100000023841858,
+    "apiCallReturnMs": 368.2000002563,
+    "recordedApiFamilies": {
+      "copyExternalImageToTexture": {
+        "calls": 82,
+        "apiReturnMs": 263.69999998807907,
+        "maxCallMs": 19.5,
+        "knownBytes": 483552192,
+        "unknownSizeCount": 0
+      },
+      "createShaderModule": {
+        "calls": 515,
+        "apiReturnMs": 21.200000166893005,
+        "maxCallMs": 1.199999988079071,
+        "knownBytes": 0,
+        "unknownSizeCount": 0,
+        "sourceCodeUnits": 7481951
+      },
+      "createBuffer": {
+        "calls": 5850,
+        "apiReturnMs": 20.899999916553497,
+        "maxCallMs": 0.30000001192092896,
+        "knownBytes": 67608348,
+        "unknownSizeCount": 0,
+        "mappedAtCreationBytes": 65369772
+      },
+      "createBindGroup": {
+        "calls": 3575,
+        "apiReturnMs": 20.200000047683716,
+        "maxCallMs": 0.19999998807907104,
+        "knownBytes": 0,
+        "unknownSizeCount": 0
+      },
+      "createBindGroupLayout": {
+        "calls": 1180,
+        "apiReturnMs": 13.399999976158142,
+        "maxCallMs": 0.19999998807907104,
+        "knownBytes": 0,
+        "unknownSizeCount": 0
+      },
+      "writeBuffer": {
+        "calls": 5250,
+        "apiReturnMs": 12.199999988079071,
+        "maxCallMs": 0.10000002384185791,
+        "knownBytes": 2693344,
+        "unknownSizeCount": 0
+      },
+      "createRenderPipeline": {
+        "calls": 455,
+        "apiReturnMs": 10.900000095367432,
+        "maxCallMs": 0.19999998807907104,
+        "knownBytes": 0,
+        "unknownSizeCount": 0
+      },
+      "createPipelineLayout": {
+        "calls": 455,
+        "apiReturnMs": 2.100000023841858,
+        "maxCallMs": 0.10000002384185791,
+        "knownBytes": 0,
+        "unknownSizeCount": 0
+      },
+      "submit": {
+        "calls": 111,
+        "apiReturnMs": 1.199999988079071,
+        "maxCallMs": 0.10000002384185791,
+        "knownBytes": 0,
+        "unknownSizeCount": 0
+      },
+      "writeTexture": {
+        "calls": 4,
+        "apiReturnMs": 0.800000011920929,
+        "maxCallMs": 0.5,
+        "knownBytes": 2174270,
+        "unknownSizeCount": 0
+      },
+      "createCommandEncoder": {
+        "calls": 111,
+        "apiReturnMs": 0.7000000476837158,
+        "maxCallMs": 0.10000002384185791,
+        "knownBytes": 0,
+        "unknownSizeCount": 0
+      },
+      "createTexture": {
+        "calls": 127,
+        "apiReturnMs": 0.7000000178813934,
+        "maxCallMs": 0.20000001788139343,
+        "knownBytes": 953517882,
+        "unknownSizeCount": 11
+      },
+      "copyTextureToTexture": {
+        "calls": 5,
+        "apiReturnMs": 0.09999999403953552,
+        "maxCallMs": 0.09999999403953552,
+        "knownBytes": 49766400,
+        "unknownSizeCount": 2
+      },
+      "createSampler": {
+        "calls": 7,
+        "apiReturnMs": 0.09999999403953552,
+        "maxCallMs": 0.09999999403953552,
+        "knownBytes": 0,
+        "unknownSizeCount": 0
+      }
+    },
+    "commandBufferSubmissions": 111,
+    "commandBuffers": 111,
+    "beforeFirstSubmitMs": 4.299999982118607,
+    "firstThroughLastSubmitReturnMs": 9101.40000000596,
+    "captureLeadInMs": 0.6000000238418579,
+    "leadInCalls": 2,
+    "leadInPasses": 0
+  },
+  "gpu": {
+    "passes": 823,
+    "passSumMs": 18.743296,
+    "passUnionMs": 18.743296,
+    "spanMs": 27317.567488,
+    "uninstrumentedGapsInsideSpanMs": 27298.824192,
+    "passGroups": [
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "output",
+            "format": "rgba16float",
+            "size": [
+              1920,
+              1080,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          },
+          {
+            "texture": "normal",
+            "format": "rgba16float",
+            "size": [
+              1920,
+              1080,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_1"
+          },
+          {
+            "texture": "velocity",
+            "format": "rgba16float",
+            "size": [
+              1920,
+              1080,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_2"
+          },
+          {
+            "texture": "transport",
+            "format": "rgba16float",
+            "size": [
+              1920,
+              1080,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_3"
+          }
+        ],
+        "depth": {
+          "texture": "depth",
+          "format": "depth24plus",
+          "size": [
+            1920,
+            1080,
+            1
+          ],
+          "mip": 0,
+          "view": ""
+        },
+        "passCount": 3,
+        "gpuPassSumMs": 9.437184,
+        "draws": 660,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_photographic-turf-soil-and-shore": 18,
+          "vertex_Flotation ring": 48,
+          "vertex_Upholstery and canopy": 4,
+          "vertex_Moulded deck and gunwales": 18,
+          "vertex_Twill, woven flotation cover and webbing": 2,
+          "vertex": 66,
+          "vertex_Lee Perry-Smith photographic skin": 6,
+          "vertex_Painted hull": 1,
+          "vertex_faded-woven-windsock": 1,
+          "vertex_galvanized-hardware": 7,
+          "vertex_original-concrete": 9,
+          "vertex_MI_vehVan_vehicle09_14_m_veh_rim": 4,
+          "vertex_MI_vehVan_vehicle09_15_m_veh_tire": 5,
+          "vertex_MI_vehVan_vehicle09_12_m_veh_metal_steel": 24,
+          "vertex_MI_vehVan_vehicle09_13_m_veh_plastic_matte": 19,
+          "vertex_MI_vehVan_vehicle09_11_m_veh_carpaint": 1,
+          "vertex_MI_vehVan_vehicle09_10_m_veh_light": 8,
+          "vertex_original-wood": 2,
+          "vertex_walk-brushed-concrete": 1,
+          "vertex_BIOTA thin leaf (broadleaf, 230 micrometres)": 9,
+          "vertex_BIOTA thin leaf (feather-palm, 280 micrometres)": 8,
+          "vertex_licensed-tree-leaves: shared wind": 1,
+          "vertex_licensed-tree-trunk: shared wind": 1,
+          "vertex_licensed-tree-branches: shared wind": 1,
+          "vertex_BIOTA thin leaf (sea-grape, 420 micrometres)": 4,
+          "vertex_BIOTA thin leaf (fan-palm, 320 micrometres)": 6,
+          "vertex_BIOTA thin leaf (grass, 160 micrometres)": 4,
+          "vertex_Grass Medium 02 photographic blades": 4,
+          "vertex_intertidal-rock_07": 1,
+          "vertex_intertidal-coast_rocks_05": 1,
+          "vertex_intertidal-rock_09": 1,
+          "vertex_carconcept-License": 1,
+          "vertex_carconcept-Brake": 10,
+          "vertex_carconcept-Tiretread": 8,
+          "vertex_carconcept-Disc": 4,
+          "vertex_MI_vehCar_vehicle02_9_m_veh_undercar": 64,
+          "vertex_MI_vehCar_vehicle02_20_m_veh_rim": 31,
+          "vertex_carconcept-Interior 3 Carmine": 2,
+          "vertex_carconcept-Paint 2 Carmine": 1,
+          "vertex_carconcept-Paint 1 Carmine": 1,
+          "vertex_carconcept-panel": 2,
+          "vertex_carconcept-Mechanical": 1,
+          "vertex_driver-hair-locks": 1,
+          "vertex_driver-cropped-dark-hair": 1,
+          "vertex_driver-ribbed-crewneck": 2,
+          "vertex_MI_vehCar_vehicle02_15_m_veh_carpaint": 7,
+          "vertex_driver-anatomical-skin": 1,
+          "vertex_carconcept-Dashboard": 1,
+          "vertex_worn-edge-line": 1,
+          "vertex_turnaround-road-asphalt": 3,
+          "vertex_travel-worn-road-asphalt": 1,
+          "vertex_road-aggregate-repairs": 1,
+          "vertex_deposited-leaf-litter-turf": 2,
+          "vertex_forecourt-corner-asphalt": 2,
+          "vertex_weathered-workshop-corrugated-iron": 1,
+          "vertex_workshop-exposed-clapboard": 1,
+          "vertex_outlying-salt-pine-and-live-oak": 1,
+          "vertex_harbor-window-bands": 2,
+          "vertex_outer-key-apartment-facade-2": 2,
+          "vertex_graded-gravel-pavement-transition": 10,
+          "vertex_MI_vehVan_vehicle01_23_m_veh_windshield": 18,
+          "vertex_sedan-contact-occlusion": 9,
+          "vertex_carconcept-Glass": 5,
+          "vertex_driver-tinted-lenses": 4,
+          "vertex_BIOTA coastal water: absorption, scattering, refraction": 1,
+          "vertex_Shoreline foam": 2
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "ShadowMap",
+            "format": "rgba8unorm",
+            "size": [
+              2048,
+              2048,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": {
+          "texture": "ShadowDepthTexture",
+          "format": "depth24plus",
+          "size": [
+            2048,
+            2048,
+            1
+          ],
+          "mip": 0,
+          "view": ""
+        },
+        "passCount": 4,
+        "gpuPassSumMs": 4.718592,
+        "draws": 654,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_ShadowMaterial": 489
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "SSGI",
+            "format": "rgba8unorm",
+            "size": [
+              1920,
+              1080,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 1,
+        "gpuPassSumMs": 1.572864,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_SSGI": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "",
+            "format": "rgba8unorm",
+            "size": [
+              64,
+              64,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 267,
+        "gpuPassSumMs": 1.0485760000000002,
+        "draws": 0,
+        "bundles": 267,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "Occlusion.jpg",
+            "format": "rgba8unorm",
+            "size": [
+              2048,
+              2048,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 209,
+        "gpuPassSumMs": 0.65536,
+        "draws": 0,
+        "bundles": 209,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "",
+            "format": "rgba8unorm-srgb",
+            "size": [
+              406,
+              1800,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 109,
+        "gpuPassSumMs": 0.32767999999999997,
+        "draws": 0,
+        "bundles": 109,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "TRAANode.resolve",
+            "format": "rgba16float",
+            "size": [
+              1920,
+              1080,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 2,
+        "gpuPassSumMs": 0.131072,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_TRAA.resolve": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "",
+            "format": "rgba16float",
+            "size": [
+              1920,
+              1080,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": {
+          "texture": "",
+          "format": "depth24plus",
+          "size": [
+            1920,
+            1080,
+            1
+          ],
+          "mip": 0,
+          "view": ""
+        },
+        "passCount": 2,
+        "gpuPassSumMs": 0.131072,
+        "draws": 2,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_RTT": 2
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "Hex_N.jpg",
+            "format": "rgba8unorm",
+            "size": [
+              64,
+              32,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 24,
+        "gpuPassSumMs": 0.131072,
+        "draws": 0,
+        "bundles": 24,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "island_tree_02_leaves_rough",
+            "format": "rgba8unorm",
+            "size": [
+              1024,
+              1024,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 10,
+        "gpuPassSumMs": 0.065536,
+        "draws": 0,
+        "bundles": 10,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "island_tree_02_rough",
+            "format": "rgba8unorm",
+            "size": [
+              1024,
+              1024,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 10,
+        "gpuPassSumMs": 0.065536,
+        "draws": 0,
+        "bundles": 10,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "grass_medium_02_nor_gl",
+            "format": "rgba8unorm",
+            "size": [
+              1024,
+              1024,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 10,
+        "gpuPassSumMs": 0.065536,
+        "draws": 0,
+        "bundles": 10,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "Dot_N.jpg",
+            "format": "rgba8unorm",
+            "size": [
+              128,
+              128,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 7,
+        "gpuPassSumMs": 0.065536,
+        "draws": 0,
+        "bundles": 7,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "Powdercoat_N.png",
+            "format": "rgba8unorm",
+            "size": [
+              128,
+              128,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 14,
+        "gpuPassSumMs": 0.065536,
+        "draws": 0,
+        "bundles": 14,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "Dash_E.jpg",
+            "format": "rgba8unorm-srgb",
+            "size": [
+              1024,
+              256,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 10,
+        "gpuPassSumMs": 0.065536,
+        "draws": 0,
+        "bundles": 10,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "UnrealBloomPass.h0",
+            "format": "rgba16float",
+            "size": [
+              960,
+              540,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 2,
+        "gpuPassSumMs": 0.065536,
+        "draws": 2,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_Bloom_separable": 1,
+          "vertex_Bloom_comp": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "UnrealBloomPass.h3",
+            "format": "rgba16float",
+            "size": [
+              120,
+              68,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 1,
+        "gpuPassSumMs": 0.065536,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_Bloom_separable": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "UnrealBloomPass.v4",
+            "format": "rgba16float",
+            "size": [
+              60,
+              34,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 1,
+        "gpuPassSumMs": 0.065536,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_Bloom_separable": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "colorBuffer",
+            "format": "bgra8unorm",
+            "size": [
+              1920,
+              1080,
+              1
+            ],
+            "mip": 0,
+            "view": ""
+          }
+        ],
+        "depth": {
+          "texture": "depthBuffer",
+          "format": "depth24plus",
+          "size": [
+            1920,
+            1080,
+            1
+          ],
+          "mip": 0,
+          "view": ""
+        },
+        "passCount": 1,
+        "gpuPassSumMs": 0,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_PostProcessing": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "TRAANode.history",
+            "format": "rgba16float",
+            "size": [
+              1920,
+              1080,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 1,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "Vehicle Emissive",
+            "format": "rgba8unorm",
+            "size": [
+              2040,
+              2040,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 10,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 10,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "island_tree_02_leaves_nor_gl",
+            "format": "rgba8unorm",
+            "size": [
+              1024,
+              1024,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 10,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 10,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "island_tree_02_nor_gl",
+            "format": "rgba8unorm",
+            "size": [
+              1024,
+              1024,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 10,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 10,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "island_tree_02_branches_nor_gl",
+            "format": "rgba8unorm",
+            "size": [
+              1024,
+              1024,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 10,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 10,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "island_tree_02_branches_rough",
+            "format": "rgba8unorm",
+            "size": [
+              1024,
+              1024,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 20,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 20,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "grass_medium_02_rough",
+            "format": "rgba8unorm",
+            "size": [
+              1024,
+              1024,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 10,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 10,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "BIOTA-original-concept-registration",
+            "format": "rgba8unorm-srgb",
+            "size": [
+              512,
+              128,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 9,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 9,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "Tiretread_N.jpg",
+            "format": "rgba8unorm",
+            "size": [
+              512,
+              128,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 9,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 9,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "BIOTA-original-unbranded-sidewall-normal",
+            "format": "rgba8unorm",
+            "size": [
+              512,
+              512,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 9,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 9,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "Dot_C.png",
+            "format": "rgba8unorm-srgb",
+            "size": [
+              128,
+              128,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 7,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 7,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "Rib_N.png",
+            "format": "rgba8unorm",
+            "size": [
+              32,
+              32,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 5,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 5,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "Mechanical_N.jpg",
+            "format": "rgba8unorm",
+            "size": [
+              512,
+              512,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 9,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 9,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "Mechanical_ORM.jpg",
+            "format": "rgba8unorm",
+            "size": [
+              512,
+              512,
+              1
+            ],
+            "mip": 1,
+            "view": ""
+          }
+        ],
+        "depth": null,
+        "passCount": 9,
+        "gpuPassSumMs": 0,
+        "draws": 0,
+        "bundles": 9,
+        "dispatches": 0,
+        "pipelineFamilies": {}
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "UnrealBloomPass.bright",
+            "format": "rgba16float",
+            "size": [
+              960,
+              540,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 1,
+        "gpuPassSumMs": 0,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_ShadowMaterial": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "UnrealBloomPass.v0",
+            "format": "rgba16float",
+            "size": [
+              960,
+              540,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 1,
+        "gpuPassSumMs": 0,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_Bloom_separable": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "UnrealBloomPass.h1",
+            "format": "rgba16float",
+            "size": [
+              480,
+              270,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 1,
+        "gpuPassSumMs": 0,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_Bloom_separable": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "UnrealBloomPass.v1",
+            "format": "rgba16float",
+            "size": [
+              480,
+              270,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 1,
+        "gpuPassSumMs": 0,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_Bloom_separable": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "UnrealBloomPass.h2",
+            "format": "rgba16float",
+            "size": [
+              240,
+              135,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 1,
+        "gpuPassSumMs": 0,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_Bloom_separable": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "UnrealBloomPass.v2",
+            "format": "rgba16float",
+            "size": [
+              240,
+              135,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 1,
+        "gpuPassSumMs": 0,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_Bloom_separable": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "UnrealBloomPass.v3",
+            "format": "rgba16float",
+            "size": [
+              120,
+              68,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 1,
+        "gpuPassSumMs": 0,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_Bloom_separable": 1
+        }
+      },
+      {
+        "kind": "render",
+        "label": "",
+        "targets": [
+          {
+            "texture": "UnrealBloomPass.h4",
+            "format": "rgba16float",
+            "size": [
+              60,
+              34,
+              1
+            ],
+            "mip": 0,
+            "view": "colorAttachment_0"
+          }
+        ],
+        "depth": null,
+        "passCount": 1,
+        "gpuPassSumMs": 0,
+        "draws": 1,
+        "bundles": 0,
+        "dispatches": 0,
+        "pipelineFamilies": {
+          "vertex_Bloom_separable": 1
+        }
+      }
+    ]
+  },
+  "units": "Texture byte estimates describe known logical format footprints. Buffer allocation, upload and encoded copies are separate counters; do not add them as residency.",
+  "limits": "CPU API durations span issue-to-return, and async pipeline resolutions are included in raw records. GPU timestamps cover render/compute passes; gaps may include copies, mip work outside passes, waits or driver work. GPU and performance-clock origins are independent. A short GPU pass total alone cannot assign the completion tail to shader compilation."
+}

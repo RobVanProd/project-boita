@@ -1,0 +1,459 @@
+{
+  "groups": [
+    {
+      "label": "",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "uploads": 17,
+      "bytes": 71303168,
+      "externalApiMs": 130.30000007152557,
+      "mipPasses": 170
+    },
+    {
+      "label": "",
+      "dimensions": [
+        1024,
+        2048
+      ],
+      "uploads": 2,
+      "bytes": 16777216,
+      "externalApiMs": 28.5,
+      "mipPasses": 22
+    },
+    {
+      "label": "Occlusion.jpg",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "uploads": 1,
+      "bytes": 16777216,
+      "externalApiMs": 1.4000000059604645,
+      "mipPasses": 11
+    },
+    {
+      "label": "Vehicle Emissive",
+      "dimensions": [
+        2040,
+        2040
+      ],
+      "uploads": 1,
+      "bytes": 16646400,
+      "externalApiMs": 1.300000011920929,
+      "mipPasses": 10
+    },
+    {
+      "label": "",
+      "dimensions": [
+        512,
+        512
+      ],
+      "uploads": 9,
+      "bytes": 9437184,
+      "externalApiMs": 6.699999958276749,
+      "mipPasses": 81
+    },
+    {
+      "label": "island_tree_02_branches_rough",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "uploads": 2,
+      "bytes": 8388608,
+      "externalApiMs": 0.7000000178813934,
+      "mipPasses": 20
+    },
+    {
+      "label": "",
+      "dimensions": [
+        512,
+        384
+      ],
+      "uploads": 6,
+      "bytes": 4718592,
+      "externalApiMs": 0.19999998807907104,
+      "mipPasses": 54
+    },
+    {
+      "label": "island_tree_02_leaves_nor_gl",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "uploads": 1,
+      "bytes": 4194304,
+      "externalApiMs": 0.5,
+      "mipPasses": 10
+    },
+    {
+      "label": "island_tree_02_leaves_rough",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "uploads": 1,
+      "bytes": 4194304,
+      "externalApiMs": 0.30000001192092896,
+      "mipPasses": 10
+    },
+    {
+      "label": "island_tree_02_nor_gl",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "uploads": 1,
+      "bytes": 4194304,
+      "externalApiMs": 0.4000000059604645,
+      "mipPasses": 10
+    },
+    {
+      "label": "island_tree_02_rough",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "uploads": 1,
+      "bytes": 4194304,
+      "externalApiMs": 0.30000001192092896,
+      "mipPasses": 10
+    },
+    {
+      "label": "island_tree_02_branches_nor_gl",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "uploads": 1,
+      "bytes": 4194304,
+      "externalApiMs": 0.3999999761581421,
+      "mipPasses": 10
+    },
+    {
+      "label": "grass_medium_02_nor_gl",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "uploads": 1,
+      "bytes": 4194304,
+      "externalApiMs": 0.5,
+      "mipPasses": 10
+    },
+    {
+      "label": "grass_medium_02_rough",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "uploads": 1,
+      "bytes": 4194304,
+      "externalApiMs": 0.5,
+      "mipPasses": 10
+    },
+    {
+      "label": "",
+      "dimensions": [
+        406,
+        1800
+      ],
+      "uploads": 1,
+      "bytes": 2923200,
+      "externalApiMs": 2.5,
+      "mipPasses": 10
+    },
+    {
+      "label": "Mechanical_N.jpg",
+      "dimensions": [
+        512,
+        512
+      ],
+      "uploads": 1,
+      "bytes": 1048576,
+      "externalApiMs": 0.19999998807907104,
+      "mipPasses": 9
+    },
+    {
+      "label": "Mechanical_ORM.jpg",
+      "dimensions": [
+        512,
+        512
+      ],
+      "uploads": 1,
+      "bytes": 1048576,
+      "externalApiMs": 0.20000001788139343,
+      "mipPasses": 9
+    },
+    {
+      "label": "",
+      "dimensions": [
+        512,
+        256
+      ],
+      "uploads": 2,
+      "bytes": 1048576,
+      "externalApiMs": 0.699999988079071,
+      "mipPasses": 18
+    },
+    {
+      "label": "Dash_E.jpg",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "uploads": 1,
+      "bytes": 1048576,
+      "externalApiMs": 0.29999998211860657,
+      "mipPasses": 10
+    },
+    {
+      "label": "BIOTA-original-concept-registration",
+      "dimensions": [
+        512,
+        128
+      ],
+      "uploads": 1,
+      "bytes": 262144,
+      "externalApiMs": 0.0,
+      "mipPasses": 9
+    },
+    {
+      "label": "Tiretread_N.jpg",
+      "dimensions": [
+        512,
+        128
+      ],
+      "uploads": 1,
+      "bytes": 262144,
+      "externalApiMs": 0.0,
+      "mipPasses": 9
+    },
+    {
+      "label": "",
+      "dimensions": [
+        144,
+        256
+      ],
+      "uploads": 1,
+      "bytes": 147456,
+      "externalApiMs": 0.09999999403953552,
+      "mipPasses": 8
+    },
+    {
+      "label": "Powdercoat_N.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "uploads": 2,
+      "bytes": 131072,
+      "externalApiMs": 0.10000002384185791,
+      "mipPasses": 14
+    },
+    {
+      "label": "Dot_C.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "uploads": 1,
+      "bytes": 65536,
+      "externalApiMs": 0.0,
+      "mipPasses": 7
+    },
+    {
+      "label": "Dot_N.jpg",
+      "dimensions": [
+        128,
+        128
+      ],
+      "uploads": 1,
+      "bytes": 65536,
+      "externalApiMs": 0.0,
+      "mipPasses": 7
+    },
+    {
+      "label": "",
+      "dimensions": [
+        128,
+        128
+      ],
+      "uploads": 1,
+      "bytes": 65536,
+      "externalApiMs": 0.09999999403953552,
+      "mipPasses": 7
+    },
+    {
+      "label": "Hex_N.jpg",
+      "dimensions": [
+        64,
+        32
+      ],
+      "uploads": 4,
+      "bytes": 32768,
+      "externalApiMs": 0.0,
+      "mipPasses": 24
+    },
+    {
+      "label": "Rib_N.png",
+      "dimensions": [
+        32,
+        32
+      ],
+      "uploads": 1,
+      "bytes": 4096,
+      "externalApiMs": 0.0,
+      "mipPasses": 5
+    },
+    {
+      "label": "",
+      "dimensions": [
+        64,
+        64
+      ],
+      "uploads": 0,
+      "bytes": 0,
+      "externalApiMs": 0,
+      "mipPasses": 6
+    },
+    {
+      "label": "BIOTA-original-unbranded-sidewall-normal",
+      "dimensions": [
+        512,
+        512
+      ],
+      "uploads": 0,
+      "bytes": 0,
+      "externalApiMs": 0,
+      "mipPasses": 9
+    }
+  ],
+  "carConcept": {
+    "texture": 2,
+    "sampler": {
+      "magFilter": 9729,
+      "minFilter": 9987
+    },
+    "materials": [
+      {
+        "material": "Mechanical",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": null,
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Interior 1",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Floormat",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Hardware",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Interior 3 Carmine",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Interior 2",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Dashboard",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "License",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Paint 2 Carmine",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0
+      },
+      {
+        "material": "Paint 1 Carmine",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0
+      },
+      {
+        "material": "Mirror",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Brake",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Disc",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Tireside",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Tiretread",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Rim2",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Rim1",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      },
+      {
+        "material": "Panel Sides",
+        "index": 2,
+        "texCoord": 1,
+        "strength": 0.85
+      }
+    ],
+    "fileBytes": 456075,
+    "sha256": "ddc9708f8a84ee900f4b39eec3200b5fda4fd9c4b5dda315d97c7f52e8045f9e"
+  }
+}

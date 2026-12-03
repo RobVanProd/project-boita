@@ -1,0 +1,197 @@
+import { chromium } from "playwright";
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { gzipSync } from "node:zlib";
+import { createHash } from "node:crypto";
+import path from "node:path";
+import { installBeautyProbe } from "./probe.mjs";
+import { summarizeBeauty } from "./summary.mjs";
+
+const [base, out, sha, commit, order = "plain-first"] = process.argv.slice(2);
+const url = new URL(base);
+if (
+  !["127.0.0.1", "localhost"].includes(url.hostname) ||
+  !out ||
+  !/^[0-9a-f]{64}$/.test(sha) ||
+  !/^[0-9a-f]{40}$/.test(commit) ||
+  !["plain-first", "trace-first"].includes(order)
+)
+  throw Error(
+    "Supply an immutable local baseline URL, unused output directory, module SHA-256, source SHA and optional order",
+  );
+url.search = new URLSearchParams({ quality: "high" }); // same navigation as the unmodified gate recorder
+await mkdir(out, { recursive: false });
+const profile = await mkdtemp(path.resolve(out, "profile-"));
+const save = async (name, obj) =>
+  writeFile(
+    path.join(out, name),
+    name.endsWith(".gz")
+      ? gzipSync(Buffer.from(JSON.stringify(obj)))
+      : JSON.stringify(obj, null, 2) + "\n",
+  );
+async function run(mode) {
+  const browser = await chromium.launchPersistentContext(profile, {
+    channel: "chrome",
+    headless: false,
+    viewport: { width: 1920, height: 1080 },
+    deviceScaleFactor: 1,
+    args: ["--start-maximized"],
+  });
+  try {
+    const page = browser.pages()[0] ?? (await browser.newPage());
+    await page.bringToFront();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+    const cdp = await browser.newCDPSession(page);
+    await cdp.send("Network.enable");
+    let networkBytes = 0;
+    cdp.on("Network.loadingFinished", (r) => {
+      networkBytes += r.encodedDataLength;
+    });
+    if (mode === "trace") await page.addInitScript(installBeautyProbe);
+    await page.addInitScript(() => {
+      window.__openingSeen = null;
+      const o = new MutationObserver(() => {
+        if (
+          window.__BIOTA__?.ready &&
+          document.querySelector("#loading")?.hidden
+        ) {
+          window.__openingSeen = performance.now();
+          o.disconnect();
+        }
+      });
+      o.observe(document, {
+        subtree: true,
+        attributes: true,
+        childList: true,
+        attributeFilter: ["hidden"],
+      });
+    });
+    const moduleResponses = [];
+    page.on("response", (res) => {
+      const address = new URL(res.url());
+      if (
+        address.origin === url.origin &&
+        /^\/assets\/index-[^/]+\.js$/.test(address.pathname)
+      )
+        moduleResponses.push(res);
+    });
+    await page.goto(url.href, {
+      waitUntil: "domcontentloaded",
+      timeout: 120000,
+    });
+    await page.waitForFunction(
+      () =>
+        window.__openingSeen !== null ||
+        document.querySelector("#unsupported")?.hidden === false,
+      null,
+      { timeout: 300000 },
+    );
+    const record = await page.evaluate(async (mode) => {
+      for (let i = 0; i < 32; i++) await new Promise(requestAnimationFrame);
+      const d = window.__BIOTA__?.getDiagnostics(true);
+      if (
+        !d?.ready ||
+        !Number.isFinite(window.__openingSeen) ||
+        !document.hasFocus() ||
+        document.visibilityState !== "visible" ||
+        d.backend !== "webgpu" ||
+        d.adapter?.vendor !== "amd" ||
+        d.adapter?.architecture !== "rdna-3" ||
+        d.quality !== "high" ||
+        d.preset !== "V3" ||
+        d.weather !== "sunset" ||
+        d.sourceDirty !== false ||
+        d.internalResolution.width !== 1920 ||
+        d.internalResolution.height !== 1080 ||
+        d.outputResolution.width !== 1920 ||
+        d.outputResolution.height !== 1080 ||
+        d.telemetry.invalidSamples ||
+        d.telemetry.frames.length < 24 ||
+        d.errors.length ||
+        d.assetErrors.length ||
+        d.geometryErrors.length
+      )
+        throw Error("Native default opening could not be verified.");
+      const fleet = d.assets.filter((x) =>
+        x.id.startsWith("city-sample-city-"),
+      );
+      if (fleet.length !== 5 || fleet.reduce((s, x) => s + x.count, 0) !== 10)
+        throw Error("Installed City fleet differs");
+      return {
+        release: d.commit,
+        adapter: d.adapter,
+        internalResolution: d.internalResolution,
+        features: d.features,
+        sourceDirty: d.sourceDirty,
+        backend: d.backend,
+        preset: d.preset,
+        weather: d.weather,
+        browser: navigator.userAgent,
+        fleet: fleet.map(({ id, count, version }) => ({ id, count, version })),
+        ready: window.__openingSeen,
+        first24: d.telemetry.frames.slice(0, 24),
+        stages: performance
+          .getEntriesByType("measure")
+          .filter((e) => e.name.startsWith("biota-"))
+          .map((e) => ({
+            name: e.name,
+            start: e.startTime,
+            end: e.startTime + e.duration,
+            detail: e.detail,
+          })),
+        trace:
+          mode === "trace" ? await window.__beautyProbe.finish() : undefined,
+      };
+    }, mode);
+    if (moduleResponses.length !== 1 || !moduleResponses[0].ok())
+      throw Error("Opening did not load exactly one ordinary entry module");
+    const digest = createHash("sha256")
+      .update(await moduleResponses[0].body())
+      .digest("hex");
+    if (digest !== sha) throw Error("Wrong served module " + digest);
+    if (record.release !== commit || errors.length)
+      throw Error(
+        "Runtime mismatch " +
+          JSON.stringify({ release: record.release, errors }),
+      );
+    const full = {
+      mode,
+      origin: url.href,
+      sha256: digest,
+      networkBytes,
+      errors,
+      ...record,
+    };
+    await save(mode + ".json.gz", full);
+    if (mode === "trace")
+      await save("breakdown.json", summarizeBeauty(record.trace));
+    console.log(mode, "readiness ms", record.ready);
+    return {
+      mode,
+      ready: record.ready,
+      sha256: digest,
+      networkBytes,
+      first24MaxMs: Math.max(...record.first24.map((r) => r.intervalMs)),
+      featureList: record.features,
+    };
+  } finally {
+    await browser.close();
+  }
+}
+const sequence = [
+    "fill",
+    ...(order === "plain-first" ? ["plain", "trace"] : ["trace", "plain"]),
+  ],
+  receipts = [];
+for (const mode of sequence) receipts.push(await run(mode));
+await save("navigation.json", {
+  commit,
+  order,
+  url: url.href,
+  receipts,
+  scope:
+    "Warm trace attribution. Fresh Chrome process per navigation and one shared private profile. The standing-gate recorder and its three cold/warm pairs are separate.",
+});
