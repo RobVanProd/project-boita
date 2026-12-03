@@ -4,6 +4,7 @@ import csv
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -16,12 +17,154 @@ def fingerprint(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def publish_motion(run, destination, commit, bundle):
+    receipt = read(run / "motion" / "holdouts.json")
+    control = receipt["standard"]["V4-noon"]["diagnostics"]
+    if (
+        receipt["bundle"] != bundle
+        or control["commit"] != commit
+        or control["sourceDirty"] is not False
+        or control["backend"] != "webgpu"
+        or control["adapter"]["vendor"] != "amd"
+        or control["adapter"]["architecture"] != "rdna-3"
+    ):
+        raise ValueError("Motion controls come from a different release")
+    destination.mkdir(exist_ok=True)
+    result = {
+        "sourceCommit": commit,
+        "bundleSHA256": bundle,
+        "cameraRecipe": receipt["recipe"],
+        "windows": {},
+    }
+    for key in ("V2-noon", "V0-night", "stern-turn"):
+        record = receipt["motion"][key]
+        raw = run / "motion" / (key + ".webm")
+        if fingerprint(raw) != record["sha256"]:
+            raise ValueError("Recording digest changed for " + key)
+        adapter = record["adapter"] if key == "stern-turn" else record["hardware"]
+        if adapter["vendor"] != "amd" or adapter["architecture"] != "rdna-3":
+            raise ValueError("Wrong adapter for " + key)
+        times = (
+            [sample[0] for sample in record["samples"]]
+            if key == "stern-turn"
+            else record["times"]
+        )
+        if (
+            len(times) < 60
+            or times[-1] - times[0] < 5700
+            or times[-1] - times[0] > 6500
+            or any(b <= a for a, b in zip(times, times[1:]))
+        ):
+            raise ValueError("Incomplete wall-time window for " + key)
+        playable = destination / (key + ".mp4")
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                str(raw),
+                "-an",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "medium",
+                "-crf",
+                "20",
+                "-pix_fmt",
+                "yuv420p",
+                "-fps_mode",
+                "vfr",
+                "-movflags",
+                "+faststart",
+                str(playable),
+            ],
+            check=True,
+        )
+        stream = json.loads(
+            subprocess.check_output(
+                [
+                    "ffprobe",
+                    "-v",
+                    "error",
+                    "-show_entries",
+                    "stream=width,height,duration,nb_frames",
+                    "-of",
+                    "json",
+                    str(playable),
+                ]
+            )
+        )["streams"][0]
+        if [stream["width"], stream["height"]] != [1920, 1080] or int(
+            stream["nb_frames"]
+        ) < 60:
+            raise ValueError("Native-raster recording check failed for " + key)
+        result["windows"][key] = {
+            "raw": record,
+            "playable": {
+                "sha256": fingerprint(playable),
+                "frames": int(stream["nb_frames"]),
+                "width": stream["width"],
+                "height": stream["height"],
+                "durationSeconds": float(stream["duration"]),
+            },
+        }
+    (destination / "recordings.json").write_text(
+        json.dumps(result, separators=(",", ":")) + "\n", encoding="utf8"
+    )
+
+
+def compare_releases(previous, current, settings):
+    old = read(previous / "build.json")
+    for key in ("nativeSize", "profile", "frozenSeconds", "settleFrames"):
+        if old[key] != settings[key]:
+            raise ValueError(f"Different comparison settings for {key}")
+    if old["bundle"]["sha256"] == settings["bundle"]["sha256"]:
+        raise ValueError("Both releases use the same renderer bundle")
+    views = [
+        ("V0-night", "Night road"),
+        ("V4-noon", "Launch and seabed"),
+        ("V7-noon", "Windshield"),
+    ]
+    width, height, bar = 640, 360, 28
+    sheet = Image.new("RGB", (2 * width + 4, len(views) * (height + bar)), "#172321")
+    draw = ImageDraw.Draw(sheet)
+    for row, (case, label) in enumerate(views):
+        for column, (folder, revision) in enumerate(
+            [(previous, old["sourceCommit"]), (current, settings["sourceCommit"])]
+        ):
+            with Image.open(folder / (case + ".webp")) as frame:
+                if frame.size != (1920, 1080):
+                    raise ValueError(f"Unexpected raster for {case}")
+                x, y = column * (width + 4), row * (bar + height)
+                sheet.paste(
+                    frame.resize((width, height), Image.Resampling.LANCZOS),
+                    (x, y + bar),
+                )
+                draw.text(
+                    (x + 7, y + 4),
+                    f"{label} / {case} / {revision[:7]}",
+                    font=ImageFont.load_default(size=18),
+                    fill="white",
+                )
+    sheet.save(current / "paired-releases.jpg", quality=91, subsampling=0)
+    return {
+        "priorSource": old["sourceCommit"],
+        "priorBundle": old["bundle"]["sha256"],
+        "cases": [case for case, _ in views],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path, help="Parent directory of matrix/ and references/")
     parser.add_argument("destination", type=Path)
     parser.add_argument("--commit", required=True)
     parser.add_argument("--sha256", required=True, dest="runtime_sha")
+    parser.add_argument("--with-motion", action="store_true", help="Verify and publish the three registered native motion controls")
+    parser.add_argument("--compare-gallery",type=Path,help="Published earlier matrix with matching capture settings")
     args = parser.parse_args()
 
     directory = args.run / "matrix"
@@ -38,23 +181,85 @@ def main():
     if not required or any(set(matrix["assetResponses"][light]) != required for light in weather):
         raise ValueError("A required runtime input was missing in a weather condition")
 
-    references = list((args.run / "references").glob("*.json"))
-    if len(references) != 10:
+    references = [
+        "V0-sunset",
+        "V0-dusk",
+        "V0-night",
+        "V1-noon",
+        "V2-noon",
+        "V3-noon",
+        "V4-noon",
+        "V4-night",
+        "V7-noon",
+        "V7-sunset",
+    ]
+    if {p.stem for p in (args.run / "references").glob("*.json")} != set(references):
         raise ValueError("Expected the ten registered longer-settled reference views")
-    for path in references:
-        measurement = read(path)
-        diag = measurement["diagnostics"]
-        if (measurement["settleFrames"] != 64 or measurement["errors"] or diag["errors"]
-                or measurement["bundle"]["sha256"] != args.runtime_sha
-                or diag["commit"] != args.commit or diag["sourceDirty"] is not False
-                or path.stem != diag["preset"] + "-" + diag["weather"]):
-            raise ValueError(f"Invalid registered reference {path}")
-        with Image.open(path.with_suffix(".png")) as frame:
-            if frame.size != (1920, 1080):
-                raise ValueError(f"Reference dimensions changed for {path}")
 
     args.destination.mkdir(parents=True, exist_ok=True)
     font = ImageFont.load_default(size=16)
+    reference_output = args.destination / "references"
+    reference_output.mkdir(exist_ok=True)
+    ref_sheet = Image.new("RGB", (5 * 260, 2 * 170), "#172321")
+    ref_draw = ImageDraw.Draw(ref_sheet)
+    ref_table = []
+    for i, case in enumerate(references):
+        path = args.run / "references" / (case + ".json")
+        measurement = read(path)
+        diag = measurement["diagnostics"]
+        if (
+            measurement["settleFrames"] != 64
+            or measurement["errors"]
+            or any(diag[key] for key in ("errors", "assetErrors", "geometryErrors"))
+            or measurement["bundle"]["sha256"] != args.runtime_sha
+            or diag["commit"] != args.commit
+            or diag["sourceDirty"] is not False
+            or not diag["ready"]
+            or not diag["frozen"]
+            or diag["time"] != 42
+            or diag["quality"] != "high"
+            or diag["seed"] != 20261201
+            or diag["backend"] != "webgpu"
+            or diag["adapter"].get("isFallbackAdapter")
+            or diag["adapter"]["vendor"] != "amd"
+            or diag["adapter"]["architecture"] != "rdna-3"
+            or any(
+                (diag[key]["width"], diag[key]["height"]) != (1920, 1080)
+                for key in ("outputResolution", "internalResolution")
+            )
+            or case != diag["preset"] + "-" + diag["weather"]
+            or measurement["case"] != case
+        ):
+            raise ValueError(f"Invalid registered reference {path}")
+        native = path.with_suffix(".png")
+        with Image.open(native) as frame:
+            if frame.size != (1920, 1080):
+                raise ValueError(f"Reference dimensions changed for {path}")
+            picture = frame.convert("RGB")
+        output = reference_output / (case + ".webp")
+        picture.save(output, "WEBP", quality=87, method=4)
+        x, y = (i % 5) * 260, (i // 5) * 170
+        ref_draw.text((x + 3, y + 1), case, font=font, fill="white")
+        ref_sheet.paste(
+            picture.resize((256, 144), Image.Resampling.LANCZOS), (x, y + 22)
+        )
+        ref_table.append(
+            {
+                "case": case,
+                "nativePngSHA256": fingerprint(native),
+                "webpSHA256": fingerprint(output),
+                "settleFrames": 64,
+            }
+        )
+    if len({row["nativePngSHA256"] for row in ref_table}) != len(references):
+        raise ValueError("Duplicated longer-settled frame")
+    ref_sheet.save(reference_output / "overview.jpg", quality=92, subsampling=0)
+    with (reference_output / "frames.csv").open(
+        "w", newline="", encoding="utf8"
+    ) as target:
+        writer = csv.DictWriter(target, fieldnames=ref_table[0].keys())
+        writer.writeheader()
+        writer.writerows(ref_table)
     sheet = Image.new("RGB", (6 * 260, len(presets) * 170), "#172321")
     draw = ImageDraw.Draw(sheet)
     table = []
@@ -68,7 +273,7 @@ def main():
             if (d["commit"] != args.commit or d["sourceDirty"] is not False or not d["ready"]
                     or d["backend"] != "webgpu" or adapter.get("isFallbackAdapter")
                     or adapter["vendor"] != "amd" or adapter["architecture"] != "rdna-3"
-                    or not d["frozen"] or d["time"] != 42 or d["quality"] != "high"
+                    or not d["frozen"] or d["time"] != 42 or d["quality"] != "high" or d["seed"] != 20261201
                     or any(d[key] for key in ("assetErrors", "geometryErrors", "errors"))
                     or metadata["errors"] or metadata["settleFrames"] != 12
                     or case != d["preset"] + "-" + d["weather"] or metadata["case"] != case):
@@ -127,8 +332,14 @@ def main():
         "started": matrix["started"], "completed": matrix["completed"],
         "assetSha256": matrix["assetSha256"], "fleet": fleet, "trafficDrivers": drivers,
         "sceneAssets": {name: assets[name] for name in ("biota-working-launch-v1",
-            "biota-launch-skipper", "lot-aerial-asphalt", "workshop-roof-survey")},
+            "biota-launch-skipper", "lot-aerial-asphalt", "workshop-roof-survey",
+            "coast_rocks_05","rock_07","rock_09") if name in assets},
     }
+    if args.with_motion:
+        publish_motion(args.run,args.destination/"motion",args.commit,args.runtime_sha)
+        result["registeredMotionWindows"] = ["V2-noon","V0-night","stern-turn"]
+    if args.compare_gallery:
+        result["pairedComparison"] = compare_releases(args.compare_gallery,args.destination,result)
     (args.destination / "build.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
 
 
