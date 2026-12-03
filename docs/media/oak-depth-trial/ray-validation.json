@@ -1,0 +1,393 @@
+{
+  "independentRays": 512,
+  "witnesses": 32,
+  "maxCoverageErrorBytes": 0,
+  "maxDepthErrorMetres": 0.0001466145008262032,
+  "maxNormalErrorDegrees": 0.7069221749357433,
+  "samples": [
+    {
+      "form": "6324d3388aa1",
+      "frame": 0,
+      "kind": "interior",
+      "texel": [
+        63,
+        58
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.000023232138947282266,
+      "normalErrorDegrees": 0.07301964346978891
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 0,
+      "kind": "edge",
+      "texel": [
+        61,
+        54
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.0001279479771953973,
+      "normalErrorDegrees": 0.28588106749393616
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 13,
+      "kind": "interior",
+      "texel": [
+        64,
+        56
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00010987890557712099,
+      "normalErrorDegrees": 0.25379593924448446
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 13,
+      "kind": "edge",
+      "texel": [
+        64,
+        60
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00008091101468199469,
+      "normalErrorDegrees": 0.25426721443578365
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 34,
+      "kind": "interior",
+      "texel": [
+        66,
+        57
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00007529339696055182,
+      "normalErrorDegrees": 0.274222001710093
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 34,
+      "kind": "edge",
+      "texel": [
+        69,
+        50
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00005962669525905184,
+      "normalErrorDegrees": 0.4040242927843779
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 48,
+      "kind": "interior",
+      "texel": [
+        63,
+        58
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00003610853018276572,
+      "normalErrorDegrees": 0.1259180066068406
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 48,
+      "kind": "edge",
+      "texel": [
+        54,
+        59
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00008532525154225645,
+      "normalErrorDegrees": 0.3828211886829475
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 65,
+      "kind": "interior",
+      "texel": [
+        72,
+        61
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00011471866325774016,
+      "normalErrorDegrees": 0.2928135907635687
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 65,
+      "kind": "edge",
+      "texel": [
+        69,
+        58
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00009269118144381028,
+      "normalErrorDegrees": 0.7069221749357433
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 87,
+      "kind": "interior",
+      "texel": [
+        63,
+        57
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00007559707634285928,
+      "normalErrorDegrees": 0.16837775698764454
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 87,
+      "kind": "edge",
+      "texel": [
+        62,
+        59
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.000016270634012327534,
+      "normalErrorDegrees": 0.25100297348034195
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 121,
+      "kind": "interior",
+      "texel": [
+        66,
+        58
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00005937869459815559,
+      "normalErrorDegrees": 0.15962106584727126
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 121,
+      "kind": "edge",
+      "texel": [
+        64,
+        57
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.000007569842783050618,
+      "normalErrorDegrees": 0.5418783413854885
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 143,
+      "kind": "interior",
+      "texel": [
+        67,
+        58
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00003432216116261433,
+      "normalErrorDegrees": 0.270043767265708
+    },
+    {
+      "form": "6324d3388aa1",
+      "frame": 143,
+      "kind": "edge",
+      "texel": [
+        72,
+        58
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.0001350225681689965,
+      "normalErrorDegrees": 0.35125883775732275
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 0,
+      "kind": "interior",
+      "texel": [
+        62,
+        58
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00006286160830271115,
+      "normalErrorDegrees": 0.4257537883152485
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 0,
+      "kind": "edge",
+      "texel": [
+        64,
+        57
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.0000659964830465043,
+      "normalErrorDegrees": 0.30456045669256343
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 13,
+      "kind": "interior",
+      "texel": [
+        66,
+        58
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00008629616305100285,
+      "normalErrorDegrees": 0.44927336896403175
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 13,
+      "kind": "edge",
+      "texel": [
+        64,
+        53
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00007521914335839597,
+      "normalErrorDegrees": 0.07782015400836334
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 34,
+      "kind": "interior",
+      "texel": [
+        66,
+        58
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00006644058576421585,
+      "normalErrorDegrees": 0.3983906058951316
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 34,
+      "kind": "edge",
+      "texel": [
+        71,
+        62
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.0001466145008262032,
+      "normalErrorDegrees": 0.15031124844869811
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 48,
+      "kind": "interior",
+      "texel": [
+        63,
+        58
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.000006060487474979226,
+      "normalErrorDegrees": 0.4634579862892952
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 48,
+      "kind": "edge",
+      "texel": [
+        63,
+        61
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00005652829472113652,
+      "normalErrorDegrees": 0.42876909673944
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 65,
+      "kind": "interior",
+      "texel": [
+        68,
+        57
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00012011277745394011,
+      "normalErrorDegrees": 0.2755160131106871
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 65,
+      "kind": "edge",
+      "texel": [
+        69,
+        60
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.000056384995209324273,
+      "normalErrorDegrees": 0.5317840547428427
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 87,
+      "kind": "interior",
+      "texel": [
+        62,
+        58
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00012123930435281594,
+      "normalErrorDegrees": 0.31240667374060216
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 87,
+      "kind": "edge",
+      "texel": [
+        69,
+        61
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00012456063826782326,
+      "normalErrorDegrees": 0.3932107265843386
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 121,
+      "kind": "interior",
+      "texel": [
+        65,
+        58
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.000004991464877424079,
+      "normalErrorDegrees": 0.4721751299349781
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 121,
+      "kind": "edge",
+      "texel": [
+        68,
+        55
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00008191044576300044,
+      "normalErrorDegrees": 0.17814573197943284
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 143,
+      "kind": "interior",
+      "texel": [
+        67,
+        59
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00001934305732675945,
+      "normalErrorDegrees": 0.24068913638134937
+    },
+    {
+      "form": "519773b4df46",
+      "frame": 143,
+      "kind": "edge",
+      "texel": [
+        69,
+        57
+      ],
+      "alphaErrorBytes": 0,
+      "depthErrorMetres": 0.00007426272526878108,
+      "normalErrorDegrees": 0.36488501329170797
+    }
+  ]
+}

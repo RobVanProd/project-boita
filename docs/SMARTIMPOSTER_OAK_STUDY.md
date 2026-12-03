@@ -46,3 +46,5 @@ python "$study/sheet.py"
 The projection forms a convex hull from each of four original leaf geometries, transforms it by every actual instance matrix, clips to each camera’s near/far range, and checks frame intersection on the projected hull polygon. Crown size is the maximum of its full projected width and height, before clipping to the sides of the viewport. This prevents an enormous tree barely entering the frame from being classified as a distant two-pixel tree. The detailed V2 oak intersects the near plane, so only its viewport-clipped dimensions describe the visible region. Angular evaluation uses the camera-to-crown vector in the locally scaled tree frame. Trials measure rest geometry. Branch self-occlusion appears in the union of alpha-covered samples, whereas lighting, wind deformation and public browser performance require a separate test.
 
 The constructor groups canopy placements in 256 m strips, with a 128 m origin offset. The experiment enumerates instantiated production meshes directly.
+
+The follow-up native trial is documented separately. [Depth-aware leaf atlas with registered motion and scene-depth controls](SMARTIMPOSTER_DEPTH_TRIAL.md)
