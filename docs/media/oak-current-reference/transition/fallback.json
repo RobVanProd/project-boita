@@ -1,0 +1,274 @@
+{
+  "bundle": "501ecca76bf4f6a9ce1c181326894f75e8c849542dd31c0c41bf267af11e84ca",
+  "source": "ed73a172881c608efd596c00f3d323b45a15834b",
+  "weather": "overcast",
+  "fallback": {
+    "original-state": {
+      "opaque": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "diffuse": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "albedo": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "resolved": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 8.585967836786785e-07,
+        "maxAbsoluteY": 0.0001418701171875,
+        "nmae": 4.438178846765359e-05
+      }
+    },
+    "sunset-fallback": {
+      "opaque": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "diffuse": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "albedo": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "resolved": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 8.782192203105909e-06,
+        "maxAbsoluteY": 0.0006446289062499999,
+        "nmae": 0.0007173083488307977
+      }
+    }
+  },
+  "fade": {
+    "quarter": {
+      "opaque": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 2.619588019864819e-06,
+        "maxAbsoluteY": 3.81866455078125e-05,
+        "nmae": 0.00016475264346800416
+      },
+      "diffuse": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 1.2467865649416548e-06,
+        "maxAbsoluteY": 2.0164489746093752e-05,
+        "nmae": 0.00016408300867406424
+      },
+      "albedo": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "resolved": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.00020027396925252757,
+        "maxAbsoluteY": 0.006365968322753906,
+        "nmae": 0.009760920374559041
+      }
+    },
+    "half": {
+      "opaque": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 2.6847177051819893e-06,
+        "maxAbsoluteY": 2.8314208984375e-05,
+        "nmae": 0.00015862705695565937
+      },
+      "diffuse": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 1.5811060976360648e-06,
+        "maxAbsoluteY": 1.74407958984375e-05,
+        "nmae": 0.000169222554872422
+      },
+      "albedo": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "resolved": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.00023576237036718577,
+        "maxAbsoluteY": 0.005543912506103516,
+        "nmae": 0.010869545374859926
+      }
+    },
+    "three-quarter": {
+      "opaque": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 3.0097918127667845e-06,
+        "maxAbsoluteY": 2.945556640625e-05,
+        "nmae": 0.00016768294189972336
+      },
+      "diffuse": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 1.945641788331818e-06,
+        "maxAbsoluteY": 3.214874267578125e-05,
+        "nmae": 0.000175469654175895
+      },
+      "albedo": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "resolved": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.00017449357534471844,
+        "maxAbsoluteY": 0.004176446151733399,
+        "nmae": 0.0076323330434012295
+      }
+    }
+  },
+  "postSwitchRestore": {
+    "opaque": {
+      "selectedPixels": 8440,
+      "meanAbsoluteY": 0.0,
+      "maxAbsoluteY": 0.0,
+      "nmae": 0.0
+    },
+    "diffuse": {
+      "selectedPixels": 8440,
+      "meanAbsoluteY": 0.0,
+      "maxAbsoluteY": 0.0,
+      "nmae": 0.0
+    },
+    "albedo": {
+      "selectedPixels": 8440,
+      "meanAbsoluteY": 0.0,
+      "maxAbsoluteY": 0.0,
+      "nmae": 0.0
+    },
+    "resolved": {
+      "selectedPixels": 8440,
+      "meanAbsoluteY": 0.0020703729943189575,
+      "maxAbsoluteY": 0.20221136627197264,
+      "nmae": 0.0861411574689231
+    }
+  },
+  "motion": {
+    "moving-42-25": {
+      "opaque": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.006360281375358455,
+        "maxAbsoluteY": 0.05051527557373047,
+        "nmae": 0.42391685900831594
+      },
+      "diffuse": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.007032136256129821,
+        "maxAbsoluteY": 0.04440791015625,
+        "nmae": 1.196536895818313
+      },
+      "albedo": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "resolved": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.006338233500747319,
+        "maxAbsoluteY": 0.03049515380859375,
+        "nmae": 0.31390323814620474
+      }
+    },
+    "moving-43": {
+      "opaque": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.006349029605269997,
+        "maxAbsoluteY": 0.048249264526367186,
+        "nmae": 0.42528719690096684
+      },
+      "diffuse": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.007009829206862155,
+        "maxAbsoluteY": 0.04447999877929687,
+        "nmae": 1.1951216473172495
+      },
+      "albedo": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "resolved": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.006232943134940631,
+        "maxAbsoluteY": 0.032658148193359375,
+        "nmae": 0.3185767709899748
+      }
+    },
+    "moving-44": {
+      "opaque": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.006352954567862912,
+        "maxAbsoluteY": 0.05430149154663086,
+        "nmae": 0.42294321720354505
+      },
+      "diffuse": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.007039731817680512,
+        "maxAbsoluteY": 0.043112536621093746,
+        "nmae": 1.196920469047713
+      },
+      "albedo": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "resolved": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.006298870613134303,
+        "maxAbsoluteY": 0.026494335937500002,
+        "nmae": 0.30352235520403215
+      }
+    }
+  },
+  "invalidBank": {
+    "error": "Error: Receiver bytes differ for solar-energy.r16f.gz",
+    "stages": {
+      "opaque": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "diffuse": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "albedo": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 0.0,
+        "maxAbsoluteY": 0.0,
+        "nmae": 0.0
+      },
+      "resolved": {
+        "selectedPixels": 8440,
+        "meanAbsoluteY": 2.4510772307337176e-06,
+        "maxAbsoluteY": 0.000174609375,
+        "nmae": 0.00012669131021307952
+      }
+    }
+  }
+}

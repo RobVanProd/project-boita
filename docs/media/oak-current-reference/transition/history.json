@@ -1,0 +1,97 @@
+{
+  "renderSequence": {
+    "jitterInitial": 0,
+    "ssgiFirstFrame": 1000,
+    "ssgiLastFrame": 1063,
+    "verifiedUpdatesPerSensor": 64
+  },
+  "regions": {
+    "wholeWood": {
+      "pixels": 8440,
+      "bareMeanAbsoluteLinearY": 0.0016726853781062845,
+      "attachedMeanAbsoluteLinearY": 0.002070372994318958,
+      "bareNormalized": 0.08651946675425948,
+      "attachedNormalized": 0.08614115746892313,
+      "pairedDifferenceNormalizedToAttached": 0.04678084559355926,
+      "pearson": 0.9409885032583457,
+      "sameNonzeroSignFraction": 0.840242309062834,
+      "largestBareDecileMeanAbsoluteAttached": 0.008462587631370219,
+      "largestBareDecileShareOfAttachedAbsoluteDifference": 0.4087470061960482
+    },
+    "upperWood": {
+      "pixels": 3123,
+      "bareMeanAbsoluteLinearY": 0.0027409099435943694,
+      "attachedMeanAbsoluteLinearY": 0.0032206193646062385,
+      "bareNormalized": 0.18629265806934792,
+      "attachedNormalized": 0.1660371477052432,
+      "pairedDifferenceNormalizedToAttached": 0.08668053546354663,
+      "pearson": 0.9500050556490099,
+      "sameNonzeroSignFraction": 0.8521962167361333,
+      "largestBareDecileMeanAbsoluteAttached": 0.013269691650098125,
+      "largestBareDecileShareOfAttachedAbsoluteDifference": 0.4129464953593828
+    },
+    "lowerWood": {
+      "pixels": 5317,
+      "bareMeanAbsoluteLinearY": 0.001045251615078395,
+      "attachedMeanAbsoluteLinearY": 0.001394762797891051,
+      "bareNormalized": 0.04741071906431363,
+      "attachedNormalized": 0.052123819702364946,
+      "pairedDifferenceNormalizedToAttached": 0.029792743649098084,
+      "pearson": 0.8979117427569113,
+      "sameNonzeroSignFraction": 0.8332075471698113,
+      "largestBareDecileMeanAbsoluteAttached": 0.004600192752637361,
+      "largestBareDecileShareOfAttachedAbsoluteDifference": 0.33000509598582956
+    },
+    "outsideWood": {
+      "pixels": 49160,
+      "bareMeanAbsoluteLinearY": 0.014921682265493516,
+      "attachedMeanAbsoluteLinearY": 0.014897626463437681,
+      "bareNormalized": 0.13449241761004582,
+      "attachedNormalized": 0.1342957038754675,
+      "pairedDifferenceNormalizedToAttached": 0.003071728502922614,
+      "pearson": 0.9996933784642231,
+      "sameNonzeroSignFraction": 0.973757110533105,
+      "largestBareDecileMeanAbsoluteAttached": 0.10860556858394861,
+      "largestBareDecileShareOfAttachedAbsoluteDifference": 0.7290125635146815
+    }
+  },
+  "bareStateIdentical": {
+    "camera": true,
+    "t": true,
+    "weather": true,
+    "wind": true,
+    "sun": true,
+    "weight": true,
+    "screen": true,
+    "solar": true
+  },
+  "attachedStateIdentical": {
+    "camera": true,
+    "t": true,
+    "weather": true,
+    "wind": true,
+    "sun": true,
+    "weight": true,
+    "screen": true,
+    "solar": true
+  },
+  "estimatedWoodMotion": {
+    "assumedPrevious": {
+      "time": 44,
+      "wind": 0.7
+    },
+    "current": {
+      "time": 42,
+      "wind": 0.9
+    },
+    "registeredPixelCount": 8440,
+    "maxVerifiedFrozenGeometryError": 0.0,
+    "screenMotionPixels": {
+      "median": 0.053362219014549545,
+      "p90": 0.18246146708451058,
+      "p99": 0.5550421240315737,
+      "max": 0.666901659768485
+    },
+    "fractionAboveQuarterSensorPixel": 0.0669431279620853
+  }
+}
