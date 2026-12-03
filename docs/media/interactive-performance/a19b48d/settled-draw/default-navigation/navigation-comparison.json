@@ -1,0 +1,307 @@
+{
+  "order": [
+    [
+      "control",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "control"
+    ],
+    [
+      "control",
+      "candidate"
+    ]
+  ],
+  "cases": {
+    "control": {
+      "commit": "a19b48db1658acc425d250a2ed07782da2405a7d",
+      "bundle": "52919b36d46dbeecc389c5e50d09e8cdfc012c15c123d350dcc79f1aeca647c0",
+      "observations": [
+        {
+          "pair": 1,
+          "cache": "cold",
+          "readyMs": 44249.40000000596,
+          "firstDrawStartMs": 13964.59999999404,
+          "firstDrawMs": 30272.10000000894,
+          "settledMs": null,
+          "networkBytes": 149879269,
+          "opening24": {
+            "median": 36.150000000001455,
+            "p95": 319.59999999999854,
+            "max": 957
+          },
+          "openingOver100Ms": [
+            0,
+            1
+          ],
+          "rawFile": "control-cold-1.json.gz",
+          "rawSha256": "2f4e1e2c1bde2a818c2bd1126f70932b68a5b253b0b5ec7e8b6ee7589fe26c40"
+        },
+        {
+          "pair": 1,
+          "cache": "warm",
+          "readyMs": 32164.19999998808,
+          "firstDrawStartMs": 6864.199999988079,
+          "firstDrawMs": 25293.10000000894,
+          "settledMs": null,
+          "networkBytes": 16461,
+          "opening24": {
+            "median": 36.19999999999709,
+            "p95": 316.5,
+            "max": 995.3000000000029
+          },
+          "openingOver100Ms": [
+            0,
+            1
+          ],
+          "rawFile": "control-warm-1.json.gz",
+          "rawSha256": "743819c3881a43ef1f5737558360a2b89630d81895f8a35773d3715aff7bfd25"
+        },
+        {
+          "pair": 2,
+          "cache": "cold",
+          "readyMs": 40045.79999999702,
+          "firstDrawStartMs": 13199.5,
+          "firstDrawMs": 26837.5,
+          "settledMs": null,
+          "networkBytes": 149879269,
+          "opening24": {
+            "median": 36.14999999999782,
+            "p95": 303.8000000000029,
+            "max": 974.5999999999985
+          },
+          "openingOver100Ms": [
+            0,
+            1
+          ],
+          "rawFile": "control-cold-2.json.gz",
+          "rawSha256": "c304936dfc27d4e0e9d086ed6fd17855992a4f14c8686b1f1508dbaadb160ac9"
+        },
+        {
+          "pair": 2,
+          "cache": "warm",
+          "readyMs": 32162.10000000894,
+          "firstDrawStartMs": 7290.4000000059605,
+          "firstDrawMs": 24867,
+          "settledMs": null,
+          "networkBytes": 16461,
+          "opening24": {
+            "median": 35.85000000000218,
+            "p95": 247.6999999999971,
+            "max": 950.0999999999985
+          },
+          "openingOver100Ms": [
+            0,
+            1
+          ],
+          "rawFile": "control-warm-2.json.gz",
+          "rawSha256": "cd289998269719ca652495ff251870e58101ba3c7ee6db91f2c9bb803af4f727"
+        },
+        {
+          "pair": 3,
+          "cache": "cold",
+          "readyMs": 45334.20000000298,
+          "firstDrawStartMs": 13612.90000000596,
+          "firstDrawMs": 31717.39999999106,
+          "settledMs": null,
+          "networkBytes": 149879269,
+          "opening24": {
+            "median": 52.99999999999636,
+            "p95": 373.6999999999971,
+            "max": 1060.1000000000058
+          },
+          "openingOver100Ms": [
+            0,
+            1,
+            4
+          ],
+          "rawFile": "control-cold-3.json.gz",
+          "rawSha256": "78a109abeff0807f539d3315a4c7249a248c6f50452e7024e55be7170daccc7c"
+        },
+        {
+          "pair": 3,
+          "cache": "warm",
+          "readyMs": 31789.39999999106,
+          "firstDrawStartMs": 7116.20000000298,
+          "firstDrawMs": 24664.09999999404,
+          "settledMs": null,
+          "networkBytes": 16461,
+          "opening24": {
+            "median": 35.94999999999709,
+            "p95": 287,
+            "max": 935.6000000000022
+          },
+          "openingOver100Ms": [
+            0,
+            1
+          ],
+          "rawFile": "control-warm-3.json.gz",
+          "rawSha256": "b194fdb29ee16a2878e1a304cc79f5e86824c72b1817654fb7f454af524dc32b"
+        }
+      ],
+      "cold": {
+        "budgetMs": 45000,
+        "medianReadyMs": 44249.40000000596,
+        "passBudget": true,
+        "medianFirstDrawMs": 30272.10000000894,
+        "medianSettledMs": null,
+        "medianNetworkBytes": 149879269
+      },
+      "warm": {
+        "budgetMs": 30000,
+        "medianReadyMs": 32162.10000000894,
+        "passBudget": false,
+        "medianFirstDrawMs": 24867,
+        "medianSettledMs": null,
+        "medianNetworkBytes": 16461
+      }
+    },
+    "candidate": {
+      "commit": "a8d3fb00897ac17c5116758f78f6d52e0ea5af2f",
+      "bundle": "c288c9dbf694d2e7e1b87ae2230796280436a8e75c48e19ba8c7e75854162240",
+      "observations": [
+        {
+          "pair": 1,
+          "cache": "cold",
+          "readyMs": 46688.70000000298,
+          "firstDrawStartMs": 14454.09999999404,
+          "firstDrawMs": 30963.79999999702,
+          "settledMs": 1267,
+          "networkBytes": 149879368,
+          "opening24": {
+            "median": 35.700000000004366,
+            "p95": 36.299999999995634,
+            "max": 53.5
+          },
+          "openingOver100Ms": [],
+          "rawFile": "candidate-cold-1.json.gz",
+          "rawSha256": "b83c900a2e20b7ef4e62b77601e1f2ac733b766c17b439b2f114fe97c5d2e4f7"
+        },
+        {
+          "pair": 1,
+          "cache": "warm",
+          "readyMs": 32578.70000000298,
+          "firstDrawStartMs": 6784.100000008941,
+          "firstDrawMs": 24501.79999999702,
+          "settledMs": 1286.2999999970198,
+          "networkBytes": 16461,
+          "opening24": {
+            "median": 35.95000000000073,
+            "p95": 52.80000000000291,
+            "max": 53.400000000001455
+          },
+          "openingOver100Ms": [],
+          "rawFile": "candidate-warm-1.json.gz",
+          "rawSha256": "fa1abbcfa30762cdfaefdd85430e4bbd7daa6a58f52fd787b6d1a7bc706c4521"
+        },
+        {
+          "pair": 2,
+          "cache": "cold",
+          "readyMs": 42120.09999999404,
+          "firstDrawStartMs": 14356.09999999404,
+          "firstDrawMs": 26450.59999999404,
+          "settledMs": 1307.800000011921,
+          "networkBytes": 149879368,
+          "opening24": {
+            "median": 35.35000000000218,
+            "p95": 36.200000000004366,
+            "max": 36.30000000000291
+          },
+          "openingOver100Ms": [],
+          "rawFile": "candidate-cold-2.json.gz",
+          "rawSha256": "cae802754e0164f6291e6235b25ba02aa74fe13b0bbf54d04fb8ad5bc7d58432"
+        },
+        {
+          "pair": 2,
+          "cache": "warm",
+          "readyMs": 33064.5,
+          "firstDrawStartMs": 6809.0999999940395,
+          "firstDrawMs": 24967.09999999404,
+          "settledMs": 1284.800000011921,
+          "networkBytes": 16461,
+          "opening24": {
+            "median": 35.799999999995634,
+            "p95": 36.30000000000291,
+            "max": 53.900000000001455
+          },
+          "openingOver100Ms": [],
+          "rawFile": "candidate-warm-2.json.gz",
+          "rawSha256": "e91b6afe2e69337257ee7c472791d16f25be660ff663c7c4f5d7f89df39897e8"
+        },
+        {
+          "pair": 3,
+          "cache": "cold",
+          "readyMs": 40528,
+          "firstDrawStartMs": 12896.5,
+          "firstDrawMs": 26332.09999999404,
+          "settledMs": 1286.800000011921,
+          "networkBytes": 149879368,
+          "opening24": {
+            "median": 35.39999999999782,
+            "p95": 36.30000000000291,
+            "max": 36.400000000001455
+          },
+          "openingOver100Ms": [],
+          "rawFile": "candidate-cold-3.json.gz",
+          "rawSha256": "62a0f9c14c2a474875e476637d1b4e2a84255c10ef378f6c2977b6cc831fe8a5"
+        },
+        {
+          "pair": 3,
+          "cache": "warm",
+          "readyMs": 32571.29999999702,
+          "firstDrawStartMs": 6780.899999991059,
+          "firstDrawMs": 24503.70000000298,
+          "settledMs": 1286.2000000029802,
+          "networkBytes": 16461,
+          "opening24": {
+            "median": 35.30000000000291,
+            "p95": 54.30000000000291,
+            "max": 54.30000000000291
+          },
+          "openingOver100Ms": [],
+          "rawFile": "candidate-warm-3.json.gz",
+          "rawSha256": "eff4271daaefdfa6b7bc8680ea37236ffc1ab1f9abb6435504a81343f08a971b"
+        }
+      ],
+      "cold": {
+        "budgetMs": 45000,
+        "medianReadyMs": 42120.09999999404,
+        "passBudget": true,
+        "medianFirstDrawMs": 26450.59999999404,
+        "medianSettledMs": 1286.800000011921,
+        "medianNetworkBytes": 149879368
+      },
+      "warm": {
+        "budgetMs": 30000,
+        "medianReadyMs": 32578.70000000298,
+        "passBudget": false,
+        "medianFirstDrawMs": 24503.70000000298,
+        "medianSettledMs": 1286.2000000029802,
+        "medianNetworkBytes": 16461
+      }
+    }
+  },
+  "differences": {
+    "cold": {
+      "perMatchedPairMs": [
+        2439.2999999970198,
+        2074.2999999970198,
+        -4806.20000000298
+      ],
+      "medianPairedDifferenceMs": 2074.2999999970198,
+      "differenceOfMediansMs": -2129.300000011921
+    },
+    "warm": {
+      "perMatchedPairMs": [
+        414.50000001490116,
+        902.3999999910593,
+        781.9000000059605
+      ],
+      "medianPairedDifferenceMs": 781.9000000059605,
+      "differenceOfMediansMs": 416.59999999403954
+    }
+  },
+  "measurement": "Native foreground browser process per launch. Cold opens use new browser profiles. Each warm run uses the preceding cold profile in a new browser process. Windows filesystem and driver caches persist. The first 24 recorded callback intervals are separate from the focused V2 camera trial.",
+  "recorderSha256": "9d959da7bec449428d55045032d431716fcfc26cb9532dd0a3f3ce3ddfbe6f67"
+}

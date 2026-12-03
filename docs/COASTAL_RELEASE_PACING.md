@@ -61,4 +61,31 @@ The private draw removed both first-use intervals above 100 ms in the registered
 
 The second validated draw took **1.959 s**. From navigation to readiness the control took 38.977 s and the candidate 43.124 s, an observed increase of 4.148 s across these two fresh browser processes. The initial validated beauty draw took 28.499 and 28.547 s respectively. The stage timer isolates the added work more closely than the end-to-end difference. These two wet openings do not establish the default navigation budget, which uses three cold/warm pairs per build.
 
-The trial supports using the second draw to address the opening hitch. The production decision still needs a paired default-navigation budget and evidence for the station percentiles. The 36.3 ms first p95 and 54.3 ms first p99 exceed the existing thresholds including the fixed timer allowance. The candidate was tested at source `a8d3fb00897ac17c5116758f78f6d52e0ea5af2f`, with module SHA-256 `c288c9dbf694d2e7e1b87ae2230796280436a8e75c48e19ba8c7e75854162240`.
+The trial supports using the second draw to address the opening hitch. This station trial left the default navigation budget unresolved. The paired default openings below measure it separately. The 36.3 ms first p95 and 54.3 ms first p99 exceed the existing thresholds including the fixed timer allowance. The candidate was tested at source `a8d3fb00897ac17c5116758f78f6d52e0ea5af2f`, with module SHA-256 `c288c9dbf694d2e7e1b87ae2230796280436a8e75c48e19ba8c7e75854162240`.
+
+## Default navigation with and without shadow preparation
+
+**Recommend integrating the settled draw to fix the first-use hitch.** On all six released V3 sunset openings, the first 24 delivered frame intervals included a stall of 935.6–1,060.1 ms. None of the six candidate openings exceeded 54.3 ms. The same fix removed both stalls above 100 ms on the separate wet station traversal. The added stage took a median of 1.287 s during cold loading and 1.286 s during warm loading. Both builds passed the 45-second cold median budget and missed the 30-second warm median budget. The measured tradeoff supports the hitch correction while the warm-start and frame-time requirements remain open. The public street source stayed at `a19b48d` throughout this trial. [Timing, thresholds and raw-recording hashes](media/interactive-performance/a19b48d/settled-draw/default-navigation/navigation-comparison.json)
+
+| Default navigation, seconds to interaction | Released pair 1 / 2 / 3 | Candidate pair 1 / 2 / 3 | Released median | Candidate median | Budget |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cold profile | 44.249 / 40.046 / 45.334 | 46.689 / 42.120 / 40.528 | 44.249 | 42.120 | 45 s |
+| Warm profile | 32.164 / 32.162 / 31.789 | 32.579 / 33.065 / 32.571 | 32.162 | 32.579 | 30 s |
+
+Each warm matched pair took longer with the extra draw. The increases were 0.415, 0.902 and 0.782 s, giving a median paired increase of **0.782 s**. The difference between the two warm medians was **0.417 s**. Cold paired changes were +2.439, +2.074 and −4.806 s. Their spread prevents attributing a cold-start speedup to the candidate. Median times for the first validated beauty draw alone were 30.272 and 26.451 s cold, and 24.867 and 24.504 s warm, respectively. The extra stage ran after that draw in each candidate launch.
+
+| Build and cache | Peak in opening 24 callbacks, each pair (ms) | Intervals over 100 ms in 72 samples | Per-navigation network bytes |
+| --- | ---: | ---: | ---: |
+| Released, cold | 957.0 / 974.6 / 1,060.1 | 7 | 149,879,269 |
+| Candidate, cold | 53.5 / 36.3 / 36.4 | 0 | 149,879,368 |
+| Released, warm | 995.3 / 950.1 / 935.6 | 6 | 16,461 |
+| Candidate, warm | 53.4 / 53.9 / 54.3 | 0 | 16,461 |
+
+Each opening used the normal V3 sunset camera, ordinary private fleet, High WebGPU at native 1920 × 1080 and a separate foreground Chrome process. Readiness required the public flag and dismissal of the loading screen. Each pair used a fresh browser profile for cold and reopened the same profile for warm. Filesystem and driver caches persisted. The builds alternated starting order within matched pair blocks, with the release first in blocks one and three. Per-request byte counts, shader preparation measurements, GPU queue completion witnesses and actual callback timestamps are preserved for each opening. The immutable recorder supports a fourth argument selecting a pair number, allowing reproduction of this order. [Exact recorder used](media/interactive-performance/a19b48d/settled-draw/default-navigation/navigation-readiness.mjs.gz)
+
+| Complete raw navigation records | Pair 1 | Pair 2 | Pair 3 |
+| --- | --- | --- | --- |
+| Released cold | [1](media/interactive-performance/a19b48d/settled-draw/default-navigation/control-cold-1.json.gz) | [2](media/interactive-performance/a19b48d/settled-draw/default-navigation/control-cold-2.json.gz) | [3](media/interactive-performance/a19b48d/settled-draw/default-navigation/control-cold-3.json.gz) |
+| Candidate cold | [1](media/interactive-performance/a19b48d/settled-draw/default-navigation/candidate-cold-1.json.gz) | [2](media/interactive-performance/a19b48d/settled-draw/default-navigation/candidate-cold-2.json.gz) | [3](media/interactive-performance/a19b48d/settled-draw/default-navigation/candidate-cold-3.json.gz) |
+| Released warm | [1](media/interactive-performance/a19b48d/settled-draw/default-navigation/control-warm-1.json.gz) | [2](media/interactive-performance/a19b48d/settled-draw/default-navigation/control-warm-2.json.gz) | [3](media/interactive-performance/a19b48d/settled-draw/default-navigation/control-warm-3.json.gz) |
+| Candidate warm | [1](media/interactive-performance/a19b48d/settled-draw/default-navigation/candidate-warm-1.json.gz) | [2](media/interactive-performance/a19b48d/settled-draw/default-navigation/candidate-warm-2.json.gz) | [3](media/interactive-performance/a19b48d/settled-draw/default-navigation/candidate-warm-3.json.gz) |
