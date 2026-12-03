@@ -26,16 +26,52 @@ col=np.array(lamp['color']);direct=load('mode-0-all')[:,:3]-load('mode-0-noFollo
 baseDiff=load('mode-0-all-lampDiffuse')[:,:3]-load('mode-0-noFollower-lampDiffuse')[:,:3]
 coat=load('mode-0-all-lampCoat')[:,:3]-load('mode-0-noFollower-lampCoat')[:,:3]
 baseSpec=direct-baseDiff-coat
+center = np.array(lamp['p'])
+forward = U(np.array(lamp['target']) - center)
+right = U(np.cross(forward, [0, 1, 0]))
+up = np.cross(right, forward)
+lens_offset = right * lamp['halfSpacing']
+
+
+def smoothstep(value, lower, upper):
+    t = clip((value - lower) / (upper - lower))
+    return t * t * (3 - 2 * t)
+
+
+def beam_distribution(relative):
+    z = relative @ forward
+    azimuth = (relative @ right) / z - .0175
+    elevation = (relative @ up) / z
+    core = 1 + (azimuth / .115) ** 2 + ((elevation + .035) / .045) ** 2
+    shoulder = 1 + (azimuth / .31) ** 2 + ((elevation + .035) / .12) ** 2
+    cutoff = 1 - .987 * smoothstep(elevation, -.023, .012)
+    return (.86 / core**2 + .14 / shoulder**2) * cutoff
+
+
+def receiver_attenuation(relative, normal):
+    distance = np.linalg.norm(relative, axis=1)
+    cone = smoothstep((relative @ forward) / distance, np.cos(.68), np.cos(.68 * (1 - .28)))
+    distance_falloff = np.maximum(0, 1 - (distance / 62)**4)**2 / distance**2
+    return cone * distance_falloff * clip(dot(normal, -U(relative)))
+
+
 def E(zN):
-    front=U(np.array(lamp['target'])-np.array(lamp['p']));right=U(np.cross(front,[0.,1.,0.]));up=np.cross(right,front)
-    rel=point-np.array(lamp['p']); d=np.linalg.norm(rel,axis=1);z=rel@front;x=rel@right;y=rel@up
-    def smooth(q,a,b): t=clip((q-a)/(b-a));return t*t*(3-2*t)
-    def beam(x):
-        az=(x/z-.0175);el=y/z
-        return (.86/(1+(az/.115)**2+((el+.035)/.045)**2)**2+.14/(1+(az/.31)**2+((el+.035)/.12)**2)**2)*(1-.987*smooth(el,-.023,.012))
-    field=(beam(x+lamp['halfSpacing'])+beam(x-lamp['halfSpacing']))/2
-    dose=lamp['cd']*field*(1-(d/62)**4).clip(min=0)**2*smooth(z/d,np.cos(.68),np.cos(.68*(1-.28)))*clip(dot(zN,L))/d**2
-    return dose[:,None]*col
+    relative = point - center
+    beam = (beam_distribution(relative + lens_offset) + beam_distribution(relative - lens_offset)) / 2
+    return (lamp['cd'] * receiver_attenuation(relative, zN) * beam)[:, None] * col
+
+
+def split_lens_reflection(normal, surface_roughness, fresnel, irradiance):
+    relative = [point - (center - lens_offset), point - (center + lens_offset)]
+    weights = [beam_distribution(ray) * receiver_attenuation(ray, normal) for ray in relative]
+    total = sum(weights)
+    if np.any(total <= 0) or not np.isfinite(total).all():
+        raise ValueError('The registered receiver must receive light from the pair.')
+    # Isolate directional response by retaining the original per-pixel dose for each layer.
+    return irradiance * sum(
+        (weight / total)[:, None] * ggx(normal, -U(ray), view, surface_roughness, fresnel)
+        for ray, weight in zip(relative, weights, strict=True)
+    )
 def ggx(n,L,V,rough,F0):
     h=U(L+V); nv=clip(dot(n,V)); nl=clip(dot(n,L)); nh=clip(dot(n,h)); vh=clip(dot(V,h)); a2=rough**4
     D=a2/(np.pi*(1-nh**2+nh**2*a2)**2); vis=.5/np.maximum(1e-8,nl*np.sqrt(a2+(1-a2)*nv**2)+nv*np.sqrt(a2+(1-a2)*nl**2))
@@ -66,6 +102,20 @@ spec=E(n)*ggx(n,L,view,rough,.04*(1-.65)+albedo*.65)*.96
 coatGuess=E(geom)*ggx(geom,L,view,rough-.27+.14,.04)
 out['GGXControlBase']=error(baseSpec,spec);out['GGXControlCoat']=error(coat,coatGuess)
 out['diffuseReconstruction']=error(baseDiff,E(n)*albedo*(1-.65)*.96/np.pi)
+
+diffuse = E(n) * albedo * (1 - .65) * .96 / np.pi
+split_spec = split_lens_reflection(n, rough, .04 * (1 - .65) + albedo * .65, E(n) * .96)
+split_coat = split_lens_reflection(geom, rough - .27 + .14, .04, E(geom))
+center_total = diffuse + spec + coatGuess
+split_total = diffuse + split_spec + split_coat
+out['twoLensFixedDose'] = {
+    'centerReconstructionAgainstNative': error(direct, center_total),
+    'base': error(spec, split_spec),
+    'coat': error(coatGuess, split_coat),
+    'combined': error(center_total, split_total),
+    'combinedP99Ratio': float(np.percentile(split_total @ Y, 99) / np.percentile(center_total @ Y, 99)),
+}
+
 def intervals(angles,val):
     out=[]
     for lo,hi in [(0,2),(2,4),(4,8),(8,12),(12,18),(18,24),(24,32)]:
@@ -77,5 +127,5 @@ for file in sorted(p.glob('*.binary')):
     y=E(geom)*merl(file,geom);sh=E(n)*merl(file,n)
     out['measured'][file.stem]=dict(angularDose=ystats(y),angularBins=intervals(theta,y),nativeRelative=error(direct,y),shadingVsGeometric=error(y,sh))
 (p/'retrofit.json').write_text(json.dumps(out,indent=2)+'\n')
-print(json.dumps({k:out[k] for k in ['normalDegrees','facetShadingDegrees','JitOrPoseDistanceToOriginalM','halfNormalDegrees','lightViewDegrees','GGXControlBase','GGXControlCoat','diffuseReconstruction','nativeAngleBins']},indent=1))
+print(json.dumps({k:out[k] for k in ['normalDegrees','facetShadingDegrees','JitOrPoseDistanceToOriginalM','halfNormalDegrees','lightViewDegrees','GGXControlBase','GGXControlCoat','diffuseReconstruction','nativeAngleBins','twoLensFixedDose']},indent=1))
 for k,v in out['measured'].items():print(k,v['nativeRelative'],v['angularBins'])
