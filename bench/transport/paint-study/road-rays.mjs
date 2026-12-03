@@ -10,7 +10,7 @@ if(report.state!=='ready') throw Error(report.error);
 const dir=process.argv[2];
 if (!dir) throw Error('Supply an output directory relative to the repository root.');
 await mkdir(dir,{recursive:true});
-const data=JSON.parse(gunzipSync(await readFile('docs/media/hero-paint/road-visibility/registered-inputs.json.gz')).toString('utf8'));
+const data=JSON.parse(gunzipSync(await readFile(process.argv[3] ?? 'docs/media/hero-paint/road-visibility/registered-inputs.json.gz')).toString('utf8'));
 const archived=data;
 const rig=instantiateVehicleAsset().group;
 const m=new Matrix4().fromArray(archived.rig);m.decompose(rig.position,rig.quaternion,rig.scale);rig.updateMatrixWorld(true);

@@ -1,0 +1,22 @@
+diff --git a/src/renderer/transport-inspection.ts b/src/renderer/transport-inspection.ts
+index e43d672..bf54433 100644
+--- a/src/renderer/transport-inspection.ts
++++ b/src/renderer/transport-inspection.ts
+@@ -5,7 +5,7 @@ import { diffuseColor, emissive, float, mrt, output, positionWorld, roughness, r
+ import type { CoastalIrradiance } from '../atmosphere/irradiance';
+ import { baseAlbedo, directLight, localDiffuse, pbrCoverage, reflectedEnvironment } from './transport-channels';
+ 
+-export const TRANSPORT_VIEWS=['beauty-linear','albedo','normals','roughness','direct','indirect','visibility','reflections','emission','coverage','beauty-opaque'] as const;
++export const TRANSPORT_VIEWS=['beauty-linear','albedo','normals','roughness','direct','indirect','visibility','reflections','emission','coverage','beauty-opaque','position'] as const;
+ export type TransportView=typeof TRANSPORT_VIEWS[number];
+ export function isTransportView(value:unknown):value is TransportView {
+   return TRANSPORT_VIEWS.some(view=>view===value);
+@@ -28,7 +28,7 @@ export class TransportInspection {
+     this.target.textures[1].name='surfaceChannel';
+     for(const t of this.target.textures)t.colorSpace=LinearSRGBColorSpace;
+     const visibility=field?.sampleNodes(positionWorld,transformedNormalWorld).visibility??float(1);
+-    const values:Record<TransportView,Node>={'beauty-linear':output,'beauty-opaque':output,albedo:baseAlbedo,normals:transformedNormalWorld,
++    const values:Record<TransportView,Node>={'beauty-linear':output,'beauty-opaque':output,position:positionWorld,albedo:baseAlbedo,normals:transformedNormalWorld,
+       roughness:vec3(roughness),direct:directLight,indirect:localDiffuse,visibility:vec3(visibility),
+       reflections:reflectedEnvironment,emission:emissive,coverage:vec3(pbrCoverage)};
+     // r181 keys cached render objects by framebuffer layout. Keep one graph

@@ -1,0 +1,231 @@
+{
+  "source": "966ff656a3ea4d4e81ab7622fd64bd5bcbf9ae5b",
+  "bundle": "e54d7807f80bc2770c2448e9d554f068581f8d8633439a39633f1c1fdcca5584",
+  "parent": "c5bfcd1",
+  "inspectionOnlyChange": "Append world position to the diagnostic MRT; preserve ordinary lighting and authored assets",
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "sourceIndices": {
+    "hero": 4,
+    "follower": 6
+  },
+  "allRestoredIdentical": true,
+  "roiCounts": {
+    "target": 6515,
+    "nearRoad": 2016,
+    "rear": 0
+  },
+  "groups": {
+    "clear": {
+      "count": 990,
+      "bounds": [
+        [
+          780,
+          475
+        ],
+        [
+          1088,
+          653
+        ]
+      ],
+      "direct": {
+        "mean": 0.034217256725581006,
+        "median": 0.03232147827148437,
+        "p10": 0.016635672912597658,
+        "p90": 0.05003045288085938,
+        "max": 0.331438330078125
+      },
+      "follower": {
+        "mean": 0.006142966971349235,
+        "median": 0.006593898010253906,
+        "p10": 0.0009157989501953125,
+        "p90": 0.010037774200439454,
+        "max": 0.045715624999999996
+      },
+      "hero": {
+        "mean": 0.014416831825718736,
+        "median": 0.011351230239868164,
+        "p10": 0.0,
+        "p90": 0.03302142360687256,
+        "max": 0.045888814544677727
+      },
+      "followerShareTotalDirect": {
+        "mean": 0.1790746661155902,
+        "median": 0.18933960381860837,
+        "p10": 0.041382163035311885,
+        "p90": 0.2687506868897713,
+        "max": 0.40380893288154507
+      },
+      "followerShareHeroAndFollower": {
+        "mean": 0.38211510634761503,
+        "median": 0.2056274930107867,
+        "p10": 0.1429126666916923,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "weightedSrgbCodeDelta": {
+        "mean": 8.621012525252526,
+        "median": 9.1364,
+        "p10": 3.643,
+        "p90": 12.639,
+        "max": 19.711199999999998
+      },
+      "perPixelRGBAbsoluteByteDifference": {
+        "mean": 9.55151515151515,
+        "median": 11.0,
+        "p10": 4.0,
+        "p90": 13.0,
+        "max": 20.0
+      }
+    },
+    "single": {
+      "count": 2693,
+      "bounds": [
+        [
+          798,
+          475
+        ],
+        [
+          1088,
+          645
+        ]
+      ],
+      "direct": {
+        "mean": 0.07761494136205448,
+        "median": 0.054403234863281254,
+        "p10": 0.027685783081054686,
+        "p90": 0.16325785400390647,
+        "max": 0.369321142578125
+      },
+      "follower": {
+        "mean": 0.007716522816269539,
+        "median": 0.006191644287109374,
+        "p10": 0.001280472412109375,
+        "p90": 0.013308754882812517,
+        "max": 0.046704431152343746
+      },
+      "hero": {
+        "mean": 0.054770085607458566,
+        "median": 0.03996094169616699,
+        "p10": 0.010679639282226563,
+        "p90": 0.10765153762817385,
+        "max": 0.3165816833496094
+      },
+      "followerShareTotalDirect": {
+        "mean": 0.10573196120601637,
+        "median": 0.1058912611675615,
+        "p10": 0.030612848672605854,
+        "p90": 0.1617912664941224,
+        "max": 0.3373244139003376
+      },
+      "followerShareHeroAndFollower": {
+        "mean": 0.1432596466228658,
+        "median": 0.11035406825724763,
+        "p10": 0.0742208188985132,
+        "p90": 0.16984454485405096,
+        "max": 1.0
+      },
+      "weightedSrgbCodeDelta": {
+        "mean": 7.13406238395841,
+        "median": 6.9959999999999996,
+        "p10": 2.9278,
+        "p90": 10.8516,
+        "max": 22.8476
+      },
+      "perPixelRGBAbsoluteByteDifference": {
+        "mean": 8.186409209060526,
+        "median": 8.0,
+        "p10": 4.0,
+        "p90": 12.0,
+        "max": 25.0
+      }
+    },
+    "both": {
+      "count": 2832,
+      "bounds": [
+        [
+          858,
+          475
+        ],
+        [
+          1036,
+          577
+        ]
+      ],
+      "direct": {
+        "mean": 0.1061639431430795,
+        "median": 0.11257109374999999,
+        "p10": 0.05369931274414063,
+        "p90": 0.14126320556640623,
+        "max": 0.7034396484375
+      },
+      "follower": {
+        "mean": 0.006873389777490649,
+        "median": 0.007117333984375,
+        "p10": 0.002493866577148438,
+        "p90": 0.010684246826171875,
+        "max": 0.015288598632812499
+      },
+      "hero": {
+        "mean": 0.09148986405423805,
+        "median": 0.10220670700073242,
+        "p10": 0.03585392673492431,
+        "p90": 0.1289888449859619,
+        "max": 0.15495611953735353
+      },
+      "followerShareTotalDirect": {
+        "mean": 0.06467834697548379,
+        "median": 0.06674574563446153,
+        "p10": 0.05347225570914272,
+        "p90": 0.07917609693418615,
+        "max": 0.10542401055918972
+      },
+      "followerShareHeroAndFollower": {
+        "mean": 0.06785280679455095,
+        "median": 0.06739224474216914,
+        "p10": 0.05869896948993749,
+        "p90": 0.07950101629599968,
+        "max": 0.10693098299012306
+      },
+      "weightedSrgbCodeDelta": {
+        "mean": 6.446379237288136,
+        "median": 6.711199999999999,
+        "p10": 4.570799999999999,
+        "p90": 8.639,
+        "max": 19.996
+      },
+      "perPixelRGBAbsoluteByteDifference": {
+        "mean": 7.456214689265536,
+        "median": 8.0,
+        "p10": 5.0,
+        "p90": 10.0,
+        "max": 21.0
+      }
+    }
+  },
+  "nativeRoadReceivers": 8531,
+  "sourceAdditivityAbsoluteError": {
+    "mean": 1.1133421432956583e-05,
+    "median": 5.043411254882812e-06,
+    "p10": 0.0,
+    "p90": 2.946722507476806e-05,
+    "max": 0.00045302734375
+  },
+  "rearFollowerMeanDirectY": 2.5488451599389026,
+  "fullyBlockedContributionToObservedTargetDirectSum": 0.03581178705559734,
+  "noFollowerIsFullLightAblation": "Its display effect is measured on full-umbra asphalt samples. The whole-image no-follower image is not a physically shadowed output.",
+  "storedFilesSha256": {
+    "albedo.f32.gz": "1eec1664331e83e38384be155442058ca1e28fb5bef14dbb9eaa3d4e27d9a243",
+    "all.f32.gz": "feb47b5e528060270ec66c6e3ac3f128a1e5baaee4b7dd28709c1916a17011b8",
+    "capture.json": "9026513bdbf6db607401c2493c5e89a162e64366091ca0c8902cd8d9dd9e85d6",
+    "neither.f32.gz": "28786e1c90c7c06d3b5dcebe47a53bfb67e437c99aa06e7f0901a66b7de83505",
+    "no-follower.f32.gz": "94b507bccf5e58a75a586bb9acc888c1e8efa71b7c95002f194786d40fd6edf7",
+    "no-hero.f32.gz": "26820c5f0e80835a1a9a39eef142aa82d4cc724ab5dec52fefb0af0017978650",
+    "normals.f32.gz": "d7bf599204d368eeb295735ef8f0d8f078ea5d2c41a50be2455889198969e5ad",
+    "position.f32.gz": "3992ef7e22e3e4b6efca0004ffb6a665c78b91c5538538249d3809c5f42fabde",
+    "restored.f32.gz": "feb47b5e528060270ec66c6e3ac3f128a1e5baaee4b7dd28709c1916a17011b8",
+    "roughness.f32.gz": "36849779685d15e79b027e320b5bd4cad1aef77e4703e9a22b2834875b84e9e0"
+  }
+}

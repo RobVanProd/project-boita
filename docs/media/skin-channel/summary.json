@@ -1,0 +1,246 @@
+{
+  "V5": {
+    "count": 70373,
+    "roi": {
+      "x": 0,
+      "y": 196,
+      "w": 464,
+      "h": 571
+    },
+    "sourceHashes": [
+      "de0ce2d0f40254252ceb710070d3940d0d3731ce55e20ae8398f7c89808b163a",
+      "7f24c274b89f8d16153d7f31885a916a9edd08053f2113a95963176e52564e83"
+    ],
+    "uploadAudit": {
+      "pixels": 1048576,
+      "alphaMismatch": 0,
+      "nonopaqueAlpha": 1046204
+    },
+    "albedoR": {
+      "old": 0.49446967867315056,
+      "new": 0.49446967867315056,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "albedoG": {
+      "old": 0.29993008090802203,
+      "new": 0.29993008090802203,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "albedoB": {
+      "old": 0.2485818677934231,
+      "new": 0.2485818677934231,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "nx": {
+      "old": 0.7465119782861237,
+      "new": 0.7465119782861237,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "ny": {
+      "old": 0.011878891852964021,
+      "new": 0.011878891852964021,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "nz": {
+      "old": 0.2137116120609081,
+      "new": 0.2137116120609081,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "roughness": {
+      "old": 0.6280567032100379,
+      "new": 0.6280567032100379,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "directY": {
+      "old": 0.011083885017224605,
+      "new": 0.010887727619694048,
+      "maxAbsoluteDelta": 0.002323254942893982,
+      "meanDelta": -0.00019615739753055706,
+      "p95AbsoluteDelta": 0.0005502961575984955,
+      "absoluteChangeAsFractionOfOldMean": 0.017697530895144083
+    },
+    "indirectDiffuseY": {
+      "old": 0.07677859167075932,
+      "new": 0.07762913404720045,
+      "maxAbsoluteDelta": 0.005383595824241638,
+      "meanDelta": 0.0008505423764411411,
+      "p95AbsoluteDelta": 0.0018517464399337754,
+      "absoluteChangeAsFractionOfOldMean": 0.011077858527132443
+    },
+    "environmentSpecularY": {
+      "old": 0.005535423647573696,
+      "new": 0.0012692762894653453,
+      "maxAbsoluteDelta": 0.015497586224228144,
+      "meanDelta": -0.004266147358108351,
+      "p95AbsoluteDelta": 0.008827420393936336,
+      "absoluteChangeAsFractionOfOldMean": 0.77069934113865
+    },
+    "opaqueBeautyY": {
+      "old": 0.09339881835582997,
+      "new": 0.08978668658598452,
+      "maxAbsoluteDelta": 0.015998251736164093,
+      "meanDelta": -0.0036121317698454528,
+      "p95AbsoluteDelta": 0.007940083742141724,
+      "absoluteChangeAsFractionOfOldMean": 0.03869226607119719
+    },
+    "glazedBeautyY": {
+      "old": 0.0928217723292612,
+      "new": 0.08921782962599709,
+      "maxAbsoluteDelta": 0.015998251736164093,
+      "meanDelta": -0.00360394270326411,
+      "p95AbsoluteDelta": 0.007935680449008942,
+      "absoluteChangeAsFractionOfOldMean": 0.038845516208308034
+    },
+    "composedY": {
+      "old": 0.07499444378471394,
+      "new": 0.0711839745055196,
+      "maxAbsoluteDelta": 0.01624205708503723,
+      "meanDelta": -0.0038104692791943373,
+      "p95AbsoluteDelta": 0.008253483474254603,
+      "absoluteChangeAsFractionOfOldMean": 0.05081253626106814
+    }
+  },
+  "V7": {
+    "count": 16841,
+    "roi": {
+      "x": 873,
+      "y": 312,
+      "w": 173,
+      "h": 270
+    },
+    "sourceHashes": [
+      "de0ce2d0f40254252ceb710070d3940d0d3731ce55e20ae8398f7c89808b163a",
+      "7f24c274b89f8d16153d7f31885a916a9edd08053f2113a95963176e52564e83"
+    ],
+    "uploadAudit": {
+      "pixels": 1048576,
+      "alphaMismatch": 0,
+      "nonopaqueAlpha": 1046204
+    },
+    "albedoR": {
+      "old": 0.5466404780024382,
+      "new": 0.5466404780024382,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "albedoG": {
+      "old": 0.30780467190869054,
+      "new": 0.30780467190869054,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "albedoB": {
+      "old": 0.2551307476626518,
+      "new": 0.2551307476626518,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "nx": {
+      "old": -0.08725210805735178,
+      "new": -0.08725210805735178,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "ny": {
+      "old": -0.021859777096890545,
+      "new": -0.021859777096890545,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "nz": {
+      "old": -0.7119131026532176,
+      "new": -0.7119131026532176,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "roughness": {
+      "old": 0.6824096802910308,
+      "new": 0.6824096802910308,
+      "maxAbsoluteDelta": 0.0,
+      "meanDelta": 0.0,
+      "p95AbsoluteDelta": 0.0,
+      "absoluteChangeAsFractionOfOldMean": 0.0
+    },
+    "directY": {
+      "old": 0.01848766128089248,
+      "new": 0.018237636113413853,
+      "maxAbsoluteDelta": 0.0049210116267204285,
+      "meanDelta": -0.0002500251674786253,
+      "p95AbsoluteDelta": 0.0010657906532287598,
+      "absoluteChangeAsFractionOfOldMean": 0.013523893784068479
+    },
+    "indirectDiffuseY": {
+      "old": 0.087988922188889,
+      "new": 0.0885530891436985,
+      "maxAbsoluteDelta": 0.004199892282485962,
+      "meanDelta": 0.0005641669548095002,
+      "p95AbsoluteDelta": 0.0012112557888031006,
+      "absoluteChangeAsFractionOfOldMean": 0.006411795266663031
+    },
+    "environmentSpecularY": {
+      "old": 0.004902726392516547,
+      "new": 0.0023550329247678196,
+      "maxAbsoluteDelta": 0.017309826565906405,
+      "meanDelta": -0.002547693467748727,
+      "p95AbsoluteDelta": 0.006851643323898315,
+      "absoluteChangeAsFractionOfOldMean": 0.519648306631488
+    },
+    "opaqueBeautyY": {
+      "old": 0.11137965992466643,
+      "new": 0.10914644767988099,
+      "maxAbsoluteDelta": 0.017083734273910522,
+      "meanDelta": -0.002233212244785452,
+      "p95AbsoluteDelta": 0.006709590554237366,
+      "absoluteChangeAsFractionOfOldMean": 0.020112692216495556
+    },
+    "glazedBeautyY": {
+      "old": 0.11043687046151972,
+      "new": 0.10900798246072453,
+      "maxAbsoluteDelta": 0.012642547488212585,
+      "meanDelta": -0.0014288880007951915,
+      "p95AbsoluteDelta": 0.00452849268913269,
+      "absoluteChangeAsFractionOfOldMean": 0.012980005940797233
+    },
+    "composedY": {
+      "old": 0.09054286990107455,
+      "new": 0.08897286631918143,
+      "maxAbsoluteDelta": 0.01408802717924118,
+      "meanDelta": -0.0015700035818931178,
+      "p95AbsoluteDelta": 0.004823014140129089,
+      "absoluteChangeAsFractionOfOldMean": 0.017357070987982923
+    }
+  }
+}

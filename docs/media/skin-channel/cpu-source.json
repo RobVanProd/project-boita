@@ -1,0 +1,45 @@
+{
+  "baseRevision": "c5bfcd1f9917f8f69acf7d8a8f4b333860e1dbda",
+  "retainedTriangles": 16202,
+  "positionWeldMeters": 1e-06,
+  "edgeIncidenceCounts": {
+    "2": 24271,
+    "1": 64
+  },
+  "boundaryMinMaxMeters": [
+    [
+      -0.048,
+      -0.168596,
+      -0.047976
+    ],
+    [
+      0.04796,
+      -0.143867,
+      0.022545
+    ]
+  ],
+  "earZoneTriangles": 1789,
+  "earZoneBoundaryVertices": 0,
+  "sourceSize": [
+    1024,
+    1024
+  ],
+  "maxRgbChannelDifference": 0,
+  "wholeAtlasByteDeciles": [
+    25.0,
+    62.0,
+    99.0
+  ],
+  "alphaMinMax": [
+    255,
+    255
+  ],
+  "frontFacingSubsetTriangles": 4844,
+  "areaWeightedFrontSubsetGrayscaleDeciles": [
+    0.0,
+    0.3764705882352941,
+    0.7568627450980392
+  ],
+  "meanWeightedFrontSubsetSpecIntensity": 0.1802598755128607,
+  "currentIntensity": 0.46
+}

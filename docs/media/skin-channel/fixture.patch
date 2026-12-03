@@ -1,0 +1,269 @@
+diff --git a/src/world/driver-scan.ts b/src/world/driver-scan.ts
+index f73037a..e4f8df5 100644
+--- a/src/world/driver-scan.ts
++++ b/src/world/driver-scan.ts
+@@ -1,9 +1,36 @@
+-import { BufferGeometry, Mesh, MeshPhysicalMaterial, SRGBColorSpace, TextureLoader } from 'three';
++import { BufferGeometry, CanvasTexture, DataTexture, Mesh, MeshPhysicalMaterial, SRGBColorSpace, Texture, TextureLoader } from 'three';
+ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+ 
+ const directory='/assets/driver/';
+ let scan:Mesh<BufferGeometry,MeshPhysicalMaterial>|undefined;
+ 
++function copySpecularMask(rgba: Uint8Array | Uint8ClampedArray) {
++  for (let i = 0; i < rgba.length; i += 4) rgba[i + 3] = rgba[i];
++}
++
++// The photographed specular map is grayscale. Three reads intensity from
++// alpha, which is uniformly opaque in the source JPEG.
++function skinSpecularMap(source: Texture<HTMLImageElement>) {
++  if (!source.image) return source; // Geometry-only consumers omit image data.
++  if (source instanceof DataTexture) {
++    // The offscreen loader supplies already-decoded RGBA bytes.
++    const pixels = new Uint8Array(source.image.data as Uint8Array);
++    copySpecularMask(pixels);
++    source.image = { ...source.image, data: pixels };
++    source.needsUpdate = true;
++    return source;
++  }
++  const mask = document.createElement('canvas');
++  mask.width = source.image.width;
++  mask.height = source.image.height;
++  const context = mask.getContext('2d')!;
++  context.drawImage(source.image, 0, 0);
++  const pixels = context.getImageData(0, 0, mask.width, mask.height);
++  copySpecularMask(pixels.data);
++  context.putImageData(pixels, 0, 0);
++  return new CanvasTexture(mask);
++}
++
+ /** The source bust includes shoulders. Keep its face and neck above the shirt collar. */
+ export async function prepareDriverScan(bytes?:ArrayBuffer) {
+   const loader=new TextureLoader();
+@@ -35,7 +62,7 @@ export async function prepareDriverScan(bytes?:ArrayBuffer) {
+   }
+   g.computeBoundingBox();g.computeBoundingSphere();
+   albedo.colorSpace=SRGBColorSpace;
+-  const skin=new MeshPhysicalMaterial({map:albedo,normalMap:normal,roughness:.61,specularIntensity:.46,specularIntensityMap:specular});
++  const skin=new MeshPhysicalMaterial({map:albedo,normalMap:normal,roughness:.61,specularIntensity:.46,specularIntensityMap:skinSpecularMap(specular)});
+   skin.normalScale.set(.60,.60);skin.name='Lee Perry-Smith photographic skin';
+   scan=new Mesh(g,skin);scan.castShadow=scan.receiveShadow=true;
+ }
+diff --git a/bench/transport/audit-skin-channel.py b/bench/transport/audit-skin-channel.py
+new file mode 100644
+index 0000000..586e978
+--- /dev/null
++++ b/bench/transport/audit-skin-channel.py
+@@ -0,0 +1,39 @@
++"""Reproduce the driver's runtime neck crop, sample its authored maps, and audit closure."""
++from collections import Counter
++from pathlib import Path
++import json, struct
++import numpy as np
++from PIL import Image
++assets=Path('public/assets/driver')
++blob=(assets/'LeePerrySmith.glb').read_bytes()
++n=struct.unpack_from('<I',blob,12)[0]; model=json.loads(blob[20:20+n]); binary=blob[28+n:]
++def accessor(i,width):
++    a=model['accessors'][i];v=model['bufferViews'][a['bufferView']]
++    typ=np.dtype({5123:'<u2',5126:'<f4'}[a['componentType']])
++    return np.ndarray((a['count'],width),typ,binary,v.get('byteOffset',0)+a.get('byteOffset',0),(v.get('byteStride',width*typ.itemsize),typ.itemsize))
++tri=accessor(0,1).reshape(-1,3)
++pos=accessor(1,3);uv=accessor(3,2)
++tri=tri[pos[tri,1].max(axis=1)>-1.55]
++p=pos*.047+[.003,-.071,-.009]
++taper=np.clip((-.092-p[:,1])/.032,0,1); ratio=1-taper*(1-np.minimum(1,.048/np.maximum(.001,np.hypot(p[:,0],p[:,2]))))
++p[:,0]*=ratio;p[:,2]*=ratio
++weld,inv=np.unique(np.round(p,6),axis=0,return_inverse=True)
++w=inv[tri]
++e=np.concatenate([w[:,[0,1]],w[:,[1,2]],w[:,[2,0]]]);edges,counts=np.unique(np.sort(e,axis=1),axis=0,return_counts=True)
++bound=weld[np.unique(edges[counts==1])]
++cent=p[tri].mean(axis=1);norm=np.cross(p[tri][:,1]-p[tri][:,0],p[tri][:,2]-p[tri][:,0]);area=np.linalg.norm(norm,axis=1);norm/=np.maximum(area,1e-12)[:,None]
++s=uv[tri].mean(axis=1);image=np.asarray(Image.open(assets/'Map-SPEC.jpg').convert('RGBA'))
++def lookup(im):
++    h,w=im.shape[:2];return im[np.rint((1-s[:,1])*(h-1)).astype(int),np.rint(s[:,0]*(w-1)).astype(int)]
++v=lookup(image).astype(float)/255
++face=(abs(cent[:,0])<.066)&(cent[:,1]>-.076)&(cent[:,1]<.079)&(cent[:,2]>.042)&(norm[:,2]>.30)
++def weighted(qs,values,weights):
++    order=values.argsort();w=weights[order];return np.interp(qs,(w.cumsum()-w/2)/w.sum(),values[order]).tolist()
++ear=(abs(cent[:,0])>.073)&(cent[:,1]>-.035)&(cent[:,1]<.03)&(cent[:,2]>-.045)&(cent[:,2]<.020)
++summary={'baseRevision':'c5bfcd1f9917f8f69acf7d8a8f4b333860e1dbda','retainedTriangles':int(len(tri)),'positionWeldMeters':1e-6,'edgeIncidenceCounts':dict(Counter(map(int,counts))),'boundaryMinMaxMeters':[bound.min(axis=0).tolist(),bound.max(axis=0).tolist()],'earZoneTriangles':int(ear.sum()),
++    'earZoneBoundaryVertices':int(((abs(bound[:,0])>.073)&(bound[:,1]>-.035)&(bound[:,1]<.03)).sum()),'sourceSize':image.shape[:2],
++    'maxRgbChannelDifference':int(np.ptp(image[:,:,:3].astype('int16'),axis=2).max()),'wholeAtlasByteDeciles':np.quantile(image[:,:,0],[.1,.5,.9]).tolist(),'alphaMinMax':list(map(int,[image[:,:,3].min(),image[:,:,3].max()])),
++    'frontFacingSubsetTriangles':int(face.sum()),'areaWeightedFrontSubsetGrayscaleDeciles':weighted([.1,.5,.9],v[face,0],area[face]),
++    'meanWeightedFrontSubsetSpecIntensity':float(.46*np.average(v[face,0],weights=area[face])),'currentIntensity':.46}
++output=Path('bench/results/skin-channel');output.mkdir(parents=True,exist_ok=True)
++(output/'cpu-source.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary))
+diff --git a/bench/transport/build-skin-pair.mjs b/bench/transport/build-skin-pair.mjs
+new file mode 100644
+index 0000000..85dc02d
+--- /dev/null
++++ b/bench/transport/build-skin-pair.mjs
+@@ -0,0 +1,9 @@
++import { execFileSync } from 'node:child_process';
++import { build } from 'vite';
++const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
++if(revision!=='c5bfcd1f9917f8f69acf7d8a8f4b333860e1dbda')throw Error('Build from the registered source revision');
++const original=execFileSync('git',['show',revision+':src/world/driver-scan.ts'],{encoding:'utf8'});
++await build({build:{outDir:'dist-skin-control',emptyOutDir:true},plugins:[{name:'frozen-scan-control',enforce:'pre',load(id){
++ if(id.replaceAll('\\','/').endsWith('/src/world/driver-scan.ts'))return original;
++}}]});
++await build({build:{outDir:'dist',emptyOutDir:true}});
+diff --git a/bench/transport/capture-skin-channel.mjs b/bench/transport/capture-skin-channel.mjs
+new file mode 100644
+index 0000000..4c33aba
+--- /dev/null
++++ b/bench/transport/capture-skin-channel.mjs
+@@ -0,0 +1,82 @@
++import assert from 'node:assert/strict';
++import {mkdir,writeFile} from 'node:fs/promises';
++import path from 'node:path';
++import {createHash} from 'node:crypto';
++import {gzipSync} from 'node:zlib';
++import {chromium} from 'playwright';
++
++const out=process.argv[2]??'bench/results/skin-channel/native';
++await mkdir(out,{recursive:true});
++const ids=process.argv.slice(3);
++const base={control:['http://127.0.0.1:5685/','de0ce2d0f40254252ceb710070d3940d0d3731ce55e20ae8398f7c89808b163a'],
++  candidate:['http://127.0.0.1:5686/','7f24c274b89f8d16153d7f31885a916a9edd08053f2113a95963176e52564e83']};
++const sha=b=>createHash('sha256').update(b).digest('hex');
++async function measure(){
++ const t=window.__BIOTA_TRANSPORT__,app=window.__BIOTA__;t.stopLoop();
++ const d=app.getDiagnostics(false),hero=t.scene.getObjectByName('CarConcept-unbranded-licensed-hero');let face;
++ hero.traverse(o=>{if(o.isMesh&&o.material.name==='Lee Perry-Smith photographic skin')face=o;});
++ if(!face)throw Error('Scanned hero face missing');
++ const mat=face.material,eye=t.camera.position.clone(),p=face.geometry.attributes.position;
++ t.scene.updateMatrixWorld(true);t.camera.updateMatrixWorld(true);
++ const W=d.internalResolution.width,H=d.internalResolution.height;
++ const jpg=new Image();jpg.src='/assets/driver/Map-SPEC.jpg';await jpg.decode();
++ const transfer=document.createElement('canvas');transfer.width=jpg.width;transfer.height=jpg.height;
++ const ctx=transfer.getContext('2d',{willReadFrequently:true});ctx.drawImage(jpg,0,0);
++ const decoded=ctx.getImageData(0,0,transfer.width,transfer.height).data;
++ ctx.clearRect(0,0,transfer.width,transfer.height);ctx.drawImage(mat.specularIntensityMap.image,0,0);
++ const resolved=ctx.getImageData(0,0,transfer.width,transfer.height).data;
++ let alphaMismatch=0,nonopaqueAlpha=0;
++ for(let i=0;i<decoded.length;i+=4){if(resolved[i+3]!==decoded[i])alphaMismatch++;if(resolved[i+3]!==255)nonopaqueAlpha++;}
++ const uploadAudit={pixels:decoded.length/4,alphaMismatch,nonopaqueAlpha};
++ let l=W,r=0,top=H,bot=0;
++ for(let i=0;i<p.count;i++){
++   eye.fromBufferAttribute(p,i).applyMatrix4(face.matrixWorld).project(t.camera);if(eye.z>1||eye.z< -1)continue;
++   const x=(eye.x+1)*W/2,y=(1-eye.y)*H/2;l=Math.min(l,x);r=Math.max(r,x);top=Math.min(top,y);bot=Math.max(bot,y);
++ }
++ l=Math.max(0,Math.floor(l)-8);top=Math.max(0,Math.floor(top)-8);r=Math.min(W,Math.ceil(r)+8);bot=Math.min(H,Math.ceil(bot)+8);
++ const roi={x:l,y:top,w:r-l,h:bot-top};if(roi.w<4||roi.h<4)throw Error('Projected face is outside '+d.preset);
++ const read=async mode=>(await t.captureLinear(mode)).data;
++ const albedo=await read('albedo'),colour=mat.color.clone();let hidden;
++ try{mat.color.setRGB(0,0,0);hidden=await read('albedo');}finally{mat.color.copy(colour);}
++ const ix=[];
++ for(let y=top;y<bot;y++)for(let x=l;x<r;x++){
++  const k=4*(W*y+x);
++  if(Math.max(...[0,1,2].map(c=>albedo[k+c]-hidden[k+c]))>.009)ix.push(k);
++ }
++ if(ix.length<100)throw Error('Too few identified face pixels: '+ix.length+' at '+d.preset);
++ const cols=['pixel','albedoR','albedoG','albedoB','nx','ny','nz','roughness','directY','indirectDiffuseY','environmentSpecularY','opaqueBeautyY','glazedBeautyY','composedY'];
++ const data=new Float32Array(ix.length*cols.length);
++ const lum=(v,k)=>.2126*v[k]+.7152*v[k+1]+.0722*v[k+2];
++ const C=cols.length;
++ ix.forEach((k,n)=>{data[n*C]=k/4;data.set(albedo.subarray(k,k+3),n*C+1);});
++ hidden=null;
++ for(const [kind,col] of [['normals',4],['roughness',7],['direct',8],['indirect',9],['reflections',10],['beauty-opaque',11],['beauty-linear',12],['composed',13]]){
++   const v=kind==='composed'?(await t.captureCompositeLinear()).data:await read(kind);
++   ix.forEach((k,n)=>{if(kind==='normals')data.set(v.subarray(k,k+3),n*C+col);else data[n*C+col]=kind==='roughness'?v[k]:lum(v,k);});
++ }
++ const encoded=await new Promise(done=>{const rr=new FileReader();rr.onload=()=>done(rr.result.split(',')[1]);rr.readAsDataURL(new Blob([data.buffer]));});
++ return {d,roi,cols,faceName:face.name,count:ix.length,worldMatrix:face.matrixWorld.toArray(),camera:t.camera.matrixWorld.toArray(),
++   lens:t.camera.projectionMatrix.toArray(),uploadAudit,skin:{roughness:mat.roughness,intensity:mat.specularIntensity,map:mat.specularIntensityMap.image.constructor.name,
++    mapWidth:mat.specularIntensityMap.image.width,mapHeight:mat.specularIntensityMap.image.height,normalScale:mat.normalScale.toArray()},encoded};
++}
++const browser=await chromium.launch({channel:'chrome',headless:true});
++try{
++ for(const mode of ['control','candidate'])for(const v of ['V5','V7']){
++  const stem=mode+'-'+v;if(ids.length&&!ids.includes(stem))continue;
++  const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});const errors=[];
++  page.on('pageerror',e=>errors.push(e.message));console.log('Loading',stem);
++  try{
++   const u=new URL(base[mode][0]);u.search=new URLSearchParams({preset:v,weather:'noon',time:'42',freeze:'1',quality:'high',transportFixture:'1',hideUI:'1'});
++   await page.goto(u.href,{waitUntil:'domcontentloaded'});const src=await page.locator('script[src]').first().getAttribute('src');const bundle=sha(await (await page.request.get(new URL(src,u).href)).body());assert.equal(bundle,base[mode][1]);
++   await page.waitForFunction(()=>window.__BIOTA__?.ready&&window.__BIOTA_TRANSPORT__,null,{timeout:150000});
++   const info=await page.evaluate(()=>window.__BIOTA__.getDiagnostics(false));assert.equal(info.backend,'webgpu');assert.match(JSON.stringify(info.adapter),/amd|radeon|rdna|1002/i);
++   await page.evaluate(async()=>{const t=window.__BIOTA_TRANSPORT__;t.stopLoop();t.pipeline.resetHistory();for(let i=0;i<20;i++){await new Promise(done=>requestAnimationFrame(done));t.pipeline.render();}});
++   await page.locator('canvas#world').screenshot({path:path.join(out,stem+'.png'),timeout:30000});
++   console.log('Reading',stem);
++   const result=await page.evaluate(measure);const {encoded,...record}=result;
++   const raw=Buffer.from(encoded,'base64');const filename=stem+'.f32.gz';await writeFile(path.join(out,filename),gzipSync(raw));
++   await writeFile(path.join(out,stem+'.json'),JSON.stringify({url:u.href,bundle,filename,rawHash:sha(raw),errors,...record},null,2));
++   console.log(stem,record.count,record.roi);assert.deepEqual(errors,[]);
++  }finally{await page.close();}
++ }
++}finally{await browser.close();}
+diff --git a/bench/transport/score-skin-channel.py b/bench/transport/score-skin-channel.py
+new file mode 100644
+index 0000000..7910ad4
+--- /dev/null
++++ b/bench/transport/score-skin-channel.py
+@@ -0,0 +1,41 @@
++"""Measure the same registered facial pixels in the two ordinary native builds."""
++from pathlib import Path
++from PIL import Image,ImageDraw,ImageFont
++import gzip,json,sys,numpy as np
++d=Path(sys.argv[1])
++summary={}
++width=550; panels=[]
++for pose in ['V5','V7']:
++    C,N=[json.loads((d/f'{mode}-{pose}.json').read_text()) for mode in ['control','candidate']]
++    assert C['cols']==N['cols'] and C['roi']==N['roi'] and C['camera']==N['camera'] and C['worldMatrix']==N['worldMatrix']
++    assert C['d']['internalResolution']==N['d']['internalResolution']=={'width':1920,'height':1080}
++    fields=C['cols']
++    def values(study):
++        return np.frombuffer(gzip.decompress((d/study['filename']).read_bytes()),dtype='<f4').reshape(-1,len(fields)).astype('float64')
++    a,b=values(C),values(N)
++    assert np.array_equal(a[:,0],b[:,0])
++    row={'count':int(len(a)),'roi':C['roi'],'sourceHashes':[C['bundle'],N['bundle']],'uploadAudit':N['uploadAudit']}
++    for i,key in enumerate(fields[1:],1):
++        diff=b[:,i]-a[:,i]
++        row[key]={'old':float(a[:,i].mean()),'new':float(b[:,i].mean()),'maxAbsoluteDelta':float(abs(diff).max()),
++          'meanDelta':float(diff.mean()),'p95AbsoluteDelta':float(np.quantile(abs(diff),.95)),
++          'absoluteChangeAsFractionOfOldMean':float(abs(diff).mean()/max(1e-12,abs(a[:,i]).mean()))}
++    summary[pose]=row
++    l,t,w,h=[C['roi'][s] for s in 'xywh']
++    # Preserve context around the registered face while retaining its native aspect.
++    margin=round(.12*max(w,h));box=(max(0,l-margin),max(0,t-margin),min(1920,l+w+margin),min(1080,t+h+margin))
++    pair=[]
++    for mode in ['control','candidate']:
++        im=Image.open(d/f'{mode}-{pose}.png').convert('RGB').crop(box)
++        H=440;W=round(H*im.width/im.height)
++        pair.append(im.resize((W,H),Image.Resampling.LANCZOS))
++    panels.append((pose,pair))
++    print(pose,len(a),{k:(round(row[k]['old'],6),round(row[k]['new'],6),round(row[k]['absoluteChangeAsFractionOfOldMean']*100,3)) for k in ['directY','indirectDiffuseY','environmentSpecularY','opaqueBeautyY','glazedBeautyY','composedY']})
++maximum=max(pair[0].width for _,pair in panels);im=Image.new('RGB',(2*maximum+18,2*(440+42)),(27,28,30));draw=ImageDraw.Draw(im)
++try:font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',22)
++except OSError:font=ImageFont.load_default()
++for j,(v,pair) in enumerate(panels):
++    for i,p in enumerate(pair):
++        x=i*(maximum+18); y=j*482; im.paste(p,(x,y+42)); draw.text((x+6,y+5),v+'  '+('Current' if i==0 else 'Photographed specular mask'),font=font,fill='white')
++im.save(d/'skin-comparison.jpg',quality=94,subsampling=0)
++(d/'summary.json').write_text(json.dumps(summary,indent=2))
+diff --git a/bench/transport/skin-data-control.ts b/bench/transport/skin-data-control.ts
+new file mode 100644
+index 0000000..9632c54
+--- /dev/null
++++ b/bench/transport/skin-data-control.ts
+@@ -0,0 +1,17 @@
++import {readFile} from 'node:fs/promises';
++import assert from 'node:assert/strict';
++import {DataTexture, RGBAFormat, TextureLoader, LinearMipmapLinearFilter} from 'three';
++import {prepareDriverScan,scannedDriverHead} from '../../src/world/driver-scan';
++const input=new Uint8Array([0,0,0,255,16,16,16,255,128,128,128,255,255,255,255,255]);
++const source=new DataTexture(input,2,2,RGBAFormat);
++source.flipY=true;source.generateMipmaps=true;source.minFilter=LinearMipmapLinearFilter;
++TextureLoader.prototype.loadAsync=async ()=>source as unknown as Awaited<ReturnType<TextureLoader['loadAsync']>>;
++const file=await readFile('public/assets/driver/LeePerrySmith.glb');
++await prepareDriverScan(Uint8Array.from(file).buffer);
++const sampled=scannedDriverHead()!.material.specularIntensityMap as DataTexture;
++assert.deepEqual(Array.from(sampled.image.data as Uint8Array).filter((_,i)=>i%4===3),[0,16,128,255]);
++assert.deepEqual(Array.from(input).filter((_,i)=>i%4===3),[255,255,255,255]);
++assert.equal(sampled.flipY,true);
++assert.equal(sampled.generateMipmaps,true);
++assert.equal(sampled.minFilter,LinearMipmapLinearFilter);
++console.log('Decoded RGBA source preserved, specular red copied into alpha, native upload settings preserved');
