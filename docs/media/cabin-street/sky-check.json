@@ -1,0 +1,35 @@
+{
+  "time": 42,
+  "weather": "noon",
+  "source": "ed73a172881c608efd596c00f3d323b45a15834b",
+  "donorSHA256": "4e9f09b7b1df74f4fdb1e08e8be18a68b443f450a68dfd4b52ef2053f5eb857b",
+  "skySHA256": "44165956f672a43214c3b92fc9a2ff5c17f9ce3c01fbf26ce94b343063f8ec63",
+  "foliageReceiptSHA256": "bd6945c4f3b539ced005bbe726241b6cde9136b42ed6c697af69e342a700f638",
+  "referenceReceiptSHA256": "57493bc4ecad321e71c737e5254cab9b95f16c2446f484eebfcc38c6e3700b0e",
+  "views": [
+    {
+      "view": "V5",
+      "receivedRays": 2201,
+      "launched": 16384,
+      "shellAndGlassOnly": 0.14201721920029658,
+      "plusRigid": 0.13379899697661046,
+      "opaqueLeafSheets": 0.04144796685287921,
+      "actualLeafCutouts": 0.07052045381259112,
+      "referenceSky": 0.06882323381277529,
+      "relativeDifference": 0.024660567453614446,
+      "tracedRaySHA256": "87b0274af12af6bb7ab07e084e55c08ddc9fde750dbfacf52073bc2bb5771f31"
+    },
+    {
+      "view": "V7",
+      "receivedRays": 6624,
+      "launched": 20480,
+      "shellAndGlassOnly": 0.18818338189829104,
+      "plusRigid": 0.17457127685005283,
+      "opaqueLeafSheets": 0.11200371915341426,
+      "actualLeafCutouts": 0.12845469158062467,
+      "referenceSky": 0.11433325786758679,
+      "relativeDifference": 0.12351116356180802,
+      "tracedRaySHA256": "702240405ecd9325c0cb0b51838c556b3ced14a45b0a7e768c82c406a493412f"
+    }
+  ]
+}
