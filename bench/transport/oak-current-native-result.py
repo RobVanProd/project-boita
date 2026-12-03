@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 from exr import layer_rgb, read_exr
 
 
-def compare_receiver(run, mask_file, output, include_split, native_directory, view):
+def compare_receiver(run, mask_file, output, include_split, native_directory, view, sky_test=False):
     native_directory = native_directory or run
     output.mkdir(parents=True, exist_ok=True)
     luminance = np.array([.2126, .7152, .0722])
@@ -45,7 +45,9 @@ def compare_receiver(run, mask_file, output, include_split, native_directory, vi
     report['samplesPerSeed'] = 4096
     report['meanGrayY'] = reference_report['grayMean']
     report['geometryAndPhase'] = baseline['settings'][-1]
-    variants = {'field': ('baseline', 'mid'), 'uniform512': ('baseline', 'atlas-complete')}
+    base_label='sky256' if sky_test else 'uniform512'
+    candidate_label='sky512' if sky_test else 'split'
+    variants = {'field': ('baseline', 'mid'), base_label: ('baseline', 'atlas-complete')}
     if include_split:
         mixed = receipt('split')
         for key in ('source', 'bundle', 'field', 'hashes'):
@@ -58,7 +60,7 @@ def compare_receiver(run, mask_file, output, include_split, native_directory, vi
             stage: float(abs(read('baseline','mid',stage) - read('split','mid',stage))[mask].max())
             for stage in ('albedo','opaque','composite','resolved-clear')
         }
-        variants['split'] = ('split', 'atlas-complete')
+        variants[candidate_label] = ('split', 'atlas-complete')
     report['stages'] = {}
     columns = {'reference': reference}
     for key,(tag,mode) in variants.items():
@@ -98,11 +100,13 @@ def compare_receiver(run, mask_file, output, include_split, native_directory, vi
         writer.writerow([x,y,*[format(values[y,x],'.9g') for values in columns.values()]])
     (output / f'native-{view}-bark.csv.gz').write_bytes(gzip.compress(csv_buffer.getvalue().encode(),mtime=0))
     (output / f'native-{view}.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
-    names = {'field': 'Current field', 'uniform512': 'Uniform 512 receiver', 'split': 'Split solar receiver'}
+    names = {'sky256':'Split receiver, 256 sky', 'sky512':'Split receiver, 512 sky', 'field': 'Current field', 'uniform512': 'Uniform 512 receiver', 'split': 'Split solar receiver'}
     panels = [(names[key], columns[key+'/resolved-clear']) for key in variants]
     panels.append(('Cycles, 2 x 4,096 spp', reference))
     # Center a 200-pixel crop on the selected lower wood, retaining every scored pixel.
-    used_x = np.where(regions['lower'])[1]
+    selected_half='upper' if sky_test else 'lower'
+    y0=0 if sky_test else 90
+    used_x = np.where(regions[selected_half])[1]
     width = max(200, int(used_x.max()-used_x.min()+1))
     left = max(0,min(mask.shape[1]-width, int((used_x.min()+used_x.max()-width+1)//2)))
     panel_width=2*width
@@ -114,7 +118,7 @@ def compare_receiver(run, mask_file, output, include_split, native_directory, vi
         level = np.clip(image,0,1)
         display = np.rint(255*np.where(level<=.0031308,12.92*level,1.055*level**(1/2.4)-.055)).astype('u1')
         display[~mask] = 33
-        picture = Image.fromarray(display[90:180,left:left+width]).resize((panel_width,180),Image.Resampling.NEAREST)
+        picture = Image.fromarray(display[y0:y0+90,left:left+width]).resize((panel_width,180),Image.Resampling.NEAREST)
         draw.text((i*panel_width+8,4),label,font=font,fill='white')
         fig.paste(picture,(panel_width*i,32))
     fig.save(output / f'native-{view}.png')
@@ -128,5 +132,6 @@ if __name__ == '__main__':
     parser.add_argument('--split',action='store_true')
     parser.add_argument('--native-directory', type=Path)
     parser.add_argument('--view', choices=['front','back','overcast'], default='front')
+    parser.add_argument('--sky-test', action='store_true')
     args = parser.parse_args()
-    compare_receiver(args.run,args.mask,args.output,args.split,args.native_directory,args.view)
+    compare_receiver(args.run,args.mask,args.output,args.split,args.native_directory,args.view,args.sky_test)

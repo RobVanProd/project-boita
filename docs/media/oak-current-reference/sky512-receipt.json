@@ -1,0 +1,28 @@
+{
+  "source": "ed73a172881c608efd596c00f3d323b45a15834b",
+  "weather": "overcast",
+  "sameBytes": {
+    "bounce.rgb9e5.gz": "ecef8843d4df816f19363076a778d5f945d3e53cd9ce230d4e47d57a7eddfb0c",
+    "solar.rgb9e5.gz": "3ccfb8488db3ebfcb36d229182693b7bcbff56996fe265688f3071a583771cce",
+    "solar-energy.r16f.gz": "9e22e74913e2352675353c6d9769052afbba9333dc57e146efac7b06e4b234c3",
+    "uv.f32.gz": "5f9b1d19694f50d629b092143a56d98a2a1b0eab8a2a15132e4fac36346c93cb"
+  },
+  "sky256": {
+    "coefficientsRawBytes": 2883584,
+    "coefficientsGzipBytes": 1636708,
+    "uvRawBytes": 746688,
+    "uvGzipBytes": 355790
+  },
+  "sky512": {
+    "coefficientsRawBytes": 3670016,
+    "coefficientsGzipBytes": 2267591,
+    "uvRawBytes": 746688,
+    "uvGzipBytes": 355790
+  },
+  "sky256SHA256": "3aaff1345070277a7aaeee7ce1ee25aef9cb655c22d15536561694c096b2044e",
+  "sky512SHA256": "c82f49b2c58ea39cda91356ff5c450bdd92ca1d8b9f9ef343c8c6001593cfb52",
+  "totalPackageBytes": {
+    "split": 1999001,
+    "sky-512": 2629894
+  }
+}

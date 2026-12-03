@@ -18,7 +18,7 @@ def raw(d):return hashlib.sha256(d).hexdigest()
 def levels(source,side):
     w=source.shape[0]
     return source.reshape(side,w//side,side,w//side,3).mean((1,3),dtype='float32')
-def pack(source,fixture,field,out):
+def pack(source,fixture,field,out,sky_size=256):
     out.mkdir(parents=True,exist_ok=True)
     j=json.loads((source/'lightmap.json').read_text());orig=j['size'];assert orig==2048
     content=gzip.decompress(field.read_bytes());fd=raw(content)
@@ -26,11 +26,13 @@ def pack(source,fixture,field,out):
     geometry=(fixture/'geometry.bin').read_bytes();uv=(source/'wood-uv.f32').read_bytes()
     assert raw(uv)==j['uvSHA256']
     info=json.loads((fixture/'scene.json').read_text())
+    if sky_size!=256 and info['lighting']['weather']!='overcast':raise ValueError('The larger sky control is registered for overcast only')
     sun=np.asarray(info['lighting']['sun']['color']);sun/=sun@Y
     j.update(size=256,sourceSize=orig,mipLevel=3,encoding='solar-r16f-1024-low-rgb9e5-256',geometrySHA256=raw(geometry),fieldSHA256=fd,zeroEnergyHue=sun.tolist(),channels={})
+    if sky_size!=256:j['encoding']='solar-r16f-1024-low-rgb9e5-256-scales'
     for name in ['sky','bounce','solar']:
         a=np.memmap(source/('wood-'+name+'.f16'),mode='r',dtype='<f2',shape=(orig,orig,3))
-        v=levels(a,256)
+        v=levels(a,sky_size if name=='sky' else 256)
         encoded,decoded,offset=rgb9(v)
         def save(key,file,data,ref,result,bias):
             diff=result-ref
@@ -48,4 +50,5 @@ def pack(source,fixture,field,out):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ('source','fixture','field','out'):p.add_argument(arg,type=Path)
-    a=p.parse_args();pack(a.source,a.fixture,a.field,a.out)
+    p.add_argument('--sky-size',type=int,choices=(256,512,1024),default=256)
+    a=p.parse_args();pack(a.source,a.fixture,a.field,a.out,a.sky_size)

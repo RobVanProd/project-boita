@@ -1,0 +1,19 @@
+{
+  "samplesPerPixel": 64,
+  "samples": "regular 8 x 8 centers; bark front faces, double-sided sprigs, top-mip bilinear photographic alpha, registered camera",
+  "fullTreeWoodFootprint": {
+    "pixels": 3037,
+    "meanFraction": 1.0,
+    "resolvedNMAEOverWholeUpper": 0.14407970308069393
+  },
+  "partialTreeWoodFootprint": {
+    "pixels": 86,
+    "meanFraction": 0.8368459302325582,
+    "resolvedNMAEOverWholeUpper": 0.4413529215086213
+  },
+  "noTreeWoodFootprint": {
+    "pixels": 0,
+    "meanFraction": null,
+    "resolvedNMAEOverWholeUpper": null
+  }
+}
