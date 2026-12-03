@@ -25,6 +25,8 @@ const [
   traceMode = "trace",
   priorDirectory,
 ] = process.argv.slice(2);
+const budgetTest = ["budget-default", "budget-64m"].includes(traceMode);
+const fingerprintStudy = budgetTest || traceMode === "cache-pair";
 const url = new URL(base);
 if (
   !["127.0.0.1", "localhost"].includes(url.hostname) ||
@@ -32,8 +34,10 @@ if (
   !/^[0-9a-f]{64}$/.test(sha) ||
   !/^[0-9a-f]{40}$/.test(commit) ||
   !["plain-first", "trace-first"].includes(order) ||
-  !["trace", "dawn", "cache-pair"].includes(traceMode) ||
-  (traceMode === "cache-pair" && (priorDirectory || order !== "plain-first"))
+  !["trace", "dawn", "cache-pair", "budget-default", "budget-64m"].includes(
+    traceMode,
+  ) ||
+  (fingerprintStudy && (priorDirectory || order !== "plain-first"))
 )
   throw Error(
     "Supply an immutable local baseline URL, unused output directory, module SHA-256, source SHA and optional order",
@@ -81,7 +85,10 @@ async function run(mode) {
     headless: false,
     viewport: { width: 1920, height: 1080 },
     deviceScaleFactor: 1,
-    args: ["--start-maximized"],
+    args:
+      traceMode === "budget-64m"
+        ? ["--start-maximized", "--gpu-disk-cache-size-kb=65536"]
+        : ["--start-maximized"],
   });
   try {
     const page = browser.pages()[0] ?? (await browser.newPage());
@@ -119,6 +126,17 @@ async function run(mode) {
           ? [value]
           : [];
       });
+      if (budgetTest) {
+        const observed = graphicsFlags.filter((s) =>
+          s.startsWith("--gpu-disk-cache-size-kb="),
+        );
+        const expected =
+          traceMode === "budget-64m" ? ["--gpu-disk-cache-size-kb=65536"] : [];
+        if (JSON.stringify(observed) !== JSON.stringify(expected))
+          throw Error(
+            "Chrome did not report the intended experimental cache switch",
+          );
+      }
       rendererEnvironment = {
         browser: await cdp.send("Browser.getVersion"),
         graphicsFlags,
@@ -308,8 +326,9 @@ async function run(mode) {
     await browser.close();
   }
 }
-const sequence =
-    traceMode === "cache-pair"
+const sequence = budgetTest
+    ? ["fill", "warm-a"]
+    : traceMode === "cache-pair"
       ? ["fill", "warm-a", "warm-b"]
       : priorDirectory
         ? ["dawn"]
@@ -322,20 +341,22 @@ const sequence =
   receipts = [];
 for (const mode of sequence) {
   const receipt = await run(mode);
-  if (traceMode === "cache-pair")
+  if (fingerprintStudy)
     receipt.cacheAfterExit = await snapshotGpuCache(profile);
   receipts.push(receipt);
 }
 await save("navigation.json", {
   commit,
+  study: traceMode,
   order,
   url: url.href,
   receipts,
   reusedControls: priorDirectory
     ? path.relative(out, priorDirectory)
     : undefined,
-  scope:
-    traceMode === "cache-pair"
+  scope: budgetTest
+    ? "Fresh ordinary cache fill then one fingerprinted warm relaunch at fixed process budget. Diagnostic timing only."
+    : traceMode === "cache-pair"
       ? "One plain cache fill followed by two fingerprinted warm relaunches in the same profile. Diagnostic timings only."
       : "Warm trace attribution. Fresh Chrome process per navigation and one shared private profile. The standing-gate recorder and its three cold/warm pairs are separate.",
 });

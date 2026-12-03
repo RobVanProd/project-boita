@@ -56,7 +56,7 @@ def summarize_launch(receipt,events):
     return {"release":receipt["release"],"entry":receipt["sha256"],"readyMs":receipt["ready"],
             "adapter":receipt["adapter"],"browser":receipt["browser"],"observedModules":sum(receipt["identities"]["shaderCounts"].values()),
             "submittedPipelines":len(js),"nativePipelines":len(pipes),"nativeShaderScopes":len(stages),"nativeStageOutcomes":dict(statuses),
-            "fullDxcMs":checked["firstBeauty"]["classes"]["dxcShaderCompiler"]["elapsedUnionMs"],
+            "fullDxcMs":checked["firstBeauty"]["classes"].get("dxcShaderCompiler",{"elapsedUnionMs":0})["elapsedUnionMs"],
             "nativeCacheHitMarkersInBeauty":len(hits),"matchedPipelines":len(matched),"unmatchedGroups":unresolved,"perPipeline":matched,
             "compileHistogramBefore":receipt["initialHistograms"],"compileHistogramAfter":receipt["finalHistograms"]}
 
@@ -79,13 +79,26 @@ def compare(a,b,ra,rb):
             "limits":"Cross-launch identity describes submitted source and WebGPU dictionaries. Driver compiler/cache keys may include further state. Same-label ordinal joins accept synchronous equal-count groups on one GPU service thread. The fallback branch can include a missed, disabled or invalidated cache entry. Cache directory metadata does not identify a bytecode key."}
 
 
+def read_warm(root,case):
+    with gzip.open(root/case/"dawn.json.gz") as f:r=json.load(f)
+    with gzip.open(root/case/"dawn-events.json.gz") as f:e=json.load(f)["traceEvents"]
+    return summarize_launch(r,e),r
+
+
 if __name__=="__main__":
     import sys
-    root=Path(sys.argv[1]); nav=json.loads((root/"navigation.json").read_text(encoding="utf-8-sig"))
-    values=[]
-    for case in ["warm-a","warm-b"]:
-        with gzip.open(root/case/"dawn.json.gz") as f:r=json.load(f)
-        with gzip.open(root/case/"dawn-events.json.gz") as f:e=json.load(f)["traceEvents"]
-        s=summarize_launch(r,e);values.append((s,r))
-    result=compare(values[0][0],values[1][0],values[0][1],values[1][1]);result["profileCheckpoints"]=[{"mode":r["mode"],"cacheAfterExit":r["cacheAfterExit"]} for r in nav["receipts"]]
+    roots=list(map(Path,sys.argv[1:]))
+    if len(roots) not in (1,2):raise ValueError("Supply the cache pair folder or fresh default/64 MiB budget folders")
+    navs=[json.loads((p/"navigation.json").read_text(encoding="utf-8-sig")) for p in roots]
+    if len(roots)==1:
+        values=[read_warm(roots[0],case) for case in ["warm-a","warm-b"]]
+    else:
+        if [n.get("study") for n in navs]!=["budget-default","budget-64m"]:raise ValueError("Mismatched budget arms")
+        values=[read_warm(p,"warm-a") for p in roots]
+        flags=[r["rendererEnvironment"]["graphicsFlags"] for _,r in values]
+        if "--gpu-disk-cache-size-kb=65536" in flags[0] or "--gpu-disk-cache-size-kb=65536" not in flags[1]:
+            raise ValueError("Unverified Chrome budget override")
+    result=compare(values[0][0],values[1][0],values[0][1],values[1][1])
+    result["profileCheckpoints"]=[{"mode":r["mode"],"cacheAfterExit":r["cacheAfterExit"]} for n in navs for r in n["receipts"]]
+    if len(roots)==2:result["graphicsFlagsByBudget"]=flags
     print(json.dumps(result,indent=2))
