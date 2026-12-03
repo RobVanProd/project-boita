@@ -77,7 +77,14 @@ for light in a.lights:
     stages=['opaque','composite','resolved']
     if clear_air:stages.append('resolved-clear')
     for mode in modes:
-        for stage in stages:
+        footprint='opaque-footprint-mean'
+        scored=stages+[footprint] if (native/(mode+'-'+footprint+'.f32')).is_file() else stages
+        if footprint in scored:
+            settings=next(row for row in receipt['settings'] if row['name']==mode)
+            points=settings.get('footprintPhases',[])
+            if len(points)!=64 or len({p[0] for p in points})<8:
+                raise ValueError('Incomplete registered native subpixel footprint')
+        for stage in scored:
             observed=raw(native,mode+'-'+stage)@luma
             for region,rect in [('wood',original),('wood-upper',original&(np.arange(180)[:,None]<90)),
                                 ('wood-lower',original&(np.arange(180)[:,None]>=90))]:

@@ -22,7 +22,7 @@ The convergence limits are 1% for seed means and 5% for normalized per-pixel dis
 | Glossy indirect | 0.002576 | 0.001875 |
 | Combined | 0.040301 | 0.036172 |
 
-The reduction in diffuse and glossy indirect light accounts for the change within 0.000005 linear Y. The experiment does not identify a particular neighboring object as its cause. The current reference provides a target for runtime calibration. The 2,048² surface bake now uses these street inputs. Matching the ordinary native receiver to that reference remains a separate pending measurement. The earlier native lower-trunk result was 14.08% normalized mean absolute error before temporal reconstruction and 15.64% after it, against a 15% limit on the earlier street. [Historical receiver and gates](OAK_STREET_RECEIVER_COMPARISON.md)
+The reduction in diffuse and glossy indirect light accounts for the change within 0.000005 linear Y. The experiment does not identify a particular neighboring object as its cause. The current reference provides a target for runtime calibration. The 2,048² surface bake now uses these street inputs. The registered WebGPU comparison below measures the current field and the conventional 512² receiver against this reference. The earlier native lower-trunk result was 14.08% normalized mean absolute error before temporal reconstruction and 15.64% after it, against a 15% limit on the earlier street. [Historical receiver and gates](OAK_STREET_RECEIVER_COMPARISON.md)
 
 ## Scene and pose identity
 
@@ -39,7 +39,23 @@ The 2,048 × 2,048 irradiance bake used 192 Cycles samples per texel and the sam
 | Conventional | 3,145,728 | 2,372,839 | 2,733,160 |
 | Split sunlight | 2,883,584 | 1,673,429 | 2,035,720 |
 
-At high-resolution texel centers, all 370,760 fully unlit source texels reconstructed exactly black. R16F rounded 91,190 faint positive values to zero. The largest lost luminance was 0.0000000298, and together they account for 0.00000147% of source solar energy. One positive scalar texel used the source sun chromaticity because the coarse map rounded to black; its luminance was 0.0000000596. These are coefficient checks. Native sampling across shadow boundaries, footprint reconstruction, frame cost and acceptance of the current receiver remain to be measured. [Packing, hashes and errors](media/oak-current-reference/packed-receipt.json)
+At high-resolution texel centers, all 370,760 fully unlit source texels reconstructed exactly black. R16F rounded 91,190 faint positive values to zero. The largest lost luminance was 0.0000000298, and together they account for 0.00000147% of source solar energy. One positive scalar texel used the source sun chromaticity because the coarse map rounded to black; its luminance was 0.0000000596. These are coefficient checks. The table below measures the conventional receiver on the registered front view. The split encoding still needs native validation. [Packing, hashes and errors](media/oak-current-reference/packed-receipt.json)
+
+## Native front-lit bark
+
+![Same lower oak in the current field, the conventional surface receiver and Cycles](media/oak-current-reference/native-front.png)
+
+The three panels show scene-linear luminance with the same sRGB display conversion. The 2× nearest-neighbor enlargement retains the original 320 × 180 sensor samples. The field and surface receiver were both captured from the current street on native AMD WebGPU with the same tree, 42 s pose, camera, field and full vehicle configuration. The 512² receiver replaces diffuse transport once and retains the filmed scene's temporal resolve. The front-light acceptance uses settled clear air to match the offline camera. Numbers are relative to the mean reference luminance in each registered wood region. [Numerical results, source, module, camera and phases](media/oak-current-reference/native-front.json) · [Paired per-pixel linear samples](media/oak-current-reference/native-front-bark.csv.gz)
+
+| Region | Field mean bias | Field normalized absolute error | 512² mean bias | 512² normalized absolute error |
+| --- | ---: | ---: | ---: | ---: |
+| Whole | −22.90% | 31.91% | −0.66% | 14.22% |
+| Upper | −20.98% | 29.08% | −1.84% | 13.16% |
+| Lower | −25.34% | 35.52% | +0.84% | **15.57%** |
+
+The lower-trunk mean recovered, but its error exceeded the preregistered 15% limit by 0.57 percentage points. Before temporal reconstruction, the centered opaque sample had 14.75% normalized absolute error. Averaging the opaque samples at all 64 native jitter phases using equal weights raised that to 15.36%. The final clear-air resolve reached 15.57%. The footprint itself therefore crosses the acceptance threshold. Its average uses the renderer's sampling sequence and a uniform filter. It does not reproduce exposure-weighted history, neighborhood clipping or the independent Cycles sample positions. No production receiver change follows from this one front-lit camera.
+
+The first mixed-resolution binding attempted to use seventeen sampled textures in one fragment stage. The logical WebGPU device permits sixteen. That attempt produced no score. A revised array layout requires its own validated measurement.
 
 ## Reproduction
 
@@ -68,5 +84,7 @@ Set-Location $tools
 python bench/transport/oak-current-reference-summary.py $run --historical "$historicalReference/front"
 python bench/transport/oak-current-reference-figure.py "$historicalReference/front" "$run/reference/front" "$mask/front-bark.png" "$run/report"
 ```
+
+To regenerate the native table, supply `BIOTA_OAK_ATLAS=1`, `BIOTA_OAK_CLEAR_MATCH=1`, `BIOTA_OAK_STREET_FIELD` equal to the decoded field SHA-256, `BIOTA_OAK_ATLAS_DIR` set to the registered packed uniform receiver, `BIOTA_OAK_SOLAR_DIAG=1` and `BIOTA_OAK_JITTER_MEAN=1`. Run `oak-field-native.mjs LOCAL_STUDY_URL FROZEN_CASES RUN/native-baseline front` after preparing the registered field receipt in `RUN/native-baseline/back`. Run `python bench/transport/oak-current-native-result.py RUN FRONT_BARK_MASK REPORT` using the two independent 4,096-spp references under `RUN/reference`.
 
 The full EXRs, private vehicle source and saved Blender world remain local. The compressed public CSV contains the x/y sensor position and all four samples for combined, direct diffuse, indirect diffuse, direct glossy and indirect glossy luminance.

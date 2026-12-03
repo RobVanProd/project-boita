@@ -39,7 +39,7 @@ for (const lighting of cases) {
     const studyAtlas=process.env.BIOTA_OAK_ATLAS_DIR;
     if(studyAtlas){
       if(!streetField || process.env.BIOTA_OAK_ATLAS!=="1")throw Error("Local receiver override requires the registered street atlas");
-      const assets=new Set(["manifest.json","uv.f32.gz","sky.rgb9e5.gz","bounce.rgb9e5.gz","solar.rgb9e5.gz"]);
+      const assets=new Set(["manifest.json","uv.f32.gz","sky.rgb9e5.gz","bounce.rgb9e5.gz","solar.rgb9e5.gz","solar-energy.r16f.gz"]);
       await page.route("**/street-atlas/**",async route=>{
         const url=new URL(route.request().url());
         const asset=path.posix.basename(url.pathname);
@@ -106,7 +106,7 @@ for (const lighting of cases) {
           ? await json(path.join(out, "back", "leaves.json"))
           : [];
     const run = await page.evaluate(
-      async ({ lighting, leaf, mid, useReceiver, useAtlas, compareMips, diffuseSheet, matte, pairedShadows, clearAir, phaseReference, receiverOnly, liveSolar, solarDiagnostics }) => {
+      async ({ lighting, leaf, mid, useReceiver, useAtlas, compareMips, diffuseSheet, matte, pairedShadows, clearAir, phaseReference, receiverOnly, liveSolar, solarDiagnostics, jitterMean }) => {
         const a = window.__BIOTA_TRANSPORT__,
           s = await window.__OAK_OPEN__(),
           d = window.__BIOTA__.getDiagnostics(false);
@@ -256,6 +256,29 @@ for (const lighting of cases) {
               }
             }
           }
+          const footprintPhases=[];
+          if(jitterMean && clearAir && prefix==="atlas-complete"){
+            const prev=temporal._jitterIndex;
+            const projection=c.projectionMatrix.clone(),inverse=c.projectionMatrixInverse.clone();
+            let mean;
+            try{
+              temporal._jitterIndex=jitter;
+              for(let i=0;i<64;i++){
+                temporal.setViewOffset(320,180);
+                footprintPhases.push([temporal._jitterIndex,c.view.offsetX,c.view.offsetY]);
+                const sample=await a.captureLinear("beauty-opaque");
+                if(!mean)mean=new Float64Array(sample.data.length);
+                for(let k=0;k<mean.length;k++)mean[k]+=sample.data[k];
+                temporal.clearViewOffset();
+              }
+              const averaged=Float32Array.from(mean,x=>x/64);
+              if(!averaged.every(Number.isFinite))throw Error("Invalid jitter footprint integral");
+              await save(prefix+"-opaque-footprint-mean.f32",averaged);
+            }finally{
+              c.clearViewOffset();temporal._jitterIndex=prev;
+              c.projectionMatrix.copy(projection);c.projectionMatrixInverse.copy(inverse);
+            }
+          }
           const snap = async (view, name) => {
             await a.captureLinear(view);
             const r = await a.captureLinear(view);
@@ -309,7 +332,7 @@ for (const lighting of cases) {
             }
           }
           settings.push({
-            name: prefix,
+            name: prefix,footprintPhases,
             clearAirPair: clearAir,
             atmospherePhase:clearAir?{initialJitter:jitter,ssgiFrames:phases.length,ssgiPhase:phases.map(f=>f%12)}:undefined,
             atmosphere:clearAir ? {
@@ -320,7 +343,7 @@ for (const lighting of cases) {
             fittedSprigMips: Boolean(s.leaves.material.map.mipmaps?.length),
             diffuseSheet: Boolean(s.leaves.material.diffuseSheet),
             surfaceTransfer: atlas ? {enabled:atlas.weight.value,solarTransfer:atlas.solarTransfer?.value??1,screenReplacement:atlas.screenReplacement.value,
-              weather:atlas.manifest.weather,size:atlas.manifest.size,sourceSize:atlas.manifest.sourceSize,mipLevel:atlas.manifest.mipLevel,
+              weather:atlas.manifest.weather,encoding:atlas.manifest.encoding??'rgb9e5',size:atlas.manifest.size,sourceSize:atlas.manifest.sourceSize,mipLevel:atlas.manifest.mipLevel,
               sourceManifestSHA256:atlas.manifest.worldDonors?.sourceManifestSHA256 ?? null,uv:atlas.manifest.uvSHA256,channels:atlas.manifest.channels} : null,
             receiverTransfer: Boolean(control && v.name.startsWith("vertex")),
             camera: c.matrixWorld.toArray(),
@@ -341,7 +364,7 @@ for (const lighting of cases) {
       },
       { lighting, leaf, mid, useReceiver: process.env.BIOTA_OAK_RECEIVER === "1", useAtlas:process.env.BIOTA_OAK_ATLAS==="1",
         compareMips:process.env.BIOTA_OAK_MIP_CONTROL === "1",matte:process.env.BIOTA_OAK_MATTE === "1",
-        phaseReference,liveSolar:process.env.BIOTA_OAK_LIVE_SUN==="1",solarDiagnostics:process.env.BIOTA_OAK_SOLAR_DIAG==="1",receiverOnly:Boolean(phaseReference && studyAtlas && process.env.BIOTA_OAK_RECEIVER_ONLY==="1"),clearAir:Boolean(streetField && process.env.BIOTA_OAK_CLEAR_MATCH==="1"),
+        phaseReference,jitterMean:process.env.BIOTA_OAK_JITTER_MEAN==="1",liveSolar:process.env.BIOTA_OAK_LIVE_SUN==="1",solarDiagnostics:process.env.BIOTA_OAK_SOLAR_DIAG==="1",receiverOnly:Boolean(phaseReference && studyAtlas && process.env.BIOTA_OAK_RECEIVER_ONLY==="1"),clearAir:Boolean(streetField && process.env.BIOTA_OAK_CLEAR_MATCH==="1"),
         pairedShadows:process.env.BIOTA_OAK_PAIRED_SHADOW === "1",
         diffuseSheet:process.env.BIOTA_OAK_SHEET === undefined ? null : process.env.BIOTA_OAK_SHEET === "1" },
     );
