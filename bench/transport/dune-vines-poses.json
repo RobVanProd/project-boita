@@ -1,0 +1,5 @@
+[
+  {"id":"vine-access-wet","weather":"wet","eye":[7.3,2.92,37.8],"target":[13,1.06,41.2],"fov":48,"near":0.12,"far":2400},
+  {"id":"vine-patch-noon","weather":"noon","eye":[9.5,2.34,38.55],"target":[13,1.03,41.1],"fov":46,"near":0.12,"far":2400},
+  {"id":"vine-dune-overhead","weather":"noon","eye":[-1,25,37],"target":[12,1.03,41],"fov":48,"near":0.22,"far":2400}
+]

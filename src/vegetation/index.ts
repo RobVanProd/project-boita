@@ -1,6 +1,7 @@
 import { bedWeight } from '../world/bank-bed';
 import { bankGround } from '../world/bank-ground';
 import { bankRunners, workshopRunners } from './bank-runners';
+import { buildDuneVines, DUNE_VINE_SEED } from './dune-vines';
 import { bankDeposits, workshopFloorWeight } from '../world/woodland-footprint';
 import { runnerGeometry, stationSurroundings } from './station-surroundings';
 import {
@@ -327,9 +328,25 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
     // Keep occasional flowering stems but clear the isolated tall tufts from worn edges.
     return density.extent<.03 || plant.scale>density.extent*(.90+.22*(1-density.cover));
   }
+  const duneVines = gradedTerrain.length ? buildDuneVines(layout, renderedGround) : undefined;
+  const duneVineMaterial = duneVines?.roots.length
+    ? new ThinLeafMaterial({ ...leafParameters, roughness: .66, specularIntensity: .4 }, .00053, 'sea-grape')
+    : undefined;
+  if (duneVineMaterial && duneVines) {
+    duneVineMaterial.positionNode = windPosition(true);
+    for (const {centre, geometry} of duneVines.strips) {
+      const mesh = new InstancedMesh(geometry, duneVineMaterial, 1);
+      mesh.name = 'Railroad vine on the upper beach ' + centre;
+      mesh.userData.assetId = 'biota-dune-vine';
+      mesh.position.z = centre;
+      mesh.receiveShadow = true;
+      group.add(mesh); meshes.push(mesh);
+    }
+  }
   for (const [species, layer] of (['meadow', 'dune'] as const).entries()) {
     const geometry = makeGrass(193 + species, layer === 'dune');
-    const placements = scatterGrass(layout, layer).filter(retainTallClump);
+    const placements = scatterGrass(layout, layer).filter(plant => retainTallClump(plant)
+      && (layer !== 'dune' || !duneVines?.shadesClump(plant.x, plant.z)));
     for (const cell of partitionGrassCells(placements)) {
       const mesh = new InstancedMesh(geometry, grassMaterial, cell.placements.length);
       mesh.name = `${layer === 'meadow' ? 'Meadow' : 'Dune'} grass cell ${cell.x},${cell.z}`;
@@ -411,6 +428,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
     {id: 'biota-verge-pennywort', kind:'vegetation', source:'Original creeping pennywort: src/vegetation/verge-scan.ts', license:'Project-owned original', version:'1', seed:4971, count:pennywortCount},
     {id: 'biota-verge-rosette', kind: 'vegetation', source: 'Original coastal ground herb: src/vegetation/species.ts', license: 'Project-owned original', version: '1', seed: 1493, count: rosettes.length},
     {id: 'biota-grass-v1', kind: 'vegetation', source: 'Original procedural geometry: src/vegetation/species.ts', license: 'Project-owned original', version: '1', seed: 193, count: grassCount},
+    ...(duneVines?.roots.length ? [{id:'biota-dune-vine',kind:'vegetation',source:'Original rooted railroad-vine geometry. Botanical reference https://ask.ifas.ufl.edu/publication/EP587',license:'Project-owned original',version:'1',seed:layout.seed+DUNE_VINE_SEED,count:duneVines.roots.length}] : []),
     ...(photographicVerge ? [{id:'polyhaven-grass-medium-02', kind:'vegetation', source:'https://polyhaven.com/a/grass_medium_02',
       license:'CC0-1.0', version:'1k tuft reduction', seed:layout.seed + 8127, count:scannedTufts}] : []),
     ...(bankCount ? [{id:'coastal-bank-runners',kind:'vegetation',source:'Original rooted colonies with Poly Haven Grass Medium 02 leaf maps',license:'Project-owned geometry, CC0-1.0 maps',version:'1',seed:layout.seed+71641,count:bankCount}] : []),
@@ -428,6 +446,6 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
       previousClock.value = clock.value; previousWind.value = wind.value;
       clock.value = environment.time; wind.value = environment.wind;
     },
-    dispose() { photographicVerge?.material.dispose(); for (const geometry of new Set(meshes.map(m => m.geometry))) geometry.dispose(); meshes.forEach(m => m.dispose()); stationLeaves.dispose(); stationBark.dispose(); oakBarkMaterial.map?.dispose(); oakBarkMaterial.dispose(); barkMaterial.map?.dispose(); oakTexture?.dispose(); grapeTexture?.dispose(); palmTexture?.dispose(); fanMaterial.dispose(); detailedTrees.textures.forEach(t => t.dispose()); detailedTrees.materials.forEach(m => m.dispose()); barkMaterial.dispose(); leafMaterial.dispose(); palmMaterial.dispose(); grapeMaterial.dispose(); grassMaterial.dispose(); },
+    dispose() { photographicVerge?.material.dispose(); duneVineMaterial?.dispose(); for (const geometry of new Set(meshes.map(m => m.geometry))) geometry.dispose(); meshes.forEach(m => m.dispose()); stationLeaves.dispose(); stationBark.dispose(); oakBarkMaterial.map?.dispose(); oakBarkMaterial.dispose(); barkMaterial.map?.dispose(); oakTexture?.dispose(); grapeTexture?.dispose(); palmTexture?.dispose(); fanMaterial.dispose(); detailedTrees.textures.forEach(t => t.dispose()); detailedTrees.materials.forEach(m => m.dispose()); barkMaterial.dispose(); leafMaterial.dispose(); palmMaterial.dispose(); grapeMaterial.dispose(); grassMaterial.dispose(); },
   };
 }
