@@ -4,6 +4,7 @@ import gzip
 from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
+import re
 
 spec = spec_from_file_location("cache_pair", Path(__file__).with_name("cache-pair.py"))
 pair = module_from_spec(spec)
@@ -49,14 +50,32 @@ def summarize(record, events):
     anchors = record["nativeAnchors"]
     offset = sum(next(e["ts"] for e in events if e.get("name") == marker) - 1000 * anchors[key]
                  for key, marker in [("first", "biota-dawn-nav"), ("last", "biota-dawn-end")]) / 2
-    dxc = [row for row in pair.native.slices(events, gpu) if row["name"] == "CompileShaderDXC"
-           and row.get("dur", 0) > 0 and "gpu_work" not in row.get("cat", "")]
+    dxc, early = [], []
+    for row in pair.native.slices(events, gpu):
+        if row.get("dur", 0) <= 0 or "gpu_work" in row.get("cat", ""):
+            continue
+        if row["name"] == "CompileShaderDXC":
+            dxc.append(row)
+        elif row["name"] == "CreatePipelineAsyncEvent::InitializeImpl" and pair.native_label(row).startswith("bench-terrain-"):
+            early.append(row)
     first = next(s for s in record["stages"] if s["name"] == "biota-first-draw")
     settled = next(s for s in record["stages"] if s["name"] == "biota-settled-draw")
     if first["detail"].get("launchMeshes") != 14 or settled["detail"].get("gullMeshes") != 3:
         raise ValueError("Different readiness draws")
     def clocks(lo, hi):
         return dxc_span(dxc, offset + lo * 1000, offset + hi * 1000)
+    nested = []
+    for p in early:
+        child = [r for r in dxc if pair.contained(r, p)]
+        nested.append({"descriptor": pair.native_label(p).removeprefix("bench-terrain-"), "workerTid": p["tid"],
+                       "startMs": round((p["ts"] - offset) / 1000, 3),
+                       "endMs": round((p["ts"] + p["dur"] - offset) / 1000, 3),
+                       "dxc": dxc_span(child, p["ts"], p["ts"] + p["dur"])})
+    outcome = {}
+    for row in native["perPipeline"]:
+        item = outcome.setdefault(row["descriptor"], {"stage": Counter(), "dxcMs": 0, "family": re.sub(r"_\d+$", "", row["label"].removeprefix("renderPipeline_"))})
+        item["stage"].update(row["stageOutcomes"])
+        item["dxcMs"] += row["dxcMs"]
     return {"reference": {key: record[key] for key in ("release", "sha256", "adapter", "browser", "preset", "weather", "fleet", "features", "internalResolution")},
             "first24MaxIntervalMs": max(v["intervalMs"] for v in record["first24"]),
             "readyMs": record["ready"], "firstDrawStartMs": first["start"],
@@ -65,6 +84,7 @@ def summarize(record, events):
             "wholeOpeningDxc": clocks(anchors["first"], record["ready"]),
             "beforeBeautyDxc": clocks(anchors["first"], first["start"]),
             "duringBeautyDxc": clocks(first["start"], anchors["fences"][1]["end"]),
+            "earlyNativeTerrainWorkers": nested, "allOutcomes": outcome,
             "normalPipelines": Counter(p["descriptor"] for p in ids["pipelines"]),
             "terrain": arms, "unmatchedGroundNativeGroups": groups,
             "prewarm": record.get("terrainPrewarm")}
@@ -82,6 +102,16 @@ def compare(control, candidate):
     reusable = not (control["unmatchedGroundNativeGroups"] or candidate["unmatchedGroundNativeGroups"]) and all(
         a[k]["nativeParents"] and b[k]["nativeParents"] and a[k]["firstBeautyDxcMs"] > 0 and
         b[k]["firstBeautyDxcMs"] == 0 for k in a)
+    delta = []
+    for desc, left in control.get("allOutcomes", {}).items():
+        right = candidate.get("allOutcomes", {}).get(desc)
+        if right and desc not in a and left["stage"] != right["stage"]:
+            delta.append({"descriptor": desc, "family": left["family"], "control": dict(left["stage"]),
+                          "candidate": dict(right["stage"]), "dxcDeltaMs": round(right["dxcMs"] - left["dxcMs"], 3)})
+    small = {}
+    for family in ["Lee Perry-Smith photographic skin", "driver-tinted-lenses", "carconcept-Glass"]:
+        small[family] = [{h: round(r["dxcMs"], 3) for h, r in arm.get("allOutcomes", {}).items() if r["family"] == family}
+                         for arm in [control, candidate]]
     return {"sameOrdinaryPipelineMultiset": exact_pipeline_set, "exactGroundDirectDrawsMatch": draws_match,
             "asyncRequestsFinishedBeforeFirstOrdinaryGroundDemand": prewarm["completedBeforeDemand"],
             "eachOrdinaryGroundPipelineLostAllPreviouslyObservedDxc": bool(reusable),
@@ -89,7 +119,8 @@ def compare(control, candidate):
                                         ["readyMs", "firstDrawStartMs", "firstValidatedDrawMs", "firstQueueFenceWaitMs", "first24MaxIntervalMs"]},
             "compilerCandidateMinusControlMs": {phase: {key: round(candidate[phase][key] - control[phase][key], 3)
                 for key in ["elapsedUnionMs", "elapsedSumMs"]} for phase in ["wholeOpeningDxc", "beforeBeautyDxc", "duringBeautyDxc"]},
-            "arms": [{k: v for k, v in arm.items() if k != "normalPipelines"} for arm in [control, candidate]],
+            "otherDescriptorsWithDifferentStageOutcomes": delta, "nextFamilyDxcMsByDescriptor": small,
+            "arms": [{k: v for k, v in arm.items() if k not in {"normalPipelines", "allOutcomes"}} for arm in [control, candidate]],
             "limits": "Direct draws count ordinary handles on the four color attachments; bundle contents and visible pixels are unmeasured. API-equivalent handles need not be identical native PSOs. Compiler elapsed sums can overlap across workers. Matched DXC disappearance identifies first-beauty reuse; earlier compilation and unchanged whole-page time can coexist. One instrumented pair cannot qualify the production opening."}
 
 

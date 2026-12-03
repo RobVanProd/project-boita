@@ -1,0 +1,147 @@
+{
+  "commit": "e7fbdc8cc5f1159204096202d1fe4ea024dc9eb8",
+  "study": "terrain-prewarm",
+  "order": "plain-first",
+  "url": "http://127.0.0.1:5210/?quality=high",
+  "receipts": [
+    {
+      "mode": "fill",
+      "ready": 46113.29999998212,
+      "sha256": "0d99ec38b531a0935c13b11862c1ed78b5e0865bd1bf1c947714b7f841382459",
+      "networkBytes": 149962301,
+      "first24MaxMs": 34.30000000000291,
+      "featureList": [
+        "bgra8unorm-storage",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "float32-blendable",
+        "float32-filterable",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "texture-compression-bc"
+      ],
+      "cacheAfterExit": {
+        "Default/DawnWebGPUCache": {
+          "exists": true,
+          "files": 342,
+          "bytes": 28279673,
+          "metadataDigest": "8b991def3be690a5288e276e75d2eaf2eeb7f10ddb99c1c850fdd185531867ec"
+        },
+        "GPUPersistentCache/DawnWebGPUCache": {
+          "exists": false
+        },
+        "Default/DawnGraphiteCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "de8b6e783e4f61b62cfab0d7efdaa0d431bfd7a76f507ca4ad8b052d3cd36814"
+        },
+        "Default/GPUCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "353eab0c45e423f26642d86157d25264ba1c71c096e39ec6cccad3886bb15823"
+        },
+        "ShaderCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "aff342382cc2314234b250edf48ec23b1156e1dfeb89735e795c39cef124a094"
+        }
+      }
+    },
+    {
+      "mode": "warm-a",
+      "ready": 37281.60000002384,
+      "sha256": "0d99ec38b531a0935c13b11862c1ed78b5e0865bd1bf1c947714b7f841382459",
+      "networkBytes": 16461,
+      "first24MaxMs": 50,
+      "featureList": [
+        "bgra8unorm-storage",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "float32-blendable",
+        "float32-filterable",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "texture-compression-bc"
+      ],
+      "cacheAfterExit": {
+        "Default/DawnWebGPUCache": {
+          "exists": true,
+          "files": 343,
+          "bytes": 28298828,
+          "metadataDigest": "e3b0607dfd3d0ff872e6c65ab5cef2161f8089138817f9e41f99300e471ecffa"
+        },
+        "GPUPersistentCache/DawnWebGPUCache": {
+          "exists": false
+        },
+        "Default/DawnGraphiteCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "c182f5ff79fa1fc7e4133320d6da5b84358bcc313a5886590d58833b96b2a2be"
+        },
+        "Default/GPUCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "4dc99b8d10af0c96e1ac39541296fda01efbeb464429762ee2fb20310c0d4c19"
+        },
+        "ShaderCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "eebb90d94cb3040fce9d21454e346f6d4b8306bc87d71164f87e20a5875ec28e"
+        }
+      }
+    },
+    {
+      "mode": "warm-b",
+      "ready": 36661.69999998808,
+      "sha256": "0d99ec38b531a0935c13b11862c1ed78b5e0865bd1bf1c947714b7f841382459",
+      "networkBytes": 16461,
+      "first24MaxMs": 33.400000000001455,
+      "featureList": [
+        "bgra8unorm-storage",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "float32-blendable",
+        "float32-filterable",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "texture-compression-bc"
+      ],
+      "cacheAfterExit": {
+        "Default/DawnWebGPUCache": {
+          "exists": true,
+          "files": 343,
+          "bytes": 28298828,
+          "metadataDigest": "2217e8f307c550972a09c4d2b2cffb5d3231e55e88062c95459a9ad246d77add"
+        },
+        "GPUPersistentCache/DawnWebGPUCache": {
+          "exists": false
+        },
+        "Default/DawnGraphiteCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "83f0b827ce867086e2d087499922da7974c31b5689e5adae90129a0b013c4930"
+        },
+        "Default/GPUCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "b88aa2744a5b286c92d4c26d30251388e389a16c3ed789dc7b7fb58088ad4d78"
+        },
+        "ShaderCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "daa607879aaf5d1843b6fa51b32055542cb0fea6e759ad2a3c3633962c433f51"
+        }
+      }
+    }
+  ],
+  "scope": "First warm records exact terrain dictionaries; the next warm submits them early on the same native device. Ordinary first and settled draws remain mandatory. Diagnostic timing only."
+}

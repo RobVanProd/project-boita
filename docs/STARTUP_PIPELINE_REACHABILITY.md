@@ -22,3 +22,30 @@ node bench/transport/startup-beauty/run.mjs http://127.0.0.1:5210 bench/results/
 python bench/transport/startup-beauty/cache-pair.py bench/results/ground-first-use
 python bench/transport/startup-beauty/terrain-report.py bench/results/ground-first-use
 ```
+
+## Measured trial on the revised workshop ground
+
+The unchanged V3 sunset opening on `e7fbdc8` used native AMD RDNA 3, Chrome 158.0.8127.89, WebGPU High at 1920×1080 and ten installed City vehicles. The entry SHA-256 was `0d99ec38b531a0935c13b11862c1ed78b5e0865bd1bf1c947714b7f841382459`. An ordinary fresh fill took 46.113 s. Two subsequent Chrome processes used that same populated profile. The control ran first. Each warm opening transferred 16,461 network bytes. [Navigation and cache receipts](media/startup-beauty/e7fbdc8-terrain/navigation.json)
+
+| Opening measurement | Warm control | Early ground compilation |
+|---|---:|---:|
+| Visible and controllable | 37.282 s | 36.662 s |
+| Start of first beauty | 9.815 s | 9.696 s |
+| Validated first beauty | 26.247 s | 25.739 s |
+| First beauty queue-fence wait | 17.314 s | 16.565 s |
+| DXC in the ordinary ground requests | 1.147 s | 0.000 s |
+| All first-beauty DXC, elapsed union | 22.056 s | 21.867 s |
+| All DXC before readiness, elapsed union | 22.987 s | 23.611 s |
+| All DXC before readiness, summed across threads | 22.987 s | 24.274 s |
+
+The two normal ground descriptors drew 40 and 1 times respectively to the output, normal, velocity and transport attachments in both arms. The 515 shader module hashes and all 455 normal pipeline requests across 425 distinct descriptors matched. Each arm validated the same 14 launch meshes and three settled gull meshes. The early hook created two pipelines and issued no draw commands. Its native worker traces included two DXC invocations per pipeline. The subsequent ordinary ground requests in the candidate arm had no native shader-stage work. [Exact draw counts, native compilation and stage timing](media/startup-beauty/e7fbdc8-terrain/terrain-report.json)
+
+Two GPU-service CPU workers handled those early compilations. Their combined DXC time was 1.475 s across 0.813 s of wall time. Both asynchronous requests resolved 1.403 s after navigation, 9.164 s before the ordinary ground request. This demonstrates compiler overlap and reuse of the prepared state in the ordinary draw. The first beauty finished 0.508 s faster and the controls appeared 0.620 s earlier. Ten other shadow descriptors each changed from two observed cache hits to one hit and one compilation, adding 0.237 s of measured DXC. Other per-invocation durations also varied. The full-navigation compiler union grew by 0.624 s. One fixed-order instrumented pair cannot assign the entire 0.620 s change to this intervention or estimate a production median. The candidate still took 6.662 s longer than the 30 s warm target.
+
+For a further isolated arm, start with the three exact Lee Perry-Smith skin variants, which consumed 0.538 s / 0.646 s in the two measured openings. Two tinted driver lens variants consumed 0.435 s / 0.448 s, and two CarConcept glass variants consumed 0.413 s / 0.420 s. Test the skin group alone first so that a loss of unrelated cache hits remains attributable. The measured windshield preparation provides a repeatable later scheduling boundary. It lasted 1.752 s / 1.758 s, including 1.688 s / 1.694 s before the final upload fence was requested. That interval includes ray geometry preparation, CPU scene traversal and upload submission. A scheduling arm can issue its exact recipes just before this stage and test whether the worker compilation finishes before each first ordinary draw. Direct-draw membership for these proposed families still requires measurement on the current build. [Candidate descriptor hashes and measured DXC](media/startup-beauty/e7fbdc8-terrain/terrain-report.json)
+
+The two compact native traces reproduce the checked terrain report byte for byte using the command below. No new runtime assets or browser flags are required to analyze the records.
+
+```powershell
+python bench/transport/startup-beauty/terrain-report.py docs/media/startup-beauty/e7fbdc8-terrain
+```

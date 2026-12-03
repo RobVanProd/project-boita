@@ -1,0 +1,428 @@
+{
+  "sameOrdinaryPipelineMultiset": true,
+  "exactGroundDirectDrawsMatch": true,
+  "asyncRequestsFinishedBeforeFirstOrdinaryGroundDemand": true,
+  "eachOrdinaryGroundPipelineLostAllPreviouslyObservedDxc": true,
+  "candidateMinusControlMs": {
+    "readyMs": -619.9,
+    "firstDrawStartMs": -118.7,
+    "firstValidatedDrawMs": -507.8,
+    "firstQueueFenceWaitMs": -749.1,
+    "first24MaxIntervalMs": -16.6
+  },
+  "compilerCandidateMinusControlMs": {
+    "wholeOpeningDxc": {
+      "elapsedUnionMs": 624.119,
+      "elapsedSumMs": 1286.605
+    },
+    "beforeBeautyDxc": {
+      "elapsedUnionMs": 812.688,
+      "elapsedSumMs": 1475.174
+    },
+    "duringBeautyDxc": {
+      "elapsedUnionMs": -189.054,
+      "elapsedSumMs": -189.054
+    }
+  },
+  "otherDescriptorsWithDifferentStageOutcomes": [
+    {
+      "descriptor": "0de2252863d73c470c7d0f389ac0b59e033ef5c3429ab58b0dccf03ce9155cb3",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 24.014
+    },
+    {
+      "descriptor": "8042260f76981e86bad04dca6f6cce8d270e4aca1ae75dedc7920e33ae065f28",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 23.032
+    },
+    {
+      "descriptor": "147d348cf2a034f9eeca73d0be1672690d0eaf7fff86de0d63d7346c5b47f534",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 23.421
+    },
+    {
+      "descriptor": "ff8f5a2fa1718cf99fd16d39410542fed0d77c1c91f92c2feb4f374a9db13cbc",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 23.229
+    },
+    {
+      "descriptor": "3ba0155996c3ffb51f63a4fd5975506a243ae3c4955e9724dd164941af8c6126",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 23.031
+    },
+    {
+      "descriptor": "1d2da86a125478bee47c599b279645e41032e4d9d594cf1e3291a86269077dee",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 23.168
+    },
+    {
+      "descriptor": "0901f3c79ef2964e3b0b933727a2548b23527a09bc2c95b19330968508808afc",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 23.05
+    },
+    {
+      "descriptor": "34b067cc1f12812f4cfb856620be949b2e08f83633962bf0f5497e9e2c742f19",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 24.838
+    },
+    {
+      "descriptor": "f1f351f6e3f9fecf88baec1ce8527736fc8c91ea59925a7a3e7c5e18f2466330",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 24.684
+    },
+    {
+      "descriptor": "7355c9e260123d513b66cbac07826a9c6f5402e5c92ad9b13de775171375d216",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 24.814
+    }
+  ],
+  "nextFamilyDxcMsByDescriptor": {
+    "Lee Perry-Smith photographic skin": [
+      {
+        "a24646ee07b3dff5519691294a0236ee763489300d1f16c86d2c3485ad6709de": 159.337,
+        "739223c9c5b9cc2fd5ab0f1c8a10c9acf0b46e6f952ffe146e8cddf892a983f7": 143.272,
+        "0bd265f1f4eeb04165a7200b4aadc4da7b40c2c07f604d9b59fd973425c09d44": 235.758
+      },
+      {
+        "a24646ee07b3dff5519691294a0236ee763489300d1f16c86d2c3485ad6709de": 176.495,
+        "739223c9c5b9cc2fd5ab0f1c8a10c9acf0b46e6f952ffe146e8cddf892a983f7": 196.33,
+        "0bd265f1f4eeb04165a7200b4aadc4da7b40c2c07f604d9b59fd973425c09d44": 272.913
+      }
+    ],
+    "driver-tinted-lenses": [
+      {
+        "08004c12243780d60224b715e53a2ce838fd8d858a3e1e83c19a2e1ade8dd90e": 226.842,
+        "34e4b4268d3da02e246ac413d8df5c61c3dfeb8cea4d1fcbaa64e6ab12480b04": 208.518
+      },
+      {
+        "08004c12243780d60224b715e53a2ce838fd8d858a3e1e83c19a2e1ade8dd90e": 225.608,
+        "34e4b4268d3da02e246ac413d8df5c61c3dfeb8cea4d1fcbaa64e6ab12480b04": 222.561
+      }
+    ],
+    "carconcept-Glass": [
+      {
+        "295e1fdd783e9a35ca03f7efded0977d955376568832bcc7a93e04d53765d7ab": 211.274,
+        "d1453f1feed1e68003adeae8a9c8e0d5eeb057cb33b96d7222f5f042c3633011": 202.004
+      },
+      {
+        "295e1fdd783e9a35ca03f7efded0977d955376568832bcc7a93e04d53765d7ab": 212.138,
+        "d1453f1feed1e68003adeae8a9c8e0d5eeb057cb33b96d7222f5f042c3633011": 208.068
+      }
+    ]
+  },
+  "arms": [
+    {
+      "reference": {
+        "release": "e7fbdc8cc5f1159204096202d1fe4ea024dc9eb8",
+        "sha256": "0d99ec38b531a0935c13b11862c1ed78b5e0865bd1bf1c947714b7f841382459",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "preset": "V3",
+        "weather": "sunset",
+        "fleet": [
+          {
+            "id": "city-sample-city-02",
+            "count": 3,
+            "version": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a"
+          },
+          {
+            "id": "city-sample-city-04",
+            "count": 2,
+            "version": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364"
+          },
+          {
+            "id": "city-sample-city-03",
+            "count": 2,
+            "version": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a"
+          },
+          {
+            "id": "city-sample-city-01",
+            "count": 2,
+            "version": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457"
+          },
+          {
+            "id": "city-sample-city-09",
+            "count": 1,
+            "version": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420"
+          }
+        ],
+        "features": [
+          "bgra8unorm-storage",
+          "core-features-and-limits",
+          "depth-clip-control",
+          "float32-blendable",
+          "float32-filterable",
+          "rg11b10ufloat-renderable",
+          "shader-f16",
+          "texture-compression-bc"
+        ],
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      "first24MaxIntervalMs": 50,
+      "readyMs": 37281.60000002384,
+      "firstDrawStartMs": 9814.5,
+      "firstValidatedDrawMs": 26246.9,
+      "firstQueueFenceWaitMs": 17314.1,
+      "wholeOpeningDxc": {
+        "slices": 520,
+        "elapsedUnionMs": 22987.137,
+        "elapsedSumMs": 22987.137
+      },
+      "beforeBeautyDxc": {
+        "slices": 0,
+        "elapsedUnionMs": 0.0,
+        "elapsedSumMs": 0.0
+      },
+      "duringBeautyDxc": {
+        "slices": 474,
+        "elapsedUnionMs": 22055.771,
+        "elapsedSumMs": 22055.771
+      },
+      "earlyNativeTerrainWorkers": [],
+      "terrain": {
+        "151aa0e067d715ba5b6f025f8af0419134deab643a080f425875796e53f9c5b5": {
+          "directColorDraws": 40,
+          "byAttachment": {
+            "[\"output\",\"normal\",\"velocity\",\"transport\"]": 40
+          },
+          "nativeParents": 1,
+          "nativeStageOutcomes": {
+            "dxcFallback": 2
+          },
+          "firstBeautyDxcMs": 570.066
+        },
+        "49ce54078581eeac8d5c9fa1eec81fda0c134e2d0b53e0630337e0e603f33521": {
+          "directColorDraws": 1,
+          "byAttachment": {
+            "[\"output\",\"normal\",\"velocity\",\"transport\"]": 1
+          },
+          "nativeParents": 1,
+          "nativeStageOutcomes": {
+            "dxcFallback": 2
+          },
+          "firstBeautyDxcMs": 576.776
+        }
+      },
+      "unmatchedGroundNativeGroups": [],
+      "prewarm": null
+    },
+    {
+      "reference": {
+        "release": "e7fbdc8cc5f1159204096202d1fe4ea024dc9eb8",
+        "sha256": "0d99ec38b531a0935c13b11862c1ed78b5e0865bd1bf1c947714b7f841382459",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "preset": "V3",
+        "weather": "sunset",
+        "fleet": [
+          {
+            "id": "city-sample-city-02",
+            "count": 3,
+            "version": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a"
+          },
+          {
+            "id": "city-sample-city-04",
+            "count": 2,
+            "version": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364"
+          },
+          {
+            "id": "city-sample-city-03",
+            "count": 2,
+            "version": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a"
+          },
+          {
+            "id": "city-sample-city-01",
+            "count": 2,
+            "version": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457"
+          },
+          {
+            "id": "city-sample-city-09",
+            "count": 1,
+            "version": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420"
+          }
+        ],
+        "features": [
+          "bgra8unorm-storage",
+          "core-features-and-limits",
+          "depth-clip-control",
+          "float32-blendable",
+          "float32-filterable",
+          "rg11b10ufloat-renderable",
+          "shader-f16",
+          "texture-compression-bc"
+        ],
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      "first24MaxIntervalMs": 33.400000000001455,
+      "readyMs": 36661.69999998808,
+      "firstDrawStartMs": 9695.799999982119,
+      "firstValidatedDrawMs": 25739.1,
+      "firstQueueFenceWaitMs": 16565.0,
+      "wholeOpeningDxc": {
+        "slices": 530,
+        "elapsedUnionMs": 23611.256,
+        "elapsedSumMs": 24273.742
+      },
+      "beforeBeautyDxc": {
+        "slices": 4,
+        "elapsedUnionMs": 812.688,
+        "elapsedSumMs": 1475.174
+      },
+      "duringBeautyDxc": {
+        "slices": 480,
+        "elapsedUnionMs": 21866.717,
+        "elapsedSumMs": 21866.717
+      },
+      "earlyNativeTerrainWorkers": [
+        {
+          "descriptor": "49ce54078581eeac8d5c9fa1eec81fda0c134e2d0b53e0630337e0e603f33521",
+          "workerTid": 35696,
+          "startMs": 270.613,
+          "endMs": 991.351,
+          "dxc": {
+            "slices": 2,
+            "elapsedUnionMs": 693.805,
+            "elapsedSumMs": 693.805
+          }
+        },
+        {
+          "descriptor": "151aa0e067d715ba5b6f025f8af0419134deab643a080f425875796e53f9c5b5",
+          "workerTid": 35976,
+          "startMs": 286.872,
+          "endMs": 1096.858,
+          "dxc": {
+            "slices": 2,
+            "elapsedUnionMs": 781.369,
+            "elapsedSumMs": 781.369
+          }
+        }
+      ],
+      "terrain": {
+        "151aa0e067d715ba5b6f025f8af0419134deab643a080f425875796e53f9c5b5": {
+          "directColorDraws": 40,
+          "byAttachment": {
+            "[\"output\",\"normal\",\"velocity\",\"transport\"]": 40
+          },
+          "nativeParents": 1,
+          "nativeStageOutcomes": {},
+          "firstBeautyDxcMs": 0
+        },
+        "49ce54078581eeac8d5c9fa1eec81fda0c134e2d0b53e0630337e0e603f33521": {
+          "directColorDraws": 1,
+          "byAttachment": {
+            "[\"output\",\"normal\",\"velocity\",\"transport\"]": 1
+          },
+          "nativeParents": 1,
+          "nativeStageOutcomes": {},
+          "firstBeautyDxcMs": 0
+        }
+      },
+      "unmatchedGroundNativeGroups": [],
+      "prewarm": {
+        "start": 250.7999999821186,
+        "firstOrdinaryRequest": 10566.09999999404,
+        "deviceCount": 1,
+        "rows": [
+          {
+            "descriptor": "49ce54078581eeac8d5c9fa1eec81fda0c134e2d0b53e0630337e0e603f33521",
+            "end": 1402.5999999940395,
+            "error": null
+          },
+          {
+            "descriptor": "151aa0e067d715ba5b6f025f8af0419134deab643a080f425875796e53f9c5b5",
+            "end": 1402.5999999940395,
+            "error": null
+          }
+        ],
+        "completedBeforeDemand": true
+      }
+    }
+  ],
+  "limits": "Direct draws count ordinary handles on the four color attachments; bundle contents and visible pixels are unmeasured. API-equivalent handles need not be identical native PSOs. Compiler elapsed sums can overlap across workers. Matched DXC disappearance identifies first-beauty reuse; earlier compilation and unchanged whole-page time can coexist. One instrumented pair cannot qualify the production opening."
+}
