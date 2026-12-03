@@ -1,0 +1,1368 @@
+{
+  "source": "37923598644f059a5ac98a93750ae7db873e299f",
+  "referenceError": {
+    "cameraError": 1.7763568394002505e-15,
+    "projectionError": 0
+  },
+  "trees": 393,
+  "templates": {
+    "6324d3388aa1": {
+      "file": "6324d3388aa1.f32.gz",
+      "vertices": 8040,
+      "leafTriangles": 5360,
+      "localCrownBounds": [
+        [
+          -8.308557510375977,
+          1.9970734119415283,
+          -8.627025604248047
+        ],
+        [
+          9.492449760437012,
+          9.316507339477539,
+          7.457448482513428
+        ]
+      ],
+      "hullVertices": 96
+    },
+    "519773b4df46": {
+      "file": "519773b4df46.f32.gz",
+      "vertices": 8040,
+      "leafTriangles": 5360,
+      "localCrownBounds": [
+        [
+          -8.219742774963379,
+          2.601929187774658,
+          -8.911625862121582
+        ],
+        [
+          7.228265762329102,
+          11.44764518737793,
+          6.967651844024658
+        ]
+      ],
+      "hullVertices": 86
+    },
+    "a1e9f1c6cdaf": {
+      "file": "a1e9f1c6cdaf.f32.gz",
+      "vertices": 12060,
+      "leafTriangles": 10720,
+      "localCrownBounds": [
+        [
+          -7.780174732208252,
+          1.808029055595398,
+          -8.227581977844238
+        ],
+        [
+          8.46681022644043,
+          12.914777755737305,
+          8.16484546661377
+        ]
+      ],
+      "hullVertices": 99
+    },
+    "ce107dc95953": {
+      "file": "ce107dc95953.f32.gz",
+      "vertices": 4800,
+      "leafTriangles": 3200,
+      "localCrownBounds": [
+        [
+          -8.746127128601074,
+          1.4838123321533203,
+          -8.228073120117188
+        ],
+        [
+          7.4243388175964355,
+          8.97339153289795,
+          10.949877738952637
+        ]
+      ],
+      "hullVertices": 79
+    }
+  },
+  "intervals": [
+    "0\u20132",
+    "2\u201316",
+    "16\u201332",
+    "32\u201364",
+    "64\u2013128",
+    "128+"
+  ],
+  "registered": {
+    "frustumSamples": 884,
+    "distinctInstances": 317,
+    "bands": [
+      0,
+      0,
+      1,
+      162,
+      441,
+      280
+    ],
+    "windowSamples": 163,
+    "windowInstances": 89,
+    "windowBelow": 163,
+    "windowDistance": {
+      "min": 165.8187,
+      "median": 402.7394,
+      "p90": 501.1515,
+      "max": 569.3006
+    },
+    "windowDiameter": {
+      "min": 29.2032,
+      "median": 52.9658,
+      "p90": 62.1239,
+      "max": 63.9703
+    },
+    "windowElevation": {
+      "min": -3.5531,
+      "median": -1.566,
+      "p90": -0.6741,
+      "max": -0.118
+    },
+    "windowAngles": {
+      "upper144": {
+        "min": 1.1113,
+        "median": 7.5674,
+        "p90": 10.7099,
+        "max": 12.3433
+      },
+      "skirt144": {
+        "min": 0.5468,
+        "median": 5.757,
+        "p90": 7.4912,
+        "max": 9.1842
+      },
+      "full144": {
+        "min": 0.9591,
+        "median": 6.5568,
+        "p90": 9.2482,
+        "max": 10.632
+      },
+      "upper64": {
+        "min": 1.3593,
+        "median": 10.9564,
+        "p90": 15.2501,
+        "max": 18.7922
+      }
+    },
+    "sub2Count": 0,
+    "station": [
+      610.84,
+      253.19,
+      150843.04,
+      161.18,
+      1109.07,
+      209.44
+    ]
+  },
+  "routeHoldouts": {
+    "frustumSamples": 964,
+    "distinctInstances": 256,
+    "bands": [
+      0,
+      0,
+      5,
+      318,
+      440,
+      201
+    ],
+    "windowSamples": 323,
+    "windowInstances": 124,
+    "windowBelow": 91,
+    "windowDistance": {
+      "min": 174.8479,
+      "median": 349.0939,
+      "p90": 418.4791,
+      "max": 480.2558
+    },
+    "windowDiameter": {
+      "min": 26.342,
+      "median": 52.2719,
+      "p90": 61.2992,
+      "max": 63.9895
+    },
+    "windowElevation": {
+      "min": -2.9015,
+      "median": 1.2054,
+      "p90": 5.4121,
+      "max": 15.3183
+    },
+    "windowAngles": {
+      "upper144": {
+        "min": 0.3672,
+        "median": 5.6067,
+        "p90": 9.3189,
+        "max": 12.4285
+      },
+      "skirt144": {
+        "min": 0.3696,
+        "median": 5.6126,
+        "p90": 7.773,
+        "max": 9.1559
+      },
+      "full144": {
+        "min": 0.5609,
+        "median": 6.6717,
+        "p90": 9.2688,
+        "max": 10.7343
+      },
+      "upper64": {
+        "min": 0.9596,
+        "median": 8.9671,
+        "p90": 13.7512,
+        "max": 17.8965
+      }
+    },
+    "sub2Count": 0,
+    "station": [
+      504.72,
+      2980.49,
+      193.16,
+      159.8,
+      146.11,
+      192.23,
+      241.75
+    ]
+  },
+  "perCamera": {
+    "V0": {
+      "frustumSamples": 105,
+      "distinctInstances": 105,
+      "bands": [
+        0,
+        0,
+        0,
+        10,
+        58,
+        37
+      ],
+      "windowSamples": 10,
+      "windowInstances": 10,
+      "windowBelow": 10,
+      "windowDistance": {
+        "min": 213.3861,
+        "median": 249.1769,
+        "p90": 274.596,
+        "max": 276.6417
+      },
+      "windowDiameter": {
+        "min": 44.4444,
+        "median": 54.6275,
+        "p90": 57.9312,
+        "max": 61.992
+      },
+      "windowElevation": {
+        "min": -3.1737,
+        "median": -2.2082,
+        "p90": -1.4144,
+        "max": -1.3363
+      },
+      "windowAngles": {
+        "upper144": {
+          "min": 3.746,
+          "median": 8.7864,
+          "p90": 11.2402,
+          "max": 11.5164
+        },
+        "skirt144": {
+          "min": 3.8271,
+          "median": 5.6973,
+          "p90": 6.982,
+          "max": 8.7411
+        },
+        "full144": {
+          "min": 1.7821,
+          "median": 7.5777,
+          "p90": 8.7316,
+          "max": 9.089
+        },
+        "upper64": {
+          "min": 4.7897,
+          "median": 11.2127,
+          "p90": 17.4123,
+          "max": 18.1142
+        }
+      },
+      "sub2Count": 0,
+      "station": [
+        610.84
+      ]
+    },
+    "V1": {
+      "frustumSamples": 41,
+      "distinctInstances": 41,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        38
+      ],
+      "windowSamples": 0,
+      "windowInstances": 0,
+      "windowBelow": 0,
+      "windowDistance": null,
+      "windowDiameter": null,
+      "windowElevation": null,
+      "windowAngles": null,
+      "sub2Count": 0,
+      "station": [
+        253.19
+      ]
+    },
+    "V2": {
+      "frustumSamples": 169,
+      "distinctInstances": 169,
+      "bands": [
+        0,
+        0,
+        0,
+        33,
+        79,
+        57
+      ],
+      "windowSamples": 33,
+      "windowInstances": 33,
+      "windowBelow": 33,
+      "windowDistance": {
+        "min": 260.005,
+        "median": 461.6248,
+        "p90": 533.2056,
+        "max": 569.3006
+      },
+      "windowDiameter": {
+        "min": 39.3002,
+        "median": 54.2223,
+        "p90": 62.0438,
+        "max": 63.9703
+      },
+      "windowElevation": {
+        "min": -2.9772,
+        "median": -1.7582,
+        "p90": -1.085,
+        "max": -0.3249
+      },
+      "windowAngles": {
+        "upper144": {
+          "min": 3.7424,
+          "median": 7.689,
+          "p90": 10.6549,
+          "max": 12.3433
+        },
+        "skirt144": {
+          "min": 0.5468,
+          "median": 5.4474,
+          "p90": 7.0274,
+          "max": 7.833
+        },
+        "full144": {
+          "min": 0.9591,
+          "median": 6.4211,
+          "p90": 8.98,
+          "max": 10.256
+        },
+        "upper64": {
+          "min": 5.3359,
+          "median": 10.6181,
+          "p90": 14.8193,
+          "max": 16.3835
+        }
+      },
+      "sub2Count": 0,
+      "station": [
+        150843.04
+      ]
+    },
+    "V3": {
+      "frustumSamples": 145,
+      "distinctInstances": 145,
+      "bands": [
+        0,
+        0,
+        1,
+        55,
+        79,
+        10
+      ],
+      "windowSamples": 56,
+      "windowInstances": 56,
+      "windowBelow": 56,
+      "windowDistance": {
+        "min": 326.753,
+        "median": 441.4648,
+        "p90": 478.5425,
+        "max": 526.5933
+      },
+      "windowDiameter": {
+        "min": 29.2032,
+        "median": 51.7599,
+        "p90": 62.1051,
+        "max": 63.3049
+      },
+      "windowElevation": {
+        "min": -1.6709,
+        "median": -0.9978,
+        "p90": -0.4426,
+        "max": -0.118
+      },
+      "windowAngles": {
+        "upper144": {
+          "min": 1.1113,
+          "median": 7.0596,
+          "p90": 10.4475,
+          "max": 11.8672
+        },
+        "skirt144": {
+          "min": 0.5601,
+          "median": 5.972,
+          "p90": 7.1106,
+          "max": 8.4597
+        },
+        "full144": {
+          "min": 1.2966,
+          "median": 7.0451,
+          "p90": 9.3197,
+          "max": 10.19
+        },
+        "upper64": {
+          "min": 1.3593,
+          "median": 10.0267,
+          "p90": 14.8803,
+          "max": 17.5367
+        }
+      },
+      "sub2Count": 0,
+      "station": [
+        161.18
+      ]
+    },
+    "V4": {
+      "frustumSamples": 0,
+      "distinctInstances": 0,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "windowSamples": 0,
+      "windowInstances": 0,
+      "windowBelow": 0,
+      "windowDistance": null,
+      "windowDiameter": null,
+      "windowElevation": null,
+      "windowAngles": null,
+      "sub2Count": 0,
+      "station": []
+    },
+    "V5": {
+      "frustumSamples": 140,
+      "distinctInstances": 140,
+      "bands": [
+        0,
+        0,
+        0,
+        31,
+        69,
+        40
+      ],
+      "windowSamples": 31,
+      "windowInstances": 31,
+      "windowBelow": 31,
+      "windowDistance": {
+        "min": 165.8187,
+        "median": 243.2217,
+        "p90": 270.7976,
+        "max": 304.9856
+      },
+      "windowDiameter": {
+        "min": 36.9084,
+        "median": 49.1864,
+        "p90": 60.6564,
+        "max": 63.7084
+      },
+      "windowElevation": {
+        "min": -3.5531,
+        "median": -2.5146,
+        "p90": -1.7443,
+        "max": -1.4822
+      },
+      "windowAngles": {
+        "upper144": {
+          "min": 3.3276,
+          "median": 7.5247,
+          "p90": 10.7851,
+          "max": 12.0141
+        },
+        "skirt144": {
+          "min": 1.619,
+          "median": 5.7825,
+          "p90": 7.6735,
+          "max": 8.3131
+        },
+        "full144": {
+          "min": 2.2698,
+          "median": 7.0432,
+          "p90": 9.1044,
+          "max": 10.632
+        },
+        "upper64": {
+          "min": 3.5457,
+          "median": 11.7806,
+          "p90": 15.2082,
+          "max": 18.7922
+        }
+      },
+      "sub2Count": 0,
+      "station": [
+        1109.07
+      ]
+    },
+    "V6": {
+      "frustumSamples": 158,
+      "distinctInstances": 158,
+      "bands": [
+        0,
+        0,
+        0,
+        23,
+        86,
+        49
+      ],
+      "windowSamples": 23,
+      "windowInstances": 23,
+      "windowBelow": 23,
+      "windowDistance": {
+        "min": 246.0697,
+        "median": 321.3381,
+        "p90": 349.7269,
+        "max": 362.0053
+      },
+      "windowDiameter": {
+        "min": 37.0744,
+        "median": 52.2193,
+        "p90": 61.587,
+        "max": 63.6025
+      },
+      "windowElevation": {
+        "min": -2.385,
+        "median": -1.6085,
+        "p90": -1.0226,
+        "max": -0.6318
+      },
+      "windowAngles": {
+        "upper144": {
+          "min": 3.2896,
+          "median": 7.9725,
+          "p90": 9.991,
+          "max": 10.7957
+        },
+        "skirt144": {
+          "min": 1.2976,
+          "median": 5.8639,
+          "p90": 7.6028,
+          "max": 9.1842
+        },
+        "full144": {
+          "min": 2.0804,
+          "median": 6.0952,
+          "p90": 8.9083,
+          "max": 10.2106
+        },
+        "upper64": {
+          "min": 4.544,
+          "median": 12.4294,
+          "p90": 15.6685,
+          "max": 16.0467
+        }
+      },
+      "sub2Count": 0,
+      "station": [
+        209.44
+      ]
+    },
+    "V7": {
+      "frustumSamples": 126,
+      "distinctInstances": 126,
+      "bands": [
+        0,
+        0,
+        0,
+        10,
+        67,
+        49
+      ],
+      "windowSamples": 10,
+      "windowInstances": 10,
+      "windowBelow": 10,
+      "windowDistance": {
+        "min": 413.0984,
+        "median": 490.3695,
+        "p90": 524.1972,
+        "max": 534.4675
+      },
+      "windowDiameter": {
+        "min": 51.6707,
+        "median": 58.3443,
+        "p90": 63.0157,
+        "max": 63.8333
+      },
+      "windowElevation": {
+        "min": -1.9293,
+        "median": -1.7039,
+        "p90": -1.1366,
+        "max": -0.6719
+      },
+      "windowAngles": {
+        "upper144": {
+          "min": 4.3554,
+          "median": 8.259,
+          "p90": 10.7153,
+          "max": 12.2732
+        },
+        "skirt144": {
+          "min": 1.8093,
+          "median": 5.189,
+          "p90": 7.214,
+          "max": 8.1489
+        },
+        "full144": {
+          "min": 2.2732,
+          "median": 6.5672,
+          "p90": 9.4529,
+          "max": 9.4568
+        },
+        "upper64": {
+          "min": 7.6746,
+          "median": 11.7608,
+          "p90": 14.026,
+          "max": 15.2955
+        }
+      },
+      "sub2Count": 0,
+      "station": []
+    },
+    "route-6": {
+      "frustumSamples": 72,
+      "distinctInstances": 72,
+      "bands": [
+        0,
+        0,
+        0,
+        4,
+        28,
+        40
+      ],
+      "windowSamples": 4,
+      "windowInstances": 4,
+      "windowBelow": 4,
+      "windowDistance": {
+        "min": 227.4306,
+        "median": 253.369,
+        "p90": 278.7096,
+        "max": 283.2537
+      },
+      "windowDiameter": {
+        "min": 55.8883,
+        "median": 60.9313,
+        "p90": 62.5537,
+        "max": 63.0393
+      },
+      "windowElevation": {
+        "min": -2.9015,
+        "median": -1.9238,
+        "p90": -1.3581,
+        "max": -1.3343
+      },
+      "windowAngles": {
+        "upper144": {
+          "min": 3.6642,
+          "median": 8.9095,
+          "p90": 10.624,
+          "max": 11.1421
+        },
+        "skirt144": {
+          "min": 3.6396,
+          "median": 6.0972,
+          "p90": 6.2562,
+          "max": 6.2779
+        },
+        "full144": {
+          "min": 2.4059,
+          "median": 7.1018,
+          "p90": 7.8337,
+          "max": 8.0949
+        },
+        "upper64": {
+          "min": 6.3787,
+          "median": 11.254,
+          "p90": 15.5186,
+          "max": 16.5797
+        }
+      },
+      "sub2Count": 0,
+      "station": [
+        504.72
+      ]
+    },
+    "route-12": {
+      "frustumSamples": 6,
+      "distinctInstances": 6,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "windowSamples": 0,
+      "windowInstances": 0,
+      "windowBelow": 0,
+      "windowDistance": null,
+      "windowDiameter": null,
+      "windowElevation": null,
+      "windowAngles": null,
+      "sub2Count": 0,
+      "station": [
+        2980.49
+      ]
+    },
+    "route-18": {
+      "frustumSamples": 1,
+      "distinctInstances": 1,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "windowSamples": 0,
+      "windowInstances": 0,
+      "windowBelow": 0,
+      "windowDistance": null,
+      "windowDiameter": null,
+      "windowElevation": null,
+      "windowAngles": null,
+      "sub2Count": 0,
+      "station": []
+    },
+    "route-24": {
+      "frustumSamples": 0,
+      "distinctInstances": 0,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "windowSamples": 0,
+      "windowInstances": 0,
+      "windowBelow": 0,
+      "windowDistance": null,
+      "windowDiameter": null,
+      "windowElevation": null,
+      "windowAngles": null,
+      "sub2Count": 0,
+      "station": []
+    },
+    "route-30": {
+      "frustumSamples": 0,
+      "distinctInstances": 0,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "windowSamples": 0,
+      "windowInstances": 0,
+      "windowBelow": 0,
+      "windowDistance": null,
+      "windowDiameter": null,
+      "windowElevation": null,
+      "windowAngles": null,
+      "sub2Count": 0,
+      "station": []
+    },
+    "route-36": {
+      "frustumSamples": 236,
+      "distinctInstances": 236,
+      "bands": [
+        0,
+        0,
+        1,
+        81,
+        125,
+        29
+      ],
+      "windowSamples": 82,
+      "windowInstances": 82,
+      "windowBelow": 82,
+      "windowDistance": {
+        "min": 174.8479,
+        "median": 329.5102,
+        "p90": 387.3511,
+        "max": 433.7206
+      },
+      "windowDiameter": {
+        "min": 30.0221,
+        "median": 53.4009,
+        "p90": 61.1567,
+        "max": 63.6149
+      },
+      "windowElevation": {
+        "min": -2.7408,
+        "median": -1.4638,
+        "p90": -0.8947,
+        "max": -0.6804
+      },
+      "windowAngles": {
+        "upper144": {
+          "min": 2.4724,
+          "median": 7.3753,
+          "p90": 10.3664,
+          "max": 12.4285
+        },
+        "skirt144": {
+          "min": 0.9444,
+          "median": 5.5362,
+          "p90": 7.1906,
+          "max": 8.7201
+        },
+        "full144": {
+          "min": 0.7571,
+          "median": 6.7797,
+          "p90": 9.3664,
+          "max": 10.7343
+        },
+        "upper64": {
+          "min": 3.4893,
+          "median": 11.0677,
+          "p90": 15.0497,
+          "max": 17.8965
+        }
+      },
+      "sub2Count": 0,
+      "station": [
+        193.16
+      ]
+    },
+    "route-42": {
+      "frustumSamples": 251,
+      "distinctInstances": 251,
+      "bands": [
+        0,
+        0,
+        2,
+        108,
+        117,
+        24
+      ],
+      "windowSamples": 110,
+      "windowInstances": 110,
+      "windowBelow": 5,
+      "windowDistance": {
+        "min": 205.4874,
+        "median": 351.6352,
+        "p90": 417.5591,
+        "max": 464.4757
+      },
+      "windowDiameter": {
+        "min": 27.3796,
+        "median": 51.8045,
+        "p90": 61.1202,
+        "max": 63.6321
+      },
+      "windowElevation": {
+        "min": -0.1768,
+        "median": 0.9272,
+        "p90": 1.8711,
+        "max": 4.049
+      },
+      "windowAngles": {
+        "upper144": {
+          "min": 0.8516,
+          "median": 6.2077,
+          "p90": 9.3325,
+          "max": 11.4683
+        },
+        "skirt144": {
+          "min": 0.3696,
+          "median": 5.5855,
+          "p90": 8.0711,
+          "max": 9.1559
+        },
+        "full144": {
+          "min": 0.5609,
+          "median": 6.9953,
+          "p90": 9.0909,
+          "max": 10.6279
+        },
+        "upper64": {
+          "min": 2.5922,
+          "median": 9.2651,
+          "p90": 14.097,
+          "max": 16.8776
+        }
+      },
+      "sub2Count": 0,
+      "station": [
+        159.8
+      ]
+    },
+    "route-48": {
+      "frustumSamples": 256,
+      "distinctInstances": 256,
+      "bands": [
+        0,
+        0,
+        2,
+        122,
+        108,
+        24
+      ],
+      "windowSamples": 124,
+      "windowInstances": 124,
+      "windowBelow": 0,
+      "windowDistance": {
+        "min": 222.0892,
+        "median": 359.9469,
+        "p90": 431.4883,
+        "max": 480.2558
+      },
+      "windowDiameter": {
+        "min": 26.342,
+        "median": 51.5129,
+        "p90": 61.0949,
+        "max": 63.9895
+      },
+      "windowElevation": {
+        "min": 2.5395,
+        "median": 4.4892,
+        "p90": 7.194,
+        "max": 11.2007
+      },
+      "windowAngles": {
+        "upper144": {
+          "min": 0.3672,
+          "median": 4.8829,
+          "p90": 7.4453,
+          "max": 10.216
+        },
+        "skirt144": {
+          "min": 0.6073,
+          "median": 5.7571,
+          "p90": 7.7434,
+          "max": 8.9024
+        },
+        "full144": {
+          "min": 0.5847,
+          "median": 6.3353,
+          "p90": 9.1922,
+          "max": 10.6938
+        },
+        "upper64": {
+          "min": 0.9596,
+          "median": 8.1496,
+          "p90": 11.2506,
+          "max": 14.6218
+        }
+      },
+      "sub2Count": 0,
+      "station": [
+        146.11
+      ]
+    },
+    "route-54": {
+      "frustumSamples": 98,
+      "distinctInstances": 98,
+      "bands": [
+        0,
+        0,
+        0,
+        3,
+        58,
+        37
+      ],
+      "windowSamples": 3,
+      "windowInstances": 3,
+      "windowBelow": 0,
+      "windowDistance": {
+        "min": 269.5737,
+        "median": 291.4372,
+        "p90": 311.109,
+        "max": 316.0269
+      },
+      "windowDiameter": {
+        "min": 59.6252,
+        "median": 59.8193,
+        "p90": 62.3844,
+        "max": 63.0256
+      },
+      "windowElevation": {
+        "min": 9.657,
+        "median": 10.379,
+        "p90": 14.3304,
+        "max": 15.3183
+      },
+      "windowAngles": {
+        "upper144": {
+          "min": 1.9423,
+          "median": 2.4272,
+          "p90": 5.1722,
+          "max": 5.8585
+        },
+        "skirt144": {
+          "min": 3.0949,
+          "median": 5.2107,
+          "p90": 6.656,
+          "max": 7.0173
+        },
+        "full144": {
+          "min": 2.334,
+          "median": 3.0918,
+          "p90": 7.7736,
+          "max": 8.944
+        },
+        "upper64": {
+          "min": 5.0494,
+          "median": 8.4986,
+          "p90": 8.8734,
+          "max": 8.9671
+        }
+      },
+      "sub2Count": 0,
+      "station": [
+        192.23
+      ]
+    },
+    "route-60": {
+      "frustumSamples": 44,
+      "distinctInstances": 44,
+      "bands": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        40
+      ],
+      "windowSamples": 0,
+      "windowInstances": 0,
+      "windowBelow": 0,
+      "windowDistance": null,
+      "windowDiameter": null,
+      "windowElevation": null,
+      "windowAngles": null,
+      "sub2Count": 0,
+      "station": [
+        241.75
+      ]
+    }
+  },
+  "registeredRoles": {
+    "candidateOnly": [
+      "oak-165",
+      "oak-169",
+      "oak-173",
+      "oak-174",
+      "oak-178",
+      "oak-179",
+      "oak-180",
+      "oak-183",
+      "oak-184",
+      "oak-365",
+      "oak-375",
+      "oak-376",
+      "oak-385",
+      "oak-386",
+      "oak-387",
+      "oak-388",
+      "oak-389",
+      "oak-390",
+      "oak-392",
+      "oak-60"
+    ],
+    "switchesByCamera": [
+      "oak-101",
+      "oak-106",
+      "oak-109",
+      "oak-117",
+      "oak-120",
+      "oak-126",
+      "oak-144",
+      "oak-150",
+      "oak-162",
+      "oak-166",
+      "oak-167",
+      "oak-168",
+      "oak-172",
+      "oak-181",
+      "oak-182",
+      "oak-185",
+      "oak-186",
+      "oak-188",
+      "oak-190",
+      "oak-191",
+      "oak-223",
+      "oak-283",
+      "oak-284",
+      "oak-286",
+      "oak-287",
+      "oak-288",
+      "oak-289",
+      "oak-291",
+      "oak-293",
+      "oak-294",
+      "oak-317",
+      "oak-318",
+      "oak-319",
+      "oak-32",
+      "oak-321",
+      "oak-325",
+      "oak-332",
+      "oak-334",
+      "oak-339",
+      "oak-357",
+      "oak-358",
+      "oak-359",
+      "oak-36",
+      "oak-360",
+      "oak-361",
+      "oak-364",
+      "oak-37",
+      "oak-370",
+      "oak-371",
+      "oak-378",
+      "oak-379",
+      "oak-381",
+      "oak-383",
+      "oak-384",
+      "oak-391",
+      "oak-58",
+      "oak-59",
+      "oak-61",
+      "oak-63",
+      "oak-65",
+      "oak-67",
+      "oak-68",
+      "oak-70",
+      "oak-71",
+      "oak-72",
+      "oak-76",
+      "oak-78",
+      "oak-79",
+      "oak-81"
+    ],
+    "example": {
+      "view": "V3",
+      "id": "oak-60",
+      "form": "6324d3388aa1",
+      "station": false,
+      "distance": 470.3911671326911,
+      "diameter": 39.91818742069995,
+      "width": 39.91818742069995,
+      "height": 19.142417043845057,
+      "clippedMax": 39.91818742069995,
+      "localDirection": [
+        -0.6624322017749947,
+        -0.022028454989663594,
+        -0.7487979201508916
+      ],
+      "elevation": -1.2622395983632237,
+      "window": true
+    }
+  },
+  "combinedRoles": {
+    "candidateOnly": [
+      "oak-111",
+      "oak-121",
+      "oak-132",
+      "oak-137",
+      "oak-143",
+      "oak-156",
+      "oak-165",
+      "oak-169",
+      "oak-178",
+      "oak-180",
+      "oak-183",
+      "oak-220",
+      "oak-239",
+      "oak-267",
+      "oak-34",
+      "oak-365",
+      "oak-375",
+      "oak-376",
+      "oak-38",
+      "oak-385",
+      "oak-386",
+      "oak-387",
+      "oak-388",
+      "oak-389",
+      "oak-390",
+      "oak-392",
+      "oak-40"
+    ],
+    "switchesByCamera": [
+      "oak-101",
+      "oak-106",
+      "oak-107",
+      "oak-108",
+      "oak-109",
+      "oak-11",
+      "oak-114",
+      "oak-117",
+      "oak-118",
+      "oak-119",
+      "oak-12",
+      "oak-120",
+      "oak-122",
+      "oak-126",
+      "oak-130",
+      "oak-135",
+      "oak-144",
+      "oak-146",
+      "oak-150",
+      "oak-154",
+      "oak-157",
+      "oak-160",
+      "oak-162",
+      "oak-166",
+      "oak-167",
+      "oak-168",
+      "oak-170",
+      "oak-172",
+      "oak-173",
+      "oak-174",
+      "oak-175",
+      "oak-176",
+      "oak-179",
+      "oak-18",
+      "oak-181",
+      "oak-182",
+      "oak-184",
+      "oak-185",
+      "oak-186",
+      "oak-187",
+      "oak-188",
+      "oak-189",
+      "oak-19",
+      "oak-190",
+      "oak-191",
+      "oak-2",
+      "oak-21",
+      "oak-218",
+      "oak-221",
+      "oak-223",
+      "oak-224",
+      "oak-229",
+      "oak-232",
+      "oak-236",
+      "oak-237",
+      "oak-241",
+      "oak-251",
+      "oak-254",
+      "oak-256",
+      "oak-266",
+      "oak-268",
+      "oak-270",
+      "oak-271",
+      "oak-275",
+      "oak-277",
+      "oak-279",
+      "oak-28",
+      "oak-283",
+      "oak-284",
+      "oak-285",
+      "oak-286",
+      "oak-287",
+      "oak-288",
+      "oak-289",
+      "oak-29",
+      "oak-291",
+      "oak-292",
+      "oak-293",
+      "oak-294",
+      "oak-295",
+      "oak-317",
+      "oak-318",
+      "oak-319",
+      "oak-32",
+      "oak-321",
+      "oak-325",
+      "oak-332",
+      "oak-334",
+      "oak-339",
+      "oak-35",
+      "oak-357",
+      "oak-358",
+      "oak-359",
+      "oak-36",
+      "oak-360",
+      "oak-361",
+      "oak-364",
+      "oak-37",
+      "oak-370",
+      "oak-371",
+      "oak-378",
+      "oak-379",
+      "oak-381",
+      "oak-383",
+      "oak-384",
+      "oak-391",
+      "oak-41",
+      "oak-52",
+      "oak-54",
+      "oak-58",
+      "oak-59",
+      "oak-60",
+      "oak-61",
+      "oak-62",
+      "oak-63",
+      "oak-64",
+      "oak-65",
+      "oak-67",
+      "oak-68",
+      "oak-69",
+      "oak-7",
+      "oak-70",
+      "oak-71",
+      "oak-72",
+      "oak-73",
+      "oak-74",
+      "oak-76",
+      "oak-78",
+      "oak-79",
+      "oak-81",
+      "oak-9"
+    ],
+    "example": {
+      "view": "route-48",
+      "id": "oak-60",
+      "form": "6324d3388aa1",
+      "station": false,
+      "distance": 423.6935441175062,
+      "diameter": 39.96258111075713,
+      "width": 39.96258111075713,
+      "height": 18.667639360717033,
+      "clippedMax": 39.96258111075713,
+      "localDirection": [
+        -0.6674133266647306,
+        0.06793304643387264,
+        -0.7415824651328609
+      ],
+      "elevation": 3.895276828339991,
+      "window": true
+    }
+  }
+}

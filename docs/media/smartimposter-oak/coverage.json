@@ -1,0 +1,146 @@
+[
+  {
+    "view": "V3",
+    "id": "oak-173",
+    "diameter": 38.78364841932978,
+    "elevation": -0.9471406005878387,
+    "scores": {
+      "true": {
+        "softIoU": 1,
+        "alphaAreaRatio": 1
+      },
+      "upper144": {
+        "softIoU": 0.7700845884051991,
+        "alphaAreaRatio": 1.047050963924413
+      },
+      "skirt144": {
+        "softIoU": 0.9082951607782666,
+        "alphaAreaRatio": 1.0078259209772857
+      },
+      "full144": {
+        "softIoU": 0.8358907672301691,
+        "alphaAreaRatio": 1.021091811414392
+      }
+    }
+  },
+  {
+    "view": "V3",
+    "id": "oak-76",
+    "diameter": 47.992390692710615,
+    "elevation": -0.9322203926216464,
+    "scores": {
+      "true": {
+        "softIoU": 1,
+        "alphaAreaRatio": 1
+      },
+      "upper144": {
+        "softIoU": 0.8151199222126189,
+        "alphaAreaRatio": 1.0054610564010744
+      },
+      "skirt144": {
+        "softIoU": 0.794644058673126,
+        "alphaAreaRatio": 0.9898537749925396
+      },
+      "full144": {
+        "softIoU": 0.7271177997430587,
+        "alphaAreaRatio": 0.9658012533572068
+      }
+    }
+  },
+  {
+    "view": "V3",
+    "id": "oak-37",
+    "diameter": 60.05968291325348,
+    "elevation": -0.6359194449375546,
+    "scores": {
+      "true": {
+        "softIoU": 1,
+        "alphaAreaRatio": 1
+      },
+      "upper144": {
+        "softIoU": 0.8688336057139399,
+        "alphaAreaRatio": 1.0310272996381975
+      },
+      "skirt144": {
+        "softIoU": 0.8373449600828207,
+        "alphaAreaRatio": 1.0236377590176515
+      },
+      "full144": {
+        "softIoU": 0.7824647525543695,
+        "alphaAreaRatio": 1.0541826554105909
+      }
+    }
+  },
+  {
+    "view": "route-48",
+    "id": "oak-150",
+    "diameter": 35.971226987414525,
+    "elevation": 4.751966794401285,
+    "scores": {
+      "true": {
+        "softIoU": 1,
+        "alphaAreaRatio": 1
+      },
+      "upper144": {
+        "softIoU": 0.8078096691141413,
+        "alphaAreaRatio": 1.022617555276985
+      },
+      "skirt144": {
+        "softIoU": 0.8314927410348678,
+        "alphaAreaRatio": 0.9683674285866695
+      },
+      "full144": {
+        "softIoU": 0.9482623873287136,
+        "alphaAreaRatio": 0.9946656709252394
+      }
+    }
+  },
+  {
+    "view": "route-48",
+    "id": "oak-190",
+    "diameter": 47.96580295649551,
+    "elevation": 4.285428708344533,
+    "scores": {
+      "true": {
+        "softIoU": 1,
+        "alphaAreaRatio": 1
+      },
+      "upper144": {
+        "softIoU": 0.9300045694346363,
+        "alphaAreaRatio": 0.9985804619950961
+      },
+      "skirt144": {
+        "softIoU": 0.8461630456448076,
+        "alphaAreaRatio": 0.9921280165182604
+      },
+      "full144": {
+        "softIoU": 0.7844129750198026,
+        "alphaAreaRatio": 0.9865574052565923
+      }
+    }
+  },
+  {
+    "view": "route-48",
+    "id": "oak-285",
+    "diameter": 59.84844860132398,
+    "elevation": 3.0246141606651866,
+    "scores": {
+      "true": {
+        "softIoU": 1,
+        "alphaAreaRatio": 1
+      },
+      "upper144": {
+        "softIoU": 0.6900007689744444,
+        "alphaAreaRatio": 1.017750030603501
+      },
+      "skirt144": {
+        "softIoU": 0.7188694632753962,
+        "alphaAreaRatio": 1.0640531276778062
+      },
+      "full144": {
+        "softIoU": 0.6576046648423314,
+        "alphaAreaRatio": 0.9835353164402008
+      }
+    }
+  }
+]
