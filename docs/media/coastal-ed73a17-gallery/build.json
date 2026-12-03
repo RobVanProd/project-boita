@@ -1,0 +1,138 @@
+{
+  "sourceCommit": "ed73a172881c608efd596c00f3d323b45a15834b",
+  "sourceDirty": false,
+  "bundle": {
+    "path": "/assets/index-BDSi5vu7.js",
+    "sha256": "35883e95ecdeeff7a8d41550db0157b7892143935daa2ee2a6d615270a6f7bb7"
+  },
+  "adapter": {
+    "vendor": "amd",
+    "architecture": "rdna-3",
+    "device": "",
+    "description": ""
+  },
+  "cases": 48,
+  "nativeSize": [
+    1920,
+    1080
+  ],
+  "profile": "high",
+  "frozenSeconds": 42,
+  "settleFrames": 12,
+  "registeredReferenceViews": 10,
+  "registeredReferenceSettleFrames": 64,
+  "publishedEncoding": "WebP quality 87",
+  "started": "2026-12-03T15:13:25.378Z",
+  "completed": "2026-12-03T15:19:40.273Z",
+  "assetSha256": {
+    "/assets/vehicles/city-sample/city-01.glb": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457",
+    "/assets/vehicles/city-sample/city-02.glb": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a",
+    "/assets/vehicles/city-sample/city-03.glb": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a",
+    "/assets/vehicles/city-sample/city-04-close.glb": "4bf01034173da6927263f08c7f083f4dce7c9da754f8cbc518aeb929643bfc0a",
+    "/assets/vehicles/city-sample/city-04.glb": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364",
+    "/assets/vehicles/city-sample/city-09.glb": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420",
+    "/assets/vehicles/city-sample/manifest.json": "9fb033d4fc52fff9439b4664c6707d47ad3d6843e2fb92725a52c1712b067d31",
+    "/assets/lighting/coastal-irradiance.bin.gz": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+    "/assets/site-surfaces/service-yard-albedo.jpg": "07f8e0d48bfcce3a82d68e852d3721ec5bc6b3c6d9297fd36f2477bdb6e9343d",
+    "/assets/site-surfaces/service-yard-response.png": "49e7ab6304c7778ca41f36a8b1ede7ed401a5e9d93f8279bb10898891e9d0984",
+    "/assets/site-surfaces/service-yard-paint.png": "e93dba4d64c7327dcf198116d53e440611ac40d36287f944a0f226e343f5d35a",
+    "/assets/workshop/roof/pigment.jpg": "8980bec97815510c828cb6b3d840c05345eb44212e34c212c39ec54c0abecaa3",
+    "/assets/workshop/roof/normal.png": "f21991de99dabdddbeb8926a3b5bf1dd57866677ea53742cb0e7c3fcd7aa4ff7",
+    "/assets/workshop/roof/response.jpg": "f5225e41ed4d810a11d4660a8d0c81443eb522fab9db1bfb19079b29d4b5b5c7",
+    "/assets/vegetation/station-oak/sprigs.png": "c8e8df2e3fd58cdb813e262143bfc324b2245ce91151c2f0993ee30fc83ff828",
+    "/assets/surface-response/asphalt_02_1k.png": "46020d2a8287267f421248a72a83234682b67b2a493631592823d6cc618d4910",
+    "/assets/driver/skipper-skin.webp": "2c4ecc810e068a42dbdab3ab1bd0699991b012e88e5d571170551869f439d012",
+    "/assets/driver/LeePerrySmith.glb": "402b8a8ac9f03232e6d64b5962929703a069daf99d3c49ac8eb0e48bedc9c576",
+    "/assets/driver/Map-COL.jpg": "e976d73b31407f8d0967412bf468019ed26a5d5a32cf5811aabff7e816458a65",
+    "/assets/driver/Map-SPEC.jpg": "cbb96b60e355b804d9b6c7338372d13ec8cc7adf664f50a00a3d32c66afd293a",
+    "/assets/driver/Infinite-Level_02_Tangent_SmoothUV.jpg": "36925e51ad9b324b94e8faf4692da1b4132809f2762bb8d5bd549ffd215d4ca6",
+    "/assets/driver/hand-albedo.jpg": "0ac280ab1c7adfa12dfe91bf9259a5138102b9f0f44e18768dc4d1a89625fbef",
+    "/assets/pbr/coast_rocks_05_diff_1k.jpg": "2ec4ec09422a14d55cc890ad902486cf76df8e663688fbc32f78a15684646ee1",
+    "/assets/pbr/coast_rocks_05_nor_gl_1k.jpg": "5d32e03ea42abc05dd913e7ead4e915d9d60f27c8942f75128a87f84e7baee9d",
+    "/assets/pbr/coast_rocks_05_rough_1k.jpg": "26b851f13a6e00500440d964393bee8aa1865660777c05b9082bdb12c43a23b6",
+    "/assets/pbr/rock_07_diff_1k.jpg": "8ff1965aa1664cc4abcc0131c44ee2b97ab14d6e131d7a51429ff261eeb101c8",
+    "/assets/pbr/rock_07_nor_gl_1k.jpg": "57cb2210951aeb376164fce5f7c65f03e5599def04873b56cad0f173c275d78d",
+    "/assets/pbr/rock_07_rough_1k.jpg": "1ed76e9a8542c76bdc6b7b018720ae1f52cd75d9f5ae719f613de3f5032cf4da",
+    "/assets/pbr/rock_09_diff_1k.jpg": "afb7ae5ae82238d304aba589391ac6bc87f7cf1dbfe50980c21f762cfdd87efd",
+    "/assets/pbr/rock_09_nor_gl_1k.jpg": "2195b5c7da3a23af2a5f93dbb20f38bc069028509b106397bc8d2aee0bc55729",
+    "/assets/pbr/rock_09_rough_1k.jpg": "594e2cec49e6bb40bd9bab2649e37dcc261079456cf4d6f680f56770c19db5ea",
+    "/assets/water/wake-coverage.png": "2af9db87c89923160bd093c8ec3afd1344727cc928a3e295a7340d8d90455cc2"
+  },
+  "fleet": {
+    "city-sample-city-02": 3,
+    "city-sample-city-04": 2,
+    "city-sample-city-03": 2,
+    "city-sample-city-01": 2,
+    "city-sample-city-09": 1
+  },
+  "trafficDrivers": 6,
+  "sceneAssets": {
+    "biota-working-launch-v1": {
+      "id": "biota-working-launch-v1",
+      "kind": "boat",
+      "source": "Original shell, outboard and canvas in src/water/boat.ts and launch-equipment.ts",
+      "license": "Project-owned original",
+      "version": "2",
+      "seed": 0,
+      "dimensions": [
+        2.47,
+        3.72,
+        6.52
+      ],
+      "count": 1
+    },
+    "biota-launch-skipper": {
+      "id": "biota-launch-skipper",
+      "kind": "character",
+      "source": "BIOTA workwear, Infinite-Realities Lee Perry-Smith scan and MakeHuman Community arms; see docs/ASSET_LICENSES.md",
+      "license": "Project original, CC BY 3.0 and CC0 respectively",
+      "version": "2",
+      "seed": 0,
+      "count": 1
+    },
+    "lot-aerial-asphalt": {
+      "id": "lot-aerial-asphalt",
+      "kind": "texture",
+      "source": "Poly Haven aerial_asphalt_01, gravel_floor_02 and sandy_gravel_02. Site-registered diffuse and normal/roughness/mineral fraction in assets/service-yard.json",
+      "license": "CC0-1.0",
+      "version": "3-site-registered",
+      "seed": 0,
+      "count": 5
+    },
+    "workshop-roof-survey": {
+      "id": "workshop-roof-survey",
+      "kind": "material",
+      "source": "https://polyhaven.com/a/worn_corrugated_iron",
+      "license": "CC0-1.0",
+      "version": "1.8 m, measured transverse profile and registered pigment, roughness, metalness and residual normal",
+      "seed": 20262018
+    },
+    "coast_rocks_05": {
+      "id": "coast_rocks_05",
+      "kind": "props",
+      "source": "https://polyhaven.com/a/coast_rocks_05",
+      "license": "CC0-1.0",
+      "version": "Photogrammetry, registered PBR, 1k",
+      "seed": 20261244,
+      "count": 44
+    },
+    "rock_07": {
+      "id": "rock_07",
+      "kind": "props",
+      "source": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "version": "Photogrammetry, registered PBR, 1k",
+      "seed": 20261244,
+      "count": 63
+    },
+    "rock_09": {
+      "id": "rock_09",
+      "kind": "props",
+      "source": "https://polyhaven.com/a/rock_09",
+      "license": "CC0-1.0",
+      "version": "Photogrammetry, registered PBR, 1k",
+      "seed": 20261244,
+      "count": 79
+    }
+  }
+}

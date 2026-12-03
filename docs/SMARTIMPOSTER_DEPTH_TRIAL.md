@@ -23,9 +23,9 @@ The RX 7800 XT rendered 132 capture images at the fixed test lens. The atlas wit
 
 ![The two production leaf silhouettes and their flat and depth-aware atlas controls from the same shoreline camera](media/oak-depth-trial/coverage.png)
 
-Overlap is the sum of fractional-pixel coverage in common divided by the union. Motion error is the sum of the absolute discrepancy between the candidate and mesh coverage changes across consecutive poses, divided by the current mesh's covered area. It measures changed pixels relative to the crown area, so 11.3% here does not mean that the same fraction of all screen pixels changed. The registered masks are displayed enlarged to expose their gaps. [Matched capture recipe and receipt](media/oak-depth-trial/capture.json) · [Per-pose and blocker results](media/oak-depth-trial/results.json)
+Overlap is the sum of fractional-pixel coverage in common divided by the union. Motion error is the sum of the absolute discrepancy between the candidate and mesh coverage changes across consecutive poses, divided by the current mesh's covered area. The denominator is the covered area of the crown. The registered masks are displayed enlarged to expose their gaps. [Matched capture recipe and receipt](media/oak-depth-trial/capture.json) · [Per-pose and blocker results](media/oak-depth-trial/results.json)
 
-The result stays in the benchmark. The ordinary coastal scene keeps its woodland meshes. Improvements must preserve gaps in motion even within a single atlas view, as well as at view changes. Candidate suggestions based solely on blending frame directions would still need the same fixed-direction control. The isolated material capture also showed a large lighting difference, so this trial does not establish parity in leaf color or radiance. It supplies no full-frame performance result.
+The result stays in the benchmark. The ordinary coastal scene keeps its woodland meshes. Improvements must preserve gaps in motion even within a single atlas view, as well as at view changes. Candidate suggestions based solely on blending frame directions would still need the same fixed-direction control. The isolated material capture also showed a large lighting difference. Leaf color, radiance and full-frame performance need separate checks.
 
 ## Reproduction
 
@@ -36,4 +36,4 @@ node bench/transport/oak-depth-native.mjs http://127.0.0.1:5198/ bench/results/o
 python bench/transport/oak-depth-score.py bench/results/oak-depth-native
 ```
 
-The fixture checks the native adapter and uses the exact scene camera and canonical crown transforms. The 17-pose orbit holds the full-frame camera lens fixed. It compares the change in leaf coverage against the change of the aligned mesh control. The test does not benchmark the full tour or include wind, shadows or neighboring geometry. Nearby opaque intersections are covered by the isolated blocker test.
+The fixture checks the native adapter and uses the exact scene camera and canonical crown transforms. The 17-pose orbit holds the full-frame camera lens fixed. It compares the change in leaf coverage against the change of the aligned mesh control. The registered comparisons isolate the rest geometry and camera motion. Nearby opaque intersections are covered by the isolated blocker test.

@@ -66,3 +66,21 @@ The native follower return was 36.4% of the released mean, close to the independ
 | Overcast | [Quarter view](media/hero-paint/control-overcast-quarter.webp) | [Quarter view](media/hero-paint/candidate-overcast-quarter.webp) |
 
 The score can be reproduced by extracting the receiver archive into a local results directory, then running `python bench/transport/paint-study/score-native.py RESULT/control RESULT/candidate RESULT/score`. The lossless crops include every scored pixel. To capture a new pair, run the recorder once per build with its local URL, output folder, expected bundle digest, exact source commit, and `docs/media/hero-paint/fixture.json.gz` in that order. [Capture script](../bench/transport/paint-study/capture.mjs) · [Scoring script](../bench/transport/paint-study/score-native.py)
+
+## An independent measured coating control
+
+On the current coastal build's 64-frame night settle, the fixed rear-panel rectangle averages 218.405 in display luma and 39.76% of its pixels reach 235. The fixed emblem window averages 63.395. The night panel therefore remains a visible issue after the wet-street changes. This window and the 1,680 registered paint receivers answer different questions. The windows measure the completed image, whereas the receivers isolate the following lamp.
+
+The EPFL Realistic Graphics Lab's isotropic iridescent paints supply an additional measured angular control. On the same archived 1,680 native receiver directions, the first coating returns 47.7% of the released paint's mean. Its 0–2° return is 32.69–32.87 across two acquisitions, versus 39.09 for the released model. Its 8–12° return is 0.138–0.143, versus 0.592. The different second coating reaches 20.59 and 0.533 in those same bands. Two independently measured coatings can therefore reduce the central highlight and the shoulder by substantially different amounts under the same light. The archive uses older geometry and light readbacks, with comparisons to the latest render limited to the fixed screen windows above. [Measured materials and terms](https://rgl.epfl.ch/pages/lab/material-database) · [Native direction inputs and earlier measurements](media/hero-paint/native-samples.npz) · [Measured receiver response and data digests](media/hero-paint/rgl-results.json)
+
+The loader uses linear sRGB values. The reconstruction divides out its cosine-weighted response before applying the archived illumination on the geometric normal. Weighted reciprocity errors are 6.85–10.81% across the three files. The two measurements of the first coating provide a repeatability check, and the other coating provides a distinct lobe. These are optically measured samples of other finishes. The current coupe still needs a held-out test of its daylight panel shape alongside the dark road. [Official loader](https://github.com/rgl-epfl/brdf-loader) · [Evaluation code](../bench/transport/paint-study/compare-rgl.py)
+
+### Reproduction of the measured control
+
+Use a local directory at `bench/results/night-calibration`. Clone the linked loader there as `loader` and check out `c9ea6f9f8a5fae7135cd359d29c50302a8a3b9ab`. Download the RGB tables named `irid_flake_paint1`, `irid_flake_paint1_fine` and `irid_flake_paint2` from the measured materials page. Save each with the same base name and a `.bsdf` extension. Check their SHA-256 values against the result.
+
+```powershell
+$study = 'bench/results/night-calibration'
+g++ -std=c++17 -O2 "-I$study/loader" bench/transport/paint-study/evaluate-rgl.cpp -o "$study/evaluate.exe"
+python bench/transport/paint-study/compare-rgl.py
+```
