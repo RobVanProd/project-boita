@@ -1,6 +1,7 @@
 """Report GPU-service CPU activity in the native Chrome trace inside production's first-beauty window."""
 import gzip
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -24,6 +25,14 @@ def classify(name):
         return "nativeRenderPipeline"
     if name == "DeviceBase::APICreateShaderModule":
         return "nativeShaderModule"
+    if name == "ShaderModuleD3D12::Compile":
+        return "d3d12ShaderCompilation"
+    if name == "CompileShaderDXC":
+        return "dxcShaderCompiler"
+    if name == "tint::hlsl::writer::Generate":
+        return "hlslGeneration"
+    if name == "Queue::Submit":
+        return "nativeQueueSubmit"
     if name == "CommandBufferD3D12::RecordCommands":
         return "nativeD3D12CommandRecording"
     if name == "WebGPUDecoderImpl::HandleDawnCommands":
@@ -109,10 +118,29 @@ def analyze(record, events, allow_wire_only=False):
                 intervals_union_us(v)==sum(b-a for a,b in v) for v in tids.values()):
                 lower=sum(max(0,ev["tdur"]-(ev["dur"]-(b-a))) for a,b,ev in series)
                 upper=sum(min(b-a,ev["tdur"]) for a,b,ev in series)
-                result["threadCpuLowerMs"]=round(lower/1000,3)
-                result["threadCpuUpperMs"]=round(upper/1000,3)
+                if lower <= upper:
+                    result["threadCpuLowerMs"]=round(lower/1000,3)
+                    result["threadCpuUpperMs"]=round(upper/1000,3)
             return result
-        return {"spanMs":(n1-n0)/1000,"classes":{k:pack(v) for k,v in groups.items()},
+        families=defaultdict(list)
+        dxcInsideD3D12=[]
+        invoked=groups.get("dxcShaderCompiler",[])
+        for a,b,compiler in invoked:
+            def contains(parent):
+                return parent["tid"]==compiler["tid"] and parent["ts"]<=compiler["ts"] and compiler["ts"]+compiler["dur"]<=parent["ts"]+parent["dur"]+1
+            parents=[parent for _,_,parent in groups.get("nativeRenderPipeline",[]) if contains(parent)]
+            if len(parents)==1:
+                args=parents[0].get("args",{})
+                label=args.get("label") or args.get("debug",{}).get("label") or "(unlabelled)"
+                families[re.sub(r"_\d+$","",str(label)).removeprefix("renderPipeline_")].append((a,b,compiler))
+            if any(contains(parent) for _,_,parent in groups.get("d3d12ShaderCompilation",[])):
+                dxcInsideD3D12.append((a,b,compiler))
+        nested={}
+        if invoked:
+            nested={"dxcInsideD3D12":pack(dxcInsideD3D12),
+                    "dxcWithOneNativePipelineParent":sum(len(v) for v in families.values()),
+                    "dxcByPipelineLabel":sorted(({"label":k,**pack(v)} for k,v in families.items()),key=lambda v:-v["elapsedUnionMs"])}
+        return {**nested,"spanMs":(n1-n0)/1000,"classes":{k:pack(v) for k,v in groups.items()},
                 "explicitShadowLabel":pack(shadow),"pipelineLabels":labelled.most_common(15),
                 "largestNames":sorted(({"name":k,**pack(v)} for k,v in names.items()),key=lambda d:-d["elapsedUnionMs"])[:30]}
     full=report(start,end)

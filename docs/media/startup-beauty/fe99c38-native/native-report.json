@@ -1,0 +1,1890 @@
+{
+  "scope": "native API events",
+  "offsetDisagreementMs": 0.06,
+  "gpuProcessIds": [
+    3132
+  ],
+  "firstBeauty": {
+    "dxcInsideD3D12": {
+      "slices": 526,
+      "elapsedSumMs": 23160.139,
+      "elapsedUnionMs": 23160.139
+    },
+    "dxcWithOneNativePipelineParent": 526,
+    "dxcByPipelineLabel": [
+      {
+        "label": "ShadowMaterial",
+        "slices": 282,
+        "elapsedSumMs": 5934.896,
+        "elapsedUnionMs": 5934.896
+      },
+      {
+        "label": "MeshStandardNodeMaterial",
+        "slices": 37,
+        "elapsedSumMs": 1307.701,
+        "elapsedUnionMs": 1307.701
+      },
+      {
+        "label": "photographic-turf-soil-and-shore",
+        "slices": 4,
+        "elapsedSumMs": 1177.799,
+        "elapsedUnionMs": 1177.799,
+        "threadCpuLowerMs": 1149.825,
+        "threadCpuUpperMs": 1149.825
+      },
+      {
+        "label": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "slices": 11,
+        "elapsedSumMs": 531.297,
+        "elapsedUnionMs": 531.297,
+        "threadCpuLowerMs": 524.985,
+        "threadCpuUpperMs": 524.985
+      },
+      {
+        "label": "Lee Perry-Smith photographic skin",
+        "slices": 6,
+        "elapsedSumMs": 529.807,
+        "elapsedUnionMs": 529.807,
+        "threadCpuLowerMs": 525.238,
+        "threadCpuUpperMs": 525.238
+      },
+      {
+        "label": "MeshStandardMaterial",
+        "slices": 6,
+        "elapsedSumMs": 484.683,
+        "elapsedUnionMs": 484.683,
+        "threadCpuLowerMs": 477.942,
+        "threadCpuUpperMs": 477.942
+      },
+      {
+        "label": "driver-tinted-lenses",
+        "slices": 3,
+        "elapsedSumMs": 428.755,
+        "elapsedUnionMs": 428.755,
+        "threadCpuLowerMs": 427.496,
+        "threadCpuUpperMs": 427.496
+      },
+      {
+        "label": "carconcept-Glass",
+        "slices": 4,
+        "elapsedSumMs": 418.417,
+        "elapsedUnionMs": 418.417,
+        "threadCpuLowerMs": 415.152,
+        "threadCpuUpperMs": 415.152
+      },
+      {
+        "label": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "slices": 9,
+        "elapsedSumMs": 357.009,
+        "elapsedUnionMs": 357.009
+      },
+      {
+        "label": "Grass Medium 02 photographic blades",
+        "slices": 5,
+        "elapsedSumMs": 348.534,
+        "elapsedUnionMs": 348.534
+      },
+      {
+        "label": "MI_vehVan_vehicle09_11_m_veh_carpaint",
+        "slices": 2,
+        "elapsedSumMs": 302.664,
+        "elapsedUnionMs": 302.664,
+        "threadCpuLowerMs": 302.169,
+        "threadCpuUpperMs": 302.169
+      },
+      {
+        "label": "carconcept-Paint 1 Carmine",
+        "slices": 2,
+        "elapsedSumMs": 300.814,
+        "elapsedUnionMs": 300.814,
+        "threadCpuLowerMs": 296.572,
+        "threadCpuUpperMs": 296.572
+      },
+      {
+        "label": "MI_vehCar_vehicle02_15_m_veh_carpaint",
+        "slices": 2,
+        "elapsedSumMs": 300.339,
+        "elapsedUnionMs": 300.339,
+        "threadCpuLowerMs": 299.597,
+        "threadCpuUpperMs": 299.597
+      },
+      {
+        "label": "Shoreline foam",
+        "slices": 3,
+        "elapsedSumMs": 298.401,
+        "elapsedUnionMs": 298.401,
+        "threadCpuLowerMs": 292.563,
+        "threadCpuUpperMs": 292.563
+      },
+      {
+        "label": "BIOTA thin leaf (fan-palm, 320 micrometres)",
+        "slices": 7,
+        "elapsedSumMs": 292.868,
+        "elapsedUnionMs": 292.868,
+        "threadCpuLowerMs": 291.364,
+        "threadCpuUpperMs": 291.364
+      },
+      {
+        "label": "BIOTA coastal water: absorption, scattering, refraction",
+        "slices": 2,
+        "elapsedSumMs": 285.471,
+        "elapsedUnionMs": 285.471,
+        "threadCpuLowerMs": 278.514,
+        "threadCpuUpperMs": 278.514
+      },
+      {
+        "label": "MI_vehVan_vehicle01_23_m_veh_windshield",
+        "slices": 2,
+        "elapsedSumMs": 284.79,
+        "elapsedUnionMs": 284.79,
+        "threadCpuLowerMs": 283.985,
+        "threadCpuUpperMs": 283.985
+      },
+      {
+        "label": "graded-gravel-pavement-transition",
+        "slices": 3,
+        "elapsedSumMs": 266.342,
+        "elapsedUnionMs": 266.342,
+        "threadCpuLowerMs": 262.472,
+        "threadCpuUpperMs": 262.472
+      },
+      {
+        "label": "BIOTA thin leaf (sea-grape, 420 micrometres)",
+        "slices": 5,
+        "elapsedSumMs": 260.976,
+        "elapsedUnionMs": 260.976,
+        "threadCpuLowerMs": 259.549,
+        "threadCpuUpperMs": 259.549
+      },
+      {
+        "label": "MeshPhysicalMaterial",
+        "slices": 3,
+        "elapsedSumMs": 256.478,
+        "elapsedUnionMs": 256.478,
+        "threadCpuLowerMs": 251.262,
+        "threadCpuUpperMs": 251.262
+      },
+      {
+        "label": "driver-anatomical-skin",
+        "slices": 2,
+        "elapsedSumMs": 256.152,
+        "elapsedUnionMs": 256.152,
+        "threadCpuLowerMs": 255.513,
+        "threadCpuUpperMs": 255.513
+      },
+      {
+        "label": "carconcept-Dashboard",
+        "slices": 2,
+        "elapsedSumMs": 236.984,
+        "elapsedUnionMs": 236.984,
+        "threadCpuLowerMs": 236.497,
+        "threadCpuUpperMs": 236.497
+      },
+      {
+        "label": "driver-ribbed-crewneck",
+        "slices": 2,
+        "elapsedSumMs": 226.947,
+        "elapsedUnionMs": 226.947,
+        "threadCpuLowerMs": 226.203,
+        "threadCpuUpperMs": 226.203
+      },
+      {
+        "label": "driver-cropped-dark-hair",
+        "slices": 2,
+        "elapsedSumMs": 225.651,
+        "elapsedUnionMs": 225.651,
+        "threadCpuLowerMs": 221.151,
+        "threadCpuUpperMs": 221.151
+      },
+      {
+        "label": "driver-hair-locks",
+        "slices": 2,
+        "elapsedSumMs": 222.813,
+        "elapsedUnionMs": 222.813,
+        "threadCpuLowerMs": 222.706,
+        "threadCpuUpperMs": 222.706
+      },
+      {
+        "label": "MI_vehVan_vehicle09_14_m_veh_rim",
+        "slices": 2,
+        "elapsedSumMs": 221.994,
+        "elapsedUnionMs": 221.994,
+        "threadCpuLowerMs": 221.29,
+        "threadCpuUpperMs": 221.29
+      },
+      {
+        "label": "MI_vehCar_vehicle02_20_m_veh_rim",
+        "slices": 2,
+        "elapsedSumMs": 220.139,
+        "elapsedUnionMs": 220.139,
+        "threadCpuLowerMs": 219.51,
+        "threadCpuUpperMs": 219.51
+      },
+      {
+        "label": "MI_vehVan_vehicle09_12_m_veh_metal_steel",
+        "slices": 2,
+        "elapsedSumMs": 212.6,
+        "elapsedUnionMs": 212.6,
+        "threadCpuLowerMs": 212.063,
+        "threadCpuUpperMs": 212.063
+      },
+      {
+        "label": "harbor-window-bands",
+        "slices": 2,
+        "elapsedSumMs": 202.91,
+        "elapsedUnionMs": 202.91,
+        "threadCpuLowerMs": 201.096,
+        "threadCpuUpperMs": 201.096
+      },
+      {
+        "label": "walk-brushed-concrete",
+        "slices": 2,
+        "elapsedSumMs": 194.78,
+        "elapsedUnionMs": 194.78,
+        "threadCpuLowerMs": 194.036,
+        "threadCpuUpperMs": 194.036
+      },
+      {
+        "label": "marina-window-glass",
+        "slices": 1,
+        "elapsedSumMs": 194.519,
+        "elapsedUnionMs": 194.519,
+        "threadCpuLowerMs": 190.833,
+        "threadCpuUpperMs": 190.833
+      },
+      {
+        "label": "carconcept-panel",
+        "slices": 2,
+        "elapsedSumMs": 194.165,
+        "elapsedUnionMs": 194.165,
+        "threadCpuLowerMs": 193.916,
+        "threadCpuUpperMs": 193.916
+      },
+      {
+        "label": "workshop-exposed-clapboard",
+        "slices": 2,
+        "elapsedSumMs": 187.222,
+        "elapsedUnionMs": 187.222,
+        "threadCpuLowerMs": 182.103,
+        "threadCpuUpperMs": 182.103
+      },
+      {
+        "label": "forecourt-corner-asphalt",
+        "slices": 2,
+        "elapsedSumMs": 175.794,
+        "elapsedUnionMs": 175.794,
+        "threadCpuLowerMs": 175.461,
+        "threadCpuUpperMs": 175.461
+      },
+      {
+        "label": "Moulded deck and gunwales",
+        "slices": 2,
+        "elapsedSumMs": 169.714,
+        "elapsedUnionMs": 169.714,
+        "threadCpuLowerMs": 165.356,
+        "threadCpuUpperMs": 165.356
+      },
+      {
+        "label": "Painted hull",
+        "slices": 2,
+        "elapsedSumMs": 168.162,
+        "elapsedUnionMs": 168.162,
+        "threadCpuLowerMs": 163.958,
+        "threadCpuUpperMs": 163.958
+      },
+      {
+        "label": "licensed-tree-leaves: shared wind",
+        "slices": 2,
+        "elapsedSumMs": 166.801,
+        "elapsedUnionMs": 166.801,
+        "threadCpuLowerMs": 166.341,
+        "threadCpuUpperMs": 166.341
+      },
+      {
+        "label": "licensed-tree-branches: shared wind",
+        "slices": 2,
+        "elapsedSumMs": 159.83,
+        "elapsedUnionMs": 159.83,
+        "threadCpuLowerMs": 159.237,
+        "threadCpuUpperMs": 159.237
+      },
+      {
+        "label": "travel-worn-road-asphalt",
+        "slices": 2,
+        "elapsedSumMs": 159.59,
+        "elapsedUnionMs": 159.59,
+        "threadCpuLowerMs": 159.192,
+        "threadCpuUpperMs": 159.192
+      },
+      {
+        "label": "licensed-tree-trunk: shared wind",
+        "slices": 2,
+        "elapsedSumMs": 158.747,
+        "elapsedUnionMs": 158.747
+      },
+      {
+        "label": "carconcept-Paint 2 Carmine",
+        "slices": 2,
+        "elapsedSumMs": 158.445,
+        "elapsedUnionMs": 158.445,
+        "threadCpuLowerMs": 158.028,
+        "threadCpuUpperMs": 158.028
+      },
+      {
+        "label": "carconcept-Interior 3 Carmine",
+        "slices": 2,
+        "elapsedSumMs": 157.957,
+        "elapsedUnionMs": 157.957,
+        "threadCpuLowerMs": 153.11,
+        "threadCpuUpperMs": 153.11
+      },
+      {
+        "label": "Twill, woven flotation cover and webbing",
+        "slices": 2,
+        "elapsedSumMs": 157.222,
+        "elapsedUnionMs": 157.222,
+        "threadCpuLowerMs": 151.836,
+        "threadCpuUpperMs": 151.836
+      },
+      {
+        "label": "weathered-workshop-corrugated-iron",
+        "slices": 2,
+        "elapsedSumMs": 156.927,
+        "elapsedUnionMs": 156.927,
+        "threadCpuLowerMs": 156.439,
+        "threadCpuUpperMs": 156.439
+      },
+      {
+        "label": "original-concrete",
+        "slices": 2,
+        "elapsedSumMs": 155.752,
+        "elapsedUnionMs": 155.752,
+        "threadCpuLowerMs": 151.88,
+        "threadCpuUpperMs": 151.88
+      },
+      {
+        "label": "MI_vehVan_vehicle01_19_m_veh_glass_inner",
+        "slices": 2,
+        "elapsedSumMs": 154.208,
+        "elapsedUnionMs": 154.208,
+        "threadCpuLowerMs": 153.93,
+        "threadCpuUpperMs": 153.93
+      },
+      {
+        "label": "Flotation ring",
+        "slices": 2,
+        "elapsedSumMs": 151.928,
+        "elapsedUnionMs": 151.928,
+        "threadCpuLowerMs": 146.915,
+        "threadCpuUpperMs": 146.915
+      },
+      {
+        "label": "intertidal-rock_07",
+        "slices": 2,
+        "elapsedSumMs": 149.395,
+        "elapsedUnionMs": 149.395,
+        "threadCpuLowerMs": 147.81,
+        "threadCpuUpperMs": 147.81
+      },
+      {
+        "label": "carconcept-Brake",
+        "slices": 2,
+        "elapsedSumMs": 148.139,
+        "elapsedUnionMs": 148.139,
+        "threadCpuLowerMs": 145.203,
+        "threadCpuUpperMs": 145.203
+      },
+      {
+        "label": "intertidal-coast_rocks_05",
+        "slices": 2,
+        "elapsedSumMs": 147.498,
+        "elapsedUnionMs": 147.498,
+        "threadCpuLowerMs": 146.453,
+        "threadCpuUpperMs": 146.453
+      },
+      {
+        "label": "faded-woven-windsock",
+        "slices": 2,
+        "elapsedSumMs": 147.115,
+        "elapsedUnionMs": 147.115,
+        "threadCpuLowerMs": 142.953,
+        "threadCpuUpperMs": 142.953
+      },
+      {
+        "label": "MI_vehVan_vehicle09_15_m_veh_tire",
+        "slices": 2,
+        "elapsedSumMs": 145.107,
+        "elapsedUnionMs": 145.107,
+        "threadCpuLowerMs": 144.85,
+        "threadCpuUpperMs": 144.85
+      },
+      {
+        "label": "cut-asphalt-edge",
+        "slices": 1,
+        "elapsedSumMs": 144.656,
+        "elapsedUnionMs": 144.656
+      },
+      {
+        "label": "Upholstery and canopy",
+        "slices": 2,
+        "elapsedSumMs": 143.549,
+        "elapsedUnionMs": 143.549,
+        "threadCpuLowerMs": 139.663,
+        "threadCpuUpperMs": 139.663
+      },
+      {
+        "label": "BIOTA thin leaf (grass, 160 micrometres)",
+        "slices": 2,
+        "elapsedSumMs": 143.539,
+        "elapsedUnionMs": 143.539,
+        "threadCpuLowerMs": 142.993,
+        "threadCpuUpperMs": 142.993
+      },
+      {
+        "label": "carconcept-Disc",
+        "slices": 2,
+        "elapsedSumMs": 143.52,
+        "elapsedUnionMs": 143.52,
+        "threadCpuLowerMs": 139.391,
+        "threadCpuUpperMs": 139.391
+      },
+      {
+        "label": "MI_vehCar_vehicle02_9_m_veh_undercar",
+        "slices": 2,
+        "elapsedSumMs": 143.098,
+        "elapsedUnionMs": 143.098,
+        "threadCpuLowerMs": 140.752,
+        "threadCpuUpperMs": 140.752
+      },
+      {
+        "label": "carconcept-Tiretread",
+        "slices": 2,
+        "elapsedSumMs": 141.856,
+        "elapsedUnionMs": 141.856,
+        "threadCpuLowerMs": 137.949,
+        "threadCpuUpperMs": 137.949
+      },
+      {
+        "label": "road-aggregate-repairs",
+        "slices": 2,
+        "elapsedSumMs": 141.17,
+        "elapsedUnionMs": 141.17,
+        "threadCpuLowerMs": 140.825,
+        "threadCpuUpperMs": 140.825
+      },
+      {
+        "label": "original-wood",
+        "slices": 2,
+        "elapsedSumMs": 140.379,
+        "elapsedUnionMs": 140.379,
+        "threadCpuLowerMs": 139.904,
+        "threadCpuUpperMs": 139.904
+      },
+      {
+        "label": "turnaround-road-asphalt",
+        "slices": 2,
+        "elapsedSumMs": 139.86,
+        "elapsedUnionMs": 139.86,
+        "threadCpuLowerMs": 139.546,
+        "threadCpuUpperMs": 139.546
+      },
+      {
+        "label": "original-siding",
+        "slices": 1,
+        "elapsedSumMs": 139.043,
+        "elapsedUnionMs": 139.043,
+        "threadCpuLowerMs": 138.791,
+        "threadCpuUpperMs": 138.791
+      },
+      {
+        "label": "deposited-leaf-litter-turf",
+        "slices": 2,
+        "elapsedSumMs": 138.362,
+        "elapsedUnionMs": 138.362,
+        "threadCpuLowerMs": 137.886,
+        "threadCpuUpperMs": 137.886
+      },
+      {
+        "label": "carconcept-Mechanical",
+        "slices": 2,
+        "elapsedSumMs": 137.498,
+        "elapsedUnionMs": 137.498,
+        "threadCpuLowerMs": 137.1,
+        "threadCpuUpperMs": 137.1
+      },
+      {
+        "label": "MI_vehVan_vehicle09_10_m_veh_light",
+        "slices": 2,
+        "elapsedSumMs": 137.486,
+        "elapsedUnionMs": 137.486,
+        "threadCpuLowerMs": 137.095,
+        "threadCpuUpperMs": 137.095
+      },
+      {
+        "label": "carconcept-License",
+        "slices": 2,
+        "elapsedSumMs": 136.57,
+        "elapsedUnionMs": 136.57,
+        "threadCpuLowerMs": 134.952,
+        "threadCpuUpperMs": 134.952
+      },
+      {
+        "label": "MI_vehVan_vehicle09_13_m_veh_plastic_matte",
+        "slices": 2,
+        "elapsedSumMs": 134.232,
+        "elapsedUnionMs": 134.232,
+        "threadCpuLowerMs": 133.856,
+        "threadCpuUpperMs": 133.856
+      },
+      {
+        "label": "outlying-salt-pine-and-live-oak",
+        "slices": 2,
+        "elapsedSumMs": 133.631,
+        "elapsedUnionMs": 133.631,
+        "threadCpuLowerMs": 133.162,
+        "threadCpuUpperMs": 133.162
+      },
+      {
+        "label": "worn-edge-line",
+        "slices": 2,
+        "elapsedSumMs": 132.521,
+        "elapsedUnionMs": 132.521,
+        "threadCpuLowerMs": 132.159,
+        "threadCpuUpperMs": 132.159
+      },
+      {
+        "label": "outer-key-apartment-facade-2",
+        "slices": 2,
+        "elapsedSumMs": 130.582,
+        "elapsedUnionMs": 130.582
+      },
+      {
+        "label": "galvanized-hardware",
+        "slices": 2,
+        "elapsedSumMs": 94.289,
+        "elapsedUnionMs": 94.289,
+        "threadCpuLowerMs": 91.593,
+        "threadCpuUpperMs": 91.593
+      },
+      {
+        "label": "outlying-weathered-tin",
+        "slices": 2,
+        "elapsedSumMs": 90.906,
+        "elapsedUnionMs": 90.906
+      },
+      {
+        "label": "SSGI",
+        "slices": 2,
+        "elapsedSumMs": 62.187,
+        "elapsedUnionMs": 62.187,
+        "threadCpuLowerMs": 61.253,
+        "threadCpuUpperMs": 61.253
+      },
+      {
+        "label": "Bloom_separable",
+        "slices": 6,
+        "elapsedSumMs": 56.825,
+        "elapsedUnionMs": 56.825,
+        "threadCpuLowerMs": 56.627,
+        "threadCpuUpperMs": 56.627
+      },
+      {
+        "label": "sedan-contact-occlusion",
+        "slices": 2,
+        "elapsedSumMs": 38.388,
+        "elapsedUnionMs": 38.388,
+        "threadCpuLowerMs": 38.231,
+        "threadCpuUpperMs": 38.231
+      },
+      {
+        "label": "TRAA.resolve",
+        "slices": 2,
+        "elapsedSumMs": 37.585,
+        "elapsedUnionMs": 37.585,
+        "threadCpuLowerMs": 37.314,
+        "threadCpuUpperMs": 37.314
+      },
+      {
+        "label": "NodeMaterial",
+        "slices": 2,
+        "elapsedSumMs": 25.704,
+        "elapsedUnionMs": 25.704,
+        "threadCpuLowerMs": 25.622,
+        "threadCpuUpperMs": 25.622
+      },
+      {
+        "label": "RTT",
+        "slices": 4,
+        "elapsedSumMs": 25.121,
+        "elapsedUnionMs": 25.121,
+        "threadCpuLowerMs": 25.023,
+        "threadCpuUpperMs": 25.023
+      },
+      {
+        "label": "intertidal-rock_09",
+        "slices": 1,
+        "elapsedSumMs": 20.529,
+        "elapsedUnionMs": 20.529,
+        "threadCpuLowerMs": 19.868,
+        "threadCpuUpperMs": 19.868
+      },
+      {
+        "label": "Bloom_comp",
+        "slices": 2,
+        "elapsedSumMs": 19.538,
+        "elapsedUnionMs": 19.538,
+        "threadCpuLowerMs": 19.477,
+        "threadCpuUpperMs": 19.477
+      },
+      {
+        "label": "PostProcessing",
+        "slices": 2,
+        "elapsedSumMs": 14.917,
+        "elapsedUnionMs": 14.917,
+        "threadCpuLowerMs": 14.863,
+        "threadCpuUpperMs": 14.863
+      },
+      {
+        "label": "Bloom_highPass",
+        "slices": 2,
+        "elapsedSumMs": 12.763,
+        "elapsedUnionMs": 12.763,
+        "threadCpuLowerMs": 12.71,
+        "threadCpuUpperMs": 12.71
+      },
+      {
+        "label": "None",
+        "slices": 2,
+        "elapsedSumMs": 6.587,
+        "elapsedUnionMs": 6.587,
+        "threadCpuLowerMs": 6.562,
+        "threadCpuUpperMs": 6.562
+      }
+    ],
+    "spanMs": 27065.6,
+    "classes": {
+      "dawnDecoder": {
+        "slices": 474,
+        "elapsedSumMs": 26736.568,
+        "elapsedUnionMs": 26736.568
+      },
+      "nativeShaderModule": {
+        "slices": 516,
+        "elapsedSumMs": 1081.792,
+        "elapsedUnionMs": 1081.792
+      },
+      "nativeRenderPipeline": {
+        "slices": 456,
+        "elapsedSumMs": 25273.89,
+        "elapsedUnionMs": 25273.89
+      },
+      "d3d12ShaderCompilation": {
+        "slices": 852,
+        "elapsedSumMs": 25042.687,
+        "elapsedUnionMs": 25042.687
+      },
+      "hlslGeneration": {
+        "slices": 526,
+        "elapsedSumMs": 1764.369,
+        "elapsedUnionMs": 1764.369
+      },
+      "dxcShaderCompiler": {
+        "slices": 526,
+        "elapsedSumMs": 23160.139,
+        "elapsedUnionMs": 23160.139
+      },
+      "nativeQueueSubmit": {
+        "slices": 348,
+        "elapsedSumMs": 46.92,
+        "elapsedUnionMs": 46.92
+      },
+      "nativeD3D12CommandRecording": {
+        "slices": 158,
+        "elapsedSumMs": 13.415,
+        "elapsedUnionMs": 13.415
+      }
+    },
+    "explicitShadowLabel": {
+      "slices": 282,
+      "elapsedSumMs": 6459.728,
+      "elapsedUnionMs": 6459.728
+    },
+    "pipelineLabels": [
+      [
+        "renderPipeline_ShadowMaterial_1229",
+        65
+      ],
+      [
+        "renderPipeline_ShadowMaterial_1231",
+        46
+      ],
+      [
+        "renderPipeline_ShadowMaterial_1233",
+        46
+      ],
+      [
+        "renderPipeline_ShadowMaterial_1282",
+        39
+      ],
+      [
+        "renderPipeline_ShadowMaterial_1230",
+        23
+      ],
+      [
+        "renderPipeline_ShadowMaterial_1232",
+        23
+      ],
+      [
+        "renderPipeline_ShadowMaterial_1234",
+        23
+      ],
+      [
+        "renderPipeline_MeshStandardNodeMaterial_856",
+        20
+      ],
+      [
+        "renderPipeline_ShadowMaterial_1283",
+        17
+      ],
+      [
+        "renderPipeline_BIOTA thin leaf (feather-palm, 280 micrometres)_858",
+        8
+      ],
+      [
+        "renderPipeline_BIOTA thin leaf (broadleaf, 230 micrometres)_863",
+        7
+      ],
+      [
+        "renderPipeline_MeshStandardNodeMaterial_844",
+        7
+      ],
+      [
+        "renderPipeline_MeshStandardNodeMaterial_862",
+        6
+      ],
+      [
+        "renderPipeline_BIOTA thin leaf (fan-palm, 320 micrometres)_859",
+        6
+      ],
+      [
+        "renderPipeline_BIOTA thin leaf (sea-grape, 420 micrometres)_860",
+        4
+      ]
+    ],
+    "largestNames": [
+      {
+        "name": "Scheduler::RunTask",
+        "slices": 349,
+        "elapsedSumMs": 26885.672,
+        "elapsedUnionMs": 26885.672,
+        "threadCpuLowerMs": 26408.001,
+        "threadCpuUpperMs": 26408.048
+      },
+      {
+        "name": "GpuChannel::ExecuteDeferredRequest",
+        "slices": 219,
+        "elapsedSumMs": 26811.198,
+        "elapsedUnionMs": 26811.198,
+        "threadCpuLowerMs": 26364.948,
+        "threadCpuUpperMs": 26364.991
+      },
+      {
+        "name": "CommandBuffer::Flush",
+        "slices": 197,
+        "elapsedSumMs": 26805.317,
+        "elapsedUnionMs": 26805.317,
+        "threadCpuLowerMs": 26359.644,
+        "threadCpuUpperMs": 26359.681
+      },
+      {
+        "name": "CommandBufferStub::OnAsyncFlush",
+        "slices": 197,
+        "elapsedSumMs": 26805.033,
+        "elapsedUnionMs": 26805.033,
+        "threadCpuLowerMs": 26359.548,
+        "threadCpuUpperMs": 26359.584
+      },
+      {
+        "name": "CommandBufferService:PutChanged",
+        "slices": 197,
+        "elapsedSumMs": 26804.155,
+        "elapsedUnionMs": 26804.155,
+        "threadCpuLowerMs": 26359.058,
+        "threadCpuUpperMs": 26359.088
+      },
+      {
+        "name": "WebGPU",
+        "slices": 128,
+        "elapsedSumMs": 26759.937,
+        "elapsedUnionMs": 26759.937,
+        "threadCpuLowerMs": 26320.113,
+        "threadCpuUpperMs": 26320.153
+      },
+      {
+        "name": "DawnCommands",
+        "slices": 474,
+        "elapsedSumMs": 26737.244,
+        "elapsedUnionMs": 26737.244
+      },
+      {
+        "name": "WebGPUDecoderImpl::HandleDawnCommands",
+        "slices": 474,
+        "elapsedSumMs": 26736.568,
+        "elapsedUnionMs": 26736.568
+      },
+      {
+        "name": "DeviceBase::APICreateRenderPipeline",
+        "slices": 456,
+        "elapsedSumMs": 25273.89,
+        "elapsedUnionMs": 25273.89
+      },
+      {
+        "name": "ShaderModuleD3D12::Compile",
+        "slices": 852,
+        "elapsedSumMs": 25042.687,
+        "elapsedUnionMs": 25042.687
+      },
+      {
+        "name": "CompileShaderDXC",
+        "slices": 526,
+        "elapsedSumMs": 23160.139,
+        "elapsedUnionMs": 23160.139
+      },
+      {
+        "name": "tint::hlsl::writer::Generate",
+        "slices": 526,
+        "elapsedSumMs": 1764.369,
+        "elapsedUnionMs": 1764.369
+      },
+      {
+        "name": "DeviceBase::APICreateShaderModule",
+        "slices": 516,
+        "elapsedSumMs": 1081.792,
+        "elapsedUnionMs": 1081.792
+      },
+      {
+        "name": "WinVSyncProvider::GetVSyncIntervalIfAvailable",
+        "slices": 1624,
+        "elapsedSumMs": 50.608,
+        "elapsedUnionMs": 50.608
+      },
+      {
+        "name": "DXGISwapChainImageBacking::Present",
+        "slices": 129,
+        "elapsedSumMs": 47.953,
+        "elapsedUnionMs": 47.953,
+        "threadCpuLowerMs": 22.634,
+        "threadCpuUpperMs": 22.634
+      },
+      {
+        "name": "Queue::Submit",
+        "slices": 348,
+        "elapsedSumMs": 46.92,
+        "elapsedUnionMs": 46.92
+      },
+      {
+        "name": "RendererMainThread",
+        "slices": 70,
+        "elapsedSumMs": 46.056,
+        "elapsedUnionMs": 46.056,
+        "threadCpuLowerMs": 39.98,
+        "threadCpuUpperMs": 39.98
+      },
+      {
+        "name": "RasterDecoderImpl::DoWritePixelsINTERNAL",
+        "slices": 48,
+        "elapsedSumMs": 40.036,
+        "elapsedUnionMs": 40.036
+      },
+      {
+        "name": "CommandBufferD3D11::RecordCommands",
+        "slices": 190,
+        "elapsedSumMs": 15.748,
+        "elapsedUnionMs": 15.748
+      },
+      {
+        "name": "CommandBufferD3D12::RecordCommands",
+        "slices": 158,
+        "elapsedSumMs": 13.415,
+        "elapsedUnionMs": 13.415
+      },
+      {
+        "name": "GraphiteSharedContext::ForceSubmit",
+        "slices": 20,
+        "elapsedSumMs": 7.38,
+        "elapsedUnionMs": 7.38,
+        "threadCpuLowerMs": 3.322,
+        "threadCpuUpperMs": 3.322
+      },
+      {
+        "name": "D3D11Device::SignalFence",
+        "slices": 48,
+        "elapsedSumMs": 7.182,
+        "elapsedUnionMs": 7.182,
+        "threadCpuLowerMs": 3.709,
+        "threadCpuUpperMs": 3.709
+      },
+      {
+        "name": "DawnServiceSerializer::Flush",
+        "slices": 549,
+        "elapsedSumMs": 5.705,
+        "elapsedUnionMs": 5.705
+      },
+      {
+        "name": "DawnSharedContext::FlushD3D11Commands",
+        "slices": 20,
+        "elapsedSumMs": 5.431,
+        "elapsedUnionMs": 5.431,
+        "threadCpuLowerMs": 1.489,
+        "threadCpuUpperMs": 1.489
+      },
+      {
+        "name": "SharedImageStub::OnCreateSharedImage",
+        "slices": 17,
+        "elapsedSumMs": 3.623,
+        "elapsedUnionMs": 3.623,
+        "threadCpuLowerMs": 3.499,
+        "threadCpuUpperMs": 3.499
+      },
+      {
+        "name": "D3D12Device::SignalFence",
+        "slices": 402,
+        "elapsedSumMs": 3.352,
+        "elapsedUnionMs": 3.352
+      },
+      {
+        "name": "WebGPUDecoderImpl::PerformPollingWork",
+        "slices": 482,
+        "elapsedSumMs": 2.312,
+        "elapsedUnionMs": 2.312
+      },
+      {
+        "name": "DCompPresenter::Present",
+        "slices": 129,
+        "elapsedSumMs": 2.139,
+        "elapsedUnionMs": 2.139,
+        "threadCpuLowerMs": 1.921,
+        "threadCpuUpperMs": 1.921
+      },
+      {
+        "name": "Queue::ValidateSubmit",
+        "slices": 152,
+        "elapsedSumMs": 1.973,
+        "elapsedUnionMs": 1.973
+      },
+      {
+        "name": "GpuChannelMessageFilter::FlushDeferredRequests",
+        "slices": 112,
+        "elapsedSumMs": 1.479,
+        "elapsedUnionMs": 1.479,
+        "threadCpuLowerMs": 0.805,
+        "threadCpuUpperMs": 0.805
+      }
+    ]
+  },
+  "afterFence": {
+    "dxcInsideD3D12": {
+      "slices": 277,
+      "elapsedSumMs": 15517.087,
+      "elapsedUnionMs": 15517.087
+    },
+    "dxcWithOneNativePipelineParent": 277,
+    "dxcByPipelineLabel": [
+      {
+        "label": "MeshStandardNodeMaterial",
+        "slices": 37,
+        "elapsedSumMs": 1307.701,
+        "elapsedUnionMs": 1307.701
+      },
+      {
+        "label": "ShadowMaterial",
+        "slices": 62,
+        "elapsedSumMs": 1223.976,
+        "elapsedUnionMs": 1223.976
+      },
+      {
+        "label": "BIOTA thin leaf (broadleaf, 230 micrometres)",
+        "slices": 11,
+        "elapsedSumMs": 531.297,
+        "elapsedUnionMs": 531.297,
+        "threadCpuLowerMs": 524.985,
+        "threadCpuUpperMs": 524.985
+      },
+      {
+        "label": "driver-tinted-lenses",
+        "slices": 3,
+        "elapsedSumMs": 428.755,
+        "elapsedUnionMs": 428.755,
+        "threadCpuLowerMs": 427.496,
+        "threadCpuUpperMs": 427.496
+      },
+      {
+        "label": "carconcept-Glass",
+        "slices": 4,
+        "elapsedSumMs": 418.417,
+        "elapsedUnionMs": 418.417,
+        "threadCpuLowerMs": 415.152,
+        "threadCpuUpperMs": 415.152
+      },
+      {
+        "label": "Lee Perry-Smith photographic skin",
+        "slices": 4,
+        "elapsedSumMs": 376.91,
+        "elapsedUnionMs": 376.91,
+        "threadCpuLowerMs": 376.315,
+        "threadCpuUpperMs": 376.315
+      },
+      {
+        "label": "BIOTA thin leaf (feather-palm, 280 micrometres)",
+        "slices": 9,
+        "elapsedSumMs": 357.009,
+        "elapsedUnionMs": 357.009
+      },
+      {
+        "label": "Grass Medium 02 photographic blades",
+        "slices": 5,
+        "elapsedSumMs": 348.534,
+        "elapsedUnionMs": 348.534
+      },
+      {
+        "label": "MI_vehVan_vehicle09_11_m_veh_carpaint",
+        "slices": 2,
+        "elapsedSumMs": 302.664,
+        "elapsedUnionMs": 302.664,
+        "threadCpuLowerMs": 302.169,
+        "threadCpuUpperMs": 302.169
+      },
+      {
+        "label": "carconcept-Paint 1 Carmine",
+        "slices": 2,
+        "elapsedSumMs": 300.814,
+        "elapsedUnionMs": 300.814,
+        "threadCpuLowerMs": 296.572,
+        "threadCpuUpperMs": 296.572
+      },
+      {
+        "label": "MI_vehCar_vehicle02_15_m_veh_carpaint",
+        "slices": 2,
+        "elapsedSumMs": 300.339,
+        "elapsedUnionMs": 300.339,
+        "threadCpuLowerMs": 299.597,
+        "threadCpuUpperMs": 299.597
+      },
+      {
+        "label": "Shoreline foam",
+        "slices": 3,
+        "elapsedSumMs": 298.401,
+        "elapsedUnionMs": 298.401,
+        "threadCpuLowerMs": 292.563,
+        "threadCpuUpperMs": 292.563
+      },
+      {
+        "label": "BIOTA thin leaf (fan-palm, 320 micrometres)",
+        "slices": 7,
+        "elapsedSumMs": 292.868,
+        "elapsedUnionMs": 292.868,
+        "threadCpuLowerMs": 291.364,
+        "threadCpuUpperMs": 291.364
+      },
+      {
+        "label": "BIOTA coastal water: absorption, scattering, refraction",
+        "slices": 2,
+        "elapsedSumMs": 285.471,
+        "elapsedUnionMs": 285.471,
+        "threadCpuLowerMs": 278.514,
+        "threadCpuUpperMs": 278.514
+      },
+      {
+        "label": "MI_vehVan_vehicle01_23_m_veh_windshield",
+        "slices": 2,
+        "elapsedSumMs": 284.79,
+        "elapsedUnionMs": 284.79,
+        "threadCpuLowerMs": 283.985,
+        "threadCpuUpperMs": 283.985
+      },
+      {
+        "label": "graded-gravel-pavement-transition",
+        "slices": 3,
+        "elapsedSumMs": 266.342,
+        "elapsedUnionMs": 266.342,
+        "threadCpuLowerMs": 262.472,
+        "threadCpuUpperMs": 262.472
+      },
+      {
+        "label": "BIOTA thin leaf (sea-grape, 420 micrometres)",
+        "slices": 5,
+        "elapsedSumMs": 260.976,
+        "elapsedUnionMs": 260.976,
+        "threadCpuLowerMs": 259.549,
+        "threadCpuUpperMs": 259.549
+      },
+      {
+        "label": "MeshPhysicalMaterial",
+        "slices": 3,
+        "elapsedSumMs": 256.478,
+        "elapsedUnionMs": 256.478,
+        "threadCpuLowerMs": 251.262,
+        "threadCpuUpperMs": 251.262
+      },
+      {
+        "label": "driver-anatomical-skin",
+        "slices": 2,
+        "elapsedSumMs": 256.152,
+        "elapsedUnionMs": 256.152,
+        "threadCpuLowerMs": 255.513,
+        "threadCpuUpperMs": 255.513
+      },
+      {
+        "label": "carconcept-Dashboard",
+        "slices": 2,
+        "elapsedSumMs": 236.984,
+        "elapsedUnionMs": 236.984,
+        "threadCpuLowerMs": 236.497,
+        "threadCpuUpperMs": 236.497
+      },
+      {
+        "label": "driver-ribbed-crewneck",
+        "slices": 2,
+        "elapsedSumMs": 226.947,
+        "elapsedUnionMs": 226.947,
+        "threadCpuLowerMs": 226.203,
+        "threadCpuUpperMs": 226.203
+      },
+      {
+        "label": "driver-cropped-dark-hair",
+        "slices": 2,
+        "elapsedSumMs": 225.651,
+        "elapsedUnionMs": 225.651,
+        "threadCpuLowerMs": 221.151,
+        "threadCpuUpperMs": 221.151
+      },
+      {
+        "label": "driver-hair-locks",
+        "slices": 2,
+        "elapsedSumMs": 222.813,
+        "elapsedUnionMs": 222.813,
+        "threadCpuLowerMs": 222.706,
+        "threadCpuUpperMs": 222.706
+      },
+      {
+        "label": "MI_vehVan_vehicle09_14_m_veh_rim",
+        "slices": 2,
+        "elapsedSumMs": 221.994,
+        "elapsedUnionMs": 221.994,
+        "threadCpuLowerMs": 221.29,
+        "threadCpuUpperMs": 221.29
+      },
+      {
+        "label": "MI_vehCar_vehicle02_20_m_veh_rim",
+        "slices": 2,
+        "elapsedSumMs": 220.139,
+        "elapsedUnionMs": 220.139,
+        "threadCpuLowerMs": 219.51,
+        "threadCpuUpperMs": 219.51
+      },
+      {
+        "label": "MeshStandardMaterial",
+        "slices": 2,
+        "elapsedSumMs": 216.608,
+        "elapsedUnionMs": 216.608,
+        "threadCpuLowerMs": 216.246,
+        "threadCpuUpperMs": 216.539
+      },
+      {
+        "label": "MI_vehVan_vehicle09_12_m_veh_metal_steel",
+        "slices": 2,
+        "elapsedSumMs": 212.6,
+        "elapsedUnionMs": 212.6,
+        "threadCpuLowerMs": 212.063,
+        "threadCpuUpperMs": 212.063
+      },
+      {
+        "label": "harbor-window-bands",
+        "slices": 2,
+        "elapsedSumMs": 202.91,
+        "elapsedUnionMs": 202.91,
+        "threadCpuLowerMs": 201.096,
+        "threadCpuUpperMs": 201.096
+      },
+      {
+        "label": "walk-brushed-concrete",
+        "slices": 2,
+        "elapsedSumMs": 194.78,
+        "elapsedUnionMs": 194.78,
+        "threadCpuLowerMs": 194.036,
+        "threadCpuUpperMs": 194.036
+      },
+      {
+        "label": "marina-window-glass",
+        "slices": 1,
+        "elapsedSumMs": 194.519,
+        "elapsedUnionMs": 194.519,
+        "threadCpuLowerMs": 190.833,
+        "threadCpuUpperMs": 190.833
+      },
+      {
+        "label": "carconcept-panel",
+        "slices": 2,
+        "elapsedSumMs": 194.165,
+        "elapsedUnionMs": 194.165,
+        "threadCpuLowerMs": 193.916,
+        "threadCpuUpperMs": 193.916
+      },
+      {
+        "label": "workshop-exposed-clapboard",
+        "slices": 2,
+        "elapsedSumMs": 187.222,
+        "elapsedUnionMs": 187.222,
+        "threadCpuLowerMs": 182.103,
+        "threadCpuUpperMs": 182.103
+      },
+      {
+        "label": "forecourt-corner-asphalt",
+        "slices": 2,
+        "elapsedSumMs": 175.794,
+        "elapsedUnionMs": 175.794,
+        "threadCpuLowerMs": 175.461,
+        "threadCpuUpperMs": 175.461
+      },
+      {
+        "label": "licensed-tree-leaves: shared wind",
+        "slices": 2,
+        "elapsedSumMs": 166.801,
+        "elapsedUnionMs": 166.801,
+        "threadCpuLowerMs": 166.341,
+        "threadCpuUpperMs": 166.341
+      },
+      {
+        "label": "licensed-tree-branches: shared wind",
+        "slices": 2,
+        "elapsedSumMs": 159.83,
+        "elapsedUnionMs": 159.83,
+        "threadCpuLowerMs": 159.237,
+        "threadCpuUpperMs": 159.237
+      },
+      {
+        "label": "travel-worn-road-asphalt",
+        "slices": 2,
+        "elapsedSumMs": 159.59,
+        "elapsedUnionMs": 159.59,
+        "threadCpuLowerMs": 159.192,
+        "threadCpuUpperMs": 159.192
+      },
+      {
+        "label": "licensed-tree-trunk: shared wind",
+        "slices": 2,
+        "elapsedSumMs": 158.747,
+        "elapsedUnionMs": 158.747
+      },
+      {
+        "label": "carconcept-Paint 2 Carmine",
+        "slices": 2,
+        "elapsedSumMs": 158.445,
+        "elapsedUnionMs": 158.445,
+        "threadCpuLowerMs": 158.028,
+        "threadCpuUpperMs": 158.028
+      },
+      {
+        "label": "carconcept-Interior 3 Carmine",
+        "slices": 2,
+        "elapsedSumMs": 157.957,
+        "elapsedUnionMs": 157.957,
+        "threadCpuLowerMs": 153.11,
+        "threadCpuUpperMs": 153.11
+      },
+      {
+        "label": "weathered-workshop-corrugated-iron",
+        "slices": 2,
+        "elapsedSumMs": 156.927,
+        "elapsedUnionMs": 156.927,
+        "threadCpuLowerMs": 156.439,
+        "threadCpuUpperMs": 156.439
+      },
+      {
+        "label": "MI_vehVan_vehicle01_19_m_veh_glass_inner",
+        "slices": 2,
+        "elapsedSumMs": 154.208,
+        "elapsedUnionMs": 154.208,
+        "threadCpuLowerMs": 153.93,
+        "threadCpuUpperMs": 153.93
+      },
+      {
+        "label": "intertidal-rock_07",
+        "slices": 2,
+        "elapsedSumMs": 149.395,
+        "elapsedUnionMs": 149.395,
+        "threadCpuLowerMs": 147.81,
+        "threadCpuUpperMs": 147.81
+      },
+      {
+        "label": "carconcept-Brake",
+        "slices": 2,
+        "elapsedSumMs": 148.139,
+        "elapsedUnionMs": 148.139,
+        "threadCpuLowerMs": 145.203,
+        "threadCpuUpperMs": 145.203
+      },
+      {
+        "label": "intertidal-coast_rocks_05",
+        "slices": 2,
+        "elapsedSumMs": 147.498,
+        "elapsedUnionMs": 147.498,
+        "threadCpuLowerMs": 146.453,
+        "threadCpuUpperMs": 146.453
+      },
+      {
+        "label": "MI_vehVan_vehicle09_15_m_veh_tire",
+        "slices": 2,
+        "elapsedSumMs": 145.107,
+        "elapsedUnionMs": 145.107,
+        "threadCpuLowerMs": 144.85,
+        "threadCpuUpperMs": 144.85
+      },
+      {
+        "label": "cut-asphalt-edge",
+        "slices": 1,
+        "elapsedSumMs": 144.656,
+        "elapsedUnionMs": 144.656
+      },
+      {
+        "label": "BIOTA thin leaf (grass, 160 micrometres)",
+        "slices": 2,
+        "elapsedSumMs": 143.539,
+        "elapsedUnionMs": 143.539,
+        "threadCpuLowerMs": 142.993,
+        "threadCpuUpperMs": 142.993
+      },
+      {
+        "label": "carconcept-Disc",
+        "slices": 2,
+        "elapsedSumMs": 143.52,
+        "elapsedUnionMs": 143.52,
+        "threadCpuLowerMs": 139.391,
+        "threadCpuUpperMs": 139.391
+      },
+      {
+        "label": "MI_vehCar_vehicle02_9_m_veh_undercar",
+        "slices": 2,
+        "elapsedSumMs": 143.098,
+        "elapsedUnionMs": 143.098,
+        "threadCpuLowerMs": 140.752,
+        "threadCpuUpperMs": 140.752
+      },
+      {
+        "label": "carconcept-Tiretread",
+        "slices": 2,
+        "elapsedSumMs": 141.856,
+        "elapsedUnionMs": 141.856,
+        "threadCpuLowerMs": 137.949,
+        "threadCpuUpperMs": 137.949
+      },
+      {
+        "label": "road-aggregate-repairs",
+        "slices": 2,
+        "elapsedSumMs": 141.17,
+        "elapsedUnionMs": 141.17,
+        "threadCpuLowerMs": 140.825,
+        "threadCpuUpperMs": 140.825
+      },
+      {
+        "label": "original-wood",
+        "slices": 2,
+        "elapsedSumMs": 140.379,
+        "elapsedUnionMs": 140.379,
+        "threadCpuLowerMs": 139.904,
+        "threadCpuUpperMs": 139.904
+      },
+      {
+        "label": "turnaround-road-asphalt",
+        "slices": 2,
+        "elapsedSumMs": 139.86,
+        "elapsedUnionMs": 139.86,
+        "threadCpuLowerMs": 139.546,
+        "threadCpuUpperMs": 139.546
+      },
+      {
+        "label": "deposited-leaf-litter-turf",
+        "slices": 2,
+        "elapsedSumMs": 138.362,
+        "elapsedUnionMs": 138.362,
+        "threadCpuLowerMs": 137.886,
+        "threadCpuUpperMs": 137.886
+      },
+      {
+        "label": "carconcept-Mechanical",
+        "slices": 2,
+        "elapsedSumMs": 137.498,
+        "elapsedUnionMs": 137.498,
+        "threadCpuLowerMs": 137.1,
+        "threadCpuUpperMs": 137.1
+      },
+      {
+        "label": "MI_vehVan_vehicle09_10_m_veh_light",
+        "slices": 2,
+        "elapsedSumMs": 137.486,
+        "elapsedUnionMs": 137.486,
+        "threadCpuLowerMs": 137.095,
+        "threadCpuUpperMs": 137.095
+      },
+      {
+        "label": "carconcept-License",
+        "slices": 2,
+        "elapsedSumMs": 136.57,
+        "elapsedUnionMs": 136.57,
+        "threadCpuLowerMs": 134.952,
+        "threadCpuUpperMs": 134.952
+      },
+      {
+        "label": "MI_vehVan_vehicle09_13_m_veh_plastic_matte",
+        "slices": 2,
+        "elapsedSumMs": 134.232,
+        "elapsedUnionMs": 134.232,
+        "threadCpuLowerMs": 133.856,
+        "threadCpuUpperMs": 133.856
+      },
+      {
+        "label": "outlying-salt-pine-and-live-oak",
+        "slices": 2,
+        "elapsedSumMs": 133.631,
+        "elapsedUnionMs": 133.631,
+        "threadCpuLowerMs": 133.162,
+        "threadCpuUpperMs": 133.162
+      },
+      {
+        "label": "worn-edge-line",
+        "slices": 2,
+        "elapsedSumMs": 132.521,
+        "elapsedUnionMs": 132.521,
+        "threadCpuLowerMs": 132.159,
+        "threadCpuUpperMs": 132.159
+      },
+      {
+        "label": "outer-key-apartment-facade-2",
+        "slices": 2,
+        "elapsedSumMs": 130.582,
+        "elapsedUnionMs": 130.582
+      },
+      {
+        "label": "outlying-weathered-tin",
+        "slices": 2,
+        "elapsedSumMs": 90.906,
+        "elapsedUnionMs": 90.906
+      },
+      {
+        "label": "SSGI",
+        "slices": 2,
+        "elapsedSumMs": 62.187,
+        "elapsedUnionMs": 62.187,
+        "threadCpuLowerMs": 61.253,
+        "threadCpuUpperMs": 61.253
+      },
+      {
+        "label": "Bloom_separable",
+        "slices": 6,
+        "elapsedSumMs": 56.825,
+        "elapsedUnionMs": 56.825,
+        "threadCpuLowerMs": 56.627,
+        "threadCpuUpperMs": 56.627
+      },
+      {
+        "label": "sedan-contact-occlusion",
+        "slices": 2,
+        "elapsedSumMs": 38.388,
+        "elapsedUnionMs": 38.388,
+        "threadCpuLowerMs": 38.231,
+        "threadCpuUpperMs": 38.231
+      },
+      {
+        "label": "TRAA.resolve",
+        "slices": 2,
+        "elapsedSumMs": 37.585,
+        "elapsedUnionMs": 37.585,
+        "threadCpuLowerMs": 37.314,
+        "threadCpuUpperMs": 37.314
+      },
+      {
+        "label": "NodeMaterial",
+        "slices": 2,
+        "elapsedSumMs": 25.704,
+        "elapsedUnionMs": 25.704,
+        "threadCpuLowerMs": 25.622,
+        "threadCpuUpperMs": 25.622
+      },
+      {
+        "label": "RTT",
+        "slices": 4,
+        "elapsedSumMs": 25.121,
+        "elapsedUnionMs": 25.121,
+        "threadCpuLowerMs": 25.023,
+        "threadCpuUpperMs": 25.023
+      },
+      {
+        "label": "intertidal-rock_09",
+        "slices": 1,
+        "elapsedSumMs": 20.529,
+        "elapsedUnionMs": 20.529,
+        "threadCpuLowerMs": 19.868,
+        "threadCpuUpperMs": 19.868
+      },
+      {
+        "label": "Bloom_comp",
+        "slices": 2,
+        "elapsedSumMs": 19.538,
+        "elapsedUnionMs": 19.538,
+        "threadCpuLowerMs": 19.477,
+        "threadCpuUpperMs": 19.477
+      },
+      {
+        "label": "PostProcessing",
+        "slices": 2,
+        "elapsedSumMs": 14.917,
+        "elapsedUnionMs": 14.917,
+        "threadCpuLowerMs": 14.863,
+        "threadCpuUpperMs": 14.863
+      },
+      {
+        "label": "Bloom_highPass",
+        "slices": 2,
+        "elapsedSumMs": 12.763,
+        "elapsedUnionMs": 12.763,
+        "threadCpuLowerMs": 12.71,
+        "threadCpuUpperMs": 12.71
+      }
+    ],
+    "spanMs": 18149.6,
+    "classes": {
+      "dawnDecoder": {
+        "slices": 367,
+        "elapsedSumMs": 18034.09,
+        "elapsedUnionMs": 18034.09
+      },
+      "nativeRenderPipeline": {
+        "slices": 212,
+        "elapsedSumMs": 16979.1,
+        "elapsedUnionMs": 16979.1
+      },
+      "d3d12ShaderCompilation": {
+        "slices": 393,
+        "elapsedSumMs": 16850.29,
+        "elapsedUnionMs": 16850.29
+      },
+      "dxcShaderCompiler": {
+        "slices": 277,
+        "elapsedSumMs": 15517.087,
+        "elapsedUnionMs": 15517.087
+      },
+      "nativeShaderModule": {
+        "slices": 267,
+        "elapsedSumMs": 815.022,
+        "elapsedUnionMs": 815.022
+      },
+      "hlslGeneration": {
+        "slices": 276,
+        "elapsedSumMs": 1264.837,
+        "elapsedUnionMs": 1264.837
+      },
+      "nativeQueueSubmit": {
+        "slices": 277,
+        "elapsedSumMs": 32.082,
+        "elapsedUnionMs": 32.082
+      },
+      "nativeD3D12CommandRecording": {
+        "slices": 133,
+        "elapsedSumMs": 10.188,
+        "elapsedUnionMs": 10.188
+      }
+    },
+    "explicitShadowLabel": {
+      "slices": 56,
+      "elapsedSumMs": 1329.041,
+      "elapsedUnionMs": 1329.041
+    },
+    "pipelineLabels": [
+      [
+        "renderPipeline_ShadowMaterial_1282",
+        39
+      ],
+      [
+        "renderPipeline_MeshStandardNodeMaterial_856",
+        20
+      ],
+      [
+        "renderPipeline_ShadowMaterial_1283",
+        17
+      ],
+      [
+        "renderPipeline_BIOTA thin leaf (feather-palm, 280 micrometres)_858",
+        8
+      ],
+      [
+        "renderPipeline_BIOTA thin leaf (broadleaf, 230 micrometres)_863",
+        7
+      ],
+      [
+        "renderPipeline_MeshStandardNodeMaterial_844",
+        7
+      ],
+      [
+        "renderPipeline_MeshStandardNodeMaterial_862",
+        6
+      ],
+      [
+        "renderPipeline_BIOTA thin leaf (fan-palm, 320 micrometres)_859",
+        6
+      ],
+      [
+        "renderPipeline_BIOTA thin leaf (sea-grape, 420 micrometres)_860",
+        4
+      ],
+      [
+        "renderPipeline_Grass Medium 02 photographic blades_865",
+        3
+      ],
+      [
+        "renderPipeline_BIOTA thin leaf (broadleaf, 230 micrometres)_857",
+        2
+      ],
+      [
+        "renderPipeline_graded-gravel-pavement-transition_72",
+        2
+      ],
+      [
+        "renderPipeline_driver-tinted-lenses_344",
+        2
+      ],
+      [
+        "renderPipeline_MeshPhysicalMaterial_881",
+        2
+      ],
+      [
+        "renderPipeline_Shoreline foam_893",
+        2
+      ]
+    ],
+    "largestNames": [
+      {
+        "name": "Scheduler::RunTask",
+        "slices": 269,
+        "elapsedSumMs": 18145.662,
+        "elapsedUnionMs": 18145.662,
+        "threadCpuLowerMs": 17875.394,
+        "threadCpuUpperMs": 17877.824
+      },
+      {
+        "name": "GpuChannel::ExecuteDeferredRequest",
+        "slices": 176,
+        "elapsedSumMs": 18097.726,
+        "elapsedUnionMs": 18097.726,
+        "threadCpuLowerMs": 17846.27,
+        "threadCpuUpperMs": 17848.695
+      },
+      {
+        "name": "CommandBuffer::Flush",
+        "slices": 159,
+        "elapsedSumMs": 18093.341,
+        "elapsedUnionMs": 18093.341,
+        "threadCpuLowerMs": 17842.368,
+        "threadCpuUpperMs": 17844.788
+      },
+      {
+        "name": "CommandBufferStub::OnAsyncFlush",
+        "slices": 159,
+        "elapsedSumMs": 18093.123,
+        "elapsedUnionMs": 18093.123,
+        "threadCpuLowerMs": 17842.294,
+        "threadCpuUpperMs": 17844.712
+      },
+      {
+        "name": "CommandBufferService:PutChanged",
+        "slices": 159,
+        "elapsedSumMs": 18092.435,
+        "elapsedUnionMs": 18092.435,
+        "threadCpuLowerMs": 17841.918,
+        "threadCpuUpperMs": 17844.332
+      },
+      {
+        "name": "WebGPU",
+        "slices": 102,
+        "elapsedSumMs": 18052.092,
+        "elapsedUnionMs": 18052.092,
+        "threadCpuLowerMs": 17806.029,
+        "threadCpuUpperMs": 17808.452
+      },
+      {
+        "name": "DawnCommands",
+        "slices": 367,
+        "elapsedSumMs": 18034.636,
+        "elapsedUnionMs": 18034.636
+      },
+      {
+        "name": "WebGPUDecoderImpl::HandleDawnCommands",
+        "slices": 367,
+        "elapsedSumMs": 18034.09,
+        "elapsedUnionMs": 18034.09
+      },
+      {
+        "name": "DeviceBase::APICreateRenderPipeline",
+        "slices": 212,
+        "elapsedSumMs": 16979.1,
+        "elapsedUnionMs": 16979.1
+      },
+      {
+        "name": "ShaderModuleD3D12::Compile",
+        "slices": 393,
+        "elapsedSumMs": 16850.29,
+        "elapsedUnionMs": 16850.29
+      },
+      {
+        "name": "CompileShaderDXC",
+        "slices": 277,
+        "elapsedSumMs": 15517.087,
+        "elapsedUnionMs": 15517.087
+      },
+      {
+        "name": "tint::hlsl::writer::Generate",
+        "slices": 276,
+        "elapsedSumMs": 1264.837,
+        "elapsedUnionMs": 1264.837
+      },
+      {
+        "name": "DeviceBase::APICreateShaderModule",
+        "slices": 267,
+        "elapsedSumMs": 815.022,
+        "elapsedUnionMs": 815.022
+      },
+      {
+        "name": "RendererMainThread",
+        "slices": 58,
+        "elapsedSumMs": 41.871,
+        "elapsedUnionMs": 41.871,
+        "threadCpuLowerMs": 36.774,
+        "threadCpuUpperMs": 36.774
+      },
+      {
+        "name": "RasterDecoderImpl::DoWritePixelsINTERNAL",
+        "slices": 46,
+        "elapsedSumMs": 38.455,
+        "elapsedUnionMs": 38.455,
+        "threadCpuLowerMs": 34.51,
+        "threadCpuUpperMs": 34.51
+      },
+      {
+        "name": "Queue::Submit",
+        "slices": 277,
+        "elapsedSumMs": 32.082,
+        "elapsedUnionMs": 32.082
+      },
+      {
+        "name": "WinVSyncProvider::GetVSyncIntervalIfAvailable",
+        "slices": 1089,
+        "elapsedSumMs": 31.667,
+        "elapsedUnionMs": 31.667
+      },
+      {
+        "name": "DXGISwapChainImageBacking::Present",
+        "slices": 92,
+        "elapsedSumMs": 30.122,
+        "elapsedUnionMs": 30.122,
+        "threadCpuLowerMs": 15.409,
+        "threadCpuUpperMs": 15.409
+      },
+      {
+        "name": "CommandBufferD3D11::RecordCommands",
+        "slices": 144,
+        "elapsedSumMs": 12.237,
+        "elapsedUnionMs": 12.237
+      },
+      {
+        "name": "CommandBufferD3D12::RecordCommands",
+        "slices": 133,
+        "elapsedSumMs": 10.188,
+        "elapsedUnionMs": 10.188
+      },
+      {
+        "name": "D3D11Device::SignalFence",
+        "slices": 41,
+        "elapsedSumMs": 5.937,
+        "elapsedUnionMs": 5.937,
+        "threadCpuLowerMs": 3.22,
+        "threadCpuUpperMs": 3.22
+      },
+      {
+        "name": "GraphiteSharedContext::ForceSubmit",
+        "slices": 13,
+        "elapsedSumMs": 4.743,
+        "elapsedUnionMs": 4.743,
+        "threadCpuLowerMs": 2.169,
+        "threadCpuUpperMs": 2.169
+      },
+      {
+        "name": "DawnSharedContext::FlushD3D11Commands",
+        "slices": 13,
+        "elapsedSumMs": 3.452,
+        "elapsedUnionMs": 3.452,
+        "threadCpuLowerMs": 0.956,
+        "threadCpuUpperMs": 0.956
+      },
+      {
+        "name": "DawnServiceSerializer::Flush",
+        "slices": 290,
+        "elapsedSumMs": 2.713,
+        "elapsedUnionMs": 2.713,
+        "threadCpuLowerMs": 2.173,
+        "threadCpuUpperMs": 2.173
+      },
+      {
+        "name": "D3D12Device::SignalFence",
+        "slices": 305,
+        "elapsedSumMs": 2.545,
+        "elapsedUnionMs": 2.545
+      },
+      {
+        "name": "SharedImageStub::OnCreateSharedImage",
+        "slices": 13,
+        "elapsedSumMs": 2.513,
+        "elapsedUnionMs": 2.513,
+        "threadCpuLowerMs": 2.397,
+        "threadCpuUpperMs": 2.397
+      },
+      {
+        "name": "WebGPUDecoderImpl::PerformPollingWork",
+        "slices": 370,
+        "elapsedSumMs": 1.732,
+        "elapsedUnionMs": 1.732
+      },
+      {
+        "name": "DCompPresenter::Present",
+        "slices": 92,
+        "elapsedSumMs": 1.471,
+        "elapsedUnionMs": 1.471,
+        "threadCpuLowerMs": 1.33,
+        "threadCpuUpperMs": 1.33
+      },
+      {
+        "name": "Queue::ValidateSubmit",
+        "slices": 127,
+        "elapsedSumMs": 1.315,
+        "elapsedUnionMs": 1.315
+      },
+      {
+        "name": "DCompPresenter::CheckPendingFrames",
+        "slices": 598,
+        "elapsedSumMs": 0.993,
+        "elapsedUnionMs": 0.993
+      }
+    ]
+  },
+  "shadowVertexSourceCalls": 266,
+  "distinctExactShadowVertexSources": 266,
+  "shadowStagePairCalls": 282,
+  "distinctExactShadowStagePairs": 267,
+  "psoHistograms": {
+    "before": {
+      "histograms": []
+    },
+    "after": {
+      "histograms": []
+    }
+  },
+  "limits": "Native trace event durations are elapsed intervals in the GPU service process. They can include blocking. Nested or cross-thread events overlap. Shadow label sums apply only to explicit pipeline labels. Source equalities exclude specialization and pipeline state. Whole-navigation histograms are a secondary control."
+}

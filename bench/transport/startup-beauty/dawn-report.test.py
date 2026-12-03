@@ -46,6 +46,18 @@ class NativeTiming(unittest.TestCase):
         self.assertEqual(group["threadCpuLowerMs"],10)
         self.assertEqual(group["threadCpuUpperMs"],11)
 
+    def test_compiler_must_be_contained_in_its_actual_thread_and_pipeline(self):
+        origin={"pid":2,"tid":0,"ph":"X","cat":"gpu.dawn","args":{}}
+        self.events += [{**origin,"name":"ShaderModuleD3D12::Compile","ts":40000,"dur":20000},
+                        {**origin,"name":"CompileShaderDXC","ts":48000,"dur":8000},
+                        {**origin,"tid":5,"name":"CompileShaderDXC","ts":50000,"dur":2000}]
+        result=analyzer.analyze(self.rec,self.events)
+        full=result["firstBeauty"]
+        self.assertEqual(full["dxcInsideD3D12"]["elapsedUnionMs"],8)
+        self.assertEqual(full["dxcWithOneNativePipelineParent"],1)
+        self.assertEqual(full["dxcByPipelineLabel"][0]["label"],"ShadowMaterial")
+        self.assertEqual(result["afterFence"]["dxcInsideD3D12"]["elapsedUnionMs"],1)
+
     def test_unregistered_anchors_and_missing_capture(self):
         events=deepcopy(self.events)
         events[2]["ts"]+=3500
