@@ -1,7 +1,7 @@
 import { bedWeight } from '../world/bank-bed';
 import { bankGround } from '../world/bank-ground';
 import { bankRunners, workshopRunners } from './bank-runners';
-import { buildDuneVines, DUNE_VINE_SEED } from './dune-vines';
+import { buildDuneVines, duneVinePigment, DUNE_VINE_SEED } from './dune-vines';
 import { bankDeposits, workshopFloorWeight } from '../world/woodland-footprint';
 import { runnerGeometry, stationSurroundings } from './station-surroundings';
 import {
@@ -329,8 +329,9 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
     return density.extent<.03 || plant.scale>density.extent*(.90+.22*(1-density.cover));
   }
   const duneVines = gradedTerrain.length ? buildDuneVines(layout, renderedGround) : undefined;
-  const duneVineMaterial = duneVines?.roots.length
-    ? new ThinLeafMaterial({ ...leafParameters, roughness: .66, specularIntensity: .4 }, .00053, 'sea-grape')
+  const duneVineMap = duneVines?.roots.length ? duneVinePigment() : undefined;
+  const duneVineMaterial = duneVineMap
+    ? new ThinLeafMaterial({ ...leafParameters, map: duneVineMap, roughness: .66, specularIntensity: .4 }, .00053, 'sea-grape')
     : undefined;
   if (duneVineMaterial && duneVines) {
     duneVineMaterial.positionNode = windPosition(true);
@@ -446,6 +447,6 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
       previousClock.value = clock.value; previousWind.value = wind.value;
       clock.value = environment.time; wind.value = environment.wind;
     },
-    dispose() { photographicVerge?.material.dispose(); duneVineMaterial?.dispose(); for (const geometry of new Set(meshes.map(m => m.geometry))) geometry.dispose(); meshes.forEach(m => m.dispose()); stationLeaves.dispose(); stationBark.dispose(); oakBarkMaterial.map?.dispose(); oakBarkMaterial.dispose(); barkMaterial.map?.dispose(); oakTexture?.dispose(); grapeTexture?.dispose(); palmTexture?.dispose(); fanMaterial.dispose(); detailedTrees.textures.forEach(t => t.dispose()); detailedTrees.materials.forEach(m => m.dispose()); barkMaterial.dispose(); leafMaterial.dispose(); palmMaterial.dispose(); grapeMaterial.dispose(); grassMaterial.dispose(); },
+    dispose() { photographicVerge?.material.dispose(); duneVineMap?.dispose(); duneVineMaterial?.dispose(); for (const geometry of new Set(meshes.map(m => m.geometry))) geometry.dispose(); meshes.forEach(m => m.dispose()); stationLeaves.dispose(); stationBark.dispose(); oakBarkMaterial.map?.dispose(); oakBarkMaterial.dispose(); barkMaterial.map?.dispose(); oakTexture?.dispose(); grapeTexture?.dispose(); palmTexture?.dispose(); fanMaterial.dispose(); detailedTrees.textures.forEach(t => t.dispose()); detailedTrees.materials.forEach(m => m.dispose()); barkMaterial.dispose(); leafMaterial.dispose(); palmMaterial.dispose(); grapeMaterial.dispose(); grassMaterial.dispose(); },
   };
 }

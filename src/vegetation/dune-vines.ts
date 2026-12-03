@@ -1,4 +1,4 @@
-import { Color, Vector3 } from 'three';
+import { Color, DataTexture, LinearFilter, LinearMipmapLinearFilter, LinearSRGBColorSpace, RGBAFormat, Vector3 } from 'three';
 import type { WorldLayout } from '../core/types';
 import { seededRandom } from '../core/random';
 import { footpathDistance } from '../world/footpath';
@@ -21,6 +21,38 @@ const NEW = new Color('#758744');
 const OLD = new Color('#676d39');
 const STEM = new Color('#705542');
 
+/** Neutral, linear pigment modulation. Vascular detail is authored for this leaf outline. */
+export function duneVinePigment() {
+  const size = 96, data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = (x + .5) / size, v = ((y + .5) / size - .04) / .92;
+    const offset = 4 * (y * size + x);
+    data.fill(255, offset, offset + 4);
+    if (u >= .73) continue; // The runner and petiole sample the neutral atlas column.
+    const side = Math.abs((u - .015) / .70 * 1.04 - .52);
+    const midrib = Math.exp(-((side / Math.max(.006, .011 - .007 * v)) ** 2)) * (.75 - .4 * v);
+    let veins = 0;
+    for (const origin of [.16, .30, .44, .59, .72]) {
+      const along = v - origin - side * .48 + side * side * .36;
+      veins += Math.exp(-((along / .008) ** 2)) * Math.max(0, 1 - 1.4 * side);
+    }
+    const mottling = Math.sin(x * .18 + Math.sin(y * .12)) * Math.cos(y * .25 - x * .09)
+      + Math.sin(x * .83 - y * 1.06) * .32;
+    const value = Math.min(1, .89 + .18 * midrib + .047 * veins + .033 * mottling);
+    data[offset] = Math.round(255 * Math.min(1, value + .020 * midrib));
+    data[offset + 1] = Math.round(255 * value);
+    data[offset + 2] = Math.round(255 * Math.min(1, value - .015 * midrib));
+  }
+  const texture = new DataTexture(data, size, size, RGBAFormat);
+  texture.name = 'Original railroad vine leaf pigment';
+  texture.colorSpace = LinearSRGBColorSpace;
+  texture.minFilter = LinearMipmapLinearFilter;
+  texture.magFilter = LinearFilter;
+  texture.generateMipmaps = true;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 type Ground = (x: number, z: number) => number;
 
 function addPetiole(geometry: PlantGeometry, node: Vector3, blade: Vector3, color: Color) {
@@ -31,6 +63,7 @@ function addPetiole(geometry: PlantGeometry, node: Vector3, blade: Vector3, colo
   geometry.bends.fill(0, first, first + 4);
   geometry.bends.fill(.15, first + 4, first + 8);
   geometry.bends.fill(.32, first + 8);
+  for (let i = first; i < geometry.positions.length / 3; i++) geometry.uvs[2 * i] = .86;
 }
 
 function addBlade(
@@ -51,7 +84,7 @@ function addBlade(
   const edgeColor = color.clone().multiplyScalar(.84);
   const ribColor = color.clone().lerp(NEW, .22);
   const add = (side: number, fraction: number, pigment: Color) => {
-    const index = geometry.vertex(point(side, fraction), pigment, side + .5, fraction);
+    const index = geometry.vertex(point(side, fraction), pigment, .015 + .70 * (side + .52) / 1.04, .04 + .92 * fraction);
     geometry.bends[index] = .32 + .35 * fraction;
     return index;
   };
@@ -141,6 +174,7 @@ export function buildDuneVines(layout: WorldLayout, ground: Ground) {
           const first = geometry.positions.length / 3;
           geometry.tube(runner, runner.map((_, index) => .0032 - .0014 * index / (runner.length - 1)), STEM, 4);
           geometry.bends.fill(0, first);
+          for (let i = first; i < geometry.positions.length / 3; i++) geometry.uvs[2 * i] = .86;
         }
       }
     }

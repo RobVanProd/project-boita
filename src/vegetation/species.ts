@@ -266,18 +266,53 @@ export function makeVergeRosette() {
   return plant.build();
 }
 
+function curvedDuneGrass(random: () => number) {
+  const grass = new PlantGeometry(.85);
+  const living = new Color('#647441'), newLeaf = new Color('#7d8850');
+  const dry = new Color('#978356');
+  for (let i = 0; i < 6; i++) {
+    const angle = i * Math.PI / 3 + (random() - .5) * .7;
+    const dx = Math.cos(angle), dz = Math.sin(angle);
+    const x = (random() - .5) * .09, z = (random() - .5) * .09;
+    const height = .36 + random() * .44, reach = .11 + random() * .31;
+    const drop = .07 + random() * .16, twist = (random() - .5) * 1.45;
+    const width = .0067 + random() * .0025;
+    const leaf = living.clone().lerp(newLeaf, random() * .78);
+    const dead = random() < .3 ? .62 : .18;
+    const pairs = [[0, .36], [.37, 1], [.70, .72]] as const;
+    const at = (t: number) => new Vector3(x + dx * reach * t * t,
+      height * (t - drop * t * t * t), z + dz * reach * t * t);
+    const first = grass.positions.length / 3;
+    for (const [t, taper] of pairs) {
+      const centre = at(t), roll = twist * Math.sin(t * Math.PI * .8);
+      const side = new Vector3(-dz * Math.cos(roll), Math.sin(roll), dx * Math.cos(roll))
+        .multiplyScalar(width * taper);
+      const pigment = leaf.clone().lerp(dry, dead * t * t).multiplyScalar(.74 + .26 * Math.min(1, t * 3));
+      grass.vertex(centre.clone().add(side), pigment, 0, t);
+      grass.vertex(centre.clone().sub(side), pigment, 1, t);
+    }
+    const tip = grass.vertex(at(1), leaf.clone().lerp(dry, dead), .5, 1);
+    for (let j = 0; j < 4; j += 2) {
+      const k = first + j;
+      grass.indices.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
+    }
+    grass.indices.push(first + 4, first + 5, tip);
+  }
+  return grass.build();
+}
+
 export function makeGrass(seed: number, tall = false) {
-  const random = seededRandom(seed), h = tall ? .85 : .30;
-  const plant = new PlantGeometry(h);
-  const colors = tall ? ['#7b8251', '#6b774a', '#99945e'] : ['#566b3d', '#6e7c45', '#485f37'];
-  const count = tall ? 10 : 6;
-  for (let i = 0; i < count; i++) {
+  const random = seededRandom(seed);
+  if (tall) return curvedDuneGrass(random);
+  const h = .30, plant = new PlantGeometry(h);
+  const colors = ['#566b3d', '#6e7c45', '#485f37'];
+  for (let i = 0; i < 6; i++) {
     const a = random() * Math.PI * 2;
     const base = new Vector3((random() - .5) * .25, 0, (random() - .5) * .25);
     const lean = h * (.25 + random() * .34);
     const tip = base.clone().add(new Vector3(Math.cos(a) * lean, h * (.56 + random() * .44), Math.sin(a) * lean));
-    // Full blade widths remain 10–19 mm; coverage comes from stems per square metre.
-    plant.blade(base, tip, .005 + random() * (tall ? .0045 : .003), new Color(colors[i % colors.length]));
+    // Full blade widths remain 10–16 mm; coverage comes from stems per square metre.
+    plant.blade(base, tip, .005 + random() * .003, new Color(colors[i % colors.length]));
   }
   return plant.build();
 }
