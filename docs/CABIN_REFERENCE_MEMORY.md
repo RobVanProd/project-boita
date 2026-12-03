@@ -22,4 +22,26 @@ The first operational option is to free enough system commit to open this exact 
 
 The byte replay identifies an opportunity for a reader that shares identical read-only arrays. Ordinary Blender resolves each stored mesh at load time. A smaller archive alone therefore cannot demonstrate lower peak render memory. Peak memory also includes decoded images, dependency-graph evaluation, render-side geometry and acceleration structures. The recorded process samples do not isolate allocations for those stages.
 
+### Preserving separately posed canopy meshes
+
+The native copy experiment groups meshes only when dimensions, topology, complete material-slot identities, attribute schema and every non-writable attribute match. A compatible template supplies the shared layers. Each new mesh receives the original’s exact posed positions, packed split normals and remaining distinct layers. Only six candidate pairs had all recorded values equal. The 175 eligible children across 38 classes contain 758.01 MiB of counted arrays. Their distinct layers require 188.28 MiB, leaving **569.73 MiB of potentially shareable payload**. Blender describes copy-on-write sharing and the distinction between read-only and mutable access in its [developer documentation](https://developer.blender.org/docs/features/core/implicit_sharing/).
+
+Six real source-pair tests cover every observed combination of differing layers. Blender 5.2.1 LTS copied the templates, restored the original child data and serialized each output separately. A second process inspected the native files and compared all 82 layer and face-offset payloads with the original hashes. All six preserved geometry dimensions, material slots and every byte of those payloads. The largest case included 64,320 posed vertices. This process took 2.5 seconds and peaked at 286.18 MiB private. Geometry validation applies to the tested meshes. Full-street peak memory and Cycles lighting still require independent measurements. [Per-case measurements](media/cabin-street/reference-mesh-sharing.json)
+
+```powershell
+python bench/transport/cabin-aperture/plan-shared-meshes.py $frozenStreetBlend $localRecipe
+& $blender --background --factory-startup -t 1 --python-exit-code 1 --python bench/transport/cabin-aperture/check-shared-meshes.py -- $frozenStreetBlend $localRecipe $privateOutput
+python bench/transport/cabin-aperture/verify-shared-meshes.py $localRecipe $privateOutput
+```
+
+Keep the generated recipe and native mesh files with the private source assets. Public evidence contains aggregate measurements and fingerprints. The opt-in `--mesh-share-plan` on the cabin reference runner checks scene object bindings, transforms, mesh dimensions, material slots and relevant mesh settings before a render. The ordinary reference path is the control.
+
+The first real object-level check rejected a copy whose native render metadata differed. The source pair had different cached automatic generated-texture centers and extents. Matching triangle and attribute bytes alone had missed this. The revised installer restores the child's cached texture-space center, size and automatic/manual flag before repeating the check. The first retry was interrupted by the host guard after 1.8 seconds. Available system commit fell from 4.021 to 0.649 GiB while Blender itself held 0.22 GiB private. No binding or allocation result was produced. This corrected case and its full-street lighting remain open.
+
+Once admitted, the following test loads 12 genuine source objects, compares their bindings and transforms, then measures a twelve-copy allocation control on identical geometry. The local supervisor used a 512 MiB private process cap and a 1 GiB minimum available system commit and physical RAM. After the corrected object control, compare the full intact compact CPU direct component against the original at both 1,024-sample seeds before any emission subtraction.
+
+```powershell
+& $blender --background --factory-startup -t 1 --python-exit-code 1 --python bench/transport/cabin-aperture/check-shared-memory.py -- $frozenStreetBlend $localRecipe $privateMemoryOutput
+```
+
 A second option would spatially chunk the original world for ray tracing. Each chunk must retain exact posed vertex positions, triangle identities, UVs, split normals and material assignments. At every ray segment, a renderer would compare intersections from **all** eligible chunks before shading the nearest hit. A deterministic source-ID tie-break resolves coincident hits. The renderer must continue cutout and optical transmission along the same path and repeat that search for subsequent bounces. Independently shading each chunk would lose occlusion and light exchange across boundaries. This would be a new backend requiring registered direct, bounce and transparent-material equivalence checks before using it to attribute cabin lighting errors.

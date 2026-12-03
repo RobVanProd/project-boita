@@ -23,6 +23,7 @@ p.add_argument("--public",type=Path,default=Path("public"))
 p.add_argument("--absorb-opaque-hero",type=Path,metavar="POSED_DONOR_MANIFEST")
 p.add_argument("--device",choices=["CPU","HIP"],default="CPU")
 p.add_argument("--compact-bvh",action="store_true",help="Use the compact Cycles acceleration structure without changing scene data.")
+p.add_argument("--mesh-share-plan",type=Path,help="Reconstruct registered posed meshes using a compatible native Blender mesh copy before rendering.")
 p.add_argument("--samples",type=int,default=1024)
 p.add_argument("--seeds",type=int,nargs="+",default=[17])
 p.add_argument("--threads",type=int,default=2)
@@ -144,6 +145,10 @@ else:
         # imported street while setting up the small receiver chart.
         bpy.context.preferences.edit.use_global_undo=False
     bpy.ops.wm.open_mainfile(filepath=str(worldfile.resolve()),load_ui=False,use_scripts=False)
+    if a.mesh_share_plan:
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
+        from shared_meshes import install
+        mesh_share_receipt=install(bpy,bpy.context.scene,a.mesh_share_plan,blendsha)
     missing=[im.name for im in bpy.data.images if im.source=="FILE" and im.filepath and not im.packed_file and not Path(bpy.path.abspath(im.filepath)).is_file()]
     if missing:raise ValueError("Missing donor textures "+str(missing[:5]))
     restored=restore_generated(a.world,lighting_source(Path(cache["fixture"]),a.public))
@@ -165,6 +170,7 @@ else:
     for m in mats:clear_sheet(m)
     source=dict(worldSHA256=blendsha,textureHashes=restored,glassMaterials=sorted(m.name for m in mats),glassObjects=names,
         donorSHA256=cache["proof"]["contentSHA256"],registeredPhase=42)
+    if a.mesh_share_plan:source["meshSharing"]=mesh_share_receipt
     if a.absorb_opaque_hero:
         sys.path.insert(0,str(Path(__file__).resolve().parent))
         from bounce_control import absorb_hero

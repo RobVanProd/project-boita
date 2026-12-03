@@ -1,0 +1,162 @@
+{
+  "frozenWorldSHA256": "bc7216fa573f8804647f49f74ed6b2d24f9d4af5c42bba88a230c02572280d4c",
+  "frozenNativeFingerprint": "Blender 5.2.1 LTS 9e2066aef7ef",
+  "classes": 38,
+  "compatibleChildren": 175,
+  "plannedShareableBytes": 597404715,
+  "originalMeshPayloadBytes": 794832315,
+  "plannedShareableBytesByLayer": {
+    ".corner_edge": 81219180,
+    ".corner_vert": 81219180,
+    ".edge_verts": 117564496,
+    ".select_edge": 175,
+    ".select_poly": 6768265,
+    ".select_vert": 9641152,
+    "UV": 108835992,
+    "face_offsets": 27073760,
+    "material_index": 27073060,
+    "sharp_edge": 14695562,
+    "sharp_face": 6768265,
+    "Color": 115302064,
+    "custom_normal": 788544,
+    "position": 446208,
+    "ThreeHandedness": 8812
+  },
+  "geometryTests": [
+    {
+      "case": [
+        "custom_normal",
+        "position"
+      ],
+      "serializedLayerCount": 12,
+      "differentVsSource": [],
+      "meshIdentity": true,
+      "sameDimensions": true,
+      "materialSlotCount": 1,
+      "sameMaterialSlotCount": true
+    },
+    {
+      "case": [
+        "Color",
+        "custom_normal",
+        "position"
+      ],
+      "serializedLayerCount": 14,
+      "differentVsSource": [],
+      "meshIdentity": true,
+      "sameDimensions": true,
+      "materialSlotCount": 1,
+      "sameMaterialSlotCount": true
+    },
+    {
+      "case": [
+        "UV",
+        "custom_normal",
+        "position"
+      ],
+      "serializedLayerCount": 14,
+      "differentVsSource": [],
+      "meshIdentity": true,
+      "sameDimensions": true,
+      "materialSlotCount": 1,
+      "sameMaterialSlotCount": true
+    },
+    {
+      "case": [],
+      "serializedLayerCount": 12,
+      "differentVsSource": [],
+      "meshIdentity": true,
+      "sameDimensions": true,
+      "materialSlotCount": 1,
+      "sameMaterialSlotCount": true
+    },
+    {
+      "case": [
+        "ThreeTangent",
+        "position"
+      ],
+      "serializedLayerCount": 15,
+      "differentVsSource": [],
+      "meshIdentity": true,
+      "sameDimensions": true,
+      "materialSlotCount": 1,
+      "sameMaterialSlotCount": true
+    },
+    {
+      "case": [
+        "ThreeTangent",
+        "custom_normal",
+        "position"
+      ],
+      "serializedLayerCount": 15,
+      "differentVsSource": [],
+      "meshIdentity": true,
+      "sameDimensions": true,
+      "materialSlotCount": 1,
+      "sameMaterialSlotCount": true
+    }
+  ],
+  "sourceCaseDimensions": [
+    [
+      1576,
+      3577,
+      2060,
+      6180
+    ],
+    [
+      64320,
+      96480,
+      42880,
+      128640
+    ],
+    [
+      5755,
+      13565,
+      8030,
+      24090
+    ],
+    [
+      34,
+      51,
+      20,
+      60
+    ],
+    [
+      216,
+      504,
+      288,
+      864
+    ],
+    [
+      185,
+      394,
+      216,
+      648
+    ]
+  ],
+  "measuredMicroRun": {
+    "exit": 0,
+    "guard": null,
+    "observedPeakProcessPrivateBytes": 300081152,
+    "minAvailableCommitBytes": 9034440704,
+    "minAvailablePhysicalBytes": 16675536896
+  },
+  "scope": "Exact geometry data for six real-pair cases. Full-world Cycles peak and illumination remain unmeasured.",
+  "metadataControl": {
+    "uncorrected": {
+      "blenderExit": 1,
+      "result": "Rejected by native render metadata comparison. Frozen pair has distinct cached automatic texture centers and extents.",
+      "peakPrivateBytes": 304197632
+    },
+    "correctedFirstAttempt": {
+      "result": "Host guard interrupted before fixture completion",
+      "exit": 1,
+      "guard": "guard",
+      "elapsedSecondsAtInterrupt": 1.809,
+      "firstAvailableCommitBytes": 4318023680,
+      "lastAvailableCommitBytes": 697323520,
+      "minAvailablePhysicalBytes": 14371139584,
+      "peakPrivateBytes": 250032128
+    }
+  }
+}
