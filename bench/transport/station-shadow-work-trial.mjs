@@ -9,7 +9,7 @@ const here=new URL('.',import.meta.url),pinned='4b497d5b223f66277239bbb505034229
 
 /** Fixed route, lens, focus and original first interaction from the archived orthodox recorder. */
 export function workRunner(source,mode) {
-  if(!['identity','identity-active-slots','stages'].includes(mode))throw Error('Choose identity, identity-active-slots or stages');
+  if(!['identity','identity-active-slots','stages','geometry'].includes(mode))throw Error('Choose identity, identity-active-slots, stages or geometry');
   function swap(a,b) {if(source.split(a).length!==2)throw Error('Station anchor changed: '+a);source=source.replace(a,b);}
   swap("from './submission-instrument.mjs'",'from '+JSON.stringify(new URL('./submission-instrument.mjs',here).href));
   swap("new URL('./station-replay.json',import.meta.url)",'new URL('+JSON.stringify(new URL('./station-replay.json',here).href)+')');
@@ -51,6 +51,14 @@ export function scoreShadowWork(record,reference) {
       result.cascades[light]={drawCount,eligible,openingFullStates:seen[4].size,movingFullStates:all.size,
         openingHits:Object.fromEntries(columns.map((name,j)=>[name,hits[j]])),
         ...(audit.mode==='identity-active-slots'?{openingHitsWithOnlyDeclaredVertexSlots:declaredHits}:{})};
+    } else if(audit.mode==='geometry') {
+      const totals={backendDraws:0,setGeometry:0,listBuilds:0,plainListBuilds:0};
+      for(const f of frames) {
+        const counts=f.geometry[light]??{};
+        if((counts.backendDraws??0)!==expected(f.i))throw Error('Shadow backend draw count differs for '+light);
+        if(f.i>=45 && f.i<112)for(const name of Object.keys(totals))totals[name]+=counts[name]??0;
+      }
+      result.cascades[light]=totals;
     } else {
       const sums={},samples=frames.filter(f=>f.i>=45 && f.i<112);
       if(frames.some(f=>(f.times[light]?.['backend draw']?.[0]??0)!==expected(f.i)))

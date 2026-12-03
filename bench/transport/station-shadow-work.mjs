@@ -124,11 +124,44 @@ export function installStationShadowWork(mode) {
         ['pipeline update',r._pipelines,'updateForRender'],['backend draw',r.backend,'draw'],['nodes after',r._nodes,'updateAfter'],
       ])wrap(obj,method,native=>function(...args){return active && frame?cpu(name,native,this,args):native.apply(this,args);});
     }
+    if(mode==='geometry') {
+      let observedPrototype;
+      const count=key=>{
+        if(!active || !frame)return;
+        const light=frame.geometry[active.light]??={};
+        light[key]=(light[key]??0)+1;
+      };
+      wrap(r._objects,'get',native=>function(...args){
+        const ro=native.apply(this,args);
+        const proto=Object.getPrototypeOf(ro);
+        if(observedPrototype && observedPrototype!==proto)throw Error('Unexpected RenderObject class');
+        if(!observedPrototype){
+          observedPrototype=proto;
+          wrap(proto,'setGeometry',original=>function(...a){
+            count('setGeometry'); return original.apply(this,a);
+          });
+          wrap(proto,'getAttributes',original=>function(...a){
+            const rebuilding=this.attributes===null;
+            const result=original.apply(this,a);
+            if(rebuilding && active && frame) {
+              count('listBuilds');
+              const declarations=this.getNodeBuilderState().nodeAttributes;
+              if(result.length>0 && result.length===declarations.length && declarations.every((n,i)=>
+                n.node===null && result[i].isBufferAttribute && !result[i].isInterleavedBufferAttribute)) count('plainListBuilds');
+            }
+            return result;
+          });
+        }
+        return ro;
+      });
+      wrap(r.backend,'draw',native=>function(...a){count('backendDraws');return native.apply(this,a);});
+    }
   }});
   window.__stationShadowAudit={
     begin(i) {
       const keys=()=>({'0':0,'1':0,'2':0,cabin:0});
       frame={i,draws:{'0':[],'1':[],'2':[],cabin:[]},callbacks:keys(),times:{},unexaminedBundleExecutions:0};
+      if(mode==='geometry')frame.geometry={};
     },
     end() {frames.push(frame);frame=null;return null;},
     finish() {
