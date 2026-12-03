@@ -1,0 +1,53 @@
+{
+  "url": "http://127.0.0.1:5209/?quality=high&preset=V5&weather=noon&time=42&freeze=1&hideUI=1",
+  "release": "f54c17ed6059626eeb1f0659492e088a91442bae",
+  "bundle": "b3938ce0837f66f54e34376fc1e984634a9902aaa7e93915cc007621774217ec",
+  "frames": [
+    {
+      "label": "straight",
+      "time": 42,
+      "expectedKmh": 26,
+      "sha256": "ffc4376afe97d940a1ff8f9920d3c9659d8bc02141eb155e6723b3f07dab49dd"
+    },
+    {
+      "label": "turn",
+      "time": 7,
+      "expectedKmh": 10,
+      "sha256": "9e7c17be5f25797222b7625cebe973ab8947d451102e5cdb699bd527500175f5"
+    },
+    {
+      "label": "return",
+      "time": 42,
+      "expectedKmh": 26,
+      "sha256": "1c9effe3712c15e4fa29ca3b1bcdd02da1044af9631fe5edcc21c542973363f4"
+    }
+  ],
+  "errors": [],
+  "previous": {
+    "release": "fe99c38e80a7d1ed42e11822f22abbf90ddb06aa",
+    "bundle": "dfb120551b737992de814dcbd4fe0a7aa7fa25b4709055a5392c780326506856",
+    "sha256": "a302d837e59fb113665478083cd45b5099a60ef9dfe51fd5890dc0231a379363",
+    "time": 42,
+    "recordedDisplayKmh": 0
+  },
+  "scene": {
+    "preset": "V5",
+    "weather": "noon",
+    "profile": "High",
+    "renderer": "hardware WebGPU",
+    "adapter": "AMD Radeon RX 7800 XT",
+    "settlingFrames": 32,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "fleetPlacements": 10,
+    "nativeCrop": [
+      775,
+      580,
+      1075,
+      703
+    ]
+  },
+  "comparisonSha256": "47b4c82db3ff071b8eaed2993132c88b29553e4b2e26ca481557102c1f531d5c"
+}

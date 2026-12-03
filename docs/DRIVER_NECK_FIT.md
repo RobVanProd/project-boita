@@ -27,3 +27,12 @@ Run the CPU mask capture in checkouts of the baseline and fitted runtime. The ca
 node --import tsx bench/transport/cabin-aperture/neck-mask.mjs bench/results/neck-mask
 python bench/transport/cabin-aperture/neck-score.py $previousNative $fittedNative $previousMask $fittedMask docs/media/driver-neck-fit
 ```
+
+
+## Dashboard speed
+
+The instrument texture displayed 0 km/h throughout the route. The coupe now reads its speed from the same route sample as its position and wheels. The existing gauge and instrument labels keep their original texels outside the speed window. The texture uploads on integer changes to the speed display. Seeking the route updates it immediately.
+
+![Matched native dashboard crops with the original display and the new reading at two route speeds](media/driver-neck-fit/dashboard-speed.jpg)
+
+The normal V5 cabin shows 26 km/h at 42 s, 10 km/h in the bend at 7 s and 26 km/h after seeking back. The render used High WebGPU at 1920 × 1080 and the installed City fleet. The original grip, cockpit geometry and gauge colour remain. The tested build `f54c17e` and production `6b0cf0c` share the same runtime source and tracked assets. This test measures the gauge and the seek. First-traversal pacing with the change remains to be measured. [Frame hashes and registered crops](media/driver-neck-fit/dashboard-speed.json) · [Native capture procedure](../bench/transport/cabin-aperture/speedometer-capture.mjs)
