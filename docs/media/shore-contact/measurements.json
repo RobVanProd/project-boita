@@ -1,0 +1,178 @@
+{
+  "breakerReachMetres": 570,
+  "previousExcludedAreaM2": 684.9100000000021,
+  "previousMaxExcludedWidthM": 3.5499999999999954,
+  "previousMaxExcludedDepthM": 0.23285722225532327,
+  "potentialProjectedSamples": 30043,
+  "cases": {
+    "tideline-noon": {
+      "previousBundle": "c8fc2ddea45ca1520a431828e7eee4690f30b00f6a6ebb8d7598a7f4fa79bfff",
+      "surveyBundle": "7edb18d02e7607f71fbc75a2541fa231fb2216f1d32cf7b7ce2b9207c97c9be6",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "weather": "noon",
+      "meanRGBDifferenceOn255": 3.3863,
+      "pixelsOver8": 251770,
+      "previous": {
+        "stripPixels": 5252,
+        "inGap": 5220,
+        "medianWaterMinusBedM": 0.0664,
+        "exposedPatchPixels": 2604,
+        "exposedPatchMedianWaterMinusBedM": -0.0485
+      },
+      "survey": {
+        "stripPixels": 8,
+        "inGap": 7,
+        "medianWaterMinusBedM": 0.0438,
+        "exposedPatchPixels": 2423,
+        "exposedPatchMedianWaterMinusBedM": -0.0494
+      },
+      "camera": [
+        -0.7305269393249267,
+        0,
+        0.682883878064605,
+        0,
+        0.19916896790863928,
+        0.956522477904258,
+        0.21306447729761427,
+        0,
+        -0.6531937791672252,
+        0.291658617674668,
+        -0.6987654381788924,
+        0,
+        -1.299999999999998,
+        2.6099999999999994,
+        -32.2,
+        1
+      ],
+      "projection": [
+        1.1532959108883543,
+        0,
+        0,
+        0,
+        0,
+        2.050303841579296,
+        0,
+        0,
+        0,
+        0,
+        -1.0000500025001249,
+        -1,
+        0,
+        0,
+        -0.120006000300015,
+        0
+      ],
+      "exposure": 0.92,
+      "wind": 0.5
+    },
+    "tideline-wet": {
+      "previousBundle": "c8fc2ddea45ca1520a431828e7eee4690f30b00f6a6ebb8d7598a7f4fa79bfff",
+      "surveyBundle": "7edb18d02e7607f71fbc75a2541fa231fb2216f1d32cf7b7ce2b9207c97c9be6",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "weather": "wet",
+      "meanRGBDifferenceOn255": 2.3102,
+      "pixelsOver8": 158549,
+      "previous": {
+        "stripPixels": 4970,
+        "inGap": 4934,
+        "medianWaterMinusBedM": 0.0661,
+        "exposedPatchPixels": 2050,
+        "exposedPatchMedianWaterMinusBedM": -0.0483
+      },
+      "survey": {
+        "stripPixels": 2,
+        "inGap": 0,
+        "medianWaterMinusBedM": 0.035,
+        "exposedPatchPixels": 1863,
+        "exposedPatchMedianWaterMinusBedM": -0.0494
+      },
+      "camera": [
+        -0.7305269393249267,
+        0,
+        0.682883878064605,
+        0,
+        0.19916896790863928,
+        0.956522477904258,
+        0.21306447729761427,
+        0,
+        -0.6531937791672252,
+        0.291658617674668,
+        -0.6987654381788924,
+        0,
+        -1.299999999999998,
+        2.6099999999999994,
+        -32.2,
+        1
+      ],
+      "projection": [
+        1.1532959108883543,
+        0,
+        0,
+        0,
+        0,
+        2.050303841579296,
+        0,
+        0,
+        0,
+        0,
+        -1.0000500025001249,
+        -1,
+        0,
+        0,
+        -0.120006000300015,
+        0
+      ],
+      "exposure": 1,
+      "wind": 0.8
+    },
+    "coast": {
+      "previousBundle": "c8fc2ddea45ca1520a431828e7eee4690f30b00f6a6ebb8d7598a7f4fa79bfff",
+      "surveyBundle": "7edb18d02e7607f71fbc75a2541fa231fb2216f1d32cf7b7ce2b9207c97c9be6",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "weather": "sunset",
+      "meanRGBDifferenceOn255": 1.6304,
+      "pixelsOver8": 123420
+    },
+    "V4-noon": {
+      "previousBundle": "c8fc2ddea45ca1520a431828e7eee4690f30b00f6a6ebb8d7598a7f4fa79bfff",
+      "surveyBundle": "7edb18d02e7607f71fbc75a2541fa231fb2216f1d32cf7b7ce2b9207c97c9be6",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "weather": "noon",
+      "meanRGBDifferenceOn255": 0.2335,
+      "pixelsOver8": 1961
+    },
+    "V4-night": {
+      "previousBundle": "c8fc2ddea45ca1520a431828e7eee4690f30b00f6a6ebb8d7598a7f4fa79bfff",
+      "surveyBundle": "7edb18d02e7607f71fbc75a2541fa231fb2216f1d32cf7b7ce2b9207c97c9be6",
+      "adapter": {
+        "vendor": "amd",
+        "architecture": "rdna-3",
+        "device": "",
+        "description": ""
+      },
+      "weather": "night",
+      "meanRGBDifferenceOn255": 0.0183,
+      "pixelsOver8": 814
+    }
+  }
+}

@@ -14,6 +14,8 @@ import { createLaunch, addLaunchLights } from './boat';
 import { createWakeFootprint } from './wake-footprint';
 import { createSkipper } from './skipper';
 import { boatPosition, MICRO_WAVES, sampleWaveHeight, WAVE_COMPONENTS } from './waves';
+import { buildShoreBed } from './shore-bed';
+import { buildTerrainTiles } from '../world/terrain-grid';
 import { SANDBANK } from '../world/layout';
 import { harborKeyDepthNode } from '../world/harbor-key';
 import { CoastalWaterMaterial, WATER_EXTINCTION_PER_METRE, WATER_IOR } from './material';
@@ -101,7 +103,7 @@ function ribbonGeometry(segments: number, columns = 2): BufferGeometry {
   return geometry;
 }
 
-export function createWater(layout: WorldLayout): WorldSystem & { launch: Group } {
+export function createWater(layout: WorldLayout, gradedTiles?: BufferGeometry[]): WorldSystem & { launch: Group } {
   const group = new Group(); group.name = 'Coastal water and launch';
   const clock = uniform(0), wind = uniform(1), previousClock = uniform(0), previousWind = uniform(1);
   const amplitudeScale = wind.clamp(0, 2).mul(.65).add(.35);
@@ -143,11 +145,27 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
   // Same continuous bathymetry as layout.seabedDepth; never paint a shallow tint
   // over a deep seafloor. Add current wave height to the physical water column.
   const seabed = mix(baseDepth, float(SANDBANK.depth), bankWeight).min(harborKeyDepthNode(positionWorld.x, positionWorld.z));
-  const depth = seabed.add(positionWorld.y).clamp(.02, 14.4);
+  const tiles=gradedTiles??buildTerrainTiles(layout,520,660,400,400,-8,0);
+  const shoreBed=buildShoreBed(layout,tiles);
+  if(!gradedTiles)for(const g of tiles)g.dispose();
+  const shoreReach=smoothstep(295,315,abs(positionWorld.z)).oneMinus();
+  const littoral=shoreReach.mul(smoothstep(4,8,shoreDistance).oneMinus());
+  const bedUv=positionWorld.xz.sub(vec2(shoreBed.minX,shoreBed.minZ)).div(shoreBed.spacing)
+    .add(.5).div(vec2(shoreBed.width,shoreBed.height));
+  const depth=Fn(()=>{
+    const column=seabed.toVar();
+    If(littoral.greaterThan(0),()=>{
+      column.assign(mix(column,texture(shoreBed.texture,bedUv).level(float(0)).r.negate(),littoral));
+    });
+    // Preserve the offshore optical floor outside the measured strip.
+    return column.add(positionWorld.y).clamp(littoral.oneMinus().mul(.02),14.4);
+  })();
   material.transmissionNode = float(1);
   material.attenuationColorNode = exp(vec3(...WATER_EXTINCTION_PER_METRE).negate());
   material.attenuationDistanceNode = float(1);
-  material.maskNode = shoreDistance.greaterThan(-.08);
+  // Inside the surveyed reach, opaque beach triangles in front of the water
+  // determine the visible wet edge. The broad landward guard excludes inland ground.
+  material.maskNode = shoreDistance.greaterThan(mix(-.08,-7,shoreReach));
 
   const footprint = dFdx(positionWorld.xz).length().max(dFdy(positionWorld.xz).length()).max(.001).toVar();
   let slopeX: Node = float(0), slopeZ: Node = float(0), rawHeight: Node = float(0), unresolvedVariance: Node = float(0);
@@ -231,6 +249,7 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
   // Thin, broken shore foam forms only over the sloped, shallow coastal bed.
   const shoreSegments = 350;
   const shoreGeometry = ribbonGeometry(shoreSegments);
+  const swashContact=Array.from({length:shoreSegments+1},(_,i)=>shoreBed.contact(-285+i/shoreSegments*570));
   shoreMaterial.opacityNode = attribute('foam', 'float').mul(edge).mul(strands).mul(islands).mul(.67);
   const shoreFoam = new Mesh(shoreGeometry, shoreMaterial); shoreFoam.name = 'Shallow breakers';
   shoreFoam.frustumCulled = false; shoreFoam.renderOrder = 2; group.add(shoreFoam);
@@ -282,7 +301,7 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
       const pulse = Math.max(0, Math.min(1, .43 + crest * 5.3));
       const distance = 2.5 - pulse * 1.6;
       for (let e = 0; e < 2; e++) {
-        const x = shoreline + distance + (e * 2 - 1) * (.18 + pulse * .59);
+        const x = swashContact[i] + distance + (e * 2 - 1) * (.18 + pulse * .59);
         shorePositions.setXYZ(i * 2 + e, x, foamPlane.at(x, z) + .019, z);
         shoreAlpha.setX(i * 2 + e, pulse * (.39 + Math.min(1.4, w) * .43));
       }
@@ -303,7 +322,7 @@ export function createWater(layout: WorldLayout): WorldSystem & { launch: Group 
   ];
   group.userData.boatName = boat.name;
   group.userData.water = {model: `${WAVE_COMPONENTS.length} irregular analytic gravity waves + ${MICRO_WAVES.length} filtered normal-only micro-waves`, refraction: 'depth-valid LOD0 framebuffer refraction with one extinction model', scattering: 'homogeneous single-scattering approximation from shared shadowed direct/environment irradiance', wake: 'analytic world-space trail with age spread, wind drift, decay', gpuFFT: false, screenSpaceReflection: true};
-  return {group, launch: boat, assets, update, dispose() {
+  return {group, launch: boat, assets, update, dispose() { shoreBed.texture.dispose();
     wake.map.dispose();
     group.traverse(o => { if (o instanceof Mesh) { o.geometry.dispose(); const list = Array.isArray(o.material) ? o.material : [o.material]; list.forEach(m => m.dispose()); } });
   }};

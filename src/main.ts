@@ -292,7 +292,7 @@ async function start(){
   const plants=createVegetation(layout,terrain.group);systems.push(plants);scene.add(plants.group);
   terrain.setPlantCover(plants.deposits);
   progress('Setting the sea in motion…',64);await yieldFrame();
-  const water=createWater(layout);systems.push(water);scene.add(water.group);
+  const water=createWater(layout,terrain.gradedTiles);systems.push(water);scene.add(water.group);
   const birds=createSeabirds(layout), sloop=createMooredSloop();systems.push(birds,sloop);scene.add(birds.group,sloop.group);
   const reflections=new RoadsideReflections(context.renderer,[terrain.group,settlement.group,plants.group],vehicles.group,query.get('reflections')==='legacy',query.get('specularAA')!=='legacy');
   const field=await loadCoastalIrradiance(query.get('skyVisibility')!=='legacy');

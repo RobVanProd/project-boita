@@ -17,7 +17,7 @@ import { createOuterWaterfront } from './outer-waterfront';
 import { createCoastalHinterland } from './backcountry';
 import { staticInstancePreviousPosition } from '../renderer/instance-motion';
 
-export function createTerrain(layout: WorldLayout): WorldSystem & { setPlantCover(weights:Uint8Array):void } {
+export function createTerrain(layout: WorldLayout): WorldSystem & { gradedTiles: ReturnType<typeof buildTerrainTiles>; setPlantCover(weights:Uint8Array):void } {
   const group = new Group(); group.name = 'coastal-terrain';
   const wetness = uniform(0);
   const seabedLight=createSeabedLight();
@@ -194,8 +194,9 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { setPlantCove
       const mesh=new Mesh(geometry,material);
       mesh.name=name+'-tile-'+index;mesh.receiveShadow=true;group.add(mesh);
     });
+    return tiles;
   };
-  makePatch(520,660,400,400,-8,0,'graded-terrain-and-seabed');
+  const gradedTiles=makePatch(520,660,400,400,-8,0,'graded-terrain-and-seabed');
   const verge = createVergeDeposit(layout, group.children.map(object => (object as Mesh).geometry), 'turf');
   group.add(verge.mesh);
   makePatch(450,1700,100,220,-493,0,'inland-extension');
@@ -227,7 +228,7 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { setPlantCove
   const hinterland=createCoastalHinterland(layout);
   const town=createOuterWaterfront(layout);
   group.add(hinterland.group,createHarbor(layout),town.group);
-  return { group, setPlantCover(weights){footprintBytes.set(weights);footprint.needsUpdate=true;},
+  return { group, gradedTiles, setPlantCover(weights){footprintBytes.set(weights);footprint.needsUpdate=true;},
     dispose(){footprint.dispose();pigments.dispose();responses.dispose();}, update:e=>{wetness.value=e.wetness;verge.wetness(e.wetness);seabedLight.update(e);town.update(e.weather);}, assets:[
     hinterland.asset,town.asset,
     {id:'north-inlet-harbor',kind:'harbor',source:'Original graded island, nine-span road bridge, working wharf and harbor buildings in src/world/harbor.ts',license:'Project original',version:'1',seed:layout.seed,count:1},
