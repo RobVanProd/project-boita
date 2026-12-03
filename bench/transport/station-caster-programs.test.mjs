@@ -3,9 +3,45 @@ import {test} from 'node:test';
 import {runInNewContext} from 'node:vm';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {classifyLateCasters,installStationCasterPrograms} from './station-caster-programs.mjs';
-import {stationCasterRunner} from './station-caster-trial.mjs';
+import {selectReplay,stationCasterRunner,scoreOrdinaryDepth} from './station-caster-trial.mjs';
+
+test('ordinary builder observer scores the full depth words, draws and poses without any substitute pipeline',()=>{
+  const read=file=>JSON.parse(gunzipSync(readFileSync(new URL('../../docs/media/coastal-d1c0706/station-casters/alias-control-'+file+'.json.gz',import.meta.url))));
+  const control=read('caster-findings'),trace=read('trace-foreground');
+  const check=scoreOrdinaryDepth(control,trace,control,trace);
+  assert.equal(check.passed,true);assert.equal(check.ordinaryDraws,181254);assert.equal(check.matchedDepthTexels,37748736);
+  const different=structuredClone(control);different.depth[2].sha='different';
+  assert.equal(scoreOrdinaryDepth(control,trace,different,trace).passed,false);
+  const changedTrace={...trace,frames:[{...trace.frames[0],counts:{}},...trace.frames.slice(1)]};
+  assert.deepEqual(scoreOrdinaryDepth(control,trace,control,changedTrace).mismatchedDrawFrames,[0]);
+  const source=execFileSync('git',['cat-file','blob','4b497d5b223f66277239bbb50503422982f159c7'],{cwd:new URL('../../',import.meta.url),encoding:'utf8'});
+  const runner=stationCasterRunner(source,{source:'test',bundle:'test',depthOnly:true});
+  assert.match(runner,/installStationDepthReadback/);
+  assert.doesNotMatch(runner,/function installInstanceAliases|function installTerrainPrewarm/);
+});
+
+test('preparation accepts only complete matching recipes for the four witnessed draws',()=>{
+  const hash=text=>createHash('sha256').update(text).digest('hex');
+  const inputs=[['Sea grape: leaves','street 0',1],['Rooted roadside turf','cabin',113],
+    ['Coastal live oak: leaves','cabin',113],['Coastal live oak: wood','cabin',113]];
+  const recipes=inputs.map(([name])=>{
+    const layout={bindGroupLayouts:[]},fixed={primitive:{topology:'triangle-list'}};
+    const descriptor=hash(JSON.stringify({fixedHash:hash(JSON.stringify(fixed)),fragment:null,
+      layoutHash:hash(JSON.stringify(layout)),stageOptions:hash('{"fragment":null,"vertex":{}}'),vertex:hash(name)}));
+    return {label:'shadow',v:{source:name,options:{}},f:null,layout,fixed,descriptor};
+  });
+  const identity={source:'s',bundle:'b'}, rows=inputs.map(([name,pass,firstPose],i)=>({
+    request:{descriptor:recipes[i].descriptor},firstDraw:{firstCaster:{name,pass},firstPose},earlierIdenticalRequests:[],
+  }));
+  const findings={...identity,matchedPoses:120,rows};
+  assert.deepEqual(selectReplay(findings,{recipes},identity),recipes);
+  assert.throws(()=>selectReplay(findings,{recipes},{source:'s',bundle:'other'}),/identity/);
+  recipes[1].fixed.primitive.topology='line-list';
+  assert.throws(()=>selectReplay(findings,{recipes},identity),/fingerprint/);
+});
 
 test('actual draws join exact descriptors, original geometry and matching camera plus target',async()=>{
   class Device {

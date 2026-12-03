@@ -1,5 +1,5 @@
 /** Browser preloader for the pinned station recorder. Receives no production privileges. */
-export function installStationCasterPrograms() {
+export function installStationCasterPrograms(exportSources=false) {
   const prefix = 'renderPipeline_ShadowMaterial_';
   const requests = [], handles = new WeakMap(), bound = new WeakMap();
   const phases = new Map(), settledCasters = new Map(), restore = [];
@@ -39,8 +39,12 @@ export function installStationCasterPrograms() {
       if (!d.label?.startsWith(prefix)) return result;
       const id = requests.length;
       requests.push({id, label:d.label, method:name, requestedAt:performance.now(), pose, caster:caster()});
-      if (name === 'createRenderPipelineAsync') result.then(h=>handles.set(h,id),()=>{});
-      else handles.set(result,id);
+      function register(h) {
+        if (!handles.has(h)) handles.set(h,[id]);
+        else handles.get(h).push(id);
+      }
+      if (name === 'createRenderPipelineAsync') result.then(register,()=>{});
+      else register(result);
       return result;
     });
   }
@@ -71,8 +75,16 @@ export function installStationCasterPrograms() {
     for (const method of ['draw','drawIndexed','drawIndirect','drawIndexedIndirect']) {
       wrap(proto,method,native=>function(...args) {
         const r = native.apply(this,args);
-        const id = bound.get(this);
-        if (id === undefined) return r;
+        const ids = bound.get(this);
+        if (!ids) return r;
+        let id=ids[0];
+        if (ids.length>1 && context) {
+          // A benchmark-only alias can bind one physical handle for two cameras.
+          // Resolve the ordinary logical draw using the observed originating object and camera.
+          const requested=ids.find(i=>requests[i].pose!==null && requests[i].caster?.objectId===context[0].id &&
+            requests[i].caster.cameraId===context[3]?.uuid);
+          if (requested!==undefined) id=requested;
+        }
         const phase = pose === null ? (app ? 'startup-after-fixture' : 'startup-before-fixture') : 'replay';
         if (phase === 'startup-after-fixture' && context) {
           const key = [id,context[0].id,context[3].id,app.renderer.getRenderTarget()?.uuid].join('/');
@@ -94,7 +106,11 @@ export function installStationCasterPrograms() {
     enter(i) {pose=i;},
     async finish() {
       for (const undo of restore.reverse()) undo();
-      const identities = await window.__finishPipelineIdentities(0,performance.now());
+      const selected=new Set(requests.filter(r=>r.pose!==null).map(r=>r.id));
+      const lateObjects=new Set(requests.filter(r=>r.pose!==null && r.caster).map(r=>r.caster.objectId));
+      for (const row of settledCasters.values()) if (lateObjects.has(row.caster.objectId)) selected.add(row.id);
+      const identities = await window.__finishPipelineIdentities(0,performance.now(),
+        exportSources ? {prefix,indices:[...selected]} : undefined);
       const shadows = identities.pipelines.filter(r => r.label.startsWith(prefix));
       if (shadows.length !== requests.length) throw Error('Shadow descriptor count mismatch');
       for (const [i,row] of requests.entries()) {
@@ -107,7 +123,8 @@ export function installStationCasterPrograms() {
       if (!measure || measure.duration<=0) throw Error('Missing ordinary settled-draw boundaries');
       const settled={start:measure.startTime,end:measure.startTime+measure.duration};
       const observed=[...settledCasters.values()].filter(d=>d.times.some(t=>t>=settled.start && t<=settled.end));
-      return {requests,draws:[...phases.values()],settled,settledCasters:observed.map(({id,caster})=>({id,caster}))};
+      return {requests,draws:[...phases.values()],settled,settledCasters:observed.map(({id,caster})=>({id,caster})),
+        ...(exportSources ? {recipes:identities.recipes} : {})};
     }
   };
 }

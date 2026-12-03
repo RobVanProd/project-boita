@@ -34,7 +34,48 @@ All four predictions matched native draw calls. Chrome 158 used the AMD RDNA 3 W
 
 There were 357 startup shadow pipeline requests with 339 distinct descriptors. Each of the four later draws used a previously unseen vertex WGSL hash. On every listed settled counterpart, fragment WGSL, resource layout, entry-point options and fixed-function state matched exactly. The vertex source hash differed in all eleven comparisons. Equality of camera and target object references identified the light as 7452 for the street draw and 7464 for the cabin draws. The turf and oak foliage programs shared a material label and had distinct vertex shaders. [Component hashes and native draw evidence](media/coastal-d1c0706/station-casters/caster-findings.json.gz) · [Full startup and replay descriptor inventory](media/coastal-d1c0706/station-casters/caster-programs.json.gz)
 
-The diagnostic stored WGSL hashes. Comparing the actual instructions and names requires a bounded source capture. The receipt establishes which mesh/pass pairs need that test and rules out direct reuse of any identical startup descriptor. The original 100 ms frame and 30 s startup goal still require uninstrumented verification after any candidate.
+The initial diagnostic stored WGSL hashes. A second native capture recovered the complete source for all eleven pairs, again matching all 120 witnesses. The original 100 ms frame and 30 s startup goal still require uninstrumented verification after any candidate.
+
+### Source comparison
+
+All eleven vertex shaders match byte for byte after renaming one generated `NodeBuffer_<number>` identifier and its associated struct. Each pair has exactly 25 renamed occurrences, including its declaration and all uses. The previous-motion matrix keeps its original name. The renamed current matrix transforms the instance's local vertex position and normal. Its uniform is the struct's sole member, at byte offset zero. Group 1 binding 6 holds five four-by-four matrices for sea grape and one for turf and oak foliage. Group 1 binding 5 holds one matrix for oak wood. Each matrix uses 64 bytes. The rename preserves the entry points, camera projection, bindings, interpolation, wind calculations and all instructions. The normalized full pipeline dictionaries match, including layout, fragment program, specialization, vertex buffers and fixed-function state. [Eleven source comparisons](media/coastal-d1c0706/station-casters/source-structure.json) · [Complete captured dictionaries](media/coastal-d1c0706/station-casters/source-caster-programs.json.gz) · [Native traversal](media/coastal-d1c0706/station-casters/source-trace-foreground.json.gz)
+
+Three.js r181.2 generates an unnamed buffer's WGSL identifier from the node's numeric ID in `WGSLNodeBuilder.getUniformFromNode`. Its stock `InstanceNode.setup` creates a buffer for a compact instanced mesh's current matrix array. The numeric suffix explains the four distinct module hashes in this scene.
+
+### Same-device equivalence on the registered station
+
+Two fresh foreground Chrome processes ran the same instrumentation against d1c0706. In the control, the four late requests each produced a fresh native vertex module and render pipeline. In the treatment, each request returned the earlier physical module and pipeline, verified by object identity on the same GPU device. The intervention admitted only the four captured shaders. It required byte-for-byte equality after the single-name substitution, and equality of both shaders and the complete normalized WebGPU pipeline descriptor. The renderer still bound each real shadow camera, target and per-object uniform data. [Control receipts](media/coastal-d1c0706/station-casters/alias-control-caster-findings.json.gz) · [Treated receipts](media/coastal-d1c0706/station-casters/alias-treated-caster-findings.json.gz)
+
+All **120 camera, traffic and detail witnesses** matched. All **181,254 ordinary draws** matched by frame and scope, including 119 sea-grape draws and seven each for turf, oak foliage and oak wood. For the street map the recorder read every 2048 × 2048 depth texel at poses 0, 1, 112, 113, 114 and 119. It also read every texel of the active cabin depth map at poses 113, 114 and 119. All nine SHA-256 digests of the shader-visible depth samples matched, covering **37,748,736 values per arm**. The experiment establishes shadow equivalence at those registered reads. Its GPU readback, per-draw tracing and source hashing preclude a pacing claim. [Control traversal](media/coastal-d1c0706/station-casters/alias-control-trace-foreground.json.gz) · [Treated traversal](media/coastal-d1c0706/station-casters/alias-treated-trace-foreground.json.gz)
+
+Verify this result offline with `node bench/transport/station-shadow-proof.mjs`. For a native repeat, collect the source control below, then run the same driver with `alias-control` and `alias-test`, each followed by the same source SHA, bundle SHA and collection directory. Reuse remains a bench-only experiment. A production implementation would need a uniquely named current instance matrix in each shadow builder with verified binding collision handling, plus ordinary first-traversal timings. [Equivalence guard and native handles](../bench/transport/station-instance-alias.mjs) · [Depth readback](../bench/transport/station-shadow-depth.mjs)
+
+### Actual builder pilot
+
+The clean b8960cf build names the instance-matrix buffer inside the renderer. Its compiled entry was `b56dda425bfb603dbddef944f95e6053f893924a55b5262b32662e7995e667ae`. The observer issued the same nine depth readbacks with shader-module substitution, pipeline substitution and asynchronous replay all absent. All nine digests again matched d1c0706, including all 37,748,736 depth values. All 120 camera, traffic and detail witnesses and all 181,254 ordinary draws matched. [Builder depth hashes](media/coastal-d1c0706/station-casters/builder-b896-caster-findings.json.gz) · [Ordinary draws and witnesses](media/coastal-d1c0706/station-casters/builder-b896-trace-foreground.json.gz)
+
+| Native shadow requests | d1c0706 | b8960cf |
+| --- | ---: | ---: |
+| Before first interaction | 357 | 107 |
+| Distinct full descriptors before first interaction | 339 | 87 |
+| During the registered 120 poses | 4 | 0 |
+
+The ordinary WebGPU renderer assigns each anonymous instance matrix a stable name within its vertex builder. Three.js still selects its bindings and buffer values. The registered route eliminated all four first-use shadow requests and preserved the sampled depth maps. Repeat the observer using `builder-depth SOURCE_SHA BUNDLE_SHA` after the URL and output directory. [Renderer change](../src/renderer/shadow-instance-uniforms.ts) · [Builder request inventory](media/coastal-d1c0706/station-casters/builder-b896-caster-programs.json.gz)
+
+### Ordinary foreground station comparison
+
+The clean d1c0706 and b8960cf builds ran in fresh foreground Chrome processes at native 1920 × 1080 High on the RX 7800 XT. Each process recorded one first-playable traversal and three repeats after the full route rendered. All 480 camera, traffic and vehicle detail witnesses matched. Both displayed the same production close pickup panels. These two runs used the pacing recorder with the shader and depth observers absent. The pacing statistics use all 119 intervals of each traversal and the nearest rank for percentile values. [Prior build raw intervals and witness data](media/coastal-d1c0706/station-casters/program-control-pace.json.gz) · [Stable-name build raw intervals and witness data](media/coastal-d1c0706/station-casters/program-stable-pace.json.gz)
+
+| Traversal | Prior fps | Stable-name fps | Prior p95 / p99 / max, ms | Stable-name p95 / p99 / max, ms |
+| --- | ---: | ---: | ---: | ---: |
+| First controllable | 26.94 | 26.74 | 50.1 / 67.1 / 83.4 | 50.1 / 66.6 / 66.7 |
+| Warm 1 | 28.91 | 28.67 | 50.0 / 50.0 / 50.1 | 50.0 / 50.0 / 50.1 |
+| Warm 2 | 29.14 | 28.91 | 50.1 / 50.1 / 50.2 | 50.0 / 50.0 / 50.1 |
+| Warm 3 | 26.35 | 29.02 | 50.1 / 50.1 / 66.9 | 50.0 / 50.1 / 50.1 |
+
+In this pair, navigation to station interactivity went from 44.797 to 39.113 s. The validated first draw went from 28.649 to 24.055 s, with the settled draw falling from 2.272 to 1.064 s. The 16.7 ms median idle callback period was the same in both processes. The station still exceeds its first-playable percentile limits and the warm frame-time limit. This pair gives one observation of the peak and loading improvement. The earlier 100 ms ordinary peak was absent from both runs.
+
+For the pacing comparison use the recorder from source d1c0706 in a clean checkout with its dependencies, passing each local production URL and a fresh results directory followed by `pace foreground first-playable`. Pin the compiled bytes for both runs using the digests in the archived witness data. [Pacing recorder](https://github.com/RobVanProd/project-boita/blob/d1c0706a343cef6be82ef2d7657b63ebb564c213/bench/transport/submission-study.mjs)
 
 ## Registered native test
 
@@ -50,4 +91,16 @@ The runner reads the existing registered recorder from Git blob `4b497d5b223f662
 
 Inspect every late request in `caster-findings.json`, including unexpected casters and unmatched lights. Accept the proposed association only when the four actual draw witnesses agree with the mesh and pass named above. Use `earlierIdenticalDraws` to check whether any of the complete descriptors already issued a draw before control. `settledStatesOfCaster` lists the earlier passes and differing descriptor components for that same live object.
 
-If an exact descriptor was already used, investigate duplicate pipeline creation or deferred native compilation first. If the near street cascade already draws the exact sea-grape state on another handle, that existing draw provides a candidate for handle reuse. If the three late descriptors belong to the newly active cabin map and have no startup witness, test replaying just those registered descriptors asynchronously during existing windshield preparation. That experiment must verify that the actual road draws consume the prepared handles. It needs a separate uninstrumented cold/warm first traversal, unchanged camera and fleet hashes, and incremental startup timing. The ordinary lighting gate, camera, steady-state draw count and ready signal stay part of the control. No runtime intervention has been tested in this registration.
+If an exact descriptor was already used, investigate duplicate pipeline creation or deferred native compilation first. If the near street cascade already draws the exact sea-grape state on another handle, that existing draw provides a candidate for handle reuse. If the three late descriptors belong to the newly active cabin map and have no startup witness, test replaying just those registered descriptors asynchronously during existing windshield preparation. That experiment must verify that actual road draws use the same four descriptor fingerprints and quantify any native compilation that still occurs on demand. It needs a separate uninstrumented cold/warm first traversal, unchanged camera and fleet hashes, and incremental startup timing. The ordinary lighting gate, camera, steady-state draw count and ready signal stay part of the control. No runtime intervention has been tested in this registration.
+
+## Vertex-source and asynchronous compile trial
+
+Use one clean production build for both instrumented arms and supply its source and bundle SHA. The first arm captures the four new dictionaries and their same-mesh settled counterparts. The Python comparison rechecks the native vertex hashes, writes eleven exact unified WGSL diffs for the registered d1c scope, and reports whether any pair differs solely in whitespace, comments or consistently renumbered Three.js temporary and node symbols. Review any remaining source differences directly. Generated source and replay dictionaries belong in the private results directory.
+
+```sh
+node bench/transport/station-caster-trial.mjs URL CONTROL sources SOURCE_SHA BUNDLE_SHA
+python bench/transport/station-shadow-source.py CONTROL
+node bench/transport/station-caster-trial.mjs URL EXPERIMENT replay SOURCE_SHA BUNDLE_SHA CONTROL
+```
+
+The experimental arm reconstructs exactly four complete WebGPU dictionaries. It verifies the physical map, first draw, pose, five descriptor components and bundle identity before launching Chrome. The four asynchronous requests start on the application's device at the existing first animation-frame yield in windshield geometry preparation. The ordinary renderer still creates and draws its own handles, allowing the native backend to reuse prior compilation. Compare the actual normal draw counts and demand timestamps to the source-capture arm. Compare native compiler spans in a separate diagnostic if those measurements change. WebGPU exposes no native shader-cache hit from a successful asynchronous call alone. Final acceptance still requires a separate ordinary performance run.
