@@ -1,0 +1,116 @@
+[
+  {
+    "view": "V5",
+    "count": 16,
+    "bundle": "35883e95ecdeeff7a8d41550db0157b7892143935daa2ee2a6d615270a6f7bb7",
+    "skyMean": 0.1696016143798828,
+    "bounceMean": 0.043131082153320316,
+    "directMean": 0.025327383613586427,
+    "indirectMean": 0.21273269653320312,
+    "sky": {
+      "referenceMean": 0.06882323381277529,
+      "nativeMean": 0.1696016143798828,
+      "replicateMeans": {
+        "17": 0.06879883647668175,
+        "83": 0.06884763114886883
+      },
+      "positiveErrorCount": 16,
+      "meanBias": 1.4643075453452548,
+      "normalizedAbsoluteError": 1.4643075453452548
+    },
+    "bounce-with-sun": {
+      "referenceMean": 0.011499092768170521,
+      "nativeMean": 0.043131082153320316,
+      "replicateMeans": {
+        "17": 0.011062403254315721,
+        "83": 0.01193578228202532
+      },
+      "positiveErrorCount": 16,
+      "meanBias": 2.75082478443057,
+      "normalizedAbsoluteError": 2.75082478443057
+    },
+    "combinedDiffuseIndirect": {
+      "referenceMean": 0.0803223265809458,
+      "nativeMean": 0.21273269653320312,
+      "replicateMeans": {
+        "17": 0.07986123973099747,
+        "83": 0.08078341343089415
+      },
+      "positiveErrorCount": 16,
+      "meanBias": 1.648487731724493,
+      "normalizedAbsoluteError": 1.648487731724493
+    },
+    "skyDrivenBounceLeafTransmission": {
+      "intactMeans": {
+        "17": 0.007697489554798812,
+        "83": 0.008051664205890846
+      },
+      "offMeans": {
+        "17": 0.006470133942645043,
+        "83": 0.00677891109844495
+      },
+      "pairedDifferenceMeans": {
+        "17": 0.0012273556121537692,
+        "83": 0.0012727531074458965
+      },
+      "differenceMean": 0.0012500543597998327
+    }
+  },
+  {
+    "view": "V7",
+    "count": 20,
+    "bundle": "35883e95ecdeeff7a8d41550db0157b7892143935daa2ee2a6d615270a6f7bb7",
+    "skyMean": 0.17936452896118163,
+    "bounceMean": 0.0606554441833496,
+    "directMean": 0.04281381748199463,
+    "indirectMean": 0.24001997314453122,
+    "sky": {
+      "referenceMean": 0.11433325786758679,
+      "nativeMean": 0.17936452896118163,
+      "replicateMeans": {
+        "17": 0.11396914450172801,
+        "83": 0.11469737123344559
+      },
+      "positiveErrorCount": 20,
+      "meanBias": 0.5687870030687812,
+      "normalizedAbsoluteError": 0.5687870030687812
+    },
+    "bounce-with-sun": {
+      "referenceMean": 0.026292639217306856,
+      "nativeMean": 0.0606554441833496,
+      "replicateMeans": {
+        "17": 0.026033141360860313,
+        "83": 0.026552137073753403
+      },
+      "positiveErrorCount": 20,
+      "meanBias": 1.3069363133170668,
+      "normalizedAbsoluteError": 1.3069363133170668
+    },
+    "combinedDiffuseIndirect": {
+      "referenceMean": 0.14062589708489365,
+      "nativeMean": 0.24001997314453122,
+      "replicateMeans": {
+        "17": 0.1400022858625883,
+        "83": 0.14124950830719898
+      },
+      "positiveErrorCount": 20,
+      "meanBias": 0.7067978097919968,
+      "normalizedAbsoluteError": 0.7067978097919968
+    },
+    "skyDrivenBounceLeafTransmission": {
+      "intactMeans": {
+        "17": 0.013668256935095416,
+        "83": 0.01387033663371578
+      },
+      "offMeans": {
+        "17": 0.012459243734264745,
+        "83": 0.01257278395289555
+      },
+      "pairedDifferenceMeans": {
+        "17": 0.0012090132008306677,
+        "83": 0.0012975526808202266
+      },
+      "differenceMean": 0.0012532829408254472
+    }
+  }
+]

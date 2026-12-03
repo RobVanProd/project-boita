@@ -4,14 +4,16 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 
-const [base, registration, out, sourceCommit, bundle, subset] = process.argv.slice(2);
+const [base, registration, out, sourceCommit, bundle, subset, control] = process.argv.slice(2);
+if(control&&control!=='unit')throw Error('Unknown receiver control.');
 if (!base || !['127.0.0.1','localhost'].includes(new URL(base).hostname) ||
     !registration || !out || !/^[a-f0-9]{40}$/.test(sourceCommit ?? '') || !/^[a-f0-9]{64}$/.test(bundle ?? ''))
   throw Error('Supply loopback URL, street-registration.json, output, full production commit and bundle SHA256; optional V5-42-noon, etc.');
 const recipe=JSON.parse(await readFile(registration,'utf8'));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const cases=recipe.views.flatMap(pose=>Object.keys(recipe.weather).map(weather=>({
-  label:[pose.id,pose.time,weather].join('-'), pose, weather}))).filter(c=>!subset||subset.split(',').includes(c.label));
+  label:[pose.id,pose.time,weather].join('-'), pose, weather}))).filter(c=>!subset||
+    subset.split(',').includes(c.label)||subset==='station-noon'&&c.pose.time===42&&c.weather==='noon');
 if(!cases.length)throw Error('No matching registered case.');
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:'chrome', headless:true, args:['--enable-unsafe-webgpu','--disable-background-timer-throttling']});
@@ -80,19 +82,48 @@ try {
     },{pose,weather,recipe,sourceCommit});
     const frame=await page.locator('canvas#world').screenshot();
     await writeFile(path.join(out,label+'.png'),frame);
-    const samples=await page.evaluate(async ({pose,width,height})=>{
+    const samples=await page.evaluate(async ({pose,width,height,control})=>{
       const a=window.__BIOTA_TRANSPORT__, output={};
-      for(const channel of ['albedo','normals','direct','indirect','reflections','beauty-opaque']){
+      async function read(channel){
         const b=await a.captureLinear(channel);
         if(b.width!==width||b.height!==height||b.rowOrder!=='top-down'||b.channels!==4)throw Error('Mismatched AOV '+channel);
-        output[channel]=pose.receivers.filter(w=>w.visible).map(w=>{
+        return pose.receivers.filter(w=>w.visible).map(w=>{
           const [x,y]=w.pixel.map(Math.round), k=4*(y*width+x), rgba=Array.from(b.data.subarray(k,k+4));
           if(!rgba.every(Number.isFinite)||rgba[3]<.99)throw Error('Invalid covered sample '+channel+'/'+w.index);
           return {index:w.index,x,y,rgba};
         });
       }
+      for(const channel of ['albedo','normals','direct','indirect','reflections','beauty-opaque'])
+        output[channel]=await read(channel);
+      if(control==='unit'){
+        const head=a.scene.getObjectByName('Lee Perry-Smith photographic skin'),stock=head.material;
+        const white=stock.clone();
+        if(stock.isMeshPhysicalMaterial!==true||stock.aoMap||stock.metalness!==0||
+          !stock.normalMap||!a.field?.scale?.value?.isVector3)throw Error('Unexpected skin or field.');
+        white.color.setRGB(1,1,1);white.map=null;white.vertexColors=false;white.specularIntensityMap=null;white.specularIntensity=0;
+        white.ior=1;white.roughness=1;white.metalness=0;white.clearcoat=0;white.sheen=0;
+        const scale=a.field.scale.value.clone();
+        try{
+          // Rebind this clone through the production directional-field decorator.
+          // The other six scanned heads retain their original material.
+          delete white.setupLightingModel;head.material=white;a.field.bind(head);
+          const albedo=await read('albedo'),normals=await read('normals');
+          const whiteError=Math.max(...albedo.flatMap(s=>s.rgba.slice(0,3).map(x=>Math.abs(x-1))));
+          const normalError=Math.max(...normals.flatMap((s,i)=>s.rgba.map((x,k)=>Math.abs(x-output.normals[i].rgba[k]))));
+          if(whiteError>.001||normalError>.002)
+            throw Error('Unit response mismatch '+JSON.stringify({whiteError,normalError,albedo:albedo[0],normals:normals[0],
+              original:output.normals[0],material:stock.name,mesh:head.name,layers:head.layers.mask,
+              nMap:[stock.normalMap?.uuid,white.normalMap?.uuid],nScale:[stock.normalScale.toArray(),white.normalScale.toArray()]}));
+          output.unitDirect=await read('direct');
+          output.unitIndirect=await read('indirect');
+          a.field.scale.value.set(0,0,0);
+          output.unitSky=await read('indirect');
+        }finally{
+          a.field.scale.value.copy(scale);head.material=stock;white.dispose();
+        }
+      }
       return output;
-    },{pose,width:recipe.width,height:recipe.height});
+    },{pose,width:recipe.width,height:recipe.height,control});
     await writeFile(path.join(out,label+'.json'),JSON.stringify({label,bundle,frameSHA256:hash(frame),...id,samples},null,2)+'\n');
     console.log(label);
   }
