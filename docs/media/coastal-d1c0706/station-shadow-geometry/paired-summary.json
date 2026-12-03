@@ -1,0 +1,107 @@
+{
+  "source": "d1c0706a343cef6be82ef2d7657b63ebb564c213",
+  "bundle": "04da299c85d93f524b95edd21a632ad664b6e9cb1ebb34403997bf39d7e0b33d",
+  "viewport": [
+    768,
+    432
+  ],
+  "posesPerArm": 120,
+  "pairedDepthMaps": 21,
+  "matchedDepthMaps": 18,
+  "anchoredStockMatches": 9,
+  "anchoredPilotMatches": 8,
+  "differences": [
+    {
+      "pose": 0,
+      "pass": "street 0"
+    },
+    {
+      "pose": 0,
+      "pass": "street 1"
+    },
+    {
+      "pose": 0,
+      "pass": "street 2"
+    }
+  ],
+  "arms": {
+    "stock": {
+      "cascades": {
+        "0": {
+          "backendDraws": 18591,
+          "listBuilds": 18591,
+          "plainListBuilds": 18122,
+          "setGeometry": 18591
+        },
+        "1": {
+          "backendDraws": 22847,
+          "listBuilds": 22847,
+          "plainListBuilds": 22378,
+          "setGeometry": 22847
+        },
+        "2": {
+          "backendDraws": 24254,
+          "listBuilds": 24254,
+          "plainListBuilds": 23785,
+          "setGeometry": 24254
+        },
+        "cabin": {
+          "backendDraws": 0,
+          "listBuilds": 0,
+          "plainListBuilds": 0,
+          "setGeometry": 0
+        }
+      },
+      "witnessMismatches": [],
+      "drawMismatches": []
+    },
+    "pilot": {
+      "cascades": {
+        "0": {
+          "backendDraws": 18591,
+          "listBuilds": 469,
+          "plainListBuilds": 0,
+          "setGeometry": 469
+        },
+        "1": {
+          "backendDraws": 22847,
+          "listBuilds": 469,
+          "plainListBuilds": 0,
+          "setGeometry": 469
+        },
+        "2": {
+          "backendDraws": 24254,
+          "listBuilds": 469,
+          "plainListBuilds": 0,
+          "setGeometry": 469
+        },
+        "cabin": {
+          "backendDraws": 0,
+          "listBuilds": 0,
+          "plainListBuilds": 0,
+          "setGeometry": 0
+        }
+      },
+      "witnessMismatches": [],
+      "drawMismatches": [
+        {
+          "light": "0",
+          "pose": 0,
+          "expected": 275,
+          "actual": 277
+        },
+        {
+          "light": "2",
+          "pose": 0,
+          "expected": 352,
+          "actual": 360
+        }
+      ]
+    }
+  },
+  "failures": [
+    "pilot failed registered pose or draw counts",
+    "Different full depth images"
+  ],
+  "passed": false
+}

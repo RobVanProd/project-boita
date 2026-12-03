@@ -46,3 +46,30 @@ if ($LASTEXITCODE -ne 0) { throw 'Stock capture incomplete' }
 $env:BIOTA_COMMIT_RECEIPT="$run/candidate-memory.json"
 node --import ./bench/transport/station-commit-guard.mjs bench/transport/station-shadow-work-trial.mjs http://127.0.0.1:5215 "$run/candidate" geometry $source 04da299c85d93f524b95edd21a632ad664b6e9cb1ebb34403997bf39d7e0b33d
 ```
+
+## Measured shadow result
+
+The fresh candidate removed **64,285 of 65,692 attribute-list rebuilds (97.86%)** over the 67 moving poses before cabin activation. All 64,285 ordinary-input rebuilds disappeared. Seven fallback rebuilds per frame remained in each street cascade. Both arms issued the same 65,692 street-shadow draws in this interval. Across the entire 120-pose route, each reproduced all camera/fleet witnesses and all 118,419 registered per-light shadow draws, including 763 cabin draws. [Stock counts and first pair](media/coastal-d1c0706/station-shadow-geometry/paired-summary.json) · [Fresh candidate counts](media/coastal-d1c0706/station-shadow-geometry/fresh-summary.json)
+
+| Cascade | Moving draws | Stock list builds | Fresh pilot list builds |
+| --- | ---: | ---: | ---: |
+| Near | 18,591 | 18,591 | 469 |
+| Middle | 22,847 | 22,847 | 469 |
+| Far | 24,254 | 24,254 | 469 |
+
+These captures used native AMD WebGPU, the installed fleet, the wet High profile and a 768×432 beauty viewport. The camera retained the registered 16:9 lens. The sun, cabin projection and actual shadow targets kept their original resolution. The stock arm used the candidate bundle with just its three street-camera markers disabled at the start of the traversal. All nine archived 1080p near/cabin depth digests matched that stock arm. A second, fresh browser retained the authored pilot markers. Its 21 full **2048×2048 depth maps** matched stock across the three streets at six poses and the cabin at its three active poses, covering 88,080,384 depth values. These are structural and shadow comparisons. Ordinary 1080p station timing, full-screen color and moving beauty, and the full wet pacing tours still require separate measurement. [Stock raw capture](media/coastal-d1c0706/station-shadow-geometry/paired-trace.json.gz) · [Fresh pilot raw capture](media/coastal-d1c0706/station-shadow-geometry/fresh-trace.json.gz)
+
+The first page also ran the pilot after rewinding from the end of the stock traversal. Its pose 0 issued two extra near draws and eight extra far draws and changed the three street depth images. The other 119 poses matched every draw count and the 18 later depth images matched. That arm failed the whole-route gate. The independent fresh opening above passed it. Both captures stayed above the live 1 GiB memory floor, with observed minima of 2.18 and 2.71 GiB. [Rewind measurements](media/coastal-d1c0706/station-shadow-geometry/paired-summary.json) · [Paired memory](media/coastal-d1c0706/station-shadow-geometry/paired-memory.json) · [Fresh memory](media/coastal-d1c0706/station-shadow-geometry/fresh-memory.json)
+
+The original station harness starts one nonpersistent Chrome browser and one page, using the same page for idle cadence and navigation. Its CDP performance tracing starts after readiness. The compact observer omits that trace and reduces the beauty viewport. An older 1080p V3 startup receipt contained 238,464,000 known-format logical bytes in screen-sized targets and the first two bloom scales. That is a different opening; those sizes do not predict peak Windows commit at this station. [Separate V3 resource trace](media/startup-beauty/c404f3f/trace.json.gz)
+
+Replay the archived evidence with `node --test bench/transport/station-geometry-shadow-only.test.mjs`. In a native retry, the first command below saves both chronological arms even when its strict scorer exits nonzero for the rewound arm. A complete stock first traversal is required by the fresh candidate command. The scorer validates that control before accepting its comparison.
+
+```powershell
+$run='bench/results/d1c-station-geometry-compact'
+New-Item -ItemType Directory -Force -Path $run | Out-Null
+$env:BIOTA_COMMIT_RECEIPT="$run/paired-memory.json"
+node --import ./bench/transport/station-commit-guard.mjs bench/transport/station-geometry-shadow-only.mjs http://127.0.0.1:5215 "$run/paired"
+$env:BIOTA_COMMIT_RECEIPT="$run/fresh-memory.json"
+node --import ./bench/transport/station-commit-guard.mjs bench/transport/station-geometry-shadow-only.mjs http://127.0.0.1:5215 "$run/fresh" "$run/paired/trace-foreground.json"
+```

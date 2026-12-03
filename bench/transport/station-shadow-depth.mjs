@@ -1,5 +1,5 @@
 /** Read every sample of the actual named shadow map at the registered transition poses. */
-export function installStationDepthReadback() {
+export function installStationDepthReadback(allStreet = false) {
   const poses=new Set([0,1,112,113,114,119]);
   const rows=[];
   let pipeline;
@@ -18,7 +18,8 @@ export function installStationDepthReadback() {
         }`});
       pipeline=device.createComputePipeline({layout:'auto',compute:{module,entryPoint:'main'}});
     }
-    for (const [pass,light] of [['street 0',csm.lights[0]],['cabin',csm.cabinSun.light]]) {
+    const lights=allStreet?csm.lights.map((light,i)=>['street '+i,light]):[['street 0',csm.lights[0]]];
+    for (const [pass,light] of [...lights,['cabin',csm.cabinSun.light]]) {
       if (pass==='cabin' && !light.shadow.autoUpdate) continue;
       const texture=renderer.backend.get(light.shadow.map.depthTexture).texture;
       const size=texture.width*texture.height*4;
