@@ -33,6 +33,8 @@ Source `70e10f1` fits the original photographed neck into the hero driver's coll
 
 Source `8de3ee5` gives the woodland around the service lot irregular rooted sward, exposed soil and curled leaf litter, with a regenerated diffuse field. Eight integrated 1080p checks include standing and overhead dry and wet views, the road and water controls, and the driver's approved grip. [Workshop comparisons and draw counts](WORKSHOP_UNDERSTORY.md)
 
+Source `d1c0706` shades the shallow breakers directly on the moving water. The previous strip changed over 20,000 pixels in the lighting and motion buffers even at zero opacity. Both new native views show the foam without the dark band. The measured normal, motion and transport buffers are identical with and without the new breakers. [Standing noon and wet comparisons](SHORE_BREAKERS.md)
+
 The independent review of delivered source `a19b48d` scored four of the ten reference categories at 3/5 and six at 2/5. Each needs 4/5. The broad bank, wet forecourt, bright rear panel and cabin lighting remain visible weaknesses. [Current preflight](COASTAL_PREFLIGHT_A19.md) | [48 ordinary views, ten longer settles and three recordings](COASTAL_COMBINED_GALLERY.md) | [Previous e1 review](COASTAL_PREFLIGHT_E1.md)
 
 | Area | Latest measurement | Status |
@@ -122,7 +124,7 @@ The night temporal fix and its registered moving-road comparisons are on main. A
 
 In the fixed noon boat camera, hiding the wake geometry removed a dark rectangle. Keeping the same ribbons drawn at zero opacity left every sampled pre-GI channel identical to hidden water. The transparent fragments still wrote their packed reflectance, normals and diffuse-light data over the water. That changed the lighting pass at 143,879 of the 255,600 pixels in the registered region, using a 0.002 linear threshold. The two upper crops show these controls.
 
-The water shader now evaluates foam coverage from the launch's emission history. It mixes the light scattered by bubbles with reflection and transmission on the same wave surface. A two-channel 384 × 384 texture replaces three transparent ribbon draws. The 25 cm grid follows the launch with fixed world alignment, and reconstructs the same trail after a time seek. The lower pair shows the original wake and the surface treatment at the same native noon camera and time. The white core is still too continuous in parts of the trail. The shallow shoreline breakers use their existing mesh and need a separate control.
+The water shader now evaluates foam coverage from the launch's emission history. It mixes the light scattered by bubbles with reflection and transmission on the same wave surface. A two-channel 384 × 384 texture replaces three transparent ribbon draws. The 25 cm grid follows the launch with fixed world alignment, and reconstructs the same trail after a time seek. The lower pair shows the original wake and the surface treatment at the same native noon camera and time. The white core is still too continuous in parts of the trail. The shallow shoreline breakers have their own native control. [Shoreline comparisons](SHORE_BREAKERS.md)
 
 ![Hidden and zero-opacity wake controls above the two rendered wakes](media/coastal-candidate/wake-surface.jpg)
 
