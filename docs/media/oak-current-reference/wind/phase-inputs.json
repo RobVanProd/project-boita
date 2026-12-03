@@ -1,0 +1,138 @@
+{
+  "registration": {
+    "source": "ed73a172881c608efd596c00f3d323b45a15834b",
+    "field": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+    "weather": "overcast",
+    "sourceTime": 42,
+    "targetTime": 43,
+    "worldTimeSeconds": 43,
+    "wind": 0.9,
+    "previousEqualsCurrent": true,
+    "geometry42": "6b8e7c9e29457f2f51d45e6555e4cd665d5034a3952713c919e310663cd15f88",
+    "parts": {
+      "wood": {
+        "corners": 93336,
+        "p50Metres": 0.024629492312669754,
+        "p95Metres": 0.07031664997339249,
+        "maxMetres": 0.12219180166721344
+      },
+      "leaves": {
+        "corners": 32160,
+        "p50Metres": 0.026648132130503654,
+        "p95Metres": 0.0782003179192543,
+        "maxMetres": 0.1227681115269661
+      }
+    },
+    "geometry43": "9437914dd958439e84b0b7e736e84ff3e1c9cdd531e1c3e6fde988679e1e79fa",
+    "fixedMask": {
+      "sha256": "6d2206b04c73d2eb90f7bf08474fcb899793a0727e3966c424c45294d22493af",
+      "pixels": 8440,
+      "upper": 3123,
+      "lower": 5317
+    },
+    "priorShutter": {
+      "camera": "registered overcast",
+      "columns": "[264,296)",
+      "rows": "[56,88)",
+      "allPixels": 1024,
+      "originalWoodPixels": 415,
+      "sha256": "8065a77fd99879b098c783db805b71ff99d8596ed4debd5268870b5261958714"
+    },
+    "physicalTarget": {
+      "samplesPerSeed": 4096,
+      "independentSeeds": [
+        17,
+        83
+      ],
+      "bounces": 8,
+      "denoise": false,
+      "maxSeedMeanDifference": 0.01,
+      "maxSeedNMAE": 0.05,
+      "maxMeanBias": 0.1,
+      "maxNMAE": 0.15,
+      "normalizer": "max(mean reference scene-linear Rec.709 Y on exact fixed region, .01 * mean gray Y)"
+    },
+    "coverageAccounting": "Primary whole/upper/lower retain all old sensor samples, including those changing object ID. Secondary breakdown uses the pre-score current Cycles and native wood masks, and reports vacated and entered pixels separately."
+  },
+  "inputs": [
+    {
+      "time": 42,
+      "wind": 0.9,
+      "objects": 749,
+      "geometries": 465,
+      "materials": 274,
+      "textures": 141,
+      "exportBytes": 507605602,
+      "worldManifestSHA256": "47ace5610c073859da54c19840ac68dda1666918211325948f758590620d4751",
+      "fullWorldSHA256": "230eb724f69c8e17cae271d3517fec57a7d8e3a83bb06d35cfda76e92a04d239",
+      "heroBytes": 6024000,
+      "heroSHA256": "6b8e7c9e29457f2f51d45e6555e4cd665d5034a3952713c919e310663cd15f88",
+      "moduleSHA256": "ceba80f915232e3be022c1b4eaebe071dd2423a3eeb9d48b154c00342dffcfee",
+      "silhouetteSourceSHA256": {
+        "authored-albedo": "6d5b0495ee9340d5c22f2d8be3a35a84d04d163d5b97487e83255fd342f8e4ef",
+        "without-wood": "7d9155ec64bf9468f2382081b18f0600fb53ce3ca85c5d35133e193f17e0058a"
+      }
+    },
+    {
+      "time": 43,
+      "wind": 0.9,
+      "objects": 749,
+      "geometries": 465,
+      "materials": 274,
+      "textures": 141,
+      "exportBytes": 507605606,
+      "worldManifestSHA256": "ea700563018c0fb75b455e81224ddb15cc0219f6e03b3c8ea229eefc65a43883",
+      "fullWorldSHA256": "d33e09b98f879ebbfdddf46934707e52e999e54bb1362b38c271e16b50b3b16b",
+      "heroBytes": 6024000,
+      "heroSHA256": "9437914dd958439e84b0b7e736e84ff3e1c9cdd531e1c3e6fde988679e1e79fa",
+      "moduleSHA256": "30dabff6fbedec683dceaeb3478749ae005b11bfe84faa5f928245414696ea76",
+      "silhouetteSourceSHA256": {
+        "authored-albedo": "d7cc5c721b19100cef4a00f80ede50cd6cc3ad782ca2de851f72e5b5b7cd07e8",
+        "without-wood": "39f92d3f207337891b38c92788a774143ea12a59a59f3c820d11e5f46695f43b"
+      }
+    }
+  ],
+  "sameCamera": true,
+  "sameLighting": true,
+  "sameMaterialRecords": true,
+  "unchangedNonpositionBytes": 4518048,
+  "parts": {
+    "Coastal live oak: wood": {
+      "corners": 93336,
+      "changedCorners": 93144,
+      "maxMetres": 0.12219180166721344
+    },
+    "Coastal live oak: leaves": {
+      "corners": 32160,
+      "changedCorners": 32160,
+      "maxMetres": 0.1227681115269661
+    }
+  },
+  "objectsWithChangedWorldMatrix": 297,
+  "coverage": {
+    "fixed": {
+      "sensorPixels": 8440,
+      "priorWood": 8440,
+      "currentWood": 8437,
+      "entered": 0,
+      "vacated": 3,
+      "sameWood": 8437
+    },
+    "shutter": {
+      "sensorPixels": 1024,
+      "priorWood": 516,
+      "currentWood": 523,
+      "entered": 11,
+      "vacated": 4,
+      "sameWood": 512
+    },
+    "full": {
+      "sensorPixels": 57600,
+      "priorWood": 12499,
+      "currentWood": 12458,
+      "entered": 399,
+      "vacated": 440,
+      "sameWood": 12059
+    }
+  }
+}
