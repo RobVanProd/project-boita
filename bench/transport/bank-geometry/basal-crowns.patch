@@ -1,0 +1,77 @@
+diff --git a/src/vegetation/index.ts b/src/vegetation/index.ts
+index 809a725..10e8b48 100644
+--- a/src/vegetation/index.ts
++++ b/src/vegetation/index.ts
+@@ -13,7 +13,7 @@ import { buildStationTurf, ROOTED_VERGE, stationCover } from '../world/station-g
+ import { VERGE_OAK } from '../world/layout';
+ import { footpathDistance } from '../world/footpath';
+ import { seededRandom, smoothstep } from '../core/random';
+-import { makeBroadleaf, makeCabbagePalm, makeGrass, makePalm, makePalmetto, makeVergeRosette } from './species';
++import { makeBankMeadow, makeBroadleaf, makeCabbagePalm, makeGrass, makePalm, makePalmetto, makeVergeRosette } from './species';
+ import { stationFoliage } from './station-oak-foliage';
+ import { materialTexture, seaGrapeTexture, stationOakSprigTexture } from '../materials/textures';
+ import { makeLiveOak } from './live-oak';
+@@ -312,9 +312,16 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
+   for (const [species, layer] of (['meadow', 'dune'] as const).entries()) {
+     const geometry = makeGrass(193 + species, layer === 'dune');
+     const placements = scatterGrass(layout, layer).filter(retainTallClump);
+-    for (const cell of partitionGrassCells(placements)) {
+-      const mesh = new InstancedMesh(geometry, grassMaterial, cell.placements.length);
+-      mesh.name = `${layer === 'meadow' ? 'Meadow' : 'Dune'} grass cell ${cell.x},${cell.z}`;
++    const bankGeometry=layer==='meadow'?makeBankMeadow(geometry):null;
++    const bank:Placement[]=[],other:Placement[]=[];
++    for(const plant of placements){
++      const distance=plant.x-layout.roadX(plant.z),inland=layout.shoreX(plant.z)-plant.x;
++      (bankGeometry&&distance>9&&inland>8&&Math.abs(plant.z)<156?bank:other).push(plant);
++    }
++    const batches=[{plants:other,geometry,label:''},...(bankGeometry?[{plants:bank,geometry:bankGeometry,label:' bank'}]:[])];
++    for(const batch of batches)for (const cell of partitionGrassCells(batch.plants)) {
++      const mesh = new InstancedMesh(batch.geometry, grassMaterial, cell.placements.length);
++      mesh.name = `${layer === 'meadow' ? 'Meadow' : 'Dune'} grass cell ${cell.x},${cell.z}${batch.label}`;
+       mesh.userData.grassCell = { x: cell.x, z: cell.z, size: GRASS_CELL_SIZE, layer };
+       mesh.castShadow = false; mesh.receiveShadow = true;
+       placeGroundCover(mesh, cell.placements);
+diff --git a/src/vegetation/species.ts b/src/vegetation/species.ts
+index df45365..3495dcf 100644
+--- a/src/vegetation/species.ts
++++ b/src/vegetation/species.ts
+@@ -1,5 +1,5 @@
+ import { seaGrapeFoliage } from './sea-grape';
+-import { Color, Vector3 } from 'three';
++import { Color, Vector3, type BufferGeometry } from 'three';
+ import { PlantGeometry } from './geometry';
+ import { seededRandom } from '../core/random';
+ import { addPinnateCrown, addSabalCrown } from './palm-crowns';
+@@ -281,3 +281,32 @@ export function makeGrass(seed: number, tall = false) {
+   }
+   return plant.build();
+ }
++
++/** Two basal crowns carry young, mature and bowed outer leaves on the bank.
++ * Retain each existing blade's two section lengths, width, material and cutout. */
++export function makeBankMeadow(source:BufferGeometry) {
++  const geometry=source.clone(),pos=geometry.getAttribute('position');
++  const point=(i:number)=>new Vector3().fromBufferAttribute(pos,i);
++  const write=(i:number,p:Vector3)=>pos.setXYZ(i,p.x,p.y,p.z);
++  for(let crown=0;crown<2;crown++) {
++    const roots=Array.from({length:3},(_,i)=>{
++      const first=5*(crown*3+i);return point(first).lerp(point(first+1),.5);
++    });
++    const centre=roots.reduce((sum,v)=>sum.add(v),new Vector3()).multiplyScalar(1/3);
++    for(let leaf=0;leaf<3;leaf++) {
++      const k=5*(3*crown+leaf),old=roots[leaf];
++      const middle=point(k+2).lerp(point(k+3),.5),tip=point(k+4);
++      const l1=middle.distanceTo(old),l2=tip.distanceTo(middle);
++      const axis=tip.clone().sub(old);axis.y=0;axis.normalize();
++      const base=old.clone().sub(centre).multiplyScalar(.10).add(centre);
++      const rise=leaf===0?Math.asin((middle.y-old.y)/l1):leaf===1?.78:.48;
++      const fall=leaf===0?Math.asin((tip.y-middle.y)/l2):leaf===1?.15:-.41;
++      const knee=base.clone().addScaledVector(axis,Math.cos(rise)*l1);knee.y+=Math.sin(rise)*l1;
++      const end=knee.clone().addScaledVector(axis,Math.cos(fall)*l2);end.y+=Math.sin(fall)*l2;
++      write(k,point(k).sub(old).add(base));write(k+1,point(k+1).sub(old).add(base));
++      write(k+2,point(k+2).sub(middle).add(knee));write(k+3,point(k+3).sub(middle).add(knee));write(k+4,end);
++    }
++  }
++  geometry.computeVertexNormals();geometry.computeBoundingSphere();geometry.computeBoundingBox();
++  return geometry;
++}

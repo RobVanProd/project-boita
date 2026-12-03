@@ -1,0 +1,132 @@
+diff --git a/src/vegetation/bank-runners.ts b/src/vegetation/bank-runners.ts
+index 3549618..e286863 100644
+--- a/src/vegetation/bank-runners.ts
++++ b/src/vegetation/bank-runners.ts
+@@ -3,11 +3,44 @@ import { seededRandom, smoothstep } from '../core/random';
+ import { bankWeightAt } from '../world/woodland-footprint';
+ import { grassCanGrow, vergeGrowth, type GrassPlacement } from './grass';
+ 
++export interface BankSegment extends GrassPlacement {tipX:number;tipZ:number}
++export const BANK_SEGMENT_LENGTH=.156;
++
++/** The sampled sprigs describe a colony footprint. Connect neighbouring roots
++ * inside that footprint, leaving a new crown when the next node is out of reach. */
++function connectColony(layout:WorldLayout, sprigs:GrassPlacement[], ground:(x:number,z:number)=>number) {
++  const pieces:BankSegment[]=[], children:number[]=[];
++  for(const sprig of sprigs) {
++    const reach=BANK_SEGMENT_LENGTH*sprig.scale;
++    let parent=-1, best=Infinity;
++    for(const [i,p] of pieces.entries()){
++      if(children[i]>=2)continue;
++      const gap=Math.hypot(p.x-sprig.x,p.z-sprig.z);
++      // Each parent provides at most two branch points. Avoid piling new
++      // crowns on top of one another or moving the patch across exposed soil.
++      if(gap<.06 || Math.abs(gap-reach)>.19)continue;
++      const error=Math.abs(gap-reach);
++      if(error<best){parent=i; best=error;}
++    }
++    let x=sprig.x,z=sprig.z;
++    let tipX=x+reach*Math.cos(sprig.angle),tipZ=z-reach*Math.sin(sprig.angle);
++    if(parent>=0){
++      const p=pieces[parent],angle=Math.atan2(sprig.z-p.z,sprig.x-p.x);
++      const xx=p.x+reach*Math.cos(angle),zz=p.z+reach*Math.sin(angle);
++      if(grassCanGrow(layout,xx,zz)&&Number.isFinite(ground(xx,zz))){
++        x=xx;z=zz;tipX=p.x;tipZ=p.z;children[parent]++;
++      }
++    }
++    pieces.push({...sprig,x,z,tipX,tipZ});children.push(0);
++  }
++  return pieces;
++}
++
+ /** Low colonies occupy open bank between the mown strip and the high dune grass.
+  * Runners sprout at neighbouring nodes along the same stem. Soil and deep crown
+  * shade interrupt the run, preserving bare ground between colonies. */
+ export function bankRunners(layout:WorldLayout,deposits:Uint8Array,ground:(x:number,z:number)=>number) {
+-  const cells=new Map<number,GrassPlacement[]>(),rng=seededRandom(layout.seed+71641);
++  const cells=new Map<number,BankSegment[]>(),rng=seededRandom(layout.seed+71641);
+   for(let i=0;i<9600;i++) {
+     const z=-158+316*rng(),road=layout.roadX(z),shore=layout.shoreX(z);
+     const x=road+8+rng()*(shore-road-13);
+@@ -16,16 +49,20 @@ export function bankRunners(layout:WorldLayout,deposits:Uint8Array,ground:(x:num
+     if(rng()>habitat || !grassCanGrow(layout,x,z))continue;
+     const direction=rng()*Math.PI*2, reach=.24+rng()*.92;
+     const radius=.13+rng()*.48, sprigs=4+Math.floor(rng()*12);
++    const accepted:GrassPlacement[]=[];
+     for(let j=0;j<sprigs;j++){
+       const along=(rng()-.5)*2*reach,across=(rng()-.5)*2*radius;
+       const px=x+along*Math.cos(direction)-across*Math.sin(direction);
+       const pz=z+along*Math.sin(direction)+across*Math.cos(direction);
+       if(!grassCanGrow(layout,px,pz) || !Number.isFinite(ground(px,pz)))continue;
+-      const id=Math.floor((pz+174)/32)*8+Math.floor((px+64)/32);
+-      if(!cells.has(id))cells.set(id,[]);
+-      cells.get(id)!.push({x:px,z:pz,angle:direction+(rng()-.5)*3.5,
++      accepted.push({x:px,z:pz,angle:direction+(rng()-.5)*3.5,
+         scale:(1.05+habitat*1.2)*(.70+rng()*.72)});
+     }
++    for(const segment of connectColony(layout,accepted,ground)) {
++      const id=Math.floor((segment.z+174)/32)*8+Math.floor((segment.x+64)/32);
++      if(!cells.has(id))cells.set(id,[]);
++      cells.get(id)!.push(segment);
++    }
+   }
+   return cells;
+ }
+diff --git a/src/vegetation/index.ts b/src/vegetation/index.ts
+index 809a725..634cd7d 100644
+--- a/src/vegetation/index.ts
++++ b/src/vegetation/index.ts
+@@ -1,5 +1,5 @@
+ import { bankGround } from '../world/bank-ground';
+-import { bankRunners } from './bank-runners';
++import { BANK_SEGMENT_LENGTH, bankRunners, type BankSegment } from './bank-runners';
+ import { bankDeposits } from '../world/woodland-footprint';
+ import { runnerGeometry, stationSurroundings } from './station-surroundings';
+ import {
+@@ -234,13 +234,23 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
+   const deposits=bankDeposits(layout,group);
+   const bufferSize = new Vector2();
+   const groundNormal = new Vector3(), root = new Vector3(), scale = new Vector3(), yaw = new Quaternion();
++  const stem = new Vector3(), across = new Vector3();
+   function placeGroundCover(mesh: InstancedMesh, placements: Placement[], ground=support) {
+     placements.forEach((p, i) => {
+       groundNormal.set(ground(p.x - .2, p.z) - ground(p.x + .2, p.z), .4,
+         ground(p.x, p.z - .2) - ground(p.x, p.z + .2)).normalize();
+-      quaternion.setFromUnitVectors(up, groundNormal).multiply(yaw.setFromAxisAngle(up, p.angle));
+       root.set(p.x, ground(p.x, p.z), p.z); scale.setScalar(p.scale);
+-      matrix.compose(root, quaternion, scale); mesh.setMatrixAt(i, matrix);
++      if ('tipX' in p) {
++        const segment=p as BankSegment;
++        stem.set(segment.tipX-p.x,ground(segment.tipX,segment.tipZ)-root.y,segment.tipZ-p.z);
++        across.crossVectors(stem,groundNormal).normalize();
++        groundNormal.crossVectors(across,stem).normalize();
++        matrix.makeBasis(stem.divideScalar(BANK_SEGMENT_LENGTH),groundNormal.multiplyScalar(p.scale),across.multiplyScalar(p.scale)).setPosition(root);
++      }else{
++        quaternion.setFromUnitVectors(up, groundNormal).multiply(yaw.setFromAxisAngle(up, p.angle));
++        matrix.compose(root, quaternion, scale);
++      }
++      mesh.setMatrixAt(i, matrix);
+     });
+     mesh.instanceMatrix.needsUpdate = true; mesh.computeBoundingSphere(); mesh.computeBoundingBox();
+     mesh.boundingSphere!.radius += .22; mesh.boundingBox!.expandByScalar(.22);
+diff --git a/src/vegetation/station-surroundings.ts b/src/vegetation/station-surroundings.ts
+index 685e649..f0a8cc5 100644
+--- a/src/vegetation/station-surroundings.ts
++++ b/src/vegetation/station-surroundings.ts
+@@ -4,6 +4,7 @@ import { seededRandom, smoothstep } from '../core/random';
+ import { stationCover, ROOTED_VERGE } from '../world/station-groundcover';
+ import { vergeSupportSampler } from '../world/verge-deposits';
+ import { grassCanGrow, vergeGrowth } from './grass';
++import { BANK_SEGMENT_LENGTH } from './bank-runners';
+ 
+ // A short runner with five alternate leaves from the existing Grass Medium 02 scan.
+ // Its 22 triangles keep the intermediate band much cheaper than the folded near blades.
+@@ -12,7 +13,7 @@ export function runnerGeometry() {
+   const vertex=(x:number,y:number,z:number,u:number,v:number,wind:number)=>{
+     positions.push(x,y,z);uv.push(u/1024,v/1024);bend.push(wind);return bend.length-1;
+   };
+-  const length=.156;
++  const length=BANK_SEGMENT_LENGTH;
+   vertex(0,0,-.002,372,705,0);vertex(0,0,.002,386,705,0);
+   vertex(length,.001,-.002,378,629,0);vertex(length,.001,.002,390,629,0);
+   indices.push(0,2,1,2,3,1);

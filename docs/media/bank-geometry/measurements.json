@@ -1,0 +1,2001 @@
+{
+  "ordinary": {
+    "bundle": "52919b36d46dbeecc389c5e50d09e8cdfc012c15c123d350dcc79f1aeca647c0",
+    "recipe": "a1ae621215ecea2bc2d01e0901813f9b3edc188760d8ecf9452560668a905fd7",
+    "frames": {
+      "bank": {
+        "camera": [
+          0.8567581085196794,
+          -6.938893903907228e-18,
+          0.5157184730895155,
+          0,
+          0.07511907955374589,
+          0.9893348430748042,
+          -0.12479459990380369,
+          0,
+          -0.5102182546447935,
+          0.14565908237440067,
+          0.8476206488453831,
+          0,
+          -25.3,
+          4.449999999999999,
+          -7.199999999999996,
+          1
+        ],
+        "projection": [
+          1.153295910888354,
+          0,
+          0,
+          0,
+          0,
+          2.0503038415792965,
+          0,
+          0,
+          0,
+          0,
+          -1.0000666711114075,
+          -1,
+          0,
+          0,
+          -0.16001066737782518,
+          0
+        ],
+        "eye": [
+          -25.3,
+          4.449999999999999,
+          -7.199999999999996
+        ],
+        "target": [
+          -19.1,
+          2.6799999999999997,
+          -17.499999999999996
+        ],
+        "sky": "kloofendal_38d_partly_cloudy_puresky",
+        "exposure": 1,
+        "toneMapping": 4,
+        "outputSpace": "srgb",
+        "sun": [
+          -0.5275364126539664,
+          0.6140215589310384,
+          -0.5870969753729627
+        ],
+        "wind": 0.8,
+        "wetness": 0.85,
+        "sha256": "8c34f3fbfac2829db5861cc35c9434da79e712737703efe0a276a0a09688ecd9",
+        "runtime": {
+          "backend": "webgpu",
+          "adapter": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "device": "",
+            "description": ""
+          },
+          "sourceDirty": false,
+          "seed": 20261201,
+          "quality": "high",
+          "time": 42,
+          "errors": [],
+          "geometryErrors": [],
+          "assetErrors": [],
+          "triangles": 23272676,
+          "drawCalls": 1071,
+          "internalResolution": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "deltaFromOrdinary": null
+      },
+      "workshop": {
+        "camera": [
+          0.8466365492110046,
+          5.551115123125783e-17,
+          0.5321715452183459,
+          0,
+          0.24283848794552956,
+          0.889817701326994,
+          -0.3863339580951606,
+          0,
+          -0.473535661077823,
+          0.45631618249317474,
+          0.7533521880783547,
+          0,
+          -66.00000000000001,
+          24,
+          7.000000000000007,
+          1
+        ],
+        "projection": [
+          1.0359961233938202,
+          0,
+          0,
+          0,
+          0,
+          1.8417708860334578,
+          0,
+          0,
+          0,
+          0,
+          -1.0000916750702147,
+          -1,
+          0,
+          0,
+          -0.22002016851544723,
+          0
+        ],
+        "eye": [
+          -66.00000000000001,
+          24,
+          7.000000000000007
+        ],
+        "target": [
+          -44.00000000000001,
+          2.8000000000000003,
+          -28
+        ],
+        "sky": "kloofendal_48d_partly_cloudy_puresky",
+        "exposure": 0.92,
+        "toneMapping": 4,
+        "outputSpace": "srgb",
+        "sun": [
+          0.6162146452403874,
+          0.741980411720831,
+          -0.2640919908173089
+        ],
+        "wind": 0.5,
+        "wetness": 0,
+        "sha256": "53892a1b8979fbfec4372ae0f8d93882e3bc27f0554c2ea4c19968f2831ed90f",
+        "runtime": {
+          "backend": "webgpu",
+          "adapter": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "device": "",
+            "description": ""
+          },
+          "sourceDirty": false,
+          "seed": 20261201,
+          "quality": "high",
+          "time": 42,
+          "errors": [],
+          "geometryErrors": [],
+          "assetErrors": [],
+          "triangles": 24716863,
+          "drawCalls": 1386,
+          "internalResolution": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "deltaFromOrdinary": null
+      }
+    },
+    "worldBankRunners": {
+      "instances": 35978,
+      "triangles": 791516
+    },
+    "registeredStemEnds": {
+      "all": {
+        "pieces": 35978,
+        "within5mm": 29,
+        "within20mm": 536,
+        "maxGroundGapMm": 22.104555712973983,
+        "medianNearestMm": 158.1848623390117
+      },
+      "bank": {
+        "pieces": 18594,
+        "within5mm": 18,
+        "within20mm": 285,
+        "maxGroundGapMm": 22.104555712973983,
+        "medianNearestMm": 157.33503524516868
+      },
+      "workshop": {
+        "pieces": 19688,
+        "within5mm": 18,
+        "within20mm": 299,
+        "maxGroundGapMm": 22.104555712973983,
+        "medianNearestMm": 157.50353481007335
+      }
+    },
+    "metreSquares": [
+      {
+        "view": "bank",
+        "from": [
+          -0.65,
+          -0.82
+        ],
+        "x": -26,
+        "z": -11,
+        "nodes": {
+          "Station margin grass": 33,
+          "Bank grass runners": 7,
+          "Meadow grass": 8,
+          "Coastal rosettes": 1
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 8.43346847378678,
+          "rmsMm": 1.6493895713908557
+        },
+        "projectedPlantFraction": 0.1701388888888889
+      },
+      {
+        "view": "bank",
+        "from": [
+          -0.65,
+          -0.42
+        ],
+        "x": -26,
+        "z": -13,
+        "nodes": {
+          "Station margin grass": 15,
+          "Bank grass runners": 7,
+          "Meadow grass": 9,
+          "Photographic verge": 2,
+          "Coastal rosettes": 3
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 5.297230858003387,
+          "rmsMm": 1.1246467303865466
+        },
+        "projectedPlantFraction": 0.1847873263888889
+      },
+      {
+        "view": "bank",
+        "from": [
+          0,
+          -0.82
+        ],
+        "x": -24,
+        "z": -10,
+        "nodes": {
+          "Meadow grass": 9,
+          "Coastal rosettes": 1
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 7,
+          "rangeMm": 6.433760830989746,
+          "rmsMm": 1.8712957213645807
+        },
+        "projectedPlantFraction": 0.05967881944444445
+      },
+      {
+        "view": "bank",
+        "from": [
+          0,
+          -0.42
+        ],
+        "x": -23,
+        "z": -12,
+        "nodes": {
+          "Meadow grass": 6
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 2.133368355955657,
+          "rmsMm": 0.4476466528808572
+        },
+        "projectedPlantFraction": 0.03591579861111111
+      },
+      {
+        "view": "bank",
+        "from": [
+          0.65,
+          -0.82
+        ],
+        "x": -22,
+        "z": -9,
+        "nodes": {
+          "Meadow grass": 5
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 3,
+          "rangeMm": 1.7660937999339559,
+          "rmsMm": 0.2020691439425169
+        },
+        "projectedPlantFraction": 0.026584201388888888
+      },
+      {
+        "view": "bank",
+        "from": [
+          0.65,
+          -0.42
+        ],
+        "x": -21,
+        "z": -11,
+        "nodes": {
+          "Bank grass runners": 2,
+          "Meadow grass": 6
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 3,
+          "rangeMm": 0.8555719637668305,
+          "rmsMm": 0.2078008693729352
+        },
+        "projectedPlantFraction": 0.04481336805555555
+      },
+      {
+        "view": "workshop",
+        "from": [
+          0.25,
+          0.19
+        ],
+        "x": -25,
+        "z": -32,
+        "nodes": {
+          "Meadow grass": 3
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 5.263991701668914,
+          "rmsMm": 0.9654782618402444
+        },
+        "projectedPlantFraction": 0.015842013888888888
+      },
+      {
+        "view": "workshop",
+        "from": [
+          0.52,
+          0.11
+        ],
+        "x": -18,
+        "z": -21,
+        "nodes": {},
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 8.21521027707821,
+          "rmsMm": 1.3940454397979143
+        },
+        "projectedPlantFraction": 0
+      },
+      {
+        "view": "workshop",
+        "from": [
+          0.74,
+          0.06
+        ],
+        "x": -13,
+        "z": -13,
+        "nodes": {},
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 1,
+          "rangeMm": 1.5126355029648764e-11,
+          "rmsMm": 3.265362158407412e-12
+        },
+        "projectedPlantFraction": 0.002495659722222222
+      }
+    ],
+    "classes": {
+      "Station margin grass": {
+        "instances": 1650,
+        "triangles": 36300
+      },
+      "Bank grass runners": {
+        "instances": 35978,
+        "triangles": 791516
+      },
+      "Meadow grass": {
+        "instances": 107484,
+        "triangles": 1934712
+      },
+      "Dune grass": {
+        "instances": 14000,
+        "triangles": 420000
+      },
+      "Photographic verge": {
+        "instances": 1420,
+        "triangles": 1242900
+      },
+      "Coastal rosettes": {
+        "instances": 3867,
+        "triangles": 139212
+      },
+      "Pennywort": {
+        "instances": 2114,
+        "triangles": 431256
+      }
+    },
+    "frustumCensus": {
+      "bank": {
+        "pose": {
+          "id": "bank",
+          "weather": "wet",
+          "eye": [
+            -25.3,
+            4.45,
+            -7.2
+          ],
+          "target": [
+            -19.1,
+            2.68,
+            -17.5
+          ],
+          "fov": 52,
+          "near": 0.16,
+          "far": 2400
+        },
+        "parts": {
+          "Station margin grass": {
+            "centres": 1166,
+            "trianglesWithCentresInFrustum": 25652
+          },
+          "Bank grass runners": {
+            "centres": 12313,
+            "trianglesWithCentresInFrustum": 270886
+          },
+          "Meadow grass": {
+            "centres": 18696,
+            "trianglesWithCentresInFrustum": 336528
+          },
+          "Dune grass": {
+            "centres": 4276,
+            "trianglesWithCentresInFrustum": 128280
+          },
+          "Photographic verge": {
+            "centres": 443,
+            "trianglesWithCentresInFrustum": 393227
+          },
+          "Coastal rosettes": {
+            "centres": 1516,
+            "trianglesWithCentresInFrustum": 54576
+          },
+          "Pennywort": {
+            "centres": 541,
+            "trianglesWithCentresInFrustum": 110364
+          }
+        }
+      },
+      "workshop": {
+        "pose": {
+          "id": "workshop",
+          "weather": "noon",
+          "eye": [
+            -66,
+            24,
+            7
+          ],
+          "target": [
+            -44,
+            2.8,
+            -28
+          ],
+          "fov": 57,
+          "near": 0.22,
+          "far": 2400
+        },
+        "parts": {
+          "Station margin grass": {
+            "centres": 561,
+            "trianglesWithCentresInFrustum": 12342
+          },
+          "Bank grass runners": {
+            "centres": 7639,
+            "trianglesWithCentresInFrustum": 168058
+          },
+          "Meadow grass": {
+            "centres": 33961,
+            "trianglesWithCentresInFrustum": 611298
+          },
+          "Dune grass": {
+            "centres": 2788,
+            "trianglesWithCentresInFrustum": 83640
+          },
+          "Photographic verge": {
+            "centres": 252,
+            "trianglesWithCentresInFrustum": 221548
+          },
+          "Coastal rosettes": {
+            "centres": 1986,
+            "trianglesWithCentresInFrustum": 71496
+          },
+          "Pennywort": {
+            "centres": 1001,
+            "trianglesWithCentresInFrustum": 204204
+          }
+        }
+      }
+    }
+  },
+  "connected-stems": {
+    "bundle": "c55ecf6c026de55b1a1282d833dfd9afc5ea0e715b2849cf0f14fa492905f5a2",
+    "recipe": "a1ae621215ecea2bc2d01e0901813f9b3edc188760d8ecf9452560668a905fd7",
+    "frames": {
+      "bank": {
+        "camera": [
+          0.8567581085196794,
+          -6.938893903907228e-18,
+          0.5157184730895155,
+          0,
+          0.07511907955374589,
+          0.9893348430748042,
+          -0.12479459990380369,
+          0,
+          -0.5102182546447935,
+          0.14565908237440067,
+          0.8476206488453831,
+          0,
+          -25.3,
+          4.449999999999999,
+          -7.199999999999996,
+          1
+        ],
+        "projection": [
+          1.153295910888354,
+          0,
+          0,
+          0,
+          0,
+          2.0503038415792965,
+          0,
+          0,
+          0,
+          0,
+          -1.0000666711114075,
+          -1,
+          0,
+          0,
+          -0.16001066737782518,
+          0
+        ],
+        "eye": [
+          -25.3,
+          4.449999999999999,
+          -7.199999999999996
+        ],
+        "target": [
+          -19.1,
+          2.6799999999999997,
+          -17.499999999999996
+        ],
+        "sky": "kloofendal_38d_partly_cloudy_puresky",
+        "exposure": 1,
+        "toneMapping": 4,
+        "outputSpace": "srgb",
+        "sun": [
+          -0.5275364126539664,
+          0.6140215589310384,
+          -0.5870969753729627
+        ],
+        "wind": 0.8,
+        "wetness": 0.85,
+        "sha256": "5be48f660acb3f4978fc51a682e73322d779fbd09715ac924a31c1803acb24da",
+        "runtime": {
+          "backend": "webgpu",
+          "adapter": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "device": "",
+            "description": ""
+          },
+          "sourceDirty": true,
+          "seed": 20261201,
+          "quality": "high",
+          "time": 42,
+          "errors": [],
+          "geometryErrors": [],
+          "assetErrors": [],
+          "triangles": 23272698,
+          "drawCalls": 1071,
+          "internalResolution": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "deltaFromOrdinary": {
+          "p50": 1.0,
+          "p90": 3.0,
+          "fractionOver8CodeValues": 0.02340112717471208,
+          "mean": 1.5195866823196411
+        }
+      },
+      "workshop": {
+        "camera": [
+          0.8466365492110046,
+          5.551115123125783e-17,
+          0.5321715452183459,
+          0,
+          0.24283848794552956,
+          0.889817701326994,
+          -0.3863339580951606,
+          0,
+          -0.473535661077823,
+          0.45631618249317474,
+          0.7533521880783547,
+          0,
+          -66.00000000000001,
+          24,
+          7.000000000000007,
+          1
+        ],
+        "projection": [
+          1.0359961233938202,
+          0,
+          0,
+          0,
+          0,
+          1.8417708860334578,
+          0,
+          0,
+          0,
+          0,
+          -1.0000916750702147,
+          -1,
+          0,
+          0,
+          -0.22002016851544723,
+          0
+        ],
+        "eye": [
+          -66.00000000000001,
+          24,
+          7.000000000000007
+        ],
+        "target": [
+          -44.00000000000001,
+          2.8000000000000003,
+          -28
+        ],
+        "sky": "kloofendal_48d_partly_cloudy_puresky",
+        "exposure": 0.92,
+        "toneMapping": 4,
+        "outputSpace": "srgb",
+        "sun": [
+          0.6162146452403874,
+          0.741980411720831,
+          -0.2640919908173089
+        ],
+        "wind": 0.5,
+        "wetness": 0,
+        "sha256": "82791ca85516690b833d95581b33ea80af11efd982726fcd07af4d0edba67340",
+        "runtime": {
+          "backend": "webgpu",
+          "adapter": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "device": "",
+            "description": ""
+          },
+          "sourceDirty": true,
+          "seed": 20261201,
+          "quality": "high",
+          "time": 42,
+          "errors": [],
+          "geometryErrors": [],
+          "assetErrors": [],
+          "triangles": 24716775,
+          "drawCalls": 1386,
+          "internalResolution": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "deltaFromOrdinary": {
+          "p50": 1.0,
+          "p90": 3.0,
+          "fractionOver8CodeValues": 0.0195,
+          "mean": 1.3190538883209229
+        }
+      }
+    },
+    "worldBankRunners": {
+      "instances": 35978,
+      "triangles": 791516
+    },
+    "registeredStemEnds": {
+      "all": {
+        "pieces": 35978,
+        "within5mm": 25607,
+        "within20mm": 25728,
+        "maxGroundGapMm": 3.252196957109321,
+        "medianNearestMm": 2.186575881647375
+      },
+      "bank": {
+        "pieces": 18594,
+        "within5mm": 13233,
+        "within20mm": 13296,
+        "maxGroundGapMm": 3.252196957109321,
+        "medianNearestMm": 2.223542231788477
+      },
+      "workshop": {
+        "pieces": 19688,
+        "within5mm": 14006,
+        "within20mm": 14071,
+        "maxGroundGapMm": 3.252196957109321,
+        "medianNearestMm": 2.214785675051958
+      }
+    },
+    "metreSquares": [
+      {
+        "view": "bank",
+        "from": [
+          -0.65,
+          -0.82
+        ],
+        "x": -26,
+        "z": -11,
+        "nodes": {
+          "Station margin grass": 33,
+          "Bank grass runners": 7,
+          "Meadow grass": 8,
+          "Coastal rosettes": 1
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 8.43346847378678,
+          "rmsMm": 1.6493895713908557
+        },
+        "projectedPlantFraction": 0.173828125
+      },
+      {
+        "view": "bank",
+        "from": [
+          -0.65,
+          -0.42
+        ],
+        "x": -26,
+        "z": -13,
+        "nodes": {
+          "Station margin grass": 15,
+          "Bank grass runners": 7,
+          "Meadow grass": 9,
+          "Photographic verge": 2,
+          "Coastal rosettes": 3
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 5.297230858003387,
+          "rmsMm": 1.1246467303865466
+        },
+        "projectedPlantFraction": 0.20789930555555555
+      },
+      {
+        "view": "bank",
+        "from": [
+          0,
+          -0.82
+        ],
+        "x": -24,
+        "z": -10,
+        "nodes": {
+          "Meadow grass": 9,
+          "Coastal rosettes": 1
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 7,
+          "rangeMm": 6.433760830989746,
+          "rmsMm": 1.8712957213645807
+        },
+        "projectedPlantFraction": 0.05967881944444445
+      },
+      {
+        "view": "bank",
+        "from": [
+          0,
+          -0.42
+        ],
+        "x": -23,
+        "z": -12,
+        "nodes": {
+          "Meadow grass": 6
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 2.133368355955657,
+          "rmsMm": 0.4476466528808572
+        },
+        "projectedPlantFraction": 0.03591579861111111
+      },
+      {
+        "view": "bank",
+        "from": [
+          0.65,
+          -0.82
+        ],
+        "x": -22,
+        "z": -9,
+        "nodes": {
+          "Meadow grass": 5
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 3,
+          "rangeMm": 1.7660937999339559,
+          "rmsMm": 0.2020691439425169
+        },
+        "projectedPlantFraction": 0.026584201388888888
+      },
+      {
+        "view": "bank",
+        "from": [
+          0.65,
+          -0.42
+        ],
+        "x": -21,
+        "z": -11,
+        "nodes": {
+          "Bank grass runners": 2,
+          "Meadow grass": 6
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 3,
+          "rangeMm": 0.8555719637668305,
+          "rmsMm": 0.2078008693729352
+        },
+        "projectedPlantFraction": 0.04481336805555555
+      },
+      {
+        "view": "workshop",
+        "from": [
+          0.25,
+          0.19
+        ],
+        "x": -25,
+        "z": -32,
+        "nodes": {
+          "Meadow grass": 3
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 5.263991701668914,
+          "rmsMm": 0.9654782618402444
+        },
+        "projectedPlantFraction": 0.015842013888888888
+      },
+      {
+        "view": "workshop",
+        "from": [
+          0.52,
+          0.11
+        ],
+        "x": -18,
+        "z": -21,
+        "nodes": {},
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 8.21521027707821,
+          "rmsMm": 1.3940454397979143
+        },
+        "projectedPlantFraction": 0
+      },
+      {
+        "view": "workshop",
+        "from": [
+          0.74,
+          0.06
+        ],
+        "x": -13,
+        "z": -13,
+        "nodes": {},
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 1,
+          "rangeMm": 1.5126355029648764e-11,
+          "rmsMm": 3.265362158407412e-12
+        },
+        "projectedPlantFraction": 0.00021701388888888888
+      }
+    ],
+    "classes": {
+      "Station margin grass": {
+        "instances": 1650,
+        "triangles": 36300
+      },
+      "Bank grass runners": {
+        "instances": 35978,
+        "triangles": 791516
+      },
+      "Meadow grass": {
+        "instances": 107484,
+        "triangles": 1934712
+      },
+      "Dune grass": {
+        "instances": 14000,
+        "triangles": 420000
+      },
+      "Photographic verge": {
+        "instances": 1420,
+        "triangles": 1242900
+      },
+      "Coastal rosettes": {
+        "instances": 3867,
+        "triangles": 139212
+      },
+      "Pennywort": {
+        "instances": 2114,
+        "triangles": 431256
+      }
+    },
+    "frustumCensus": {
+      "bank": {
+        "pose": {
+          "id": "bank",
+          "weather": "wet",
+          "eye": [
+            -25.3,
+            4.45,
+            -7.2
+          ],
+          "target": [
+            -19.1,
+            2.68,
+            -17.5
+          ],
+          "fov": 52,
+          "near": 0.16,
+          "far": 2400
+        },
+        "parts": {
+          "Station margin grass": {
+            "centres": 1166,
+            "trianglesWithCentresInFrustum": 25652
+          },
+          "Bank grass runners": {
+            "centres": 12312,
+            "trianglesWithCentresInFrustum": 270864
+          },
+          "Meadow grass": {
+            "centres": 18696,
+            "trianglesWithCentresInFrustum": 336528
+          },
+          "Dune grass": {
+            "centres": 4276,
+            "trianglesWithCentresInFrustum": 128280
+          },
+          "Photographic verge": {
+            "centres": 443,
+            "trianglesWithCentresInFrustum": 393227
+          },
+          "Coastal rosettes": {
+            "centres": 1516,
+            "trianglesWithCentresInFrustum": 54576
+          },
+          "Pennywort": {
+            "centres": 541,
+            "trianglesWithCentresInFrustum": 110364
+          }
+        }
+      },
+      "workshop": {
+        "pose": {
+          "id": "workshop",
+          "weather": "noon",
+          "eye": [
+            -66,
+            24,
+            7
+          ],
+          "target": [
+            -44,
+            2.8,
+            -28
+          ],
+          "fov": 57,
+          "near": 0.22,
+          "far": 2400
+        },
+        "parts": {
+          "Station margin grass": {
+            "centres": 561,
+            "trianglesWithCentresInFrustum": 12342
+          },
+          "Bank grass runners": {
+            "centres": 7632,
+            "trianglesWithCentresInFrustum": 167904
+          },
+          "Meadow grass": {
+            "centres": 33961,
+            "trianglesWithCentresInFrustum": 611298
+          },
+          "Dune grass": {
+            "centres": 2788,
+            "trianglesWithCentresInFrustum": 83640
+          },
+          "Photographic verge": {
+            "centres": 252,
+            "trianglesWithCentresInFrustum": 221548
+          },
+          "Coastal rosettes": {
+            "centres": 1986,
+            "trianglesWithCentresInFrustum": 71496
+          },
+          "Pennywort": {
+            "centres": 1001,
+            "trianglesWithCentresInFrustum": 204204
+          }
+        }
+      }
+    }
+  },
+  "basal-crowns": {
+    "bundle": "f969b73d0be39cd14e045286f85c0211bbf2c1647565c3344e74373320fa804c",
+    "recipe": "a1ae621215ecea2bc2d01e0901813f9b3edc188760d8ecf9452560668a905fd7",
+    "frames": {
+      "bank": {
+        "camera": [
+          0.8567581085196794,
+          -6.938893903907228e-18,
+          0.5157184730895155,
+          0,
+          0.07511907955374589,
+          0.9893348430748042,
+          -0.12479459990380369,
+          0,
+          -0.5102182546447935,
+          0.14565908237440067,
+          0.8476206488453831,
+          0,
+          -25.3,
+          4.449999999999999,
+          -7.199999999999996,
+          1
+        ],
+        "projection": [
+          1.153295910888354,
+          0,
+          0,
+          0,
+          0,
+          2.0503038415792965,
+          0,
+          0,
+          0,
+          0,
+          -1.0000666711114075,
+          -1,
+          0,
+          0,
+          -0.16001066737782518,
+          0
+        ],
+        "eye": [
+          -25.3,
+          4.449999999999999,
+          -7.199999999999996
+        ],
+        "target": [
+          -19.1,
+          2.6799999999999997,
+          -17.499999999999996
+        ],
+        "sky": "kloofendal_38d_partly_cloudy_puresky",
+        "exposure": 1,
+        "toneMapping": 4,
+        "outputSpace": "srgb",
+        "sun": [
+          -0.5275364126539664,
+          0.6140215589310384,
+          -0.5870969753729627
+        ],
+        "wind": 0.8,
+        "wetness": 0.85,
+        "sha256": "95c5a2fb515f675dc2c09ed72bdd386fd9584281eecb4cf36b083aed54541d3a",
+        "runtime": {
+          "backend": "webgpu",
+          "adapter": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "device": "",
+            "description": ""
+          },
+          "sourceDirty": true,
+          "seed": 20261201,
+          "quality": "high",
+          "time": 42,
+          "errors": [],
+          "geometryErrors": [],
+          "assetErrors": [],
+          "triangles": 22870484,
+          "drawCalls": 1074,
+          "internalResolution": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "deltaFromOrdinary": {
+          "p50": 4.0,
+          "p90": 33.0,
+          "fractionOver8CodeValues": 0.33756840643633096,
+          "mean": 11.09943675994873
+        }
+      },
+      "workshop": {
+        "camera": [
+          0.8466365492110046,
+          5.551115123125783e-17,
+          0.5321715452183459,
+          0,
+          0.24283848794552956,
+          0.889817701326994,
+          -0.3863339580951606,
+          0,
+          -0.473535661077823,
+          0.45631618249317474,
+          0.7533521880783547,
+          0,
+          -66.00000000000001,
+          24,
+          7.000000000000007,
+          1
+        ],
+        "projection": [
+          1.0359961233938202,
+          0,
+          0,
+          0,
+          0,
+          1.8417708860334578,
+          0,
+          0,
+          0,
+          0,
+          -1.0000916750702147,
+          -1,
+          0,
+          0,
+          -0.22002016851544723,
+          0
+        ],
+        "eye": [
+          -66.00000000000001,
+          24,
+          7.000000000000007
+        ],
+        "target": [
+          -44.00000000000001,
+          2.8000000000000003,
+          -28
+        ],
+        "sky": "kloofendal_48d_partly_cloudy_puresky",
+        "exposure": 0.92,
+        "toneMapping": 4,
+        "outputSpace": "srgb",
+        "sun": [
+          0.6162146452403874,
+          0.741980411720831,
+          -0.2640919908173089
+        ],
+        "wind": 0.5,
+        "wetness": 0,
+        "sha256": "65bc8818521f8b66e894fb9f24ba19a4d12a34f46545a1676c1d09b1d826247c",
+        "runtime": {
+          "backend": "webgpu",
+          "adapter": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "device": "",
+            "description": ""
+          },
+          "sourceDirty": true,
+          "seed": 20261201,
+          "quality": "high",
+          "time": 42,
+          "errors": [],
+          "geometryErrors": [],
+          "assetErrors": [],
+          "triangles": 24705613,
+          "drawCalls": 1391,
+          "internalResolution": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "deltaFromOrdinary": {
+          "p50": 1.0,
+          "p90": 5.0,
+          "fractionOver8CodeValues": 0.046292307692307695,
+          "mean": 1.8857461214065552
+        }
+      }
+    },
+    "worldBankRunners": {
+      "instances": 35978,
+      "triangles": 791516
+    },
+    "registeredStemEnds": {
+      "all": {
+        "pieces": 35978,
+        "within5mm": 29,
+        "within20mm": 536,
+        "maxGroundGapMm": 22.104555712973983,
+        "medianNearestMm": 158.1848623390117
+      },
+      "bank": {
+        "pieces": 18594,
+        "within5mm": 18,
+        "within20mm": 285,
+        "maxGroundGapMm": 22.104555712973983,
+        "medianNearestMm": 157.33503524516868
+      },
+      "workshop": {
+        "pieces": 19688,
+        "within5mm": 18,
+        "within20mm": 299,
+        "maxGroundGapMm": 22.104555712973983,
+        "medianNearestMm": 157.50353481007335
+      }
+    },
+    "metreSquares": [
+      {
+        "view": "bank",
+        "from": [
+          -0.65,
+          -0.82
+        ],
+        "x": -26,
+        "z": -11,
+        "nodes": {
+          "Station margin grass": 33,
+          "Bank grass runners": 7,
+          "Meadow grass": 8,
+          "Coastal rosettes": 1
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 8.43346847378678,
+          "rmsMm": 1.6493895713908557
+        },
+        "projectedPlantFraction": 0.1806640625
+      },
+      {
+        "view": "bank",
+        "from": [
+          -0.65,
+          -0.42
+        ],
+        "x": -26,
+        "z": -13,
+        "nodes": {
+          "Station margin grass": 15,
+          "Bank grass runners": 7,
+          "Meadow grass": 9,
+          "Photographic verge": 2,
+          "Coastal rosettes": 3
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 5.297230858003387,
+          "rmsMm": 1.1246467303865466
+        },
+        "projectedPlantFraction": 0.20182291666666666
+      },
+      {
+        "view": "bank",
+        "from": [
+          0,
+          -0.82
+        ],
+        "x": -24,
+        "z": -10,
+        "nodes": {
+          "Meadow grass": 9,
+          "Coastal rosettes": 1
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 7,
+          "rangeMm": 6.433760830989746,
+          "rmsMm": 1.8712957213645807
+        },
+        "projectedPlantFraction": 0.08268229166666667
+      },
+      {
+        "view": "bank",
+        "from": [
+          0,
+          -0.42
+        ],
+        "x": -23,
+        "z": -12,
+        "nodes": {
+          "Meadow grass": 6
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 2.133368355955657,
+          "rmsMm": 0.4476466528808572
+        },
+        "projectedPlantFraction": 0.047309027777777776
+      },
+      {
+        "view": "bank",
+        "from": [
+          0.65,
+          -0.82
+        ],
+        "x": -22,
+        "z": -9,
+        "nodes": {
+          "Meadow grass": 5
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 3,
+          "rangeMm": 1.7660937999339559,
+          "rmsMm": 0.2020691439425169
+        },
+        "projectedPlantFraction": 0.039605034722222224
+      },
+      {
+        "view": "bank",
+        "from": [
+          0.65,
+          -0.42
+        ],
+        "x": -21,
+        "z": -11,
+        "nodes": {
+          "Bank grass runners": 2,
+          "Meadow grass": 6
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 3,
+          "rangeMm": 0.8555719637668305,
+          "rmsMm": 0.2078008693729352
+        },
+        "projectedPlantFraction": 0.055338541666666664
+      },
+      {
+        "view": "workshop",
+        "from": [
+          0.25,
+          0.19
+        ],
+        "x": -25,
+        "z": -32,
+        "nodes": {
+          "Meadow grass": 3
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 5.263991701668914,
+          "rmsMm": 0.9654782618402444
+        },
+        "projectedPlantFraction": 0.025824652777777776
+      },
+      {
+        "view": "workshop",
+        "from": [
+          0.52,
+          0.11
+        ],
+        "x": -18,
+        "z": -21,
+        "nodes": {},
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 8.21521027707821,
+          "rmsMm": 1.3940454397979143
+        },
+        "projectedPlantFraction": 0
+      },
+      {
+        "view": "workshop",
+        "from": [
+          0.74,
+          0.06
+        ],
+        "x": -13,
+        "z": -13,
+        "nodes": {},
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 1,
+          "rangeMm": 1.5126355029648764e-11,
+          "rmsMm": 3.265362158407412e-12
+        },
+        "projectedPlantFraction": 0.002495659722222222
+      }
+    ],
+    "classes": {
+      "Station margin grass": {
+        "instances": 1650,
+        "triangles": 36300
+      },
+      "Bank grass runners": {
+        "instances": 35978,
+        "triangles": 791516
+      },
+      "Meadow grass": {
+        "instances": 107484,
+        "triangles": 1934712
+      },
+      "Dune grass": {
+        "instances": 14000,
+        "triangles": 420000
+      },
+      "Photographic verge": {
+        "instances": 1420,
+        "triangles": 1242900
+      },
+      "Coastal rosettes": {
+        "instances": 3867,
+        "triangles": 139212
+      },
+      "Pennywort": {
+        "instances": 2114,
+        "triangles": 431256
+      }
+    },
+    "frustumCensus": {
+      "bank": {
+        "pose": {
+          "id": "bank",
+          "weather": "wet",
+          "eye": [
+            -25.3,
+            4.45,
+            -7.2
+          ],
+          "target": [
+            -19.1,
+            2.68,
+            -17.5
+          ],
+          "fov": 52,
+          "near": 0.16,
+          "far": 2400
+        },
+        "parts": {
+          "Station margin grass": {
+            "centres": 1166,
+            "trianglesWithCentresInFrustum": 25652
+          },
+          "Bank grass runners": {
+            "centres": 12313,
+            "trianglesWithCentresInFrustum": 270886
+          },
+          "Meadow grass": {
+            "centres": 17733,
+            "trianglesWithCentresInFrustum": 319194
+          },
+          "Dune grass": {
+            "centres": 4276,
+            "trianglesWithCentresInFrustum": 128280
+          },
+          "Photographic verge": {
+            "centres": 443,
+            "trianglesWithCentresInFrustum": 393227
+          },
+          "Coastal rosettes": {
+            "centres": 1516,
+            "trianglesWithCentresInFrustum": 54576
+          },
+          "Pennywort": {
+            "centres": 541,
+            "trianglesWithCentresInFrustum": 110364
+          }
+        }
+      },
+      "workshop": {
+        "pose": {
+          "id": "workshop",
+          "weather": "noon",
+          "eye": [
+            -66,
+            24,
+            7
+          ],
+          "target": [
+            -44,
+            2.8,
+            -28
+          ],
+          "fov": 57,
+          "near": 0.22,
+          "far": 2400
+        },
+        "parts": {
+          "Station margin grass": {
+            "centres": 561,
+            "trianglesWithCentresInFrustum": 12342
+          },
+          "Bank grass runners": {
+            "centres": 7639,
+            "trianglesWithCentresInFrustum": 168058
+          },
+          "Meadow grass": {
+            "centres": 33337,
+            "trianglesWithCentresInFrustum": 600066
+          },
+          "Dune grass": {
+            "centres": 2788,
+            "trianglesWithCentresInFrustum": 83640
+          },
+          "Photographic verge": {
+            "centres": 252,
+            "trianglesWithCentresInFrustum": 221548
+          },
+          "Coastal rosettes": {
+            "centres": 1986,
+            "trianglesWithCentresInFrustum": 71496
+          },
+          "Pennywort": {
+            "centres": 1001,
+            "trianglesWithCentresInFrustum": 204204
+          }
+        }
+      }
+    }
+  },
+  "archivedSurvey": {
+    "reference": "0e67e2f with archived area-averaged photographic establishment study; different build and material inputs",
+    "metreSquares": [
+      {
+        "view": "bank",
+        "from": [
+          -0.65,
+          -0.82
+        ],
+        "x": -26,
+        "z": -11,
+        "nodes": {
+          "Station margin grass": 33,
+          "Bank grass runners": 2,
+          "Meadow grass": 8,
+          "Coastal rosettes": 1
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 8.43346847378678,
+          "rmsMm": 1.6493895713908557
+        },
+        "projectedPlantFraction": 0.1584201388888889
+      },
+      {
+        "view": "bank",
+        "from": [
+          -0.65,
+          -0.42
+        ],
+        "x": -26,
+        "z": -13,
+        "nodes": {
+          "Station margin grass": 15,
+          "Bank grass runners": 2,
+          "Meadow grass": 9,
+          "Photographic verge": 2,
+          "Coastal rosettes": 3
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 5.297230858003387,
+          "rmsMm": 1.1246467303865466
+        },
+        "projectedPlantFraction": 0.14876302083333334
+      },
+      {
+        "view": "bank",
+        "from": [
+          0,
+          -0.82
+        ],
+        "x": -24,
+        "z": -10,
+        "nodes": {
+          "Bank grass runners": 8,
+          "Meadow grass": 9,
+          "Coastal rosettes": 1
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 7,
+          "rangeMm": 6.433760830989746,
+          "rmsMm": 1.8712957213645807
+        },
+        "projectedPlantFraction": 0.09342447916666667
+      },
+      {
+        "view": "bank",
+        "from": [
+          0,
+          -0.42
+        ],
+        "x": -23,
+        "z": -12,
+        "nodes": {
+          "Meadow grass": 6
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 2.133368355955657,
+          "rmsMm": 0.4476466528808572
+        },
+        "projectedPlantFraction": 0.039388020833333336
+      },
+      {
+        "view": "bank",
+        "from": [
+          0.65,
+          -0.82
+        ],
+        "x": -22,
+        "z": -9,
+        "nodes": {
+          "Bank grass runners": 5,
+          "Meadow grass": 5
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 3,
+          "rangeMm": 1.7660937999339559,
+          "rmsMm": 0.2020691439425169
+        },
+        "projectedPlantFraction": 0.07953559027777778
+      },
+      {
+        "view": "bank",
+        "from": [
+          0.65,
+          -0.42
+        ],
+        "x": -21,
+        "z": -11,
+        "nodes": {
+          "Bank grass runners": 1,
+          "Meadow grass": 6
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 3,
+          "rangeMm": 0.8555719637668305,
+          "rmsMm": 0.2078008693729352
+        },
+        "projectedPlantFraction": 0.04220920138888889
+      },
+      {
+        "view": "workshop",
+        "from": [
+          0.25,
+          0.19
+        ],
+        "x": -25,
+        "z": -32,
+        "nodes": {
+          "Meadow grass": 3
+        },
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 5.263991701668914,
+          "rmsMm": 0.9654782618402444
+        },
+        "projectedPlantFraction": 0.015842013888888888
+      },
+      {
+        "view": "workshop",
+        "from": [
+          0.52,
+          0.11
+        ],
+        "x": -18,
+        "z": -21,
+        "nodes": {},
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 2,
+          "rangeMm": 8.21521027707821,
+          "rmsMm": 1.3940454397979143
+        },
+        "projectedPlantFraction": 0
+      },
+      {
+        "view": "workshop",
+        "from": [
+          0.74,
+          0.06
+        ],
+        "x": -13,
+        "z": -13,
+        "nodes": {},
+        "ground": {
+          "reference": "289 independent terrain rays; least-squares local plane",
+          "faces": 1,
+          "rangeMm": 1.5126355029648764e-11,
+          "rmsMm": 3.265362158407412e-12
+        },
+        "projectedPlantFraction": 0.004014756944444444
+      }
+    ],
+    "classes": {
+      "Station margin grass": {
+        "instances": 1650,
+        "triangles": 36300
+      },
+      "Bank grass runners": {
+        "instances": 31208,
+        "triangles": 686576
+      },
+      "Meadow grass": {
+        "instances": 107484,
+        "triangles": 1934712
+      },
+      "Dune grass": {
+        "instances": 14000,
+        "triangles": 420000
+      },
+      "Photographic verge": {
+        "instances": 1420,
+        "triangles": 1242900
+      },
+      "Coastal rosettes": {
+        "instances": 3867,
+        "triangles": 139212
+      },
+      "Pennywort": {
+        "instances": 2114,
+        "triangles": 431256
+      }
+    },
+    "registeredStemEnds": {
+      "all": {
+        "pieces": 31208,
+        "within5mm": 21,
+        "within20mm": 430,
+        "maxGroundGapMm": 26.339983162621206,
+        "medianNearestMm": 163.6343979636439
+      },
+      "bank": {
+        "pieces": 14553,
+        "within5mm": 9,
+        "within20mm": 194,
+        "maxGroundGapMm": 15.976237789575354,
+        "medianNearestMm": 163.98400067738487
+      },
+      "workshop": {
+        "pieces": 15626,
+        "within5mm": 10,
+        "within20mm": 213,
+        "maxGroundGapMm": 15.976237789575354,
+        "medianNearestMm": 164.01278125933902
+      }
+    }
+  },
+  "bladeShape": {
+    "before": {
+      "blades": [
+        {
+          "root": [
+            -0.12437038123607635,
+            0,
+            0.030196040868759155
+          ],
+          "tipHeightMm": 233.6447536945343,
+          "centrelineMm": 294.3876374143992,
+          "midWidthMm": 15.009539873197252
+        },
+        {
+          "root": [
+            0.08349691331386566,
+            0,
+            -0.04757440276443958
+          ],
+          "tipHeightMm": 169.46826875209808,
+          "centrelineMm": 220.25931392997933,
+          "midWidthMm": 11.183577040352612
+        },
+        {
+          "root": [
+            -0.015831714030355215,
+            0,
+            -0.07267199829220772
+          ],
+          "tipHeightMm": 209.77918803691864,
+          "centrelineMm": 231.32666404614187,
+          "midWidthMm": 12.140707250661269
+        },
+        {
+          "root": [
+            0.056621819734573364,
+            0,
+            0.000722059776308015
+          ],
+          "tipHeightMm": 296.8806326389313,
+          "centrelineMm": 331.30401095891233,
+          "midWidthMm": 13.169539984193236
+        },
+        {
+          "root": [
+            0.05392512492835522,
+            0,
+            0.03247670270502567
+          ],
+          "tipHeightMm": 266.2009000778198,
+          "centrelineMm": 293.19587610871184,
+          "midWidthMm": 15.806320396207894
+        },
+        {
+          "root": [
+            -0.027047707699239254,
+            0,
+            0.0513201467692852
+          ],
+          "tipHeightMm": 261.8141770362854,
+          "centrelineMm": 313.4550596358832,
+          "midWidthMm": 10.57343728396563
+        }
+      ],
+      "nearestRootMm": [
+        99.58880777705097,
+        55.27041657926557,
+        102.45030752204968,
+        31.868942724982933,
+        31.868942724982933,
+        83.13648421685454
+      ],
+      "medianNearestRootMm": 69.20345039806006
+    },
+    "after": {
+      "blades": [
+        {
+          "root": [
+            -0.029448592104017735,
+            0,
+            -0.023995503783226013
+          ],
+          "tipHeightMm": 233.6447536945343,
+          "centrelineMm": 294.38763702048846,
+          "midWidthMm": 15.009539524309043
+        },
+        {
+          "root": [
+            -0.008661863394081593,
+            0,
+            -0.0317725483328104
+          ],
+          "tipHeightMm": 106.18297755718231,
+          "centrelineMm": 220.25932040128083,
+          "midWidthMm": 11.183577201393042
+        },
+        {
+          "root": [
+            -0.018594725988805294,
+            0,
+            -0.03428230807185173
+          ],
+          "tipHeightMm": 32.86723047494888,
+          "centrelineMm": 231.32666405079172,
+          "midWidthMm": 12.140705060394126
+        },
+        {
+          "root": [
+            0.030711952596902847,
+            0,
+            0.025427878834307194
+          ],
+          "tipHeightMm": 296.8806326389313,
+          "centrelineMm": 331.3040122957684,
+          "midWidthMm": 13.169539984193236
+        },
+        {
+          "root": [
+            0.030442284420132637,
+            0,
+            0.028603343293070793
+          ],
+          "tipHeightMm": 145.89941501617432,
+          "centrelineMm": 293.1958744532935,
+          "midWidthMm": 15.806319877665366
+        },
+        {
+          "root": [
+            0.022344999946653843,
+            0,
+            0.030487687326967716
+          ],
+          "tipHeightMm": 40.46862944960594,
+          "centrelineMm": 313.45505950508755,
+          "midWidthMm": 10.573440419813213
+        }
+      ],
+      "nearestRootMm": [
+        14.954088140687324,
+        10.245030662393065,
+        10.245030662393065,
+        3.1868943274657493,
+        3.1868943274657493,
+        8.313649516459282
+      ],
+      "medianNearestRootMm": 9.279340089426174
+    },
+    "maxLengthChangeMm": 6.47130150355224e-06,
+    "maxWidthChangeMm": 3.135847583379814e-06,
+    "triangles": 18
+  },
+  "rootOrigins": {
+    "units": "mm above vertical triangle intersection",
+    "seed": 20261201,
+    "standingBank": "-28 < x < -5; -36 < z < 0 metres",
+    "statistics": {
+      "Bank grass runners": {
+        "count": 35978,
+        "min": -0.00034372047963415753,
+        "median": -1.8167156667914242e-07,
+        "max": 0.000333797437690464,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "all": {
+        "count": 164863,
+        "min": -0.001901555044980796,
+        "median": 0,
+        "max": 0.0018938380890176632,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "standingBank": {
+        "count": 6062,
+        "min": -0.00016449956774522434,
+        "median": 8.386322747355734e-07,
+        "max": 0.00017570163635127756,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "Meadow grass": {
+        "count": 107484,
+        "min": -0.001901555044980796,
+        "median": 0,
+        "max": 0.0018938380890176632,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "Dune grass": {
+        "count": 14000,
+        "min": -0.00037318392998031413,
+        "median": -2.729692027969577e-07,
+        "max": 0.00033043706793023375,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "Photographic verge": {
+        "count": 1420,
+        "min": -0.00021470130207035254,
+        "median": 0,
+        "max": 0.000189069666589603,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "Coastal rosettes": {
+        "count": 3867,
+        "min": -0.00035661435049405554,
+        "median": 0,
+        "max": 0.000276118676367787,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      },
+      "Pennywort": {
+        "count": 2114,
+        "min": -0.0001832530500678331,
+        "median": 2.058641257463023e-06,
+        "max": 0.00023649292302252434,
+        "above10mm": 0,
+        "belowMinus10mm": 0
+      }
+    }
+  }
+}
