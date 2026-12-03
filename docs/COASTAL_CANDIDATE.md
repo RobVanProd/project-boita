@@ -35,7 +35,7 @@ Source `8de3ee5` gives the woodland around the service lot irregular rooted swar
 
 Source `d1c0706` shades the shallow breakers directly on the moving water. The previous strip changed over 20,000 pixels in the lighting and motion buffers even at zero opacity. Both new native views show the foam without the dark band. The measured normal, motion and transport buffers are identical with and without the new breakers. [Standing noon and wet comparisons](SHORE_BREAKERS.md)
 
-The continuous pedestrian joint study improves the visible arm and trouser contours in both close views. Its slowest ten-second window reached 27.55 fps, and each run missed the rolling-window floor. The study is archived while a smaller deformation upload is tested. [Independent comparisons and all frame intervals](RESIDENT_JOINTS.md)
+The continuous pedestrian joint study improves the visible arm and trouser contours in both close views. The compact shader version clears all 6,624 rolling windows at 30 fps or above. Its first station traversal has a 116.6 ms interval at the same pose where the matched released build has a 100.0 ms interval. Both station runs miss the percentile limits. The study stays isolated while that failure is traced. [Independent comparisons, all frame intervals and source archives](RESIDENT_JOINTS.md)
 
 The independent review of delivered source `a19b48d` scored four of the ten reference categories at 3/5 and six at 2/5. Each needs 4/5. The broad bank, wet forecourt, bright rear panel and cabin lighting remain visible weaknesses. [Current preflight](COASTAL_PREFLIGHT_A19.md) | [48 ordinary views, ten longer settles and three recordings](COASTAL_COMBINED_GALLERY.md) | [Previous e1 review](COASTAL_PREFLIGHT_E1.md)
 
