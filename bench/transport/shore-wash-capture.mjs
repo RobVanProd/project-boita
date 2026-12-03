@@ -55,7 +55,7 @@ try {
       throw Error('The shoreline implementation differs from the requested capture.');
     }
 
-    const shutOff = implementation==='ribbon' ? strip.material.opacityNode : sea.material.foamCoverageNode;
+    const shutOff = implementation==='ribbon' ? strip.material.opacityNode : sea.material.shoreFoamCoverageNode;
     const material = implementation==='ribbon' ? strip.material : sea.material;
     const draw=r.getAnimationLoop();
     await r.setAnimationLoop(null);
@@ -86,7 +86,7 @@ try {
         strip.visible=variant!=='hidden';
         material.opacityNode=signal;
       } else {
-        material.foamCoverageNode=signal;
+        material.shoreFoamCoverageNode=signal;
       }
       material.needsUpdate=true;
       p.resetHistory();

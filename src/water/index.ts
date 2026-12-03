@@ -148,7 +148,7 @@ export function createWater(layout: WorldLayout, gradedTiles?: BufferGeometry[])
   const skipper = createSkipper(); boat.add(skipper.group);
   const drift = vec2(.039, -.016).mul(clock).mul(wind);
   const sheet = positionWorld.xz.add(drift);
-  const shoreCoverage=shoreWash.coverage(shoreDistance,sheet,wind);
+  material.shoreFoamCoverageNode = shoreWash.coverage(shoreDistance, sheet, wind);
   const wake = createWakeFootprint();
   const wakeOrigin = uniform(wake.origin);
   const mask = texture(wake.map, positionWorld.xz.sub(wakeOrigin).div(wake.extent)).rg;
@@ -171,8 +171,7 @@ export function createWater(layout: WorldLayout, gradedTiles?: BufferGeometry[])
       const dense = mix(occupied, float(1), mask.g.pow(4).mul(.45));
       coverage.assign(mask.r.mul(dense).mul(.94));
     });
-    // Both sources occupy the displaced water surface. Combine their uncovered fractions.
-    return coverage.oneMinus().mul(shoreCoverage.oneMinus()).oneMinus();
+    return coverage;
   })();
 
   let initialized = false;

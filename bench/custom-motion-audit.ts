@@ -54,10 +54,12 @@ if (!adapter) throw new Error('No native adapter; water/foam motion diagnostic d
 const device = await adapter.requestDevice();
 const errors: string[] = [];
 device.addEventListener('uncapturederror', event => errors.push(event.error.message));
-const codes: string[] = [];
+const codes: { stage: string; code: string }[] = [];
 const shaderModule = device.createShaderModule.bind(device);
 device.createShaderModule = descriptor => {
-  if (descriptor.code.includes('@vertex')) codes.push(descriptor.code);
+  for (const stage of ['vertex', 'fragment']) {
+    if (descriptor.code.includes(`@${stage}`)) codes.push({stage, code:descriptor.code});
+  }
   return shaderModule(descriptor);
 };
 const width = 32, height = 32;
@@ -144,7 +146,7 @@ foamGeometry.rotateX(-Math.PI / 2).translate(shoreX,0,shoreZ);
 const foamMaterial = new MeshBasicNodeMaterial({ side: DoubleSide, toneMapped: false });
 const sourceWaterMaterial = sourceWater.material as CoastalWaterMaterial;
 foamMaterial.positionNode = sourceWaterMaterial.positionNode;
-foamMaterial.colorNode = vec4(sourceWaterMaterial.foamCoverageNode, 0, 0, 1);
+foamMaterial.colorNode = vec4(sourceWaterMaterial.shoreFoamCoverageNode, 0, 0, 1);
 const foam = new Mesh(foamGeometry,foamMaterial);
 scene.add(foam);
 
@@ -191,7 +193,10 @@ const result = {
   shorelineFoam, tolerance, errors, passed,
 };
 await writeFile(path.join(output, 'result.json'), JSON.stringify(result, null, 2));
-for (let i = 0; i < codes.length; i++) await writeFile(path.join(output, `vertex-${i}.wgsl`), codes[i]);
+for (const stage of ['vertex', 'fragment']) {
+  const shaders = codes.filter(shader => shader.stage === stage);
+  for (const [i, shader] of shaders.entries()) await writeFile(path.join(output, `${stage}-${i}.wgsl`), shader.code);
+}
 console.log(JSON.stringify(result, null, 2));
 water.dispose?.(); waterGeometry.dispose(); foamGeometry.dispose(); ocean.material.dispose(); foam.material.dispose();
 target.dispose(); renderer.dispose(); device.destroy();
