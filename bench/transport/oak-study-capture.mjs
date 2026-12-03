@@ -321,7 +321,7 @@ try {
       const sceneFile = path.join(dir, 'scene.json'),
         pkg = JSON.parse(await readFile(sceneFile, 'utf8'));
       pkg.audit.bounds = info.bounds;
-      if (info.blades === null && url.pathname === '/oak-released/') {
+      if (info.blades === null && ['/oak-released/', '/oak-field-street/'].includes(url.pathname)) {
         pkg.audit.specimen = 'released-station-oak';
         if (!pkg.textures.some(t => t.source?.endsWith('/station-oak/sprigs.png'))) throw Error('Expected production spray atlas');
       }

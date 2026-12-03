@@ -1,0 +1,140 @@
+{
+  "source": "ed73a172881c608efd596c00f3d323b45a15834b",
+  "nativeSourceRegistration": {
+    "currentSHA256": "06c5342b1d3b976fe525a9cf611fd982e71bc01df4d4283e9e0ab4a8a3f8d71b",
+    "sameAsHistorical": true
+  },
+  "sourceManifestSHA256": "1cd1ee15d9f7911403d2e1771dabfabca2ef7813ed2313d77a08d9cf493e57f2",
+  "sceneContentSHA256": "4e9f09b7b1df74f4fdb1e08e8be18a68b443f450a68dfd4b52ef2053f5eb857b",
+  "fieldSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+  "aperture": {
+    "view": "front",
+    "maskSHA256": "00724e38b54ecec1346bd0c9f4f5d5b61d6c6e491738842d7f80ce23ed958647",
+    "pixels": 9352,
+    "retainedWithGuard": 15615,
+    "guardPixels": 3,
+    "outsideRectangles": 398
+  },
+  "grayMean": 0.2363891537780204,
+  "grayRelativeSeedMeanDifference": 0.0004738627308010953,
+  "seeds": [
+    {
+      "gray": 0.2363331457730499,
+      "graySHA": "793e7ee29fa9f37fcd121f6d2d804893546daafccc01758941ed36f9b0671139",
+      "refSHA": "29157057ce18e5b815bdf4f39f9c22bba8590153a523679946b600871a5bffc4",
+      "s": 181.6169750999834
+    },
+    {
+      "gray": 0.2364451617829909,
+      "graySHA": "cacc36e6f946957db19e6ebc8bca65bbb02ea407a3167c0e21454db7226b218a",
+      "refSHA": "9fcba09cc5e8d8afd3d02d484fb1631a45f9d90259124ef6eaaaf6ce2bd9b4d3",
+      "s": 186.33928600000218
+    }
+  ],
+  "regions": {
+    "whole": {
+      "pixels": 9352,
+      "meanReferenceY": 0.037676055442866584,
+      "seedMeanRelative": 0.0003782148926576777,
+      "seedNMAE": 0.02689413094422089,
+      "converged": true
+    },
+    "upper": {
+      "pixels": 5068,
+      "meanReferenceY": 0.038947125561506854,
+      "seedMeanRelative": 0.00015242629235384076,
+      "seedNMAE": 0.02531254394931561,
+      "converged": true
+    },
+    "lower": {
+      "pixels": 4284,
+      "meanReferenceY": 0.03617237118486729,
+      "seedMeanRelative": 0.000665814035495179,
+      "seedNMAE": 0.028908683775699565,
+      "converged": true
+    }
+  },
+  "historicalChange": {
+    "whole": {
+      "diffuseDirect": {
+        "old": 0.022437446117481687,
+        "current": 0.02243350078559584,
+        "change": -3.94533188584692e-06
+      },
+      "diffuseIndirect": {
+        "old": 0.010890716427346583,
+        "current": 0.008210087351482933,
+        "change": -0.0026806290758636508
+      },
+      "glossyDirect": {
+        "old": 0.005063529163741605,
+        "current": 0.005066469918886767,
+        "change": 2.9407551451615666e-06
+      },
+      "glossyIndirect": {
+        "old": 0.0025602003173872566,
+        "current": 0.0019632824062500555,
+        "change": -0.000596917911137201
+      },
+      "combined": {
+        "old": 0.04095467099219839,
+        "current": 0.03767605544286658,
+        "change": -0.0032786155493318148
+      }
+    },
+    "upper": {
+      "diffuseDirect": {
+        "old": 0.023400417300448305,
+        "current": 0.023391914665518286,
+        "change": -8.502634930018793e-06
+      },
+      "diffuseIndirect": {
+        "old": 0.0098295426750407,
+        "current": 0.007784615988694208,
+        "change": -0.0020449266863464925
+      },
+      "glossyDirect": {
+        "old": 0.005724972207421742,
+        "current": 0.005727739189314334,
+        "change": 2.7669818925919396e-06
+      },
+      "glossyIndirect": {
+        "old": 0.0025470005853453596,
+        "current": 0.0020378454639022473,
+        "change": -0.0005091551214431124
+      },
+      "combined": {
+        "old": 0.04150706103600016,
+        "current": 0.03894712556150686,
+        "change": -0.002559935474493298
+      }
+    },
+    "lower": {
+      "diffuseDirect": {
+        "old": 0.021298244914102874,
+        "current": 0.021299690901504582,
+        "change": 1.445987401708232e-06
+      },
+      "diffuseIndirect": {
+        "old": 0.012146091912100601,
+        "current": 0.00871342275452057,
+        "change": -0.0034326691575800317
+      },
+      "glossyDirect": {
+        "old": 0.004281037719910855,
+        "current": 0.004284184049949578,
+        "change": 3.146330038723659e-06
+      },
+      "glossyIndirect": {
+        "old": 0.0025758156866655794,
+        "current": 0.0018750738217072668,
+        "change": -0.0007007418649583126
+      },
+      "combined": {
+        "old": 0.040301189959988465,
+        "current": 0.03617237118486729,
+        "change": -0.004128818775121175
+      }
+    }
+  }
+}

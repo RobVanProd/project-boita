@@ -1,0 +1,61 @@
+# Current front-lit street oak reference
+
+The lower bark of the station oak receives less indirect light on the current street. Its mean reference luminance fell from 0.040301 to 0.036172, a 10.24% change. The tree geometry, materials, 40° camera, noon light source and 42 s wind pose match. The surrounding street changed. The two independent current Cycles renders meet the preregistered convergence limits in every bark region.
+
+![Matched lower bark windows in the two street references, with combined and indirect diffuse light](media/oak-current-reference/registered-bark.png)
+
+Both columns are offline Cycles references. They show the same 4,284 lower wood pixels at the same sRGB display transfer and exposure. Pixels outside the registered selection are gray. The earlier street uses the mean of two 1,024-spp seeds; the current street uses two 4,096-spp seeds. Values below are scene-linear Rec.709 luminance. [Per-pixel samples by seed and component](media/oak-current-reference/front-bark.csv.gz)
+
+| Registered region | Pixels | Mean current Y | Relative difference between seed means | Normalized mean absolute difference between seeds |
+| --- | ---: | ---: | ---: | ---: |
+| Whole | 9,352 | 0.037676 | 0.038% | 2.689% |
+| Upper, rows 0–89 | 5,068 | 0.038947 | 0.015% | 2.531% |
+| Lower, rows 90–179 | 4,284 | 0.036172 | 0.067% | 2.891% |
+
+The convergence limits are 1% for seed means and 5% for normalized per-pixel disagreement. The 18% gray card averaged 0.236389 and its seed means differed by 0.047%. All 512 pixels in each gray crop hit the card. A 16-spp full-camera control and the restricted camera gave identical values on all 43 EXR channels at every registered wood pixel before the high-sample runs. [Aperture equivalence](media/oak-current-reference/front-aperture.json) · [Two-seed results, normalizers and EXR hashes](media/oak-current-reference/front-reference-4096.json)
+
+| Lower bark return | Earlier street | Current street |
+| --- | ---: | ---: |
+| Diffuse direct | 0.021298 | 0.021300 |
+| Diffuse indirect | 0.012146 | 0.008713 |
+| Glossy direct | 0.004281 | 0.004284 |
+| Glossy indirect | 0.002576 | 0.001875 |
+| Combined | 0.040301 | 0.036172 |
+
+The reduction in diffuse and glossy indirect light accounts for the change within 0.000005 linear Y. The experiment does not identify a particular neighboring object as its cause. The current reference provides a target for runtime calibration. A new 2,048² surface bake from these street inputs and a matched current native comparison remain separate pending measurements. The earlier native lower-trunk result was 14.08% normalized mean absolute error before temporal reconstruction and 15.64% after it, against a 15% limit on the earlier street. [Historical receiver and gates](OAK_STREET_RECEIVER_COMPARISON.md)
+
+## Scene and pose identity
+
+The source revision is `ed73a172881c608efd596c00f3d323b45a15834b`. The deployed runtime bundle hash starts `35883e95`. A clean diagnostic entry from the same revision exposes the scene export and material baking helpers; its bundle starts `ceba80f9`. All 15 tested resource hashes matched across the deployment and diagnostic entry, including the fleet, bark, sprigs and irradiance field. Both current tree exports reproduced their previous 6,024,000-byte geometry buffer and four decoded maps exactly. All original 9,352 front and 8,447 back wood pixels remain visible in the current native removal controls. [Served inputs](media/oak-current-reference/http-materials.json) · [Frozen cameras, geometry, maps and coverage](media/oak-current-reference/registration.json)
+
+The clean street export contains 749 objects, 465 shared geometries, 274 materials and 141 texture records. Its accepted content hash starts `4e9f09b7`. The earlier exporter left two posed driver forearms in their bind pose. The corrected exporter reads the two positions and normals from the frozen pose and verifies them against Three’s joint palette. Out of 2,591 files, 2,586 matched exactly. The four changed geometry arrays contain the two arms' positions and normals; the fifth change is the donor manifest. The maximum displacement from bind pose is 1.325 mm and maximum palette position discrepancy is 2.64 µm. The import uses 12,355,727 donor triangle instances and retains the source's recorded omissions. Both generated lighting images matched their decoded hashes and contained nonzero light. [Donor and fleet receipt](media/oak-current-reference/donor-receipt.json) · [Pose and file comparison](media/oak-current-reference/pose-proof.json) · [Sky, cloud and world hashes](media/oak-current-reference/world-integrity.json)
+
+## Reproduction
+
+Use a clean checkout at the source revision with the local licensed fleet. Build and serve the `/oak-field-street/` entry using the released oak procedure. The output of the tools runs into a separate directory; keep the clean donor checkout free of changes while Vite evaluates provenance. Use the capture/export tools from this documentation revision with that clean served URL. The reference setup below takes an empty `$run`, the clean checkout `$clean`, the contributor tools `$tools`, the old fixture directory `$old`, and the full path to Blender 5.2.1 `$blender`. [Study entry setup](RELEASED_OAK_LIGHT.md)
+
+```powershell
+$env:BIOTA_DONOR_EXACT='1'
+$sha='ceba80f915232e3be022c1b4eaebe071dd2423a3eeb9d48b154c00342dffcfee'
+$field='1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33'
+$mask="$tools/docs/media/oak-gate/registration"
+node "$tools/bench/transport/export-surround.mjs" $url "$run/donors/noon" noon $sha
+python "$tools/bench/transport/oak-street-receipt.py" "$run/donors/noon" $clean "$run/donor-receipt.json"
+node "$tools/bench/transport/oak-study-capture.mjs" $url "$run/frozen" lighting back front
+python "$tools/bench/transport/oak-current-register.py" $old "$run/frozen" $mask "$run/registration.json" --field-sha256 $field
+
+$common=@('-b','-t','4','--python-exit-code','1','-P',"$tools/bench/transport/cycles_reference.py",'--',"$run/frozen/back",'--public',"$clean/public",'--threads','4','--bounces','8','--cloud-spatial','--cutout-aov','--secondary-donors',"$run/donors/noon",'--oak-street')
+& $blender @common --output "$run/import" --oak-street-cache "$run/world"
+$view=@('--oak-street-from',"$run/world",'--output',"$run/reference",'--oak-street-views',"$run/frozen/front")
+& $blender @common @view --samples 16 --oak-street-seeds 17
+& $blender @common @view --samples 16 --oak-street-seeds 17 --oak-street-mask "$mask/front-bark.png"
+python "$tools/bench/transport/oak-aperture-check.py" "$run/reference" "$mask/front-bark.png" "$run/front-aperture.json" --light front
+foreach($seed in 17,83){
+    & $blender @common @view --samples 4096 --oak-street-seeds $seed --oak-street-mask "$mask/front-bark.png"
+}
+Set-Location $tools
+python bench/transport/oak-current-reference-summary.py $run --historical "$historicalReference/front"
+python bench/transport/oak-current-reference-figure.py "$historicalReference/front" "$run/reference/front" "$mask/front-bark.png" "$run/report"
+```
+
+The full EXRs, private vehicle source and saved Blender world remain local. The compressed public CSV contains the x/y sensor position and all four samples for combined, direct diffuse, indirect diffuse, direct glossy and indirect glossy luminance.

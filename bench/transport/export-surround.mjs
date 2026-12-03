@@ -194,6 +194,40 @@ try {
       materials.push(props);
       return id;
     }
+    function posedGeometry(object) {
+      const original=object.geometry;
+      if(Object.keys(original.morphAttributes).length || original.attributes.tangent)
+        throw Error('A skinned donor with morphs or tangents requires a matching production transform');
+      object.skeleton.update();
+      const g=original.clone(),p=original.attributes.position,n=original.attributes.normal;
+      const pp=g.attributes.position,nn=g.attributes.normal;
+      const point=object.position.clone(),offset=point.clone(),posed=point.clone(),normal=point.clone(),expected=point.clone();
+      const matrix=object.bindMatrix.clone(),combined=matrix.clone(),bone=matrix.clone();
+      let maximumMotion=0,maximumPositionError=0,maximumNormalError=0;
+      for(let i=0;i<p.count;i++){
+        point.fromBufferAttribute(p,i);normal.fromBufferAttribute(n,i);
+        object.getVertexPosition(i,posed);
+        offset.copy(point).add(normal);
+        object.applyBoneTransform(i,offset).sub(posed).normalize();
+        pp.setXYZ(i,posed.x,posed.y,posed.z);nn.setXYZ(i,offset.x,offset.y,offset.z);
+        maximumMotion=Math.max(maximumMotion,point.distanceTo(posed));
+        // Independent route uses the actual float32 palette and the same
+        // bind/inverse sandwich as r181's SkinningNode position and normal.
+        combined.elements.fill(0);
+        const indices=original.attributes.skinIndex,weights=original.attributes.skinWeight;
+        for(let j=0;j<4;j++){
+          const w=weights.getComponent(i,j);if(w===0)continue;
+          bone.fromArray(object.skeleton.boneMatrices,16*indices.getComponent(i,j));
+          for(let k=0;k<16;k++)combined.elements[k]+=w*bone.elements[k];
+        }
+        matrix.copy(object.bindMatrixInverse).multiply(combined).multiply(object.bindMatrix);
+        maximumPositionError=Math.max(maximumPositionError,expected.copy(point).applyMatrix4(matrix).distanceTo(posed));
+        maximumNormalError=Math.max(maximumNormalError,expected.copy(normal).transformDirection(matrix).distanceTo(offset));
+      }
+      if(![maximumMotion,maximumPositionError,maximumNormalError].every(Number.isFinite) || maximumPositionError>1e-4 || maximumNormalError>1e-4)throw Error('Pose differs from renderer palette for '+object.name);
+      return {geometry:g,receipt:{name:object.name,vertices:p.count,bones:object.skeleton.bones.length,
+        maximumLocalMotion:maximumMotion,maximumPalettePositionError:maximumPositionError,maximumPaletteNormalError:maximumNormalError}};
+    }
     async function geometry(g) {
       if (uniqueG.has(g)) return uniqueG.get(g);
       const id = geometries.length;
@@ -357,9 +391,6 @@ try {
           /shadow.caster|shadow.proxy|contact.occlusion|underbody.contact/i.test(name)
         )
           continue;
-        if (o.isSkinnedMesh) {
-          warnings.push(['skinned mesh retained at source bind pose', root.name, name]);
-        }
         const ms = Array.isArray(o.material) ? o.material : [o.material];
         if (ms.every((m) => !m.visible || m.isMeshBasicMaterial)) {
           excluded.push({ root: root.name, mesh: name, reason: 'invisible or unlit decal/proxy' });
@@ -368,13 +399,15 @@ try {
         const materialIds = [];
         for (const m of ms) materialIds.push(await mat(m));
         const id = objects.length;
+        const pose=o.isSkinnedMesh?posedGeometry(o):null;
         const rec = {
           id,
           root: root.name,
           name,
           stationPart: o.geometry.userData.scaffoldTriangles ? 'wood' :
             o.geometry.userData.stationSprigs ? 'leaves' : undefined,
-          geometry: await geometry(o.geometry),
+          geometry: await geometry(pose?.geometry??o.geometry),
+          skin:pose?.receipt,
           materials: materialIds,
           world: o.matrixWorld.toArray(),
           instances: null,

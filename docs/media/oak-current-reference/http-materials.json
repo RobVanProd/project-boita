@@ -1,0 +1,206 @@
+{
+  "release": {
+    "url": "http://127.0.0.1:5205/",
+    "modulePath": "/assets/index-BDSi5vu7.js",
+    "bundleSHA256": "35883e95ecdeeff7a8d41550db0157b7892143935daa2ee2a6d615270a6f7bb7",
+    "decodedFieldSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+    "resources": {
+      "/assets/lighting/coastal-irradiance.bin.gz": [
+        3908404,
+        "c1c6a292926eb3759c3d7c1ca72c8a1fdb19ef02cbf685a270105849b9ccef13"
+      ],
+      "/assets/lighting/provenance.json": [
+        16266,
+        "bb07e1ff8f03ed6cb9727aa637323d40dc99d702b5134547073b58a0218604c7"
+      ],
+      "/assets/vehicles/city-sample/manifest.json": [
+        15553,
+        "9fb033d4fc52fff9439b4664c6707d47ad3d6843e2fb92725a52c1712b067d31"
+      ],
+      "/assets/vehicles/city-sample/city-01.glb": [
+        11382196,
+        "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457"
+      ],
+      "/assets/vehicles/city-sample/city-02.glb": [
+        9570328,
+        "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a"
+      ],
+      "/assets/vehicles/city-sample/city-03.glb": [
+        9592760,
+        "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a"
+      ],
+      "/assets/vehicles/city-sample/city-04.glb": [
+        9899788,
+        "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364"
+      ],
+      "/assets/vehicles/city-sample/city-04-close.glb": [
+        4583480,
+        "4bf01034173da6927263f08c7f083f4dce7c9da754f8cbc518aeb929643bfc0a"
+      ],
+      "/assets/vehicles/city-sample/city-09.glb": [
+        9856588,
+        "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420"
+      ],
+      "/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg": [
+        1936622,
+        "08c26b3ea38718dfc3902d0889ac06e2ce0ae9cddb31d8988723eee1780a71c8"
+      ],
+      "/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg": [
+        799081,
+        "070f859c0c86dbb9d75d53cb885e07e9c3d8a0385fe82ab1c3083032aff7f31a"
+      ],
+      "/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg": [
+        2691523,
+        "bdc5a310b183fdb3dee4c2c8871b15f57f2fbbaf68253a73303d8320976b1826"
+      ],
+      "/assets/vegetation/station-oak/sprigs.png": [
+        782341,
+        "c8e8df2e3fd58cdb813e262143bfc324b2245ce91151c2f0993ee30fc83ff828"
+      ],
+      "/assets/vegetation/station-oak/sprig-mips.png": [
+        370012,
+        "60fc9799d9e1f9c78ded59a8ab9c0d000b8dd0c1c4845f2b977c0290694948d5"
+      ],
+      "/assets/vegetation/station-oak/source.json": [
+        565,
+        "310f691096fbe2d52b00b0772dc2a16b5ea087f824792a6383f3f80f4ae922a2"
+      ]
+    }
+  },
+  "cleanStudy": {
+    "url": "http://127.0.0.1:5694/oak-field-street/",
+    "modulePath": "/oak-field-street/assets/index-BETyYYin.js",
+    "bundleSHA256": "ceba80f915232e3be022c1b4eaebe071dd2423a3eeb9d48b154c00342dffcfee",
+    "decodedFieldSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+    "resources": {
+      "/assets/lighting/coastal-irradiance.bin.gz": [
+        3908404,
+        "c1c6a292926eb3759c3d7c1ca72c8a1fdb19ef02cbf685a270105849b9ccef13"
+      ],
+      "/assets/lighting/provenance.json": [
+        16266,
+        "bb07e1ff8f03ed6cb9727aa637323d40dc99d702b5134547073b58a0218604c7"
+      ],
+      "/assets/vehicles/city-sample/manifest.json": [
+        15553,
+        "9fb033d4fc52fff9439b4664c6707d47ad3d6843e2fb92725a52c1712b067d31"
+      ],
+      "/assets/vehicles/city-sample/city-01.glb": [
+        11382196,
+        "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457"
+      ],
+      "/assets/vehicles/city-sample/city-02.glb": [
+        9570328,
+        "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a"
+      ],
+      "/assets/vehicles/city-sample/city-03.glb": [
+        9592760,
+        "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a"
+      ],
+      "/assets/vehicles/city-sample/city-04.glb": [
+        9899788,
+        "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364"
+      ],
+      "/assets/vehicles/city-sample/city-04-close.glb": [
+        4583480,
+        "4bf01034173da6927263f08c7f083f4dce7c9da754f8cbc518aeb929643bfc0a"
+      ],
+      "/assets/vehicles/city-sample/city-09.glb": [
+        9856588,
+        "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420"
+      ],
+      "/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg": [
+        1936622,
+        "08c26b3ea38718dfc3902d0889ac06e2ce0ae9cddb31d8988723eee1780a71c8"
+      ],
+      "/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg": [
+        799081,
+        "070f859c0c86dbb9d75d53cb885e07e9c3d8a0385fe82ab1c3083032aff7f31a"
+      ],
+      "/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg": [
+        2691523,
+        "bdc5a310b183fdb3dee4c2c8871b15f57f2fbbaf68253a73303d8320976b1826"
+      ],
+      "/assets/vegetation/station-oak/sprigs.png": [
+        782341,
+        "c8e8df2e3fd58cdb813e262143bfc324b2245ce91151c2f0993ee30fc83ff828"
+      ],
+      "/assets/vegetation/station-oak/sprig-mips.png": [
+        370012,
+        "60fc9799d9e1f9c78ded59a8ab9c0d000b8dd0c1c4845f2b977c0290694948d5"
+      ],
+      "/assets/vegetation/station-oak/source.json": [
+        565,
+        "310f691096fbe2d52b00b0772dc2a16b5ea087f824792a6383f3f80f4ae922a2"
+      ]
+    }
+  },
+  "splitStudy": {
+    "url": "http://127.0.0.1:5693/oak-field-street/",
+    "modulePath": "/oak-field-street/assets/index-D5RP9f_p.js",
+    "bundleSHA256": "7fe17588f7663978c597a8e5c894fbad24c73a390dec1b3025f86aa8a80a429c",
+    "decodedFieldSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+    "resources": {
+      "/assets/lighting/coastal-irradiance.bin.gz": [
+        3908404,
+        "c1c6a292926eb3759c3d7c1ca72c8a1fdb19ef02cbf685a270105849b9ccef13"
+      ],
+      "/assets/lighting/provenance.json": [
+        16266,
+        "bb07e1ff8f03ed6cb9727aa637323d40dc99d702b5134547073b58a0218604c7"
+      ],
+      "/assets/vehicles/city-sample/manifest.json": [
+        15553,
+        "9fb033d4fc52fff9439b4664c6707d47ad3d6843e2fb92725a52c1712b067d31"
+      ],
+      "/assets/vehicles/city-sample/city-01.glb": [
+        11382196,
+        "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457"
+      ],
+      "/assets/vehicles/city-sample/city-02.glb": [
+        9570328,
+        "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a"
+      ],
+      "/assets/vehicles/city-sample/city-03.glb": [
+        9592760,
+        "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a"
+      ],
+      "/assets/vehicles/city-sample/city-04.glb": [
+        9899788,
+        "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364"
+      ],
+      "/assets/vehicles/city-sample/city-04-close.glb": [
+        4583480,
+        "4bf01034173da6927263f08c7f083f4dce7c9da754f8cbc518aeb929643bfc0a"
+      ],
+      "/assets/vehicles/city-sample/city-09.glb": [
+        9856588,
+        "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420"
+      ],
+      "/assets/pbr/jolcham_oak_bark_01_diff_1k.jpg": [
+        1936622,
+        "08c26b3ea38718dfc3902d0889ac06e2ce0ae9cddb31d8988723eee1780a71c8"
+      ],
+      "/assets/pbr/jolcham_oak_bark_01_rough_1k.jpg": [
+        799081,
+        "070f859c0c86dbb9d75d53cb885e07e9c3d8a0385fe82ab1c3083032aff7f31a"
+      ],
+      "/assets/pbr/jolcham_oak_bark_01_nor_gl_1k.jpg": [
+        2691523,
+        "bdc5a310b183fdb3dee4c2c8871b15f57f2fbbaf68253a73303d8320976b1826"
+      ],
+      "/assets/vegetation/station-oak/sprigs.png": [
+        782341,
+        "c8e8df2e3fd58cdb813e262143bfc324b2245ce91151c2f0993ee30fc83ff828"
+      ],
+      "/assets/vegetation/station-oak/sprig-mips.png": [
+        370012,
+        "60fc9799d9e1f9c78ded59a8ab9c0d000b8dd0c1c4845f2b977c0290694948d5"
+      ],
+      "/assets/vegetation/station-oak/source.json": [
+        565,
+        "310f691096fbe2d52b00b0772dc2a16b5ea087f824792a6383f3f80f4ae922a2"
+      ]
+    }
+  }
+}

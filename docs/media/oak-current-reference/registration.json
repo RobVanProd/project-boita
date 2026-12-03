@@ -1,0 +1,148 @@
+{
+  "front": {
+    "matchesHistoricalLighting": true,
+    "matchesHistoricalCamera": true,
+    "camera": {
+      "world": [
+        -0.3939192985791673,
+        -6.938893903907228e-18,
+        -0.9191450300180578,
+        0,
+        0.08620447358923272,
+        0.9955922219353048,
+        -0.03694477439538544,
+        0,
+        0.9150936427164708,
+        -0.09378767308086203,
+        -0.3921829897356299,
+        0,
+        -16.66110300262865,
+        6.233057422114629,
+        -30.036091092483925,
+        1
+      ],
+      "projection": [
+        1.5454560484432254,
+        0,
+        0,
+        0,
+        0,
+        2.7474774194546225,
+        0,
+        0,
+        0,
+        0,
+        -1.0001428775539363,
+        -1,
+        0,
+        0,
+        -0.050007143877696815,
+        0
+      ],
+      "fov": 40,
+      "aspect": 1.7777777777777777,
+      "width": 320,
+      "height": 180
+    },
+    "nativeWoodVisibleFrozen": 9352,
+    "nativeWoodVisibleLower": 4284,
+    "totalFrozen": 9352,
+    "fieldSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+    "maskSHA256": "00724e38b54ecec1346bd0c9f4f5d5b61d6c6e491738842d7f80ce23ed958647",
+    "files": {
+      "geometry.bin": {
+        "currentSHA256": "06c5342b1d3b976fe525a9cf611fd982e71bc01df4d4283e9e0ab4a8a3f8d71b",
+        "sameAsHistorical": true
+      },
+      "texture-0.png": {
+        "currentSHA256": "e0ba2afcf145f388eda09b6496979070d84bf04a944aefcff8566075731ecc86",
+        "sameAsHistorical": true
+      },
+      "texture-1.png": {
+        "currentSHA256": "b41efc96dd6d6ca07232a526e4b4d2fba5c4605095d54a037817433c1b136a05",
+        "sameAsHistorical": true
+      },
+      "texture-2.png": {
+        "currentSHA256": "ebba18b30705af6c0e331249bf1cb49e9484c50d8d1a8cf5c8cf3dee1ccc197c",
+        "sameAsHistorical": true
+      },
+      "texture-3.png": {
+        "currentSHA256": "3565608a958e9f835a5b4fc462fd0734fd8b41e2c2d2e85ae116ec8ab75fe6de",
+        "sameAsHistorical": true
+      }
+    }
+  },
+  "back": {
+    "matchesHistoricalLighting": true,
+    "matchesHistoricalCamera": true,
+    "camera": {
+      "world": [
+        0.39391929857916774,
+        1.3877787807814457e-17,
+        0.9191450300180579,
+        0,
+        -0.08620447358923271,
+        0.9955922219353048,
+        0.03694477439538545,
+        0,
+        -0.9150936427164709,
+        -0.093787673080862,
+        0.39218298973563037,
+        0,
+        -34.562857873836194,
+        6.233057422114629,
+        -22.36391043339498,
+        1
+      ],
+      "projection": [
+        1.5454560484432254,
+        0,
+        0,
+        0,
+        0,
+        2.7474774194546225,
+        0,
+        0,
+        0,
+        0,
+        -1.0001428775539363,
+        -1,
+        0,
+        0,
+        -0.050007143877696815,
+        0
+      ],
+      "fov": 40,
+      "aspect": 1.7777777777777777,
+      "width": 320,
+      "height": 180
+    },
+    "nativeWoodVisibleFrozen": 8447,
+    "nativeWoodVisibleLower": 5303,
+    "totalFrozen": 8447,
+    "fieldSHA256": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+    "maskSHA256": "332cbfa04aec40ad41e4965fb155dd9fcd83f239ad79e6395135c89e523abb47",
+    "files": {
+      "geometry.bin": {
+        "currentSHA256": "06c5342b1d3b976fe525a9cf611fd982e71bc01df4d4283e9e0ab4a8a3f8d71b",
+        "sameAsHistorical": true
+      },
+      "texture-0.png": {
+        "currentSHA256": "e0ba2afcf145f388eda09b6496979070d84bf04a944aefcff8566075731ecc86",
+        "sameAsHistorical": true
+      },
+      "texture-1.png": {
+        "currentSHA256": "b41efc96dd6d6ca07232a526e4b4d2fba5c4605095d54a037817433c1b136a05",
+        "sameAsHistorical": true
+      },
+      "texture-2.png": {
+        "currentSHA256": "ebba18b30705af6c0e331249bf1cb49e9484c50d8d1a8cf5c8cf3dee1ccc197c",
+        "sameAsHistorical": true
+      },
+      "texture-3.png": {
+        "currentSHA256": "3565608a958e9f835a5b4fc462fd0734fd8b41e2c2d2e85ae116ec8ab75fe6de",
+        "sameAsHistorical": true
+      }
+    }
+  }
+}

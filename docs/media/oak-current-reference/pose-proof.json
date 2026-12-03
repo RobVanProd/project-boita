@@ -1,0 +1,41 @@
+{
+  "source": "ed73a172881c608efd596c00f3d323b45a15834b",
+  "field": "1f5bdd09a3e6b43971379524920719457a9a486900eb26b86a7c0fc43ee84d33",
+  "matchedOtherFiles": 2586,
+  "changed": [
+    "donors.json",
+    "geometry-217-normal.bin",
+    "geometry-217-position.bin",
+    "geometry-219-normal.bin",
+    "geometry-219-position.bin"
+  ],
+  "unexpectedChangedFiles": [],
+  "arms": [
+    {
+      "name": "Driver forearm and hand",
+      "vertices": 2225,
+      "bones": 3,
+      "maximumLocalMotion": 0.0013245534712357494,
+      "maximumPalettePositionError": 2.638427259811409e-06,
+      "maximumPaletteNormalError": 1.9322413858072386e-08,
+      "positionMaxDelta": 0.0013245794689282775,
+      "positionChangedVertices": 2225,
+      "normalMaxDelta": 0.003984182141721249,
+      "normalChangedVertices": 2225
+    },
+    {
+      "name": "Driver forearm and hand",
+      "vertices": 2225,
+      "bones": 3,
+      "maximumLocalMotion": 0.0010151477523339916,
+      "maximumPalettePositionError": 1.6220205145837977e-06,
+      "maximumPaletteNormalError": 8.247302080828633e-09,
+      "positionMaxDelta": 0.0010151357855647802,
+      "positionChangedVertices": 2225,
+      "normalMaxDelta": 0.0032619296107441187,
+      "normalChangedVertices": 2225
+    }
+  ],
+  "fullPackageUnchangedElsewhere": true,
+  "donorsSHA256": "1cd1ee15d9f7911403d2e1771dabfabca2ef7813ed2313d77a08d9cf493e57f2"
+}

@@ -16,6 +16,8 @@ References use 4,096 samples per pixel for each of two independent seeds and eig
 
 ## Front-lit street and overcast registration
 
+The later ed73a17 street has a separately converged front-lit target with the same wood, camera and lights. Its lower trunk receives less indirect light. [Current matched reference](OAK_CURRENT_STREET_REFERENCE.md)
+
 ![Front-lit noon, original field, two screen-light controls and full-street Cycles](media/oak-gate/street-native/front-filtered-1024.jpg)
 
 The camera now looks at the opposite side of the same trunk. Front-lit mean bark luminance is 0.04095 in Cycles, compared with about 0.01389 in the backlit view. The filtered receiver recovers the front-lit mean. Its lower trunk still exceeds the spatial-error limit in the two-seed 1,024-spp comparison.
