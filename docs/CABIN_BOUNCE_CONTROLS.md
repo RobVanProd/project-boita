@@ -55,3 +55,15 @@ The lightweight HIP fixture uses two fixed seeds, 17 and 83, and 16,384 samples 
 The clear-sheet result is the cosine-weighted hemispherical integral of both polarizations. The disk subtends a projected solid-angle fraction of one half. Each fixture uses native Cycles baking and the same receiver chart creation as the full world.
 
 Only proceed to source attribution on HIP if the intact station also agrees with the original CPU run. For each of V5 and V7, compare the means of both 1,024-spp seeds at all registered skin points. Require direct sun-off normalized absolute error ≤3% and absolute signed bias ≤2%. For sun-off and sun-on bounce, require normalized absolute error ≤8% and absolute bias ≤5%. The original CPU seeds differed by 1.35–3.09% per view for direct returns and 6.65–10.60% for bounced returns. These bounds address backend agreement and sampling variability separately from the scene quality gate.
+
+### Measured backend preflight
+
+The seven analytic conditions passed at both seeds on the dedicated RX 7800 XT under Blender 5.2 Cycles HIP. Across 14 returns the largest absolute channel error was **0.000175**. The clear sheet was within 0.000015 of 0.8509383. The neutral filter and sheet combined were within 0.000002 of 0.1957158. The absorbing floor returned exactly zero. The disk retained the same result after the hero material absorption operation at each seed. The job ran for 5.7 seconds, peaked at 1.45 GiB of private process memory and retained at least 5.27 GiB of available system commit.
+
+The staged intact HIP import then started with 7.66 GiB available commit and 14.49 GiB available RAM. The guard stopped Blender after 21.96 seconds, at 0.95 GiB of remaining commit and 10.29 GiB of free physical RAM. Blender held 5.10 GiB private at that sample. No full-world component completed, so backend equivalence, emitter subtraction and the opaque-hero ablation have no representative result. The difference between process-private allocation and total system commit also limits what can be attributed to Blender heap use alone.
+
+The [analytic results and memory samples](media/cabin-street/reference-backend-check.json.gz) retain every RGB receiver result, selected hardware, expected values, Blender version, and both guarded import outcomes. Reproduce the small suite through the provided wrapper. It changes no production assets.
+
+```powershell
+& $blender --background --factory-startup -t 2 --python-exit-code 1 --python bench/transport/cabin-aperture/analytic-suite.py -- $tinyOutput --device HIP
+```
