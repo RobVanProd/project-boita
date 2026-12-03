@@ -28,7 +28,7 @@ The imported leaf RGBA map uses the same method at its authored cutoff of 0.45. 
 
 There are 108,000 short-grass clumps and 14,000 dune-grass clumps. The sampler concentrates them along narrow road verges, the parking-lot boundary and coastal strips. Fine masks follow actual pavement, the curved lot, sidewalk, launch ramp and marina approach; the broad tree exclusion would incorrectly remove most of the verge. Roots follow terrain slope, and full blade widths remain 10–19 mm. Coverage comes from stem density rather than oversized leaves.
 
-Grass uses independently culled 64 m cells. A draw retains every planted clump when individual blades exceed 0.55 pixels at the cell's frontmost depth. As their projected width falls to 0.065 pixels, the visible fraction decreases smoothly to 18 percent. The placement sequence is deterministic and spatially distributed, so moving the camera reveals clumps at their existing locations. The manifest retains every authored placement. Canopy batches occupy 128 m strips along the road for camera and sun-shadow culling.
+Grass uses independently culled 64 m cells. A draw retains every planted clump when individual blades exceed 0.55 pixels at the cell's frontmost depth. As their projected width falls to 0.065 pixels, the visible fraction decreases smoothly to 18 percent. The placement sequence is deterministic and spatially distributed, so moving the camera reveals clumps at their existing locations. The manifest retains every authored placement. Canopy batches occupy 256 m strips along the road for camera and sun-shadow culling.
 
 ## Photographic roadside grass
 

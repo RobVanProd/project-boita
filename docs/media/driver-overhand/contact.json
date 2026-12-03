@@ -1,0 +1,15 @@
+{
+  "description": "Independent exact rim-triangle contact at 281 equally spaced angles; both skinned meshes after posing.",
+  "minAngleRadians": -2.8,
+  "maxAngleRadians": 2.8,
+  "wheelAngles": 281,
+  "handPoses": 562,
+  "digitVertices": 961582,
+  "interiorDigitVertices": 0,
+  "digitFaceCentroids": 1661272,
+  "interiorDigitFaceCentroids": 0,
+  "maximumClosestFingerDistanceMm": 3.72,
+  "sourceDigitLabelSha256": "93fc24ddd57e3e2594753032c90ffd0a1c8e9fa3cef2a1be2398ad25d2384bdd",
+  "decodedRecordSha256": "33ade347896c1a872dd7f9c9e36200e8e9b6134fe11ebe01a953d27fce59585e",
+  "overhandDataSha256": "27d4ab979df26a840226ed97d63d6ff38fa25caae1069777c2ddf9bff981b746"
+}

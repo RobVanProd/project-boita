@@ -1,0 +1,130 @@
+{
+  "baseline": {
+    "bundle": "a45924afdd898584d4c7b9afb69c487b3d3367ec6cb6dbb4468efe9956808c9a",
+    "cameraRecipe": "a1ae621215ecea2bc2d01e0901813f9b3edc188760d8ecf9452560668a905fd7",
+    "views": {
+      "V5-noon": {
+        "frameSha256": "a909af8fc86a19a91727b0e4b82ab14ab3996c99fe7ab8e385303f3eede70596",
+        "settleFrames": 64,
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "backend": "webgpu",
+        "commit": "37923598644f059a5ac98a93750ae7db873e299f",
+        "sourceDirty": false,
+        "preset": "V5",
+        "quality": "high",
+        "weather": "noon",
+        "time": 42,
+        "seed": 20261201,
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "outputResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "errors": [],
+        "assetErrors": [],
+        "geometryErrors": []
+      },
+      "V7-noon": {
+        "frameSha256": "311e202d3b0f65f50bc86ecb1fae18d0703f85bad3c64ad65e3ffa05801395dd",
+        "settleFrames": 64,
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "backend": "webgpu",
+        "commit": "37923598644f059a5ac98a93750ae7db873e299f",
+        "sourceDirty": false,
+        "preset": "V7",
+        "quality": "high",
+        "weather": "noon",
+        "time": 42,
+        "seed": 20261201,
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "outputResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "errors": [],
+        "assetErrors": [],
+        "geometryErrors": []
+      }
+    }
+  },
+  "anatomical": {
+    "bundle": "4d2800c1231b3f24f28cdd98013a272028d7ec7c241624b44f3c904a3c69ddbe",
+    "cameraRecipe": "a1ae621215ecea2bc2d01e0901813f9b3edc188760d8ecf9452560668a905fd7",
+    "views": {
+      "V5-noon": {
+        "frameSha256": "3af6521de66297b3080fd24165f9ebd81f6113e0aa9b33811819d4d2447a69d5",
+        "settleFrames": 64,
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "backend": "webgpu",
+        "commit": "37923598644f059a5ac98a93750ae7db873e299f",
+        "sourceDirty": true,
+        "preset": "V5",
+        "quality": "high",
+        "weather": "noon",
+        "time": 42,
+        "seed": 20261201,
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "outputResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "errors": [],
+        "assetErrors": [],
+        "geometryErrors": []
+      },
+      "V7-noon": {
+        "frameSha256": "2a54eec21940a748a04ba4e9768b90dea83982fb382493bf8c94a0c5e1e66ace",
+        "settleFrames": 64,
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "backend": "webgpu",
+        "commit": "37923598644f059a5ac98a93750ae7db873e299f",
+        "sourceDirty": true,
+        "preset": "V7",
+        "quality": "high",
+        "weather": "noon",
+        "time": 42,
+        "seed": 20261201,
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "outputResolution": {
+          "width": 1920,
+          "height": 1080
+        },
+        "errors": [],
+        "assetErrors": [],
+        "geometryErrors": []
+      }
+    }
+  }
+}
