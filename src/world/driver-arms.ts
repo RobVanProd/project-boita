@@ -1,4 +1,5 @@
 import grip from './driver-grip.json';
+import overhand from './driver-grip-overhand.json';
 import { steeringRimProfile,fitRimPads } from './driver-rim';
 import { Bone, BufferGeometry, Float32BufferAttribute, Skeleton, SkinnedMesh, Uint16BufferAttribute, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3 } from 'three';
 import { batchStatic } from './geometry';
@@ -53,7 +54,7 @@ function gripTrack(profile:ReturnType<typeof steeringRimProfile>,contact:Vector3
 }
 
 /** Bind-pose skin shared by the car and launch. All points are in the seated operator's frame. */
-export function anatomicalArm(shoulder:Vector3,elbow:Vector3,wrist:Vector3,centre:Vector3,orientation:Quaternion,side:number) {
+export function anatomicalArm(shoulder:Vector3,elbow:Vector3,wrist:Vector3,centre:Vector3,orientation:Quaternion,side:number,handPose:Pick<typeof grip,'positions'>=grip) {
   const axis = wrist.clone().sub(elbow), normal = axis.clone().normalize();
   const across = new Vector3(.06,1,.19).applyQuaternion(orientation);
   across.addScaledVector(normal,-normal.dot(across)).normalize();
@@ -68,7 +69,7 @@ export function anatomicalArm(shoulder:Vector3,elbow:Vector3,wrist:Vector3,centr
   for (let i=0; i<grip.blend.length; i++) {
     const k=i*3, handWeight=grip.blend[i]/255, lowerWeight=Math.min(1-handWeight,grip.lower[i]/255);
     const upperWeight=1-handWeight-lowerWeight;
-    palm.fromArray(grip.positions,k).multiplyScalar(unit);
+    palm.fromArray(handPose.positions,k).multiplyScalar(unit);
     palm.x*=side;
     palm.applyQuaternion(orientation).add(centre);
     arm.copy(elbow).addScaledVector(axis,grip.forearm[k]*unit)
@@ -108,7 +109,7 @@ export function anatomicalArm(shoulder:Vector3,elbow:Vector3,wrist:Vector3,centr
 
 function armSkin(parent:Group, upper:Bone, forearm:Bone, hand:Bone, shoulder:Vector3,
   elbow:Vector3, wrist:Vector3, centre:Vector3, orientation:Quaternion, side:number, skin:MeshStandardMaterial, pivot:Group, rest:Quaternion, wheelContact:Vector3, profile:ReturnType<typeof steeringRimProfile>,releaseMaterial:()=>void) {
-  const {geometry:g,positions,indices}=anatomicalArm(shoulder,elbow,wrist,centre,orientation,side);
+  const {geometry:g,positions,indices}=anatomicalArm(shoulder,elbow,wrist,centre,orientation,side,overhand);
   const mesh=new SkinnedMesh(g,skin);
   mesh.name='Driver forearm and hand';mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;
   parent.add(mesh);parent.updateWorldMatrix(true,true);
@@ -155,10 +156,10 @@ export function fitDriverArms(parent:Group,pivot:Group,shirt:MeshStandardMateria
     const track=gripTrack(profile,wheelLocal),delta=new Quaternion(),feedRotation=new Quaternion();
     const centre=track.centre.clone().applyQuaternion(rest).add(pivot.position);
     const angle=track.neutralTangent-Math.PI/2+(side<0?Math.PI:0);
-    // Orient the middle phalanges behind the tube. Preserve its radial and
-    // tangent directions when either hand feeds the wheel around a bend.
+    // The car bind starts outside the rim. Its fingers wrap around the far
+    // side of the tube and the thumb opposes them on the driver's side.
     const orientation=rest.clone().multiply(new Quaternion().setFromAxisAngle(steeringAxis,angle));
-    const wristOffset=new Vector3(grip.wrist[0]*side,grip.wrist[1],grip.wrist[2])
+    const wristOffset=new Vector3(overhand.wrist[0]*side,overhand.wrist[1],overhand.wrist[2])
       .applyQuaternion(orientation).add(centre).sub(anchor);
     const wristRest=anchor.clone().add(wristOffset),humerus=shoulder.distanceTo(elbowRest),radius=elbowRest.distanceTo(wristRest);
     const upper=new Group();

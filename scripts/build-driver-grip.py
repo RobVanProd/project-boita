@@ -61,7 +61,7 @@ def frame(axis, across):
     across = unit(across - axis * np.dot(axis, across))
     return np.column_stack([axis, across, np.cross(axis, across)])
 
-def build(folder, out, texture_out):
+def build(folder, out, texture_out=None, car_overhand=False):
     folder.mkdir(parents=True, exist_ok=True)
     for name, digest in FILES.items():
         p = folder / Path(name).name
@@ -91,8 +91,15 @@ def build(folder, out, texture_out):
     # Index above little finger. Back of the hand runs from the forearm towards
     # the outside of the rim. The palm then turns forward behind the wheel.
     gripAcross = np.array([.06, 1., .19])
-    rotation = frame(np.array([.49, .05, .87]), gripAcross) @ frame(distal, across).T
-    origin = np.array([-.012, -.002, -.084])
+    # The launch uses the original grip. In the car the wrist approaches the
+    # outer rim from the driver side; the thumb opposes the curled fingers.
+    if car_overhand:
+        target_distal = [-.24, .05, .97]
+        origin = np.array([.050, -.002, -.100])
+    else:
+        target_distal = [.49, .05, .87]
+        origin = np.array([-.012, -.002, -.084])
+    rotation = frame(np.array(target_distal), gripAcross) @ frame(distal, across).T
     def palm(p):
         return (p - wrist) @ rotation.T + origin
 
@@ -151,6 +158,12 @@ def build(folder, out, texture_out):
     used=np.array([i for i,_ in corners])
     index = {key:i for i,key in enumerate(corners)}
     positions = np.round(posed[used]/totals[used,None]*10000).astype(int)
+    if car_overhand:
+        # Runtime uses the shared indices, UVs, normals groups and skin weights.
+        data = {'wrist': origin.tolist(), 'positions': positions.flatten().tolist()}
+        out.write_text(json.dumps(data, separators=(',', ':'))+'\n', encoding='utf8')
+        print(out, len(used), 'car-only bind vertices')
+        return
     arm_positions = np.round(arm[used]*10000).astype(int)
     upper_positions = np.round(upper[used]*10000).astype(int)
     hand_weight=np.zeros(len(xyz))
@@ -207,7 +220,12 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path)
     parser.add_argument('output',type=Path)
-    parser.add_argument('texture_output',type=Path)
+    parser.add_argument('texture_output',type=Path,nargs='?')
+    parser.add_argument('--car-overhand',action='store_true',help='Write car-specific wrist and bind positions only.')
     args=parser.parse_args()
-    build(args.source,args.output,args.texture_output)
+    if not args.car_overhand and args.texture_output is None:
+        parser.error('the base grip requires texture_output')
+    if args.car_overhand and args.texture_output is not None:
+        parser.error('the car grip shares the base grip texture; omit texture_output')
+    build(args.source,args.output,args.texture_output,args.car_overhand)
 

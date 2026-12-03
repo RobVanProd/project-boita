@@ -63,6 +63,18 @@ export function fitRimPads(g:BufferGeometry,base:number[],pivot:Vector3,
   const inverse=rest.clone().invert(),p=new Vector3(),dv=new Vector3();
   const ids=grip.blend.map((w,i)=>w===255?i:-1).filter(i=>i>=0);
   const wheel=ids.map(i=>new Vector3().fromArray(base,i*3).sub(pivot).applyQuaternion(inverse).sub(contact));
+  const crossSection=(x:number,y:number)=> {
+    const sector=(Math.atan2(y,x)/tau+1)*sectors-.27+sectors;
+    const lo=Math.floor(sector)%sectors,hi=(lo+1)%sectors,f=sector-Math.floor(sector);
+    return {lo,hi,f,radius:profile.axisRadius[lo]*(1-f)+profile.axisRadius[hi]*f,
+      z:profile.axisZ[lo]*(1-f)+profile.axisZ[hi]*f};
+  };
+  const restPads=wheel.map(vertex=>{
+    const x=vertex.x+contact.x,y=vertex.y+contact.y;
+    const section=crossSection(x,y),radial=Math.hypot(x,y)-section.radius,depth=vertex.z+contact.z-section.z;
+    const weight=Math.min(1,Math.max(0,(.055-Math.hypot(radial,depth))/.020));
+    return {radial,depth,weight};
+  });
   let lastFeed=Infinity;
   return (anchor:Vector3,turn:number,feed:number)=>{
     if(Math.abs(feed-lastFeed)<.0005)return;
@@ -72,10 +84,13 @@ export function fitRimPads(g:BufferGeometry,base:number[],pivot:Vector3,
       const v=wheel[m],i=ids[m],k=i*3;
       p.set(cs*v.x-sn*v.y+anchor.x,sn*v.x+cs*v.y+anchor.y,v.z+anchor.z);
       const r=Math.hypot(p.x,p.y);
-      const sector=(Math.atan2(p.y,p.x)/tau+1)*sectors-.27+sectors;
-      const lo=Math.floor(sector)%sectors,hi=(lo+1)%sectors,f=sector-Math.floor(sector);
-      const dr=r-(profile.axisRadius[lo]*(1-f)+profile.axisRadius[hi]*f);
-      const dz=p.z-(profile.axisZ[lo]*(1-f)+profile.axisZ[hi]*f);
+      const {lo,hi,f,radius,z}=crossSection(p.x,p.y);
+      const rawRadial=r-radius,rawDepth=p.z-z;
+      const pad=restPads[m];
+      // Transport the pad on its original side of the tube as the hand
+      // passes the flattened rim. Reprojection alone can split a fingertip.
+      const dr=rawRadial+(pad.radial-rawRadial)*pad.weight;
+      const dz=rawDepth+(pad.depth-rawDepth)*pad.weight;
       const dist=Math.hypot(dr,dz);
       if(dist>.055||dist<1e-7){pos.setXYZ(i,base[k],base[k+1],base[k+2]);continue;}
       const angle=(Math.atan2(dz,dr)/tau+1)*directions;
@@ -83,8 +98,8 @@ export function fitRimPads(g:BufferGeometry,base:number[],pivot:Vector3,
       const a=profile.radius[lo*directions+j]*(1-s)+profile.radius[lo*directions+next]*s;
       const b=profile.radius[hi*directions+j]*(1-s)+profile.radius[hi*directions+next]*s;
       const offset=Math.max(0,a+(b-a)*f+.00105-dist)/dist;
-      const radial=dr*offset/r;
-      dv.set((cs*p.x+sn*p.y)*radial,(-sn*p.x+cs*p.y)*radial,dz*offset).applyQuaternion(rest);
+      const radial=(dr-rawRadial+dr*offset)/r;
+      dv.set((cs*p.x+sn*p.y)*radial,(-sn*p.x+cs*p.y)*radial,dz-rawDepth+dz*offset).applyQuaternion(rest);
       pos.setXYZ(i,base[k]+dv.x,base[k+1]+dv.y,base[k+2]+dv.z);
     }
     // Restore smooth normals on the original sculpt, including UV island seams.
