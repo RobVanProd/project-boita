@@ -11,8 +11,11 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from cycles_reference_images import lighting_source, restore_generated
 
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from analytic_controls import MODES,setup as physical_fixture
+
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument("mode",choices=["analytic","street"])
+p.add_argument("mode",choices=["analytic","street",*MODES])
 p.add_argument("out",type=Path)
 p.add_argument("--world",type=Path)
 p.add_argument("--registration",type=Path)
@@ -122,6 +125,12 @@ if a.mode=="analytic":
     rows.append(dict(id="tilted-shading-normal",point=[8,0,0],normal=[np.sqrt(.75),0,.5],
                      geometric=[0,0,1],expected=[.225,.5,0]))
     filters={"DIRECT"}
+elif a.mode in MODES:
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene=bpy.context.scene
+    rows,component=physical_fixture(a.mode,clear_sheet)
+    if a.components!=[component]:raise ValueError("Wrong baking component for "+a.mode)
+    source["expected"]=rows[0]["expected"]
 else:
     j=json.loads(a.registration.read_text());cache=json.loads((a.world/"world.json").read_text())
     if cache["proof"]["sourceTime"]!=42 or cache["proof"]["wind"]!=j["weather"]["noon"]["wind"] or cache["proof"]["weather"]!="noon":
@@ -174,6 +183,7 @@ else:
 
 def configure(component):
     if a.mode=="analytic":return {"DIRECT"}
+    if a.mode in MODES:return {"INDIRECT"} if component=="bounce" else {"DIRECT"}
     sun.energy=0 if component in ("sky","bounce","leaf-transmission-off","emitters-direct","emitters-indirect") else original_sun
     for link in list(strength.links):scene.world.node_tree.links.remove(link)
     strength.default_value=original_strength
@@ -235,6 +245,9 @@ for component in a.components:
         for r,e in zip(rows,rgb):r["rgb"]=e.tolist()
         if a.mode=="analytic" and np.max(np.abs(rgb-np.asarray([r["expected"] for r in rows])))>.003:
             raise ValueError("Analytic diffuse receiver calibration exceeded 0.003 scene-linear units.")
+        if a.mode in MODES:
+            err=np.max(abs(rgb-np.asarray([r["expected"] for r in rows])))
+            if err>.006:raise ValueError(f"{a.mode} exceeds the registered 0.006 channel tolerance: {rgb.tolist()}, expected {rows[0]['expected']}")
         proof=dict(mode=a.mode,component=component,blender=bpy.app.version_string,source=source,
                    samples=a.samples,seed=seed,bounces=8,offsetMillimetres=a.offset_mm,rows=rows)
         prefix="absorbing-hero-" if a.absorb_opaque_hero else ""

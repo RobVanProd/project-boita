@@ -34,3 +34,24 @@ python bench/transport/cabin-aperture/score-bounce-control.py $originalReference
 ```
 
 The controls operate on the in-memory copy of the verified world. Every output is separately named and preserves the world, material and seed fingerprints for comparison.
+
+## Backend and memory registration
+
+The first CPU attempt started with 7.71 GiB of available system commit. The process reached 6.76 GiB private during import and acceleration setup. The guard stopped it at 0.98 GiB of remaining commit, before any bake completed. This records a workstation resource limit.
+
+The CPU compact path requests the static, compact hierarchy with spatial splits disabled, two process threads and no interactive undo. It preserves the frozen source geometry, material graphs and sampling. Require at least 9 GiB of available commit before the full CPU world. The alternative uses the dedicated RX 7800 XT alone through Cycles HIP. Require 7 GiB of available system commit and 12 GiB physical RAM before a full HIP run. Run exclusively. Stop the private process if either live availability falls below 1 GiB. These are separate start thresholds. Actual peak storage and remaining headroom must accompany any completed result.
+
+The lightweight HIP fixture uses two fixed seeds, 17 and 83, and 16,384 samples per receiver. Retain scene-linear per-channel values. The existing normal, sky and solar controls require an absolute error of at most 0.003. The following additional controls require at most 0.006 absolute error in each channel.
+
+| Known condition | Expected outgoing radiance for a unit receiver |
+| --- | --- |
+| Unit white upper sky, one horizontal IOR 1.5 clear sheet and a black lower floor | 0.8509383 in each channel |
+| Same pane plus a neutral layer transmitting 0.23 | 0.1957158 in each channel |
+| Downward receiver, diffuse floor with albedo 0.4 under uniform sky radiance 0.3 | 0.12 in each channel |
+| Downward receiver with an absorbing floor | Zero |
+| Emitting disk normal to the receiver, radius equal to distance, red/green/blue radiances 0.2/0.4/0.6 | 0.1, 0.2, 0.3 |
+| Same disk after the hero-absorption material operation | 0.1, 0.2, 0.3 |
+
+The clear-sheet result is the cosine-weighted hemispherical integral of both polarizations. The disk subtends a projected solid-angle fraction of one half. Each fixture uses native Cycles baking and the same receiver chart creation as the full world.
+
+Only proceed to source attribution on HIP if the intact station also agrees with the original CPU run. For each of V5 and V7, compare the means of both 1,024-spp seeds at all registered skin points. Require direct sun-off normalized absolute error ≤3% and absolute signed bias ≤2%. For sun-off and sun-on bounce, require normalized absolute error ≤8% and absolute bias ≤5%. The original CPU seeds differed by 1.35–3.09% per view for direct returns and 6.65–10.60% for bounced returns. These bounds address backend agreement and sampling variability separately from the scene quality gate.
