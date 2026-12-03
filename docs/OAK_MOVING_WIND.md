@@ -66,3 +66,26 @@ In the ordinary street's first atmospheric readback, 693 of 1,024 tile pixels re
 [Native summary and channel controls](media/oak-current-reference/wind/native/native-shutter.json) · [Raw atmospheric RGBA samples](media/oak-current-reference/wind/native/atmospheric-tile.csv.gz) · [Raw clear-air RGB and velocity samples](media/oak-current-reference/wind/native/native-tile.csv.gz). [First held receipt](media/oak-current-reference/wind/native/held-first.json.gz) · [Repeat receipt](media/oak-current-reference/wind/native/held-repeat.json.gz) · [Live-sun receipt](media/oak-current-reference/wind/native/live-sun.json.gz) · [Strict shutter check](media/oak-current-reference/wind/native/held-shutter.json.gz).
 
 The native field driver starts at the verified 42 s bank, advances the whole street twice to 43 s, authenticates the measured geometry against the independent prediction, and reads the production scene pass's velocity attachment. Reproduce it by applying the decompressed field-driver patch to a copy of ed73a17's oak-field-native.mjs named .oak-moving-field.mjs. Use the same 512² sky package and the BIOTA_OAK_STREET_FIELD and BIOTA_OAK_CLEAR_MATCH settings from the accepted static study. For both repeat arms supply the first native receipt through BIOTA_OAK_PHASE_REFERENCE. Enable BIOTA_OAK_LIVE_SUN only for the independent live-sun arm. Run oak-wind-shutter.py to apply the strict shutter comparison, then oak-wind-native-summary.py to reproduce the scoped results even when that strict comparison fails. [Native field-driver patch](media/oak-current-reference/wind/native/field-native.patch.gz).
+
+### Checking the first-view difference against geometry
+
+Two older pairs of captures at 42 s reproduce the first-view difference in the ordinary material path. They changed 315 and 328 atmospheric pixels in the same 1,024-pixel tile while reproducing every clear-air and opaque pixel. The two signed luminance-error patterns correlate at 0.9982. Each pair recorded its own matching SSGI schedule.
+
+The overcast camera points above the horizon throughout this tile, from 5.01° to 12.29° including a half-pixel guard. The fog equation uses the same eight recorded horizon samples and extinction coefficient of 0.002 per metre in all three 43 s runs. At sensor (276, 70), removing the oak leaves leaves the native albedo attachment empty. Inverting the fog equation on the measured, resolved clear-air and atmospheric colors gives the effective optical distances below. Temporal filtering and subpixel coverage can mix samples in that result.
+
+| Ordinary comparison | Independent geometric distance | First atmospheric page, RGB range | Comparison page, RGB range |
+|---|---:|---:|---:|
+| 42 s, original chart pair | 4.502 m | 4.32–4.45 m | 15.30–16.77 m |
+| 42 s, higher-resolution sky pair | 4.502 m | 4.33–4.47 m | 15.28–16.77 m |
+| 43 s, held repeat | 4.505–4.509 m | 4.32–4.47 m | 14.48–15.60 m |
+| 43 s, third ordinary opening | 4.505–4.509 m | 4.32–4.47 m | 4.32–4.47 m |
+
+At 42 s the independently exported Cycles surface position identifies an oak leaf 4.502 m from the eye. At 43 s the center ray and all 31 release jitter offsets intersect the first geometric leaf between 4.505 and 4.509 m. Every intersected oak sheet along these rays lies within 9.60 m. The nearest sheet's base-level bilinear alpha stays between 0.994 and 1.000. Native anisotropic mip filtering adds a separate footprint.
+
+An older same-page sequence retained the material as well as the camera and clock. After the first 64-frame epoch, repeating the same epoch changed 818 atmospheric tile pixels with the ordinary material and 832 with the chart attached. Opaque light, diffuse light, albedo and native velocity reproduced throughout the tile. All epochs started at jitter index zero and ended at index two. Returning to the settled camera later reproduced the second atmospheric epoch on every pixel for both materials.
+
+That order test narrows the discrepancy to state carried into or through the first atmospheric epoch. It includes diagnostic renders between epochs. Separating the effect of warming the camera from toggling fog during those diagnostics requires first-epoch history, actual projection offsets and intermediate resolve captures. The project retains the original failed gate. [Archived order controls, independent geometry and optical-distance calculations](media/oak-current-reference/wind/native/first-atmosphere.json).
+
+```powershell
+python bench/transport/oak-first-atmosphere.py $phaseRun $priorRun $threeTraaSource $resultJson
+```

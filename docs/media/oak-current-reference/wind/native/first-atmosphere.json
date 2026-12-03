@@ -1,0 +1,548 @@
+{
+  "sensorXY": [
+    276,
+    70
+  ],
+  "tileElevationDegrees": [
+    5.01371250846424,
+    12.292004525691699
+  ],
+  "activeFog": "Eight fixed horizontal sky sectors and exponential extinction. All rays point upward.",
+  "independent42s": {
+    "object": "station oak leaves",
+    "positionXYZBlender": [
+      -30.119462966918945,
+      22.186084747314453,
+      6.932953357696533
+    ],
+    "cameraXYZBlender": [
+      -34.562857873836194,
+      22.36391043339498,
+      6.233057422114629
+    ],
+    "euclideanMetres": 4.5016924144250705,
+    "forwardDepthMetres": 4.062025547027588,
+    "referenceSHA256": "bbb9dc9a26bafdb7c7634859effd0c4adc9f1825dbb883078c500f2bdadcea6a",
+    "samples": 16,
+    "seed": 17
+  },
+  "independent43s": {
+    "heroSHA256": "9437914dd958439e84b0b7e736e84ff3e1c9cdd531e1c3e6fde988679e1e79fa",
+    "nativeTRAASourceSHA256": "3db13b36d44ad7a6f6295e734c4d59beebd177387debb8718dcfda3f0ce55b57",
+    "centerAndJitterDirections": 32,
+    "firstGeometricSheetRangeMetres": [
+      4.505471688419247,
+      4.509027005592705
+    ],
+    "allGeometricSheetsRangeMetres": [
+      4.505471688419247,
+      9.595046904670566
+    ],
+    "baseAlphaRange": [
+      0.9938639022442836,
+      1.0
+    ],
+    "alphaTest": 0.28,
+    "alphaScope": "Base atlas bilinear. Hardware anisotropic and authored mip coverage are separate."
+  },
+  "comparisons": {
+    "oldUniform": {
+      "bundle": "f3b22cfa27a4a70c91db57be21d2cf877f29ea4f7827d2b5904f300b47f11e62",
+      "heroSHA256": "6b8e7c9e29457f2f51d45e6555e4cd665d5034a3952713c919e310663cd15f88",
+      "settingsSHA256": [
+        "7348dfc6dbb81e043c61b239c1717aa00e70085dd2b081b0f86badf97d993c1f",
+        "f04b51267f41ef719882020f721b17725f9943a92a5240b4b68d39d78f1de169"
+      ],
+      "jitterStart": 7,
+      "giStart": 5,
+      "initial": {
+        "foggedRGB": [
+          0.00786590576171875,
+          0.0119171142578125,
+          0.0064544677734375
+        ],
+        "clearRGB": [
+          0.004901885986328125,
+          0.00872802734375,
+          0.0027484893798828125
+        ],
+        "airlightRGB": [
+          0.3395246269013597,
+          0.3767649585419196,
+          0.43304156484412765
+        ],
+        "sigmaPerMetre": 0.002,
+        "apparentMetres": [
+          4.44862944134008,
+          4.351443977616832,
+          4.324993878717293
+        ]
+      },
+      "repeat": {
+        "foggedRGB": [
+          0.014984130859375,
+          0.020294189453125,
+          0.016937255859375
+        ],
+        "clearRGB": [
+          0.004901885986328125,
+          0.00872802734375,
+          0.0027484893798828125
+        ],
+        "airlightRGB": [
+          0.3395246269013597,
+          0.3767649585419196,
+          0.43304156484412765
+        ],
+        "sigmaPerMetre": 0.002,
+        "apparentMetres": [
+          15.296713583360772,
+          15.965523649249551,
+          16.765287894200753
+        ]
+      },
+      "channels": {
+        "mid-opaque": {
+          "identicalRGBA": 1024,
+          "maxAbsolute": 0.0,
+          "sourceSHA256": [
+            "cf09a875d68f7150cebd1105cea1406708bfbfe50c52f5ee24c2b13b724cde89",
+            "cf09a875d68f7150cebd1105cea1406708bfbfe50c52f5ee24c2b13b724cde89"
+          ]
+        },
+        "mid-resolved-clear": {
+          "identicalRGBA": 1024,
+          "maxAbsolute": 0.0,
+          "sourceSHA256": [
+            "0f7c8767694a2d26aacd09253b1e09fc9eacee986d14a269788ec536c78b616f",
+            "ed2fc9790dc9e7493681350284fdf28cee1b4c47121e42aa3d7f91d026568e0a"
+          ]
+        },
+        "mid-resolved": {
+          "identicalRGBA": 709,
+          "maxAbsolute": 0.0104827880859375,
+          "sourceSHA256": [
+            "b6be85f5339ffd3d17826bcb5130c22c9e1a678ae45725366dfe2e0de59faf77",
+            "0b11012016c984494695c5b8922b89b42a93922f6a1750a0126e1707857e1f3f"
+          ]
+        }
+      }
+    },
+    "oldSky512": {
+      "bundle": "7b7201087e0021bc41e5f6918e3700bd6fd303b41340808e3817b128903f957a",
+      "heroSHA256": "6b8e7c9e29457f2f51d45e6555e4cd665d5034a3952713c919e310663cd15f88",
+      "settingsSHA256": [
+        "2333f3e063e3401213afd6355a4c70ed540abf0d6978c61b98159ce1e515bc49",
+        "15abb44b4b1b78ab10b887be795af174d595cdde4319f79c7b1393b43f3b9319"
+      ],
+      "jitterStart": 7,
+      "giStart": 8,
+      "initial": {
+        "foggedRGB": [
+          0.0079498291015625,
+          0.01232147216796875,
+          0.00649261474609375
+        ],
+        "clearRGB": [
+          0.004974365234375,
+          0.009063720703125,
+          0.0027790069580078125
+        ],
+        "airlightRGB": [
+          0.3395246269013597,
+          0.3767649585419196,
+          0.43304156484412765
+        ],
+        "sigmaPerMetre": 0.002,
+        "apparentMetres": [
+          4.466854405902673,
+          4.449629775881902,
+          4.334245055846754
+        ]
+      },
+      "repeat": {
+        "foggedRGB": [
+          0.015045166015625,
+          0.0203704833984375,
+          0.0169677734375
+        ],
+        "clearRGB": [
+          0.004974365234375,
+          0.009063720703125,
+          0.0027790069580078125
+        ],
+        "airlightRGB": [
+          0.3395246269013597,
+          0.3767649585419196,
+          0.43304156484412765
+        ],
+        "sigmaPerMetre": 0.002,
+        "apparentMetres": [
+          15.282443942367879,
+          15.61628055194824,
+          16.766497181433426
+        ]
+      },
+      "channels": {
+        "mid-opaque": {
+          "identicalRGBA": 1024,
+          "maxAbsolute": 0.0,
+          "sourceSHA256": [
+            "cf09a875d68f7150cebd1105cea1406708bfbfe50c52f5ee24c2b13b724cde89",
+            "cf09a875d68f7150cebd1105cea1406708bfbfe50c52f5ee24c2b13b724cde89"
+          ]
+        },
+        "mid-resolved-clear": {
+          "identicalRGBA": 1024,
+          "maxAbsolute": 0.0,
+          "sourceSHA256": [
+            "cf70c57daa3ed127c4fa96ad070e9da26b36c9818381e5c5abd1f3233238e3eb",
+            "95afdce9e6616ae424f5a35f2314671b7dde215f7828a6eba9e48ae47444f7c7"
+          ]
+        },
+        "mid-resolved": {
+          "identicalRGBA": 696,
+          "maxAbsolute": 0.01047515869140625,
+          "sourceSHA256": [
+            "4e13d8c9dd4913d1b61cb8068ba1e57bec256d263cc5431a30b4022cb5f44398",
+            "66bdc208a9f0df04ca51609b95e1f7f059dd62d8dca1a9206328ba0385e3b517"
+          ]
+        }
+      }
+    },
+    "currentRepeat": {
+      "bundle": "30dabff6fbedec683dceaeb3478749ae005b11bfe84faa5f928245414696ea76",
+      "heroSHA256": "9437914dd958439e84b0b7e736e84ff3e1c9cdd531e1c3e6fde988679e1e79fa",
+      "settingsSHA256": [
+        "2fee8031a1b6e7d065280ce87a52ef4c3aa8dd42caec1f980a60163d77c475d7",
+        "2fee8031a1b6e7d065280ce87a52ef4c3aa8dd42caec1f980a60163d77c475d7"
+      ],
+      "jitterStart": 7,
+      "giStart": 5,
+      "initial": {
+        "foggedRGB": [
+          0.00792694091796875,
+          0.01216888427734375,
+          0.006496429443359375
+        ],
+        "clearRGB": [
+          0.00495147705078125,
+          0.00893402099609375,
+          0.0027923583984375
+        ],
+        "airlightRGB": [
+          0.3395246269013597,
+          0.3767649585419196,
+          0.43304156484412765
+        ],
+        "sigmaPerMetre": 0.002,
+        "apparentMetres": [
+          4.466547458981363,
+          4.416664409064641,
+          4.323200960168887
+        ]
+      },
+      "repeat": {
+        "foggedRGB": [
+          0.01450347900390625,
+          0.0197296142578125,
+          0.0160064697265625
+        ],
+        "clearRGB": [
+          0.00495147705078125,
+          0.00893402099609375,
+          0.0027923583984375
+        ],
+        "airlightRGB": [
+          0.3395246269013597,
+          0.3767649585419196,
+          0.43304156484412765
+        ],
+        "sigmaPerMetre": 0.002,
+        "apparentMetres": [
+          14.482644575561615,
+          14.894321644723675,
+          15.59710573813761
+        ]
+      },
+      "channels": {
+        "mid-opaque": {
+          "identicalRGBA": 1024,
+          "maxAbsolute": 0.0,
+          "sourceSHA256": [
+            "50d399a05526e26235c5d072705c4e4fa99cea96f0315f2a0dde07d446b1b6a7",
+            "50d399a05526e26235c5d072705c4e4fa99cea96f0315f2a0dde07d446b1b6a7"
+          ]
+        },
+        "mid-resolved-clear": {
+          "identicalRGBA": 1024,
+          "maxAbsolute": 0.0,
+          "sourceSHA256": [
+            "bae3c2ed76d3fcc3629063c3dcba31f1cc6f81243d96314698b3cea84e312381",
+            "7df602525ac15a086138f80e3ba12b9fb97660bf69421b494e30f378694fc764"
+          ]
+        },
+        "mid-resolved": {
+          "identicalRGBA": 693,
+          "maxAbsolute": 0.009510040283203125,
+          "sourceSHA256": [
+            "d0e417c76108bfac237396ba13723d2d2d177e1c5cccf87377bf1da489054bc7",
+            "60be5e0249acef87729b2c695f01226b7fb5e89b32d00784609fe428f1a239a8"
+          ]
+        }
+      }
+    },
+    "currentThird": {
+      "bundle": "30dabff6fbedec683dceaeb3478749ae005b11bfe84faa5f928245414696ea76",
+      "heroSHA256": "9437914dd958439e84b0b7e736e84ff3e1c9cdd531e1c3e6fde988679e1e79fa",
+      "settingsSHA256": [
+        "2fee8031a1b6e7d065280ce87a52ef4c3aa8dd42caec1f980a60163d77c475d7",
+        "a1a9daffc529e4cfed74a43769c69d3bb44c60aecdaaf64bbd33aa1c01a153d6"
+      ],
+      "jitterStart": 7,
+      "giStart": 5,
+      "initial": {
+        "foggedRGB": [
+          0.00792694091796875,
+          0.01216888427734375,
+          0.006496429443359375
+        ],
+        "clearRGB": [
+          0.00495147705078125,
+          0.00893402099609375,
+          0.0027923583984375
+        ],
+        "airlightRGB": [
+          0.3395246269013597,
+          0.3767649585419196,
+          0.43304156484412765
+        ],
+        "sigmaPerMetre": 0.002,
+        "apparentMetres": [
+          4.466547458981363,
+          4.416664409064641,
+          4.323200960168887
+        ]
+      },
+      "repeat": {
+        "foggedRGB": [
+          0.00792694091796875,
+          0.01216888427734375,
+          0.006496429443359375
+        ],
+        "clearRGB": [
+          0.00495147705078125,
+          0.00893402099609375,
+          0.0027923583984375
+        ],
+        "airlightRGB": [
+          0.3395246269013597,
+          0.3767649585419196,
+          0.43304156484412765
+        ],
+        "sigmaPerMetre": 0.002,
+        "apparentMetres": [
+          4.466547458981363,
+          4.416664409064641,
+          4.323200960168887
+        ]
+      },
+      "channels": {
+        "mid-opaque": {
+          "identicalRGBA": 1024,
+          "maxAbsolute": 0.0,
+          "sourceSHA256": [
+            "50d399a05526e26235c5d072705c4e4fa99cea96f0315f2a0dde07d446b1b6a7",
+            "50d399a05526e26235c5d072705c4e4fa99cea96f0315f2a0dde07d446b1b6a7"
+          ]
+        },
+        "mid-resolved-clear": {
+          "identicalRGBA": 1024,
+          "maxAbsolute": 0.0,
+          "sourceSHA256": [
+            "bae3c2ed76d3fcc3629063c3dcba31f1cc6f81243d96314698b3cea84e312381",
+            "e90beb112c510c80d7115716b4c367c7cbf2d43700d11e8066fd2218d56905ad"
+          ]
+        },
+        "mid-resolved": {
+          "identicalRGBA": 863,
+          "maxAbsolute": 0.00048828125,
+          "sourceSHA256": [
+            "d0e417c76108bfac237396ba13723d2d2d177e1c5cccf87377bf1da489054bc7",
+            "8925e11e3cbdff7958da0a53ed445ce5b15a9283e403c932c13c9d13f3f74b0e"
+          ]
+        }
+      }
+    }
+  },
+  "oldErrorFieldPearson": 0.9982093219957104,
+  "samePageOrder": {
+    "bare": {
+      "sourceSHA256": "c8cc309e3e68c823a8021b664a8bf70e7726e66dcd1ba798a081d4d2aa840504",
+      "nativeFramesPerEpoch": 64,
+      "actualJitterIndexStart": 0,
+      "actualJitterIndexEnd": 2,
+      "channels": {
+        "albedo": {
+          "startToRepeat": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "repeatToSettledReturn": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "sourceSHA256": [
+            "902319029efd021184e4d90ea9b33fcf9bc5c0bfc2074da18279a91aa1bb460f",
+            "902319029efd021184e4d90ea9b33fcf9bc5c0bfc2074da18279a91aa1bb460f",
+            "902319029efd021184e4d90ea9b33fcf9bc5c0bfc2074da18279a91aa1bb460f"
+          ]
+        },
+        "opaque": {
+          "startToRepeat": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "repeatToSettledReturn": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "sourceSHA256": [
+            "cf09a875d68f7150cebd1105cea1406708bfbfe50c52f5ee24c2b13b724cde89",
+            "cf09a875d68f7150cebd1105cea1406708bfbfe50c52f5ee24c2b13b724cde89",
+            "cf09a875d68f7150cebd1105cea1406708bfbfe50c52f5ee24c2b13b724cde89"
+          ]
+        },
+        "diffuse": {
+          "startToRepeat": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "repeatToSettledReturn": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "sourceSHA256": [
+            "69acae47c031e38d357ebf01dca912b18608d67d66f42d388164579a9c027052",
+            "69acae47c031e38d357ebf01dca912b18608d67d66f42d388164579a9c027052",
+            "69acae47c031e38d357ebf01dca912b18608d67d66f42d388164579a9c027052"
+          ]
+        },
+        "velocity": {
+          "startToRepeat": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "repeatToSettledReturn": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "sourceSHA256": [
+            "5af9b76208170ff4a8cc005ae7a3fe44aef89532b8e02ddf341859fece79be35",
+            "5af9b76208170ff4a8cc005ae7a3fe44aef89532b8e02ddf341859fece79be35",
+            "5af9b76208170ff4a8cc005ae7a3fe44aef89532b8e02ddf341859fece79be35"
+          ]
+        },
+        "resolved": {
+          "startToRepeat": {
+            "identicalRGBA": 206,
+            "maxAbsolute": 0.0166015625
+          },
+          "repeatToSettledReturn": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "sourceSHA256": [
+            "15bd14fbbecf24cfcc2c943872aea03c771e5268a7ffe7dd3028c0add1a43837",
+            "df64904730aec8937bc8c4a632a6041121d90724cffc4adce2fb8408ab286dfc",
+            "012b9f35d72adc1b5cd17ff55a057459ca64443382121eb2af2a8e5b2245c93c"
+          ]
+        }
+      }
+    },
+    "attached": {
+      "sourceSHA256": "902bf65a388e25cbc8ac72d49548e4db288111512c37602475fb751ebf70e84b",
+      "nativeFramesPerEpoch": 64,
+      "actualJitterIndexStart": 0,
+      "actualJitterIndexEnd": 2,
+      "channels": {
+        "albedo": {
+          "startToRepeat": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "repeatToSettledReturn": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "sourceSHA256": [
+            "902319029efd021184e4d90ea9b33fcf9bc5c0bfc2074da18279a91aa1bb460f",
+            "902319029efd021184e4d90ea9b33fcf9bc5c0bfc2074da18279a91aa1bb460f",
+            "902319029efd021184e4d90ea9b33fcf9bc5c0bfc2074da18279a91aa1bb460f"
+          ]
+        },
+        "opaque": {
+          "startToRepeat": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "repeatToSettledReturn": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "sourceSHA256": [
+            "e1de2c7710d2d3b4255a16b523692df82c20f29ebfbccd32cdc0875b0b4b08ad",
+            "e1de2c7710d2d3b4255a16b523692df82c20f29ebfbccd32cdc0875b0b4b08ad",
+            "e1de2c7710d2d3b4255a16b523692df82c20f29ebfbccd32cdc0875b0b4b08ad"
+          ]
+        },
+        "diffuse": {
+          "startToRepeat": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "repeatToSettledReturn": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "sourceSHA256": [
+            "7ca31d8504548822a3c79b2e23043f7c977735bb50df0a8475c3fa7cdd77bbc5",
+            "7ca31d8504548822a3c79b2e23043f7c977735bb50df0a8475c3fa7cdd77bbc5",
+            "7ca31d8504548822a3c79b2e23043f7c977735bb50df0a8475c3fa7cdd77bbc5"
+          ]
+        },
+        "velocity": {
+          "startToRepeat": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "repeatToSettledReturn": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "sourceSHA256": [
+            "cae42dc60269d1b92a39bbe8ca2e1db0602a4334a7bfe26d7263a44339d8766b",
+            "cae42dc60269d1b92a39bbe8ca2e1db0602a4334a7bfe26d7263a44339d8766b",
+            "cae42dc60269d1b92a39bbe8ca2e1db0602a4334a7bfe26d7263a44339d8766b"
+          ]
+        },
+        "resolved": {
+          "startToRepeat": {
+            "identicalRGBA": 192,
+            "maxAbsolute": 0.0166015625
+          },
+          "repeatToSettledReturn": {
+            "identicalRGBA": 1024,
+            "maxAbsolute": 0.0
+          },
+          "sourceSHA256": [
+            "e7dcaedec55854fd7ec0a264aef9b310e20fc58765b104e6983165ddafd9e551",
+            "4bba52ed1941f63557a9812810dcd0f76ee69f488e1fe0cc37c8decdfc319a39",
+            "d741f7cecda7f5ff85ae4dae0290e2fc93274ee6f85d93d07a07589c13658f78"
+          ]
+        }
+      }
+    }
+  },
+  "limitations": "Apparent distance inverts an atmospheric color equation on temporally resolved RGB. It is a consistency check, not a read of the native depth attachment. The archived first and repeated epochs also bracket diagnostic draws."
+}
