@@ -35,6 +35,8 @@ type Paint = Material & {
   color?: Color;
   map?: Texture | null;
   alphaMap?: Texture | null;
+  metalness?: number;
+  metalnessMap?: Texture | null;
   isMeshBasicMaterial?: boolean;
 };
 const white = new Color(1, 1, 1);
@@ -339,14 +341,15 @@ const readTable = wgsl(`fn windshieldTexel(table: texture_2d<f32>, address: i32)
   return textureLoad(table, vec2i(address % ${WIDTH}, address / ${WIDTH}), 0);
 }`);
 const trace = wgslFn(
-  `fn windshieldTrace(ro: vec3f, rd: vec3f, geometry: texture_2d<f32>, frame: texture_2d<f32>, tiles: texture_2d<f32>, entries: i32, blockerStart: i32, sun: vec3f, direct: vec3f, sky: vec3f) -> vec4f {
-  var closest=14.0; var result=vec4f(0); var top=0i;
+  `fn windshieldTrace(ro: vec3f, rd: vec3f, geometry: texture_2d<f32>, frame: texture_2d<f32>, tiles: texture_2d<f32>, entries: i32, blockerStart: i32) -> mat3x3f {
+  // Columns carry linear albedo, world normal, and (distance, unlit flag, diffuse fraction).
+  var closest=14.0; var result=mat3x3f(); var top=0i;
   let worldInv=sign(rd+vec3f(1e-20))/max(abs(rd),vec3f(1e-12));
   loop {
     if(top>=entries){break;}
     // All donor records precede blockers. A ray with no donor can return the
     // existing environment immediately, irrespective of its static occluders.
-    if(top>=blockerStart && result.a==0.0){break;}
+    if(top>=blockerStart && result[2].x==0.0){break;}
     let mn=windshieldTexel(frame,top);
     let mx=windshieldTexel(frame,top+1);
     let l=(mn.xyz-ro)*worldInv;let r=(mx.xyz-ro)*worldInv;
@@ -388,7 +391,8 @@ const trace = wgslFn(
         let dist=dot(s.xyz,cv)/det;if(dist<0.006||dist>=closest){continue;}
         let w=vec3f(1.0-u-v,u,v);
         let uvY=windshieldTexel(geometry,t+3);
-        let uv=fract(vec2f(dot(vec3f(p.w,q.w,s.w),w),dot(uvY.xyz,w))*uvTransform.xy+uvTransform.zw);
+        let baseUV=vec2f(dot(vec3f(p.w,q.w,s.w),w),dot(uvY.xyz,w));
+        let uv=fract(baseUV*uvTransform.xy+uvTransform.zw);
         let xy=vec2i(clamp(uv*256.0,vec2f(0),vec2f(255)));
         var rgba=vec4f(1);
         if(surface.x>0.0){let tile=i32(surface.x);rgba=textureLoad(tiles,vec2i(tile%8,tile/8)*256+xy,0);}
@@ -396,7 +400,7 @@ const trace = wgslFn(
         if(surface.y>0.0){let tile=i32(surface.y);alpha*=textureLoad(tiles,vec2i(tile%8,tile/8)*256+xy,0).g;}
         if(alpha<surface.z){continue;}
         // A closer blocker proves this donor is hidden, even if more blockers lie behind it.
-        if(geom.w==0.0){return vec4f(0);}
+        if(geom.w==0.0){return mat3x3f();}
         closest=dist;
         {
           let c=paint.rgb*select(pow((rgba.rgb+0.055)/1.055,vec3f(2.4)),rgba.rgb/12.92,rgba.rgb<=vec3f(.04045));
@@ -412,8 +416,14 @@ const trace = wgslFn(
             }
           }
           let norm=normalize(m0.xyz*local.x+m1.xyz*local.y+m2.xyz*local.z);
-          let illumination=(direct*max(dot(norm,sun),0.0)+sky)*0.3183099;
-          result=vec4f(select(c*illumination,c,paint.w>0.5),dist);
+          var metalness=max(0.0,paint.w);
+          if(surface.w>0.0){
+            let metalUV=windshieldTexel(frame,m+7);
+            let coord=vec2i(fract(baseUV*metalUV.xy+metalUV.zw)*256.0);
+            let tile=i32(surface.w);
+            metalness*=textureLoad(tiles,vec2i(tile%8,tile/8)*256+coord,0).b;
+          }
+          result=mat3x3f(c,norm,vec3f(dist,select(0.0,1.0,paint.w<0.0),1.0-metalness));
         }
       }
     }
@@ -491,6 +501,7 @@ export class WindshieldRayScene {
       geometries.add(this.liveGeometry(part));
       const material = source.material as Paint;
       if (proxy.userData.windshieldDonor || material.alphaTest) this.tiles.get(material.map);
+      if (proxy.userData.windshieldDonor && material.metalness) this.tiles.get(material.metalnessMap);
       if (material.alphaTest) this.tiles.get(material.alphaMap);
     }
     let slice = performance.now();
@@ -521,9 +532,6 @@ export class WindshieldRayScene {
       this.tiles.node,
       this.count,
       this.blockerStart,
-      this.sun,
-      this.direct,
-      this.sky,
     );
   }
   add(parts: RayPart[]) {
@@ -682,17 +690,19 @@ export class WindshieldRayScene {
       const side = surface.side ?? DoubleSide;
       frame.put(start, end, side, part.proxy.userData.windshieldDonor ? 1 : 0);
       const c = surface.color ?? white;
-      frame.put(c.r, c.g, c.b, surface.isMeshBasicMaterial ? 1 : 0);
+      frame.put(c.r, c.g, c.b, surface.isMeshBasicMaterial ? -1 : surface.metalness ?? 0);
       const t = surface.map,
         needColor = part.proxy.userData.windshieldDonor;
       frame.put(
         needColor || surface.alphaTest ? this.tiles.get(t) : 0,
         surface.alphaTest ? this.tiles.get(surface.alphaMap) : 0,
         surface.alphaTest,
-        0,
+        needColor && surface.metalness ? this.tiles.get(surface.metalnessMap) : 0,
       );
       const uv = t ?? surface.alphaMap;
       frame.put(uv?.repeat.x ?? 1, uv?.repeat.y ?? 1, uv?.offset.x ?? 0, uv?.offset.y ?? 0);
+      const metalUV = needColor && surface.metalness && surface.metalnessMap;
+      if (metalUV) frame.put(metalUV.repeat.x, metalUV.repeat.y, metalUV.offset.x, metalUV.offset.y);
     }
     this.geometry.upload(false, this.renderer);
     frame.upload(true);

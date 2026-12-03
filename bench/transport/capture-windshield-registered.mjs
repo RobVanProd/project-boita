@@ -95,6 +95,12 @@ try {
     .digest('hex');
   console.log(JSON.stringify(info));
   await writeFile(root + '/capture.json', JSON.stringify({ info, method, registrationHash }, null, 2));
+  if (startArg === 'diffuse-card') {
+    const result = await page.evaluate(() => window.optics.diffuseCard());
+    await writeFile(root + '/diffuse-card.json', JSON.stringify(result, null, 2));
+    console.log('Matched linear gray-card samples', result.samples.length);
+    if (errors.length) throw Error(errors.join('\n'));
+  }
   if (poseControl) {
     const rows = await page.evaluate(() => window.optics.armUpdates());
     const timing = await page.evaluate(() => window.optics.timing(true));
@@ -143,6 +149,7 @@ try {
   if (
     !readiness &&
     !poseControl &&
+    Number.isFinite(start) &&
     Number(endArg ?? info.total) > info.total - recipe.firstRenderSweep.donorOffsets.length
   ) {
     for (const { id, row } of await page.evaluate(() => window.optics.firstUpdates())) {

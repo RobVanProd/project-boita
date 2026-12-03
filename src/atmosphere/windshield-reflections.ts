@@ -5,7 +5,7 @@ import {
 } from 'three';
 import Color4 from 'three/src/renderers/common/Color4.js';
 import { MeshBasicNodeMaterial, MeshPhysicalNodeMaterial, type Node, type NodeBuilder, type WebGPURenderer } from 'three/webgpu';
-import { Fn, If, Loop, cameraPosition, float, ivec2, mrt, normalWorld, output, positionView, positionWorld, reflect, smoothstep, texture, textureLoad, uniform, vec2, vec4 } from 'three/tsl';
+import { Fn, If, Loop, cameraPosition, float, int, ivec2, mrt, normalWorld, output, positionView, positionWorld, reflect, smoothstep, texture, textureLoad, uniform, vec2, vec4 } from 'three/tsl';
 import { WindshieldRayScene } from './windshield-ray-scene';
 import type { Atmosphere } from './environment';
 
@@ -99,13 +99,24 @@ export class WindshieldReflections {
       material.fragmentNode=Fn(()=>{
         const ray=reflect(positionWorld.sub(cameraPosition).normalize(),normalWorld);
         const hit=tracer.sample(positionWorld,ray).toVar();
-        const point=positionWorld.add(ray.mul(hit.a)), uv=project(point);
-        const contained=uv.x.greaterThan(0).and(uv.y.greaterThan(0)).and(uv.x.lessThan(1)).and(uv.y.lessThan(1));
-        const sample=hitAt(uv);
-        const measuredDepth=this.forward.dot(point.sub(this.origin));
-        const matches=contained.and(sample.y.greaterThan(.5)).and(sample.x.sub(measuredDepth).abs().lessThan(.10));
-        const radiance=matches.select(texture(this.target.texture,uv).level(float(0)).rgb,hit.rgb);
-        return hit.a.greaterThan(0).select(vec4(radiance,1),vec4(0,0,0,0));
+        const properties=hit.element(int(2)), distance=properties.x, result=vec4(0,0,0,0).toVar();
+        If(distance.greaterThan(0),()=>{
+          const point=positionWorld.add(ray.mul(distance)), uv=project(point);
+          const contained=uv.x.greaterThan(0).and(uv.y.greaterThan(0)).and(uv.x.lessThan(1)).and(uv.y.lessThan(1));
+          const sample=hitAt(uv), measuredDepth=this.forward.dot(point.sub(this.origin));
+          const matches=contained.and(sample.y.greaterThan(.5)).and(sample.x.sub(measuredDepth).abs().lessThan(.10));
+          If(matches,()=>{
+            result.assign(vec4(texture(this.target.texture,uv).level(float(0)).rgb,1));
+          }).ElseIf(properties.y.greaterThan(.5),()=>{
+            result.assign(vec4(hit.element(int(0)),1));
+          }).Else(()=>{
+            const normal=hit.element(int(1));
+            const indirect=air.reflectedLightField?.diffuseEnvironmentAt(point,normal).mul(properties.z)??tracer.sky.mul(1/Math.PI);
+            const direct=tracer.direct.mul(normal.dot(tracer.sun).max(0)).mul(1/Math.PI);
+            result.assign(vec4(hit.element(int(0)).mul(direct.add(indirect)),1));
+          });
+        });
+        return result;
       })();
       const proxy=new Mesh(pane.geometry,material);proxy.matrixAutoUpdate=false;
       const scene=new Scene();scene.add(proxy);

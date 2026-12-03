@@ -11,11 +11,16 @@ import {
   Matrix4,
   Mesh,
   MeshBasicMaterial,
+  MeshPhysicalMaterial,
+  Group,
+  PlaneGeometry,
+  DataTexture,
   Raycaster,
   Vector2,
   Vector3,
 } from 'three';
 import { acceleratedRaycast, MeshBVH } from 'three-mesh-bvh';
+import { vec3 } from 'three/tsl';
 import { windshieldFrame } from '../../src/atmosphere/windshield-reflections';
 import { readLinearTarget } from '../../src/renderer/transport-inspection';
 import registration from './windshield-registration.json';
@@ -565,7 +570,71 @@ export function registeredWindshield() {
     setMask(referencePose(1).car, null);
     return results;
   }
+  async function diffuseCard() {
+    // Fixed camera, opaque glass geometry and real street field. Remove direct
+    // light from the receiving card while retaining the baked surroundings.
+    pose(specs[1]);
+    for (const car of cars) car.visible = false;
+    const toward = center.clone().sub(camera.position).normalize().reflect(normal);
+    const cardNormal = toward.clone().negate();
+    const group = new Group();
+    const card = new Mesh(new PlaneGeometry(3, 2),
+      new MeshPhysicalMaterial({color: new Color(.18, .18, .18), roughness: 1, specularIntensity: 0}));
+    group.add(card);
+    group.position.copy(center).addScaledVector(toward, 3);
+    group.quaternion.setFromUnitVectors(new Vector3(0, 0, 1), cardNormal);
+    scene.add(group);
+    a.field.bind(group);
+    system.addVehicle(group, true);
+    a.atmosphere.sun.intensity = 0;
+    a.atmosphere.sun.colorNode = vec3(0);
+    const grid = primary(environmentRoots);
+    system.prepare(camera);
+    const projected = await readLinearTarget(renderer, system.target);
+    const depth = await readLinearTarget(renderer, system.target, 1);
+    // Preserve the BVH and all transforms. Empty only the raster capture so
+    // every visible donor in the following readback takes the fallback branch.
+    const render = renderer.render;
+    let fallback, metal, packedMetal;
+    const readRayTarget = async () => {
+      system.prepare(camera);
+      return readLinearTarget(renderer, system.rayPass.target);
+    };
+    try {
+      renderer.render = function(s, cam) {
+        return s === system.capture ? this.clear() : render.call(this, s, cam);
+      };
+      fallback = await readRayTarget();
+      card.material.metalness = 1;
+      metal = await readRayTarget();
+      card.material.metalnessMap = new DataTexture(new Uint8Array([255,255,128,255]),1,1);
+      card.material.metalnessMap.needsUpdate = true;
+      packedMetal = await readRayTarget();
+    } finally {
+      renderer.render = render;
+    }
+    const luma = (buf, i) => .2126*buf[i] + .7152*buf[i+1] + .0722*buf[i+2];
+    const samples = [];
+    for (const p of grid) {
+      secondRay.set(p.origin, p.ray);
+      secondRay.near = .006;
+      secondRay.far = 14;
+      const hit = secondRay.intersectObject(card, false)[0];
+      if (!hit || Math.min(hit.uv.x, hit.uv.y, 1-hit.uv.x, 1-hit.uv.y) < .03) continue;
+      const ndc = hit.point.clone().applyMatrix4(system.vp.value);
+      const x = Math.floor((ndc.x*.5+.5)*projected.width), y = Math.floor((.5-ndc.y*.5)*projected.height);
+      if (x<0 || x>=projected.width || y<0 || y>=projected.height) continue;
+      const i = 4*(y*projected.width+x), j = 4*p.index;
+      const expectedDepth = system.forward.value.dot(hit.point.clone().sub(system.origin.value));
+      if (depth.data[i+1]<.5 || Math.abs(expectedDepth-depth.data[i])>.04 || fallback.data[j+3]<.99) continue;
+      samples.push({x:p.px,y:p.py,projected:luma(projected.data,i),fallback:luma(fallback.data,j),
+        metal:luma(metal.data,j),packedMetal:luma(packedMetal.data,j)});
+    }
+    if (samples.length < 12) throw Error('Too few independently matched gray-card samples: '+samples.length);
+    return {samples,center:group.position.toArray(),normal:cardNormal.toArray(),linearAlbedo:.18};
+  }
   return {
+    diffuseCard,
     one,
     armUpdates,
     firstUpdates,

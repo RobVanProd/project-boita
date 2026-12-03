@@ -110,6 +110,13 @@ export class CoastalIrradiance {
       .add(z.rgb.mul(z.rgb).mul(w.z)).mul(this.scale).mul(active).toVar();
     return {visibility,bounceIrradiance,sceneryWeight:active};
   }
+  /** Outgoing indirect radiance for a unit-albedo Lambertian surface. The
+   * roughest sky PMREM already contains the diffuse convolution divided by pi. */
+  diffuseEnvironmentAt(position:Node,normal:Node) {
+    const {visibility,bounceIrradiance}=this.sampleNodes(position,normal,true);
+    const sky=this.skyRadiance.context({getUV:()=>normal,getTextureLevel:()=>float(1)}).rgb;
+    return sky.mul(visibility).add(bounceIrradiance.mul(1/Math.PI));
+  }
   /** CPU counterpart for probe inspection. Match hardware trilinear filtering
    * of the packed coefficients, then decode the same signed-axis lobes. */
   sampleAt(position:Vector3,normal:Vector3) {
@@ -166,9 +173,7 @@ export class CoastalIrradiance {
             light.addAssign(bounceIrradiance.mul(diffuseColor.rgb).mul(1/Math.PI).mul(ambientOcclusion));
             const transmission=(this as LightingModel & {sheetTransmittance?:Node}).sheetTransmittance;
             if(transmission) {
-              const backNormal=normalWorld.negate(), opposite=field.sampleNodes(positionWorld,backNormal,true);
-              const sky=field.skyRadiance.context({getUV:()=>backNormal,getTextureLevel:()=>float(1)}).rgb;
-              light.addAssign(sky.mul(opposite.visibility).add(opposite.bounceIrradiance.mul(1/Math.PI)).mul(transmission));
+              light.addAssign(field.diffuseEnvironmentAt(positionWorld,normalWorld.negate()).mul(transmission));
             }
           };
           return model;

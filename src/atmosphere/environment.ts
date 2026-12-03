@@ -121,6 +121,7 @@ export class Atmosphere {
     const rate=this.targetWetness>this.state.wetness?0.7:0.035;
     this.state.wetness+=(this.targetWetness-this.state.wetness)*(1-Math.exp(-delta*rate));
   }
+  get reflectedLightField(){return this.legacySky?undefined:this.field;}
   get skyAsset():AssetRecord {
     const source=skies[this.state.weather];
     return {id:source.id,kind:'sky',source:source.source,license:source.license,version:source.sha256,seed:0};

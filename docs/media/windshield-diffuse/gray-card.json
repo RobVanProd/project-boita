@@ -1,0 +1,81 @@
+{
+  "samples": 313,
+  "projectedMean": 0.02923738068894456,
+  "estimate": {
+    "previous": {
+      "meanLinearLuminance": 0,
+      "normalizedMeanAbsoluteError": 1.0
+    },
+    "fallback": {
+      "meanLinearLuminance": 0.02923665241083017,
+      "normalizedMeanAbsoluteError": 0.0006119519133242768
+    }
+  },
+  "maxMetalDiffuse": 0,
+  "blue128DiffuseFraction": 0.4980392375655957,
+  "card": {
+    "center": [
+      -36.228320398963184,
+      4.641199353841927,
+      2.5189546313216127
+    ],
+    "normal": [
+      0.31808206614728274,
+      -0.2951723074029855,
+      0.900942344513717
+    ],
+    "linearAlbedo": 0.18
+  },
+  "captures": [
+    {
+      "info": {
+        "resolution": [
+          1920,
+          1080
+        ],
+        "sourceBranches": 8144,
+        "heroBranches": 54,
+        "registration": 1,
+        "total": 25,
+        "backend": "webgpu",
+        "activeSource": "curved rays",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "revision": "ae1218059b38a8d0ab091b3a35536046c1045689",
+        "sourceDirty": true,
+        "bundle": "ed7b8c389b25043e924f991dd42b5b163ccea572219d30ae70d37abf4b2cb9e1"
+      },
+      "method": "ordinary",
+      "registrationHash": "5efb58c4a4e2b65fc6c37e3a0f80267a71a5118253fb1a38072367f0901ef5bd"
+    },
+    {
+      "info": {
+        "resolution": [
+          1920,
+          1080
+        ],
+        "sourceBranches": 8144,
+        "heroBranches": 54,
+        "registration": 1,
+        "total": 25,
+        "backend": "webgpu",
+        "activeSource": "curved rays",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "revision": "ae1218059b38a8d0ab091b3a35536046c1045689",
+        "sourceDirty": true,
+        "bundle": "131f2247ce289df3b4375d416f254777e5c6cac883cd73eabfa77b5842b6a55c"
+      },
+      "method": "ordinary",
+      "registrationHash": "5efb58c4a4e2b65fc6c37e3a0f80267a71a5118253fb1a38072367f0901ef5bd"
+    }
+  ]
+}
