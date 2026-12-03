@@ -313,6 +313,7 @@ try {
         async file=>Uint8Array.from(await readFile(path.join(cityDirectory,file))).buffer,loader);
     }
     const terrain = createTerrain(layout), settlement = createSettlement(layout), vehicles = createVehicles(layout,cityFleet), vegetation = createVegetation(layout,terrain.group), water = createWater(layout,terrain.gradedTiles);
+    terrain.setPlantCover(vegetation.deposits,vegetation.group);
     systems = [terrain, settlement, vehicles, vegetation, water, createSeabirds(layout), createMooredSloop(), createPedestrians(layout)]; systems.forEach((system) => scene.add(system.group));
     if (skyOnly) systems.forEach((system) => { system.group.visible = false; });
     const converted = new Set<Texture>();

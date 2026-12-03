@@ -290,7 +290,7 @@ async function start(){
   if(vergeAsset.state!=='ready')throw new Error('The verge grass could not load: '+vergeAsset.error);
   if(treeAsset.state!=='ready')throw new Error(`The detailed coastal trees could not load: ${treeAsset.error??'unknown asset error'}`);
   const plants=createVegetation(layout,terrain.group);systems.push(plants);scene.add(plants.group);
-  terrain.setPlantCover(plants.deposits);
+  terrain.setPlantCover(plants.deposits,plants.group);
   progress('Setting the sea in motion…',64);await yieldFrame();
   const water=createWater(layout,terrain.gradedTiles);systems.push(water);scene.add(water.group);
   const birds=createSeabirds(layout), sloop=createMooredSloop();systems.push(birds,sloop);scene.add(birds.group,sloop.group);

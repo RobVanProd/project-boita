@@ -15,7 +15,7 @@ import { createWakeFootprint } from './wake-footprint';
 import { createSkipper } from './skipper';
 import { boatPosition, MICRO_WAVES, sampleWaveHeight, WAVE_COMPONENTS } from './waves';
 import { buildShoreBed } from './shore-bed';
-import { buildTerrainTiles } from '../world/terrain-grid';
+import { buildCoastalTerrain } from '../world/terrain-grid';
 import { SANDBANK } from '../world/layout';
 import { harborKeyDepthNode } from '../world/harbor-key';
 import { CoastalWaterMaterial, WATER_EXTINCTION_PER_METRE, WATER_IOR } from './material';
@@ -145,7 +145,7 @@ export function createWater(layout: WorldLayout, gradedTiles?: BufferGeometry[])
   // Same continuous bathymetry as layout.seabedDepth; never paint a shallow tint
   // over a deep seafloor. Add current wave height to the physical water column.
   const seabed = mix(baseDepth, float(SANDBANK.depth), bankWeight).min(harborKeyDepthNode(positionWorld.x, positionWorld.z));
-  const tiles=gradedTiles??buildTerrainTiles(layout,520,660,400,400,-8,0);
+  const tiles=gradedTiles??buildCoastalTerrain(layout);
   const shoreBed=buildShoreBed(layout,tiles);
   if(!gradedTiles)for(const g of tiles)g.dispose();
   const shoreReach=smoothstep(295,315,abs(positionWorld.z)).oneMinus();

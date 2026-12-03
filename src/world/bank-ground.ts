@@ -2,12 +2,15 @@ import type { BufferGeometry } from 'three';
 
 // Index the rendered terrain triangles once. A centimetre-scale root must touch
 // the tessellated ground, which can differ from the analytic grade between vertices.
-export function bankGround(tiles:BufferGeometry[], bounds:{left:number;right:number;near:number;far:number}) {
-  const cell=8, nx=Math.ceil((bounds.right-bounds.left)/cell),nz=Math.ceil((bounds.far-bounds.near)/cell);
+export function bankGround(tiles:BufferGeometry[], bounds:{left:number;right:number;near:number;far:number},scalar?:string) {
+  const cell=2, nx=Math.ceil((bounds.right-bounds.left)/cell),nz=Math.ceil((bounds.far-bounds.near)/cell);
   const cells=new Map<number,number[]>();
   for(const g of tiles) {
     const p=g.getAttribute('position'),idx=g.getIndex();
     if(!idx)continue;
+    const values=scalar?g.getAttribute(scalar):undefined;
+    if(scalar && !values)throw Error('Missing ground scalar '+scalar);
+    const value=(i:number)=>values?values.getX(i):p.getY(i);
     for(let i=0;i<idx.count;i+=3) {
       const a=idx.getX(i),b=idx.getX(i+1),c=idx.getX(i+2);
       const ax=p.getX(a),az=p.getZ(a),bx=p.getX(b),bz=p.getZ(b),cx=p.getX(c),cz=p.getZ(c);
@@ -17,8 +20,8 @@ export function bankGround(tiles:BufferGeometry[], bounds:{left:number;right:num
       const z1=Math.min(nz-1,Math.floor((Math.max(az,bz,cz)-bounds.near)/cell));
       const det=(bx-ax)*(cz-az)-(cx-ax)*(bz-az);
       if(x0>x1 || z0>z1 || Math.abs(det)<1e-8)continue;
-      const ay=p.getY(a);
-      const tri=[ax,ay,az,bx-ax,p.getY(b)-ay,bz-az,cx-ax,p.getY(c)-ay,cz-az,1/det];
+      const ay=value(a);
+      const tri=[ax,ay,az,bx-ax,value(b)-ay,bz-az,cx-ax,value(c)-ay,cz-az,1/det];
       for(let j=z0;j<=z1;j++)for(let k=x0;k<=x1;k++) {
         const id=j*nx+k;
         if(!cells.has(id))cells.set(id,[]);

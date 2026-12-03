@@ -1,3 +1,4 @@
+import { BANK_BED, bedWeight, tussockCover } from '../world/bank-bed';
 import type { WorldLayout } from '../core/types';
 import { seededRandom, smoothstep } from '../core/random';
 import { bankWeightAt } from '../world/woodland-footprint';
@@ -25,6 +26,27 @@ export function bankRunners(layout:WorldLayout,deposits:Uint8Array,ground:(x:num
       if(!cells.has(id))cells.set(id,[]);
       cells.get(id)!.push({x:px,z:pz,angle:direction+(rng()-.5)*3.5,
         scale:(1.05+habitat*1.2)*(.70+rng()*.72)});
+    }
+  }
+  // Interlacing stolons are concentrated on occupied hummocks and interrupted by
+  // tracks and bare interspaces. Each child starts an internode from its parent.
+  const spread=seededRandom(layout.seed+5731);
+  const spacing=.47;
+  for(let z=BANK_BED.south;z<BANK_BED.north;z+=spacing)for(let x=BANK_BED.west;x<BANK_BED.east;x+=spacing) {
+    let px=x+spacing*spread(),pz=z+spacing*spread();
+    const origin=bedWeight(layout,px,pz),cover=tussockCover(px,pz);
+    if(spread()>origin*(.075+.91*cover) || !grassCanGrow(layout,px,pz))continue;
+    let direction=spread()*Math.PI*2;
+    const nodes=3+Math.floor(cover*7+spread()*3);
+    for(let node=0;node<nodes;node++) {
+      if(!grassCanGrow(layout,px,pz) || bedWeight(layout,px,pz)<.025)break;
+      const scale=1.30+spread()*.83;
+      const id=Math.floor((pz+174)/32)*8+Math.floor((px+64)/32);
+      if(!cells.has(id))cells.set(id,[]);
+      cells.get(id)!.push({x:px,z:pz,angle:direction,scale});
+      px+=Math.cos(direction)*.156*scale;
+      pz-=Math.sin(direction)*.156*scale;
+      direction+=(spread()-.5)*1.34;
     }
   }
   return cells;

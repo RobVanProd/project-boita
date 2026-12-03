@@ -1,3 +1,4 @@
+import { bedWeight } from '../world/bank-bed';
 import { bankGround } from '../world/bank-ground';
 import { bankRunners } from './bank-runners';
 import { bankDeposits } from '../world/woodland-footprint';
@@ -234,13 +235,23 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
   const deposits=bankDeposits(layout,group);
   const bufferSize = new Vector2();
   const groundNormal = new Vector3(), root = new Vector3(), scale = new Vector3(), yaw = new Quaternion();
-  function placeGroundCover(mesh: InstancedMesh, placements: Placement[], ground=support) {
+  const stem=new Vector3(), across=new Vector3();
+  function placeGroundCover(mesh: InstancedMesh, placements: Placement[], ground=support, fitStem=false) {
     placements.forEach((p, i) => {
       groundNormal.set(ground(p.x - .2, p.z) - ground(p.x + .2, p.z), .4,
         ground(p.x, p.z - .2) - ground(p.x, p.z + .2)).normalize();
-      quaternion.setFromUnitVectors(up, groundNormal).multiply(yaw.setFromAxisAngle(up, p.angle));
-      root.set(p.x, ground(p.x, p.z), p.z); scale.setScalar(p.scale);
-      matrix.compose(root, quaternion, scale); mesh.setMatrixAt(i, matrix);
+      root.set(p.x,ground(p.x,p.z),p.z);
+      if(fitStem && bedWeight(layout,p.x,p.z)>0) {
+        const length=.156*p.scale,dx=length*Math.cos(p.angle),dz=-length*Math.sin(p.angle);
+        stem.set(dx,ground(p.x+dx,p.z+dz)-root.y,dz);
+        across.crossVectors(stem,groundNormal).normalize();
+        groundNormal.crossVectors(across,stem).normalize();
+        matrix.makeBasis(stem.divideScalar(.156),groundNormal.multiplyScalar(p.scale),across.multiplyScalar(p.scale)).setPosition(root);
+      } else {
+        quaternion.setFromUnitVectors(up,groundNormal).multiply(yaw.setFromAxisAngle(up,p.angle));
+        matrix.compose(root,quaternion,scale.setScalar(p.scale));
+      }
+      mesh.setMatrixAt(i,matrix);
     });
     mesh.instanceMatrix.needsUpdate = true; mesh.computeBoundingSphere(); mesh.computeBoundingBox();
     mesh.boundingSphere!.radius += .22; mesh.boundingBox!.expandByScalar(.22);
@@ -298,7 +309,7 @@ export function createVegetation(layout: WorldLayout, terrain?:Group): WorldSyst
     for(const [cell,plants] of cells){
       const mesh=new InstancedMesh(runners,photographicVerge.material,plants.length);
       mesh.name='Bank grass runners '+cell;mesh.receiveShadow=true;
-      placeGroundCover(mesh,plants,support);
+      placeGroundCover(mesh,plants,support,true);
       thinSubpixelGrass(mesh,plants.length,.014);
       group.add(mesh);meshes.push(mesh);bankCount+=plants.length;
     }

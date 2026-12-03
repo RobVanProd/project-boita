@@ -1,6 +1,8 @@
 import { BufferGeometry, Float32BufferAttribute } from 'three';
 import type { WorldLayout } from '../core/types';
 
+import { refineBankTile } from './bank-bed';
+
 interface Leaf { x:number; z:number; x1:number; z1:number }
 
 /** Tessellate the authored height field once. Neighbouring leaf fans share all edge samples. */
@@ -70,4 +72,9 @@ export function buildTerrainTiles(layout:WorldLayout,width:number,depth:number,s
     g.setAttribute('normal',new Float32BufferAttribute(normals,3));
     g.setAttribute('uv',new Float32BufferAttribute(uvs,2));g.computeBoundingSphere();g.computeBoundingBox();return g;
   });
+}
+
+
+export function buildCoastalTerrain(layout:WorldLayout) {
+  return buildTerrainTiles(layout,520,660,400,400,-8,0).map(tile=>refineBankTile(tile,layout));
 }

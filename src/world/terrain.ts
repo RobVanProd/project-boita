@@ -1,13 +1,14 @@
+import { setBankStolonCover } from './bank-bed';
 import { WOODLAND } from './woodland-footprint';
 import { createSeabedLight } from '../water/seabed-light';
 import { DOWNWELLING_PATH_PER_DEPTH, DOWNWELLING_SURFACE_TRANSMITTANCE, WATER_EXTINCTION_PER_METRE } from '../water/optics';
 import { PATH_START_Z, PATH_END_Z, PATH_START_X, PATH_END_X } from './footpath';
-import { buildTerrainTiles } from './terrain-grid';
+import { buildCoastalTerrain, buildTerrainTiles } from './terrain-grid';
 import { stationCoverNode } from './station-groundcover';
 import { createVergeDeposit } from './verge-deposits';
-import { DataTexture, LinearFilter, RGFormat, Group, Mesh } from 'three';
+import { DataTexture, LinearFilter, RGFormat, Group, Mesh, Float32BufferAttribute, type Object3D } from 'three';
 import { MeshStandardNodeMaterial } from 'three/webgpu';
-import { exp, float, int, mix, mx_noise_float, normalMap, positionWorld, smoothstep, texture, vec2, vec3, uniform } from 'three/tsl';
+import { attribute, exp, float, int, mix, mx_noise_float, normalMap, positionWorld, smoothstep, texture, vec2, vec3, uniform } from 'three/tsl';
 import type { WorldLayout, WorldSystem } from '../core/types';
 import { scanNormal } from './ground-materials';
 import { landScanLayers } from '../materials/ground-scans';
@@ -16,7 +17,7 @@ import { createOuterWaterfront } from './outer-waterfront';
 import { createCoastalHinterland } from './backcountry';
 import { createTidalStones } from './tidal-stones';
 
-export function createTerrain(layout: WorldLayout): WorldSystem & { gradedTiles: ReturnType<typeof buildTerrainTiles>; setPlantCover(weights:Uint8Array):void } {
+export function createTerrain(layout: WorldLayout): WorldSystem & { gradedTiles: ReturnType<typeof buildTerrainTiles>; setPlantCover(weights:Uint8Array,vegetation?:Object3D):void } {
   const group = new Group(); group.name = 'coastal-terrain';
   const wetness = uniform(0);
   const seabedLight=createSeabedLight();
@@ -123,7 +124,8 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { gradedTiles:
   const drySignal=bank.mul(.51).add(establishment.oneMinus().mul(.31)).add(clumps.mul(.29));
   const dryChoice=smoothstep(.47,.61,drySignal.sub(plantResponse.a.sub(.75).mul(.88)));
   const loose=smoothstep(.22,.78,clumps.add(debrisResponse.a.sub(.75).mul(2)).add(.51));
-  const surveyed=mix(lowPlants,thatch,dryChoice);
+  const rootedCover=attribute('bankStolonCover','float').mul(.86);
+  const surveyed=mix(mix(lowPlants,thatch,dryChoice),grassColor,rootedCover);
   const openLand=mix(mix(originalLand,bankPigment,bank),surveyed,bankInterior);
   const landColor=mix(openLand,mix(leafyPigment,debris,loose),litter);
   // Washed shell sand and darker marine growth occupy different parts of the submerged bank.
@@ -162,7 +164,7 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { gradedTiles:
   const bladeMean=vec3(grassResponse.rg,grassResponse.a).mul(2).sub(1);
   const mineralNormal=mix(scanNormal(soilResponse),scanNormal(sandResponse),mineralWear);
   const originalNormal=mix(bladeMean.normalize(),mineralNormal,soilFraction);
-  const openNormal=mix(mix(originalNormal,scanNormal(bankResponse),bank),mix(scanNormal(plantResponse),scanNormal(thatchResponse),dryChoice),bankInterior);
+  const openNormal=mix(mix(originalNormal,scanNormal(bankResponse),bank),mix(mix(scanNormal(plantResponse),scanNormal(thatchResponse),dryChoice),bladeMean.normalize(),rootedCover),bankInterior);
   const landNormal=mix(openNormal,mix(scanNormal(leafyResponse),scanNormal(debrisResponse),loose),litter);
   const bedNormal=mix(mix(scanNormal(sandResponse),scanNormal(coralResponse),looseFraction),scanNormal(coastResponse),rockFraction);
   const n=mix(mix(scanNormal(sandResponse),bedNormal,submerged),landNormal,biome).normalize();
@@ -179,7 +181,7 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { gradedTiles:
   const originalRough=mix(turfRough,mix(soilResponse.b,sandResponse.b,mineralWear),soilFraction).sub(trafficWear.mul(.065));
   // Keep the scanned slope distribution on porous ground. Damp packed soil
   // exposes more coherent microfacets than a mat of separate grass blades.
-  const openRough=mix(mix(originalRough,bankResponse.b,bank),mix(plantResponse.b,thatchResponse.b,dryChoice),bankInterior);
+  const openRough=mix(mix(originalRough,bankResponse.b,bank),mix(mix(plantResponse.b,thatchResponse.b,dryChoice),turfRough,rootedCover),bankInterior);
   const landRough=mix(openRough,mix(leafyResponse.b,debrisResponse.b,loose),litter);
   const dampLandRough=landRough.mul(mix(float(.92),float(.76),soilFraction));
   const wetRough=mix(float(.26),dampLandRough,biome);
@@ -188,8 +190,9 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { gradedTiles:
 
   // Each tile keeps its own bounds, and fine samples survive where the grade changes.
   const makePatch = (width:number, depth:number, sx:number, sz:number, cx:number, cz:number, name:string) => {
-    const tiles=buildTerrainTiles(layout,width,depth,sx,sz,cx,cz);
+    const tiles=name==='graded-terrain-and-seabed'?buildCoastalTerrain(layout):buildTerrainTiles(layout,width,depth,sx,sz,cx,cz);
     tiles.forEach((geometry,index)=>{
+      geometry.setAttribute('bankStolonCover',new Float32BufferAttribute(new Float32Array(geometry.getAttribute('position').count),1));
       const mesh=new Mesh(geometry,material);
       mesh.name=name+'-tile-'+index;mesh.receiveShadow=true;group.add(mesh);
     });
@@ -208,7 +211,10 @@ export function createTerrain(layout: WorldLayout): WorldSystem & { gradedTiles:
   const hinterland=createCoastalHinterland(layout);
   const town=createOuterWaterfront(layout);
   group.add(hinterland.group,createHarbor(layout),town.group);
-  return { group, gradedTiles, setPlantCover(weights){footprintBytes.set(weights);footprint.needsUpdate=true;},
+  return { group, gradedTiles, setPlantCover(weights,vegetation){
+    footprintBytes.set(weights);footprint.needsUpdate=true;
+    if(vegetation)setBankStolonCover(layout,gradedTiles,vegetation);
+  },
     dispose(){footprint.dispose();pigments.dispose();responses.dispose();}, update:e=>{wetness.value=e.wetness;verge.wetness(e.wetness);seabedLight.update(e);town.update(e.weather);}, assets:[
     hinterland.asset,town.asset,
     {id:'north-inlet-harbor',kind:'harbor',source:'Original graded island, nine-span road bridge, working wharf and harbor buildings in src/world/harbor.ts',license:'Project original',version:'1',seed:layout.seed,count:1},

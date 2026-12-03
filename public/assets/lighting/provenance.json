@@ -41,6 +41,27 @@
         "factor": 1
       }
     },
+    "rootedBank": {
+      "scope": {
+        "west": -33,
+        "east": 11,
+        "south": -54,
+        "north": 8
+      },
+      "sourcePigment": "grass_004_diff_1k.jpg",
+      "turfBlend": 0.86,
+      "samplesPerVoxel": 16,
+      "geometrySha256": "6b4d291368182ab38787bba0583d0294b1785a19b668cd29526c2d36a6750a6e",
+      "coverageSha256": "b6adbe0405553c287b3ba70b999d528b27e21ac5489ada5ba235e0bdb136e844",
+      "integration": "Area-averaged barycentric interpolation of the actual terrain height and planted-stolon material weight at 4 x 4 subcells per 1.25 m voxel. Grass below voxel scale enters through ground reflectance.",
+      "summary": {
+        "alteredVoxels": 1315,
+        "meanTurfWeight": 0.30299612172453744,
+        "maxTurfWeight": 0.858995446208646,
+        "maximumAbsHeightChangeM": 0.05649619978036366
+      },
+      "voxelInputSha256": "2f028fa945c28d0bf412d3a29e63349122c835cbefb6ba773201f35f8e833986"
+    },
     "seabed": {
       "model": "Area-mean sand, carbonate and littoral sources with depth-conditioned coverage and return of downwelling illumination",
       "meanMobileBed": 0.5,
@@ -77,6 +98,7 @@
       "public/assets/pbr/aerial_grass_rock_diff_1k.jpg": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d",
       "public/assets/pbr/asphalt_02_diff_1k.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
       "public/assets/pbr/brown_mud_leaves_01_diff_1k.jpg": "c598c555f13cd5328409fd5e2a45496a26e319e52299e3959042f1449c2f1b06",
+      "public/assets/pbr/brown_mud_leaves_01_disp_1k.jpg": "8b0974a73980650d4c365734b823ecb37853511c7f0a7a39e10f4809bdcca888",
       "public/assets/pbr/brushed_concrete_diff_1k.jpg": "4054ed6eb65cd063356ffb4a88706b7d7b78c5435051c48bf0ee64290f04bc8c",
       "public/assets/pbr/coast_rocks_05_diff_1k.jpg": "2ec4ec09422a14d55cc890ad902486cf76df8e663688fbc32f78a15684646ee1",
       "public/assets/pbr/coast_rocks_05_nor_gl_1k.jpg": "5d32e03ea42abc05dd913e7ead4e915d9d60f27c8942f75128a87f84e7baee9d",
@@ -114,6 +136,11 @@
       "public/assets/surface-response/aerial_asphalt_01_2k.png": "bf2dfeb78a997d6997b992fb44f935e866d034a121b4c5b85f72d5e336017b89",
       "public/assets/surface-response/asphalt_02_1k.png": "46020d2a8287267f421248a72a83234682b67b2a493631592823d6cc618d4910",
       "public/assets/surface-response/brushed_concrete_1k.png": "1150e590f9b37b6afbde1b64bfbcda5de99ababdd014c18a258ec7787d3a4e2a",
+      "public/assets/vegetation/grass_medium_02/blade-rgba.png": "4593637c6ae108bd1c2f8d42120bbc07a98932d7d87a99418deb257bc9179eed",
+      "public/assets/vegetation/grass_medium_02/grass_medium_02_arm_1k.jpg": "f0d57bfd95bff7710526b49d47cf2326ee3796e425639d53b983d1472480b57d",
+      "public/assets/vegetation/grass_medium_02/grass_medium_02_nor_gl_1k.jpg": "0b464550366ed72a6cad9c357e19ac4c83fc9adc87272771479138129853b300",
+      "public/assets/vegetation/grass_medium_02/verge-tufts.bin": "cc48b4b7dc01f5345e36d593b7cb9ff33c5abb795fe91cdba1e63acc5c1cce76",
+      "public/assets/vegetation/grass_medium_02/verge-tufts.gltf": "cb20add08207471cf3fe9eba365fef9aac2d236fe69760ca66b0c41d3f6d8d75",
       "public/assets/vegetation/island_tree_02/textures/island_tree_02_arm_1k.jpg": "ada61dd4fad023e699b6314b8b76590017b301719bf74ffc9e20b95893ed62b6",
       "public/assets/vegetation/island_tree_02/textures/island_tree_02_branches_arm_1k.jpg": "9e3f82263247ce4f619692cea4c4f6fe9936ff465a86623481849062642c7d05",
       "public/assets/vegetation/island_tree_02/textures/island_tree_02_branches_diff_1k.jpg": "bee5ec22196e9e31ad0c95a5a9b4636571cc0124d5bb27a92f1e307d289cc60d",
@@ -305,9 +332,9 @@
     "triangles": 4054319,
     "surfaceSamples": 10989177,
     "occupiedCells": 111042,
-    "secondarySurfaces": 264498
+    "secondarySurfaces": 264496
   },
-  "bytes": 3908472,
+  "bytes": 3908404,
   "uncompressedBytes": 7335674,
-  "sha256": "d1593233a961bbf593c4412ae92b910bf7f77f110e47bae6f512edfa53128899"
+  "sha256": "c1c6a292926eb3759c3d7c1ca72c8a1fdb19ef02cbf685a270105849b9ccef13"
 }
