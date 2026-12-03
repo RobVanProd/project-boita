@@ -78,10 +78,14 @@ for row, name in enumerate(("tideline-noon", "tideline-wet")):
             "surfaceZeroVersusHiddenRibbon":difference(arrays["hidden"], arrays["surfaceZero"]),
         }
         if attachment in ("primary","lit"):
-            results[attachment]["positiveFoamPixels"] = {
-                "ribbon":int((((arrays["ribbon"]-arrays["hidden"])[...,:3])@luma > threshold).sum()),
-                "surface":int((((arrays["surface"]-arrays["surfaceZero"])[...,:3])@luma > threshold).sum()),
-            }
+            luminance = {}
+            for label, before, after in (("zeroRibbon", "hidden", "zero"), ("ribbon", "hidden", "ribbon"),
+                                         ("surface", "surfaceZero", "surface")):
+                delta = (arrays[after] - arrays[before])[..., :3] @ luma
+                luminance[label] = {"brighterPixels": int((delta > threshold).sum()),
+                                    "darkerPixels": int((delta < -threshold).sum()),
+                                    "minimum": float(delta.min()), "maximum": float(delta.max())}
+            results[attachment]["luminanceDelta"] = luminance
     report["scenes"][name] = {"buffers":results,"registration":{mode:r for mode,(_,r) in controls.items()}}
     for col, mode in enumerate(("ribbon","surface")):
         x, y = 10 + col * (panel_width + 10), 7 + row * (panel_height + 40)
