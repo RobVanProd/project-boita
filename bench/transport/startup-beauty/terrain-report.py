@@ -26,14 +26,14 @@ def scene_draws(rows, descriptor):
     return sum(count for encoded, count in rows.get(descriptor, {}).items() if json.loads(encoded) == TARGETS)
 
 
-def summarize(record, events):
+def summarize(record, events, label=LABEL, worker_prefix="bench-terrain-"):
     native = pair.summarize_launch(record, events)
     ids = record["identities"]
-    selected = {row["descriptor"] for row in ids["pipelines"] if row["label"].startswith(LABEL)}
+    selected = {row["descriptor"] for row in ids["pipelines"] if row["label"].startswith(label)}
     if not selected or len(selected) > 4:
         raise ValueError("Missing or unbounded terrain recipes")
     rows = [r for r in native["perPipeline"] if r["descriptor"] in selected]
-    groups = [r for r in native["unmatchedGroups"] if r["label"].startswith(LABEL)]
+    groups = [r for r in native["unmatchedGroups"] if r["label"].startswith(label)]
     arms = {}
     for desc in sorted(selected):
         matched = [r for r in rows if r["descriptor"] == desc]
@@ -50,14 +50,16 @@ def summarize(record, events):
     anchors = record["nativeAnchors"]
     offset = sum(next(e["ts"] for e in events if e.get("name") == marker) - 1000 * anchors[key]
                  for key, marker in [("first", "biota-dawn-nav"), ("last", "biota-dawn-end")]) / 2
-    dxc, early = [], []
+    dxc, early, pre_parents = [], [], []
     for row in pair.native.slices(events, gpu):
         if row.get("dur", 0) <= 0 or "gpu_work" in row.get("cat", ""):
             continue
         if row["name"] == "CompileShaderDXC":
             dxc.append(row)
-        elif row["name"] == "CreatePipelineAsyncEvent::InitializeImpl" and pair.native_label(row).startswith("bench-terrain-"):
+        elif row["name"] == "CreatePipelineAsyncEvent::InitializeImpl" and pair.native_label(row).startswith(worker_prefix):
             early.append(row)
+        elif row["name"] == "DeviceBase::APICreateRenderPipeline" and pair.native_label(row).startswith(label):
+            pre_parents.append(row)
     first = next(s for s in record["stages"] if s["name"] == "biota-first-draw")
     settled = next(s for s in record["stages"] if s["name"] == "biota-settled-draw")
     if first["detail"].get("launchMeshes") != 14 or settled["detail"].get("gullMeshes") != 3:
@@ -67,7 +69,7 @@ def summarize(record, events):
     nested = []
     for p in early:
         child = [r for r in dxc if pair.contained(r, p)]
-        nested.append({"descriptor": pair.native_label(p).removeprefix("bench-terrain-"), "workerTid": p["tid"],
+        nested.append({"descriptor": pair.native_label(p).removeprefix(worker_prefix), "workerTid": p["tid"],
                        "startMs": round((p["ts"] - offset) / 1000, 3),
                        "endMs": round((p["ts"] + p["dur"] - offset) / 1000, 3),
                        "dxc": dxc_span(child, p["ts"], p["ts"] + p["dur"])})
@@ -76,7 +78,7 @@ def summarize(record, events):
         item = outcome.setdefault(row["descriptor"], {"stage": Counter(), "dxcMs": 0, "family": re.sub(r"_\d+$", "", row["label"].removeprefix("renderPipeline_"))})
         item["stage"].update(row["stageOutcomes"])
         item["dxcMs"] += row["dxcMs"]
-    return {"reference": {key: record[key] for key in ("release", "sha256", "adapter", "browser", "preset", "weather", "fleet", "features", "internalResolution")},
+    result = {"reference": {key: record[key] for key in ("release", "sha256", "adapter", "browser", "preset", "weather", "fleet", "features", "internalResolution")},
             "first24MaxIntervalMs": max(v["intervalMs"] for v in record["first24"]),
             "readyMs": record["ready"], "firstDrawStartMs": first["start"],
             "firstValidatedDrawMs": round(first["end"] - first["start"], 3),
@@ -88,6 +90,37 @@ def summarize(record, events):
             "normalPipelines": Counter(p["descriptor"] for p in ids["pipelines"]),
             "terrain": arms, "unmatchedGroundNativeGroups": groups,
             "prewarm": record.get("terrainPrewarm")}
+    marker = record.get("windshieldGeometryYield")
+    if marker:
+        stage = next(s for s in record["stages"] if s["name"] == "biota-windshield-preparation")
+        if not (stage["start"] <= marker["time"] < anchors["fences"][0]["start"] <= stage["end"]):
+            raise ValueError("Unregistered optics stage")
+        owned = [r for r in dxc if any(pair.contained(r, p) for p in early)]
+        start, end = offset + stage["start"] * 1000, offset + anchors["fences"][0]["start"] * 1000
+        intervals = [(left["resumed"], right["requested"]) for left, right in zip(marker["yields"], marker["yields"][1:])]
+        if any(a is None or not (stage["start"] <= a <= b <= anchors["fences"][0]["start"]) for a, b in intervals):
+            raise ValueError("Invalid geometry packing interval")
+        clips = []
+        for a, b in intervals:
+            for r in owned:
+                lo, hi = max(offset + a * 1000, r["ts"]), min(offset + b * 1000, r["ts"] + r["dur"])
+                if lo < hi: clips.append((lo, hi))
+        by_label = {p["label"]: p["descriptor"] for p in ids["pipelines"] if p["label"].startswith(label)}
+        earlier = [{"label": pair.native_label(p), "matchingBeautyHashByLabel": by_label.get(pair.native_label(p)),
+                    "nativeStartMs": round((p["ts"] - offset)/1000,3)}
+                   for p in pre_parents if offset + stage["start"] * 1000 <= p["ts"] < offset + first["start"] * 1000]
+        result["ordinaryDescriptorCount"] = len(ids["pipelines"])
+        result["ordinaryDistinctDescriptors"] = len(result["normalPipelines"])
+        result["ordinaryUniqueShaderModules"] = len(ids["shaderCounts"])
+        result["windshieldPacking"] = {"registeredYield": marker, "stageStartMs": stage["start"], "stageEndMs": stage["end"],
+            "endBeforeUploadFenceMs": anchors["fences"][0]["start"], "sourcePackingIntervals": len(intervals),
+            "betweenResumeAndNextYieldMs": round(sum(b-a for a,b in intervals),3),
+            "selectedDxcBeforeUploadFence": dxc_span(owned, start, end),
+            "selectedDxcInsidePackingIntervalUnionMs": round(pair.native.intervals_union_us(clips) / 1000,3),
+            "sameLabelNativeRequestsBeforeFirstBeauty": earlier,
+            "allReplayPromisesSettledBeforeBeauty": all(r["error"] is None and r["end"] <= first["start"]
+                                                          for r in result["prewarm"]["rows"]) if result["prewarm"] else None}
+    return result
 
 
 def compare(control, candidate):

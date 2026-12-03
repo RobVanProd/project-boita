@@ -1,0 +1,689 @@
+{
+  "sameOrdinaryPipelineMultiset": true,
+  "candidateMinusControlMs": {
+    "readyMs": -1281.3,
+    "firstDrawStartMs": -685.3,
+    "firstValidatedDrawMs": -594.6,
+    "firstQueueFenceWaitMs": -298.4,
+    "first24MaxIntervalMs": 16.6
+  },
+  "compilerCandidateMinusControlMs": {
+    "wholeOpeningDxc": {
+      "elapsedUnionMs": -122.611,
+      "elapsedSumMs": 368.945
+    },
+    "beforeBeautyDxc": {
+      "elapsedUnionMs": 449.616,
+      "elapsedSumMs": 941.172
+    },
+    "duringBeautyDxc": {
+      "elapsedUnionMs": -567.267,
+      "elapsedSumMs": -567.267
+    }
+  },
+  "otherDescriptorsWithDifferentStageOutcomes": [
+    {
+      "descriptor": "eef97421a7d52814ae4b680d963d0ce35cc187422d31ec997b10a42550136def",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 15.072
+    },
+    {
+      "descriptor": "04675a0c3bbe390990f8950bce2fe4b02a961dd4b7e40272f4f5b420ee5c9cea",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 14.596
+    },
+    {
+      "descriptor": "9f70435a97c8bef59915cdde5f7cf4dd1ce24ea25d2aa877df899ef3f9660b70",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 14.435
+    },
+    {
+      "descriptor": "0f85fc3f494e2f85943bba25e26567577d5319670e046fdcb067ad0dcd17905d",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 16.001
+    },
+    {
+      "descriptor": "b9507755e5ef7e30a64fb33b61c23d3a463b23819f78a02f84cdb046f26356cd",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 23.852
+    },
+    {
+      "descriptor": "0285fcb04dee76612cad515195bd2dc1a3bd6174b615715f2d2a466a5eadbd8b",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 23.06
+    },
+    {
+      "descriptor": "011a5424dcda1252771cefbb65d14b35bd588cc59b1be0cbce30dcb6eb581087",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 23.61
+    },
+    {
+      "descriptor": "1e197b78d2f4b96ea8c6b14fdfbac2ff2a7750ffd19becf2f94fcb76e32c15ad",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 22.327
+    },
+    {
+      "descriptor": "673abc595edd0b5df448041cbecbb7640992f08ce41e724d90fdbb5bab85deb2",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 23.63
+    },
+    {
+      "descriptor": "332f3824366212c7ae7abc4cc574f9590de7ea0d5dd903bc21f6c10b027f14ea",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 23.185
+    },
+    {
+      "descriptor": "f32837e6bb112253aaaf09f02755d14167b3d4e5a09db7464863e9e89ef72533",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 22.057
+    },
+    {
+      "descriptor": "ed1104d197280be6d1db4918cdeabe7bc7d9b4f8da5a631e24393b4ca586c954",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 24.366
+    },
+    {
+      "descriptor": "db914fb6e08cb96a6086d197a99df3e4623bef57785dd9bd83ec68993f54187a",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 24.46
+    },
+    {
+      "descriptor": "330e48382666db295b7e5097fad8503055e20c41c4a6e5baeb7b44818d9cc735",
+      "family": "ShadowMaterial",
+      "control": {
+        "cacheHit": 2
+      },
+      "candidate": {
+        "dxcFallback": 1,
+        "cacheHit": 1
+      },
+      "dxcDeltaMs": 24.573
+    }
+  ],
+  "arms": [
+    {
+      "reference": {
+        "release": "d1c0706a343cef6be82ef2d7657b63ebb564c213",
+        "sha256": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "preset": "V3",
+        "weather": "sunset",
+        "fleet": [
+          {
+            "id": "city-sample-city-02",
+            "count": 3,
+            "version": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a"
+          },
+          {
+            "id": "city-sample-city-04",
+            "count": 2,
+            "version": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364"
+          },
+          {
+            "id": "city-sample-city-03",
+            "count": 2,
+            "version": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a"
+          },
+          {
+            "id": "city-sample-city-01",
+            "count": 2,
+            "version": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457"
+          },
+          {
+            "id": "city-sample-city-09",
+            "count": 1,
+            "version": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420"
+          }
+        ],
+        "features": [
+          "bgra8unorm-storage",
+          "core-features-and-limits",
+          "depth-clip-control",
+          "float32-blendable",
+          "float32-filterable",
+          "rg11b10ufloat-renderable",
+          "shader-f16",
+          "texture-compression-bc"
+        ],
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      "first24MaxIntervalMs": 33.5,
+      "readyMs": 37660.70000001788,
+      "firstDrawStartMs": 10387.300000011921,
+      "firstValidatedDrawMs": 26064.3,
+      "firstQueueFenceWaitMs": 16862.6,
+      "wholeOpeningDxc": {
+        "slices": 517,
+        "elapsedUnionMs": 23255.943,
+        "elapsedSumMs": 23255.943
+      },
+      "beforeBeautyDxc": {
+        "slices": 0,
+        "elapsedUnionMs": 0.0,
+        "elapsedSumMs": 0.0
+      },
+      "duringBeautyDxc": {
+        "slices": 471,
+        "elapsedUnionMs": 22325.215,
+        "elapsedSumMs": 22325.215
+      },
+      "prewarm": null,
+      "ordinaryDescriptorCount": 453,
+      "ordinaryDistinctDescriptors": 423,
+      "ordinaryUniqueShaderModules": 512,
+      "windshieldPacking": {
+        "registeredYield": {
+          "location": {
+            "url": "http://127.0.0.1:5211/assets/index-Lw4Ude07.js",
+            "line": 532,
+            "column": 1751,
+            "tokenLength": 21
+          },
+          "time": 8779.59999999404,
+          "yields": [
+            {
+              "requested": 8779.59999999404,
+              "resumed": 8783.90000000596
+            },
+            {
+              "requested": 8806.59999999404,
+              "resumed": 8807.800000011921
+            },
+            {
+              "requested": 8826.40000000596,
+              "resumed": 8826.800000011921
+            },
+            {
+              "requested": 8873.5,
+              "resumed": 8873.90000000596
+            },
+            {
+              "requested": 8898.300000011921,
+              "resumed": 8898.59999999404
+            },
+            {
+              "requested": 8924,
+              "resumed": 8924.5
+            },
+            {
+              "requested": 8942.800000011921,
+              "resumed": 8943.09999999404
+            },
+            {
+              "requested": 8961.200000017881,
+              "resumed": 8961.5
+            },
+            {
+              "requested": 8979.90000000596,
+              "resumed": 8980.200000017881
+            },
+            {
+              "requested": 9005,
+              "resumed": 9005.300000011921
+            },
+            {
+              "requested": 9031.700000017881,
+              "resumed": 9032
+            },
+            {
+              "requested": 9052.09999999404,
+              "resumed": 9052.700000017881
+            },
+            {
+              "requested": 9071.200000017881,
+              "resumed": 9071.5
+            },
+            {
+              "requested": 9090.200000017881,
+              "resumed": 9090.90000000596
+            },
+            {
+              "requested": 9118.300000011921,
+              "resumed": 9118.59999999404
+            },
+            {
+              "requested": 9137.5,
+              "resumed": 9138
+            }
+          ]
+        },
+        "stageStartMs": 8659.5,
+        "stageEndMs": 10387.09999999404,
+        "endBeforeUploadFenceMs": 10322.700000017881,
+        "sourcePackingIntervals": 15,
+        "betweenResumeAndNextYieldMs": 347.4,
+        "selectedDxcBeforeUploadFence": {
+          "slices": 0,
+          "elapsedUnionMs": 0.0,
+          "elapsedSumMs": 0.0
+        },
+        "selectedDxcInsidePackingIntervalUnionMs": 0.0,
+        "sameLabelNativeRequestsBeforeFirstBeauty": [
+          {
+            "label": "renderPipeline_Lee Perry-Smith photographic skin_118",
+            "matchingBeautyHashByLabel": "252178c038814f8eeaf583d4e97f0f0ca20e2df9355a8fa09832adef403908d4",
+            "nativeStartMs": 9801.67
+          }
+        ],
+        "allReplayPromisesSettledBeforeBeauty": null
+      },
+      "skin": {
+        "252178c038814f8eeaf583d4e97f0f0ca20e2df9355a8fa09832adef403908d4": {
+          "directColorDraws": 4,
+          "byAttachment": {
+            "[\"output\",\"normal\",\"velocity\",\"transport\"]": 4
+          },
+          "nativeParents": 1,
+          "nativeStageOutcomes": {
+            "dxcFallback": 2
+          },
+          "firstBeautyDxcMs": 153.214
+        },
+        "c1c70e0f62cb30f7af648f22d22cc2574c9854a1c47c4d620198804c6118da04": {
+          "directColorDraws": 1,
+          "byAttachment": {
+            "[\"output\",\"normal\",\"velocity\",\"transport\"]": 1
+          },
+          "nativeParents": 1,
+          "nativeStageOutcomes": {
+            "dxcFallback": 2
+          },
+          "firstBeautyDxcMs": 146.12
+        },
+        "e5296ffd159a5924e282b76ead829d9590c126b1c7cd59cd0a103434e28a882e": {
+          "directColorDraws": 1,
+          "byAttachment": {
+            "[\"output\",\"normal\",\"velocity\",\"transport\"]": 1
+          },
+          "nativeParents": 1,
+          "nativeStageOutcomes": {
+            "dxcFallback": 2
+          },
+          "firstBeautyDxcMs": 288.036
+        }
+      },
+      "earlyNativeSkinWorkers": [],
+      "unmatchedSkinNativeGroups": []
+    },
+    {
+      "reference": {
+        "release": "d1c0706a343cef6be82ef2d7657b63ebb564c213",
+        "sha256": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-3",
+          "device": "",
+          "description": ""
+        },
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "preset": "V3",
+        "weather": "sunset",
+        "fleet": [
+          {
+            "id": "city-sample-city-02",
+            "count": 3,
+            "version": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a"
+          },
+          {
+            "id": "city-sample-city-04",
+            "count": 2,
+            "version": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364"
+          },
+          {
+            "id": "city-sample-city-03",
+            "count": 2,
+            "version": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a"
+          },
+          {
+            "id": "city-sample-city-01",
+            "count": 2,
+            "version": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457"
+          },
+          {
+            "id": "city-sample-city-09",
+            "count": 1,
+            "version": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420"
+          }
+        ],
+        "features": [
+          "bgra8unorm-storage",
+          "core-features-and-limits",
+          "depth-clip-control",
+          "float32-blendable",
+          "float32-filterable",
+          "rg11b10ufloat-renderable",
+          "shader-f16",
+          "texture-compression-bc"
+        ],
+        "internalResolution": {
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      "first24MaxIntervalMs": 50.099999999998545,
+      "readyMs": 36379.40000000596,
+      "firstDrawStartMs": 9702,
+      "firstValidatedDrawMs": 25469.7,
+      "firstQueueFenceWaitMs": 16564.2,
+      "wholeOpeningDxc": {
+        "slices": 531,
+        "elapsedUnionMs": 23133.332,
+        "elapsedSumMs": 23624.888
+      },
+      "beforeBeautyDxc": {
+        "slices": 6,
+        "elapsedUnionMs": 449.616,
+        "elapsedSumMs": 941.172
+      },
+      "duringBeautyDxc": {
+        "slices": 479,
+        "elapsedUnionMs": 21757.948,
+        "elapsedSumMs": 21757.948
+      },
+      "prewarm": {
+        "start": 7999.200000017881,
+        "firstOrdinaryRequest": 9091.800000011921,
+        "deviceCount": 1,
+        "rows": [
+          {
+            "descriptor": "c1c70e0f62cb30f7af648f22d22cc2574c9854a1c47c4d620198804c6118da04",
+            "end": 8347.40000000596,
+            "error": null
+          },
+          {
+            "descriptor": "252178c038814f8eeaf583d4e97f0f0ca20e2df9355a8fa09832adef403908d4",
+            "end": 8369.40000000596,
+            "error": null
+          },
+          {
+            "descriptor": "e5296ffd159a5924e282b76ead829d9590c126b1c7cd59cd0a103434e28a882e",
+            "end": 9640.40000000596,
+            "error": null
+          }
+        ],
+        "completedBeforeDemand": false
+      },
+      "ordinaryDescriptorCount": 453,
+      "ordinaryDistinctDescriptors": 423,
+      "ordinaryUniqueShaderModules": 512,
+      "windshieldPacking": {
+        "registeredYield": {
+          "location": {
+            "url": "http://127.0.0.1:5211/assets/index-Lw4Ude07.js",
+            "line": 532,
+            "column": 1751,
+            "tokenLength": 21
+          },
+          "time": 7999.0999999940395,
+          "yields": [
+            {
+              "requested": 7999.0999999940395,
+              "resumed": 8005.9000000059605
+            },
+            {
+              "requested": 8030.700000017881,
+              "resumed": 8052.0999999940395
+            },
+            {
+              "requested": 8070.700000017881,
+              "resumed": 8071.200000017881
+            },
+            {
+              "requested": 8090.0999999940395,
+              "resumed": 8090.700000017881
+            },
+            {
+              "requested": 8136.0999999940395,
+              "resumed": 8136.5
+            },
+            {
+              "requested": 8170.9000000059605,
+              "resumed": 8171.4000000059605
+            },
+            {
+              "requested": 8199.09999999404,
+              "resumed": 8199.59999999404
+            },
+            {
+              "requested": 8221.40000000596,
+              "resumed": 8221.90000000596
+            },
+            {
+              "requested": 8240.59999999404,
+              "resumed": 8241.09999999404
+            },
+            {
+              "requested": 8259.700000017881,
+              "resumed": 8260.09999999404
+            },
+            {
+              "requested": 8280.300000011921,
+              "resumed": 8280.700000017881
+            },
+            {
+              "requested": 8299.200000017881,
+              "resumed": 8300
+            },
+            {
+              "requested": 8326.700000017881,
+              "resumed": 8327.200000017881
+            },
+            {
+              "requested": 8347.200000017881,
+              "resumed": 8347.59999999404
+            },
+            {
+              "requested": 8369.09999999404,
+              "resumed": 8369.5
+            },
+            {
+              "requested": 8390,
+              "resumed": 8390.200000017881
+            },
+            {
+              "requested": 8408.59999999404,
+              "resumed": 8409
+            },
+            {
+              "requested": 8431.90000000596,
+              "resumed": 8432.300000011921
+            },
+            {
+              "requested": 8454.90000000596,
+              "resumed": 8455.200000017881
+            }
+          ]
+        },
+        "stageStartMs": 7857.800000011921,
+        "stageEndMs": 9701.90000000596,
+        "endBeforeUploadFenceMs": 9639.40000000596,
+        "sourcePackingIntervals": 18,
+        "betweenResumeAndNextYieldMs": 420.2,
+        "selectedDxcBeforeUploadFence": {
+          "slices": 6,
+          "elapsedUnionMs": 449.616,
+          "elapsedSumMs": 941.172
+        },
+        "selectedDxcInsidePackingIntervalUnionMs": 410.76,
+        "sameLabelNativeRequestsBeforeFirstBeauty": [
+          {
+            "label": "renderPipeline_Lee Perry-Smith photographic skin_118",
+            "matchingBeautyHashByLabel": "252178c038814f8eeaf583d4e97f0f0ca20e2df9355a8fa09832adef403908d4",
+            "nativeStartMs": 9111.285
+          }
+        ],
+        "allReplayPromisesSettledBeforeBeauty": true
+      },
+      "skin": {
+        "252178c038814f8eeaf583d4e97f0f0ca20e2df9355a8fa09832adef403908d4": {
+          "directColorDraws": 4,
+          "byAttachment": {
+            "[\"output\",\"normal\",\"velocity\",\"transport\"]": 4
+          },
+          "nativeParents": 1,
+          "nativeStageOutcomes": {},
+          "firstBeautyDxcMs": 0
+        },
+        "c1c70e0f62cb30f7af648f22d22cc2574c9854a1c47c4d620198804c6118da04": {
+          "directColorDraws": 1,
+          "byAttachment": {
+            "[\"output\",\"normal\",\"velocity\",\"transport\"]": 1
+          },
+          "nativeParents": 1,
+          "nativeStageOutcomes": {},
+          "firstBeautyDxcMs": 0
+        },
+        "e5296ffd159a5924e282b76ead829d9590c126b1c7cd59cd0a103434e28a882e": {
+          "directColorDraws": 1,
+          "byAttachment": {
+            "[\"output\",\"normal\",\"velocity\",\"transport\"]": 1
+          },
+          "nativeParents": 1,
+          "nativeStageOutcomes": {},
+          "firstBeautyDxcMs": 0
+        }
+      },
+      "earlyNativeSkinWorkers": [
+        {
+          "descriptor": "c1c70e0f62cb30f7af648f22d22cc2574c9854a1c47c4d620198804c6118da04",
+          "workerTid": 2096,
+          "startMs": 8014.314,
+          "endMs": 8310.341,
+          "dxc": {
+            "slices": 2,
+            "elapsedUnionMs": 272.458,
+            "elapsedSumMs": 272.458
+          }
+        },
+        {
+          "descriptor": "252178c038814f8eeaf583d4e97f0f0ca20e2df9355a8fa09832adef403908d4",
+          "workerTid": 34820,
+          "startMs": 8027.359,
+          "endMs": 8337.659,
+          "dxc": {
+            "slices": 2,
+            "elapsedUnionMs": 281.341,
+            "elapsedSumMs": 281.341
+          }
+        },
+        {
+          "descriptor": "e5296ffd159a5924e282b76ead829d9590c126b1c7cd59cd0a103434e28a882e",
+          "workerTid": 31800,
+          "startMs": 8050.234,
+          "endMs": 8474.514,
+          "dxc": {
+            "slices": 2,
+            "elapsedUnionMs": 387.373,
+            "elapsedSumMs": 387.373
+          }
+        }
+      ],
+      "unmatchedSkinNativeGroups": []
+    }
+  ],
+  "limits": "Direct draws count ordinary handles on the four color attachments; bundle contents and visible pixels are unmeasured. API-equivalent handles need not be identical native PSOs. Compiler elapsed sums can overlap across workers. Matched DXC disappearance identifies first-beauty reuse; earlier compilation and unchanged whole-page time can coexist. One instrumented pair cannot qualify the production opening.",
+  "exactSkinDirectDrawsMatch": true,
+  "asyncRequestsFinishedBeforeFirstOrdinarySkinDemand": false,
+  "eachOrdinarySkinPipelineLostAllPreviouslyObservedDxc": true,
+  "packingLimit": "Overlap uses the union of DXC slices nested in the asynchronous skin workers. The ray builder's elapsed regions run from a geometry-yield callback to the next geometry-yield request. This samples the interior packing slices and does not measure exclusive JavaScript CPU consumption."
+}

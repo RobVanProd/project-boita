@@ -1,0 +1,147 @@
+{
+  "commit": "d1c0706a343cef6be82ef2d7657b63ebb564c213",
+  "study": "skin-prewarm",
+  "order": "plain-first",
+  "url": "http://127.0.0.1:5211/?quality=high",
+  "receipts": [
+    {
+      "mode": "fill",
+      "ready": 45042.09999999404,
+      "sha256": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+      "networkBytes": 149961801,
+      "first24MaxMs": 33.5,
+      "featureList": [
+        "bgra8unorm-storage",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "float32-blendable",
+        "float32-filterable",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "texture-compression-bc"
+      ],
+      "cacheAfterExit": {
+        "Default/DawnWebGPUCache": {
+          "exists": true,
+          "files": 338,
+          "bytes": 28160623,
+          "metadataDigest": "0eea75a159c78dfd300d39e463a3e89556c70b54da38e53c84b4c3c29b95cb2b"
+        },
+        "GPUPersistentCache/DawnWebGPUCache": {
+          "exists": false
+        },
+        "Default/DawnGraphiteCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "48556dba8bba4236f1f5bd419d5c3b3fee41a2455dea4eef07388d64d4989725"
+        },
+        "Default/GPUCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "87bdc0fa4b2217f36ac9d1e2a3c193ddbe1ac5ba9b9b5dcac09c64b24d0cf414"
+        },
+        "ShaderCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "4dac52be1c84960c166dc3a47efae21e9e77159924275ac3d2b0f8b8a18bf020"
+        }
+      }
+    },
+    {
+      "mode": "warm-a",
+      "ready": 37660.70000001788,
+      "sha256": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+      "networkBytes": 16461,
+      "first24MaxMs": 33.5,
+      "featureList": [
+        "bgra8unorm-storage",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "float32-blendable",
+        "float32-filterable",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "texture-compression-bc"
+      ],
+      "cacheAfterExit": {
+        "Default/DawnWebGPUCache": {
+          "exists": true,
+          "files": 339,
+          "bytes": 28179778,
+          "metadataDigest": "29c5414c7442aeced8b1b47d07210daf431389bcc80bf4e334b4c975f021c2c2"
+        },
+        "GPUPersistentCache/DawnWebGPUCache": {
+          "exists": false
+        },
+        "Default/DawnGraphiteCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "a19abd14101e84ead537a5b6fb85404f316ebc9ca72b261168ac2d5b14a403d3"
+        },
+        "Default/GPUCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "35fed5dbd46aa34cc78bb438d77f8c32c0131c8dda0166da1a5e504deab88b29"
+        },
+        "ShaderCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "183cdebc22a70fe8f533b7b0dedcc09b2790a34d8347fef74386ddf2b234437a"
+        }
+      }
+    },
+    {
+      "mode": "warm-b",
+      "ready": 36379.40000000596,
+      "sha256": "bf1200909a160a0e6830ea25c42dc7a1d1f18c96a5cdad7b4c58858cae7ab84b",
+      "networkBytes": 16461,
+      "first24MaxMs": 50.099999999998545,
+      "featureList": [
+        "bgra8unorm-storage",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "float32-blendable",
+        "float32-filterable",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "texture-compression-bc"
+      ],
+      "cacheAfterExit": {
+        "Default/DawnWebGPUCache": {
+          "exists": true,
+          "files": 339,
+          "bytes": 28179778,
+          "metadataDigest": "64f625010c2cf5436b0bae22a4e0c820ef84ce63c6cb65761140fbbbaca471f0"
+        },
+        "GPUPersistentCache/DawnWebGPUCache": {
+          "exists": false
+        },
+        "Default/DawnGraphiteCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "bcf7d5fa91f2e98c96acba00144a103275ce2a1f056b9ac12708aacf554e24cf"
+        },
+        "Default/GPUCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "2334de07d0960a71d6c769153d5febd8815d3e5cb01ddfe47199e66dc6139891"
+        },
+        "ShaderCache": {
+          "exists": true,
+          "files": 5,
+          "bytes": 557424,
+          "metadataDigest": "89eb4f9085bd2547665286f6f51fe460163ee6df4254eb39086304686cce7cbd"
+        }
+      }
+    }
+  ],
+  "scope": "First warm verifies three drawn skin variants; the next requests only those at the existing ray geometry packing yield. Both openings verify their exact marker against the real optics stage. Diagnostic timing only."
+}

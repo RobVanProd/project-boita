@@ -10,6 +10,7 @@ import {
 import { installBeautyProbe } from "./probe.mjs";
 import { summarizeBeauty } from "./summary.mjs";
 import { installTerrainPrewarm } from "./terrain-prewarm.mjs";
+import { installWindshieldYield, resolveWindshieldYield } from "./windshield-yield.mjs";
 
 import {
   installDawnMarkers,
@@ -28,9 +29,11 @@ const [
 ] = process.argv.slice(2);
 const budgetTest = ["budget-default", "budget-64m"].includes(traceMode);
 const terrainTrial = traceMode === "terrain-prewarm";
-const fingerprintStudy = budgetTest || terrainTrial || traceMode === "cache-pair";
-const terrainLabel = "renderPipeline_photographic-turf-soil-and-shore_";
-let terrainRecipes;
+const skinTrial = traceMode === "skin-prewarm";
+const familyTrial = terrainTrial || skinTrial;
+const fingerprintStudy = budgetTest || familyTrial || traceMode === "cache-pair";
+const familyLabel = skinTrial ? "renderPipeline_Lee Perry-Smith photographic skin_" : "renderPipeline_photographic-turf-soil-and-shore_";
+let verifiedRecipes;
 const url = new URL(base);
 if (
   !["127.0.0.1", "localhost"].includes(url.hostname) ||
@@ -38,7 +41,7 @@ if (
   !/^[0-9a-f]{64}$/.test(sha) ||
   !/^[0-9a-f]{40}$/.test(commit) ||
   !["plain-first", "trace-first"].includes(order) ||
-  !["trace", "dawn", "cache-pair", "budget-default", "budget-64m", "terrain-prewarm"].includes(
+  !["trace", "dawn", "cache-pair", "budget-default", "budget-64m", "terrain-prewarm", "skin-prewarm"].includes(
     traceMode,
   ) ||
   (fingerprintStudy && (priorDirectory || order !== "plain-first"))
@@ -47,6 +50,7 @@ if (
     "Supply an immutable local baseline URL, unused output directory, module SHA-256, source SHA and optional order",
   );
 url.search = new URLSearchParams({ quality: "high" }); // same navigation as the unmodified gate recorder
+const windshieldYield = skinTrial ? await resolveWindshieldYield(url, sha) : null;
 await mkdir(out, { recursive: false });
 let profile;
 if (priorDirectory) {
@@ -162,10 +166,11 @@ async function run(mode) {
             installDawnMarkers.toString() +
             ")();(" +
             installPipelineIdentities.toString() +
-            ")(" + JSON.stringify(terrainTrial ? terrainLabel : "") + ")" +
-            (terrainTrial && mode === "warm-b"
-              ? ";(" + installTerrainPrewarm.toString() + ")(" + JSON.stringify(terrainRecipes) + ")"
-              : ""),
+            ")(" + JSON.stringify(familyTrial ? familyLabel : "") + ")" +
+            (familyTrial && mode === "warm-b"
+              ? ";(" + installTerrainPrewarm.toString() + ")(" + JSON.stringify(verifiedRecipes) + "," + skinTrial + ")"
+              : "") +
+            (skinTrial ? ";(" + installWindshieldYield.toString() + ")(" + JSON.stringify(windshieldYield) + ")" : ""),
         });
       } else await page.addInitScript(installDawnMarkers);
     }
@@ -255,6 +260,7 @@ async function run(mode) {
       } else if (mode === "dawn") nativeAnchors = window.__dawnEnd();
       return {
         terrainPrewarm: window.__terrainPrewarmReceipt ? await window.__terrainPrewarmReceipt() : undefined,
+        windshieldGeometryYield: window.__windshieldGeometryYield,
         identities,
         nativeAnchors,
         release: d.commit,
@@ -293,15 +299,25 @@ async function run(mode) {
         "Runtime mismatch " +
           JSON.stringify({ release: record.release, errors }),
       );
-    if (terrainTrial && fingerprint) {
+    let registrationError;
+    if (familyTrial && fingerprint) {
       const recipes = record.identities.recipes;
       if (!recipes?.length || recipes.length > 4 ||
-          recipes.some(r => !r.layout?.bindGroupLayouts || !r.label.startsWith(terrainLabel)))
-        throw Error("Expected bounded first-beauty terrain recipes with explicit layouts");
-      if (mode === "warm-a") terrainRecipes = recipes;
-      else if (JSON.stringify(terrainRecipes.map(r => r.descriptor).sort()) !==
+          recipes.some(r => !r.layout?.bindGroupLayouts || !r.label.startsWith(familyLabel)))
+        throw Error("Expected bounded first-beauty family recipes with explicit layouts");
+      if (skinTrial) {
+        const marker = record.windshieldGeometryYield?.time;
+        const stage = record.stages.find(s => s.name === "biota-windshield-preparation");
+        if (!stage || !Number.isFinite(marker) || marker < stage.start || marker >= record.nativeAnchors.fences[0].start)
+          registrationError = "Existing geometry yield not registered inside windshield preparation before its upload fence";
+        const center = JSON.stringify(["output","normal","velocity","transport"]);
+        if (recipes.length !== 3 || recipes.some(r => !(record.identities.directDraws[r.descriptor]?.[center] > 0)))
+          registrationError ??= "Expected three directly drawn photographic-skin descriptors on the ordinary scene targets";
+      }
+      if (mode === "warm-a") verifiedRecipes = recipes;
+      else if (JSON.stringify(verifiedRecipes.map(r => r.descriptor).sort()) !==
                JSON.stringify(recipes.map(r => r.descriptor).sort()))
-        throw Error("Ground descriptor hashes changed between native arms");
+        throw Error("Selected descriptor hashes changed between native arms");
       // Avoid persisting generated shader source; only hashes and native results are published.
       delete record.identities.recipes;
     }
@@ -311,6 +327,7 @@ async function run(mode) {
       sha256: digest,
       networkBytes,
       errors,
+      ...(registrationError ? {registrationError} : {}),
       ...record,
     };
     if (nativeMode) {
@@ -333,6 +350,7 @@ async function run(mode) {
     );
     if (mode === "trace")
       await save("breakdown.json", summarizeBeauty(record.trace));
+    if (registrationError) throw Error(registrationError);
     console.log(mode, "readiness ms", record.ready);
     return {
       mode,
@@ -348,7 +366,7 @@ async function run(mode) {
 }
 const sequence = budgetTest
     ? ["fill", "warm-a"]
-    : traceMode === "cache-pair" || terrainTrial
+    : traceMode === "cache-pair" || familyTrial
       ? ["fill", "warm-a", "warm-b"]
       : priorDirectory
         ? ["dawn"]
@@ -376,6 +394,8 @@ await save("navigation.json", {
     : undefined,
   scope: budgetTest
     ? "Fresh ordinary cache fill then one fingerprinted warm relaunch at fixed process budget. Diagnostic timing only."
+    : skinTrial
+      ? "First warm verifies three drawn skin variants; the next requests only those at the existing ray geometry packing yield. Both openings verify their exact marker against the real optics stage. Diagnostic timing only."
     : terrainTrial
       ? "First warm records exact terrain dictionaries; the next warm submits them early on the same native device. Ordinary first and settled draws remain mandatory. Diagnostic timing only."
     : traceMode === "cache-pair"

@@ -141,6 +141,27 @@ test("early terrain work retains exact WGSL, bindings, stage options and fixed s
     assert.equal(d.primitive.topology, "triangle-list");
   }
 });
+test("delayed skin replay waits for the source-registered geometry yield", async () => {
+  const capture = await collect({capture: true});
+  let issues = 0, clock = 0;
+  const window = {};
+  const device = {
+    createRenderPipeline() {return {};},
+    createBindGroupLayout: d => d, createPipelineLayout: d => d, createShaderModule: d => d,
+    async createRenderPipelineAsync(d) {assert.match(d.label, /^bench-skin-/); issues++; return {};},
+  };
+  class GPUAdapter {async requestDevice() {return device;}}
+  vm.runInNewContext("(" + installTerrainPrewarm.toString() + ")(recipes, true)", {
+    window, GPUAdapter, recipes: capture.recipes, performance: {now: () => ++clock},
+  });
+  await new GPUAdapter().requestDevice();
+  assert.equal(issues, 0);
+  await assert.rejects(window.__terrainPrewarmReceipt(), /boundary/);
+  window.__startSkinPrewarm();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(issues, 1);
+  assert.throws(window.__startSkinPrewarm, /Duplicate/);
+});
 test("fingerprints retain same-length source edits, binding layout, specialization, entry point and fixed state", async () => {
   const a = await collect();
   for (const [args, key] of [
