@@ -35,10 +35,11 @@ try {
     window.__BIOTA__.setPreset('V2');
     window.__BIOTA__.setTime(42);
     const d = window.__BIOTA__.getDiagnostics(false);
-    if (d.backend !== 'webgpu' || d.adapter.architecture !== 'rdna-3' || d.preset !== 'V2') {
+    if (d.backend !== 'webgpu' || d.adapter.architecture !== 'rdna-3' || d.preset !== 'V2' ||
+        (release && d.sourceDirty !== false)) {
       throw Error('Expected native High V2');
     }
-    return { adapter: d.adapter, time: d.time, provenance: d.build, resolution: d.internalResolution };
+    return { adapter: d.adapter, time: d.time, commit: d.commit, sourceDirty: d.sourceDirty, resolution: d.internalResolution };
   }, release);
   await page.exposeFunction('saveRoadLayer', async (view, filename, bytes) => {
     if (!/^\w+$/.test(view) || !/^\w+\.f32$/.test(filename)) throw Error('Invalid capture filename');

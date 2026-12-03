@@ -117,3 +117,9 @@ The first run's largest interval was its opening 89.0 ms sample. On the warmed r
 ## Three integrated bank and cabin tours before the second grip reset
 
 On deployed source `e3d1d74`, the bank field, forecourt, and corrected skin mask passed 6,565 ten-second windows at 30 fps or higher across three native 1080p foreground runs. The slowest was 31.40 fps. Frame-time p95 was 33.4 ms on every run, inside the declared 0.2 ms timer allowance. Largest intervals were 83.3, 50.1 and 50.1 ms. This test precedes the final hand pose at `c878276`, which was verified in the native V5 and V7 views and with a 281-angle contact sweep. [Per-run timings](media/driver-overhand/tours/timing.json) · [Every sampled interval](media/driver-overhand/tours/frames.csv.gz) · [Grip reset](DRIVER_OVERHAND.md)
+
+## First beauty draw and windshield preparation
+
+One foreground A/B pair tested completing windshield preparation after the initial beauty submission for the registered harbor opening. Both paths still drained the queue and drew settled shadows before accepting input. The matched warm opening changed from 37.446 to 36.086 seconds and the cold opening from 45.672 to 44.797 seconds. The first 24 intervals peaked at 50.3 ms or less in all four openings. One pair does not establish a median, and the candidate stayed outside the release.
+
+On that baseline warm opening, 9.163 seconds elapsed before the first queue fence and 17.537 seconds elapsed from requesting it until completion. The queue wait can include compilation, transfers, and submitted GPU work. The next diagnosis needs separate pipeline, submission and pass times during the first validated beauty draw. [Native startup experiment](media/coastal-candidate/startup-overlap.json)

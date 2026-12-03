@@ -1,0 +1,179 @@
+{
+  "source": {
+    "identicalAssetCount": 190,
+    "baselineSource": "85b276fe7206faf083a0116d05a56d67ae120231",
+    "candidateSource": "72e74a9eff4cd088edc8ad284d0a7493e4d1e380",
+    "baselineDigest": "5a89da18d74bba905828682b500d9783660b068030f548b8de096275291958fc",
+    "candidateDigest": "70712e0157ab395c2101ea65b66408214f4b1246b5b90cf06c5201239227df54",
+    "recorderSha256": "9d959da7bec449428d55045032d431716fcfc26cb9532dd0a3f3ce3ddfbe6f67"
+  },
+  "poses": {
+    "time": 42,
+    "centroid": [
+      -35.27407420052133,
+      3.7556824316329704,
+      5.221781664862764
+    ],
+    "V3": 227.85543726940224,
+    "V5": 0.9820256242414616,
+    "V7": 1.17961244565282
+  },
+  "rows": [
+    {
+      "treatment": "candidate",
+      "pair": 1,
+      "cache": "cold",
+      "readyS": 44.79720000001788,
+      "firstDrawStartS": 11.306200000017881,
+      "firstValidationEndsS": 43.621,
+      "primeStartS": 20.89640000000596,
+      "primeEndS": 43.62030000001192,
+      "primeS": 22.723900000005962,
+      "settledS": 1.170800000011921,
+      "first24MaxMs": 33.400000000001455,
+      "first24Over100": 0,
+      "first24Over50": 0,
+      "networkBytes": 149896609,
+      "fences": [
+        [
+          42.384,
+          43.6199
+        ],
+        [
+          43.6203,
+          43.6206
+        ],
+        [
+          43.8732,
+          44.7914
+        ]
+      ],
+      "latePrime": true,
+      "raw": "candidate\\cold-1.json",
+      "sha256": "db5ea60750f996133f8e2b44f20621af3d4cb22e42038ce44aaf5abff5e510cc"
+    },
+    {
+      "treatment": "candidate",
+      "pair": 1,
+      "cache": "warm",
+      "readyS": 36.086300000011924,
+      "firstDrawStartS": 7.960800000011921,
+      "firstValidationEndsS": 34.89140000000596,
+      "primeStartS": 17.2705,
+      "primeEndS": 34.89080000001192,
+      "primeS": 17.62030000001192,
+      "settledS": 1.1860999999940396,
+      "first24MaxMs": 50,
+      "first24Over100": 0,
+      "first24Over50": 0,
+      "networkBytes": 16461,
+      "fences": [
+        [
+          33.7287,
+          34.8905
+        ],
+        [
+          34.8909,
+          34.8911
+        ],
+        [
+          35.1345,
+          36.0772
+        ]
+      ],
+      "latePrime": true,
+      "raw": "candidate\\warm-1.json",
+      "sha256": "9240a206aa16b91509d8b0eec5e4ca31622650a661ec6f85ff53d8f9d5ec3952"
+    },
+    {
+      "treatment": "control",
+      "pair": 1,
+      "cache": "cold",
+      "readyS": 45.67240000000596,
+      "firstDrawStartS": 16.965,
+      "firstValidationEndsS": 44.46310000002384,
+      "primeStartS": 11.421300000011922,
+      "primeEndS": 16.96490000000596,
+      "primeS": 5.54359999999404,
+      "settledS": 1.2051999999880791,
+      "first24MaxMs": 50.099999999998545,
+      "first24Over100": 0,
+      "first24Over50": 1,
+      "networkBytes": 149896559,
+      "fences": [
+        [
+          15.6873,
+          16.9646
+        ],
+        [
+          26.6345,
+          44.4577
+        ],
+        [
+          44.7292,
+          45.6678
+        ]
+      ],
+      "latePrime": false,
+      "raw": "control\\cold-1.json",
+      "sha256": "5f00a51b6f3d202c7a81ab7317c13a39bf7e157aae549e4820be2983c9f577ab"
+    },
+    {
+      "treatment": "control",
+      "pair": 1,
+      "cache": "warm",
+      "readyS": 37.446,
+      "firstDrawStartS": 9.406,
+      "firstValidationEndsS": 36.11080000001192,
+      "primeStartS": 7.701,
+      "primeEndS": 9.40580000001192,
+      "primeS": 1.704800000011921,
+      "settledS": 1.3221999999880791,
+      "first24MaxMs": 50.30000000000291,
+      "first24Over100": 0,
+      "first24Over50": 1,
+      "networkBytes": 16461,
+      "fences": [
+        [
+          9.3387,
+          9.4055
+        ],
+        [
+          18.5683,
+          36.1051
+        ],
+        [
+          36.3907,
+          37.4324
+        ]
+      ],
+      "latePrime": false,
+      "raw": "control\\warm-1.json",
+      "sha256": "7c0e50df9da78f0170b7bc73b4d1bb0f80943c8c7f2643eb508824d8a1522c63"
+    }
+  ],
+  "matched": [
+    {
+      "cache": "cold",
+      "pair": 1,
+      "readyDeltaS": -0.8751999999880766,
+      "firstValidationEndDeltaS": -0.8421000000238408,
+      "primeStartRelativeToBeautyS": 9.59019999998808,
+      "first24MaxMs": [
+        50.099999999998545,
+        33.400000000001455
+      ]
+    },
+    {
+      "cache": "warm",
+      "pair": 1,
+      "readyDeltaS": -1.3596999999880737,
+      "firstValidationEndDeltaS": -1.2194000000059617,
+      "primeStartRelativeToBeautyS": 9.309699999988077,
+      "first24MaxMs": [
+        50.30000000000291,
+        50
+      ]
+    }
+  ]
+}
