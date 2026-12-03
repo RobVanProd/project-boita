@@ -16,7 +16,8 @@ for e in raw:
     meta=e.get("ph")=="M" and e["name"] in {"process_name","thread_name"} and e["pid"] in gpu
     mark=e.get("name") in {"biota-dawn-nav","biota-dawn-end"} and "blink.user_timing" in e.get("cat","")
     native=e["pid"] in gpu and e.get("ph") in {"B","E","X"} and "gpu_work" not in e.get("cat","")
-    if meta or mark or native:
+    cache_instant=e["pid"] in gpu and e.get("ph") in {"i","I"} and e.get("name")=="DawnCachingInterface::CacheHit"
+    if meta or mark or native or cache_instant:
         item={k:e[k] for k in ("pid","tid","ph","name","cat","ts","dur","tts","tdur") if k in e}
         args=e.get("args",{})
         item["args"]={k:args[k] for k in ("label","bytes","name") if k in args}

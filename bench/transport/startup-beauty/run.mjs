@@ -3,6 +3,10 @@ import { mkdir, mkdtemp, writeFile, readFile, readdir } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import path from "node:path";
+import {
+  installPipelineIdentities,
+  snapshotGpuCache,
+} from "./cache-identity.mjs";
 import { installBeautyProbe } from "./probe.mjs";
 import { summarizeBeauty } from "./summary.mjs";
 
@@ -28,7 +32,8 @@ if (
   !/^[0-9a-f]{64}$/.test(sha) ||
   !/^[0-9a-f]{40}$/.test(commit) ||
   !["plain-first", "trace-first"].includes(order) ||
-  !["trace", "dawn"].includes(traceMode)
+  !["trace", "dawn", "cache-pair"].includes(traceMode) ||
+  (traceMode === "cache-pair" && (priorDirectory || order !== "plain-first"))
 )
   throw Error(
     "Supply an immutable local baseline URL, unused output directory, module SHA-256, source SHA and optional order",
@@ -67,6 +72,10 @@ const save = async (name, obj) =>
       : JSON.stringify(obj, null, 2) + "\n",
   );
 async function run(mode) {
+  const fingerprint = mode === "warm-a" || mode === "warm-b";
+  const nativeMode = mode === "dawn" || fingerprint;
+  const nativeOutput = fingerprint ? path.join(out, mode) : out;
+  if (fingerprint) await mkdir(nativeOutput);
   const browser = await chromium.launchPersistentContext(profile, {
     channel: "chrome",
     headless: false,
@@ -89,12 +98,24 @@ async function run(mode) {
       networkBytes += r.encodedDataLength;
     });
     let nativeCategories, initialHistograms;
-    if (mode === "dawn") {
+    if (nativeMode) {
       nativeCategories = await startDawnCapture(cdp);
       initialHistograms = await cdp.send("Browser.getHistograms", {
-        query: "D3D12.CreateGraphicsPipelineState",
+        query: fingerprint
+          ? "D3D12.CompileShader"
+          : "D3D12.CreateGraphicsPipelineState",
       });
-      await page.addInitScript(installDawnMarkers);
+      if (fingerprint) {
+        // Explicit order ensures the outer dictionary recorder restores before the ordinary marker hooks.
+        await page.addInitScript({
+          content:
+            "(" +
+            installDawnMarkers.toString() +
+            ")();(" +
+            installPipelineIdentities.toString() +
+            ")()",
+        });
+      } else await page.addInitScript(installDawnMarkers);
     }
     if (mode === "trace") await page.addInitScript(installBeautyProbe);
     await page.addInitScript(() => {
@@ -166,8 +187,23 @@ async function run(mode) {
       );
       if (fleet.length !== 5 || fleet.reduce((s, x) => s + x.count, 0) !== 10)
         throw Error("Installed City fleet differs");
+      let identities, nativeAnchors;
+      const fingerprint = mode === "warm-a" || mode === "warm-b";
+      if (fingerprint) {
+        // Finish the nested recorder by restoring its hooks first. Mark before hashing.
+        const first = performance.getEntriesByName("biota-first-draw")[0];
+        const stop = performance.getEntriesByName("biota-dawn-fence-1")[0];
+        if (!first || !stop) throw Error("Missing source beauty boundary");
+        const pending = window.__finishPipelineIdentities(
+          first.startTime,
+          stop.startTime,
+        );
+        nativeAnchors = window.__dawnEnd();
+        identities = await pending;
+      } else if (mode === "dawn") nativeAnchors = window.__dawnEnd();
       return {
-        nativeAnchors: mode === "dawn" ? window.__dawnEnd() : undefined,
+        identities,
+        nativeAnchors,
         release: d.commit,
         adapter: d.adapter,
         internalResolution: d.internalResolution,
@@ -212,15 +248,23 @@ async function run(mode) {
       errors,
       ...record,
     };
-    if (mode === "dawn") {
+    if (nativeMode) {
       full.nativeCategories = nativeCategories;
       full.initialHistograms = initialHistograms;
       full.finalHistograms = await cdp.send("Browser.getHistograms", {
-        query: "D3D12.CreateGraphicsPipelineState",
+        query: fingerprint
+          ? "D3D12.CompileShader"
+          : "D3D12.CreateGraphicsPipelineState",
       });
-      await saveDawnCapture(cdp, path.join(out, "dawn-events.json.gz"));
+      await saveDawnCapture(
+        cdp,
+        path.join(nativeOutput, "dawn-events.json.gz"),
+      );
     }
-    await save(mode + ".json.gz", full);
+    await save(
+      fingerprint ? path.join(mode, "dawn.json.gz") : mode + ".json.gz",
+      full,
+    );
     if (mode === "trace")
       await save("breakdown.json", summarizeBeauty(record.trace));
     console.log(mode, "readiness ms", record.ready);
@@ -236,16 +280,24 @@ async function run(mode) {
     await browser.close();
   }
 }
-const sequence = priorDirectory
-    ? ["dawn"]
-    : [
-        "fill",
-        ...(order === "plain-first"
-          ? ["plain", traceMode]
-          : [traceMode, "plain"]),
-      ],
+const sequence =
+    traceMode === "cache-pair"
+      ? ["fill", "warm-a", "warm-b"]
+      : priorDirectory
+        ? ["dawn"]
+        : [
+            "fill",
+            ...(order === "plain-first"
+              ? ["plain", traceMode]
+              : [traceMode, "plain"]),
+          ],
   receipts = [];
-for (const mode of sequence) receipts.push(await run(mode));
+for (const mode of sequence) {
+  const receipt = await run(mode);
+  if (traceMode === "cache-pair")
+    receipt.cacheAfterExit = await snapshotGpuCache(profile);
+  receipts.push(receipt);
+}
 await save("navigation.json", {
   commit,
   order,
@@ -255,5 +307,7 @@ await save("navigation.json", {
     ? path.relative(out, priorDirectory)
     : undefined,
   scope:
-    "Warm trace attribution. Fresh Chrome process per navigation and one shared private profile. The standing-gate recorder and its three cold/warm pairs are separate.",
+    traceMode === "cache-pair"
+      ? "One plain cache fill followed by two fingerprinted warm relaunches in the same profile. Diagnostic timings only."
+      : "Warm trace attribution. Fresh Chrome process per navigation and one shared private profile. The standing-gate recorder and its three cold/warm pairs are separate.",
 });
