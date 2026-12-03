@@ -1,0 +1,16 @@
+{
+  "release": "f54c17ed6059626eeb1f0659492e088a91442bae",
+  "shippingRuntimeSourceComparison": "6b0cf0cd1363a368dffaae6ffb10580bf5c70318",
+  "changedRuntimePaths": [],
+  "runtimeGitTree": "29f5999cab6398329fd98e8e64c0abe749623fba",
+  "threeVersion": "0.181.2",
+  "threeNpmIntegrity": "sha512-k/CjiZ80bYss6Qs7/ex1TBlPD11whT9oKfT8oTGiHa34W4JRd1NiH/Tr1DbHWQ2/vMUypxksLnF2CfmlmM5XFQ==",
+  "installedRendererFileHashes": {
+    "src/renderers/webgpu/WebGPUBackend.js": "9ccb3984469eef0129ec9ccc3e6a024a5af4c68a97388588f7b9b78a351c1542",
+    "src/renderers/webgpu/utils/WebGPUPipelineUtils.js": "e2e8c47217efe16f9651073b6de6027b704d9f522130789bb377f294d0a6fbe2",
+    "src/renderers/webgpu/utils/WebGPUBindingUtils.js": "3ff7a5cccf659033b4adf8ccfeb39d212e991de5c7a46efe41f421820219e78a"
+  },
+  "expectedServedModule": "b3938ce0837f66f54e34376fc1e984634a9902aaa7e93915cc007621774217ec",
+  "origin": "http://127.0.0.1:5209/?quality=high",
+  "benchRevision": "9aa21b66d6d9187f91f43c77105e8446a15ba997"
+}

@@ -71,7 +71,9 @@ def compare(a,b,ra,rb):
             ("descriptor","vertex","fragment","layout","stageOptions","fixedFunction")}
     def recompiled(r):return Counter(p["descriptor"] for p in r["perPipeline"] if p["stageOutcomes"].get("dxcFallback",0)>0)
     def complete_hit(r):return Counter(p["descriptor"] for p in r["perPipeline"] if set(p["stageOutcomes"])=={"cacheHit"})
-    return {"launchA":a,"launchB":b,"modules":overlap(Counter(sa["shaderCounts"]),Counter(sb["shaderCounts"])),
+    def keyed_outcomes(data):
+        return Counter((r["descriptor"],tuple(sorted(r["stageOutcomes"].items()))) for r in data["perPipeline"])
+    return {"launchA":a,"launchB":b,"sameDescriptorAndOutcome":overlap(keyed_outcomes(a),keyed_outcomes(b)),"modules":overlap(Counter(sa["shaderCounts"]),Counter(sb["shaderCounts"])),
             "pipelineFingerprints":fields,"atLeastOneDxcFallbackBoth":overlap(recompiled(a),recompiled(b)),
             "allObservedStagesCacheHitBoth":overlap(complete_hit(a),complete_hit(b)),
             "limits":"Cross-launch identity describes submitted source and WebGPU dictionaries. Driver compiler/cache keys may include further state. Same-label ordinal joins accept synchronous equal-count groups on one GPU service thread. The fallback branch can include a missed, disabled or invalidated cache entry. Cache directory metadata does not identify a bytecode key."}
