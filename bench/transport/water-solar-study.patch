@@ -1,0 +1,155 @@
+diff --git a/src/main.ts b/src/main.ts
+index 8cdb6e7..c12c12b 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -9,0 +10,2 @@ import { WindshieldReflections } from './atmosphere/windshield-reflections';
++import { WaterSunFilter } from './renderer/water-sun-study';
++import { CoastalWaterMaterial } from './water/material';
+@@ -301,0 +304,8 @@ async function start(){
++  if(context.backend==='webgpu' && query.get('solarStudy')==='1' && ['localhost','127.0.0.1'].includes(location.hostname)) {
++    const study=new WaterSunFilter(water.launch,atmosphere.sun);
++    const ocean=water.group.getObjectByName('Continuous analytic coastal surface');
++    if (!(ocean instanceof Mesh) || !(ocean.material instanceof CoastalWaterMaterial)) throw Error('Missing ocean study receiver');
++    atmosphere.csm.waterSun=study;
++    ocean.material.shadowStudyView=study.showVisibility;
++    Object.assign(window,{__WATER_SUN_STUDY__:study});
++  }
+diff --git a/src/renderer/shadow-camera.ts b/src/renderer/shadow-camera.ts
+index 6584523..35b3ff0 100644
+--- a/src/renderer/shadow-camera.ts
++++ b/src/renderer/shadow-camera.ts
+@@ -4 +4,4 @@ import type { CabinSunVisibility, ComparisonInputs } from './cabin-sun';
+-import { mix, vec4 } from 'three/tsl';
++import type { WaterSunFilter } from './water-sun-study';
++import { CoastalWaterMaterial } from '../water/material';
++
++import { Fn, mix, PCFShadowFilter, vec4 } from 'three/tsl';
+@@ -21,0 +25 @@ export class CameraBoundCSMShadowNode extends CSMShadowNode {
++  waterSun?: WaterSunFilter;
+@@ -75,0 +80,7 @@ export class CameraBoundCSMShadowNode extends CSMShadowNode {
++    const water = this.waterSun;
++    if (water) for (const light of this.lights) {
++      Object.assign(light.shadow!, { filterNode: (args: ComparisonInputs) => Fn((_: [], build: NodeBuilder) => {
++        const stock = () => (PCFShadowFilter as unknown as (input: ComparisonInputs) => Node)(args);
++        return build.material instanceof CoastalWaterMaterial ? water.filter(args, stock) : stock();
++      })() });
++    }
+diff --git a/src/renderer/water-sun-study.ts b/src/renderer/water-sun-study.ts
+new file mode 100644
+index 0000000..40281d7
+--- /dev/null
++++ b/src/renderer/water-sun-study.ts
+@@ -0,0 +1,88 @@
++import { Box3, DirectionalLight, Object3D, Sphere, Vector3 } from 'three';
++import { float, Fn, If, ivec2, lightPosition, lightTargetPosition, positionWorld, renderGroup, texture, textureLoad, uniform, vec2 } from 'three/tsl';
++import type { Node } from 'three/webgpu';
++import type { ComparisonInputs } from './cabin-sun';
++
++// Mean apparent solar diameter at one AU, in radians per arcsecond.
++const solarTangent = Math.tan(1919 * Math.PI / (2 * 180 * 3600));
++const diskCount = 24;
++const samples = Array.from({ length: diskCount }, (_, i) => {
++  const angle = i * Math.PI * (3 - Math.sqrt(5));
++  const radius = Math.sqrt((i + 0.5) / diskCount);
++  return [Math.cos(angle) * radius, Math.sin(angle) * radius];
++});
++const search = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1],
++  [.7071, .7071], [-.7071, -.7071], [.7071, -.7071], [-.7071, .7071]];
++
++/** Study water's directional visibility using the existing orthographic cascade depths. */
++export class WaterSunFilter {
++  readonly candidate = uniform(0);
++  readonly showVisibility = uniform(0);
++  private readonly worldCenter = uniform(new Vector3());
++  private readonly centerInLaunch = new Vector3();
++  private readonly launchRadius: number;
++
++  constructor(private readonly launch: Object3D, private readonly sun: DirectionalLight) {
++    launch.updateWorldMatrix(true, true);
++    const bounds = new Box3();
++    launch.traverseVisible(object => {
++      if ('isMesh' in object && object.castShadow) bounds.expandByObject(object, true);
++    });
++    const sphere = bounds.getBoundingSphere(new Sphere());
++    this.centerInLaunch.copy(launch.worldToLocal(sphere.center));
++    // Skipper motion and all source directions remain inside the guard.
++    this.launchRadius = sphere.radius + .7;
++    this.worldCenter.onRenderUpdate(() =>
++      this.launch.localToWorld(this.worldCenter.value.copy(this.centerInLaunch)));
++  }
++
++  filter(inputs: ComparisonInputs, stock: () => Node) {
++    const { depthTexture, shadow, shadowCoord } = inputs;
++    const shadowCamera = shadow.camera;
++    const mapSize = vec2(shadow.mapSize.x, shadow.mapSize.y);
++    const width = uniform(1).setGroup(renderGroup).onRenderUpdate(() => shadowCamera.right - shadowCamera.left);
++    const depthRange = shadowCamera.far - shadowCamera.near;
++    const waterOffset = positionWorld.sub(this.worldCenter).toVar();
++    const sunDirection = lightPosition(this.sun).sub(lightTargetPosition(this.sun)).normalize();
++    const towardLaunch = waterOffset.dot(sunDirection).negate().toVar();
++    const fromShadowAxis = waterOffset.add(sunDirection.mul(towardLaunch)).length().toVar();
++    const launchRadius = this.launchRadius;
++    const possibleRadius = towardLaunch.add(launchRadius).max(0).mul(solarTangent).toVar();
++    const maySeeLaunchEdge = this.candidate.greaterThan(0)
++      .and(sunDirection.y.lessThan(.22))
++      .and(towardLaunch.greaterThan(-launchRadius))
++      .and(towardLaunch.lessThan(float(2 * launchRadius).div(sunDirection.y.max(.015))))
++      .and(fromShadowAxis.lessThan(possibleRadius.add(launchRadius)));
++
++    return Fn(() => {
++      const result = float(1).toVar();
++      If(maySeeLaunchEdge, () => {
++        const texelsPerMetre = mapSize.x.div(width);
++        const searchRadius = possibleRadius.mul(texelsPerMetre).max(1).toVar();
++        const address = shadowCoord.xy.mul(mapSize).toVar();
++        const sampleGap = (x: number, y: number) => {
++          const cell = address.add(vec2(x, y).mul(searchRadius)).floor().clamp(vec2(0), mapSize.sub(1));
++          const blockerDepth = textureLoad(depthTexture, ivec2(cell)).r;
++          return shadowCoord.z.sub(blockerDepth).mul(depthRange);
++        };
++        const distance = float(0).toVar(), count = float(0).toVar();
++        for (const [x, y] of search) {
++          const gap = sampleGap(x, y).toVar();
++          const launchBlocker = gap.greaterThan(0).and(gap.sub(towardLaunch).abs().lessThan(launchRadius));
++          distance.addAssign(launchBlocker.select(gap, 0));
++          count.addAssign(launchBlocker.select(1, 0));
++        }
++        If(count.greaterThan(0), () => {
++          const radius = distance.div(count).mul(texelsPerMetre).mul(solarTangent).toVar();
++          const sourceVisibility = float(0).toVar();
++          for (const [x, y] of samples) {
++            const sampleUV = address.add(vec2(x, y).mul(radius)).div(mapSize);
++            sourceVisibility.addAssign(texture(depthTexture, sampleUV).compare(shadowCoord.z));
++          }
++          result.assign(sourceVisibility.div(diskCount));
++        }).Else(() => { result.assign(stock()); });
++      }).Else(() => { result.assign(stock()); });
++      return result;
++    })();
++  }
++}
+diff --git a/src/water/material.ts b/src/water/material.ts
+index 2b97309..0b7a3ec 100644
+--- a/src/water/material.ts
++++ b/src/water/material.ts
+@@ -16,0 +17 @@ class CoastalWaterLightingModel extends PhysicalLightingModel {
++  private studySun: Node | null = null;
+@@ -19 +20 @@ class CoastalWaterLightingModel extends PhysicalLightingModel {
+-  constructor(private opticalPath: Node, private columnDepth: Node, private foamCoverage: Node) { super(false, false, false, false, false, false); }
++  constructor(private opticalPath: Node, private columnDepth: Node, private foamCoverage: Node, private showVisibility?: Node) { super(false, false, false, false, false, false); }
+@@ -65,0 +67 @@ class CoastalWaterLightingModel extends PhysicalLightingModel {
++    this.studySun = this.showVisibility ? float(1).toVar('studyWaterSun') : null;
+@@ -76,0 +79,4 @@ class CoastalWaterLightingModel extends PhysicalLightingModel {
++    const analytic = input.lightNode as Node & { light?: { isDirectionalLight?: boolean }; baseColorNode?: Node };
++    if (this.studySun && analytic.light?.isDirectionalLight && analytic.baseColorNode) {
++      this.studySun.assign(input.lightColor.y.div(analytic.baseColorNode.y.max(.00001)).clamp());
++    }
+@@ -103 +109,2 @@ class CoastalWaterLightingModel extends PhysicalLightingModel {
+-    context.outgoingLight.assign(mix(context.outgoingLight.add(inscattered), litFoam, this.foamCoverage));
++    const ordinary = mix(context.outgoingLight.add(inscattered), litFoam, this.foamCoverage);
++    context.outgoingLight.assign(this.studySun ? mix(ordinary, vec3(this.studySun), this.showVisibility!) : ordinary);
+@@ -111,0 +119 @@ export class CoastalWaterMaterial extends MeshPhysicalNodeMaterial {
++  shadowStudyView?: Node;
+@@ -113 +121 @@ export class CoastalWaterMaterial extends MeshPhysicalNodeMaterial {
+-  override setupLightingModel() { return new CoastalWaterLightingModel(this.volumePathNode, this.columnDepthNode, this.foamCoverageNode); }
++  override setupLightingModel() { return new CoastalWaterLightingModel(this.volumePathNode, this.columnDepthNode, this.foamCoverageNode, this.shadowStudyView); }

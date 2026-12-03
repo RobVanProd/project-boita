@@ -43,3 +43,23 @@ The 128-direction and independently rotated 512-direction samples differed by 0.
 ```powershell
 node --import tsx bench/transport/water-shadow-rays.mjs bench/results/coastal-ed73a17-gallery/matrix bench/results/water-solar-disc-current ed73a172881c608efd596c00f3d323b45a15834b --finite-sun
 ```
+
+## Native filter comparison
+
+The first finite-sun filter reused the production cascade maps. It searched the depths around the projected launch, estimated a blocker distance, and used that distance to set the radius of a 24-direction disc filter. Two native High WebGPU captures measured direct sun visibility on the same water triangles. The stock and experimental modes shared the camera, opaque geometry, wave phase and lighting.
+
+| Condition | CPU disc width | Stock width | Trial width | Stock partial-shadow visibility error | Trial error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dusk | 7 px | 5 px | 4 px | 0.178 | 0.198 |
+| Sunset | 6 px | 5 px | 4 px | 0.315 | 0.335 |
+
+The trial made the transition narrower and increased the visibility error in both views. The ordinary renderer retains its cascade filter. A separate offset fit places the average native edge about one pixel closer to the lit side than the CPU reference. The next filter experiment needs to align the sampled blocker position as well as the transition width. Near and distant rows remain distinct in the raw visibility profiles. [Native visibility scores and bundle fingerprint](media/water-shadow/solar-shadow-comparison.json) · [Private shader patch](../bench/transport/water-solar-study.patch)
+
+![Matched dusk and sunset water views with the two native filters](media/water-shadow/solar-shadow-comparison.jpg)
+
+Apply the study patch with `git apply --unidiff-zero` in a checkout of `f638432`, with the installed private fleet and the previously generated CPU ray results. Build and serve it on loopback, then use the capture and scorer. The response is read from the water material before display exposure and post-processing.
+
+```powershell
+node bench/transport/water-solar-native.mjs http://127.0.0.1:5207 bench/results/water-solar-native 2e7c6de93a06ce4747628e93519cf0a3bb97c63c239760888e7bb86767168777
+python bench/transport/water-solar-score.py bench/results/water-solar-native bench/results/water-solar-disc-current bench/results/water-solar-score
+```
