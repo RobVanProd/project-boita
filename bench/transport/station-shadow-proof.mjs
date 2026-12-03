@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import path from 'node:path';
 import {registerInstanceAliases,aliasSpec} from './station-instance-alias.mjs';
+import {scoreOrdinaryDepth} from './station-caster-trial.mjs';
 const archive=process.argv[2] ?? new URL('../../docs/media/coastal-d1c0706/station-casters/',import.meta.url);
 function load(arm,file) {
   const name=arm+'-'+file+'.json.gz';
@@ -38,7 +39,19 @@ const targets=a.rows.map((r,i)=>{
   assert.equal(r.firstDraw.firstCaster.pass,q.firstDraw.firstCaster.pass);
   return {name:r.request.caster.name,pass:r.firstDraw.firstCaster.pass,draws:r.firstDraw.draws};
 });
+const pilot=load('builder-b896','caster-findings'),actual=load('builder-b896','trace-foreground'),inventory=load('builder-b896','caster-programs');
+assert.equal(pilot.source,'b8960cf8543b3be2235a76d3cd5916a31a4d6e56');
+assert.equal(pilot.bundle,'b56dda425bfb603dbddef944f95e6053f893924a55b5262b32662e7995e667ae');
+assert.ok(!inventory.alias && !inventory.prewarm);
+const candidate=scoreOrdinaryDepth(a,ra,pilot,actual);
+assert.deepEqual(candidate,pilot.controlComparison);
+assert.equal(candidate.passed,true);
+const startup=inventory.requests.filter(r=>r.pose===null);
+assert.equal(pilot.rows.length,0);assert.equal(inventory.requests.length,startup.length);
 console.log(JSON.stringify({source:source.source,bundle:source.bundle,poses:ra.witnesses.length,
   comparedVertexPrograms:registration.reduce((n,r)=>n+r.controls.length,0),reusedModulesAndPipelines:spec.length,
   matchedDraws:draws(ra).flatMap(([,v])=>Object.values(v)).reduce((n,k)=>n+k,0),
-  matchedDepthMaps:a.depth.length,matchedDepthValues:a.depth.reduce((n,d)=>n+d.width*d.height,0),targets},null,2));
+  matchedDepthMaps:a.depth.length,matchedDepthValues:a.depth.reduce((n,d)=>n+d.width*d.height,0),targets,
+  builder:{source:pilot.source,bundle:pilot.bundle,startupShadowRequests:startup.length,
+    distinctStartupDescriptors:new Set(startup.map(r=>r.descriptor)).size,lateShadowRequests:pilot.rows.length,
+    matchedPoseCount:candidate.matchedWitnesses,ordinaryDraws:candidate.ordinaryDraws,matchedDepthValues:candidate.matchedDepthTexels}},null,2));

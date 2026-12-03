@@ -50,6 +50,18 @@ All **120 camera, traffic and detail witnesses** matched. All **181,254 ordinary
 
 Verify this result offline with `node bench/transport/station-shadow-proof.mjs`. For a native repeat, collect the source control below, then run the same driver with `alias-control` and `alias-test`, each followed by the same source SHA, bundle SHA and collection directory. Reuse remains a bench-only experiment. A production implementation would need a uniquely named current instance matrix in each shadow builder with verified binding collision handling, plus ordinary first-traversal timings. [Equivalence guard and native handles](../bench/transport/station-instance-alias.mjs) · [Depth readback](../bench/transport/station-shadow-depth.mjs)
 
+### Actual builder pilot
+
+The clean b8960cf build names the instance-matrix buffer inside the renderer. Its compiled entry was `b56dda425bfb603dbddef944f95e6053f893924a55b5262b32662e7995e667ae`. The observer issued the same nine depth readbacks with shader-module substitution, pipeline substitution and asynchronous replay all absent. All nine digests again matched d1c0706, including all 37,748,736 depth values. All 120 camera, traffic and detail witnesses and all 181,254 ordinary draws matched. [Builder depth hashes](media/coastal-d1c0706/station-casters/builder-b896-caster-findings.json.gz) · [Ordinary draws and witnesses](media/coastal-d1c0706/station-casters/builder-b896-trace-foreground.json.gz)
+
+| Native shadow requests | d1c0706 | b8960cf |
+| --- | ---: | ---: |
+| Before first interaction | 357 | 107 |
+| Distinct full descriptors before first interaction | 339 | 87 |
+| During the registered 120 poses | 4 | 0 |
+
+The readback establishes that the actual builder eliminated the four first-use shadow requests on this route while preserving the sampled shadow maps. Pacing must be scored from the separately recorded ordinary traversals. Repeat the observer using `builder-depth SOURCE_SHA BUNDLE_SHA` after the URL and output directory. [Builder request inventory](media/coastal-d1c0706/station-casters/builder-b896-caster-programs.json.gz)
+
 ## Registered native test
 
 Run the following commands from the checkout. The final command requires the private fleet installed in the pinned clean d1c0706 preview, hardware Chrome and an exclusive foreground GPU slot. It creates a diagnostic capture and no acceptance timing.
