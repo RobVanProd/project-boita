@@ -3,9 +3,10 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
-const [origin, destination] = process.argv.slice(2);
+const [origin, destination, survey] = process.argv.slice(2);
 const target = new URL('/bench/transport/dune-vine-asset.html', origin);
 if (target.hostname !== '127.0.0.1' || !destination) throw new Error('Supply loopback origin and asset results directory');
+if (survey) target.searchParams.set('contact', survey);
 await mkdir(destination, {recursive:true});
 const browser = await chromium.launch({channel:'chrome',headless:false});
 try {
@@ -23,12 +24,22 @@ try {
   });
   if(state.backend!=='webgpu'||state.adapter.vendor!=='amd'||state.adapter.architecture!=='rdna-3'||state.grassClumps<100||errors.length)
     throw new Error('Unexpected component state '+JSON.stringify({state,errors}));
-  const times = [42,42.72], frames=[];
-  for (const time of times) {
-    await page.evaluate(t=>window.__duneVineAsset.render(t),time);
-    const image = await page.screenshot({path:path.join(destination,`wind-${time}.png`)});
-    frames.push({time,sha256:createHash('sha256').update(image).digest('hex')});
+  const frames=[];
+  async function capture(name, state) {
+    const image = await page.screenshot({path:path.join(destination,`${name}.png`)});
+    frames.push({name,...state,sha256:createHash('sha256').update(image).digest('hex')});
     if(errors.length) throw new Error(errors.join('\n'));
   }
-  await writeFile(path.join(destination,'asset.json'),JSON.stringify({state,frames,width:1280,height:720},null,2)+'\n');
+  if (survey) {
+    for (const light of ['sky','sun']) for (const enabled of [false,true]) {
+      await page.evaluate(([on, skyOrSun])=>window.__duneVineAsset.contact(on, skyOrSun),[enabled,light]);
+      await capture(`${light}-${enabled ? 'contact' : 'control'}`, {time:42,light,enabled});
+    }
+  } else {
+    for (const time of [42,42.72]) {
+      await page.evaluate(t=>window.__duneVineAsset.render(t),time);
+      await capture(`wind-${time}`, {time});
+    }
+  }
+  await writeFile(path.join(destination,'asset.json'),JSON.stringify({state,frames,survey,width:1280,height:720},null,2)+'\n');
 } finally {await browser.close();}
