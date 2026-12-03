@@ -17,6 +17,9 @@ The two edge steps fell by 88.2% and 85.5%. The clean production variant reprodu
 
 Measure the registered step using the median absolute luminance difference across adjacent columns in the visible rectangle boundary, after subtracting the image without traffic reflection. The mean contribution directly under the pickup is measured in the fixed interior patch. Both quantities use linear BT.709 luminance. The independent offset changes the position of the boundary across the screen. [Matrices, regions, and native image fingerprints](media/roadside/wet-pickup-reflections.json)
 
+## Matched motion
+
+A 60-frame native replay moves the pickup through 0.85 seconds of simulation while the camera translates 0.68 m sideways and 0.17 m along the street. Both variants use the same camera matrices and times for every frame. The hard boundary remains visible on the left as the truck approaches. It is softer on the right through the same movement. The two-second clip is encoded at 30 fps for inspection. The separate foreground tour records interactive performance. [Motion comparison](media/roadside/wet-pickup-motion.mp4) · [Every camera and time](media/roadside/wet-pickup-motion.json) · [Replay script](../bench/transport/road-reflection-motion.mjs)
 ## Reproduction
 
 The four-control experiment uses source `3b4b17c` with the [study-only shader patch](../bench/transport/road-reflection-support.patch) applied. Serve it with a local Vite development server and the project fleet. The production comparison uses clean source `ed73a17` with the ordinary shader, served with Vite preview. The same capture script validates ordinary rendering with its `release` option.
@@ -27,4 +30,4 @@ node bench/transport/road-reflection-support.mjs http://127.0.0.1:5205/ bench/re
 python bench/transport/road-reflection-score.py bench/results/road-reflection-support bench/results/road-reflection-release docs/media/roadside
 ```
 
-The fixed-camera test checks the rendering artifact. Motion, frame time and the rest of the coastal scene remain part of the integrated release review.
+The fixed and moving views assess this reflection artifact. The integrated foreground tour measures delivery of the current build, with shader-isolated cost still unmeasured. [Native foreground tours](COASTAL_RELEASE_PACING.md#current-coastal-build-after-the-wet-reflection-correction)
