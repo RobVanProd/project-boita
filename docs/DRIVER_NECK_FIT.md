@@ -17,6 +17,8 @@ All four crops have zero newly empty rays. Rays previously hitting the outer wed
 
 The directional light arriving from the wooded street is a separate calibration. [Production cabin light measurements](CABIN_STREET_TRANSPORT.md)
 
+The ordinary integrated cabin at `fe99c38` combines the collar fit, the overhand grip and the shared coupe texture. The installed ten-vehicle fleet rendered at internal and output 1920 x 1080 on the RX 7800 XT. The captured noon frame at time 42 shows the hands and corrected neck together. The dashboard and dark upholstery still need the separately calibrated street-light comparison. [Integrated native frame](media/driver-neck-fit/integrated-cabin.jpg) | [Build and frame receipt](media/driver-neck-fit/integrated-cabin.json)
+
 ## Reproduction
 
 Run the CPU mask capture in checkouts of the baseline and fitted runtime. The capture recipes and native provenance follow the cabin daylight measurements. The native recorder accepts a comma-separated list of case names. Render the six labels in the receipt with the installed fleet, then pair the masks and native files with the scorer.

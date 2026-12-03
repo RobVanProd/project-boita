@@ -1,0 +1,105 @@
+{
+  "url": "http://127.0.0.1:5208/?quality=high&preset=V5&weather=noon&time=42&freeze=1&hideUI=1",
+  "shaderBundleSha256": "dfb120551b737992de814dcbd4fe0a7aa7fa25b4709055a5392c780326506856",
+  "pngSha256": "a302d837e59fb113665478083cd45b5099a60ef9dfe51fd5890dc0231a379363",
+  "release": "fe99c38e80a7d1ed42e11822f22abbf90ddb06aa",
+  "adapter": {
+    "vendor": "amd",
+    "architecture": "rdna-3",
+    "device": "",
+    "description": ""
+  },
+  "backend": "webgpu",
+  "sourceDirty": false,
+  "preset": "V5",
+  "weather": "noon",
+  "internal": {
+    "width": 1920,
+    "height": 1080
+  },
+  "output": {
+    "width": 1920,
+    "height": 1080
+  },
+  "fleet": [
+    {
+      "id": "city-sample-city-02",
+      "kind": "vehicle",
+      "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle02_Car/BP_vehicle02_Car",
+      "license": "Fab Standard License",
+      "version": "a5919ad0280eac7d63e2d9896062d2c3a8598c6d99c89e21cc49f9850de42c3a",
+      "seed": 0,
+      "dimensions": [
+        2.113944164993298,
+        1.7587352252012352,
+        4.788221253882373
+      ],
+      "count": 3
+    },
+    {
+      "id": "city-sample-city-04",
+      "kind": "vehicle",
+      "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle04_Truck/BP_vehicle04_Truck",
+      "license": "Fab Standard License",
+      "version": "fa72f0d0e1d84ef250dcb923666c1ab58337f3960610322dbaf45d3eacf6a364",
+      "seed": 0,
+      "dimensions": [
+        2.400586238014072,
+        1.8402126973960549,
+        5.559075565272415
+      ],
+      "count": 2
+    },
+    {
+      "id": "city-sample-city-03",
+      "kind": "vehicle",
+      "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle03_Car/BP_vehicle03_Car",
+      "license": "Fab Standard License",
+      "version": "0e121b4bcb5488949483587f40b101fb1ed4341d194c5aa3be8f70332e49160a",
+      "seed": 0,
+      "dimensions": [
+        2.1923466649554157,
+        1.5448791850358248,
+        5.409968033065759
+      ],
+      "count": 2
+    },
+    {
+      "id": "city-sample-city-01",
+      "kind": "vehicle",
+      "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle01_Van/BP_vehicle01_Van",
+      "license": "Fab Standard License",
+      "version": "7cb7fb113bc13b8319192194d729510fbe1a85cc8dee846f92772c549f202457",
+      "seed": 0,
+      "dimensions": [
+        2.23313643678388,
+        1.854413041844964,
+        4.794659681669978
+      ],
+      "count": 2
+    },
+    {
+      "id": "city-sample-city-09",
+      "kind": "vehicle",
+      "source": "Epic Games / City Sample Vehicles / /Game/CitySampleVehicles/vehicle09_Van/BP_vehicle09_Van",
+      "license": "Fab Standard License",
+      "version": "773ccf0ebed22de5f6c2acd3bc6b9782b34b6f26190ceff6451669f50f198420",
+      "seed": 0,
+      "dimensions": [
+        2.5381140042570474,
+        2.5458953048801045,
+        6.390105734872174
+      ],
+      "count": 1
+    }
+  ],
+  "sampleCount": 32,
+  "time": 42,
+  "errors": [],
+  "assetErrors": [],
+  "geometryErrors": [],
+  "preview": {
+    "file": "integrated-cabin.jpg",
+    "sha256": "02262a1d70bea7e5cec994fa9c6e1ad7c7c1eb40de2c3160d5a2bf9ead545c6d"
+  }
+}
