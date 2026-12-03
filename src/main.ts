@@ -13,7 +13,7 @@ import { Mesh, PerspectiveCamera, REVISION, Scene, Vector2, Vector3 } from 'thre
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createRenderer, type RendererContext } from './renderer/renderer';
 import { ImagePipeline, type RenderQuality } from './renderer/pipeline';
-import { renderWithLaunch } from './renderer/launch-readiness';
+import { renderWithUnculledMeshes } from './renderer/launch-readiness';
 import { getRenderProfile, selectInitialRenderProfile } from './renderer/render-profile';
 import { createMooredSloop } from './water/moored-sloop';
 import { createSeabirds } from './atmosphere/seabirds';
@@ -334,7 +334,7 @@ async function start(){
       await windshieldReflections.prepareForInteraction(camera,cityFleet?.detailGeometry()??[],context.waitForSubmission);
     }
     firstDrawStart=performance.now();
-    launchMeshes=renderWithLaunch(water.launch,()=>pipeline.render(),()=>pipeline.resetHistory());
+    launchMeshes=renderWithUnculledMeshes(water.launch,()=>pipeline.render(),()=>pipeline.resetHistory());
     if(query.get('transportFixture')==='1' && ['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
       Object.assign(window,{__BIOTA_TRANSPORT__:{scene,renderer:context.renderer,camera,controls,atmosphere,pipeline,
         captureCompositeLinear:()=>pipeline.readComposite(),
@@ -343,6 +343,22 @@ async function start(){
     }
   });
   performance.measure('biota-first-draw',{start:firstDrawStart,detail:{launchMeshes}});
+  if (quality === 'high' && context.backend === 'webgpu' && preset !== 'V6') {
+    // The first beauty draw establishes object state used by the following
+    // cascaded shadow pass. Prepare that settled state before accepting input.
+    const start = performance.now();
+    let gullMeshes = 0;
+    await yieldFrame();
+    await context.validateStartup(() => {
+      atmosphere.update(time, 0);
+      for (const system of systems) system.update(atmosphere.state);
+      updateCamera(0);
+      // The eight seabirds share their wing and torso geometry and plumage.
+      // A single bird prepares those variants even if the initial view faces inland.
+      gullMeshes = renderWithUnculledMeshes(birds.group.children[0], () => pipeline.render(), () => pipeline.resetHistory());
+    });
+    performance.measure('biota-settled-draw', {start, detail: {gullMeshes}});
+  }
   if(preset==='V6' && quality==='high' && context.backend==='webgpu'){
     progress('Preparing the coastal tour…',96);await yieldFrame();
     await prepareTour();pipeline.render();

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Group, Mesh } from 'three';
-import { renderWithLaunch } from '../src/renderer/launch-readiness';
+import { renderWithUnculledMeshes } from '../src/renderer/launch-readiness';
 
 test('launch preparation draws visible parts once and restores culling before reseeding history', () => {
   const launch = new Group(), hidden = new Group();
@@ -11,7 +11,7 @@ test('launch preparation draws visible parts once and restores culling before re
   hidden.add(stowed);
   launch.add(deck, uncullable, hidden);
   let draws = 0, resets = 0;
-  const count = renderWithLaunch(launch, () => {
+  const count = renderWithUnculledMeshes(launch, () => {
     draws++;
     assert.deepEqual([deck, uncullable, stowed].map(part => part.frustumCulled), [false, false, true]);
   }, () => {
@@ -24,7 +24,7 @@ test('launch preparation draws visible parts once and restores culling before re
 test('a failed launch draw restores culling and history before propagating the renderer error', () => {
   const deck = new Mesh();
   let reset = false;
-  assert.throws(() => renderWithLaunch(deck, () => { throw new Error('submission failed'); }, () => {
+  assert.throws(() => renderWithUnculledMeshes(deck, () => { throw new Error('submission failed'); }, () => {
     assert.equal(deck.frustumCulled, true);
     reset = true;
   }), /submission failed/);
