@@ -18,6 +18,8 @@ p.add_argument("--world",type=Path)
 p.add_argument("--registration",type=Path)
 p.add_argument("--public",type=Path,default=Path("public"))
 p.add_argument("--absorb-opaque-hero",type=Path,metavar="POSED_DONOR_MANIFEST")
+p.add_argument("--device",choices=["CPU","HIP"],default="CPU")
+p.add_argument("--compact-bvh",action="store_true",help="Use the compact Cycles acceleration structure without changing scene data.")
 p.add_argument("--samples",type=int,default=1024)
 p.add_argument("--seeds",type=int,nargs="+",default=[17])
 p.add_argument("--threads",type=int,default=2)
@@ -128,6 +130,10 @@ else:
     worldfile=a.world/"world.blend"
     with worldfile.open("rb") as f:blendsha=hashlib.file_digest(f,"sha256").hexdigest()
     if blendsha!=cache["blendSHA256"]:raise ValueError("Cached world fingerprint mismatch")
+    if a.compact_bvh:
+        # No interactive edits are saved. Avoid retaining an undo snapshot of the
+        # imported street while setting up the small receiver chart.
+        bpy.context.preferences.edit.use_global_undo=False
     bpy.ops.wm.open_mainfile(filepath=str(worldfile.resolve()),load_ui=False,use_scripts=False)
     missing=[im.name for im in bpy.data.images if im.source=="FILE" and im.filepath and not im.packed_file and not Path(bpy.path.abspath(im.filepath)).is_file()]
     if missing:raise ValueError("Missing donor textures "+str(missing[:5]))
@@ -192,6 +198,26 @@ def configure(component):
     return {"DIRECT"} if component in ("solar-direct","sky","emitters-direct") else {"INDIRECT"}
 
 scene.render.engine="CYCLES";scene.cycles.device="CPU"
+if a.device=="HIP":
+    preferences=bpy.context.preferences.addons["cycles"].preferences
+    preferences.compute_device_type="HIP"
+    available=preferences.get_devices_for_type("HIP")
+    matches=[d for d in available if d.type=="HIP" and "RX 7800 XT" in d.name]
+    if len(matches)!=1:raise ValueError("Expected the registered dedicated 7800 XT HIP device")
+    for d in preferences.devices:d.use=(d.id==matches[0].id)
+    if [d.id for d in preferences.devices if d.use]!=[matches[0].id]:
+        raise ValueError("Unexpected CPU/GPU hybrid settings")
+    scene.cycles.device="GPU"
+    source["selectedHIP"]=dict(name=matches[0].name,id=matches[0].id)
+source["cyclesRequest"]=a.device
+
+if a.compact_bvh:
+    scene.cycles.debug_bvh_type="STATIC_BVH"
+    scene.cycles.debug_use_compact_bvh=True
+    scene.cycles.debug_use_spatial_splits=False
+    scene.cycles.debug_bvh_time_steps=0
+source["compactBVH"]=bool(scene.cycles.debug_use_compact_bvh)
+
 scene.render.threads_mode="FIXED";scene.render.threads=a.threads
 scene.cycles.samples=a.samples
 scene.cycles.max_bounces=8;scene.cycles.diffuse_bounces=8;scene.cycles.glossy_bounces=8;scene.cycles.transparent_max_bounces=96
