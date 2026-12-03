@@ -28,7 +28,17 @@ export function installStationShadowWork(mode) {
       timer=parent;
     }
   }
-  if(mode==='identity') {
+  if(mode==='identity' || mode==='identity-active-slots') {
+    const vertexSlots=new WeakMap();
+    if(mode==='identity-active-slots') {
+      for(const method of ['createRenderPipeline','createRenderPipelineAsync'])wrap(GPUDevice.prototype,method,native=>function(d) {
+        const slots=Array.from(d.vertex.buffers??[]).flatMap((layout,i)=>layout==null?[]:[i]);
+        const result=native.call(this,d);
+        if(method==='createRenderPipeline')vertexSlots.set(result,slots);
+        else result.then(p=>vertexSlots.set(p,slots),()=>{});
+        return result;
+      });
+    }
     wrap(GPUTexture.prototype,'createView',native=>function(...args){
       const view=native.apply(this,args),{label,...desc}=args[0]??{};
       views.set(view,[id(this),Object.entries(desc).sort(([a],[b])=>a.localeCompare(b))]);return view;
@@ -46,7 +56,7 @@ export function installStationShadowWork(mode) {
     const observe=(name,after)=>wrap(proto,name,native=>function(...args){
       const r=native.apply(this,args),p=passes.get(this);if(frame && p)after(p,args);return r;
     });
-    observe('setPipeline',(p,[v])=>{p.pipeline=id(v);});
+    observe('setPipeline',(p,[v])=>{p.pipeline=id(v);p.vertexSlots=vertexSlots.get(v);});
     observe('setIndexBuffer',(p,[b,format,offset=0,size])=>{p.index=[id(b),format,offset,size??(b.size-offset)];});
     observe('setVertexBuffer',(p,[slot,b,offset=0,size])=>{p.vertices[slot]=b?[id(b),offset,size??(b.size-offset)]:null;});
     observe('setBindGroup',(p,[slot,b,offsets=[],start=0,length])=>{
@@ -60,7 +70,7 @@ export function installStationShadowWork(mode) {
     observe('executeBundles',(p,args)=>{
       if(active && Array.from(args[0]).length) frame.unexaminedBundleExecutions++;
       // WebGPU clears the render pipeline, groups and vertex/index buffers after executeBundles.
-      p.pipeline=0;p.index=null;p.vertices=[];p.groups=[];
+      p.pipeline=0;p.vertexSlots=undefined;p.index=null;p.vertices=[];p.groups=[];
     });
     for (const method of ['draw','drawIndexed','drawIndirect','drawIndexedIndirect']) {
       observe(method,(p,args)=>{
@@ -76,7 +86,14 @@ export function installStationShadowWork(mode) {
         const bindings=intern([buffers,p.groups]);
         const full=intern([bindings,p.attachments,p.viewport,p.scissor,p.blend,p.stencil]);
         const eligible=!!p.pipeline && !indirect && !p.query;
-        frame.draws[light].push([logical,pipeline,buffers,bindings,full,eligible?1:0]);
+        const row=[logical,pipeline,buffers,bindings,full,eligible?1:0];
+        if(mode==='identity-active-slots') {
+          if(!p.vertexSlots)throw Error('Unrecorded native vertex buffer layout');
+          const used=p.vertexSlots.map(slot=>[slot,p.vertices[slot]??null]);
+          // Index state and all bind-group state remain conservative in this extra column.
+          row.push(intern([pipeline,p.index,used,p.groups,p.attachments,p.viewport,p.scissor,p.blend,p.stencil]));
+        }
+        frame.draws[light].push(row);
       });
     }
   }

@@ -1,0 +1,181 @@
+{
+  "source": "b8960cf8543b3be2235a76d3cd5916a31a4d6e56",
+  "bundle": "b56dda425bfb603dbddef944f95e6053f893924a55b5262b32662e7995e667ae",
+  "frames": 67,
+  "cascades": {
+    "0": {
+      "totalDraws": 18591,
+      "fullHits": 15227,
+      "alwaysHitSources": 175,
+      "totalSources": 272,
+      "stageTotals": {
+        "object lookup": {
+          "wholeMs": 0.3537313453297119,
+          "alwaysHitMs": 0.2044776139864281,
+          "hitWeightedMs": 0.2814658080105475
+        },
+        "needs refresh": {
+          "wholeMs": 0.08208955268361678,
+          "alwaysHitMs": 0.05522388130871219,
+          "hitWeightedMs": 0.06892403676744081
+        },
+        "nodes before": {
+          "wholeMs": 0.07462686478202026,
+          "alwaysHitMs": 0.05373134274980916,
+          "hitWeightedMs": 0.06562708775326362
+        },
+        "geometry update": {
+          "wholeMs": 0.5656716374318985,
+          "alwaysHitMs": 0.40746268185217016,
+          "hitWeightedMs": 0.490643789970575
+        },
+        "node update": {
+          "wholeMs": 0.410447757635544,
+          "alwaysHitMs": 0.2895522366708785,
+          "hitWeightedMs": 0.3520605899186093
+        },
+        "binding update": {
+          "wholeMs": 1.1910447789661913,
+          "alwaysHitMs": 0.8238805995058646,
+          "hitWeightedMs": 1.0148585454396288
+        },
+        "pipeline update": {
+          "wholeMs": 0.24776119616494247,
+          "alwaysHitMs": 0.15970149280419993,
+          "hitWeightedMs": 0.20828692567563578
+        },
+        "backend draw": {
+          "wholeMs": 0.8373134376397753,
+          "alwaysHitMs": 0.5582089593161396,
+          "hitWeightedMs": 0.6981733158466455
+        },
+        "nodes after": {
+          "wholeMs": 0.06567164232481773,
+          "alwaysHitMs": 0.03880596961548081,
+          "hitWeightedMs": 0.05016707525563469
+        },
+        "renderObject": {
+          "wholeMs": 1.3044776111396366,
+          "alwaysHitMs": 0.8388059695265178,
+          "hitWeightedMs": 1.0388282476116262
+        }
+      }
+    },
+    "1": {
+      "totalDraws": 22847,
+      "fullHits": 19453,
+      "alwaysHitSources": 235,
+      "totalSources": 333,
+      "stageTotals": {
+        "object lookup": {
+          "wholeMs": 0.44776119002655396,
+          "alwaysHitMs": 0.31940298116029214,
+          "hitWeightedMs": 0.38157718371882926
+        },
+        "needs refresh": {
+          "wholeMs": 0.09253731369972235,
+          "alwaysHitMs": 0.06567164365925006,
+          "hitWeightedMs": 0.0787034985296284
+        },
+        "nodes before": {
+          "wholeMs": 0.08805970158149948,
+          "alwaysHitMs": 0.0671641795492884,
+          "hitWeightedMs": 0.08095344215943517
+        },
+        "geometry update": {
+          "wholeMs": 0.505970151121937,
+          "alwaysHitMs": 0.38656716604730995,
+          "hitWeightedMs": 0.4435063499295919
+        },
+        "node update": {
+          "wholeMs": 0.4402985145796595,
+          "alwaysHitMs": 0.3044776173669902,
+          "hitWeightedMs": 0.3802628712934016
+        },
+        "binding update": {
+          "wholeMs": 1.2298507485816703,
+          "alwaysHitMs": 0.8805970175942363,
+          "hitWeightedMs": 1.0560258434075867
+        },
+        "pipeline update": {
+          "wholeMs": 0.32089552149843836,
+          "alwaysHitMs": 0.21492537411291204,
+          "hitWeightedMs": 0.27340164844350845
+        },
+        "backend draw": {
+          "wholeMs": 0.8835820880398795,
+          "alwaysHitMs": 0.5925373136997223,
+          "hitWeightedMs": 0.7517487182665507
+        },
+        "nodes after": {
+          "wholeMs": 0.05522388130871219,
+          "alwaysHitMs": 0.03880597094991315,
+          "hitWeightedMs": 0.05087992926035887
+        },
+        "renderObject": {
+          "wholeMs": 1.4537313358107573,
+          "alwaysHitMs": 1.0223880552533826,
+          "hitWeightedMs": 1.2612831315382917
+        }
+      }
+    },
+    "2": {
+      "totalDraws": 24254,
+      "fullHits": 20860,
+      "alwaysHitSources": 256,
+      "totalSources": 354,
+      "stageTotals": {
+        "object lookup": {
+          "wholeMs": 0.42686567021839683,
+          "alwaysHitMs": 0.29552238823762594,
+          "hitWeightedMs": 0.36023613270791255
+        },
+        "needs refresh": {
+          "wholeMs": 0.08656716435702883,
+          "alwaysHitMs": 0.05970149209250266,
+          "hitWeightedMs": 0.0720204942062826
+        },
+        "nodes before": {
+          "wholeMs": 0.07462686789569571,
+          "alwaysHitMs": 0.05074626963530015,
+          "hitWeightedMs": 0.06480285276360702
+        },
+        "geometry update": {
+          "wholeMs": 0.5746268634475875,
+          "alwaysHitMs": 0.4477611918057972,
+          "hitWeightedMs": 0.511249717803808
+        },
+        "node update": {
+          "wholeMs": 0.464179108836758,
+          "alwaysHitMs": 0.34328358386879554,
+          "hitWeightedMs": 0.406326579454084
+        },
+        "binding update": {
+          "wholeMs": 1.2850746294455735,
+          "alwaysHitMs": 0.9089552301969083,
+          "hitWeightedMs": 1.1081532684326365
+        },
+        "pipeline update": {
+          "wholeMs": 0.3179104479391184,
+          "alwaysHitMs": 0.202985077651579,
+          "hitWeightedMs": 0.25620405627906284
+        },
+        "backend draw": {
+          "wholeMs": 0.8985074558364777,
+          "alwaysHitMs": 0.6268656676384929,
+          "hitWeightedMs": 0.7589218031194253
+        },
+        "nodes after": {
+          "wholeMs": 0.05522387952946906,
+          "alwaysHitMs": 0.02985074582384594,
+          "hitWeightedMs": 0.04314992144474821
+        },
+        "renderObject": {
+          "wholeMs": 1.5089552282397394,
+          "alwaysHitMs": 1.0537313400809434,
+          "hitWeightedMs": 1.2778792615708512
+        }
+      }
+    }
+  }
+}

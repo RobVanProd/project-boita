@@ -23,7 +23,9 @@ test('CPU arm records exclusive nested timing and joins it only to the matched m
   const empty=()=>({'0':[],'1':[],'2':[],cabin:[]});
   const f0=empty(),f45=empty();f0['0'].push([1,2,3,4,5,1]);f45['0'].push([1,2,3,4,5,1]);
   const common={bundle:'test',settings:{commit:'test'},witnesses:['fixed']};
-  const acts={...common,audit:{mode:'identity',frames:[{i:0,draws:f0},{i:45,draws:f45}],logicalMeshes:{1:8},meshes:audit.meshes}};
+  const opening={i:0,draws:f0,callbacks:{'0':1,'1':0,'2':0,cabin:0}};
+  audit.frames.unshift(opening);
+  const acts={...common,audit:{mode:'identity',frames:[opening,{i:45,draws:f45,callbacks:opening.callbacks}],logicalMeshes:{1:8},meshes:audit.meshes}};
   const result=joinShadowCost(acts,{...common,audit});
   assert.equal(result.cascades['0'].alwaysHitSources,1);assert.equal(result.cascades['0'].stageTotals['binding update'].alwaysHitMs,1/67);
   assert.throws(()=>joinShadowCost(acts,{...common,bundle:'different',audit}),/Mismatched/);
@@ -36,19 +38,23 @@ test('native identities retain buffer byte ranges, dynamic slices, draw count, t
   for(const k of ['setPipeline','setIndexBuffer','setVertexBuffer','setBindGroup','setViewport','setScissorRect','setBlendConstant',
     'setStencilReference','beginOcclusionQuery','endOcclusionQuery','executeBundles','draw','drawIndexed','drawIndirect','drawIndexedIndirect'])Pass.prototype[k]=()=>{};
   class Encoder{beginRenderPass(){return new Pass();}}
-  const window={},camera={},target={},geometry={id:4},material={side:0},obj={name:'oak'},vertex={size:80},index={size:120},bind={},pipeline={};
+  class Device {createRenderPipeline(){return {};} async createRenderPipelineAsync(){return {};}}
+  const window={},camera={},target={},geometry={id:4},material={side:0},obj={name:'oak'},vertex={size:80},index={size:120},bind={};
+  let pipeline;
   let p,tweak={};
   const renderer={getRenderTarget:()=>target,renderObject:()=>{
     p.setPipeline(pipeline);p.setVertexBuffer(0,tweak.vertex??vertex,tweak.offset??4);p.setIndexBuffer(index,'uint16');
+    if(tweak.stale)p.setVertexBuffer(1,tweak.stale);if(tweak.extra)p.setVertexBuffer(3,tweak.extra);
     p.setBindGroup(0,tweak.bind??bind,new Uint32Array([999,tweak.dynamic??256,777]),1,1);
     p.setStencilReference(tweak.stencil??0);
     if(tweak.query)p.beginOcclusionQuery(0);
     p.drawIndexed(tweak.count??24,1,2,0,0);
   }};
-  runInNewContext('('+installStationShadowWork.toString()+')("identity")',{window,performance,GPUTexture:Texture,GPUCommandEncoder:Encoder,GPURenderPassEncoder:Pass});
+  runInNewContext('('+installStationShadowWork.toString()+')("identity-active-slots")',{window,performance,GPUDevice:Device,GPUTexture:Texture,GPUCommandEncoder:Encoder,GPURenderPassEncoder:Pass});
+  pipeline=new Device().createRenderPipeline({vertex:{buffers:[{attributes:[]},null]}});
   window.__BIOTA_TRANSPORT__={renderer,atmosphere:{csm:{lights:[{shadow:{camera,map:target}}]}}};
   const tex=new Texture(),other=new Texture();
-  const variants=[{}, {}, {dynamic:512},{bind:{}},{offset:8},{vertex:{size:80}},{count:30},{tex:other},{stencil:2},{query:true}];
+  const variants=[{}, {}, {dynamic:512},{bind:{}},{offset:8},{vertex:{size:80}},{count:30},{tex:other},{stencil:2},{query:true},{stale:{size:80},extra:{size:128}}];
   for(const [i,t] of variants.entries()){
     tweak=t;window.__stationShadowAudit.begin(i);
     p=new Encoder().beginRenderPass({colorAttachments:[],depthStencilAttachment:{view:(t.tex??tex).createView()}});
@@ -62,6 +68,8 @@ test('native identities retain buffer byte ranges, dynamic slices, draw count, t
   assert.notEqual(rows[6][0],rows[0][0]);
   for(const i of [7,8]){assert.equal(rows[i][3],rows[0][3]);assert.notEqual(rows[i][4],rows[0][4]);}
   assert.equal(rows[9][5],0);
+  assert.notEqual(rows[10][4],rows[0][4]);assert.equal(rows[10][6],rows[0][6]);
+  for(const i of [2,3,4,5,6,7,8])assert.notEqual(rows[i][6],rows[0][6]);
 });
 
 test('holdout only credits signatures seen during the frozen opening and rejects lost commands',()=>{

@@ -9,7 +9,7 @@ const here=new URL('.',import.meta.url),pinned='4b497d5b223f66277239bbb505034229
 
 /** Fixed route, lens, focus and original first interaction from the archived orthodox recorder. */
 export function workRunner(source,mode) {
-  if(!['identity','stages'].includes(mode))throw Error('Choose identity or stages');
+  if(!['identity','identity-active-slots','stages'].includes(mode))throw Error('Choose identity, identity-active-slots or stages');
   function swap(a,b) {if(source.split(a).length!==2)throw Error('Station anchor changed: '+a);source=source.replace(a,b);}
   swap("from './submission-instrument.mjs'",'from '+JSON.stringify(new URL('./submission-instrument.mjs',here).href));
   swap("new URL('./station-replay.json',import.meta.url)",'new URL('+JSON.stringify(new URL('./station-replay.json',here).href)+')');
@@ -29,29 +29,34 @@ export function scoreShadowWork(record,reference) {
   for(const light of ['0','1','2','cabin']) {
     const expected=(i)=>Object.entries(reference.frames[i].counts).filter(([k])=>k.startsWith(
       light==='cabin'?'cabin shadow/':'shadow '+light+'/')).reduce((sum,[,v])=>sum+v.draws,0);
-    if(audit.mode==='identity') {
+    if(audit.mode.startsWith('identity')) {
       if(frames.some((f,i)=>f.draws[light].length!==expected(i)))throw Error('Missing native calls for light '+light);
       const seen=columns.map(()=>new Set()),hits=columns.map(()=>0),all=new Set();
+      const declaredSeen=new Set();let declaredHits=0;
       let drawCount=0,eligible=0;
       for(const f of frames) {
         for(const row of f.draws[light]) {
           if(f.i<45 && row[5])for(let j=0;j<columns.length;j++)seen[j].add(row[j]);
+          if(row[5] && f.i<45 && row.length>6)declaredSeen.add(row[6]);
           if(f.i>=45 && f.i<112) {
             drawCount++;
             if(row[5]){
               eligible++;all.add(row[4]);
+              if(row.length>6 && declaredSeen.has(row[6]))declaredHits++;
               for(let j=0;j<columns.length;j++)if(seen[j].has(row[j]))hits[j]++;
             }
           }
         }
       }
       result.cascades[light]={drawCount,eligible,openingFullStates:seen[4].size,movingFullStates:all.size,
-        openingHits:Object.fromEntries(columns.map((name,j)=>[name,hits[j]]))};
+        openingHits:Object.fromEntries(columns.map((name,j)=>[name,hits[j]])),
+        ...(audit.mode==='identity-active-slots'?{openingHitsWithOnlyDeclaredVertexSlots:declaredHits}:{})};
     } else {
       const sums={},samples=frames.filter(f=>f.i>=45 && f.i<112);
+      if(frames.some(f=>(f.times[light]?.['backend draw']?.[0]??0)!==expected(f.i)))
+        throw Error('Shadow backend draw count differs for '+light);
       for(const f of samples) {
         if((f.times[light]?.renderObject?.[0]??0)!==f.callbacks[light])throw Error('Incomplete object timing');
-        if(light!=='cabin' && f.callbacks[light]!==expected(f.i))throw Error('Shadow callback count differs for '+light);
         for(const [name,[calls,inclusive,exclusive]] of Object.entries(f.times[light]??{})) {
           const r=sums[name]??={calls:0,inclusiveMs:0,exclusiveMs:0};
           r.calls+=calls;r.inclusiveMs+=inclusive;r.exclusiveMs+=exclusive;
