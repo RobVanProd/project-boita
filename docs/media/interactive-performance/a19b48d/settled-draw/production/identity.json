@@ -1,0 +1,43 @@
+{
+  "productionCommit": "a705d6fdc12cfab47ba162a9a2a5b4ee465f689c",
+  "productionSha256": "0112762881444b6e4b852a5442e6a2c7daa037c5a5625fbf8d44ed13e03a3500",
+  "measuredCandidateCommit": "a8d3fb00897ac17c5116758f78f6d52e0ea5af2f",
+  "measuredCandidateSha256": "c288c9dbf694d2e7e1b87ae2230796280436a8e75c48e19ba8c7e75854162240",
+  "moduleBytes": 1735886,
+  "onlyBinaryDifference": "Two 40-byte embedded source commit strings",
+  "ordinaryInputCount": 192,
+  "identicalPrivateAndOrdinaryInputHashes": true,
+  "matchedTrackedPaths": [
+    "src",
+    "public",
+    "index.html",
+    "vite.config.ts",
+    "tsconfig.json",
+    "package.json",
+    "package-lock.json",
+    "tests/launch-readiness.test.ts"
+  ],
+  "localChecks": {
+    "nodePassed": 146,
+    "nodeSkipped": 0,
+    "pythonPassed": 1,
+    "tsc": true,
+    "vite": true
+  },
+  "ci": {
+    "run": 47111769507,
+    "status": "success",
+    "url": "https://github.com/RobVanProd/project-boita/actions/runs/47111769507"
+  },
+  "live": "http://127.0.0.1:5185/",
+  "liveValidated": [
+    "ordinary V3 new navigation",
+    "V7 live camera cut",
+    "10 original private fleet vehicles",
+    "working hull, skipper and moored sloop",
+    "14 first-draw launch meshes",
+    "3 settled-draw seabird meshes",
+    "1920x1080 High native WebGPU RDNA3"
+  ],
+  "priorCadence": "12 defaults and registered V2 paced on identical code in candidate build; three V6 complete tours and 48-view gallery originally on pre-intervention a19b48d. V6 startup excluded from conditional settled pass. Full tours and gallery not rerecorded on production a705d6f."
+}
