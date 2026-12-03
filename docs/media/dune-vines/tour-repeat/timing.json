@@ -418,5 +418,98 @@
   ],
   "readyAtNavigationMs": 46790,
   "threeRunPacingPass": true,
-  "firstTraversalOver100ms": 0
+  "firstTraversalOver100ms": 0,
+  "station": {
+    "rawSha256": "56ba6a54d43f55692f7a7d91861543939c29392bff51d150a69fb4b8b95321ba",
+    "registeredPoseSha256": "2a82e245907006b9b8ebb350e1f58861f424419df1869d2275440feddfbd0d26",
+    "firstDraw": {
+      "startMs": 15140.40000000596,
+      "ms": 32490.59999999404,
+      "launchMeshes": 14
+    },
+    "readyAtNavigationMs": 49878.10000002384,
+    "readyToFirstSampleStartMs": 95.2999999821186,
+    "traversals": [
+      {
+        "kind": "first",
+        "intervals": 119,
+        "fps": 24.877702052933053,
+        "intervalMs": {
+          "p50": 33.39999999999418,
+          "p95": 50.19999999999709,
+          "p99": 83.29999999999563,
+          "max": 99.90000000000146
+        },
+        "cpuSubmitMs": {
+          "p50": 35.19999998807907,
+          "p95": 45.400000005960464,
+          "p99": 66.09999999403954,
+          "max": 68
+        },
+        "above100Ms": 0,
+        "strictPercentiles": false,
+        "percentilesWithTimerTolerance": false
+      },
+      {
+        "kind": "warm-1",
+        "intervals": 119,
+        "fps": 27.78166876780127,
+        "intervalMs": {
+          "p50": 33.30000000000291,
+          "p95": 50,
+          "p99": 50.099999999998545,
+          "max": 50.099999999998545
+        },
+        "cpuSubmitMs": {
+          "p50": 32.80000001192093,
+          "p95": 37.60000002384186,
+          "p99": 42.900000005960464,
+          "max": 44
+        },
+        "above100Ms": 0,
+        "strictPercentiles": false,
+        "percentilesWithTimerTolerance": false
+      },
+      {
+        "kind": "warm-2",
+        "intervals": 119,
+        "fps": 27.999341191971965,
+        "intervalMs": {
+          "p50": 33.30000000000291,
+          "p95": 50,
+          "p99": 50.099999999998545,
+          "max": 50.10000000000582
+        },
+        "cpuSubmitMs": {
+          "p50": 32.599999994039536,
+          "p95": 37,
+          "p99": 40.5,
+          "max": 44
+        },
+        "above100Ms": 0,
+        "strictPercentiles": false,
+        "percentilesWithTimerTolerance": false
+      },
+      {
+        "kind": "warm-3",
+        "intervals": 119,
+        "fps": 27.889753445204867,
+        "intervalMs": {
+          "p50": 33.30000000000291,
+          "p95": 50.09999999999127,
+          "p99": 50.099999999998545,
+          "max": 50.099999999998545
+        },
+        "cpuSubmitMs": {
+          "p50": 32.69999998807907,
+          "p95": 37.400000005960464,
+          "p99": 39.80000001192093,
+          "max": 41.900000005960464
+        },
+        "above100Ms": 0,
+        "strictPercentiles": false,
+        "percentilesWithTimerTolerance": false
+      }
+    ]
+  }
 }
