@@ -1,0 +1,86 @@
+{
+  "heldPoints": 756,
+  "trainPoints": 169,
+  "medianAbsRelError": 0.04685918147549811,
+  "p90AbsRelError": 0.16265001935733636,
+  "priorMedianAbsRelError": 0.9580490253418945,
+  "priorMedianRatio": 0.04195097465810545,
+  "measuredPeak": 30869,
+  "trainingPeak": 30780.0,
+  "samples": [
+    {
+      "azimuth": 0,
+      "elevation": 2,
+      "halogenSingleLampCd": 381,
+      "productionSingleLampCd": 12.0,
+      "normalLuxPair22m": 1.574
+    },
+    {
+      "azimuth": 0,
+      "elevation": 1,
+      "halogenSingleLampCd": 473,
+      "productionSingleLampCd": 19.9,
+      "normalLuxPair22m": 1.955
+    },
+    {
+      "azimuth": 0,
+      "elevation": 0.5,
+      "halogenSingleLampCd": 771,
+      "productionSingleLampCd": 75.5,
+      "normalLuxPair22m": 3.186
+    },
+    {
+      "azimuth": 0,
+      "elevation": 0,
+      "halogenSingleLampCd": 4834,
+      "productionSingleLampCd": 763.0,
+      "normalLuxPair22m": 19.975
+    },
+    {
+      "azimuth": 0,
+      "elevation": -0.5,
+      "halogenSingleLampCd": 17617,
+      "productionSingleLampCd": 2313.1,
+      "normalLuxPair22m": 72.798
+    },
+    {
+      "azimuth": 1,
+      "elevation": -1,
+      "halogenSingleLampCd": 30780,
+      "productionSingleLampCd": 4471.1,
+      "normalLuxPair22m": 127.19
+    },
+    {
+      "azimuth": 5,
+      "elevation": -2,
+      "halogenSingleLampCd": 12637,
+      "productionSingleLampCd": 3580.0,
+      "normalLuxPair22m": 52.219
+    },
+    {
+      "azimuth": 15,
+      "elevation": -2,
+      "halogenSingleLampCd": 2397,
+      "productionSingleLampCd": 473.5,
+      "normalLuxPair22m": 9.905
+    },
+    {
+      "azimuth": 25,
+      "elevation": 0,
+      "halogenSingleLampCd": 215,
+      "productionSingleLampCd": 29.1,
+      "normalLuxPair22m": 0.888
+    }
+  ],
+  "boundedFluxLumens": {
+    "referencePair": 711.1980672138053,
+    "analyticPairAtDeclaredCandela": 165.63718339289125,
+    "analyticPairAtSourceColorLuminance": 130.24262129776815,
+    "boundsDegrees": [
+      -25,
+      25,
+      -5,
+      7
+    ]
+  }
+}

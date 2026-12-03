@@ -1,0 +1,17 @@
+{
+  "samples": 1225,
+  "roadPlaneY": 2.6755,
+  "fullyBlocked": 384,
+  "past24mSamples": 900,
+  "past24mBothBlocked": 378,
+  "existingMissingVisibilityLuxP10P50P90": [
+    0.0872226775736107,
+    0.1832207323024743,
+    0.37103845003823716
+  ],
+  "measuredSourceUnoccludedLuxP10P50P90": [
+    0.6706729870758136,
+    1.019238979301281,
+    1.575224658991577
+  ]
+}

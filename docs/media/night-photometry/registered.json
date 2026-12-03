@@ -1,0 +1,320 @@
+{
+  "studyBase": "e1dbb000fc98795ec17a45634d611a82b6507f23",
+  "privateBundle": "ece7e2d3b6a94f229ac2b1f673c5dc99c749f5001c71163aed9368f319aa0106",
+  "adapter": {
+    "vendor": "amd",
+    "architecture": "rdna-3",
+    "device": "",
+    "description": ""
+  },
+  "camera": [
+    0.9989448973342343,
+    0,
+    -0.04592485263880298,
+    0,
+    -0.005351087550793164,
+    0.993188540340652,
+    -0.11639540024429146,
+    0,
+    0.045612037357692266,
+    0.11651833905443836,
+    0.9921406244641306,
+    0,
+    -35.021367118664315,
+    5.0265,
+    13.46083074583991,
+    1
+  ],
+  "projection": [
+    1.0579086367573118,
+    0,
+    0,
+    0,
+    0,
+    1.880726465346332,
+    0,
+    0,
+    0,
+    0,
+    -1.0000916750702147,
+    -1,
+    0,
+    0,
+    -0.22002016851544723,
+    0
+  ],
+  "exposure": 0.96,
+  "lightSources": [
+    {
+      "name": "outboard-shop-wall-pack",
+      "p": [
+        -48.160000000000004,
+        5.5600000000000005,
+        -26.5
+      ],
+      "target": [
+        -46.980000000000004,
+        2.78,
+        -26.5
+      ],
+      "cd": 115,
+      "range": 19,
+      "color": [
+        1,
+        0.6653872982754769,
+        0.35640014413537763
+      ],
+      "halfSpacing": null
+    },
+    {
+      "name": "coastal-road-luminaire",
+      "p": [
+        -41.24800559644925,
+        11.77,
+        -31
+      ],
+      "target": [
+        -37.34800559644925,
+        2.65,
+        -30.2
+      ],
+      "cd": 390,
+      "range": 32,
+      "color": [
+        1,
+        0.6514056374127929,
+        0.36625259558833256
+      ],
+      "halfSpacing": null
+    },
+    {
+      "name": "coastal-road-luminaire",
+      "p": [
+        -38.033942829256155,
+        11.77,
+        8
+      ],
+      "target": [
+        -34.133942829256156,
+        2.65,
+        8.8
+      ],
+      "cd": 390,
+      "range": 32,
+      "color": [
+        1,
+        0.6514056374127929,
+        0.36625259558833256
+      ],
+      "halfSpacing": null
+    },
+    {
+      "name": "coastal-road-luminaire",
+      "p": [
+        -34.90579500267077,
+        11.77,
+        47
+      ],
+      "target": [
+        -31.005795002670776,
+        2.65,
+        47.8
+      ],
+      "cd": 390,
+      "range": 32,
+      "color": [
+        1,
+        0.6514056374127929,
+        0.36625259558833256
+      ],
+      "halfSpacing": null
+    },
+    {
+      "name": "vehicle-low-beam",
+      "p": [
+        -35.40697942156103,
+        3.2664999999999997,
+        3.755409884723566
+      ],
+      "target": [
+        -36.4772496626961,
+        3.2664999999999997,
+        -9.110149629379997
+      ],
+      "cd": 14010.695187165775,
+      "range": 62,
+      "color": [
+        0.7681511472425809,
+        0.8468732315065057,
+        1
+      ],
+      "halfSpacing": 0.9013868272304534
+    },
+    {
+      "name": "vehicle-low-beam",
+      "p": [
+        -31.7427898185868,
+        3.450343499088543,
+        6.44923002676332
+      ],
+      "target": [
+        -30.655887114228623,
+        3.450343499088543,
+        19.50147146741404
+      ],
+      "cd": 12245.989304812834,
+      "range": 62,
+      "color": [
+        1,
+        0.76052450467022,
+        0.41254261347374327
+      ],
+      "halfSpacing": 0.7398804577476543
+    },
+    {
+      "name": "vehicle-low-beam",
+      "p": [
+        -33.21196510213247,
+        3.796693934147246,
+        30.4879553246581
+      ],
+      "target": [
+        -34.19001989005467,
+        3.796693934147246,
+        18.166160049478265
+      ],
+      "cd": 12245.989304812834,
+      "range": 62,
+      "color": [
+        1,
+        0.76052450467022,
+        0.41254261347374327
+      ],
+      "halfSpacing": 0.8883399014899666
+    },
+    {
+      "name": "vehicle-low-beam",
+      "p": [
+        -37.35497020038952,
+        3.356246841415763,
+        -19.72419200767305
+      ],
+      "target": [
+        -38.40552708560544,
+        3.356246841415763,
+        -32.492460369868
+      ],
+      "cd": 12245.989304812834,
+      "range": 62,
+      "color": [
+        1,
+        0.76052450467022,
+        0.41254261347374327
+      ],
+      "halfSpacing": 0.7673213327343955
+    }
+  ],
+  "registeredReceiverPixel": [
+    946,
+    716
+  ],
+  "registeredDistanceM": 22.253337113918583,
+  "anglesStudy": "UMTRI-2019-5 Table 1, U.S. tungsten-halogen model population, University of Michigan Transportation Research Institute",
+  "measuredHalogenReference": "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/154777/UMTRI-2019-5.pdf?sequence=1",
+  "sourceHashes": {
+    "docs/media/city-lamps/direct-source-isolation.json": "79bd3627b0a59c36e37ec1ad041cafdf8371ea12e194d8d743b2e6e89bbfa495",
+    "docs/media/city-lamps/measurements.json": "292d1c299a05f72147a61e660f8ee54b9d8f8aeeb6dae56847fe1ffb2b6c697e",
+    "public/assets/vehicles/carconcept/CarConcept.gltf": "6d470d84aea432771cff16edc9066d45d4bf15b18377def263b1aa0591577e0d",
+    "public/assets/vehicles/carconcept/CarConcept.data.bin": "5cd6ceb6a502dc3c79863c2f11c06f6aa7474e53367bb212b3e3c3f1e7611d20",
+    "public/assets/vehicles/city-sample/manifest.json": "9fb033d4fc52fff9439b4664c6707d47ad3d6843e2fb92725a52c1712b067d31"
+  },
+  "privateSourceHashes": {
+    "src/world/practical-light.ts": "efdc9016e685fcb1540d15cd7a05c6366a2374951b417f7632f50ec88c4761c6",
+    "src/world/headlamp-card-study.ts": "a540dca6cbfe95bbc6e60d756075ea4196546f9210a93fd647f23e5222467620",
+    "src/world/headlamp-photometry-study.ts": "847a1c2bf6238809fa8e8a23e689c718fb3c48401e1f507f791e29f3ba47fef4",
+    "src/world/headlamp-photometry-knots.json": "d7ece9188658115b4b98e8ff85996f34224ec44f4bcdb65db612ba5af447bae0",
+    "src/main.ts": "7f693a58cea6880a9139b89b71877aa848008eaa5d55b9580ac56fb05138e808",
+    "src/renderer/transport-channels.ts": "570a450631d47a35756ede81584f31060a4d312581526ce950c634bc057b2b20",
+    "src/renderer/transport-inspection.ts": "ee42be2bd21490a2c1a082d4dbe1b7a602c608c88109350967c92d9e365ac9f9"
+  },
+  "rawNativeFileHashes": {
+    "albedo.f32.gz": "6edfc6978ea0591c6937c16d0b93443c0bfb7eba10123ce7816b4defa8a32406",
+    "emission.f32.gz": "6b24de16d981379c1c2b90ce52a8f6e1f29ba4eec0bdfb887b361a86d1ab264f",
+    "mode-0-all-lampCoat.f32.gz": "fea8e60c8e8598457f900a5fe55d5cc25c28c538bd85b0a38b94cc3775570ca4",
+    "mode-0-all-lampDiffuse.f32.gz": "00cde27eb9c9bb6ccb9aa4a6b1119e1ec46401b220ffd0b0967c668a648322ce",
+    "mode-0-all.f32.gz": "8dd8a2f8b1ee1828303b361efe5b1fd92a359e32756642e3bb224aabb551d706",
+    "mode-0-noFollower-lampCoat.f32.gz": "a701cc9d3ec9231cb348a9c9e96380886d2d878d17c8061908ddb1e56411e6b9",
+    "mode-0-noFollower-lampDiffuse.f32.gz": "bf63f06d82e6cf3b389e5e8f43165083b12cbf24fd021510e08c5e71bcbc6a58",
+    "mode-0-noFollower.f32.gz": "7dae93124bb0a8ebb96204d5324d27577b53fc035c0e2e15899647d10fecc2d3",
+    "mode-0-noPracticals.f32.gz": "70d778e8ad1577a904a5461424c79529dfda50345def7de1a1b1a60592f7422a",
+    "mode-0-noVehicles.f32.gz": "cca007da09d3fb8ab4721412f600e8bab7121a00f024199738857fd804990d94",
+    "mode-1-all.f32.gz": "2f62d5b2b6088ec463d40d6c22060aadccf1384d94d11aa30ccddb45a01ef273",
+    "mode-1-noFollower.f32.gz": "46e8deda84be9d7eefb062f4cf5f5752d5ae2d9e0091e48e202969f02bfea52d",
+    "mode-1-noPracticals.f32.gz": "70d778e8ad1577a904a5461424c79529dfda50345def7de1a1b1a60592f7422a",
+    "mode-1-noVehicles.f32.gz": "cca007da09d3fb8ab4721412f600e8bab7121a00f024199738857fd804990d94",
+    "mode-2-all-lampCoat.f32.gz": "48a7f7e5aaa34d8a671c9a005fc48bf058626b0dea4d1a00c5015fc20e522d56",
+    "mode-2-all-lampDiffuse.f32.gz": "05e5e03b4fa2848e37260666147089f88892a3191da87cd0a274b902dd1b3928",
+    "mode-2-all.f32.gz": "750c135b45bf851fe05a5026eef40d6c290676f1bda4d350d55423c1dfa593e1",
+    "mode-2-noFollower-lampCoat.f32.gz": "a701cc9d3ec9231cb348a9c9e96380886d2d878d17c8061908ddb1e56411e6b9",
+    "mode-2-noFollower-lampDiffuse.f32.gz": "29f0d564b8cc7f883b53a68e343451599ae738eb8dc3d2753ffa4064f066d433",
+    "mode-2-noFollower.f32.gz": "f5ea888fba9e657c8ff5b20b6719fe06faa5637f17fdb0b9eb879684d83c4f6d",
+    "mode-2-noPracticals.f32.gz": "70d778e8ad1577a904a5461424c79529dfda50345def7de1a1b1a60592f7422a",
+    "mode-2-noVehicles.f32.gz": "cca007da09d3fb8ab4721412f600e8bab7121a00f024199738857fd804990d94",
+    "mode-3-all.f32.gz": "64f77f09a1b42023c3a694904f54cb9f2d7850b8afa1804e729490b39a56dc6c",
+    "mode-3-noFollower.f32.gz": "ec82d9d581779e14cc40e406fea00e649020388d43e9c84ab865dcc17c940d9d",
+    "mode-3-noPracticals.f32.gz": "70d778e8ad1577a904a5461424c79529dfda50345def7de1a1b1a60592f7422a",
+    "mode-3-noVehicles.f32.gz": "cca007da09d3fb8ab4721412f600e8bab7121a00f024199738857fd804990d94",
+    "normals.f32.gz": "bb6a73f36446e9ae10757456654189c91b2d900614b629574594d0e5c54899fa",
+    "position.f32.gz": "c0e27e24007828ce9be40dcac49927fd77e115bb922692c30043d75140fc9b49",
+    "roughness.f32.gz": "3b7e75c2742efabb181d08fbb40abfb1b51e5485d8bb458cb379f04272d992ec"
+  },
+  "rgbCard": {
+    "backend": "webgpu",
+    "reflectance": 0.18,
+    "measurements": 640,
+    "rangeMeters": [
+      10,
+      22,
+      40,
+      55,
+      75
+    ],
+    "errors": [
+      {
+        "mode": 0,
+        "cases": 107,
+        "worstAbsRelError": 0.0007963422082019056,
+        "medianAbsRelError": 0.0003537460547889948
+      },
+      {
+        "mode": 1,
+        "cases": 114,
+        "worstAbsRelError": 0.0008070461663195472,
+        "medianAbsRelError": 0.0003571289228286312
+      },
+      {
+        "mode": 2,
+        "cases": 125,
+        "worstAbsRelError": 0.0008273766760920065,
+        "medianAbsRelError": 0.0003273380572990092
+      },
+      {
+        "mode": 3,
+        "cases": 160,
+        "worstAbsRelError": 0.0007891165019741075,
+        "medianAbsRelError": 0.0003108102170151228
+      }
+    ]
+  },
+  "archivedRayResult": {
+    "halfSpacing": 0.8883399014899666,
+    "medianPriorLux": 8.11721258429974,
+    "medianMeasuredLux": 64.88349195706874,
+    "ratioOfMeans": 0.12596119808416348
+  },
+  "interquartilePopulationLuxAtRear": [
+    54.323247365095895,
+    79.47394157441482
+  ],
+  "errors": []
+}
